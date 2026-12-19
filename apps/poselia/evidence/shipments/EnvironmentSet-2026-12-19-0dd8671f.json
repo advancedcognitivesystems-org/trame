@@ -1,0 +1,36 @@
+{
+  "shipment": "sdlc.EnvironmentSet",
+  "title": "The public environment, set",
+  "target": "github",
+  "at": "2026-12-19",
+  "by": "claude",
+  "artifacts": [],
+  "foundations": {
+    "problems": 0
+  },
+  "obligations": [
+    {
+      "node": "sdlc.PublicEnvironmentRead",
+      "kind": "check",
+      "status": "held",
+      "owner": "ghalaax",
+      "evidence": [
+        {
+          "node": "sdlc.PublicEnvironmentRead",
+          "at": "2026-12-19",
+          "source": "check",
+          "value": 1,
+          "fingerprint": "7167cad1",
+          "code": "2fc79e6d",
+          "engine": "925c9f246c0d6f4d",
+          "by": "claude",
+          "signature": "attribution",
+          "seal": "ac8b2e9d4901e4f5fdf998fadda260ae497c00f59d09b13aa925f4b33e723534"
+        }
+      ]
+    }
+  ],
+  "deployed": [
+    "sdlc.SetThePublicEnvironment"
+  ]
+}

@@ -16416,6 +16416,16 @@
     "seal": "32592c8bc15357a798b9b7146291ad12e74e069a6ecc9987f9301c6a2defbaed"
   },
   {
+    "node": "sdlc.ApplyTheRepositorySettings",
+    "at": "2026-12-19",
+    "source": "deployed",
+    "value": 1,
+    "fingerprint": "f2dd5668",
+    "by": "claude",
+    "signature": "attribution",
+    "seal": "0a11afd34eb6cd0911fcac61dc385a038333750a9033bf510ebed5da840d33f6"
+  },
+  {
     "node": "sdlc.CandidateKeepsTheLaws",
     "at": "2026-12-19",
     "source": "check",
@@ -16462,6 +16472,18 @@
     "by": "claude",
     "signature": "attribution",
     "seal": "86c0d887c241910c86bccc32daff73ff435ac5907c4b5c741c2639f357a32c26"
+  },
+  {
+    "node": "sdlc.CandidateRunsOnTheMachine",
+    "at": "2026-12-19",
+    "source": "check",
+    "value": 1,
+    "fingerprint": "f2dd5668",
+    "code": "8dda55f2",
+    "engine": "925c9f246c0d6f4d",
+    "by": "claude",
+    "signature": "attribution",
+    "seal": "df3be07c8ba9458f17386e75178aa3e251d1448c06d732a24e99d48219a18a1a"
   },
   {
     "node": "sdlc.CoverageMeasured",
@@ -16520,6 +16542,29 @@
     "by": "claude",
     "signature": "attribution",
     "seal": "dfe499aa265d65f0f9ced630568684827b2cae9078e48bcf7b18ad4b8efbc969"
+  },
+  {
+    "node": "sdlc.EngineCandidate",
+    "at": "2026-12-19",
+    "source": "built",
+    "value": 1,
+    "fingerprint": "15a5071b112c5d4497f964959c043c8714aa3cc72540ee994c88a203ff3092f8",
+    "code": "71db1c63",
+    "by": "claude",
+    "engine": "925c9f246c0d6f4d",
+    "signature": "attribution",
+    "seal": "8bf880f65f989dd062c77f4f92e007f77e28f8a77c700e846ca11f4904be0b93"
+  },
+  {
+    "node": "sdlc.EngineCandidate",
+    "at": "2026-12-19",
+    "source": "shipped",
+    "value": 1,
+    "fingerprint": "15a5071b112c5d4497f964959c043c8714aa3cc72540ee994c88a203ff3092f8",
+    "subject": "sdlc.RepositorySet",
+    "by": "claude",
+    "signature": "attribution",
+    "seal": "526c8cf8954eeab02457d94c41d94ffa6bdc7242f8acf9354e74e8bfc8903e4e"
   },
   {
     "node": "sdlc.GraphPage",
@@ -16658,6 +16703,29 @@
     "by": "claude",
     "signature": "attribution",
     "seal": "ed4907bd551432543b27013f8cda738d5d8ba779863fc2fd0a59a10236899ee2"
+  },
+  {
+    "node": "sdlc.RepositoryRead",
+    "at": "2026-12-19",
+    "source": "check",
+    "value": 1,
+    "fingerprint": "7167cad1",
+    "code": "3408bea1",
+    "engine": "925c9f246c0d6f4d",
+    "by": "claude",
+    "signature": "attribution",
+    "seal": "b059249f1103692e26d170f7b024093c3705c919663aa5efa0aeaeb18a62aa35"
+  },
+  {
+    "node": "sdlc.RepositorySet",
+    "at": "2026-12-19",
+    "source": "shipped",
+    "value": 1,
+    "fingerprint": "35bf7efb",
+    "url": "evidence/shipments/RepositorySet-2026-12-19-35bf7efb.json",
+    "by": "claude",
+    "signature": "attribution",
+    "seal": "b702923b1e710a278e2308f678d000551d96acb05a8c7d63bef7db8e67befa82"
   },
   {
     "node": "sdlc.RunnersWritten",
