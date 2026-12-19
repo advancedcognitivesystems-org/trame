@@ -612,7 +612,7 @@
             "before": "0.",
             "after": ".0"
           },
-          "repository": "https://github.com/advancedcognitivesystems-ai/trame"
+          "repository": "https://github.com/advancedcognitivesystems-org/trame"
         },
         "rejected": {
           "Each package under a scope of its own": "@trame and its kin may be taken; the company's scope says who publishes",
@@ -684,6 +684,19 @@
         "date": "2026-12-17",
         "what": "Trame's packages under the scope acsai on npm: acs belongs to someone else",
         "fingerprint": "d18c16e23ed9a97d",
+        "language": "shared"
+      }
+    },
+    {
+      "id": "releases.R0_4_1",
+      "kind": "release",
+      "title": "Version 0.4.1",
+      "fields": {
+        "owner": "trame",
+        "version": "0.4.1",
+        "date": "2026-12-19",
+        "what": "Trame's repository in the organization advancedcognitivesystems-org, which npm checks provenance against",
+        "fingerprint": "58d80372d8c5f1fd",
         "language": "shared"
       }
     },
@@ -1145,7 +1158,7 @@
       "id": "sdlc.NextVersion",
       "kind": "shipment",
       "title": "The next version",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "target": "version"
@@ -1193,7 +1206,7 @@
       "id": "sdlc.OnNpm",
       "kind": "shipment",
       "title": "On npm",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "target": "npm"
@@ -1303,7 +1316,7 @@
       "id": "sdlc.TheLibrary",
       "kind": "artifact",
       "title": "The library of npm",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "path": "src",
@@ -1719,6 +1732,11 @@
     },
     {
       "from": "releases.R0_4_0",
+      "to": "product.ReachedFromNpm",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_4_1",
       "to": "product.ReachedFromNpm",
       "kind": "serves"
     },

@@ -767,6 +767,15 @@
       "range": "6a09e667",
       "rejected": "6a09e667"
     },
+    "sdlc.PoseliaRepositoryMoved": {
+      "statement": "c6ef836b",
+      "owner": "8af7c0dd",
+      "why": "32bf26aa",
+      "from": "df1ed22a",
+      "until": "6a09e667",
+      "patch": "5bb9ed56",
+      "amends": "53585d0e"
+    },
     "sdlc.PreviewOnGitHub": {
       "statement": "189d88c0",
       "value": "cb0fe4fc",

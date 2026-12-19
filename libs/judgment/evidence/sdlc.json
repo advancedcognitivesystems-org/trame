@@ -1148,5 +1148,16 @@
     "by": "claude",
     "signature": "attribution",
     "seal": "3add1df0fe6accd990ce87600946c8a47c7a20eb01f1641d764fa149ec04751b"
+  },
+  {
+    "node": "sdlc.RunnersWritten",
+    "at": "2026-12-19",
+    "source": "shipped",
+    "value": 1,
+    "fingerprint": "b7b2de2c",
+    "url": "evidence/shipments/RunnersWritten-2026-12-19-b7b2de2c.json",
+    "by": "claude",
+    "signature": "attribution",
+    "seal": "afa48a27d775508a93f2d77107897e32790a83cfb41e79abf711c8a7710c2fa2"
   }
 ]

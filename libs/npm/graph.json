@@ -317,7 +317,7 @@
       "id": "registry.InTheProjectsModules",
       "kind": "adr",
       "title": "In the project's modules",
-      "source": "src/registry.ts:315",
+      "source": "src/registry.ts:326",
       "fields": {
         "owner": "trame",
         "context": "A project outside the repository runs the engine its graph pins, and npx runs the one its manifest names: placed apart from the project's modules, the engine would be installed twice, and npm could not check a library's peers against the language the project pins.",
@@ -333,7 +333,7 @@
       "id": "registry.NamesOfTrame",
       "kind": "function",
       "title": "Trame's names",
-      "source": "src/registry.ts:97",
+      "source": "src/registry.ts:108",
       "status": "unknown",
       "fields": {
         "owner": "trame",
@@ -378,7 +378,7 @@
       "id": "registry.NpmAnOrigin",
       "kind": "adr",
       "title": "npm, a source among the others",
-      "source": "src/registry.ts:299",
+      "source": "src/registry.ts:310",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -395,7 +395,7 @@
       "id": "registry.NpmCli",
       "kind": "port",
       "title": "npm's command line",
-      "source": "src/registry.ts:136",
+      "source": "src/registry.ts:147",
       "fields": {
         "owner": "trame",
         "declaredEffects": {
@@ -440,7 +440,7 @@
       "id": "registry.NpmOnTheMachine",
       "kind": "implementation",
       "title": "npm on the machine",
-      "source": "src/registry.ts:287",
+      "source": "src/registry.ts:298",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -463,7 +463,7 @@
       "id": "registry.NpmPackaging",
       "kind": "standard",
       "title": "npm's dev dependencies and Node's package fields",
-      "source": "src/registry.ts:186",
+      "source": "src/registry.ts:197",
       "fields": {
         "owner": "trame",
         "source": "npm documentation: npm install (--save-dev, --save-exact); package.json (bin, devDependencies); Node.js documentation, Packages: \"exports\", \"imports\", subpath patterns",
@@ -497,7 +497,7 @@
       "id": "registry.NpmPlace",
       "kind": "decision",
       "title": "Where npm's versions go",
-      "source": "src/registry.ts:227",
+      "source": "src/registry.ts:238",
       "fields": {
         "owner": "trame",
         "value": {
@@ -519,7 +519,7 @@
       "id": "registry.NpmPlacement",
       "kind": "decision",
       "title": "Where npm's versions go, now",
-      "source": "src/registry.ts:243",
+      "source": "src/registry.ts:254",
       "fields": {
         "owner": "trame",
         "value": {
@@ -544,7 +544,7 @@
       "id": "registry.NpmPlaceRepealed",
       "kind": "repeal",
       "title": "Installed in the project's modules",
-      "source": "src/registry.ts:256",
+      "source": "src/registry.ts:267",
       "fields": {
         "owner": "trame",
         "why": "Saved as exact dev dependencies, the versions npm installs in a project stay there: the reason it rejected the project's node_modules no longer holds, and a project then pinned the engine twice (NpmPlacement)"
@@ -556,7 +556,7 @@
       "id": "registry.NpmRegistry",
       "kind": "implementation",
       "title": "Packages from npm",
-      "source": "src/registry.ts:269",
+      "source": "src/registry.ts:280",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -582,7 +582,7 @@
       "id": "registry.NpmTrust",
       "kind": "standard",
       "title": "npm's publishers of trust",
-      "source": "src/registry.ts:205",
+      "source": "src/registry.ts:216",
       "fields": {
         "owner": "trame",
         "source": "npm documentation: npm trust (github, list; --file, --repo, --allow-publish, --yes, --json)",
@@ -624,7 +624,7 @@
       "id": "registry.NpmWords",
       "kind": "standard",
       "title": "npm's command line and manifest",
-      "source": "src/registry.ts:148",
+      "source": "src/registry.ts:159",
       "fields": {
         "owner": "trame",
         "source": "npm documentation: npm view, npm install (--prefix, --no-save, --legacy-peer-deps, --ignore-scripts), npm publish (--access); package.json (name, version, files, repository, peerDependencies); node-semver ranges",
@@ -731,6 +731,23 @@
       "diagnostics": []
     },
     {
+      "id": "registry.RepositoryOfTheOrganization",
+      "kind": "amendment",
+      "title": "Trame's repository in the organization",
+      "source": "src/registry.ts:98",
+      "fields": {
+        "owner": "ghalaax",
+        "why": "the repository moved to the organization advancedcognitivesystems-org, where ghalaax administers it; written at his word by claude",
+        "patch": {
+          "value": {
+            "repository": "https://github.com/advancedcognitivesystems-org/trame"
+          }
+        }
+      },
+      "active": true,
+      "diagnostics": []
+    },
+    {
       "id": "registry.TrameOnNpm",
       "kind": "decision",
       "title": "Trame on npm",
@@ -757,7 +774,7 @@
             "before": "0.",
             "after": ".0"
           },
-          "repository": "https://github.com/advancedcognitivesystems-ai/trame"
+          "repository": "https://github.com/advancedcognitivesystems-org/trame"
         },
         "rejected": {
           "Each package under a scope of its own": "@trame and its kin may be taken; the company's scope says who publishes",
@@ -782,6 +799,12 @@
             "value.names.signatures",
             "value.names.std",
             "value.names.trame"
+          ]
+        },
+        {
+          "by": "registry.RepositoryOfTheOrganization",
+          "paths": [
+            "value.repository"
           ]
         }
       ],
@@ -858,6 +881,21 @@
         "date": "2026-12-17",
         "what": "Trame's packages under the scope acsai on npm: acs belongs to someone else",
         "fingerprint": "d18c16e23ed9a97d",
+        "language": "shared"
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "releases.R0_4_1",
+      "kind": "release",
+      "title": "Version 0.4.1",
+      "source": "src/releases.ts:77",
+      "fields": {
+        "owner": "trame",
+        "version": "0.4.1",
+        "date": "2026-12-19",
+        "what": "Trame's repository in the organization advancedcognitivesystems-org, which npm checks provenance against",
+        "fingerprint": "58d80372d8c5f1fd",
         "language": "shared"
       },
       "diagnostics": []
@@ -1485,7 +1523,7 @@
       "kind": "shipment",
       "title": "The next version",
       "source": "src/sdlc.ts:57",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "target": "version"
@@ -1522,6 +1560,7 @@
           "registry.NpmRegistry",
           "registry.NpmTrust",
           "registry.NpmWords",
+          "registry.RepositoryOfTheOrganization",
           "registry.TrameOnNpm",
           "scenarios.ByHandLeftUntrusted",
           "scenarios.CompiledByTheEngine",
@@ -1549,9 +1588,7 @@
           "words.WordsLanguage"
         ]
       },
-      "diagnostics": [
-        "warning: To ship: The library of npm is unknown"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.NpmSettings",
@@ -1604,7 +1641,7 @@
       "kind": "shipment",
       "title": "On npm",
       "source": "src/sdlc.ts:121",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "target": "npm"
@@ -1641,6 +1678,7 @@
           "registry.NpmRegistry",
           "registry.NpmTrust",
           "registry.NpmWords",
+          "registry.RepositoryOfTheOrganization",
           "registry.TrameOnNpm",
           "scenarios.ByHandLeftUntrusted",
           "scenarios.CompiledByTheEngine",
@@ -1668,9 +1706,7 @@
           "words.WordsLanguage"
         ]
       },
-      "diagnostics": [
-        "warning: To ship: The library of npm is unknown"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.OurWayOfMerging",
@@ -1802,7 +1838,7 @@
       "kind": "artifact",
       "title": "The library of npm",
       "source": "src/sdlc.ts:28",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "path": "src",
@@ -1816,11 +1852,9 @@
       },
       "result": {
         "path": "src",
-        "code": "4afef9db"
+        "code": "2106daad"
       },
-      "diagnostics": [
-        "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.VersionMode",
@@ -2411,6 +2445,11 @@
       "kind": "serves"
     },
     {
+      "from": "registry.RepositoryOfTheOrganization",
+      "to": "registry.TrameOnNpm",
+      "kind": "amends"
+    },
+    {
       "from": "releases.R0_1_0",
       "to": "product.ReachedFromNpm",
       "kind": "serves"
@@ -2432,6 +2471,11 @@
     },
     {
       "from": "releases.R0_4_0",
+      "to": "product.ReachedFromNpm",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_4_1",
       "to": "product.ReachedFromNpm",
       "kind": "serves"
     },

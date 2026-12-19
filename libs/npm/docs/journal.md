@@ -2,17 +2,21 @@
 
 *What happened to the project, day by day, the latest first, up to the date of the graph (19 December 2026): the versions released, and the evidence given, each with the node it is about and who gave it.*
 
-> **3 days · 5 versions released · 27 pieces of evidence**
+> **3 days · 6 versions released · 30 pieces of evidence**
 
 ## 19 December 2026
 
 | What | Node | By |
 |---|---|---|
+| Released as 0.4.1 | [Version 0.4.1](releases.md#R0_4_1) | trame |
+| Shipped | [The next version](sdlc.md#NextVersion) | claude |
 | Built | [The npm workflow](sdlc.md#NpmWorkflow) | claude |
 | Shipped | [The npm workflow](sdlc.md#NpmWorkflow) | claude |
 | Built | [The pull requests' workflow](sdlc.md#PullRequestWorkflow) | claude |
 | Shipped | [The pull requests' workflow](sdlc.md#PullRequestWorkflow) | claude |
 | Shipped | [The files that run it elsewhere](sdlc.md#RunnersWritten) | claude |
+| Built | [The library of npm](sdlc.md#TheLibrary) | claude |
+| Shipped | [The library of npm](sdlc.md#TheLibrary) | claude |
 
 ## 17 December 2026
 

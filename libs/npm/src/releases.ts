@@ -70,3 +70,16 @@ export const R0_4_0 = release({
   language: "shared",
   serves: [ReachedFromNpm],
 })
+
+/**
+ * Version 0.4.1
+ */
+export const R0_4_1 = release({
+  owner: "trame",
+  version: "0.4.1",
+  date: "2026-12-19",
+  what: "Trame's repository in the organization advancedcognitivesystems-org, which npm checks provenance against",
+  fingerprint: "58d80372d8c5f1fd",
+  language: "shared",
+  serves: [ReachedFromNpm],
+})

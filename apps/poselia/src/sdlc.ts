@@ -263,6 +263,13 @@ export const OpenThePage = entryPoint({
 export const PoseliaRepository = decision<{ name: string }>({ owner: "ghalaax", value: { name: "advancedcognitivesystems-ai/trame" } })
 
 /**
+ * Poselia moved with Trame
+ * Poselia lives in Trame's repository, which ghalaax moved to the organization advancedcognitivesystems-org on
+ * 19 December: its environment is set there.
+ */
+export const PoseliaRepositoryMoved = amend(PoseliaRepository, { value: { name: "advancedcognitivesystems-org/trame" } }, { owner: "ghalaax", why: "the repository moved to the organization advancedcognitivesystems-org, where ghalaax administers it; written at his word by claude", from: "2026-12-19" })
+
+/**
  * Where the public version is shipped from on GitHub
  * The deployment environment the public version's job waits behind, approved by the people who publish Poselia, and
  * the one branch it deploys from (D2).

@@ -388,7 +388,7 @@ Where Trame lives on GitHub, by its owner and name: what its settings are applie
 
 | Case | Value |
 |---|---|
-| name | advancedcognitivesystems-ai/trame |
+| name | advancedcognitivesystems-org/trame · amended by [Trame moved to an organization](#TheRepositoryMoved) |
 
 Decides 9 branches of the code:
 
@@ -404,6 +404,7 @@ Decides 9 branches of the code:
 
 - Decided by: trame
 - Used by: [Set the repository's settings](#ApplyTheRepositorySettings), [Trame's settings, as std's commands read them](#OurCommandsSettled), [Trame's history is read on GitHub](#OurHistoryLinked), [Where Trame is on GitHub](#OurPlaceOnGitHub), [How Trame's pull requests are opened](#OurPullRequests), [Read the repository's settings](#ReadTheRepositorySettings), [The repository is set as the graph decides](#SettingTheRepository)
+- Amended by: [Trame moved to an organization](#TheRepositoryMoved)
 
 <a id="TrameSiteParts"></a>
 
@@ -782,7 +783,7 @@ Approved by trame: approved by ghalaax on 19 December 2026, written at his word 
 
 ### C4: libs/signatures is a project of the repository, carried after the libraries it imports
 
-`RepositoryProjectsAmendment2` · `src/sdlc.ts:1386` · published
+`RepositoryProjectsAmendment2` · `src/sdlc.ts:1395` · published
 
 **In force** since 10 December 2026
 
@@ -817,7 +818,7 @@ Approved by trame: approved by ghalaax on 19 December 2026, written at his word 
 
 ### Trame in public: libs/npm is a project of the repository, carried after the libraries it imports
 
-`RepositoryProjectsAmendment3` · `src/sdlc.ts:1391` · published
+`RepositoryProjectsAmendment3` · `src/sdlc.ts:1400` · published
 
 **In force** since 16 December 2026
 
@@ -852,7 +853,7 @@ Approved by trame: approved by ghalaax on 19 December 2026, written at his word 
 
 ### Trame reads Poselia: its scenarios compile it
 
-`RepositoryProjectsAmendment4` · `src/sdlc.ts:1396` · published
+`RepositoryProjectsAmendment4` · `src/sdlc.ts:1405` · published
 
 **In force** since 18 December 2026
 
@@ -887,7 +888,7 @@ Approved by trame: approved by ghalaax on 19 December 2026, written at his word 
 
 ### Trame reads the application of its scenarios, its own
 
-`RepositoryProjectsAmendment5` · `src/sdlc.ts:1403` · published
+`RepositoryProjectsAmendment5` · `src/sdlc.ts:1412` · published
 
 Trame's scenarios run an application's commands on examples/staged, which Trame keeps: Poselia, which uses Trame, is read by nothing of Trame's any more.
 
@@ -955,7 +956,7 @@ Approved by trame: approved by ghalaax on 19 December 2026, written at his word 
 
 ### C4: libs/signatures is a project of the repository, whose graph the site exports
 
-`SiteOnGitHubAmendment2` · `src/sdlc.ts:1374` · published
+`SiteOnGitHubAmendment2` · `src/sdlc.ts:1383` · published
 
 **In force** since 10 December 2026
 
@@ -990,7 +991,7 @@ Approved by trame: approved by ghalaax on 19 December 2026, written at his word 
 
 ### The site's workflow installs nothing of Poselia's
 
-`SiteOnGitHubAmendment3` · `src/sdlc.ts:1381` · published
+`SiteOnGitHubAmendment3` · `src/sdlc.ts:1390` · published
 
 Decided on 19 December (ADR ApartFromTrame): the site exports neither Poselia's graph nor its page. The description of when the site is made, published, still says it delivers Poselia's page again: it no longer does.
 
@@ -1017,13 +1018,40 @@ Decided on 19 December (ADR ApartFromTrame): the site exports neither Poselia's 
 - Replaces: [C4: libs/signatures is a project of the repository, whose graph the site exports](#SiteOnGitHubAmendment2)
 - Overlapped by: [C7: libs/access is a project of the repository, whose graph the site exports](#SiteOnGitHubAmendment), [C4: libs/signatures is a project of the repository, whose graph the site exports](#SiteOnGitHubAmendment2)
 
+<a id="TheRepositoryMoved"></a>
+
+### Trame moved to an organization
+
+`TheRepositoryMoved` · `src/sdlc.ts:1378` · published
+
+Decided by ghalaax on 19 December: the repository moved from the account advancedcognitivesystems-ai, a personal account, whose repositories have one owner and collaborators who only write, to the organization advancedcognitivesystems-org, where ghalaax administers it. Its history was written again there, without the pages exported before 18 December; the repository it left keeps its history and its pull requests.
+
+**In force** since 19 December 2026
+
+| What changes | Before | After |
+|---|---|---|
+| `value.name` | advancedcognitivesystems-ai/trame | advancedcognitivesystems-org/trame |
+
+<details><summary>The amendment, in the code</summary>
+
+```typescript
+{ value: { name: "advancedcognitivesystems-org/trame" } }
+```
+
+</details>
+
+- Decided by: trame
+- Reason: a repository of a personal account has no administrator but its owner: in the organization, ghalaax applies its settings
+- In force from: 19 December 2026
+- Amends: [Trame's repository](#TheRepository)
+
 ## Removals
 
 <a id="PoseliaNoLongerListedForNpm"></a>
 
 ### The workflow that publishes on npm installs nothing besides
 
-`PoseliaNoLongerListedForNpm` · `src/sdlc.ts:1419`
+`PoseliaNoLongerListedForNpm` · `src/sdlc.ts:1428`
 
 What Trame reads is installed by the rule of the engine (g175): the directory listed by hand leaves the settings.
 
@@ -1047,7 +1075,7 @@ Approved by trame: approved by ghalaax on 19 December 2026, written at his word 
 
 ### The pull requests' workflow installs nothing besides
 
-`PoseliaNoLongerListedForPullRequests` · `src/sdlc.ts:1409`
+`PoseliaNoLongerListedForPullRequests` · `src/sdlc.ts:1418`
 
 What Trame reads is installed by the rule of the engine (g175): the directory listed by hand leaves the settings.
 
@@ -1395,7 +1423,7 @@ The versions the language's home froze are its generations, by their number; one
 - Parameters: `project` ← [The project at hand](../std/releases/0.53.0/docs/engine.md#TheProject) · `records` ← [Records of the releases](generations.md#ReleaseRecords) · `reading` ← [File reading](architecture.md#FileReading) · `trees` ← [File trees](architecture.md#FileTrees) · `paths` ← [Paths](architecture.md#Paths) · `layout` ← [Project layout](conventions.md#Layout) · `names` ← [The language's names](conventions.md#LanguageNames) · `start` ← [How a project starts](conventions.md#ProjectStart) · `specifiers` ← [Node.js module specifiers](../std/releases/0.53.0/docs/system.md#NodeModuleSpecifiers) · `encodings` ← [Node.js character encodings](../std/releases/0.53.0/docs/system.md#NodeEncodings)
 - Body: `./code/sdlc/generations-on-npm.ts` (typescript)
 - Effects: asynchronous, read, write
-- Implements: [The versions a project froze](../libs/npm/releases/0.4.0/docs/publication.md#FrozenVersions)
+- Implements: [The versions a project froze](../libs/npm/releases/0.4.1/docs/publication.md#FrozenVersions)
 - Chosen by: [Trame's generations published from a machine](#GenerationsPublished)
 - Applies: [The engine on npm](#TheEngineOnNpm)
 
@@ -1542,14 +1570,14 @@ In [Local](architecture.md#Local):
 
 | Port | Answered by | Which is |
 |---|---|---|
-| the command npm-publish-all | [Every project of the repository, published on npm](../libs/npm/releases/0.4.0/docs/publication.md#PublishAllOnNpm) | a command of a library |
-| the command npm-publish | [Published on npm](../libs/npm/releases/0.4.0/docs/publication.md#PublishOnNpm) | a command of a library |
-| [The versions a project froze](../libs/npm/releases/0.4.0/docs/publication.md#FrozenVersions) | [The language's generations, on npm](#GenerationsOfTheLanguage) | an implementation |
+| the command npm-publish-all | [Every project of the repository, published on npm](../libs/npm/releases/0.4.1/docs/publication.md#PublishAllOnNpm) | a command of a library |
+| the command npm-publish | [Published on npm](../libs/npm/releases/0.4.1/docs/publication.md#PublishOnNpm) | a command of a library |
+| [The versions a project froze](../libs/npm/releases/0.4.1/docs/publication.md#FrozenVersions) | [The language's generations, on npm](#GenerationsOfTheLanguage) | an implementation |
 
 Context: 
 
 - Decided by: trame
-- Chooses: [Published on npm](../libs/npm/releases/0.4.0/docs/publication.md#PublishOnNpm), [Every project of the repository, published on npm](../libs/npm/releases/0.4.0/docs/publication.md#PublishAllOnNpm), [The language's generations, on npm](#GenerationsOfTheLanguage)
+- Chooses: [Published on npm](../libs/npm/releases/0.4.1/docs/publication.md#PublishOnNpm), [Every project of the repository, published on npm](../libs/npm/releases/0.4.1/docs/publication.md#PublishAllOnNpm), [The language's generations, on npm](#GenerationsOfTheLanguage)
 - In: [Local](architecture.md#Local)
 - Follows: [Command](../std/releases/0.53.0/docs/patterns.md#Command)
 - Serves: [A specification that runs](product.md#ExecutableSpecification)
@@ -2928,7 +2956,7 @@ Not shipped yet.
 
 - Owner: trame
 - Ships: [The engine](#TheEngine)
-- Deployed by: [Published on npm](../libs/npm/releases/0.4.0/docs/publication.md#PublishOnNpm)
+- Deployed by: [Published on npm](../libs/npm/releases/0.4.1/docs/publication.md#PublishOnNpm)
 - Programs assembled for: [Local](architecture.md#Local)
 - Run elsewhere by: [The npm workflow](#NpmWorkflow)
 
@@ -2977,7 +3005,7 @@ The workflows that check each pull request, make the site and publish the newest
 | [The pull requests' workflow](#PullRequestWorkflow) | **held** | shipped |
 | [The site's workflow](#SiteWorkflow) | **held** | shipped |
 
-Shipped 19 December 2026 by claude; its dossier: `evidence/shipments/RunnersWritten-2026-12-19-5fcd1372.json`.
+Shipped 19 December 2026 by claude; its dossier: `evidence/shipments/RunnersWritten-2026-12-19-6225d85f.json`.
 
 - Owner: trame
 - Ships: [The pull requests' workflow](#PullRequestWorkflow), [The site's workflow](#SiteWorkflow), [The npm workflow](#NpmWorkflow)

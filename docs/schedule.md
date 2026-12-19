@@ -2,7 +2,7 @@
 
 *All the dates of the graph, around 19 December 2026: entries into force, ends, and planned checks and reviews.*
 
-> **12 past dates · 3 upcoming dates · next: 19 December 2026, "libs/npm's check required"**
+> **12 past dates · 4 upcoming dates · next: 19 December 2026, "libs/npm's check required"**
 
 | Date | When | What happens | Node | Owner |
 |---|---|---|---|---|
@@ -22,3 +22,4 @@
 | 19 December 2026 | today | In force from | [libs/npm's check required](sdlc.md#MainBranchAmendment5) | trame |
 | 19 December 2026 | today | In force from | [Poselia's check no longer required](sdlc.md#MainBranchAmendment4) | trame |
 | 19 December 2026 | today | In force from | [The site's workflow installs nothing of Poselia's](sdlc.md#SiteOnGitHubAmendment3) | trame |
+| 19 December 2026 | today | In force from | [Trame moved to an organization](sdlc.md#TheRepositoryMoved) | trame |

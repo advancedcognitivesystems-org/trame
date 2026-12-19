@@ -202,7 +202,7 @@ Decision · `NpmPlacement`
 Decision · `TrameOnNpm`
 
 - Decided by: ghalaax
-- Value: { names: { trame: @acsai/trame, std: @acsai/trame-std, ci: @acsai/trame-ci, judgment: @acsai/trame-judgment, documents: @acsai/trame-documents, commands: @acsai/trame-commands, data: @acsai/trame-data, access: @acsai/trame-access, signatures: @acsai/trame-signatures, machine: @acsai/trame-machine, geometry: @acsai/trame-geometry, npm: @acsai/trame-npm }, language: trame, generations: { before: 0., after: .0 }, repository: https://github.com/advancedcognitivesystems-ai/trame }
+- Value: { names: { trame: @acsai/trame, std: @acsai/trame-std, ci: @acsai/trame-ci, judgment: @acsai/trame-judgment, documents: @acsai/trame-documents, commands: @acsai/trame-commands, data: @acsai/trame-data, access: @acsai/trame-access, signatures: @acsai/trame-signatures, machine: @acsai/trame-machine, geometry: @acsai/trame-geometry, npm: @acsai/trame-npm }, language: trame, generations: { before: 0., after: .0 }, repository: https://github.com/advancedcognitivesystems-org/trame }
 - Rejected: Each package under a scope of its own, @trame and its kin may be taken; the company's scope says who publishes; The generation as the major (172.0.0), it would say each generation is stable, which no generation promises yet; The people of the repository on npm too, who works on the company's projects is the company's to keep; In the company's catalog of its people (libs/team), never published: an engine installed from npm could not name the packages it installs
 
 ### In the project's modules
@@ -327,6 +327,18 @@ Release · `R0_4_0`
 - Released on: 2026-12-17
 - What changes: Trame's packages under the scope acsai on npm: acs belongs to someone else
 - Fingerprint: d18c16e23ed9a97d
+- Language: shared
+- Serves: Reached from npm
+
+### Version 0.4.1
+
+Release · `R0_4_1`
+
+- Released by: trame
+- Version: 0.4.1
+- Released on: 2026-12-19
+- What changes: Trame's repository in the organization advancedcognitivesystems-org, which npm checks provenance against
+- Fingerprint: 58d80372d8c5f1fd
 - Language: shared
 - Serves: Reached from npm
 
@@ -603,7 +615,7 @@ Artefact · `PullRequestWorkflow` · **held**
 
 ### The library of npm
 
-Artefact · `TheLibrary` · **unknown**
+Artefact · `TheLibrary` · **held**
 
 - Owner: trame
 - Path: src
@@ -612,7 +624,7 @@ Artefact · `TheLibrary` · **unknown**
 
 ### The next version
 
-Shipment · `NextVersion` · **unknown**
+Shipment · `NextVersion` · **held**
 
 - Owner: trame
 - Target: version
@@ -621,7 +633,7 @@ Shipment · `NextVersion` · **unknown**
 
 ### On npm
 
-Shipment · `OnNpm` · **unknown**
+Shipment · `OnNpm` · **held**
 
 - Owner: trame
 - Target: npm

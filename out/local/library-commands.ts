@@ -258,9 +258,9 @@ const commandWords = await frozen.body(CommandWords)({})
 // "Make the repository's site" · entry point
 const makeSite = await body_makeSite({ settings: frozen.limited(ourSite, ["apps","dir","engine","graphs"]), files: frozen.limited(machineFiles, ["copy","exists"]), programs: frozen.limited(nodeProgramRuns, ["run"]), pages: gitHubPagesSite, say: commandWords, exit: exitStatus, posix, texts, values: valueTypes, counts })
 // "Trame's repository" · decision
-const theRepository = {"name":"advancedcognitivesystems-ai/trame"}
+const theRepository = {"name":"advancedcognitivesystems-org/trame"}
 // "How the repository merges into main" · decision
-const mainBranch = {"branch":"main","checks":["trame","std","ci","data","team","machine","commands","documents","judgment","access","signatures","reservations","poselia"],"upToDate":false,"approvals":0,"method":"merge","autoMerge":true,"deletesMerged":true,"pages":true}
+const mainBranch = {"branch":"main","checks":["trame","std","ci","data","team","machine","commands","documents","judgment","npm","access","signatures","reservations"],"upToDate":false,"approvals":0,"method":"merge","autoMerge":true,"deletesMerged":true,"pages":true}
 // "How Trame's pull requests are opened" · function, for "How pull requests are opened"
 const ourPullRequests = await frozen.body(OurPullRequests)({ repository: theRepository, main: mainBranch, layout, projects: repositoryProjects })
 // "Git's command line" · standard
