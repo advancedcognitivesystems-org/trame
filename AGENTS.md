@@ -257,7 +257,10 @@ the checks, up to date or not, the approvals, the merge method, the automatic me
 pages), applied by a shipment of Trame (`RepositorySet`): the check `RepositoryRead` reads the repository through std's
 port `RepositoryApi` (GitHub's command line on the machine), then the program `apply-repository-settings` sets it and
 reads it back, failing on each part that still differs. An administrator of the repository ships it, with their own
-token: `./trame.sh ship RepositorySet --by <name>`; `--dry-run` only reads it and says what differs. Work on a branch,
+token: `./trame.sh ship RepositorySet --by <name>`; `--dry-run` only reads it and says what differs. The repository
+lives in the organization advancedcognitivesystems-org since 19 December (`TheRepositoryMoved`): a personal account's
+repository has no administrator but its owner, and its history was written again there without the exported pages
+(a clone of 54 MB, against 570). Work on a branch,
 then `./trame.sh pull-request "Title" ["What it changes"] --env Local` (`--env Session` in a session of Claude Code,
 whose proxy refuses GitHub's GraphQL): std's command, which Trame takes (g117), pushes the branch, opens its pull request
 into main (or finds the one open), says which projects it changes, and asks GitHub to merge it once it holds unless it

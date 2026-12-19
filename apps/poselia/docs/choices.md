@@ -237,7 +237,7 @@ Context: The check of the page opens it in Chromium, which Playwright must find 
 
 ### Merged once it holds, unless people decided
 
-`OurWayOfMerging` · `src/sdlc.ts:715` · status: **held**
+`OurWayOfMerging` · `src/sdlc.ts:722` · status: **held**
 
 GitHub merges a pull request once its checks hold, unless it changes what people decided (a lock of the repository's projects): a person merges it then. std's way of merging, chosen where the project's commands run and its workflows are written (std 0.44.0, ci 0.13.0).
 
@@ -259,7 +259,7 @@ Context:
 
 ### What a run on GitHub recorded, brought back
 
-`BringingBackOnTheMachine` · `src/sdlc.ts:800` · status: **unknown**
+`BringingBackOnTheMachine` · `src/sdlc.ts:807` · status: **unknown**
 
 std's bring-back, on the machine: the evidence a run of Poselia's workflow kept, each file attested by GitHub, recorded by the engine in Poselia's evidence; a pull request brings it into main.
 

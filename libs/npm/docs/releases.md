@@ -85,3 +85,19 @@ Trame's packages under the scope acsai on npm: acs belongs to someone else
 
 - Released by: trame
 - Serves: [Reached from npm](product.md#ReachedFromNpm)
+
+<a id="R0_4_1"></a>
+
+### Version 0.4.1
+
+`R0_4_1` · `src/releases.ts:77`
+
+Trame's repository in the organization advancedcognitivesystems-org, which npm checks provenance against
+
+- Version: `0.4.1`
+- Released on: 19 December 2026
+- Fingerprint: `58d80372d8c5f1fd`
+- Language: the repository's, shared
+
+- Released by: trame
+- Serves: [Reached from npm](product.md#ReachedFromNpm)

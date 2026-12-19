@@ -23,7 +23,7 @@
     },
     "npm": {
       "at": ".trame/npm",
-      "version": "0.4.0"
+      "version": "0.4.1"
     }
   },
   "engine": ".trame/trame"

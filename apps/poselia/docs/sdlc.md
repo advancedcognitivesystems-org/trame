@@ -43,7 +43,7 @@
 
 ### What GitHub does at the edges, in the scenarios
 
-`EnvironmentEdges` · `src/sdlc.ts:899` · published
+`EnvironmentEdges` · `src/sdlc.ts:906` · published
 
 What GitHub answers when it refuses to set the environment (a token without the rights of an administrator), and the environment as a rule of GitHub's would leave it, whatever is asked: no reviewer, no branch.
 
@@ -98,22 +98,23 @@ Where Poselia lives on GitHub, by its owner and name: where its environment is s
 
 | Case | Value |
 |---|---|
-| name | advancedcognitivesystems-ai/trame |
+| name | advancedcognitivesystems-org/trame · amended by [Poselia moved with Trame](#PoseliaRepositoryMoved) |
 
 Decides 3 branches of the code:
 
-- [Read the public environment](#ReadThePublicEnvironment), `src/sdlc.ts:334`, Rule, `differs.length`
-- [Set the public environment](#SetThePublicEnvironment), `src/sdlc.ts:355`, Rule, `failed !== undefined`
-- [Set the public environment](#SetThePublicEnvironment), `src/sdlc.ts:357`, Rule, `differs.length`
+- [Read the public environment](#ReadThePublicEnvironment), `src/sdlc.ts:341`, Rule, `differs.length`
+- [Set the public environment](#SetThePublicEnvironment), `src/sdlc.ts:362`, Rule, `failed !== undefined`
+- [Set the public environment](#SetThePublicEnvironment), `src/sdlc.ts:364`, Rule, `differs.length`
 
 - Decided by: ghalaax
 - Used by: [Where Poselia's runs are brought back from](#OurBringingBack), [Read the public environment](#ReadThePublicEnvironment), [Set the public environment](#SetThePublicEnvironment), [The public environment is set as decided](#SettingThePublicEnvironment)
+- Amended by: [Poselia moved with Trame](#PoseliaRepositoryMoved)
 
 <a id="PreviewOnGitHub"></a>
 
 ### When the preview runs on GitHub, and what it keeps there
 
-`PreviewOnGitHub` · `src/sdlc.ts:624` · published
+`PreviewOnGitHub` · `src/sdlc.ts:631` · published
 
 By hand from GitHub, and at each push on main; on GitHub's Ubuntu 24.04 machine, with Node.js 22, the version Trame runs on here (its types are those of Node 22). What it publishes (the page, as its workflow says) GitHub keeps thirty days: a preview is looked at, then replaced. The evidence is kept too, ninety days, whatever the preview answered: a refused preview says why, and someone reads it later.
 
@@ -165,7 +166,7 @@ Decides 26 branches of the code:
 
 ### Where the public version is shipped from on GitHub
 
-`PublicEnvironment` · `src/sdlc.ts:270` · published
+`PublicEnvironment` · `src/sdlc.ts:277` · published
 
 The deployment environment the public version's job waits behind, approved by the people who publish Poselia, and the one branch it deploys from (D2).
 
@@ -182,7 +183,7 @@ The deployment environment the public version's job waits behind, approved by th
 
 ### How a pull request is checked on GitHub
 
-`PullRequestsOnGitHub` · `src/sdlc.ts:697` · published
+`PullRequestsOnGitHub` · `src/sdlc.ts:704` · published
 
 At each pull request into main, on GitHub's Ubuntu 24.04 machine with Node.js 22: its job, named poselia, is a check the repository requires; it writes in it the review of the branch (what its declarations not yet published add to those published), and keeps GitHub from merging a pull request that changes what people decided (a trame.lock of the repository), which a person then merges (D1).
 
@@ -235,7 +236,7 @@ Decides 26 branches of the code:
 
 ### What the scenarios of the SDLC write
 
-`SdlcScenarioData` · `src/sdlc.ts:862` · published
+`SdlcScenarioData` · `src/sdlc.ts:869` · published
 
 The error a page raises in a scenario, and the text of a page built in memory.
 
@@ -269,7 +270,7 @@ The file a web server serves Poselia from, in the project: the page is placed th
 
 ### The machine is asked first
 
-`MachineAskedFirst` · `src/sdlc.ts:849` · status: **unknown** · published
+`MachineAskedFirst` · `src/sdlc.ts:856` · status: **unknown** · published
 
 Before a version is checked and placed, trame doctor asks the machine it ships from what Poselia needs of it: a question each, an add-on a provider's adapter or libs/machine offers, chosen here with Poselia's decision about its machines.
 
@@ -289,7 +290,7 @@ Consequences: A preview or a public version is shipped only from a machine that 
 
 ### What people decided is merged by a person
 
-`MergedByPeopleWhenTheyDecided` · `src/sdlc.ts:721` · status: **held** · published
+`MergedByPeopleWhenTheyDecided` · `src/sdlc.ts:728` · status: **held** · published
 
 A pull request that changes a lock waits for a person; any other is merged by GitHub once it holds.
 
@@ -310,7 +311,7 @@ Consequences: The project chooses std's way MergedUnlessDecided: GitHub merges a
 
 ### The evidence of a run on GitHub comes back
 
-`RunsComeBack` · `src/sdlc.ts:813` · status: **unknown** · published
+`RunsComeBack` · `src/sdlc.ts:820` · status: **unknown** · published
 
 What the preview and the public version record on GitHub (the approval, the checks, the deployment) is brought back into Poselia's evidence by std's bring-back, then reaches main by a pull request.
 
@@ -330,7 +331,7 @@ Consequences: After a run, bring-back <run> adds what it recorded, refused unles
 
 ### The SDLC is in the graph
 
-`SdlcInTheGraph` · `src/sdlc.ts:828` · status: **unknown** · published
+`SdlcInTheGraph` · `src/sdlc.ts:835` · status: **unknown** · published
 
 What makes a version of Poselia available is declared with the rest: its artefact, the checks and the review it requires and who signs them, the programs that check and deploy it, tested in memory; trame ship runs it and keeps the evidence. The rules of the graph are rules of the std library, applied with their parameters.
 
@@ -349,11 +350,38 @@ Consequences: trame ship refuses a version while a check, a review or a scenario
 
 ## Amendments
 
+<a id="PoseliaRepositoryMoved"></a>
+
+### Poselia moved with Trame
+
+`PoseliaRepositoryMoved` · `src/sdlc.ts:270` · published
+
+Poselia lives in Trame's repository, which ghalaax moved to the organization advancedcognitivesystems-org on 19 December: its environment is set there.
+
+**In force** since 19 December 2026
+
+| What changes | Before | After |
+|---|---|---|
+| `value.name` | advancedcognitivesystems-ai/trame | advancedcognitivesystems-org/trame |
+
+<details><summary>The amendment, in the code</summary>
+
+```typescript
+{ value: { name: "advancedcognitivesystems-org/trame" } }
+```
+
+</details>
+
+- Decided by: ghalaax
+- Reason: the repository moved to the organization advancedcognitivesystems-org, where ghalaax administers it; written at his word by claude
+- In force from: 19 December 2026
+- Amends: [Poselia's repository](#PoseliaRepository)
+
 <a id="PreviewOnGitHubAmendment"></a>
 
 ### D2, decided on 4 December: the runner records what it ships as itself, for the person who started the workflow; GitHub attests what a job made; the public version is a stage after the preview, waiting behind its environment for one of the people who publish Poselia
 
-`PreviewOnGitHubAmendment` · `src/sdlc.ts:1007` · published
+`PreviewOnGitHubAmendment` · `src/sdlc.ts:1014` · published
 
 **In force** since 5 December 2026
 
@@ -386,7 +414,7 @@ Approved by ghalaax: approved by ghalaax on 19 December 2026, written at his wor
 
 ### D2, decided on 4 December: the runner records what it checks as itself, for the person who opened the pull request, never in their name
 
-`PullRequestsOnGitHubAmendment` · `src/sdlc.ts:1020` · published
+`PullRequestsOnGitHubAmendment` · `src/sdlc.ts:1027` · published
 
 **In force** since 5 December 2026
 
@@ -417,7 +445,7 @@ Approved by ghalaax: approved by ghalaax on 19 December 2026, written at his wor
 
 ### Merging no longer said in the settings
 
-`MergeNoLongerSaid` · `src/sdlc.ts:1027` · published
+`MergeNoLongerSaid` · `src/sdlc.ts:1034` · published
 
 Whether GitHub merges is the project's way of merging, std's strategy MergedUnlessDecided chosen by its binding (std 0.44.0): the word the settings still said of it is read by nothing, and leaves them (g166).
 
@@ -462,7 +490,7 @@ The programs that check and deploy Poselia, run by trame ship (or by a person): 
 
 ### Each decision of architecture serves the product
 
-`AdrsServeTheProduct` · `src/sdlc.ts:779` · status: **held**
+`AdrsServeTheProduct` · `src/sdlc.ts:786` · status: **held**
 
 An ADR names at least one goal or requirement it serves.
 
@@ -483,7 +511,7 @@ Respected everywhere.
 
 ### Code serves the product
 
-`CodeServesTheProduct` · `src/sdlc.ts:765` · status: **held**
+`CodeServesTheProduct` · `src/sdlc.ts:772` · status: **held**
 
 Every function and entry point of the app that implements no port serves a goal of the product, through what it serves and what that refines.
 
@@ -510,7 +538,7 @@ Respected everywhere.
 
 ### The environment, as decided
 
-`EnvironmentDecided` · `src/sdlc.ts:307` · status: **held** · published
+`EnvironmentDecided` · `src/sdlc.ts:314` · status: **held** · published
 
 The settings of the public version's environment: its name and branch, and as reviewers the logins on GitHub of the people who publish Poselia.
 
@@ -529,7 +557,7 @@ The settings of the public version's environment: its name and branch, and as re
 
 ### Where Poselia's runs are brought back from
 
-`OurBringingBack` · `src/sdlc.ts:789` · status: **unknown** · published
+`OurBringingBack` · `src/sdlc.ts:796` · status: **unknown** · published
 
 Its repository on GitHub, where its workflow keeps the evidence of the preview and of the public version.
 
@@ -607,7 +635,7 @@ The scenarios run 7 of the 7 branches they measure each way.
 
 ### Place the page
 
-`PlaceThePage` · `src/sdlc.ts:367` · status: **held**
+`PlaceThePage` · `src/sdlc.ts:374` · status: **held**
 
 Copies the page built to where it is served.
 
@@ -633,7 +661,7 @@ Triggered by `command place-page`
 
 ### Read the public environment
 
-`ReadThePublicEnvironment` · `src/sdlc.ts:322` · status: **held**
+`ReadThePublicEnvironment` · `src/sdlc.ts:329` · status: **held**
 
 Reads the environment the public version waits behind, as GitHub has it, and says each part that differs from what Poselia decides. It fails only when the repository cannot be read; what differs, the shipment that sets it sets.
 
@@ -658,7 +686,7 @@ Triggered by `command read-public-environment`
 
 ### Set the public environment
 
-`SetThePublicEnvironment` · `src/sdlc.ts:345` · status: **held**
+`SetThePublicEnvironment` · `src/sdlc.ts:352` · status: **held**
 
 Sets the environment the public version waits behind as Poselia decides it, with the rights of whoever runs it (an administrator of the repository), then reads it back: it fails saying the call GitHub did not take, or each part that still differs.
 
@@ -685,7 +713,7 @@ Triggered by `command set-public-environment`
 
 ### What the environment's scenario checks
 
-`EnvironmentChecks` · `src/sdlc.ts:293` · published
+`EnvironmentChecks` · `src/sdlc.ts:300` · published
 
 <details><summary>The messages, in code</summary>
 
@@ -706,7 +734,7 @@ Triggered by `command set-public-environment`
 
 ### What the scenarios of the public environment check at the edges
 
-`EnvironmentEdgeChecks` · `src/sdlc.ts:907` · published
+`EnvironmentEdgeChecks` · `src/sdlc.ts:914` · published
 
 <details><summary>The messages, in code</summary>
 
@@ -727,7 +755,7 @@ Triggered by `command set-public-environment`
 
 ### What the environment's programs say
 
-`EnvironmentWords` · `src/sdlc.ts:280` · published
+`EnvironmentWords` · `src/sdlc.ts:287` · published
 
 In English: what holds, what differs, what GitHub did not take.
 
@@ -751,7 +779,7 @@ In English: what holds, what differs, what GitHub did not take.
 
 ### What the scenarios of the SDLC check
 
-`SdlcChecks` · `src/sdlc.ts:870` · published
+`SdlcChecks` · `src/sdlc.ts:877` · published
 
 <details><summary>The messages, in code</summary>
 
@@ -775,7 +803,7 @@ In English: what holds, what differs, what GitHub did not take.
 
 ### What the scenarios of the SDLC check at the edges
 
-`SdlcEdgeChecks` · `src/sdlc.ts:885` · published
+`SdlcEdgeChecks` · `src/sdlc.ts:892` · published
 
 <details><summary>The messages, in code</summary>
 
@@ -825,7 +853,7 @@ In English: what holds, what differs, what GitHub did not take.
 
 ### What a run on GitHub recorded, brought back
 
-`BringingBackOnTheMachine` · `src/sdlc.ts:800` · status: **unknown**
+`BringingBackOnTheMachine` · `src/sdlc.ts:807` · status: **unknown**
 
 std's bring-back, on the machine: the evidence a run of Poselia's workflow kept, each file attested by GitHub, recorded by the engine in Poselia's evidence; a pull request brings it into main.
 
@@ -875,7 +903,7 @@ Context: A check must open the page a person opens: the file delivered, in a rea
 
 ### Merged once it holds, unless people decided
 
-`OurWayOfMerging` · `src/sdlc.ts:715` · status: **held**
+`OurWayOfMerging` · `src/sdlc.ts:722` · status: **held**
 
 GitHub merges a pull request once its checks hold, unless it changes what people decided (a lock of the repository's projects): a person merges it then. std's way of merging, chosen where the project's commands run and its workflows are written (std 0.44.0, ci 0.13.0).
 
@@ -964,7 +992,7 @@ Where the programs of the SDLC run: the project's files on disk, Chromium driven
 
 ### The page is opened as a person would
 
-`OpeningThePage` · `src/sdlc.ts:922` · status: **held**
+`OpeningThePage` · `src/sdlc.ts:929` · status: **held**
 
 In memory, without the page delivered, the check fails and says where it should be; once it is written, the browser shows a page with its poses, sequences, player and landmarks: the check passes and says so; the same page raising an error, or without landmarks, fails and says why.
 
@@ -994,7 +1022,7 @@ In memory, without the page delivered, the check fails and says where it should 
 
 ### The page is placed where it is served
 
-`PlacingThePage` · `src/sdlc.ts:990` · status: **held**
+`PlacingThePage` · `src/sdlc.ts:997` · status: **held**
 
 In memory, a page built is copied where it is served; without a page built, nothing is placed and it fails.
 
@@ -1022,7 +1050,7 @@ In memory, a page built is copied where it is served; without a page built, noth
 
 ### The public environment is set as decided
 
-`SettingThePublicEnvironment` · `src/sdlc.ts:959` · status: **held**
+`SettingThePublicEnvironment` · `src/sdlc.ts:966` · status: **held**
 
 In memory, the environment nobody set is said missing; set, it holds what Poselia decides, its reviewers the logins of the people who publish it. Refused by GitHub, setting it fails saying so; kept otherwise, it fails saying what differs.
 
@@ -1152,7 +1180,7 @@ Shipped by [A preview](#Preview) 6 December 2026, fingerprint `3e77a99f05bb13924
 
 ### The preview's script
 
-`PreviewScript` · `src/sdlc.ts:658` · status: **held**
+`PreviewScript` · `src/sdlc.ts:665` · status: **held**
 
 The script that ships a preview from another machine, written from its pipeline: the person who ships gives their name, it prepares what the plan says, then runs trame ship.
 
@@ -1223,7 +1251,7 @@ Shipped by [The files that run it elsewhere](#RunnersWritten) 19 December 2026, 
 
 ### The preview's workflow
 
-`PreviewWorkflow` · `src/sdlc.ts:642` · status: **held**
+`PreviewWorkflow` · `src/sdlc.ts:649` · status: **held**
 
 The workflow that ships a preview on GitHub, written from its pipeline: it prepares the machine as the plan says, runs trame ship for the person who started it, then publishes the page as an artefact of GitHub (its deployment there) and records where; it keeps the evidence as its settings say. Then the public version (D2): a job that waits behind its environment for one of the people who publish Poselia, records their approval, and ships the page the preview shipped.
 
@@ -1299,7 +1327,7 @@ Shipped by [The files that run it elsewhere](#RunnersWritten) 19 December 2026, 
 
 ### The pull requests' workflow
 
-`PullRequestWorkflow` · `src/sdlc.ts:739` · status: **held**
+`PullRequestWorkflow` · `src/sdlc.ts:746` · status: **held**
 
 The workflow that checks a pull request on GitHub, written from the pipeline of the shipment it runs: it prepares the machine as the plan says, writes the review of the branch in the pull request, keeps GitHub from merging what people decided, then runs trame ship.
 
@@ -1362,7 +1390,7 @@ Shipped by [The files that run it elsewhere](#RunnersWritten) 19 December 2026, 
 
 ### Poselia
 
-`ThePoseliaApp` · `src/sdlc.ts:670` · status: **unknown**
+`ThePoseliaApp` · `src/sdlc.ts:677` · status: **unknown**
 
 The app as its people write it: what a pull request brings into the main branch, all its code.
 
@@ -1382,7 +1410,7 @@ Shipped by [Into the main branch](#IntoMain) 19 November 2026, fingerprint `1bc7
 
 ### Approved for the public
 
-`ApprovedForThePublic` · `src/sdlc.ts:414` · status: **unknown**
+`ApprovedForThePublic` · `src/sdlc.ts:421` · status: **unknown**
 
 One of the people who publish Poselia approves, on GitHub, the deployment of the page the preview shipped: the job of the public version waits behind its environment until then. The runner records the approval as theirs (D2).
 
@@ -1415,7 +1443,7 @@ Passed 6 December 2026 by ghalaax.
 
 ### On a phone
 
-`OnAPhone` · `src/sdlc.ts:396` · status: **unknown**
+`OnAPhone` · `src/sdlc.ts:403` · status: **unknown**
 
 What only a person on a phone can check, signed by one of the people who try it.
 
@@ -1434,7 +1462,7 @@ What only a person on a phone can check, signed by one of the people who try it.
 
 ### The page opens
 
-`PageOpens` · `src/sdlc.ts:385` · status: **unknown**
+`PageOpens` · `src/sdlc.ts:392` · status: **unknown**
 
 The page delivered, opened in a browser without a screen in each language: a program of the SDLC checks it.
 
@@ -1450,7 +1478,7 @@ Passed 6 December 2026 by ghalaax.
 
 ### The public environment, read
 
-`PublicEnvironmentRead` · `src/sdlc.ts:428` · status: **unknown**
+`PublicEnvironmentRead` · `src/sdlc.ts:435` · status: **unknown**
 
 Reads, on GitHub, the environment the public version waits behind: what the shipment that sets it compares.
 
@@ -1465,7 +1493,7 @@ Reads, on GitHub, the environment the public version waits behind: what the ship
 
 ### The content, reviewed
 
-`ContentReviewed` · `src/sdlc.ts:434` · status: **unknown**
+`ContentReviewed` · `src/sdlc.ts:441` · status: **unknown**
 
 Each pose and each sequence the app carries, in each language, approved by a teacher who practises, as it is now.
 
@@ -1482,7 +1510,7 @@ Each pose and each sequence the app carries, in each language, approved by a tea
 
 ### The public environment, set
 
-`EnvironmentSet` · `src/sdlc.ts:521` · status: **unknown**
+`EnvironmentSet` · `src/sdlc.ts:528` · status: **unknown**
 
 The environment the public version waits behind, set on GitHub as Poselia decides it, then read back: shipped by an administrator of the repository, with their own token (D2).
 
@@ -1504,7 +1532,7 @@ Not shipped yet.
 
 ### Into the main branch
 
-`IntoMain` · `src/sdlc.ts:689` · status: **unknown**
+`IntoMain` · `src/sdlc.ts:696` · status: **unknown**
 
 A pull request into main: it merges once it holds, as the repository's settings say (D1).
 
@@ -1525,7 +1553,7 @@ Shipped 19 November 2026 by claude; its dossier: `evidence/shipments/IntoMain-20
 
 ### On the repository's site
 
-`OnTheSite` · `src/sdlc.ts:609` · status: **unknown**
+`OnTheSite` · `src/sdlc.ts:616` · status: **unknown**
 
 Poselia for anyone on the repository's site (D2), given to it by Trame's make-site at each push on main: the page delivered again from the code on main, promoted only if it is the file the public version shipped.
 
@@ -1547,7 +1575,7 @@ Not shipped yet.
 
 ### A preview
 
-`Preview` · `src/sdlc.ts:536` · status: **unknown**
+`Preview` · `src/sdlc.ts:543` · status: **unknown**
 
 The page as it is, for its author and the few people they show it to, the way of a preview, from a machine that has what Poselia needs. Placed where it is served.
 
@@ -1593,7 +1621,7 @@ Shipped 6 December 2026 by ghalaax; its dossier: `evidence/shipments/Preview-202
 
 ### A public version
 
-`PublicVersion` · `src/sdlc.ts:576` · status: **unknown**
+`PublicVersion` · `src/sdlc.ts:583` · status: **unknown**
 
 The page for anyone, the way of a public version: the page the preview shipped first, promoted as it is, never built again; the checks on a phone, the content reviewed by a teacher, the product's requirements held, from a machine that has what Poselia needs. Placed where it is served.
 
@@ -1678,7 +1706,7 @@ Not shipped yet.
 
 ### The files that run it elsewhere
 
-`RunnersWritten` · `src/sdlc.ts:754` · status: **held**
+`RunnersWritten` · `src/sdlc.ts:761` · status: **held**
 
 The workflow and the script that run the preview elsewhere, and the workflow that checks each pull request, written by trame ship from the graph and kept in the repository where GitHub and a person find them; shipped again when the pipeline one runs changes.
 
@@ -1702,7 +1730,7 @@ Shipped 19 December 2026 by claude; its dossier: `evidence/shipments/RunnersWrit
 
 ### After the preview
 
-`AfterThePreview` · `src/sdlc.ts:551`
+`AfterThePreview` · `src/sdlc.ts:558`
 
 The page goes public only as the preview shipped it first: the same file, which people saw. An artefact the preview does not ship keeps the public version.
 
@@ -1726,7 +1754,7 @@ A gap it finds is an error of the graph.
 
 ### After the public version
 
-`AfterThePublicVersion` · `src/sdlc.ts:590`
+`AfterThePublicVersion` · `src/sdlc.ts:597`
 
 The repository's site serves only the page the public version shipped: the same file, which a publisher approved.
 
@@ -1750,7 +1778,7 @@ A gap it finds is an error of the graph.
 
 ### The page is checked, by hand too
 
-`AllChecks` · `src/sdlc.ts:482`
+`AllChecks` · `src/sdlc.ts:489`
 
 Every check of the page, those made on a phone by a person too.
 
@@ -1771,7 +1799,7 @@ Every check of the page, those made on a phone by a person too.
 
 ### The code shown is verified
 
-`CodeVerified` · `src/sdlc.ts:450`
+`CodeVerified` · `src/sdlc.ts:457`
 
 Every scenario that verifies code the page or the programs reach is played; an entry point or a function they reach that no scenario verifies keeps a public version.
 
@@ -1794,7 +1822,7 @@ A gap it finds is an error of the graph.
 
 ### The code shown is verified, a gap said
 
-`CodeVerifiedSaid` · `src/sdlc.ts:441`
+`CodeVerifiedSaid` · `src/sdlc.ts:448`
 
 Every scenario that verifies code the page or the programs reach is played; an entry point or a function they reach that no scenario verifies is said, not blocking: a preview is for its author.
 
@@ -1817,7 +1845,7 @@ A gap it finds is a warning.
 
 ### The content is reviewed by a teacher
 
-`ContentSeen` · `src/sdlc.ts:470`
+`ContentSeen` · `src/sdlc.ts:477`
 
 Every review of the content the page carries; content nothing reviews keeps a public version.
 
@@ -1832,7 +1860,7 @@ A gap it finds is an error of the graph.
 
 ### The decisions hold
 
-`DecisionsApplied` · `src/sdlc.ts:464`
+`DecisionsApplied` · `src/sdlc.ts:471`
 
 Every ADR the page or the programs apply holds.
 
@@ -1845,7 +1873,7 @@ Every ADR the page or the programs apply holds.
 
 ### What the device keeps, migrated
 
-`KeptMigrates` · `src/sdlc.ts:501`
+`KeptMigrates` · `src/sdlc.ts:508`
 
 What the page keeps on the device (the person's breath) migrates from every version a deployment kept: a step its owner has not decided keeps the shipment, since a person's breath would be lost.
 
@@ -1860,7 +1888,7 @@ A gap it finds is an error of the graph.
 
 ### The packages are safe
 
-`PackagesSafe` · `src/sdlc.ts:494`
+`PackagesSafe` · `src/sdlc.ts:501`
 
 Every package the page and the programs use is installed at its version, without a known vulnerability.
 
@@ -1873,7 +1901,7 @@ Every package the page and the programs use is installed at its version, without
 
 ### The product holds
 
-`ProductServed` · `src/sdlc.ts:458`
+`ProductServed` · `src/sdlc.ts:465`
 
 Every requirement of the goals the page serves holds, at any depth: what a person practising relies on.
 
@@ -1886,7 +1914,7 @@ Every requirement of the goals the page serves holds, at any depth: what a perso
 
 ### The page is checked by programs
 
-`ProgramChecks` · `src/sdlc.ts:476`
+`ProgramChecks` · `src/sdlc.ts:483`
 
 Every check of the page a program runs: what a machine proves alone.
 
@@ -1907,7 +1935,7 @@ Every check of the page a program runs: what a machine proves alone.
 
 ### What people decided, published
 
-`PublishedBeforeMerging` · `src/sdlc.ts:677`
+`PublishedBeforeMerging` · `src/sdlc.ts:684`
 
 Each part of a declaration people decide (a value, a rule, a statement, the content's rows) is published in trame.lock before it merges: what the pull request changes of it is then its review.
 
@@ -1922,7 +1950,7 @@ A gap it finds is an error of the graph.
 
 ### The rules of the app hold
 
-`RulesHeld` · `src/sdlc.ts:488`
+`RulesHeld` · `src/sdlc.ts:495`
 
 Every rule of Poselia's graph holds.
 
@@ -1937,7 +1965,7 @@ Every rule of Poselia's graph holds.
 
 ### How a change merges
 
-`MergeMode` · `src/sdlc.ts:683`
+`MergeMode` · `src/sdlc.ts:690`
 
 The way Poselia takes a change into its main branch: what people decided is published; and the foundations, as always.
 
@@ -1951,7 +1979,7 @@ And, as every policy, the foundations: no literal in a body, and a sound graph (
 
 ### The way of a preview
 
-`PreviewMode` · `src/sdlc.ts:508`
+`PreviewMode` · `src/sdlc.ts:515`
 
 For its author and the few people they show it to: the code verified (a gap said), the page checked by programs, the rules held, the packages safe, what the device keeps migrated; and the foundations, as always.
 
@@ -1965,7 +1993,7 @@ And, as every policy, the foundations: no literal in a body, and a sound graph (
 
 ### The way of a public version
 
-`PublicMode` · `src/sdlc.ts:565`
+`PublicMode` · `src/sdlc.ts:572`
 
 For anyone: the page the preview shipped first, the code verified (a gap keeps it), the product's requirements held, the decisions held, the content reviewed by a teacher, the page checked by programs and on a phone, the rules held, the packages safe.
 
@@ -1979,7 +2007,7 @@ And, as every policy, the foundations: no literal in a body, and a sound graph (
 
 ### The way of a setting
 
-`SettingMode` · `src/sdlc.ts:514`
+`SettingMode` · `src/sdlc.ts:521`
 
 What sets the repository: its programs' checks, on GitHub as it is; nothing of the page.
 
@@ -1993,7 +2021,7 @@ And, as every policy, the foundations: no literal in a body, and a sound graph (
 
 ### The way of the site
 
-`SiteMode` · `src/sdlc.ts:602`
+`SiteMode` · `src/sdlc.ts:609`
 
 The page the public version shipped, nothing else: what made it public was proven then.
 

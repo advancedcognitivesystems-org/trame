@@ -2402,10 +2402,10 @@ Package · `NpmLibrary`
 
 - Owner: trame
 - Name: npm
-- Version: 0.4.0
+- Version: 0.4.1
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: libs/npm/releases/0.4.0
+- Its path: libs/npm/releases/0.4.1
 - Serves: A single source of truth
 
 ### The people of the repository
@@ -6619,7 +6619,7 @@ Decision · `SiteOnGitHub`
 Decision · `TheRepository`
 
 - Decided by: trame
-- Value: { name: advancedcognitivesystems-ai/trame }
+- Value: { name: advancedcognitivesystems-org/trame }
 
 ### What Trame's site holds
 

@@ -1469,7 +1469,7 @@ Decision · `PageOpening`
 Decision · `PoseliaRepository`
 
 - Decided by: ghalaax
-- Value: { name: advancedcognitivesystems-ai/trame }
+- Value: { name: advancedcognitivesystems-org/trame }
 
 ### When the preview runs on GitHub, and what it keeps there
 

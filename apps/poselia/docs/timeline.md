@@ -13,6 +13,8 @@ gantt
     In force : 2026-12-05, 2027-03-31
   section Merging no longer said in the settings
     In force : 2026-12-12, 2027-03-31
+  section Poselia moved with Trame
+    In force : 2026-12-19, 2027-03-31
   section The phone stays on the mat
     Check before : milestone, 2027-03-01, 0d
   section Date of the graph

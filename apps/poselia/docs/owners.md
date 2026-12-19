@@ -8,7 +8,7 @@
 | People who try it on a phone | 0 | 0 | 1 | 0 |
 | Who publishes Poselia | 0 | 0 | 1 | 0 |
 | claude | 0 | 0 | 0 | 3 |
-| ghalaax | 0 | 0 | 25 | 280 |
+| ghalaax | 0 | 0 | 25 | 281 |
 | trame | 0 | 0 | 1 | 2 |
 
 <a id="A teacher who practises"></a>
@@ -322,6 +322,7 @@ Nothing to decide or watch.
 | [Place the page](sdlc.md#PlaceThePage) | Entry point | **held** |
 | [The page is placed where it is served](sdlc.md#PlacingThePage) | Scenario | **held** |
 | [Poselia's repository](sdlc.md#PoseliaRepository) | Decision |  |
+| [Poselia moved with Trame](sdlc.md#PoseliaRepositoryMoved) | Amendment | in force |
 | [Poselia's SDLC](sdlc.md#PoseliaSdlc) | Component |  |
 | [A preview](sdlc.md#Preview) | Shipment | **unknown** |
 | [The way of a preview](sdlc.md#PreviewMode) | Policy |  |

@@ -5627,10 +5627,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "npm",
-        "version": "0.4.0",
+        "version": "0.4.1",
         "joins": "library",
         "from": "path",
-        "at": "libs/npm/releases/0.4.0"
+        "at": "libs/npm/releases/0.4.1"
       }
     },
     {
@@ -12370,7 +12370,7 @@
       "fields": {
         "owner": "trame",
         "value": {
-          "name": "advancedcognitivesystems-ai/trame"
+          "name": "advancedcognitivesystems-org/trame"
         }
       }
     },

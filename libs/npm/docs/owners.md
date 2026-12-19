@@ -4,8 +4,8 @@
 
 | Owner | To decide or settle | Errors | To watch | Owns |
 |---|---|---|---|---|
-| ghalaax | 0 | 0 | 0 | 2 |
-| trame | 0 | 0 | 3 | 80 |
+| ghalaax | 0 | 0 | 0 | 3 |
+| trame | 0 | 0 | 0 | 81 |
 
 <a id="ghalaax"></a>
 
@@ -18,17 +18,14 @@ Nothing to decide or watch.
 | Node | Kind | State |
 |---|---|---|
 | [Trame under the scope acsai](registry.md#NamesUnderAcsai) | Amendment | in force |
+| [Trame's repository in the organization](registry.md#RepositoryOfTheOrganization) | Amendment | in force |
 | [Trame on npm](registry.md#TrameOnNpm) | Decision |  |
 
 <a id="trame"></a>
 
 ## trame
 
-| Severity | Code | What | Where | Owner | Consequence |
-|---|---|---|---|---|---|
-| warning | `shipment-awaits` | To ship: The library of npm is unknown | [The next version](sdlc.md#NextVersion) | trame |  |
-| warning | `shipment-awaits` | To ship: The library of npm is unknown | [On npm](sdlc.md#OnNpm) | trame |  |
-| warning | `artifact-stale` | Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again | [The library of npm](sdlc.md#TheLibrary) | trame |  |
+Nothing to decide or watch.
 
 ### Owns
 
@@ -67,6 +64,7 @@ Nothing to decide or watch.
 | [Version 0.2.0](releases.md#R0_2_0) | Release |  |
 | [Version 0.3.0](releases.md#R0_3_0) | Release |  |
 | [Version 0.4.0](releases.md#R0_4_0) | Release |  |
+| [Version 0.4.1](releases.md#R0_4_1) | Release |  |
 | [A project published by hand](scenarios.md#ByHandLeftUntrusted) | Scenario | **held** |
 | [The command, on a real graph](scenarios.md#CompiledByTheEngine) | Technical choice | **held** |
 | [How the scenarios run](scenarios.md#HowTheScenariosRun) | Architecture decision | **unknown** |
@@ -91,17 +89,17 @@ Nothing to decide or watch.
 | [A workflow npm refuses to attach](scenarios.md#TrustRefusedSaid) | Scenario | **held** |
 | [A project npm does not name](scenarios.md#UnnamedProjectLeft) | Scenario | **held** |
 | [What people decided is merged by a person](sdlc.md#MergedByPeopleWhenTheyDecided) | Architecture decision | **held** |
-| [The next version](sdlc.md#NextVersion) | Shipment | **unknown** |
+| [The next version](sdlc.md#NextVersion) | Shipment | **held** |
 | [How a version is published on npm](sdlc.md#NpmSettings) | Decision |  |
 | [The npm workflow](sdlc.md#NpmWorkflow) | Artefact | **held** |
-| [On npm](sdlc.md#OnNpm) | Shipment | **unknown** |
+| [On npm](sdlc.md#OnNpm) | Shipment | **held** |
 | [Merged once it holds, unless people decided](sdlc.md#OurWayOfMerging) | Technical choice | **held** |
 | [Its packages safe](sdlc.md#PackagesSafe) | Obligation |  |
 | [How a pull request is checked on GitHub](sdlc.md#PullRequestsOnGitHub) | Decision |  |
 | [The pull requests' workflow](sdlc.md#PullRequestWorkflow) | Artefact | **held** |
 | [The files that run it elsewhere](sdlc.md#RunnersWritten) | Shipment | **held** |
 | [What it states, published](sdlc.md#StatementsPublished) | Obligation |  |
-| [The library of npm](sdlc.md#TheLibrary) | Artefact | **unknown** |
+| [The library of npm](sdlc.md#TheLibrary) | Artefact | **held** |
 | [How a version is made](sdlc.md#VersionMode) | Policy |  |
 | [Browser](taken.md#Browser) | Environment |  |
 | [commands](taken.md#commandsLibrary) | Package |  |

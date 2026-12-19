@@ -1987,5 +1987,16 @@
     "by": "claude",
     "signature": "attribution",
     "seal": "25a116c3127b6cb6aa1371065093f686a62731551962889a5bd3eafed553c1b9"
+  },
+  {
+    "node": "sdlc.RunnersWritten",
+    "at": "2026-12-19",
+    "source": "shipped",
+    "value": 1,
+    "fingerprint": "ac0a7830",
+    "url": "evidence/shipments/RunnersWritten-2026-12-19-ac0a7830.json",
+    "by": "claude",
+    "signature": "attribution",
+    "seal": "205afffc135ca5f03e80cd9013300bc0e875946cb4a847844e938011b97bf2a4"
   }
 ]

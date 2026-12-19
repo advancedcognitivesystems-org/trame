@@ -90,6 +90,17 @@ export const NamesUnderAcsai = amend(TrameOnNpm, {
 })
 
 /**
+ * Trame's repository in the organization
+ * ghalaax moved Trame's repository to the organization advancedcognitivesystems-org on 19 December: npm checks a
+ * package's provenance against the repository its manifest names, which is now that one. No package of Trame was
+ * published from the repository it left: the amendment has no date, as NamesUnderAcsai.
+ */
+export const RepositoryOfTheOrganization = amend(TrameOnNpm, { value: { repository: "https://github.com/advancedcognitivesystems-org/trame" } }, {
+  owner: "ghalaax",
+  why: "the repository moved to the organization advancedcognitivesystems-org, where ghalaax administers it; written at his word by claude",
+})
+
+/**
  * Trame's names
  * The names of the packages of Trame on npm, as the library's catalog says: what a project that publishes Trame's
  * packages, or installs them, calls them.

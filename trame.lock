@@ -1088,6 +1088,15 @@
       "statement": "c8fe6d7e",
       "rejected": "6a09e667"
     },
+    "sdlc.TheRepositoryMoved": {
+      "statement": "0c915b32",
+      "owner": "6ee01ae8",
+      "why": "5c3d10a9",
+      "from": "df1ed22a",
+      "until": "6a09e667",
+      "patch": "5bb9ed56",
+      "amends": "a10d03ea"
+    },
     "sdlc.TrameSiteParts": {
       "statement": "f0830015",
       "rejected": "d77ccbc0"

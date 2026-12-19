@@ -1243,9 +1243,9 @@ Package · `npmLibrary`
 
 - Owner: trame
 - Name: npm
-- Version: 0.4.0
+- Version: 0.4.1
 - How it joins the graph: library
-- Its path: ../npm/releases/0.4.0
+- Its path: ../npm/releases/0.4.1
 - Serves: Callers known
 
 ### What the libraries offer, taken: CommandsOnAMachine

@@ -37,6 +37,8 @@ gantt
     In force : 2026-12-19, 2027-01-18
   section The site's workflow installs nothing of Poselia's
     In force : 2026-12-19, 2027-01-18
+  section Trame moved to an organization
+    In force : 2026-12-19, 2027-01-18
   section Date of the graph
     19 December 2026 : milestone, 2026-12-19, 0d
 ```

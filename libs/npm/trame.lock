@@ -82,6 +82,15 @@
       "source": "c61c5e34",
       "url": "6cb3b244"
     },
+    "registry.RepositoryOfTheOrganization": {
+      "statement": "f071e88b",
+      "owner": "8af7c0dd",
+      "why": "32bf26aa",
+      "from": "6a09e667",
+      "until": "6a09e667",
+      "patch": "de2a86b7",
+      "amends": "a58406a1"
+    },
     "registry.TrameOnNpm": {
       "statement": "bc5dc3a5",
       "rejected": "238e82ee"

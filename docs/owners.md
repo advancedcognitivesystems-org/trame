@@ -6,7 +6,7 @@
 |---|---|---|---|---|
 | Trame's maintainers | 0 | 0 | 4 | 0 |
 | claude | 0 | 0 | 0 | 16 |
-| trame | 0 | 0 | 12 | 773 |
+| trame | 0 | 0 | 12 | 774 |
 
 <a id="Trame's maintainers"></a>
 
@@ -799,6 +799,7 @@ Nothing to decide or watch.
 | [The engine](sdlc.md#TheEngine) | Artefact | **unknown** |
 | [The engine on npm](sdlc.md#TheEngineOnNpm) | Architecture decision | **unknown** |
 | [Trame's repository](sdlc.md#TheRepository) | Decision |  |
+| [Trame moved to an organization](sdlc.md#TheRepositoryMoved) | Amendment | in force |
 | [Trame's SDLC](sdlc.md#TrameSdlc) | Component |  |
 | [What Trame's site holds](sdlc.md#TrameSiteParts) | Decision |  |
 | [What the machine must also have](sdlc.md#WhatTheMachineMustHave) | Technical choice | **unknown** |

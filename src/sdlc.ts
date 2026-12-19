@@ -1369,6 +1369,15 @@ export const MainBranchAmendment4 = amend(MainBranch, { value: { checks: ["trame
 export const MainBranchAmendment5 = amend(MainBranch, { value: { checks: ["trame", "std", "ci", "data", "team", "machine", "commands", "documents", "judgment", "npm", "access", "signatures", "reservations"] } }, { owner: "trame", why: "libs/npm joined Trame's projects on 16 December without its check joining those MainBranch requires", from: "2026-12-19", replaces: [MainBranchAmendment4] })
 
 /**
+ * Trame moved to an organization
+ * Decided by ghalaax on 19 December: the repository moved from the account advancedcognitivesystems-ai, a personal
+ * account, whose repositories have one owner and collaborators who only write, to the organization
+ * advancedcognitivesystems-org, where ghalaax administers it. Its history was written again there, without the pages
+ * exported before 18 December; the repository it left keeps its history and its pull requests.
+ */
+export const TheRepositoryMoved = amend(TheRepository, { value: { name: "advancedcognitivesystems-org/trame" } }, { owner: "trame", why: "a repository of a personal account has no administrator but its owner: in the organization, ghalaax applies its settings", from: "2026-12-19" })
+
+/**
  * C4: libs/signatures is a project of the repository, whose graph the site exports
  */
 export const SiteOnGitHubAmendment2 = amend(SiteOnGitHub, { value: { alsoInstalls: ["std", "ci", "libs/team", "libs/data", "libs/machine", "libs/judgment", "libs/commands", "libs/documents", "libs/access", "libs/signatures", "examples/reservations", "apps/poselia"] } }, { owner: "claude", why: "C4: libs/signatures is a project of the repository, whose graph the site exports", from: "2026-12-10", replaces: [SiteOnGitHubAmendment] })

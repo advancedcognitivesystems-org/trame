@@ -30,7 +30,7 @@
 | [Trame · Releases](releases.md) | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 177 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | [Trame · Rendering](rendering.md) | 0 | 0 | 0 | 0 | 0 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 7 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | [Trame · Scenarios](scenarios.md) | 0 | 0 | 0 | 0 | 0 | 12 | 0 | 2 | 0 | 0 | 0 | 1 | 0 | 0 | 2 | 0 | 0 | 0 | 0 | 1 | 0 | 14 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| [Trame · SDLC](sdlc.md) | 0 | 0 | 0 | 0 | 0 | 14 | 7 | 13 | 2 | 1 | 1 | 0 | 0 | 0 | 7 | 4 | 1 | 1 | 0 | 15 | 0 | 5 | 1 | 7 | 8 | 6 | 8 | 4 | 17 |
+| [Trame · SDLC](sdlc.md) | 0 | 0 | 0 | 0 | 0 | 14 | 7 | 14 | 2 | 1 | 1 | 0 | 0 | 0 | 7 | 4 | 1 | 1 | 0 | 15 | 0 | 5 | 1 | 7 | 8 | 6 | 8 | 4 | 17 |
 | [Trame · Shipping](shipping.md) | 0 | 1 | 0 | 0 | 0 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 4 | 0 | 0 | 0 | 0 | 6 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 3 |
 | [Trame · Standards](standards.md) | 0 | 0 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | [Trame · Syntax](syntax.md) | 0 | 0 | 1 | 0 | 0 | 4 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 2 | 0 | 1 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 2 |
@@ -48,7 +48,7 @@ The libraries the project imports: their nodes take part in the graph, their doc
 | [documents 0.9.0](../libs/documents/releases/0.9.0/docs/index.md) | Documents · Appearance, Documents · The page in a browser, Documents · Compositions, Documents · HTML, Documents · Language, Documents · Markdown, Documents · Documents in the page, Documents · Mermaid, Documents · The page, Documents · Product, Documents · Rendering, Documents · Samples, Documents · Scenarios, Documents · Terminal text | 207 | 3 points to watch |
 | [judgment 0.8.0](../libs/judgment/releases/0.8.0/docs/index.md) | Judgment · Effects, Judgment · Hardening, Judgment · Obligations, Judgment · Product, Judgment · Rules, Judgment · Scenarios | 59 | Nothing to report |
 | [machine 0.2.0](../libs/machine/releases/0.2.0/docs/index.md) | Machine · Questions, Machine · Product | 8 | Nothing to report |
-| [npm 0.4.0](../libs/npm/releases/0.4.0/docs/index.md) | npm · Product, npm · Publication, npm · The registry, npm · Scenarios, npm · Words | 51 | 1 point to watch |
+| [npm 0.4.1](../libs/npm/releases/0.4.1/docs/index.md) | npm · Product, npm · Publication, npm · The registry, npm · Scenarios, npm · Words | 52 | 1 point to watch |
 | [signatures 0.3.0](../libs/signatures/releases/0.3.0/docs/index.md) | Signatures · Scenarios of the keys, Signatures · Product, Signatures · Keys published, Signatures · Scenarios, Signatures · Seals, Signatures · Words | 52 | Nothing to report |
 | [std 0.53.0](../std/releases/0.53.0/docs/index.md) | Standard library · Access, Standard library · Algebra, Standard library · Algorithms, Standard library · Commands, Standard library · ECMAScript, Standard library · The engine, Standard library · HTML and CSS, Standard library · Languages, Standard library · Measures, Standard library · Design patterns, Standard library · Platform, Standard library · Product, Standard library · Repositories on GitHub, Standard library · Running, Standard library · Scenarios, Standard library · System, Standard library · Text, Standard library · Tooling, Standard library · TypeScript, Standard library · Web | 297 | Nothing to report |
 | [team 0.4.0](../libs/team/releases/0.4.0/docs/index.md) | Team · On npm, Team · People, Team · Product | 7 | 1 point to watch |
