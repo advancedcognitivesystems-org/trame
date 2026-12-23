@@ -1854,6 +1854,27 @@ Releases [Trame on the command line](architecture.md#TrameCli), assembled by [Ge
 - Released by: trame
 - Releases: [Trame on the command line](architecture.md#TrameCli)
 - Assembled by: [Generation 177](#G177)
+- Assembled: [Generation 179](#G179)
+
+<a id="G179"></a>
+
+### Generation 179
+
+`G179` · `src/releases.ts:2670`
+
+a compilation gives back what it left on the nodes after another one in the process, and counts a seal by a key an amendment declares (keep, reckoned)
+
+Releases [Trame on the command line](architecture.md#TrameCli), assembled by [Generation 178](#G178).
+
+- Version: `g179`
+- Released on: 23 December 2026
+- Fingerprint: `878b6b3abd29175e`
+- Language: the repository's, shared
+- Language archived: `65b7699c17b5b8d9`
+
+- Released by: trame
+- Releases: [Trame on the command line](architecture.md#TrameCli)
+- Assembled by: [Generation 178](#G178)
 
 <a id="G18"></a>
 

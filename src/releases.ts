@@ -2663,3 +2663,18 @@ export const G178 = release({
   archive: "65b7699c17b5b8d9",
   assembledBy: G177,
 })
+
+/**
+ * Generation 179
+ */
+export const G179 = release({
+  owner: "trame",
+  component: TrameCli,
+  version: "g179",
+  date: "2026-12-23",
+  what: "a compilation gives back what it left on the nodes after another one in the process, and counts a seal by a key an amendment declares (keep, reckoned)",
+  fingerprint: "878b6b3abd29175e",
+  language: "shared",
+  archive: "65b7699c17b5b8d9",
+  assembledBy: G178,
+})

@@ -341,14 +341,16 @@ const body = (deps: Deps) => {
    * were recorded), or holds a key its signer never declared, which are not counted. Each record is checked by the way
    * it names (since g161). A record without a seal was written before evidence was sealed (g72).
    */
+  /** Whether a seal holds: by the way the record names, with a key, when it holds one, its signer declares. */
+  function sealHolds(keys: Map<string, readonly string[]>, e: Evidence, seal: string): boolean {
+    const checked = deps.checks.find((c) => c.way === e.signature)?.check({ ...e }, seal)
+    const [agent] = e.through ?? []
+    return !!checked?.holds && (checked.key === undefined || !!keys.get(agent ?? String(e.by))?.includes(checked.key))
+  }
+
   function readEvidence(root: string, nodes: readonly AnyNode[]): { evidence: Map<string, Evidence[]>; broken: (Evidence & { node: string })[]; measures: (Evidence & { node: string })[] } {
     const keys = keysOf(nodes)
-    /** Whether a seal holds: by the way the record names, with a key, when it holds one, its signer declares. */
-    const holds = (e: Evidence, seal: string) => {
-      const checked = deps.checks.find((c) => c.way === e.signature)?.check({ ...e }, seal)
-      const [agent] = e.through ?? []
-      return !!checked?.holds && (checked.key === undefined || !!keys.get(agent ?? String(e.by))?.includes(checked.key))
-    }
+    const holds = (e: Evidence, seal: string) => sealHolds(keys, e, seal)
     const out = new Map<string, Evidence[]>()
     const broken: (Evidence & { node: string })[] = []
     const measures: (Evidence & { node: string })[] = []
@@ -372,6 +374,57 @@ const body = (deps: Deps) => {
     return { evidence: out, broken, measures }
   }
   const loadEvidence = (root: string, nodes: readonly AnyNode[]): Map<string, Evidence[]> => readEvidence(root, nodes).evidence
+
+  /**
+   * The evidence a compilation counts (since g179): what was read with the graph loaded, and the records whose seal was
+   * not counted then but holds with the keys the actors declare at the compilation's day, amendments applied (a key an
+   * amendment declares was not seen while the graph loaded).
+   */
+  function reckoned(l: Loaded): { evidence: Map<string, Evidence[]>; broken: (Evidence & { node: string })[]; measures: (Evidence & { node: string })[] } {
+    const keys = keysOf(l.nodes)
+    const healed = (l.broken ?? []).filter((e) => e.seal !== undefined && sealHolds(keys, e, e.seal))
+    const evidence = new Map(l.evidence)
+    for (const e of healed.filter((x) => x.source !== EvidenceSource.measured)) {
+      evidence.set(e.node, [...(evidence.get(e.node) ?? []), e].sort((a, b) => a.at.localeCompare(b.at)))
+    }
+    return {
+      evidence,
+      broken: (l.broken ?? []).filter((e) => !healed.includes(e)),
+      measures: [...(l.measures ?? []), ...healed.filter((x) => x.source === EvidenceSource.measured)],
+    }
+  }
+
+  /** What a node holds of a compilation (since g179): its values as amended at its day, what claims it, what it gives. */
+  type Held = Pick<ReturnType<typeof meta>, "data" | "base" | "amendedBy" | "repealedBy" | "contested" | "give">
+  /** A new one at each compilation: a compilation that sees another one changed it knows another ran in between. */
+  let compiling: object = {}
+  /** How to give back to the nodes what the last compilation left on them, as `apart` does after another project. */
+  let leftLast: (() => void) | undefined
+
+  /**
+   * Keeps what the nodes hold now, and gives a way to give it back (since g179). A compilation lives on its nodes: in
+   * one process, another compilation that reads the same nodes (a library at the same version, compiled at another day
+   * for a scenario) leaves them as it compiled them. What was a node this compilation left as declared, and another one
+   * amended since, is the copy that other one took before amending it.
+   */
+  function keep(nodes: readonly AnyNode[]): () => void {
+    const held = new Map<AnyNode, Held>(nodes.map((n) => {
+      const m = meta(n)
+      return [n, { data: m.data, base: m.base, amendedBy: m.amendedBy, repealedBy: m.repealedBy, contested: m.contested, give: m.give }]
+    }))
+    return () => {
+      for (const [n, h] of held) {
+        const m = meta(n)
+        m.data = h.base === undefined && m.base !== undefined ? m.base : h.data
+        h.data = m.data
+        m.base = h.base
+        m.amendedBy = h.amendedBy
+        m.repealedBy = h.repealedBy
+        m.contested = h.contested
+        m.give = h.give
+      }
+    }
+  }
 
   const byRef = (a: AnyNode, b: AnyNode) => refOf(a).localeCompare(refOf(b))
   const uniq = <T>(list: T[]) => [...new Set(list)]
@@ -711,6 +764,7 @@ const body = (deps: Deps) => {
    */
   async function compileAt(l: Loaded, today: string, opts: { evaluate?: boolean; asGiven?: boolean; keep?: boolean; measure?: boolean } = {}): Promise<Compiled> {
     const { modules, moduleTitle, nodes, infos, typeErrors, quantityErrors } = l
+    compiling = {}
     for (const n of nodes) {
       const m = meta(n)
       if (m.base) m.data = cloneData(m.base)
@@ -1028,7 +1082,8 @@ const body = (deps: Deps) => {
       ? { get: (key: string) => forgotten.get(key), set: (key: string, value: unknown) => void forgotten.set(key, value) }
       : deps.runs.open(l.root, [l.root, ...l.libraries.map((lib) => lib.root), ...read.kinds, ...read.views, ...preludes], left, l.rests)
     // Evidence counts from the day it was given: the graph compiled at an earlier date has not seen it yet.
-    const given = new Map([...l.evidence].map(([ref, records]) => [ref, records.filter((e) => e.at <= today || e.at.startsWith(today))]))
+    const counted = reckoned(l)
+    const given = new Map([...counted.evidence].map(([ref, records]) => [ref, records.filter((e) => e.at <= today || e.at.startsWith(today))]))
     // The quantities of the graph, filled once their catalogs are wired (below): kinds write a value in its units.
     const quantities = new Map<string, CompiledQuantity>()
     // Where the frozen parts of each node stand against trame.lock, read again at each compilation (since g108).
@@ -1380,7 +1435,7 @@ const body = (deps: Deps) => {
       }
     }
     // A record of evidence changed after it was recorded is not counted: an error on the node it speaks of.
-    for (const e of l.broken ?? []) {
+    for (const e of counted.broken) {
       const n = nodes.find((x) => refOf(x) === e.node)
       const what = messages.sealBroken(e.source ?? empty, e.at, e.by)
       if (n) error(n, HoleCode.sealBroken, what)
@@ -1392,6 +1447,10 @@ const body = (deps: Deps) => {
       diags.push({ severity: Severity.error, code: HoleCode.literalInLanguage, origin: Origin.code, where: x.file, what: messages.literalsInLanguage(x.file, x.items.map((i) => ({ value: i.value, where: positions.reference(x.file, i.line) }))) })
     }
 
+    // A scenario may compile another project in this process (since g179): what it leaves on the nodes they share is
+    // given back before the next node is evaluated.
+    const back = keep(nodes)
+    const mine = compiling
     for (const n of nodes) {
       const def = meta(n).def
       if (!def.evaluate || repealed(n) || opts.evaluate === false) continue
@@ -1402,7 +1461,9 @@ const body = (deps: Deps) => {
         if (!(e instanceof Hole)) error(n, HoleCode.kindHookFailed, messages.hookFailed(KindHook.evaluate, message(e)))
       }
       state.evaluating = undefined
+      if (compiling !== mine) back()
     }
+    compiling = mine
     for (const n of nodes) g.status(n)
 
     // How the scenarios ran each branch of the project's own code that a scenario verifies (since g156), and the cases of
@@ -1424,7 +1485,7 @@ const body = (deps: Deps) => {
     /** The latest measure recorded of a node at the day compiled, when it speaks of its code as it is. */
     const recorded = (n: AnyNode) => {
       const ref = refOf(n)
-      const last = deps.sequences.last((l.measures ?? []).filter((e) => e.node === ref && e.at <= today).sort((a, b) => a.at.localeCompare(b.at)))
+      const last = deps.sequences.last(counted.measures.filter((e) => e.node === ref && e.at <= today).sort((a, b) => a.at.localeCompare(b.at)))
       if (last === undefined) return undefined
       return opts.asGiven || last.fingerprint === measuredCode(n, last.scenarios ?? []) ? last.ran ?? [] : undefined
     }
@@ -1601,6 +1662,7 @@ const body = (deps: Deps) => {
 
     diags.sort((a, b) => deps.severityOrder(a.severity) - deps.severityOrder(b.severity))
     const isOwn = (n: AnyNode) => libraryOf(n) === undefined
+    leftLast = keep(nodes)
     return {
       today, modules, moduleTitle, graph: g, typeErrors, quantityErrors, quantities, language: l.language, parts: l.parts, publication,
       ...(coverage ? { measured } : {}),
@@ -1624,9 +1686,19 @@ const body = (deps: Deps) => {
    * that the project being compiled keeps its own (std's page, bundled after its scenarios read another project, found no
    * #documents/browser on a runner).
    */
-  const apart = <T>(work: () => Promise<T>): Promise<T> => loader.apart(work)
+  // Another project is read apart (g177): the names it leads stay inside, and since g179 what its compilation leaves on
+  // the nodes it shares with the last one is given back to them.
+  const apart = async <T>(work: () => Promise<T>): Promise<T> => {
+    const back = leftLast
+    try {
+      return await loader.apart(work)
+    } finally {
+      back?.()
+      leftLast = back
+    }
+  }
 
-  return { moduleOf, loadKinds, load, apart, loadEvidence, readEvidence, compile, compileAt }
+  return { moduleOf, loadKinds, load, apart, keep, loadEvidence, readEvidence, compile, compileAt }
 }
 
 export type Api = ReturnType<typeof body>

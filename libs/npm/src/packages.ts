@@ -9,7 +9,7 @@ import { ReachedFromNpm } from "./product"
  * Trame
  * The language the library is written in, at the generation the repository runs, by its path.
  */
-export const Language = pkg({ owner: "trame", packageName: "trame", version: "178", joins: "language", at: "../../generations/g178", serves: [ReachedFromNpm] })
+export const Language = pkg({ owner: "trame", packageName: "trame", version: "179", joins: "language", at: "../../generations/g179", serves: [ReachedFromNpm] })
 
 /**
  * std
@@ -33,7 +33,7 @@ export const ContinuousIntegration = pkg({
  * Who works on Trame's repository, declared once as actors (C4): every owner of this project names one of them.
  */
 export const People = pkg({
-  owner: "trame", packageName: "team", version: "0.4.4", joins: "library", from: "path", at: "../team/releases/0.4.4",
+  owner: "trame", packageName: "team", version: "0.4.5", joins: "library", from: "path", at: "../team/releases/0.4.5",
   serves: [ReachedFromNpm],
 })
 

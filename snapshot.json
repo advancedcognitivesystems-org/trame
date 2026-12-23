@@ -5700,10 +5700,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "team",
-        "version": "0.4.4",
+        "version": "0.4.5",
         "joins": "library",
         "from": "path",
-        "at": "libs/team/releases/0.4.4"
+        "at": "libs/team/releases/0.4.5"
       }
     },
     {
@@ -8957,6 +8957,20 @@
       }
     },
     {
+      "id": "releases.G179",
+      "kind": "release",
+      "title": "Generation 179",
+      "fields": {
+        "owner": "trame",
+        "version": "g179",
+        "date": "2026-12-23",
+        "what": "a compilation gives back what it left on the nodes after another one in the process, and counts a seal by a key an amendment declares (keep, reckoned)",
+        "fingerprint": "878b6b3abd29175e",
+        "language": "shared",
+        "archive": "65b7699c17b5b8d9"
+      }
+    },
+    {
       "id": "releases.G18",
       "kind": "release",
       "title": "Generation 18",
@@ -10548,6 +10562,24 @@
       }
     },
     {
+      "id": "scenarios.CompilationGivenBack",
+      "kind": "scenario",
+      "title": "A compilation given back",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "compiler": "engine.Compiler",
+          "currentProcess": "architecture.Process",
+          "paths": "architecture.Paths",
+          "days": "scenarios.KeptApart",
+          "seals": "signatures/scenarios.SealSamples",
+          "messages": "messages.ScenarioMessages"
+        },
+        "body": "(function)"
+      }
+    },
+    {
       "id": "scenarios.CompileExample",
       "kind": "scenario",
       "title": "The described engine compiles the example",
@@ -10852,6 +10884,19 @@
       }
     },
     {
+      "id": "scenarios.KeptApart",
+      "kind": "decision",
+      "title": "Seals and days of the compilations kept apart",
+      "fields": {
+        "owner": "trame",
+        "value": {
+          "project": "../staged",
+          "before": "2026-11-01",
+          "after": "2026-12-15"
+        }
+      }
+    },
+    {
       "id": "scenarios.KindLaws",
       "kind": "scenario",
       "title": "The laws of the kinds hold",
@@ -11035,6 +11080,29 @@
       "fields": {
         "owner": "trame",
         "context": "An extension point is answered by every realization one choice makes, in its order: the scenario must see that order, not the order of the declarations."
+      }
+    },
+    {
+      "id": "scenarios.SealByAnAmendedKey",
+      "kind": "scenario",
+      "title": "A seal by a key an amendment declares",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "compiler": "engine.Compiler",
+          "currentProcess": "architecture.Process",
+          "paths": "architecture.Paths",
+          "writing": "architecture.FileWriting",
+          "layout": "conventions.Layout",
+          "records": "shipping.ShippingRecords",
+          "days": "scenarios.KeptApart",
+          "seals": "signatures/scenarios.SealSamples",
+          "compilerMessages": "messages.CompilerMessages",
+          "texts": "std/algebra.Texts",
+          "messages": "messages.ScenarioMessages"
+        },
+        "body": "(function)"
       }
     },
     {
@@ -22960,6 +23028,16 @@
       "kind": "assembledBy"
     },
     {
+      "from": "releases.G179",
+      "to": "architecture.TrameCli",
+      "kind": "component"
+    },
+    {
+      "from": "releases.G179",
+      "to": "releases.G178",
+      "kind": "assembledBy"
+    },
+    {
       "from": "releases.G18",
       "to": "architecture.TrameCli",
       "kind": "component"
@@ -24190,6 +24268,41 @@
       "kind": "deps"
     },
     {
+      "from": "scenarios.CompilationGivenBack",
+      "to": "engine.Compiler",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.CompilationGivenBack",
+      "to": "architecture.Test",
+      "kind": "env"
+    },
+    {
+      "from": "scenarios.CompilationGivenBack",
+      "to": "engine.Compiler",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.CompilationGivenBack",
+      "to": "architecture.Process",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.CompilationGivenBack",
+      "to": "architecture.Paths",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.CompilationGivenBack",
+      "to": "scenarios.KeptApart",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.CompilationGivenBack",
+      "to": "messages.ScenarioMessages",
+      "kind": "deps"
+    },
+    {
       "from": "scenarios.CompileExample",
       "to": "engine.Compiler",
       "kind": "verifies"
@@ -24678,6 +24791,61 @@
       "from": "scenarios.SampleAddOnsInOrder",
       "to": "architecture.Test",
       "kind": "environments"
+    },
+    {
+      "from": "scenarios.SealByAnAmendedKey",
+      "to": "engine.Compiler",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.SealByAnAmendedKey",
+      "to": "architecture.Test",
+      "kind": "env"
+    },
+    {
+      "from": "scenarios.SealByAnAmendedKey",
+      "to": "engine.Compiler",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.SealByAnAmendedKey",
+      "to": "architecture.Process",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.SealByAnAmendedKey",
+      "to": "architecture.Paths",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.SealByAnAmendedKey",
+      "to": "architecture.FileWriting",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.SealByAnAmendedKey",
+      "to": "conventions.Layout",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.SealByAnAmendedKey",
+      "to": "shipping.ShippingRecords",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.SealByAnAmendedKey",
+      "to": "scenarios.KeptApart",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.SealByAnAmendedKey",
+      "to": "messages.CompilerMessages",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.SealByAnAmendedKey",
+      "to": "messages.ScenarioMessages",
+      "kind": "deps"
     },
     {
       "from": "scenarios.SecondSampleAddOn",

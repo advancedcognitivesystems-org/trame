@@ -853,6 +853,10 @@
       "statement": "60a2a0f0",
       "rejected": "6a09e667"
     },
+    "scenarios.KeptApart": {
+      "statement": "3c3f6ab7",
+      "rejected": "6a09e667"
+    },
     "scenarios.NameReadApart": {
       "statement": "2f47dfaa",
       "rejected": "6a09e667"

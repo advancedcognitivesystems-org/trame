@@ -90,10 +90,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "trame",
-        "version": "178",
+        "version": "179",
         "joins": "language",
         "from": "path",
-        "at": "../../generations/g178"
+        "at": "../../generations/g179"
       },
       "diagnostics": []
     },
@@ -108,13 +108,22 @@
         "sort": "agent",
         "identities": {
           "github": "advancedcognitivesystems-ai"
-        }
+        },
+        "keys": [
+          "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPtIhfXmTr4KEQedTUlsv8Lg1LmBpi/PnKcOjicDL6aS"
+        ]
       },
       "amendedBy": [
         {
           "by": "people.ClaudeOnGitHub",
           "paths": [
             "identities.github"
+          ]
+        },
+        {
+          "by": "people.ClaudeSigningKey",
+          "paths": [
+            "keys"
           ]
         }
       ],
@@ -147,6 +156,25 @@
         "why": "approved by ghalaax on 23 December 2026, written at his word by claude"
       },
       "diagnostics": []
+    },
+    {
+      "id": "people.ClaudeSigningKey",
+      "kind": "amendment",
+      "title": "Claude's signing key",
+      "source": "src/people.ts:59",
+      "fields": {
+        "owner": "claude",
+        "why": "Claude declares the key it signs with",
+        "patch": {
+          "keys": [
+            "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPtIhfXmTr4KEQedTUlsv8Lg1LmBpi/PnKcOjicDL6aS"
+          ]
+        }
+      },
+      "active": true,
+      "diagnostics": [
+        "warning: Awaits the approval of ghalaax, who answers for “Claude”"
+      ]
     },
     {
       "id": "people.Ghalaax",
@@ -213,7 +241,7 @@
       "id": "people.GitHubRunner",
       "kind": "actor",
       "title": "The runner of GitHub Actions",
-      "source": "src/people.ts:58",
+      "source": "src/people.ts:65",
       "fields": {
         "owner": "ghalaax",
         "handle": "github-actions",
@@ -228,7 +256,7 @@
       "id": "people.Trame",
       "kind": "actor",
       "title": "Trame's team",
-      "source": "src/people.ts:64",
+      "source": "src/people.ts:71",
       "fields": {
         "owner": "ghalaax",
         "handle": "trame",
@@ -367,6 +395,21 @@
       "diagnostics": []
     },
     {
+      "id": "releases.R0_4_5",
+      "kind": "release",
+      "title": "Version 0.4.5",
+      "source": "src/releases.ts:116",
+      "fields": {
+        "owner": "trame",
+        "version": "0.4.5",
+        "date": "2026-12-23",
+        "what": "Claude's signing key",
+        "fingerprint": "47a929f426733b25",
+        "language": "shared"
+      },
+      "diagnostics": []
+    },
+    {
       "id": "sdlc.MergedByPeopleWhenTheyDecided",
       "kind": "adr",
       "title": "What people decided is merged by a person",
@@ -388,7 +431,7 @@
       "kind": "shipment",
       "title": "The next version",
       "source": "src/sdlc.ts:50",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "target": "version"
@@ -404,6 +447,7 @@
           "people.Claude",
           "people.ClaudeOnGitHub",
           "people.ClaudeOnGitHubApproved",
+          "people.ClaudeSigningKey",
           "people.Ghalaax",
           "people.GhalaaxSigningKey",
           "people.GhalaaxSigningKeyAtEveryDate",
@@ -412,7 +456,9 @@
           "product.DeclaredOnce"
         ]
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: To ship: The people of the repository is unknown"
+      ]
     },
     {
       "id": "sdlc.OurWayOfMerging",
@@ -533,7 +579,7 @@
       "kind": "artifact",
       "title": "The people of the repository",
       "source": "src/sdlc.ts:27",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "path": "src",
@@ -547,9 +593,11 @@
       },
       "result": {
         "path": "src",
-        "code": "84ae74a7"
+        "code": "b46d7571"
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
+      ]
     },
     {
       "id": "sdlc.VersionMode",
@@ -701,6 +749,11 @@
       "kind": "approves"
     },
     {
+      "from": "people.ClaudeSigningKey",
+      "to": "people.Claude",
+      "kind": "amends"
+    },
+    {
       "from": "people.Ghalaax",
       "to": "product.DeclaredOnce",
       "kind": "serves"
@@ -777,6 +830,11 @@
     },
     {
       "from": "releases.R0_4_4",
+      "to": "product.DeclaredOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_4_5",
       "to": "product.DeclaredOnce",
       "kind": "serves"
     },

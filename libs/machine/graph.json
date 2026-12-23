@@ -178,9 +178,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "trame",
-        "version": "178",
+        "version": "179",
         "joins": "language",
-        "at": "../../generations/g178"
+        "at": "../../generations/g179"
       },
       "diagnostics": []
     },
@@ -192,10 +192,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "team",
-        "version": "0.4.4",
+        "version": "0.4.5",
         "joins": "library",
         "from": "path",
-        "at": "../team/releases/0.4.4"
+        "at": "../team/releases/0.4.5"
       },
       "diagnostics": []
     },

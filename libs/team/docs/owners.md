@@ -4,9 +4,9 @@
 
 | Owner | To decide or settle | Errors | To watch | Owns |
 |---|---|---|---|---|
-| claude | 0 | 0 | 0 | 1 |
-| ghalaax | 0 | 0 | 0 | 8 |
-| trame | 0 | 0 | 0 | 29 |
+| claude | 0 | 0 | 0 | 2 |
+| ghalaax | 0 | 0 | 1 | 8 |
+| trame | 0 | 0 | 2 | 30 |
 
 <a id="claude"></a>
 
@@ -19,12 +19,15 @@ Nothing to decide or watch.
 | Node | Kind | State |
 |---|---|---|
 | [Claude on GitHub](people.md#ClaudeOnGitHub) | Amendment | in force |
+| [Claude's signing key](people.md#ClaudeSigningKey) | Amendment | in force |
 
 <a id="ghalaax"></a>
 
 ## ghalaax
 
-Nothing to decide or watch.
+| Severity | Code | What | Where | Owner | Consequence |
+|---|---|---|---|---|---|
+| warning | `amendment-awaits-approval` | Awaits the approval of ghalaax, who answers for “Claude” | [Claude's signing key](people.md#ClaudeSigningKey) | ghalaax |  |
 
 ### Owns
 
@@ -43,7 +46,10 @@ Nothing to decide or watch.
 
 ## trame
 
-Nothing to decide or watch.
+| Severity | Code | What | Where | Owner | Consequence |
+|---|---|---|---|---|---|
+| warning | `shipment-awaits` | To ship: The people of the repository is unknown | [The next version](sdlc.md#NextVersion) | trame |  |
+| warning | `artifact-stale` | Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again | [The people of the repository](sdlc.md#TheLibrary) | trame |  |
 
 ### Owns
 
@@ -61,14 +67,15 @@ Nothing to decide or watch.
 | [Version 0.4.2](releases.md#R0_4_2) | Release |  |
 | [Version 0.4.3](releases.md#R0_4_3) | Release |  |
 | [Version 0.4.4](releases.md#R0_4_4) | Release |  |
+| [Version 0.4.5](releases.md#R0_4_5) | Release |  |
 | [What people decided is merged by a person](sdlc.md#MergedByPeopleWhenTheyDecided) | Architecture decision | **held** |
-| [The next version](sdlc.md#NextVersion) | Shipment | **held** |
+| [The next version](sdlc.md#NextVersion) | Shipment | **unknown** |
 | [Merged once it holds, unless people decided](sdlc.md#OurWayOfMerging) | Technical choice | **held** |
 | [How a pull request is checked on GitHub](sdlc.md#PullRequestsOnGitHub) | Decision |  |
 | [The pull requests' workflow](sdlc.md#PullRequestWorkflow) | Artefact | **held** |
 | [The files that run it elsewhere](sdlc.md#RunnersWritten) | Shipment | **held** |
 | [What it states, published](sdlc.md#StatementsPublished) | Obligation |  |
-| [The people of the repository](sdlc.md#TheLibrary) | Artefact | **held** |
+| [The people of the repository](sdlc.md#TheLibrary) | Artefact | **unknown** |
 | [How a version is made](sdlc.md#VersionMode) | Policy |  |
 | [Browser](taken.md#Browser) | Environment |  |
 | [commands](taken.md#commandsLibrary) | Package |  |

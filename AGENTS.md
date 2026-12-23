@@ -1247,12 +1247,16 @@ elements), a port answered differently in several environments is answered as in
 - Two builds of the same change differ by five seconds or more on a machine of two cores: build each side twice before
   believing a gain. On 18 December, asking the disk once per path in the scenarios' files in memory took fourteen
   seconds of calls out of a build's profile, and the build took as long: what they kept made the collector work as much.
-- What the compilation of a project leaves on a library's nodes (their values as amended at its day) is the process's:
-  a project the scenarios compile at their day (the example, `examples/staged`) that reads a library at the version the
-  project reads leaves its nodes as they are at that day, and what the shipment reads after a build from nothing (on a
-  runner) is then the library as it was on 30 October. Claude's login, dated 21 December, was left out so, and Claude's
-  pull requests refused by the CI only (g178): until a compilation's values are kept apart, an amendment a shipment needs
-  has no date (team 0.4.3's `ClaudeOnGitHub`, as libs/npm's `NamesUnderAcsai`).
+- What the compilation of a project leaves on a library's nodes (their values as amended at its day) was the
+  process's until g179: a project the scenarios compile at their day (the example, `examples/staged`) that reads a
+  library at the version the project reads left its nodes as they were that day, and what a shipment read after a build
+  from nothing (on a runner) was then the library as it was on 30 October. Claude's login, dated 21 December, was left out
+  so, and Claude's pull requests refused by the CI only. Since g179 a compilation keeps what it leaves (the compiler's
+  `keep`) and gives it back after each node it evaluates when another compilation ran meanwhile, and `apart` gives back
+  the last compilation's after another project (scenario `CompilationGivenBack`).
+- Until g179 a seal was checked against the keys the actors declared as declared, before their amendments: every record
+  sealed by a key an amendment declares was read as changed after it was recorded (`seal-broken`). Since g179 a
+  compilation counts too the records whose seal holds with the keys as amended at its day (`SealByAnAmendedKey`).
 - A page exported (`trame-page.html`, the name `trame export` gives it) is made, never committed: Trame's was committed
   at each generation until 18 December, 110 versions of 7 MB, 540 of the 570 MB a clone downloads (a page packs its
   graph compressed, so git cannot store one version against the one before). The advance still exports and checks it;

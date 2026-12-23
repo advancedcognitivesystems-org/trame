@@ -52,6 +52,13 @@ export const ClaudeOnGitHub = amend(Claude, { identities: { github: "advancedcog
 export const ClaudeOnGitHubApproved = approval({ approves: ClaudeOnGitHub, owner: "ghalaax", why: "approved by ghalaax on 23 December 2026, written at his word by claude" })
 
 /**
+ * Claude's signing key
+ * The key Claude signs its commits and its evidence with on rtx2, which its account on GitHub publishes as a signing key
+ * since 23 December. Without a date, as its login; counted when a seal is checked since g179.
+ */
+export const ClaudeSigningKey = amend(Claude, { keys: ["ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPtIhfXmTr4KEQedTUlsv8Lg1LmBpi/PnKcOjicDL6aS"] }, { owner: "claude", why: "Claude declares the key it signs with" })
+
+/**
  * The runner of GitHub Actions
  * The machine GitHub starts for a workflow of the repository: it ships what the workflow runs, for whoever started it.
  */

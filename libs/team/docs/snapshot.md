@@ -34,10 +34,10 @@ Package · `Language`
 
 - Owner: trame
 - Name: trame
-- Version: 178
+- Version: 179
 - How it joins the graph: language
 - Where it comes from: path
-- Its path: ../../generations/g178
+- Its path: ../../generations/g179
 - Serves: Who acts is declared once
 
 ## Team · People
@@ -50,6 +50,7 @@ Actor · `Claude`
 - Handle: claude
 - What it is: agent
 - Identities: github, advancedcognitivesystems-ai
+- Public key: ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPtIhfXmTr4KEQedTUlsv8Lg1LmBpi/PnKcOjicDL6aS
 - Serves: Who acts is declared once
 
 ### ghalaax
@@ -189,6 +190,18 @@ Release · `R0_4_4`
 - Language: shared
 - Serves: Who acts is declared once
 
+### Version 0.4.5
+
+Release · `R0_4_5`
+
+- Released by: trame
+- Version: 0.4.5
+- Released on: 2026-12-23
+- What changes: Claude's signing key
+- Fingerprint: 47a929f426733b25
+- Language: shared
+- Serves: Who acts is declared once
+
 ## Team · SDLC
 
 ### How a pull request is checked on GitHub
@@ -229,7 +242,7 @@ Artefact · `PullRequestWorkflow` · **held**
 
 ### The people of the repository
 
-Artefact · `TheLibrary` · **held**
+Artefact · `TheLibrary` · **unknown**
 
 - Owner: trame
 - Path: src
@@ -238,7 +251,7 @@ Artefact · `TheLibrary` · **held**
 
 ### The next version
 
-Shipment · `NextVersion` · **held**
+Shipment · `NextVersion` · **unknown**
 
 - Owner: trame
 - Target: version

@@ -2008,7 +2008,7 @@ The program of Trame's command line, assembled from the graph for a machine: wha
 
 - Path: `out/local/trame-cli.ts`
 
-Built 23 December 2026 by claude, fingerprint `919f52f4ee527f3004f6adb73f0bae6f86d2cf640b0233737dc07c93c85af29e`.
+Built 23 December 2026 by claude, fingerprint `c7dc0084c321aa799b3cc1c2f917bd51637647743efc86b87811080a1b9a7e9c`.
 
 Shipped by [The next generation](#NextGeneration) 8 November 2026, fingerprint `7b37d575242fcf8f0998170f818ac1b266c2f3408a5dc31f62eedaf3cbf0f2f4`.
 
@@ -2166,6 +2166,8 @@ Shipped by [The repository as decided](#RepositorySet) 19 December 2026, fingerp
 
 Shipped by [The next generation](#NextGeneration) 23 December 2026, fingerprint `919f52f4ee527f3004f6adb73f0bae6f86d2cf640b0233737dc07c93c85af29e`.
 
+Shipped by [The next generation](#NextGeneration) 23 December 2026, fingerprint `c7dc0084c321aa799b3cc1c2f917bd51637647743efc86b87811080a1b9a7e9c`.
+
 - Owner: trame
 - Produced by: [Trame on the command line](architecture.md#TrameCli)
 - Used by: [Advance](#AdvanceAGeneration)
@@ -2183,7 +2185,7 @@ The page trame export writes of Trame's graph, which a browser opens as it is: i
 - Path: `trame-page.html`
 - Media type: `text/html; charset=utf-8`
 
-Built 23 December 2026 by claude, fingerprint `cfb6f429c589325d2525b2753c79b4d6aaf2dcb018ea594ec66a676abe7af918`.
+Built 23 December 2026 by claude, fingerprint `4e1310d0f7662b3906a50ff3b07133b007ef2a1a04f712db79d28db467bcaebf`.
 
 Shipped by [The next generation](#NextGeneration) 8 November 2026, fingerprint `99d138159c0e7fce465ffd74ec828b3cfa1bb501acf7d08ed97f495b21eca67a`.
 
@@ -2396,6 +2398,8 @@ Shipped by [The next generation](#NextGeneration) 19 December 2026, fingerprint 
 Shipped by [The next generation](#NextGeneration) 19 December 2026, fingerprint `68f18e045136eb987619db0058bf90172f0c0e6d826590f1a21a1b229d5e739c`.
 
 Shipped by [The next generation](#NextGeneration) 23 December 2026, fingerprint `cfb6f429c589325d2525b2753c79b4d6aaf2dcb018ea594ec66a676abe7af918`.
+
+Shipped by [The next generation](#NextGeneration) 23 December 2026, fingerprint `4e1310d0f7662b3906a50ff3b07133b007ef2a1a04f712db79d28db467bcaebf`.
 
 - Owner: trame
 - Produced by: [Export](../libs/commands/releases/0.10.0/docs/commands.md#Export)
@@ -2774,8 +2778,10 @@ A pull request into main: it merges once it holds, as the repository's settings 
 | [The rules that guard an entry point are built with it](scenarios.md#GuardsBuiltWithTheEntry) | **held** | [The engine is verified](#EngineVerified), for [Assembly](engine.md#Assembly) |
 | [A library carries kinds](command-scenarios.md#KindsCarried) | **held** | [The engine is verified](#EngineVerified), for [Compiler](engine.md#Compiler) |
 | [A part of a value removed](command-scenarios.md#PartRemoved) | **held** | [The engine is verified](#EngineVerified), for [Compiler](engine.md#Compiler) |
+| [A compilation given back](scenarios.md#CompilationGivenBack) | **held** | [The engine is verified](#EngineVerified), for [Compiler](engine.md#Compiler) |
 | [The described engine compiles the example](scenarios.md#CompileExample) | **held** | [The engine is verified](#EngineVerified), for [Compiler](engine.md#Compiler) |
 | [Another project read apart](scenarios.md#ReadApart) | **held** | [The engine is verified](#EngineVerified), for [Compiler](engine.md#Compiler) |
+| [A seal by a key an amendment declares](scenarios.md#SealByAnAmendedKey) | **held** | [The engine is verified](#EngineVerified), for [Compiler](engine.md#Compiler) |
 | [EngineReckons](scenarios.md#EngineReckons) | **held** | [The engine is verified](#EngineVerified), for [Cycles](engine.md#Cycles) |
 | [A project judges harder, never softer](scenarios.md#JudgingHarder) | **held** | [The engine is verified](#EngineVerified), for [Judged harder](engine.md#JudgedHarder) |
 | [The laws of the kinds hold](scenarios.md#KindLaws) | **held** | [The engine is verified](#EngineVerified), for [Laws](engine.md#Laws) |
@@ -2903,6 +2909,8 @@ The engine as the graph describes it now, frozen into the next generation and pi
 | [Measured on demand](command-scenarios.md#MeasuredOnDemand) | **held** | [The engine is verified](#EngineVerified), for [Compiler](engine.md#Compiler) |
 | [A part of a value removed](command-scenarios.md#PartRemoved) | **held** | [The engine is verified](#EngineVerified), for [Compiler](engine.md#Compiler) |
 | [Only the parts a project chooses are published](command-scenarios.md#PartsChosenPublished) | **held** | [The engine is verified](#EngineVerified), for [Compiler](engine.md#Compiler) |
+| [A compilation given back](scenarios.md#CompilationGivenBack) | **held** | [The engine is verified](#EngineVerified), for [Compiler](engine.md#Compiler) |
+| [A seal by a key an amendment declares](scenarios.md#SealByAnAmendedKey) | **held** | [The engine is verified](#EngineVerified), for [Compiler](engine.md#Compiler) |
 | [Stages shipped in order](command-scenarios.md#StagesShipped) | **held** | [The engine is verified](#EngineVerified), for [A shipment's pipeline](engine.md#ShipmentPipeline) |
 | [The graph as before](scenarios.md#GraphLikeBefore) | **held** | [The engine is verified](#EngineVerified), for [Compilation API](engine.md#CompilationApi) |
 | [The laws of the kinds hold](scenarios.md#KindLaws) | **held** | [The engine is verified](#EngineVerified), for [Laws](engine.md#Laws) |
@@ -2947,7 +2955,7 @@ The engine as the graph describes it now, frozen into the next generation and pi
 | [The resolution does not depend on the order](laws.md#OrderFree) | **held** | [The language serves what it says](#LanguageServed), for [Complete declaration](laws.md#CompleteDeclaration) |
 | [Without evidence, the status is unknown](laws.md#UnknownWithoutEvidence) | **held** | [The language serves what it says](#LanguageServed), for [Complete declaration](laws.md#CompleteDeclaration) |
 
-Shipped 23 December 2026 by claude; its dossier: `evidence/shipments/NextGeneration-2026-12-23-8522232c.json`.
+Shipped 23 December 2026 by claude; its dossier: `evidence/shipments/NextGeneration-2026-12-23-b7a37695.json`.
 
 - Owner: trame
 - Ships: [The candidate engine](#EngineCandidate), [The graph page](#GraphPage)
@@ -3024,7 +3032,7 @@ The workflows that check each pull request, make the site and publish the newest
 | [The pull requests' workflow](#PullRequestWorkflow) | **held** | shipped |
 | [The site's workflow](#SiteWorkflow) | **held** | shipped |
 
-Shipped 23 December 2026 by claude; its dossier: `evidence/shipments/RunnersWritten-2026-12-23-82cb984f.json`.
+Shipped 23 December 2026 by claude; its dossier: `evidence/shipments/RunnersWritten-2026-12-23-010e384c.json`.
 
 - Owner: trame
 - Ships: [The pull requests' workflow](#PullRequestWorkflow), [The site's workflow](#SiteWorkflow), [The npm workflow](#NpmWorkflow)

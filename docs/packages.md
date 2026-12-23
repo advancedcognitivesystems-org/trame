@@ -338,14 +338,14 @@ How Trame's packages reach npm and come back from it: the source of the origin n
 Who works on Trame's repository, declared once as actors (C4): every owner of this project names one of them.
 
 - Name: `team`
-- Version: `0.4.4`
+- Version: `0.4.5`
 - Installed: Not installed in the project: its lockfile lists no team
 - Vulnerabilities: none known (2026-12-11)
 - Latest version: this one (2026-12-11)
 - What it may do: not said: an implementation that imports it cannot promise anything
 - How it joins the graph: `library`
 - Where it comes from: `path`
-- Its path: `libs/team/releases/0.4.4`
+- Its path: `libs/team/releases/0.4.5`
 
 - Owner: trame
 - Serves: [A single source of truth](product.md#SingleSource)

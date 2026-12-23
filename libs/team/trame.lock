@@ -33,6 +33,15 @@
       "why": "36c2a697",
       "approves": "ea1ea654"
     },
+    "people.ClaudeSigningKey": {
+      "statement": "23e524e2",
+      "owner": "0d9f0cbd",
+      "why": "b5dd3657",
+      "from": "6a09e667",
+      "until": "6a09e667",
+      "patch": "248f63e9",
+      "amends": "f099f140"
+    },
     "people.Ghalaax": {
       "statement": "2c022643",
       "handle": "8af7c0dd",

@@ -35,7 +35,7 @@
         "./std/releases/0.53.0/src/*"
       ],
       "#team/*": [
-        "./libs/team/releases/0.4.4/src/*"
+        "./libs/team/releases/0.4.5/src/*"
       ],
       "#trame/kernel": [
         "./trame/kernel"
