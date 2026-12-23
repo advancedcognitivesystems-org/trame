@@ -133,3 +133,19 @@ keys at every date, Claude's login approved
 
 - Released by: trame
 - Serves: [Who acts is declared once](product.md#DeclaredOnce)
+
+<a id="R0_4_5"></a>
+
+### Version 0.4.5
+
+`R0_4_5` · `src/releases.ts:116`
+
+Claude's signing key
+
+- Version: `0.4.5`
+- Released on: 23 December 2026
+- Fingerprint: `47a929f426733b25`
+- Language: the repository's, shared
+
+- Released by: trame
+- Serves: [Who acts is declared once](product.md#DeclaredOnce)

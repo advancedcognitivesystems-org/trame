@@ -315,35 +315,35 @@ Decides 81 branches of the code:
 - [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:318`, Rule, `!existsSync(file)`
 - [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:321`, Rule, `lock.packages`
 - [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:322`, Rule, `path.startsWith(under)`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:356`, Rule, `!existsSync(dir)`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:358`, Rule, `!f.endsWith(deps.layout.evidenceExtension)`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:361`, Rule, `e.seal !== undefined && !holds(e, e.seal)`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:365`, Rule, `e.source === EvidenceSource.measured`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:369`, Rule, `out.get(e.node)`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:428`, Rule, `!isNode(v)`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:429`, Rule, `!meta(v).id`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:445`, Rule, `i`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:447`, Rule, `u`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:449`, Rule, `named_`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:451`, Rule, `r`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:453`, Rule, `b`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:608`, Rule, `!existsSync(file)`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1311`, Rule, `driver.asked?.({ key: file, file })`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1312`, Rule, `any(asked)`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1351`, Rule, `values.isObject(raw)`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1352`, Rule, `values.isNumber(factor)`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1357`, Rule, `catalog`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1434`, Rule, `g.from(v).in(EdgeName.verifies).where((s) => s.kind === KindName.scenario).exists() || g.from(v).in(EdgeName.accepts).exists() || g.from(v).in(EdgeName.constrains).where((c) => c.kind === KindName.requirement).exists() || (v.kind === KindName.requirement && g.from(v).out(EdgeName.constrains).exists())`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1440`, Rule, `!ownCode(n) || !runToCheck(g.view(n))`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1546`, Rule, `x.on`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1547`, Rule, `x.owner ?? ownerOf(on)`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1563`, Rule, `deps.counts.isEmpty(handles)`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1568`, Rule, `deps.values.isText(owner) && !handles.has(owner)`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1579`, Rule, `e.library === undefined`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1582`, Rule, `evaluating`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1583`, Rule, `b.library === undefined`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1590`, Rule, `evaluating && strategy`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1598`, Rule, `judge`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:358`, Rule, `!existsSync(dir)`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:360`, Rule, `!f.endsWith(deps.layout.evidenceExtension)`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:363`, Rule, `e.seal !== undefined && !holds(e, e.seal)`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:367`, Rule, `e.source === EvidenceSource.measured`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:371`, Rule, `out.get(e.node)`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:481`, Rule, `!isNode(v)`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:482`, Rule, `!meta(v).id`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:498`, Rule, `i`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:500`, Rule, `u`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:502`, Rule, `named_`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:504`, Rule, `r`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:506`, Rule, `b`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:661`, Rule, `!existsSync(file)`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1366`, Rule, `driver.asked?.({ key: file, file })`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1367`, Rule, `any(asked)`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1406`, Rule, `values.isObject(raw)`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1407`, Rule, `values.isNumber(factor)`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1412`, Rule, `catalog`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1495`, Rule, `g.from(v).in(EdgeName.verifies).where((s) => s.kind === KindName.scenario).exists() || g.from(v).in(EdgeName.accepts).exists() || g.from(v).in(EdgeName.constrains).where((c) => c.kind === KindName.requirement).exists() || (v.kind === KindName.requirement && g.from(v).out(EdgeName.constrains).exists())`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1501`, Rule, `!ownCode(n) || !runToCheck(g.view(n))`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1607`, Rule, `x.on`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1608`, Rule, `x.owner ?? ownerOf(on)`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1624`, Rule, `deps.counts.isEmpty(handles)`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1629`, Rule, `deps.values.isText(owner) && !handles.has(owner)`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1640`, Rule, `e.library === undefined`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1643`, Rule, `evaluating`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1644`, Rule, `b.library === undefined`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1651`, Rule, `evaluating && strategy`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1659`, Rule, `judge`
 - [Laws](engine.md#Laws), `src/code/engine/laws.ts:356`, Rule, `byPath`
 - [Lock](engine.md#Lock), `src/code/engine/lock.ts:52`, Rule, `!exists(root)`
 - [Lock](engine.md#Lock), `src/code/engine/lock.ts:74`, Rule, `lock.published[refOf(node)] === undefined`
@@ -390,7 +390,7 @@ Decides 81 branches of the code:
 - [Syntax reader](syntax.md#SyntaxReader), `src/code/syntax/reader.ts:346`, Rule, `known`
 
 - Decided by: trame
-- Used by: [An adoption recorded](command-scenarios.md#AdoptionRecorded), [An advance, in memory](command-scenarios.md#AdvanceInMemory), [An advance that stops, or refuses its candidate](command-scenarios.md#AdvanceStopsOrRefuses), [A component assembled](command-scenarios.md#ComponentAssembled), [Declarations published](command-scenarios.md#DeclarationsPublished), [The engine's API](command-scenarios.md#EngineApiGiven), [Evidence brought back](command-scenarios.md#EvidenceBroughtBack), [Evidence given for someone](command-scenarios.md#EvidenceForSomeone), [A library released](command-scenarios.md#LibraryReleased), [The manifest written](command-scenarios.md#ManifestWritten), [Measured on demand](command-scenarios.md#MeasuredOnDemand), [The packages upgraded](command-scenarios.md#PackagesUpgraded), [Only the parts a project chooses are published](command-scenarios.md#PartsChosenPublished), [A project repaired](command-scenarios.md#ProjectRepaired), [A project started](command-scenarios.md#ProjectStarted), [A published value changed](command-scenarios.md#PublishedValueChanged), [Shipments run, evidence given](command-scenarios.md#ShipmentsRun), [Stages shipped in order](command-scenarios.md#StagesShipped), [Advance](commands.md#Advance), [An amendment prepared](commands.md#Amending), [Audit the packages](commands.md#Audit), [Start a project](commands.md#Init), [Preparation](commands.md#Preparation), [Fill the registry](commands.md#Registry), [Release a version](commands.md#Release), [What a project takes, written](commands.md#Taking), [Write the manifest](commands.md#WriteManifest), [The installer installs what a manifest names and writes its lockfile](doctor.md#InstallerAnswers), [Assembly](engine.md#Assembly), [Compilation API](engine.md#CompilationApi), [Compiler](engine.md#Compiler), [The fingerprint of an engine](engine.md#EngineFingerprint), [Graph](engine.md#GraphApi), [Laws](engine.md#Laws), [Lock](engine.md#Lock), [Where the packages a project reads lie](engine.md#PackagesWhereTheyLie), [Payload](engine.md#PayloadBuilder), [Project](engine.md#Project), [Views](engine.md#Views), [Watching a project](engine.md#Watching), [Wiring](engine.md#Wiring), [One place for every engine](platform.md#AcrossEngines), [Packages from the local registry](platform.md#LocalRegistry), [No installer in test](platform.md#NoInstallsInTest), [Readings kept on disk](platform.md#ReadingsOnDisk), [Runs kept on disk](platform.md#RunsOnDisk), [The graph as before](scenarios.md#GraphLikeBefore), [Advance](sdlc.md#AdvanceAGeneration), [The language's generations, on npm](sdlc.md#GenerationsOfTheLanguage), [Trame's settings, as std's commands read them](sdlc.md#OurCommandsSettled), [Trame's history is read on GitHub](sdlc.md#OurHistoryLinked), [Where Trame is on GitHub](sdlc.md#OurPlaceOnGitHub), [How a version is carried across Trame's repository](sdlc.md#OurPropagation), [How Trame's pull requests are opened](sdlc.md#OurPullRequests), [How Trame's site is made](sdlc.md#OurSite), [A measure recorded](shipping.md#MeasureRecording), [Evidence of the SDLC](shipping.md#SdlcEvidence), [The plan of a run elsewhere](shipping.md#ShipmentRunPlan), [Syntax reader](syntax.md#SyntaxReader), [Terraform writer](terraform.md#TerraformWriter)
+- Used by: [An adoption recorded](command-scenarios.md#AdoptionRecorded), [An advance, in memory](command-scenarios.md#AdvanceInMemory), [An advance that stops, or refuses its candidate](command-scenarios.md#AdvanceStopsOrRefuses), [A component assembled](command-scenarios.md#ComponentAssembled), [Declarations published](command-scenarios.md#DeclarationsPublished), [The engine's API](command-scenarios.md#EngineApiGiven), [Evidence brought back](command-scenarios.md#EvidenceBroughtBack), [Evidence given for someone](command-scenarios.md#EvidenceForSomeone), [A library released](command-scenarios.md#LibraryReleased), [The manifest written](command-scenarios.md#ManifestWritten), [Measured on demand](command-scenarios.md#MeasuredOnDemand), [The packages upgraded](command-scenarios.md#PackagesUpgraded), [Only the parts a project chooses are published](command-scenarios.md#PartsChosenPublished), [A project repaired](command-scenarios.md#ProjectRepaired), [A project started](command-scenarios.md#ProjectStarted), [A published value changed](command-scenarios.md#PublishedValueChanged), [Shipments run, evidence given](command-scenarios.md#ShipmentsRun), [Stages shipped in order](command-scenarios.md#StagesShipped), [Advance](commands.md#Advance), [An amendment prepared](commands.md#Amending), [Audit the packages](commands.md#Audit), [Start a project](commands.md#Init), [Preparation](commands.md#Preparation), [Fill the registry](commands.md#Registry), [Release a version](commands.md#Release), [What a project takes, written](commands.md#Taking), [Write the manifest](commands.md#WriteManifest), [The installer installs what a manifest names and writes its lockfile](doctor.md#InstallerAnswers), [Assembly](engine.md#Assembly), [Compilation API](engine.md#CompilationApi), [Compiler](engine.md#Compiler), [The fingerprint of an engine](engine.md#EngineFingerprint), [Graph](engine.md#GraphApi), [Laws](engine.md#Laws), [Lock](engine.md#Lock), [Where the packages a project reads lie](engine.md#PackagesWhereTheyLie), [Payload](engine.md#PayloadBuilder), [Project](engine.md#Project), [Views](engine.md#Views), [Watching a project](engine.md#Watching), [Wiring](engine.md#Wiring), [One place for every engine](platform.md#AcrossEngines), [Packages from the local registry](platform.md#LocalRegistry), [No installer in test](platform.md#NoInstallsInTest), [Readings kept on disk](platform.md#ReadingsOnDisk), [Runs kept on disk](platform.md#RunsOnDisk), [The graph as before](scenarios.md#GraphLikeBefore), [A seal by a key an amendment declares](scenarios.md#SealByAnAmendedKey), [Advance](sdlc.md#AdvanceAGeneration), [The language's generations, on npm](sdlc.md#GenerationsOfTheLanguage), [Trame's settings, as std's commands read them](sdlc.md#OurCommandsSettled), [Trame's history is read on GitHub](sdlc.md#OurHistoryLinked), [Where Trame is on GitHub](sdlc.md#OurPlaceOnGitHub), [How a version is carried across Trame's repository](sdlc.md#OurPropagation), [How Trame's pull requests are opened](sdlc.md#OurPullRequests), [How Trame's site is made](sdlc.md#OurSite), [A measure recorded](shipping.md#MeasureRecording), [Evidence of the SDLC](shipping.md#SdlcEvidence), [The plan of a run elsewhere](shipping.md#ShipmentRunPlan), [Syntax reader](syntax.md#SyntaxReader), [Terraform writer](terraform.md#TerraformWriter)
 
 <a id="PreludeApi"></a>
 

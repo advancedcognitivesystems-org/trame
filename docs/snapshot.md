@@ -2422,10 +2422,10 @@ Package · `People`
 
 - Owner: trame
 - Name: team
-- Version: 0.4.4
+- Version: 0.4.5
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: libs/team/releases/0.4.4
+- Its path: libs/team/releases/0.4.5
 - Serves: A single source of truth
 
 ### The signatures
@@ -4944,6 +4944,20 @@ Release · `G178`
 - Releases: Trame on the command line
 - Assembled by: Generation 177
 
+### Generation 179
+
+Release · `G179`
+
+- Released by: trame
+- Version: g179
+- Released on: 2026-12-23
+- What changes: a compilation gives back what it left on the nodes after another one in the process, and counts a seal by a key an amendment declares (keep, reckoned)
+- Fingerprint: 878b6b3abd29175e
+- Language: shared
+- Language archived: 65b7699c17b5b8d9
+- Releases: Trame on the command line
+- Assembled by: Generation 178
+
 ### Generation 18
 
 Release · `G18`
@@ -6354,6 +6368,13 @@ Decision · `JudgingData`
 - Decided by: trame
 - Value: { noSeverity: fatal, failure: The way of judging broke }
 
+### Seals and days of the compilations kept apart
+
+Decision · `KeptApart`
+
+- Decided by: trame
+- Value: { project: ../staged, before: 2026-11-01, after: 2026-12-15 }
+
 ### A name read apart
 
 Decision · `NameReadApart`
@@ -6450,6 +6471,16 @@ Scenario · `BranchesClassed` · **held**
 - In: Test
 - Depends on: How a branch is classed, Branches to class, Compiler, Process, Clock, Messages of the scenarios
 
+### A compilation given back
+
+Scenario · `CompilationGivenBack` · **held**
+
+- Owner: trame
+- Parameters: { compiler: engine.Compiler, currentProcess: architecture.Process, paths: architecture.Paths, days: scenarios.KeptApart, seals: signatures/scenarios.SealSamples, messages: messages.ScenarioMessages }
+- Verifies: Compiler
+- In: Test
+- Depends on: Compiler, Process, Paths, Seals and days of the compilations kept apart, Messages of the scenarios
+
 ### The described engine compiles the example
 
 Scenario · `CompileExample` · **held**
@@ -6539,6 +6570,16 @@ Scenario · `ReadApart` · **held**
 - Verifies: Compiler, tsx loader
 - In: Test
 - Depends on: Compiler, Module loader, Process, Paths, A name read apart, Messages of the scenarios
+
+### A seal by a key an amendment declares
+
+Scenario · `SealByAnAmendedKey` · **held**
+
+- Owner: trame
+- Parameters: { compiler: engine.Compiler, currentProcess: architecture.Process, paths: architecture.Paths, writing: architecture.FileWriting, layout: conventions.Layout, records: shipping.ShippingRecords, days: scenarios.KeptApart, seals: signatures/scenarios.SealSamples, compilerMessages: messages.CompilerMessages, texts: std/algebra.Texts, messages: messages.ScenarioMessages }
+- Verifies: Compiler
+- In: Test
+- Depends on: Compiler, Process, Paths, File writing, Project layout, Where the SDLC's evidence is kept, Seals and days of the compilations kept apart, Messages of the compiler, Messages of the scenarios
 
 ### TypeScript 7 checks as TypeScript 6 does
 

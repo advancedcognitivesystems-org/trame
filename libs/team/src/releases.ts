@@ -109,3 +109,16 @@ export const R0_4_4 = release({
   language: "shared",
   serves: [DeclaredOnce],
 })
+
+/**
+ * Version 0.4.5
+ */
+export const R0_4_5 = release({
+  owner: "trame",
+  version: "0.4.5",
+  date: "2026-12-23",
+  what: "Claude's signing key",
+  fingerprint: "47a929f426733b25",
+  language: "shared",
+  serves: [DeclaredOnce],
+})

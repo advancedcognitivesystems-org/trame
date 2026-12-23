@@ -1,6 +1,6 @@
 /** Trame · Scenarios */
 
-import { EntryField, HoleCode, Identity, KindName, Severity, Status, BranchClass, BranchForm, BranchRun, BranchTest, DependencyGives, ParameterRead, type Admitted } from "../trame/kernel"
+import { ActorField, EntryField, HoleCode, Identity, KindName, Severity, Status, BranchClass, BranchForm, BranchRun, BranchTest, DependencyGives, ParameterRead, type Admitted } from "../trame/kernel"
 import type { BranchFound } from "./code/engine/static-analysis"
 import { BranchClassing, TwoWays, TwoWaysPlaces } from "./branches"
 import { V8Coverage } from "./platform"
@@ -11,7 +11,7 @@ import { fn } from "../kinds/function"
 import { binding } from "../kinds/binding"
 import { extensionPoint } from "../kinds/port"
 import { Plugin } from "#std/patterns"
-import { Process, Clock, FileReading, Paths, WriteLog, TerminalLog, Test, CodeCoverage, TypeChecking, ModuleLoader } from "./architecture"
+import { Process, Clock, FileReading, FileWriting, Paths, WriteLog, TerminalLog, Test, CodeCoverage, TypeChecking, ModuleLoader } from "./architecture"
 import {
   Compiler, Laws, Project, StaticAnalysis, Wiring, GraphApi, CompilationApi, Views, MachineOutputs, Lock, Cycles, Generator, Fingerprints,
   References, Positions, JudgedHarder,
@@ -21,7 +21,9 @@ import { Assembly, TypeScriptOptions } from "./engine"
 import { TypeScriptWriter } from "./typescript"
 import { FrozenApi } from "./conventions"
 import { ExitStatus, NodeEncodings } from "#std/system"
-import { CommandMessages, ScenarioMessages } from "./messages"
+import { CommandMessages, CompilerMessages, ScenarioMessages } from "./messages"
+import { ShippingRecords } from "./shipping"
+import { SealSamples } from "#signatures/scenarios"
 import { Lists, Dates } from "#documents/language"
 import { Counts, Texts } from "#std/algebra"
 import { TrameCommands, Layout } from "./conventions"
@@ -69,6 +71,68 @@ export const ReadApart = scenario({
     })
     check(messages.readApartLeadsInside(given.specifier), before !== undefined && inside !== before)
     check(messages.readApartGivesBack(given.specifier), loader.resolve(given.specifier, root) === before)
+  },
+})
+
+/**
+ * Seals and days of the compilations kept apart
+ * examples/staged, where Ada declares her key by an amendment from the fifteenth of November (since g179); a day
+ * before it, and a day after the record libs/signatures' samples sealed with that key, on the tenth of December.
+ */
+export const KeptApart = decision<{ project: string; before: string; after: string }>({
+  owner: "trame",
+  value: { project: "../staged", before: "2026-11-01", after: "2026-12-15" },
+})
+
+/**
+ * A seal by a key an amendment declares
+ * In examples/staged, a record Ada signed with the key an amendment of her actor declares (libs/signatures' sample, its
+ * signature made once): compiled after the amendment's day, the seal holds and the record counts. Until g179 a seal was
+ * checked against the keys as the actors declared them before any amendment, and the record was read as changed.
+ */
+export const SealByAnAmendedKey = scenario({
+  owner: "trame",
+  verifies: [Compiler],
+  env: Test,
+  deps: {
+    compiler: Compiler, currentProcess: Process, paths: Paths, writing: FileWriting, layout: Layout, records: ShippingRecords, days: KeptApart,
+    seals: SealSamples, compilerMessages: CompilerMessages, texts: Texts, messages: ScenarioMessages,
+  },
+  body: ({ compiler, currentProcess, paths, writing, layout, records, days, seals, compilerMessages, texts, messages }) => async (check) => {
+    const root = paths.resolve(currentProcess.cwd(), days.project)
+    const signer = String(seals.record.by)
+    const file = paths.join(root, layout.evidence, records.evidence + layout.evidenceExtension)
+    writing.mkdirSync(paths.dirname(file), { recursive: true })
+    writing.writeFileSync(file, JSON.stringify([{ ...seals.record, seal: seals.signature }]))
+    const compiled = await compiler.compileAt(await compiler.load(root), days.after)
+    const refusal = compilerMessages.sealBroken(String(seals.record.source ?? texts.empty), String(seals.record.at), signer)
+    check(messages.sealByAnAmendedKey(signer), !compiled.diags.some((x) => x.code === HoleCode.sealBroken && x.what === refusal))
+  },
+})
+
+/**
+ * A compilation given back
+ * examples/staged compiled after Ada's key was declared, then the same nodes compiled again at a day before it, as a
+ * scenario compiles another project in the process of a build: they hold what the other compilation left, until what
+ * the first left is given back (since g179). Until then a build from nothing (a runner's) read a library's nodes as the
+ * last project its scenarios compiled at their day left them: Claude's login on GitHub, dated, was gone from Trame's.
+ */
+export const CompilationGivenBack = scenario({
+  owner: "trame",
+  verifies: [Compiler],
+  env: Test,
+  deps: { compiler: Compiler, currentProcess: Process, paths: Paths, days: KeptApart, seals: SealSamples, messages: ScenarioMessages },
+  body: ({ compiler, currentProcess, paths, days, seals, messages }) => async (check) => {
+    const root = paths.resolve(currentProcess.cwd(), days.project)
+    const signer = String(seals.record.by)
+    const later = await compiler.compileAt(await compiler.load(root), days.after)
+    const keysOf = () => String(later.graph.all(KindName.actor).nodes().find((v) => v.field(ActorField.handle) === signer)?.field(ActorField.keys))
+    const declared = keysOf()
+    const back = compiler.keep(later.nodes)
+    await compiler.compileAt(await compiler.load(root), days.before)
+    const meanwhile = keysOf()
+    back()
+    check(messages.compilationGivenBack(signer), declared.includes(seals.key) && meanwhile !== declared && keysOf() === declared)
   },
 })
 

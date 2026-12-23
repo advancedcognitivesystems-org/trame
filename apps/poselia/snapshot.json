@@ -3838,10 +3838,10 @@
       "fields": {
         "owner": "ghalaax",
         "packageName": "trame",
-        "version": "178",
+        "version": "179",
         "joins": "language",
         "from": "path",
-        "at": "../../generations/g178"
+        "at": "../../generations/g179"
       }
     },
     {
@@ -3864,10 +3864,10 @@
       "fields": {
         "owner": "ghalaax",
         "packageName": "team",
-        "version": "0.4.4",
+        "version": "0.4.5",
         "joins": "library",
         "from": "path",
-        "at": "../../libs/team/releases/0.4.4"
+        "at": "../../libs/team/releases/0.4.5"
       }
     },
     {

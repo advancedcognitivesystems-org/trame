@@ -34,10 +34,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "trame",
-        "version": "178",
+        "version": "179",
         "joins": "language",
         "from": "path",
-        "at": "../../generations/g178"
+        "at": "../../generations/g179"
       }
     },
     {
@@ -50,7 +50,10 @@
         "sort": "agent",
         "identities": {
           "github": "advancedcognitivesystems-ai"
-        }
+        },
+        "keys": [
+          "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPtIhfXmTr4KEQedTUlsv8Lg1LmBpi/PnKcOjicDL6aS"
+        ]
       }
     },
     {
@@ -205,6 +208,19 @@
       }
     },
     {
+      "id": "releases.R0_4_5",
+      "kind": "release",
+      "title": "Version 0.4.5",
+      "fields": {
+        "owner": "trame",
+        "version": "0.4.5",
+        "date": "2026-12-23",
+        "what": "Claude's signing key",
+        "fingerprint": "47a929f426733b25",
+        "language": "shared"
+      }
+    },
+    {
       "id": "sdlc.MergedByPeopleWhenTheyDecided",
       "kind": "adr",
       "title": "What people decided is merged by a person",
@@ -223,7 +239,7 @@
       "id": "sdlc.NextVersion",
       "kind": "shipment",
       "title": "The next version",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "target": "version"
@@ -325,7 +341,7 @@
       "id": "sdlc.TheLibrary",
       "kind": "artifact",
       "title": "The people of the repository",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "path": "src",
@@ -513,6 +529,11 @@
     },
     {
       "from": "releases.R0_4_4",
+      "to": "product.DeclaredOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_4_5",
       "to": "product.DeclaredOnce",
       "kind": "serves"
     },
