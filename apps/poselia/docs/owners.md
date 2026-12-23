@@ -8,7 +8,7 @@
 | People who try it on a phone | 0 | 0 | 1 | 0 |
 | Who publishes Poselia | 0 | 0 | 1 | 0 |
 | claude | 0 | 0 | 0 | 3 |
-| ghalaax | 0 | 0 | 23 | 281 |
+| ghalaax | 0 | 0 | 25 | 281 |
 | trame | 0 | 0 | 1 | 2 |
 
 <a id="A teacher who practises"></a>
@@ -81,6 +81,7 @@ Nothing to decide or watch.
 |---|---|---|---|---|---|
 | warning | `coverage-awaited` | 37 nodes of code a scenario or a rule's cases check, with branches they must run each way, and no measure of what they run that speaks of the code as it is: trame coverage measures it | evidence | ghalaax |  |
 | warning | `adoption-awaited` | Adopts An entity is described once: its owner has not adopted it yet (trame evidence principles.KeptOnThePhone adopted --by ghalaax) | [What the app keeps stays on the device](principles.md#KeptOnThePhone) | ghalaax |  |
+| warning | `shipment-awaits` | To ship: The public environment, read is unknown | [The public environment, set](sdlc.md#EnvironmentSet) | ghalaax |  |
 | warning | `shipment-awaits` | To ship: Poselia is unknown | [Into the main branch](sdlc.md#IntoMain) | ghalaax |  |
 | warning | `check-stale` | Checked on another build of its artefacts, by another version of its program or another engine: to check again | [The machine has what Poselia needs](sdlc.md#MachineAsked) | ghalaax |  |
 | warning | `shipment-awaits` | To ship: Poselia's page is unknown | [On the repository's site](sdlc.md#OnTheSite) | ghalaax |  |
@@ -90,6 +91,7 @@ Nothing to decide or watch.
 | warning | `shipment-awaits` | To ship: Poselia's page is unknown | [A preview](sdlc.md#Preview) | ghalaax |  |
 | warning | `shipment-awaits` | To ship: The machine has what Poselia needs is unknown | [A preview](sdlc.md#Preview) | ghalaax |  |
 | warning | `shipment-awaits` | To ship: The page opens is unknown | [A preview](sdlc.md#Preview) | ghalaax |  |
+| warning | `check-stale` | Checked on another build of its artefacts, by another version of its program or another engine: to check again | [The public environment, read](sdlc.md#PublicEnvironmentRead) | ghalaax |  |
 | warning | `shipment-awaits` | To ship: Poselia's page is unknown | [A public version](sdlc.md#PublicVersion) | ghalaax |  |
 | warning | `shipment-awaits` | To ship: The machine has what Poselia needs is unknown | [A public version](sdlc.md#PublicVersion) | ghalaax |  |
 | warning | `shipment-awaits` | To ship: Approved for the public is unknown | [A public version](sdlc.md#PublicVersion) | ghalaax |  |
@@ -293,7 +295,7 @@ Nothing to decide or watch.
 | [The environment, as decided](sdlc.md#EnvironmentDecided) | Function | **held** |
 | [What the scenarios of the public environment check at the edges](sdlc.md#EnvironmentEdgeChecks) | Message catalog |  |
 | [What GitHub does at the edges, in the scenarios](sdlc.md#EnvironmentEdges) | Decision |  |
-| [The public environment, set](sdlc.md#EnvironmentSet) | Shipment | **held** |
+| [The public environment, set](sdlc.md#EnvironmentSet) | Shipment | **unknown** |
 | [What the environment's programs say](sdlc.md#EnvironmentWords) | Message catalog |  |
 | [Into the main branch](sdlc.md#IntoMain) | Shipment | **unknown** |
 | [What the device keeps, migrated](sdlc.md#KeptMigrates) | Obligation |  |
@@ -330,7 +332,7 @@ Nothing to decide or watch.
 | [The product holds](sdlc.md#ProductServed) | Obligation |  |
 | [The page is checked by programs](sdlc.md#ProgramChecks) | Obligation |  |
 | [Where the public version is shipped from on GitHub](sdlc.md#PublicEnvironment) | Decision |  |
-| [The public environment, read](sdlc.md#PublicEnvironmentRead) | Check | **held** |
+| [The public environment, read](sdlc.md#PublicEnvironmentRead) | Check | **unknown** |
 | [The way of a public version](sdlc.md#PublicMode) | Policy |  |
 | [A public version](sdlc.md#PublicVersion) | Shipment | **unknown** |
 | [What people decided, published](sdlc.md#PublishedBeforeMerging) | Obligation |  |

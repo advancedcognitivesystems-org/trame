@@ -117,7 +117,7 @@ The workflow that checks a pull request on GitHub, written from the pipeline of 
 - Path: `../../.github/workflows/team-pull-request.yml`
 - Media type: `application/yaml`
 
-Built 19 December 2026 by claude, fingerprint `d142859678e5c286690b96d6c0b2de8a2156f542ea7c8164723c56820923e0b3`.
+Built 23 December 2026 by claude, fingerprint `d142859678e5c286690b96d6c0b2de8a2156f542ea7c8164723c56820923e0b3`.
 
 Shipped by [The files that run it elsewhere](#RunnersWritten) 20 November 2026, fingerprint `6e7795b1661adf0ca4bf161152ee19b755131a630f3523d815ae7ebe6604f742`.
 
@@ -165,6 +165,8 @@ Shipped by [The files that run it elsewhere](#RunnersWritten) 16 December 2026, 
 
 Shipped by [The files that run it elsewhere](#RunnersWritten) 19 December 2026, fingerprint `d142859678e5c286690b96d6c0b2de8a2156f542ea7c8164723c56820923e0b3`.
 
+Shipped by [The files that run it elsewhere](#RunnersWritten) 23 December 2026, fingerprint `d142859678e5c286690b96d6c0b2de8a2156f542ea7c8164723c56820923e0b3`.
+
 - Owner: trame
 - Produced by: [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow)
 - Runs elsewhere: [The next version](#NextVersion)
@@ -182,7 +184,7 @@ The library as its people write it: what a version freezes, and what projects im
 - Path: `src`
 - Leaves out the modules: `packages`, `releases`, `sdlc`, `taken`
 
-Built 23 December 2026 by claude, fingerprint `f4170ab569131b63befce53cd1aa9da803cbbaa5d832b09ab1f3cb025e1cd771`.
+Built 23 December 2026 by claude, fingerprint `39391632c207ea43af59743b0ca7400968d378843569ed481f6c27747522f5d0`.
 
 Shipped by [The next version](#NextVersion) 20 November 2026, fingerprint `3136b3d5896cf222189defc9f49e7d37159b58081d7166cfb711e7bf5806a1c8`.
 
@@ -193,6 +195,10 @@ Shipped by [The next version](#NextVersion) 16 December 2026, fingerprint `d2627
 Shipped by [The next version](#NextVersion) 16 December 2026, fingerprint `cf50a96e15b3320d78a560634be138a237f8447860e1129a7c8e9e2d41a68931`.
 
 Shipped by [The next version](#NextVersion) 23 December 2026, fingerprint `f4170ab569131b63befce53cd1aa9da803cbbaa5d832b09ab1f3cb025e1cd771`.
+
+Shipped by [The next version](#NextVersion) 23 December 2026, fingerprint `5f4337f8a8b0d7f006083ceef8e2b3234e106ccc45e468687a6ea71b76e84653`.
+
+Shipped by [The next version](#NextVersion) 23 December 2026, fingerprint `39391632c207ea43af59743b0ca7400968d378843569ed481f6c27747522f5d0`.
 
 - Owner: trame
 - A version of the project: true
@@ -215,7 +221,7 @@ A version of the people of the repository, for the projects that import it: ship
 |---|---|---|
 | [The people of the repository](#TheLibrary) | **held** | shipped |
 
-Shipped 23 December 2026 by claude; its dossier: `evidence/shipments/NextVersion-2026-12-23-6db5eec0.json`.
+Shipped 23 December 2026 by claude; its dossier: `evidence/shipments/NextVersion-2026-12-23-4c4b5c71.json`.
 
 - Owner: trame
 - Ships: [The people of the repository](#TheLibrary)
@@ -236,7 +242,7 @@ The workflow that checks each pull request, written by trame ship from the graph
 |---|---|---|
 | [The pull requests' workflow](#PullRequestWorkflow) | **held** | shipped |
 
-Shipped 19 December 2026 by claude; its dossier: `evidence/shipments/RunnersWritten-2026-12-19-feefd275.json`.
+Shipped 23 December 2026 by claude; its dossier: `evidence/shipments/RunnersWritten-2026-12-23-491991ec.json`.
 
 - Owner: trame
 - Ships: [The pull requests' workflow](#PullRequestWorkflow)

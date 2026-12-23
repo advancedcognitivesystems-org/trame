@@ -4,28 +4,58 @@
 
 > **Nothing to report**
 
+## Amendment
+
+<a id="KarimOnGitHub"></a>
+
+### Karim on GitHub
+
+`KarimOnGitHub` · `src/people.ts:20` · published
+
+Karim's login on GitHub, by which a workflow names the person who started it: what is given for that login is his.
+
+**In force**
+
+| What changes | Before | After |
+|---|---|---|
+| `identities.github` | none | karim-on-github |
+
+<details><summary>The amendment, in the code</summary>
+
+```typescript
+{ identities: { github: "karim-on-github" } }
+```
+
+</details>
+
+- Decided by: karim
+- Reason: a workflow names the person who started it by their login on GitHub
+- Amends: [Karim](#Karim)
+
 ## Actors
 
 <a id="Karim"></a>
 
 ### Karim
 
-`Karim` · `src/people.ts:13` · published
+`Karim` · `src/people.ts:14` · published
 
 Who owns the service: its product, its architecture, its shipments.
 
 - Handle: `karim`
 - What it is: a person
+- Identities github: `karim-on-github`
 
 - Owner: karim
 - Serves: [Cancel without stress](cancellation.md#CancelWithoutStress)
+- Amended by: [Karim on GitHub](#KarimOnGitHub)
 - Member of: [The service's team](#ServiceTeam)
 
 <a id="Lea"></a>
 
 ### Léa
 
-`Lea` · `src/people.ts:19` · published
+`Lea` · `src/people.ts:26` · published
 
 Who answers for the drivers: support, what they read, the free cancellation period.
 
@@ -40,7 +70,7 @@ Who answers for the drivers: support, what they read, the free cancellation peri
 
 ### The service's team
 
-`ServiceTeam` · `src/people.ts:25` · published
+`ServiceTeam` · `src/people.ts:32` · published
 
 Karim and Léa, who ship the service together.
 

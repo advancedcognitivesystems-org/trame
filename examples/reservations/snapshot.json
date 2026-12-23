@@ -1563,7 +1563,10 @@
       "fields": {
         "owner": "karim",
         "handle": "karim",
-        "sort": "person"
+        "sort": "person",
+        "identities": {
+          "github": "karim-on-github"
+        }
       }
     },
     {

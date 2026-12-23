@@ -947,6 +947,7 @@ Actor · `Karim`
 - Owner: karim
 - Handle: karim
 - What it is: person
+- Identities: github, karim-on-github
 - Serves: Cancel without stress
 
 ### Léa

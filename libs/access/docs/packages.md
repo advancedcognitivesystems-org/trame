@@ -78,13 +78,13 @@ The families of obligations the project's versions are judged by, its rules and 
 The language the library is written in, at the generation the repository runs, by its path: g153, whose programs ask a component's admission before the body of an entry point whose audience carries an identity.
 
 - Name: `trame`
-- Version: `177`
+- Version: `178`
 - Installed: Not installed in the project: its lockfile lists no trame
 - Vulnerabilities: No report yet: trame audit asks the registry
 - Latest version: No report yet: trame audit asks the registry
 - What it may do: not said: an implementation that imports it cannot promise anything
 - How it joins the graph: `language`
-- Its path: `../../generations/g177`
+- Its path: `../../generations/g178`
 
 - Owner: trame
 - Serves: [Callers known](product.md#CallersKnown)
@@ -98,14 +98,14 @@ The language the library is written in, at the generation the repository runs, b
 Who works on Trame's repository, declared once as actors (C4): every owner of this project names one of them.
 
 - Name: `team`
-- Version: `0.4.1`
+- Version: `0.4.3`
 - Installed: Not installed in the project: its lockfile lists no team
 - Vulnerabilities: No report yet: trame audit asks the registry
 - Latest version: No report yet: trame audit asks the registry
 - What it may do: not said: an implementation that imports it cannot promise anything
 - How it joins the graph: `library`
 - Where it comes from: `path`
-- Its path: `../team/releases/0.4.1`
+- Its path: `../team/releases/0.4.3`
 
 - Owner: trame
 - Serves: [Callers known](product.md#CallersKnown)

@@ -36,7 +36,7 @@
     "#npm/*": "./libs/npm/releases/0.4.1/src/*.ts",
     "#signatures/*": "./libs/signatures/releases/0.3.0/src/*.ts",
     "#std/*": "./std/releases/0.53.0/src/*.ts",
-    "#team/*": "./libs/team/releases/0.4.1/src/*.ts",
+    "#team/*": "./libs/team/releases/0.4.3/src/*.ts",
     "#trame/internal": "./trame/internal.ts",
     "#trame/kernel": "./trame/kernel.ts",
     "#trame/kinds/*": "./kinds/*.ts"

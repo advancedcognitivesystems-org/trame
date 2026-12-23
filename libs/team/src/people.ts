@@ -28,6 +28,15 @@ export const GhalaaxSigningKey = amend(Ghalaax, { keys: ["ssh-ed25519 AAAAC3NzaC
 export const Claude = actor({ owner: "ghalaax", handle: "claude", sort: ActorSort.agent, serves: [DeclaredOnce] })
 
 /**
+ * Claude on GitHub
+ * Claude's own account on GitHub since 21 December, advancedcognitivesystems-ai, which ghalaax gave it: Claude opens
+ * and merges pull requests with it, and what a workflow runs for that login is Claude's. The amendment has no date, as
+ * NamesUnderAcsai: a project the engine compiles at the scenarios' day in the same process reads the same actors, and a
+ * date after that day would leave the login out of the graph that a shipment reads.
+ */
+export const ClaudeOnGitHub = amend(Claude, { identities: { github: "advancedcognitivesystems-ai" } }, { owner: "claude", why: "Claude works on GitHub with its own account since 21 December" })
+
+/**
  * The runner of GitHub Actions
  * The machine GitHub starts for a workflow of the repository: it ships what the workflow runs, for whoever started it.
  */

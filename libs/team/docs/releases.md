@@ -85,3 +85,35 @@ ghalaax declares the key he signs with
 
 - Released by: trame
 - Serves: [Who acts is declared once](product.md#DeclaredOnce)
+
+<a id="R0_4_2"></a>
+
+### Version 0.4.2
+
+`R0_4_2` · `src/releases.ts:77`
+
+Claude's own login on GitHub
+
+- Version: `0.4.2`
+- Released on: 23 December 2026
+- Fingerprint: `418b4c9063ffae0f`
+- Language: the repository's, shared
+
+- Released by: trame
+- Serves: [Who acts is declared once](product.md#DeclaredOnce)
+
+<a id="R0_4_3"></a>
+
+### Version 0.4.3
+
+`R0_4_3` · `src/releases.ts:90`
+
+Claude's login at every date
+
+- Version: `0.4.3`
+- Released on: 23 December 2026
+- Fingerprint: `06088bd9dd7e93b4`
+- Language: the repository's, shared
+
+- Released by: trame
+- Serves: [Who acts is declared once](product.md#DeclaredOnce)

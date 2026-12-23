@@ -927,10 +927,10 @@ Package · `Language`
 
 - Owner: ghalaax
 - Name: trame
-- Version: 177
+- Version: 178
 - How it joins the graph: language
 - Where it comes from: path
-- Its path: ../../generations/g177
+- Its path: ../../generations/g178
 - Serves: Practise yoga on one's own, guided
 
 ### The questions of the machine
@@ -951,10 +951,10 @@ Package · `People`
 
 - Owner: ghalaax
 - Name: team
-- Version: 0.4.1
+- Version: 0.4.3
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: ../../libs/team/releases/0.4.1
+- Its path: ../../libs/team/releases/0.4.3
 - Serves: Practise yoga on one's own, guided
 
 ### The standard library
@@ -1881,7 +1881,7 @@ Check · `PageOpens` · **unknown**
 
 ### The public environment, read
 
-Check · `PublicEnvironmentRead` · **held**
+Check · `PublicEnvironmentRead` · **unknown**
 
 - Owner: ghalaax
 - Run by: Read the public environment
@@ -1896,7 +1896,7 @@ Review · `ContentReviewed` · **unknown**
 
 ### The public environment, set
 
-Shipment · `EnvironmentSet` · **held**
+Shipment · `EnvironmentSet` · **unknown**
 
 - Owner: ghalaax
 - Target: github

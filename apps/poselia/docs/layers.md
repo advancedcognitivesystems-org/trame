@@ -221,7 +221,7 @@ flowchart TB
     n185["The environment, as decided<br/><small>Function</small>"]:::held
     n186["What the scenarios of the public environment check at the edges<br/><small>Message catalog</small>"]:::neutral
     n187["What GitHub does at the edges, in the scenarios<br/><small>Decision</small>"]:::neutral
-    n188["The public environment, set<br/><small>Shipment</small>"]:::held
+    n188["The public environment, set<br/><small>Shipment</small>"]:::unknown
     n189["What the environment's programs say<br/><small>Message catalog</small>"]:::neutral
     n190["Into the main branch<br/><small>Shipment</small>"]:::unknown
     n191["What the device keeps, migrated<br/><small>Obligation</small>"]:::neutral
@@ -260,7 +260,7 @@ flowchart TB
     n224["The product holds<br/><small>Obligation</small>"]:::neutral
     n225["The page is checked by programs<br/><small>Obligation</small>"]:::neutral
     n226["Where the public version is shipped from on GitHub<br/><small>Decision</small>"]:::neutral
-    n227["The public environment, read<br/><small>Check</small>"]:::held
+    n227["The public environment, read<br/><small>Check</small>"]:::unknown
     n228["The way of a public version<br/><small>Policy</small>"]:::neutral
     n229["A public version<br/><small>Shipment</small>"]:::unknown
     n230["What people decided, published<br/><small>Obligation</small>"]:::neutral

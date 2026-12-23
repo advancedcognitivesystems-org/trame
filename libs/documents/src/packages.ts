@@ -10,7 +10,7 @@ import { RenderedOnce } from "./product"
  * The language the library is written in, at the generation the repository runs, by its path: the one whose views give
  * the documents the library renders.
  */
-export const Language = pkg({ owner: "trame", packageName: "trame", version: "177", joins: "language", at: "../../generations/g177", serves: [RenderedOnce] })
+export const Language = pkg({ owner: "trame", packageName: "trame", version: "178", joins: "language", at: "../../generations/g178", serves: [RenderedOnce] })
 
 /**
  * std
@@ -33,7 +33,7 @@ export const ContinuousIntegration = pkg({
  * Who works on Trame's repository, declared once as actors (C4): every owner of this project names one of them.
  */
 export const People = pkg({
-  owner: "trame", packageName: "team", version: "0.4.1", joins: "library", from: "path", at: "../team/releases/0.4.1",
+  owner: "trame", packageName: "team", version: "0.4.3", joins: "library", from: "path", at: "../team/releases/0.4.3",
   serves: [RenderedOnce],
 })
 

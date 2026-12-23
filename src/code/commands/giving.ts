@@ -14,11 +14,14 @@ import type { CommandMessages } from "../../messages"
 import type { TrameCommands } from "../../conventions"
 import type { Counts, Sequences, ValueTypes } from "#std/algebra"
 import type { Ctx } from "./preparation"
+import type { Api as ActorNamedApi } from "./actor-named"
 import type { Api as SdlcApi, Entry } from "./sdlc-evidence"
 
 export interface Deps {
   line: ProvidedBy<typeof TrameCommands>
   sdlc: SdlcApi
+  /** The actor a name speaks for: a login on GitHub stands for the actor that declares it (since g178). */
+  actors: ActorNamedApi
   sequences: ProvidedBy<typeof Sequences>
   counts: ProvidedBy<typeof Counts>
   values: ProvidedBy<typeof ValueTypes>
@@ -53,15 +56,19 @@ const body = (deps: Deps) => {
       throw new Refused(lines)
     }
     try {
-      const { verdict, by } = asked
+      const { verdict } = asked
       if (verdict !== line.passed && verdict !== line.failed && verdict !== line.adopted) refuse([messages.evidenceUsage(line.passed, line.failed, line.adopted)])
       const target = comp.all().nodes().find((v) => v.id === asked.node || v.ref === asked.node)
       if (!target) return refuse([messages.noNodeNamed(asked.node)])
       const out = (g: Compilation, v: View, edge: string) => g.from(v).out(edge).nodes()
+      // Who gives it, and for whom, as the graph knows them, its libraries' actors with its own: an actor's handle, or its
+      // login elsewhere (since g178).
+      const by = deps.actors.handleOf(c.graph, asked.by)
+      const forWhom = asked.for === undefined ? undefined : deps.actors.handleOf(c.graph, asked.for)
       // For someone (--for, C4): the evidence is theirs, the agent who gives it named with it, under a delegation of the role.
-      const principal = asked.for ?? by
+      const principal = forWhom ?? by
       const given = {
-        at: asked.today, value: verdict === line.failed ? zero : one, by: principal, ...(asked.for === undefined ? {} : { through: [by] }),
+        at: asked.today, value: verdict === line.failed ? zero : one, by: principal, ...(forWhom === undefined ? {} : { through: [by] }),
         ...(asked.note === undefined ? {} : { note: asked.note }), ...(asked.url === undefined ? {} : { url: asked.url }),
       }
       const lastBuilt = (a: View) => last(a.evidence.filter((e) => e.source === EvidenceSource.built))?.fingerprint
@@ -76,7 +83,7 @@ const body = (deps: Deps) => {
         const people = role.field(RoleField.people)
         const listed = Array.isArray(people) ? people.filter(values.isText) : []
         if (!listed.includes(principal)) refuse([messages.notOfTheRole(principal, role.title, listed)])
-        if (asked.for !== undefined) {
+        if (forWhom !== undefined) {
           const declared = role.field(RoleField.delegations)
           const delegations = (Array.isArray(declared) ? declared : []) as Delegation[]
           const mine = delegations.filter((d) => d.agent === by && d.for === principal)
@@ -113,7 +120,7 @@ const body = (deps: Deps) => {
       // An adoption (since g141): the owner takes a library's decisions as they say now.
       if (verdict === line.adopted) {
         if (target.kind !== KindName.adr || !out(comp, target, AdrEdge.adopts).length) refuse([messages.adoptsNothing(target.title)])
-        if (asked.for !== undefined || !owns(target)) refuse([messages.notTheOwner(principal, target.title, target.owner)])
+        if (forWhom !== undefined || !owns(target)) refuse([messages.notTheOwner(principal, target.title, target.owner)])
         const fingerprint = target.result<{ adopted?: string }>()?.adopted
         return { entries: [{ node: target.ref, source: EvidenceSource.adopted, fingerprint, ...given }] }
       }

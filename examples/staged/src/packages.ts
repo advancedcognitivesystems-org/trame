@@ -27,7 +27,7 @@ export const ContinuousIntegration = pkg({ owner: "trame", packageName: "ci", ve
  * The people of the repository
  * Who owns the project's nodes and holds its roles, declared once as actors (C4).
  */
-export const People = pkg({ owner: "trame", packageName: "team", version: "0.4.1", joins: "library", at: "../../libs/team/releases/0.4.1", serves: [PageInStages] })
+export const People = pkg({ owner: "trame", packageName: "team", version: "0.4.3", joins: "library", at: "../../libs/team/releases/0.4.3", serves: [PageInStages] })
 
 /**
  * The questions of the machine

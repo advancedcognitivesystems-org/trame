@@ -19,6 +19,15 @@
       "keys": "6a09e667",
       "members": "6a09e667"
     },
+    "people.ClaudeOnGitHub": {
+      "statement": "0f85175b",
+      "owner": "0d9f0cbd",
+      "why": "1971ad4e",
+      "from": "6a09e667",
+      "until": "6a09e667",
+      "patch": "9c40efcd",
+      "amends": "f099f140"
+    },
     "people.Ghalaax": {
       "statement": "2c022643",
       "handle": "8af7c0dd",

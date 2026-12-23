@@ -34,10 +34,10 @@ Package · `Language`
 
 - Owner: trame
 - Name: trame
-- Version: 177
+- Version: 178
 - How it joins the graph: language
 - Where it comes from: path
-- Its path: ../../generations/g177
+- Its path: ../../generations/g178
 - Serves: Who acts is declared once
 
 ## Team · People
@@ -49,6 +49,7 @@ Actor · `Claude`
 - Owner: ghalaax
 - Handle: claude
 - What it is: agent
+- Identities: github, advancedcognitivesystems-ai
 - Serves: Who acts is declared once
 
 ### ghalaax
@@ -149,6 +150,30 @@ Release · `R0_4_1`
 - Released on: 2026-12-23
 - What changes: ghalaax declares the key he signs with
 - Fingerprint: 8232d822903048c8
+- Language: shared
+- Serves: Who acts is declared once
+
+### Version 0.4.2
+
+Release · `R0_4_2`
+
+- Released by: trame
+- Version: 0.4.2
+- Released on: 2026-12-23
+- What changes: Claude's own login on GitHub
+- Fingerprint: 418b4c9063ffae0f
+- Language: shared
+- Serves: Who acts is declared once
+
+### Version 0.4.3
+
+Release · `R0_4_3`
+
+- Released by: trame
+- Version: 0.4.3
+- Released on: 2026-12-23
+- What changes: Claude's login at every date
+- Fingerprint: 06088bd9dd7e93b4
 - Language: shared
 - Serves: Who acts is declared once
 

@@ -2013,19 +2013,47 @@
       "id": "people.Karim",
       "kind": "actor",
       "title": "Karim",
-      "source": "src/people.ts:13",
+      "source": "src/people.ts:14",
       "fields": {
         "owner": "karim",
         "handle": "karim",
-        "sort": "person"
+        "sort": "person",
+        "identities": {
+          "github": "karim-on-github"
+        }
       },
+      "amendedBy": [
+        {
+          "by": "people.KarimOnGitHub",
+          "paths": [
+            "identities.github"
+          ]
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "id": "people.KarimOnGitHub",
+      "kind": "amendment",
+      "title": "Karim on GitHub",
+      "source": "src/people.ts:20",
+      "fields": {
+        "owner": "karim",
+        "why": "a workflow names the person who started it by their login on GitHub",
+        "patch": {
+          "identities": {
+            "github": "karim-on-github"
+          }
+        }
+      },
+      "active": true,
       "diagnostics": []
     },
     {
       "id": "people.Lea",
       "kind": "actor",
       "title": "Léa",
-      "source": "src/people.ts:19",
+      "source": "src/people.ts:26",
       "fields": {
         "owner": "lea",
         "handle": "lea",
@@ -2037,7 +2065,7 @@
       "id": "people.ServiceTeam",
       "kind": "actor",
       "title": "The service's team",
-      "source": "src/people.ts:25",
+      "source": "src/people.ts:32",
       "fields": {
         "owner": "karim",
         "handle": "reservations",
@@ -3180,6 +3208,7 @@
           "messages.RuleMessages",
           "messages.ScenarioChecks",
           "people.Karim",
+          "people.KarimOnGitHub",
           "people.Lea",
           "people.ServiceTeam",
           "principles.AdministeredThroughItsApi",
@@ -4550,7 +4579,7 @@
       },
       "result": {
         "path": "src",
-        "code": "aef22068"
+        "code": "0dfd50d8"
       },
       "diagnostics": [
         "warning: Not built yet: trame ship builds it"
@@ -6003,6 +6032,11 @@
       "from": "people.Karim",
       "to": "cancellation.CancelWithoutStress",
       "kind": "serves"
+    },
+    {
+      "from": "people.KarimOnGitHub",
+      "to": "people.Karim",
+      "kind": "amends"
     },
     {
       "from": "people.Lea",

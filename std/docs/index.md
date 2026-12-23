@@ -42,7 +42,7 @@ The libraries the project imports: their nodes take part in the graph, their doc
 | [documents 0.9.0](../.trame/documents/docs/index.md) | Documents · Appearance, Documents · The page in a browser, Documents · Compositions, Documents · HTML, Documents · Language, Documents · Markdown, Documents · Documents in the page, Documents · Mermaid, Documents · The page, Documents · Product, Documents · Rendering, Documents · Samples, Documents · Scenarios, Documents · Terminal text | 207 | 3 points to watch |
 | [judgment 0.8.0](../.trame/judgment/docs/index.md) | Judgment · Effects, Judgment · Hardening, Judgment · Obligations, Judgment · Product, Judgment · Rules, Judgment · Scenarios | 59 | 1 point to watch |
 | [npm 0.4.1](../.trame/npm/docs/index.md) | npm · Product, npm · Publication, npm · The registry, npm · Scenarios, npm · Words | 52 | Nothing to report |
-| [team 0.4.1](../.trame/team/docs/index.md) | Team · On npm, Team · People, Team · Product | 8 | 1 point to watch |
+| [team 0.4.3](../.trame/team/docs/index.md) | Team · On npm, Team · People, Team · Product | 9 | 2 points to watch |
 
 ## Open issues
 

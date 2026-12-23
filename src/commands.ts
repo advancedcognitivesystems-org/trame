@@ -244,6 +244,19 @@ export const Deliver = entryPoint({
 })
 
 /**
+ * The actor a name speaks for
+ * Who acts, or whom for, as a command's line names them (--by, --for): an actor by its handle, or by one of its
+ * identities elsewhere when one actor alone declares it, such as the login on GitHub a workflow gives for the person who
+ * started it (since g178). A name no actor answers to is kept as it is, and the role that signs refuses it by that name.
+ */
+export const ActorNamed = fn({
+  owner: "trame",
+  serves: [ShipOnlyWhatHolds],
+  deps: { counts: Counts, values: ValueTypes },
+  body: code.file<typeof import("./code/commands/actor-named").default>("./code/commands/actor-named.ts"),
+})
+
+/**
  * Evidence given
  * What a person gives, attributed to them, on what is there now: a check made by hand (for the artefacts as last built),
  * a review (each row of a dataset in each language, or a node as it is written), where an artefact was deployed, an
@@ -254,7 +267,7 @@ export const Deliver = entryPoint({
 export const EvidenceGiving = fn({
   owner: "trame",
   serves: [ShipOnlyWhatHolds],
-  deps: { line: TrameCommands, sdlc: SdlcEvidence, sequences: Sequences, counts: Counts, values: ValueTypes, messages: CommandMessages },
+  deps: { line: TrameCommands, sdlc: SdlcEvidence, actors: ActorNamed, sequences: Sequences, counts: Counts, values: ValueTypes, messages: CommandMessages },
   body: code.file<typeof import("./code/commands/giving").default>("./code/commands/giving.ts"),
 })
 
@@ -540,7 +553,7 @@ export const Ship = entryPoint({
   trigger: command(commandNames.ship),
   deps: {
     exitStatus: ExitStatus, line: TrameCommands, preparation: Preparation, deliver: Deliver, assembly: Assembly, assembler: Assembler, sdlc: SdlcEvidence, sealing: EvidenceSealing,
-    runPlan: ShipmentRunPlan,
+    runPlan: ShipmentRunPlan, actors: ActorNamed,
     holds: ShipOnlyWhatHolds, bundler: Bundler, led: NamesLed, programBundle: ProgramBundle,
     currentProcess: Process, projectCommands: ProjectCommands, events: NodeEvents, reading: FileReading, writing: FileWriting, paths: Paths, encodings: NodeEncodings, terminal: Terminal,
     sequences: Sequences, counts: Counts, values: ValueTypes, engines: EngineFingerprint, messages: CommandMessages, page: ProjectPage,

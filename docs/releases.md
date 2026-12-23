@@ -1833,6 +1833,27 @@ Releases [Trame on the command line](architecture.md#TrameCli), assembled by [Ge
 - Released by: trame
 - Releases: [Trame on the command line](architecture.md#TrameCli)
 - Assembled by: [Generation 176](#G176)
+- Assembled: [Generation 178](#G178)
+
+<a id="G178"></a>
+
+### Generation 178
+
+`G178` · `src/releases.ts:2655`
+
+a name on the line (--by, --for) is an actor's handle or one of its identities elsewhere, such as the login on GitHub a workflow gives, read from the whole graph (ActorNamed)
+
+Releases [Trame on the command line](architecture.md#TrameCli), assembled by [Generation 177](#G177).
+
+- Version: `g178`
+- Released on: 23 December 2026
+- Fingerprint: `f00bfcbedf576474`
+- Language: the repository's, shared
+- Language archived: `65b7699c17b5b8d9`
+
+- Released by: trame
+- Releases: [Trame on the command line](architecture.md#TrameCli)
+- Assembled by: [Generation 177](#G177)
 
 <a id="G18"></a>
 

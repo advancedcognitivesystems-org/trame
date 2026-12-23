@@ -1054,7 +1054,7 @@
       "id": "command-scenarios.AdvanceInMemory",
       "kind": "scenario",
       "title": "An advance, in memory",
-      "source": "src/command-scenarios.ts:1512",
+      "source": "src/command-scenarios.ts:1518",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1091,7 +1091,7 @@
           "status": "passed"
         },
         {
-          "name": "The candidate is accepted (  ✓ trame runs g178 |   ✓ reservations runs g178 | Advance succeeded.)",
+          "name": "The candidate is accepted (  ✓ trame runs g179 |   ✓ reservations runs g179 | Advance succeeded.)",
           "status": "passed"
         },
         {
@@ -1109,7 +1109,7 @@
       "id": "command-scenarios.AdvanceSamples",
       "kind": "decision",
       "title": "What the engines an advance starts answer in a scenario",
-      "source": "src/command-scenarios.ts:1490",
+      "source": "src/command-scenarios.ts:1496",
       "fields": {
         "owner": "trame",
         "value": {
@@ -1134,7 +1134,7 @@
       "id": "command-scenarios.AdvanceStopsOrRefuses",
       "kind": "scenario",
       "title": "An advance that stops, or refuses its candidate",
-      "source": "src/command-scenarios.ts:1553",
+      "source": "src/command-scenarios.ts:1559",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1173,7 +1173,7 @@
           "status": "passed"
         },
         {
-          "name": "A candidate that builds differently and breaks a law is refused, the differences written (  ✓ g176 runs | Differences with g177: differences.diff | Not accepted (requirement \"Accept a candidate\"): read the differences, then run again with --accept if they are wanted.)",
+          "name": "A candidate that builds differently and breaks a law is refused, the differences written (  ✓ g177 runs | Differences with g178: differences.diff | Not accepted (requirement \"Accept a candidate\"): read the differences, then run again with --accept if they are wanted.)",
           "status": "passed"
         },
         {
@@ -1491,7 +1491,7 @@
       "id": "command-scenarios.DoctorAsks",
       "kind": "scenario",
       "title": "The doctor",
-      "source": "src/command-scenarios.ts:1429",
+      "source": "src/command-scenarios.ts:1435",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1526,7 +1526,7 @@
       "id": "command-scenarios.EngineApiGiven",
       "kind": "scenario",
       "title": "The engine's API",
-      "source": "src/command-scenarios.ts:1158",
+      "source": "src/command-scenarios.ts:1164",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1617,7 +1617,7 @@
       "id": "command-scenarios.EvidenceForSomeone",
       "kind": "scenario",
       "title": "Evidence given for someone",
-      "source": "src/command-scenarios.ts:1071",
+      "source": "src/command-scenarios.ts:1072",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1643,6 +1643,10 @@
           "status": "passed"
         },
         {
+          "name": "Given by lea for karim-on-github, the login on GitHub of karim: karim's, as if named by the handle",
+          "status": "passed"
+        },
+        {
           "name": "Given by lea for karim under a delegation of the role: karim's, lea named with it, sealed with the rest",
           "status": "passed"
         },
@@ -1657,7 +1661,7 @@
       "id": "command-scenarios.ExampleOutputRewritten",
       "kind": "scenario",
       "title": "An example's output written again",
-      "source": "src/command-scenarios.ts:1264",
+      "source": "src/command-scenarios.ts:1270",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1689,7 +1693,7 @@
       "id": "command-scenarios.ExamplesMet",
       "kind": "scenario",
       "title": "The examples of a project, met",
-      "source": "src/command-scenarios.ts:1281",
+      "source": "src/command-scenarios.ts:1287",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1714,7 +1718,7 @@
       "id": "command-scenarios.KindsCarried",
       "kind": "scenario",
       "title": "A library carries kinds",
-      "source": "src/command-scenarios.ts:1330",
+      "source": "src/command-scenarios.ts:1336",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1781,7 +1785,7 @@
       "id": "command-scenarios.LibraryCommandRun",
       "kind": "scenario",
       "title": "A command of a library the project chooses",
-      "source": "src/command-scenarios.ts:1300",
+      "source": "src/command-scenarios.ts:1306",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -2012,7 +2016,7 @@
       "id": "command-scenarios.PackagesInstalledWhereTheyLie",
       "kind": "scenario",
       "title": "A project's packages installed where they lie",
-      "source": "src/command-scenarios.ts:1458",
+      "source": "src/command-scenarios.ts:1464",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -2085,7 +2089,7 @@
       "id": "command-scenarios.PageAsTheProjectAssemblesIt",
       "kind": "scenario",
       "title": "The example's page, as it assembles it",
-      "source": "src/command-scenarios.ts:1195",
+      "source": "src/command-scenarios.ts:1201",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -2242,7 +2246,7 @@
       "id": "command-scenarios.ProjectCommandRun",
       "kind": "scenario",
       "title": "A command of the project",
-      "source": "src/command-scenarios.ts:1112",
+      "source": "src/command-scenarios.ts:1118",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -2412,6 +2416,7 @@
             "check": "OnALaptop",
             "agent": "lea",
             "person": "karim",
+            "login": "karim-on-github",
             "within": "2026-12-01",
             "after": "2027-01-05"
           },
@@ -2583,7 +2588,7 @@
       "id": "command-scenarios.RewritingSamples",
       "kind": "decision",
       "title": "Declarations rewritten",
-      "source": "src/command-scenarios.ts:1225",
+      "source": "src/command-scenarios.ts:1231",
       "fields": {
         "owner": "trame",
         "value": {
@@ -2615,7 +2620,7 @@
       "id": "command-scenarios.ScenarioApplicationOwned",
       "kind": "amendment",
       "title": "The application of the scenarios is Trame's own",
-      "source": "src/command-scenarios.ts:1624",
+      "source": "src/command-scenarios.ts:1630",
       "fields": {
         "owner": "claude",
         "why": "Trame's verification no longer depends on one of its users: Poselia keeps its own versions and its own pace",
@@ -2632,7 +2637,7 @@
       "id": "command-scenarios.ScenarioPageOwned",
       "kind": "amendment",
       "title": "The page the scenarios deliver",
-      "source": "src/command-scenarios.ts:1633",
+      "source": "src/command-scenarios.ts:1639",
       "fields": {
         "owner": "claude",
         "why": "The application of the scenarios is examples/staged, whose page is StagedPage",
@@ -2741,7 +2746,7 @@
       "id": "command-scenarios.StagesShipped",
       "kind": "scenario",
       "title": "Stages shipped in order",
-      "source": "src/command-scenarios.ts:1380",
+      "source": "src/command-scenarios.ts:1386",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -2921,6 +2926,25 @@
       "diagnostics": []
     },
     {
+      "id": "commands.ActorNamed",
+      "kind": "function",
+      "title": "The actor a name speaks for",
+      "source": "src/commands.ts:252",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "counts": "std/algebra.Counts",
+          "values": "std/algebra.ValueTypes"
+        },
+        "body": {
+          "file": "./code/commands/actor-named.ts",
+          "language": "typescript"
+        }
+      },
+      "diagnostics": []
+    },
+    {
       "id": "commands.AddOns",
       "kind": "function",
       "title": "The add-ons of a command the engine keeps",
@@ -3013,7 +3037,7 @@
       "id": "commands.Amend",
       "kind": "entry",
       "title": "Amend",
-      "source": "src/commands.ts:363",
+      "source": "src/commands.ts:376",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -3044,7 +3068,7 @@
       "id": "commands.Amending",
       "kind": "function",
       "title": "An amendment prepared",
-      "source": "src/commands.ts:346",
+      "source": "src/commands.ts:359",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -3076,7 +3100,7 @@
       "id": "commands.Assemble",
       "kind": "entry",
       "title": "Assemble a component",
-      "source": "src/commands.ts:494",
+      "source": "src/commands.ts:507",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -3170,7 +3194,7 @@
       "id": "commands.CommandOrView",
       "kind": "entry",
       "title": "A command of the project, or a view",
-      "source": "src/commands.ts:579",
+      "source": "src/commands.ts:592",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -3256,7 +3280,7 @@
       "id": "commands.Doctor",
       "kind": "entry",
       "title": "Ask the machine",
-      "source": "src/commands.ts:298",
+      "source": "src/commands.ts:311",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -3285,7 +3309,7 @@
       "id": "commands.EvidenceBringing",
       "kind": "function",
       "title": "Evidence brought back",
-      "source": "src/commands.ts:268",
+      "source": "src/commands.ts:281",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -3311,13 +3335,14 @@
       "id": "commands.EvidenceGiving",
       "kind": "function",
       "title": "Evidence given",
-      "source": "src/commands.ts:254",
+      "source": "src/commands.ts:267",
       "status": "held",
       "fields": {
         "owner": "trame",
         "deps": {
           "line": "conventions.TrameCommands",
           "sdlc": "shipping.SdlcEvidence",
+          "actors": "commands.ActorNamed",
           "sequences": "std/algebra.Sequences",
           "counts": "std/algebra.Counts",
           "values": "std/algebra.ValueTypes",
@@ -3329,7 +3354,7 @@
         }
       },
       "diagnostics": [
-        "warning: 25 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: verdict !== line.passed && verdict !== line.failed && verdict !== line.adopted (src/code/commands/giving.ts:57, never the way at line 57), !target (src/code/commands/giving.ts:59, never the way at line 59), verdict === line.failed (src/code/commands/giving.ts:64, never the way at line 64), asked.note === undefined (src/code/commands/giving.ts:65, never the way at line 65), asked.url === undefined (src/code/commands/giving.ts:65, never the way at line 65), !role (src/code/commands/giving.ts:75, never the way at line 75), Array.isArray(people) (src/code/commands/giving.ts:77, never the way at line 77), Array.isArray(declared) (src/code/commands/giving.ts:81, never the way at line 81), d.agent === by (src/code/commands/giving.ts:82, never the way not written), !mine.length (src/code/commands/giving.ts:83, never the way at line 83), values.isText(d.until) (src/code/commands/giving.ts:84, never the way not written), role.field(RoleField.notAuthor) === true && (principal === author || by === author) (src/code/commands/giving.ts:88, never the way at line 88), subject.kind === KindName.dataset (src/code/commands/giving.ts:93, never run), subject.result<{ reviews?: Row[] }>()?.reviews (src/code/commands/giving.ts:94, never run), (asked.subject === undefined || r.row === asked.subject) (src/code/commands/giving.ts:95, never run), !rows.length (src/code/commands/giving.ts:96, never run), r.language === undefined (src/code/commands/giving.ts:98, never run), team !== undefined (src/code/commands/giving.ts:110, never the way not written), target.kind !== KindName.adr || !out(comp, target, AdrEdge.adopts).length (src/code/commands/giving.ts:115, never the way at line 115), target.kind === KindName.check (src/code/commands/giving.ts:120, never the way not written), fingerprint === undefined (src/code/commands/giving.ts:123, never the way at line 123), target.kind === KindName.review (src/code/commands/giving.ts:126, never run), target.kind === KindName.artifact (src/code/commands/giving.ts:135, never run), asked.url === undefined (src/code/commands/giving.ts:136, never run), e instanceof Refused (src/code/commands/giving.ts:141, never the way not written)"
+        "warning: 25 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: verdict !== line.passed && verdict !== line.failed && verdict !== line.adopted (src/code/commands/giving.ts:60, never the way at line 60), !target (src/code/commands/giving.ts:62, never the way at line 62), verdict === line.failed (src/code/commands/giving.ts:71, never the way at line 71), asked.note === undefined (src/code/commands/giving.ts:72, never the way at line 72), asked.url === undefined (src/code/commands/giving.ts:72, never the way at line 72), !role (src/code/commands/giving.ts:82, never the way at line 82), Array.isArray(people) (src/code/commands/giving.ts:84, never the way at line 84), Array.isArray(declared) (src/code/commands/giving.ts:88, never the way at line 88), d.agent === by (src/code/commands/giving.ts:89, never the way not written), !mine.length (src/code/commands/giving.ts:90, never the way at line 90), values.isText(d.until) (src/code/commands/giving.ts:91, never the way not written), role.field(RoleField.notAuthor) === true && (principal === author || by === author) (src/code/commands/giving.ts:95, never the way at line 95), subject.kind === KindName.dataset (src/code/commands/giving.ts:100, never run), subject.result<{ reviews?: Row[] }>()?.reviews (src/code/commands/giving.ts:101, never run), (asked.subject === undefined || r.row === asked.subject) (src/code/commands/giving.ts:102, never run), !rows.length (src/code/commands/giving.ts:103, never run), r.language === undefined (src/code/commands/giving.ts:105, never run), team !== undefined (src/code/commands/giving.ts:117, never the way not written), target.kind !== KindName.adr || !out(comp, target, AdrEdge.adopts).length (src/code/commands/giving.ts:122, never the way at line 122), target.kind === KindName.check (src/code/commands/giving.ts:127, never the way not written), fingerprint === undefined (src/code/commands/giving.ts:130, never the way at line 130), target.kind === KindName.review (src/code/commands/giving.ts:133, never run), target.kind === KindName.artifact (src/code/commands/giving.ts:142, never run), asked.url === undefined (src/code/commands/giving.ts:143, never run), e instanceof Refused (src/code/commands/giving.ts:148, never the way not written)"
       ]
     },
     {
@@ -3359,7 +3384,7 @@
       "id": "commands.ExampleRewriting",
       "kind": "function",
       "title": "Rewriting an example",
-      "source": "src/commands.ts:595",
+      "source": "src/commands.ts:608",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -3384,7 +3409,7 @@
       "id": "commands.Examples",
       "kind": "entry",
       "title": "Examples",
-      "source": "src/commands.ts:607",
+      "source": "src/commands.ts:620",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -3418,7 +3443,7 @@
       "id": "commands.Help",
       "kind": "entry",
       "title": "Help",
-      "source": "src/commands.ts:622",
+      "source": "src/commands.ts:635",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -3451,7 +3476,7 @@
       "id": "commands.Init",
       "kind": "entry",
       "title": "Start a project",
-      "source": "src/commands.ts:476",
+      "source": "src/commands.ts:489",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -3516,7 +3541,7 @@
       "id": "commands.Install",
       "kind": "entry",
       "title": "Install the packages the project reads",
-      "source": "src/commands.ts:395",
+      "source": "src/commands.ts:408",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -3550,7 +3575,7 @@
       "id": "commands.InstalledByTheEngine",
       "kind": "adr",
       "title": "A project's packages installed by the engine, from the graph",
-      "source": "src/commands.ts:410",
+      "source": "src/commands.ts:423",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -3568,7 +3593,7 @@
       "id": "commands.Measure",
       "kind": "entry",
       "title": "Measure what the scenarios run",
-      "source": "src/commands.ts:313",
+      "source": "src/commands.ts:326",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -3593,7 +3618,7 @@
       "id": "commands.MeasureAsEvidence",
       "kind": "adr",
       "title": "What the scenarios run is measured on demand, and kept as evidence",
-      "source": "src/commands.ts:325",
+      "source": "src/commands.ts:338",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -3668,7 +3693,7 @@
       "id": "commands.ProjectActs",
       "kind": "function",
       "title": "What a person may do to a project, through the API",
-      "source": "src/commands.ts:519",
+      "source": "src/commands.ts:532",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -3780,7 +3805,7 @@
       "id": "commands.RecordEvidence",
       "kind": "entry",
       "title": "Record evidence",
-      "source": "src/commands.ts:280",
+      "source": "src/commands.ts:293",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -3813,7 +3838,7 @@
       "id": "commands.ReferencesModule",
       "kind": "function",
       "title": "A module of references",
-      "source": "src/commands.ts:443",
+      "source": "src/commands.ts:456",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -3844,7 +3869,7 @@
       "id": "commands.Registry",
       "kind": "entry",
       "title": "Fill the registry",
-      "source": "src/commands.ts:428",
+      "source": "src/commands.ts:441",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -3878,7 +3903,7 @@
       "id": "commands.Release",
       "kind": "entry",
       "title": "Release a version",
-      "source": "src/commands.ts:558",
+      "source": "src/commands.ts:571",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -3958,7 +3983,7 @@
       "id": "commands.Run",
       "kind": "entry",
       "title": "Run a component",
-      "source": "src/commands.ts:505",
+      "source": "src/commands.ts:518",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -3986,7 +4011,7 @@
       "id": "commands.Ship",
       "kind": "entry",
       "title": "Ship",
-      "source": "src/commands.ts:538",
+      "source": "src/commands.ts:551",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -4004,6 +4029,7 @@
           "sdlc": "shipping.SdlcEvidence",
           "sealing": "commands.EvidenceSealing",
           "runPlan": "shipping.ShipmentRunPlan",
+          "actors": "commands.ActorNamed",
           "holds": "(function)",
           "bundler": "architecture.Bundler",
           "led": "delivery.NamesLed",
@@ -4034,14 +4060,14 @@
         }
       },
       "diagnostics": [
-        "warning: 53 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: by === undefined (src/code/commands/ship.ts:94, never the way at line 94), !found (src/code/commands/ship.ts:98, never the way at line 98), o.for === undefined (src/code/commands/ship.ts:102, never the way at line 102), pipeline.errors.length (src/code/commands/ship.ts:119, never the way at line 119), o.for !== undefined (src/code/commands/ship.ts:124, never the way at line 125), !role (src/code/commands/ship.ts:127, never run), Array.isArray(people) (src/code/commands/ship.ts:129, never run), !listed.includes(o.for) (src/code/commands/ship.ts:130, never run), Array.isArray(declared) (src/code/commands/ship.ts:132, never run), d.agent === by && d.for === o.for && deps.values.isText(d.until) (src/code/commands/ship.ts:133, never run), !inForce.length (src/code/commands/ship.ts:134, never run), stepsOf(p, PipelineStage.prove).find((s) => s.origin?.foundations)?.origin?.foundations?.problems (src/code/commands/ship.ts:140, never the way at line 140), foundations(pipeline) > zero (src/code/commands/ship.ts:141, never the way at line 141), !where (src/code/commands/ship.ts:151, never the way at line 151), !assembly (src/code/commands/ship.ts:156, never the way at line 156), emitErrors.length (src/code/commands/ship.ts:158, never the way at line 158), files.find((f) => f.launches) (src/code/commands/ship.ts:164, never the way at line 164), files.find((f) => !f.launches) (src/code/commands/ship.ts:165, never the way at line 165), !component (src/code/commands/ship.ts:182, never the way at line 182), trigger?.type === TriggerType.command (src/code/commands/ship.ts:184, never the way at line 184), made.inTheEngine (src/code/commands/ship.ts:188, never the way not written), code (src/code/commands/ship.ts:197, never run), deps.values.isText(code) (src/code/commands/ship.ts:203, never the way at line 203), fingerprint === undefined || fingerprint !== deps.sequences.last(last) (src/code/commands/ship.ts:216, never the way not written), producer?.kind === KindName.component (src/code/commands/ship.ts:223, never the way at line 223), head(out(step.node, EdgeName.environment)) (src/code/commands/ship.ts:223, never run), producer?.kind === KindName.entry (src/code/commands/ship.ts:224, never the way at line 225), code !== exitStatus.success (src/code/commands/ship.ts:226, never run), !runs (src/code/commands/ship.ts:231, never the way at line 231), settings (src/code/commands/ship.ts:233, never the way at line 233), then.length (src/code/commands/ship.ts:239, never the way at line 239), settings (src/code/commands/ship.ts:239, never the way at line 239), language (src/code/commands/ship.ts:243, never the way not written), errors.length (src/code/commands/ship.ts:247, never the way at line 247), producer?.kind === KindName.component && sdlc.built(path) !== undefined (src/code/commands/ship.ts:253, never the way at line 254), fingerprint === undefined (src/code/commands/ship.ts:256, never the way at line 256), command === line.init && o.by !== undefined (src/code/commands/ship.ts:271, never the way at line 271), environment (src/code/commands/ship.ts:271, never the way at line 271), code (src/code/commands/ship.ts:275, never the way at line 275), step.on (src/code/commands/ship.ts:280, never the way at line 280), passed (src/code/commands/ship.ts:282, never the way at line 282), s.standing ?? s.node.status (src/code/commands/ship.ts:295, never the way at line 295), shipment.result<{ gaps?: readonly { node: string; obligation: string; weight?: string }[] }>()?.gaps (src/code/commands/ship.ts:297, never the way at line 297), foundations(proven) > zero (src/code/commands/ship.ts:299, never the way at line 299), !deps.holds(obligations.map(statusOf)) || blocking.length (src/code/commands/ship.ts:300, never the way at line 301), comp.node(ref).first()?.title (src/code/commands/ship.ts:302, never run), o.promote === undefined (src/code/commands/ship.ts:320, never the way at line 320), o.accept (src/code/commands/ship.ts:320, never the way at line 320), code !== exitStatus.success (src/code/commands/ship.ts:325, never the way at line 326), v.kind === KindName.review (src/code/commands/ship.ts:335, never the way at line 335), v.kind === KindName.scenario (src/code/commands/ship.ts:344, never the way at line 344), shipment.result<{ reached?: readonly string[] }>()?.reached (src/code/commands/ship.ts:358, never the way at line 358), deployedAs === undefined (src/code/commands/ship.ts:361, never the way at line 361)"
+        "warning: 54 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: o.by === undefined (src/code/commands/ship.ts:96, never the way at line 96), o.for === undefined (src/code/commands/ship.ts:101, never the way at line 101), !found (src/code/commands/ship.ts:104, never the way at line 104), forWhom === undefined (src/code/commands/ship.ts:108, never the way at line 108), pipeline.errors.length (src/code/commands/ship.ts:125, never the way at line 125), forWhom !== undefined (src/code/commands/ship.ts:130, never the way at line 131), !role (src/code/commands/ship.ts:133, never run), Array.isArray(people) (src/code/commands/ship.ts:135, never run), !listed.includes(forWhom) (src/code/commands/ship.ts:136, never run), Array.isArray(declared) (src/code/commands/ship.ts:138, never run), d.agent === by && d.for === forWhom && deps.values.isText(d.until) (src/code/commands/ship.ts:139, never run), !inForce.length (src/code/commands/ship.ts:140, never run), stepsOf(p, PipelineStage.prove).find((s) => s.origin?.foundations)?.origin?.foundations?.problems (src/code/commands/ship.ts:146, never the way at line 146), foundations(pipeline) > zero (src/code/commands/ship.ts:147, never the way at line 147), !where (src/code/commands/ship.ts:157, never the way at line 157), !assembly (src/code/commands/ship.ts:162, never the way at line 162), emitErrors.length (src/code/commands/ship.ts:164, never the way at line 164), files.find((f) => f.launches) (src/code/commands/ship.ts:170, never the way at line 170), files.find((f) => !f.launches) (src/code/commands/ship.ts:171, never the way at line 171), !component (src/code/commands/ship.ts:188, never the way at line 188), trigger?.type === TriggerType.command (src/code/commands/ship.ts:190, never the way at line 190), made.inTheEngine (src/code/commands/ship.ts:194, never the way not written), code (src/code/commands/ship.ts:203, never run), deps.values.isText(code) (src/code/commands/ship.ts:209, never the way at line 209), fingerprint === undefined || fingerprint !== deps.sequences.last(last) (src/code/commands/ship.ts:222, never the way not written), producer?.kind === KindName.component (src/code/commands/ship.ts:229, never the way at line 229), head(out(step.node, EdgeName.environment)) (src/code/commands/ship.ts:229, never run), producer?.kind === KindName.entry (src/code/commands/ship.ts:230, never the way at line 231), code !== exitStatus.success (src/code/commands/ship.ts:232, never run), !runs (src/code/commands/ship.ts:237, never the way at line 237), settings (src/code/commands/ship.ts:239, never the way at line 239), then.length (src/code/commands/ship.ts:245, never the way at line 245), settings (src/code/commands/ship.ts:245, never the way at line 245), language (src/code/commands/ship.ts:249, never the way not written), errors.length (src/code/commands/ship.ts:253, never the way at line 253), producer?.kind === KindName.component && sdlc.built(path) !== undefined (src/code/commands/ship.ts:259, never the way at line 260), fingerprint === undefined (src/code/commands/ship.ts:262, never the way at line 262), command === line.init && o.by !== undefined (src/code/commands/ship.ts:277, never the way at line 277), environment (src/code/commands/ship.ts:277, never the way at line 277), code (src/code/commands/ship.ts:281, never the way at line 281), step.on (src/code/commands/ship.ts:286, never the way at line 286), passed (src/code/commands/ship.ts:288, never the way at line 288), s.standing ?? s.node.status (src/code/commands/ship.ts:301, never the way at line 301), shipment.result<{ gaps?: readonly { node: string; obligation: string; weight?: string }[] }>()?.gaps (src/code/commands/ship.ts:303, never the way at line 303), foundations(proven) > zero (src/code/commands/ship.ts:305, never the way at line 305), !deps.holds(obligations.map(statusOf)) || blocking.length (src/code/commands/ship.ts:306, never the way at line 307), comp.node(ref).first()?.title (src/code/commands/ship.ts:308, never run), o.promote === undefined (src/code/commands/ship.ts:326, never the way at line 326), o.accept (src/code/commands/ship.ts:326, never the way at line 326), code !== exitStatus.success (src/code/commands/ship.ts:331, never the way at line 332), v.kind === KindName.review (src/code/commands/ship.ts:341, never the way at line 341), v.kind === KindName.scenario (src/code/commands/ship.ts:350, never the way at line 350), shipment.result<{ reached?: readonly string[] }>()?.reached (src/code/commands/ship.ts:364, never the way at line 364), deployedAs === undefined (src/code/commands/ship.ts:367, never the way at line 367)"
       ]
     },
     {
       "id": "commands.Taking",
       "kind": "function",
       "title": "What a project takes, written",
-      "source": "src/commands.ts:458",
+      "source": "src/commands.ts:471",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -4122,7 +4148,7 @@
       "id": "commands.Upgrade",
       "kind": "entry",
       "title": "Upgrade",
-      "source": "src/commands.ts:378",
+      "source": "src/commands.ts:391",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -5368,7 +5394,7 @@
         }
       },
       "diagnostics": [
-        "warning: 44 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: b.order (src/code/engine/compilation-api.ts:61, never the way at line 61), d.code === undefined (src/code/engine/compilation-api.ts:73, never the way at line 73), d.raisedFrom === undefined (src/code/engine/compilation-api.ts:73, never the way at line 73), v.decl (src/code/engine/compilation-api.ts:85, never the way at line 85), o.views (src/code/engine/compilation-api.ts:91, never the way at line 91), a.order (src/code/engine/compilation-api.ts:92, never the way at line 92), b.order (src/code/engine/compilation-api.ts:92, never the way at line 92), a.order (src/code/engine/compilation-api.ts:93, never run), b.order (src/code/engine/compilation-api.ts:93, never run), !q (src/code/engine/compilation-api.ts:98, never the way at line 98), values.isFunction(raw) (src/code/engine/compilation-api.ts:115, never the way at line 115), x.path (src/code/engine/compilation-api.ts:127, never the way at line 127), !x.path (src/code/engine/compilation-api.ts:128, never the way at line 128), y.target === x.target && y.claimants.includes(x.by) (src/code/engine/compilation-api.ts:132, never the way not written), !r (src/code/engine/compilation-api.ts:133, never the way at line 133), r.outcome === ResolutionOutcome.contested (src/code/engine/compilation-api.ts:136, never the way at line 136), several(r.claimants) (src/code/engine/compilation-api.ts:137, never the way at line 137), replacedBy (src/code/engine/compilation-api.ts:138, never the way at line 138), e instanceof Hole (src/code/engine/compilation-api.ts:148, never run), c.moduleTitle.get(id) (src/code/engine/compilation-api.ts:160, never the way at line 160), c.moduleTitle.get(id) (src/code/engine/compilation-api.ts:166, never the way at line 166), o.lockIssues (src/code/engine/compilation-api.ts:182, never the way at line 182), byLocation(a.by, b.by) (src/code/engine/compilation-api.ts:190, never the way at line 190), several(r.claimants) (src/code/engine/compilation-api.ts:193, never the way not written), i.code === undefined (src/code/engine/compilation-api.ts:203, never the way at line 203), i.raisedFrom === undefined (src/code/engine/compilation-api.ts:203, never the way at line 203), c?.refines (src/code/engine/compilation-api.ts:221, never the way at line 222), rows.length (src/code/engine/compilation-api.ts:226, never the way not written), f.stage (src/code/engine/compilation-api.ts:248, never the way at line 248), f.label (src/code/engine/compilation-api.ts:257, never the way at line 257), JSON.stringify(raw) (src/code/engine/compilation-api.ts:277, never the way at line 277), f.label (src/code/engine/compilation-api.ts:280, never the way at line 280), v.library !== undefined (src/code/engine/compilation-api.ts:285, never the way at line 285), Array.isArray(people) (src/code/engine/compilation-api.ts:290, never the way at line 290), team === undefined (src/code/engine/compilation-api.ts:294, never the way at line 294), v.kind === KindName.review (src/code/engine/compilation-api.ts:303, never the way at line 304), !cur.targets.some((t) => t.ref === target.ref) (src/code/engine/compilation-api.ts:319, never the way not written), v.decl (src/code/engine/compilation-api.ts:328, never the way at line 328), repealed (src/code/engine/compilation-api.ts:331, never the way at line 331), s (src/code/engine/compilation-api.ts:374, never the way not written), v.repealedBy (src/code/engine/compilation-api.ts:383, never the way at line 383), f.label (src/code/engine/compilation-api.ts:387, never the way at line 387), f.role (src/code/engine/compilation-api.ts:387, never the way at line 387), !v (src/code/engine/compilation-api.ts:397, never run)"
+        "warning: 41 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: b.order (src/code/engine/compilation-api.ts:61, never the way at line 61), d.code === undefined (src/code/engine/compilation-api.ts:73, never the way at line 73), d.raisedFrom === undefined (src/code/engine/compilation-api.ts:73, never the way at line 73), v.decl (src/code/engine/compilation-api.ts:85, never the way at line 85), o.views (src/code/engine/compilation-api.ts:91, never the way at line 91), a.order (src/code/engine/compilation-api.ts:92, never the way at line 92), b.order (src/code/engine/compilation-api.ts:92, never the way at line 92), a.order (src/code/engine/compilation-api.ts:93, never run), b.order (src/code/engine/compilation-api.ts:93, never run), !q (src/code/engine/compilation-api.ts:98, never the way at line 98), values.isFunction(raw) (src/code/engine/compilation-api.ts:115, never the way at line 115), x.path (src/code/engine/compilation-api.ts:127, never the way at line 127), !x.path (src/code/engine/compilation-api.ts:128, never the way at line 128), !r (src/code/engine/compilation-api.ts:133, never the way at line 133), r.outcome === ResolutionOutcome.contested (src/code/engine/compilation-api.ts:136, never the way at line 136), replacedBy (src/code/engine/compilation-api.ts:138, never the way at line 138), e instanceof Hole (src/code/engine/compilation-api.ts:148, never run), c.moduleTitle.get(id) (src/code/engine/compilation-api.ts:160, never the way at line 160), c.moduleTitle.get(id) (src/code/engine/compilation-api.ts:166, never the way at line 166), o.lockIssues (src/code/engine/compilation-api.ts:182, never the way at line 182), byLocation(a.by, b.by) (src/code/engine/compilation-api.ts:190, never the way at line 190), i.code === undefined (src/code/engine/compilation-api.ts:203, never the way at line 203), i.raisedFrom === undefined (src/code/engine/compilation-api.ts:203, never the way at line 203), c?.refines (src/code/engine/compilation-api.ts:221, never the way at line 222), rows.length (src/code/engine/compilation-api.ts:226, never the way not written), f.stage (src/code/engine/compilation-api.ts:248, never the way at line 248), f.label (src/code/engine/compilation-api.ts:257, never the way at line 257), JSON.stringify(raw) (src/code/engine/compilation-api.ts:277, never the way at line 277), f.label (src/code/engine/compilation-api.ts:280, never the way at line 280), v.library !== undefined (src/code/engine/compilation-api.ts:285, never the way at line 285), Array.isArray(people) (src/code/engine/compilation-api.ts:290, never the way at line 290), team === undefined (src/code/engine/compilation-api.ts:294, never the way at line 294), v.kind === KindName.review (src/code/engine/compilation-api.ts:303, never the way at line 304), !cur.targets.some((t) => t.ref === target.ref) (src/code/engine/compilation-api.ts:319, never the way not written), v.decl (src/code/engine/compilation-api.ts:328, never the way at line 328), repealed (src/code/engine/compilation-api.ts:331, never the way at line 331), s (src/code/engine/compilation-api.ts:374, never the way not written), v.repealedBy (src/code/engine/compilation-api.ts:383, never the way at line 383), f.label (src/code/engine/compilation-api.ts:387, never the way at line 387), f.role (src/code/engine/compilation-api.ts:387, never the way at line 387), !v (src/code/engine/compilation-api.ts:397, never run)"
       ]
     },
     {
@@ -5422,7 +5448,7 @@
         }
       },
       "diagnostics": [
-        "warning: 116 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: existsSync(dir) (src/code/engine/compiler.ts:295, never the way at line 300), lock.packages (src/code/engine/compiler.ts:321, never the way at line 321), Array.isArray(declared) (src/code/engine/compiler.ts:334, never the way at line 334), agent (src/code/engine/compiler.ts:350, never run), e instanceof Error (src/code/engine/compiler.ts:379, never run), byRef(a.by, b.by) (src/code/engine/compiler.ts:389, never the way at line 389), q !== p && overlaps(q, p) (src/code/engine/compiler.ts:395, never the way at line 395), dirs.name === undefined (src/code/engine/compiler.ts:417, never the way at line 417), i (src/code/engine/compiler.ts:445, never the way not written), !relative(root, dir).startsWith(deps.specifiers.parent) (src/code/engine/compiler.ts:492, never the way at line 492), found.get(file) (src/code/engine/compiler.ts:506, never run), info (src/code/engine/compiler.ts:540, never the way at line 540), existsSync(file) (src/code/engine/compiler.ts:542, never the way at line 542), values.isText(entry) (src/code/engine/compiler.ts:598, never the way at line 598), was === undefined (src/code/engine/compiler.ts:600, never the way at line 600), !info (src/code/engine/compiler.ts:617, never the way at line 617), infos.get(n)?.title ?? meta(n).id (src/code/engine/compiler.ts:645, never the way at line 645), !driver?.literals (src/code/engine/compiler.ts:650, never the way at line 650), owners.get(key) (src/code/engine/compiler.ts:652, never the way at line 652), i.declaredBy (src/code/engine/compiler.ts:655, never the way at line 655), name === undefined (src/code/engine/compiler.ts:672, never the way at line 672), meta(n).data[PackageField.installedAs] (src/code/engine/compiler.ts:677, never the way not written), r.global === undefined (src/code/engine/compiler.ts:687, never the way at line 687), platform.globalObjects.includes(r.global) (src/code/engine/compiler.ts:689, never the way at line 689), r.member === undefined (src/code/engine/compiler.ts:689, never run), r.member === undefined (src/code/engine/compiler.ts:690, never the way at line 690), l.reaches (src/code/engine/compiler.ts:694, never the way at line 694), infos.get(n)?.title ?? meta(n).id (src/code/engine/compiler.ts:723, never the way at line 723), check && !spec.optional && isEmpty(targets) && spec.mode === EdgeMode.one (src/code/engine/compiler.ts:739, never the way at line 740), !isNode(t) (src/code/engine/compiler.ts:743, never the way at line 743), !spec.targets.includes(tk) && !spec.targets.includes(AnyTarget) (src/code/engine/compiler.ts:747, never the way at line 748), !meta(t).id (src/code/engine/compiler.ts:750, never the way at line 750), isOwnCode(t) (src/code/engine/compiler.ts:760, never the way at line 760), !isNode(t) (src/code/engine/compiler.ts:761, never the way at line 762), check (src/code/engine/compiler.ts:762, never run), f.stage (src/code/engine/compiler.ts:767, never the way at line 767), check && !meta(t).id (src/code/engine/compiler.ts:769, never the way at line 769), check && r.prop && def.fields[r.prop]?.type === FieldType.body (src/code/engine/compiler.ts:778, never the way at line 779), r.error instanceof Hole (src/code/engine/compiler.ts:804, never the way at line 804), r.error (src/code/engine/compiler.ts:805, never the way at line 805), r.error (src/code/engine/compiler.ts:816, never the way at line 817), !(r.error instanceof Hole) (src/code/engine/compiler.ts:817, never run), r.value (src/code/engine/compiler.ts:820, never the way at line 820), !c.target (src/code/engine/compiler.ts:821, never the way at line 821), !nodes.includes(target) (src/code/engine/compiler.ts:823, never the way at line 824), c.value !== REMOVE (src/code/engine/compiler.ts:829, never the way at line 830), !(first in tdef.fields) && !(first in tdef.edges) (src/code/engine/compiler.ts:835, never the way at line 836), arbiter (src/code/engine/compiler.ts:871, never run), r.kind === ResolutionKind.apply (src/code/engine/compiler.ts:899, never the way at line 901), r.replaced (src/code/engine/compiler.ts:900, never the way at line 900), tm.base (src/code/engine/compiler.ts:934, never the way not written), type === FieldType.fn && values.isFunction(value) (src/code/engine/compiler.ts:938, never the way at line 939), isHole(previous) (src/code/engine/compiler.ts:939, never run), tm.amendedBy (src/code/engine/compiler.ts:949, never the way not written), l.branches (src/code/engine/compiler.ts:1053, never the way at line 1053), b.reached (src/code/engine/compiler.ts:1056, never the way at line 1056), b.ways (src/code/engine/compiler.ts:1056, never the way at line 1056), blocked.get(hole.key) (src/code/engine/compiler.ts:1081, never run), byKey.get(k) (src/code/engine/compiler.ts:1083, never run), !(e instanceof Hole) (src/code/engine/compiler.ts:1099, never run), x (src/code/engine/compiler.ts:1110, never the way at line 1110), own.get(n) (src/code/engine/compiler.ts:1118, never run), visiting.has(n) (src/code/engine/compiler.ts:1127, never the way at line 1127), own.get(n) (src/code/engine/compiler.ts:1143, never the way at line 1143), !members (src/code/engine/compiler.ts:1152, never the way at line 1152), !v || !values.isObject(v) || isHole(v) (src/code/engine/compiler.ts:1162, never the way at line 1163), f.label (src/code/engine/compiler.ts:1163, never run), c && values.isObject(c) (src/code/engine/compiler.ts:1168, never the way at line 1168), c && values.isObject(c) (src/code/engine/compiler.ts:1169, never the way at line 1169), (!values.isText(value) && !values.isNumber(value)) || !values.isText(meaning) || !meaning.trim() (src/code/engine/compiler.ts:1170, never the way at line 1171), params.has(name) (src/code/engine/compiler.ts:1173, never the way at line 1173), c && values.isObject(c) (src/code/engine/compiler.ts:1175, never the way at line 1175), refined && constantsOf(refined.node)[refined.name] !== value (src/code/engine/compiler.ts:1176, never the way at line 1177), meta(refined.node).id (src/code/engine/compiler.ts:1177, never run), values.isObject(c) && values.isText((c as Constant).value) (src/code/engine/compiler.ts:1196, never the way at line 1196), values.isObject(data[LanguageField.answers]) (src/code/engine/compiler.ts:1198, never the way at line 1198), driver.description.answers (src/code/engine/compiler.ts:1198, never the way at line 1198), deps.answeredByQueries[check as BodyCheck] (src/code/engine/compiler.ts:1209, never the way at line 1209), captured === undefined || isEmpty(needed) || needed.some((name) => captured.has(name)) (src/code/engine/compiler.ts:1210, never the way at line 1210), way === CheckAnswer.analysis (src/code/engine/compiler.ts:1212, never the way not written), deps.analyses[description.tag]?.includes(check as BodyCheck) (src/code/engine/compiler.ts:1212, never the way at line 1212), !everyCheck.includes(check) (src/code/engine/compiler.ts:1217, never the way at line 1217), why === undefined (src/code/engine/compiler.ts:1219, never the way at line 1220), node (src/code/engine/compiler.ts:1220, never run), isNode(s) (src/code/engine/compiler.ts:1245, never the way at line 1245), passed.get(p) (src/code/engine/compiler.ts:1259, never the way at line 1259), f.stage (src/code/engine/compiler.ts:1283, never the way at line 1283), info (src/code/engine/compiler.ts:1284, never the way not written), f.stage (src/code/engine/compiler.ts:1290, never the way at line 1290), !driver (src/code/engine/compiler.ts:1296, never the way at line 1297), f.stage (src/code/engine/compiler.ts:1301, never the way at line 1301), reaches.get(n) (src/code/engine/compiler.ts:1313, never the way not written), failure !== undefined (src/code/engine/compiler.ts:1340, never the way at line 1340), values.isObject(raw) (src/code/engine/compiler.ts:1351, never the way at line 1351), values.isNumber(factor) (src/code/engine/compiler.ts:1352, never the way at line 1352), any(literals) (src/code/engine/compiler.ts:1369, never the way at line 1369), l.broken (src/code/engine/compiler.ts:1383, never the way at line 1383), e.source (src/code/engine/compiler.ts:1385, never the way at line 1385), n (src/code/engine/compiler.ts:1386, never the way at line 1387), !(e instanceof Hole) (src/code/engine/compiler.ts:1402, never run), s === undefined (src/code/engine/compiler.ts:1420, never the way at line 1420), l.measures (src/code/engine/compiler.ts:1427, never the way at line 1427), opts.asGiven || last.fingerprint === measuredCode(n, last.scenarios ?? []) (src/code/engine/compiler.ts:1429, never the way at line 1429), last.scenarios (src/code/engine/compiler.ts:1429, never the way at line 1429), last.ran (src/code/engine/compiler.ts:1429, never the way at line 1429), references.isWholeNode(p) (src/code/engine/compiler.ts:1493, never the way at line 1493), contested (src/code/engine/compiler.ts:1503, never the way not written), !isContested(path) (src/code/engine/compiler.ts:1507, never the way not written), first === def.main || first === def.callable (src/code/engine/compiler.ts:1516, never the way at line 1518), def.fields[first]?.label (src/code/engine/compiler.ts:1518, never run), !(e instanceof Hole) (src/code/engine/compiler.ts:1543, never run), x.on (src/code/engine/compiler.ts:1546, never the way at line 1546), x.owner ?? ownerOf(on) (src/code/engine/compiler.ts:1547, never the way at line 1547), deps.counts.any(ownNodes) (src/code/engine/compiler.ts:1564, never the way not written), deps.values.isText(owner) && !handles.has(owner) (src/code/engine/compiler.ts:1568, never the way at line 1569), judge (src/code/engine/compiler.ts:1598, never the way at line 1598)"
+        "warning: 115 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: existsSync(dir) (src/code/engine/compiler.ts:295, never the way at line 300), lock.packages (src/code/engine/compiler.ts:321, never the way at line 321), agent (src/code/engine/compiler.ts:350, never run), e instanceof Error (src/code/engine/compiler.ts:379, never run), byRef(a.by, b.by) (src/code/engine/compiler.ts:389, never the way at line 389), q !== p && overlaps(q, p) (src/code/engine/compiler.ts:395, never the way at line 395), dirs.name === undefined (src/code/engine/compiler.ts:417, never the way at line 417), i (src/code/engine/compiler.ts:445, never the way not written), !relative(root, dir).startsWith(deps.specifiers.parent) (src/code/engine/compiler.ts:492, never the way at line 492), found.get(file) (src/code/engine/compiler.ts:506, never run), info (src/code/engine/compiler.ts:540, never the way at line 540), existsSync(file) (src/code/engine/compiler.ts:542, never the way at line 542), values.isText(entry) (src/code/engine/compiler.ts:598, never the way at line 598), was === undefined (src/code/engine/compiler.ts:600, never the way at line 600), !info (src/code/engine/compiler.ts:617, never the way at line 617), infos.get(n)?.title ?? meta(n).id (src/code/engine/compiler.ts:645, never the way at line 645), !driver?.literals (src/code/engine/compiler.ts:650, never the way at line 650), owners.get(key) (src/code/engine/compiler.ts:652, never the way at line 652), i.declaredBy (src/code/engine/compiler.ts:655, never the way at line 655), name === undefined (src/code/engine/compiler.ts:672, never the way at line 672), meta(n).data[PackageField.installedAs] (src/code/engine/compiler.ts:677, never the way not written), r.global === undefined (src/code/engine/compiler.ts:687, never the way at line 687), platform.globalObjects.includes(r.global) (src/code/engine/compiler.ts:689, never the way at line 689), r.member === undefined (src/code/engine/compiler.ts:689, never run), r.member === undefined (src/code/engine/compiler.ts:690, never the way at line 690), l.reaches (src/code/engine/compiler.ts:694, never the way at line 694), infos.get(n)?.title ?? meta(n).id (src/code/engine/compiler.ts:723, never the way at line 723), check && !spec.optional && isEmpty(targets) && spec.mode === EdgeMode.one (src/code/engine/compiler.ts:739, never the way at line 740), !isNode(t) (src/code/engine/compiler.ts:743, never the way at line 743), !spec.targets.includes(tk) && !spec.targets.includes(AnyTarget) (src/code/engine/compiler.ts:747, never the way at line 748), !meta(t).id (src/code/engine/compiler.ts:750, never the way at line 750), isOwnCode(t) (src/code/engine/compiler.ts:760, never the way at line 760), !isNode(t) (src/code/engine/compiler.ts:761, never the way at line 762), check (src/code/engine/compiler.ts:762, never run), f.stage (src/code/engine/compiler.ts:767, never the way at line 767), check && !meta(t).id (src/code/engine/compiler.ts:769, never the way at line 769), check && r.prop && def.fields[r.prop]?.type === FieldType.body (src/code/engine/compiler.ts:778, never the way at line 779), r.error instanceof Hole (src/code/engine/compiler.ts:804, never the way at line 804), r.error (src/code/engine/compiler.ts:805, never the way at line 805), r.error (src/code/engine/compiler.ts:816, never the way at line 817), !(r.error instanceof Hole) (src/code/engine/compiler.ts:817, never run), r.value (src/code/engine/compiler.ts:820, never the way at line 820), !c.target (src/code/engine/compiler.ts:821, never the way at line 821), !nodes.includes(target) (src/code/engine/compiler.ts:823, never the way at line 824), c.value !== REMOVE (src/code/engine/compiler.ts:829, never the way at line 830), !(first in tdef.fields) && !(first in tdef.edges) (src/code/engine/compiler.ts:835, never the way at line 836), arbiter (src/code/engine/compiler.ts:871, never run), r.kind === ResolutionKind.apply (src/code/engine/compiler.ts:899, never the way at line 901), r.replaced (src/code/engine/compiler.ts:900, never the way at line 900), tm.base (src/code/engine/compiler.ts:934, never the way not written), type === FieldType.fn && values.isFunction(value) (src/code/engine/compiler.ts:938, never the way at line 939), isHole(previous) (src/code/engine/compiler.ts:939, never run), tm.amendedBy (src/code/engine/compiler.ts:949, never the way not written), l.branches (src/code/engine/compiler.ts:1053, never the way at line 1053), b.reached (src/code/engine/compiler.ts:1056, never the way at line 1056), b.ways (src/code/engine/compiler.ts:1056, never the way at line 1056), blocked.get(hole.key) (src/code/engine/compiler.ts:1081, never run), byKey.get(k) (src/code/engine/compiler.ts:1083, never run), !(e instanceof Hole) (src/code/engine/compiler.ts:1099, never run), x (src/code/engine/compiler.ts:1110, never the way at line 1110), own.get(n) (src/code/engine/compiler.ts:1118, never run), visiting.has(n) (src/code/engine/compiler.ts:1127, never the way at line 1127), own.get(n) (src/code/engine/compiler.ts:1143, never the way at line 1143), !members (src/code/engine/compiler.ts:1152, never the way at line 1152), !v || !values.isObject(v) || isHole(v) (src/code/engine/compiler.ts:1162, never the way at line 1163), f.label (src/code/engine/compiler.ts:1163, never run), c && values.isObject(c) (src/code/engine/compiler.ts:1168, never the way at line 1168), c && values.isObject(c) (src/code/engine/compiler.ts:1169, never the way at line 1169), (!values.isText(value) && !values.isNumber(value)) || !values.isText(meaning) || !meaning.trim() (src/code/engine/compiler.ts:1170, never the way at line 1171), params.has(name) (src/code/engine/compiler.ts:1173, never the way at line 1173), c && values.isObject(c) (src/code/engine/compiler.ts:1175, never the way at line 1175), refined && constantsOf(refined.node)[refined.name] !== value (src/code/engine/compiler.ts:1176, never the way at line 1177), meta(refined.node).id (src/code/engine/compiler.ts:1177, never run), values.isObject(c) && values.isText((c as Constant).value) (src/code/engine/compiler.ts:1196, never the way at line 1196), values.isObject(data[LanguageField.answers]) (src/code/engine/compiler.ts:1198, never the way at line 1198), driver.description.answers (src/code/engine/compiler.ts:1198, never the way at line 1198), deps.answeredByQueries[check as BodyCheck] (src/code/engine/compiler.ts:1209, never the way at line 1209), captured === undefined || isEmpty(needed) || needed.some((name) => captured.has(name)) (src/code/engine/compiler.ts:1210, never the way at line 1210), way === CheckAnswer.analysis (src/code/engine/compiler.ts:1212, never the way not written), deps.analyses[description.tag]?.includes(check as BodyCheck) (src/code/engine/compiler.ts:1212, never the way at line 1212), !everyCheck.includes(check) (src/code/engine/compiler.ts:1217, never the way at line 1217), why === undefined (src/code/engine/compiler.ts:1219, never the way at line 1220), node (src/code/engine/compiler.ts:1220, never run), isNode(s) (src/code/engine/compiler.ts:1245, never the way at line 1245), passed.get(p) (src/code/engine/compiler.ts:1259, never the way at line 1259), f.stage (src/code/engine/compiler.ts:1283, never the way at line 1283), info (src/code/engine/compiler.ts:1284, never the way not written), f.stage (src/code/engine/compiler.ts:1290, never the way at line 1290), !driver (src/code/engine/compiler.ts:1296, never the way at line 1297), f.stage (src/code/engine/compiler.ts:1301, never the way at line 1301), reaches.get(n) (src/code/engine/compiler.ts:1313, never the way not written), failure !== undefined (src/code/engine/compiler.ts:1340, never the way at line 1340), values.isObject(raw) (src/code/engine/compiler.ts:1351, never the way at line 1351), values.isNumber(factor) (src/code/engine/compiler.ts:1352, never the way at line 1352), any(literals) (src/code/engine/compiler.ts:1369, never the way at line 1369), l.broken (src/code/engine/compiler.ts:1383, never the way at line 1383), e.source (src/code/engine/compiler.ts:1385, never the way at line 1385), n (src/code/engine/compiler.ts:1386, never the way at line 1387), !(e instanceof Hole) (src/code/engine/compiler.ts:1402, never run), s === undefined (src/code/engine/compiler.ts:1420, never the way at line 1420), l.measures (src/code/engine/compiler.ts:1427, never the way at line 1427), opts.asGiven || last.fingerprint === measuredCode(n, last.scenarios ?? []) (src/code/engine/compiler.ts:1429, never the way at line 1429), last.scenarios (src/code/engine/compiler.ts:1429, never the way at line 1429), last.ran (src/code/engine/compiler.ts:1429, never the way at line 1429), references.isWholeNode(p) (src/code/engine/compiler.ts:1493, never the way at line 1493), contested (src/code/engine/compiler.ts:1503, never the way not written), !isContested(path) (src/code/engine/compiler.ts:1507, never the way not written), first === def.main || first === def.callable (src/code/engine/compiler.ts:1516, never the way at line 1518), def.fields[first]?.label (src/code/engine/compiler.ts:1518, never run), !(e instanceof Hole) (src/code/engine/compiler.ts:1543, never run), x.on (src/code/engine/compiler.ts:1546, never the way at line 1546), x.owner ?? ownerOf(on) (src/code/engine/compiler.ts:1547, never the way at line 1547), deps.counts.any(ownNodes) (src/code/engine/compiler.ts:1564, never the way not written), deps.values.isText(owner) && !handles.has(owner) (src/code/engine/compiler.ts:1568, never the way at line 1569), judge (src/code/engine/compiler.ts:1598, never the way at line 1598)"
       ]
     },
     {
@@ -5646,7 +5672,7 @@
         }
       },
       "diagnostics": [
-        "warning: 34 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: !store (src/code/engine/graph.ts:192, never the way at line 192), keep(found) (src/code/engine/graph.ts:197, never the way not written), e.to !== e.from (src/code/engine/graph.ts:218, never the way not written), touching.get(n) (src/code/engine/graph.ts:224, never the way at line 224), frozen && st.claimed?.get(n)?.some((p) => overlaps(p, path)) (src/code/engine/graph.ts:231, never the way at line 231), k (src/code/engine/graph.ts:253, never the way not written), frozen (src/code/engine/graph.ts:262, never the way at line 262), frozen (src/code/engine/graph.ts:265, never the way at line 265), m.contested (src/code/engine/graph.ts:265, never the way not written), e.stage (src/code/engine/graph.ts:283, never the way at line 283), st.effects?.get(n) (src/code/engine/graph.ts:285, never the way at line 285), RESERVED.has(k) (src/code/engine/graph.ts:316, never the way at line 316), !frozen && m.repealedBy (src/code/engine/graph.ts:321, never the way at line 321), RESERVED.has(k) || Object.hasOwn(s, k) (src/code/engine/graph.ts:328, never the way at line 328), frozen (src/code/engine/graph.ts:350, never the way at line 350), computing.has(n) (src/code/engine/graph.ts:357, never the way at line 357), e instanceof Hole (src/code/engine/graph.ts:363, never run), e.to === n (src/code/engine/graph.ts:390, never the way at line 390), !prev.has(goal) (src/code/engine/graph.ts:398, never the way at line 398), prev.get(c) (src/code/engine/graph.ts:400, never the way not written), several(set) (src/code/engine/graph.ts:421, never the way at line 421), dir === Direction.out (src/code/engine/graph.ts:455, never run), e.name !== name (src/code/engine/graph.ts:456, never run), dir === Direction.out (src/code/engine/graph.ts:457, never run), !seen.has(b) (src/code/engine/graph.ts:458, never run), q (src/code/engine/graph.ts:566, never run), scenario !== undefined (src/code/engine/graph.ts:575, never the way not written), m.counts === undefined (src/code/engine/graph.ts:581, never the way at line 581), r.counted !== undefined (src/code/engine/graph.ts:590, never the way not written), run.counted !== undefined (src/code/engine/graph.ts:591, never the way not written), run.counted (src/code/engine/graph.ts:592, never the way at line 592), scenario !== undefined (src/code/engine/graph.ts:593, never the way not written), run.counted (src/code/engine/graph.ts:593, never the way at line 593), cases !== undefined (src/code/engine/graph.ts:612, never the way not written)"
+        "warning: 32 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: !store (src/code/engine/graph.ts:192, never the way at line 192), keep(found) (src/code/engine/graph.ts:197, never the way not written), e.to !== e.from (src/code/engine/graph.ts:218, never the way not written), touching.get(n) (src/code/engine/graph.ts:224, never the way at line 224), frozen && st.claimed?.get(n)?.some((p) => overlaps(p, path)) (src/code/engine/graph.ts:231, never the way at line 231), k (src/code/engine/graph.ts:253, never the way not written), frozen (src/code/engine/graph.ts:262, never the way at line 262), frozen (src/code/engine/graph.ts:265, never the way at line 265), m.contested (src/code/engine/graph.ts:265, never the way not written), e.stage (src/code/engine/graph.ts:283, never the way at line 283), st.effects?.get(n) (src/code/engine/graph.ts:285, never the way at line 285), RESERVED.has(k) (src/code/engine/graph.ts:316, never the way at line 316), !frozen && m.repealedBy (src/code/engine/graph.ts:321, never the way at line 321), RESERVED.has(k) || Object.hasOwn(s, k) (src/code/engine/graph.ts:328, never the way at line 328), frozen (src/code/engine/graph.ts:350, never the way at line 350), computing.has(n) (src/code/engine/graph.ts:357, never the way at line 357), e instanceof Hole (src/code/engine/graph.ts:363, never run), e.to === n (src/code/engine/graph.ts:390, never the way at line 390), !prev.has(goal) (src/code/engine/graph.ts:398, never the way at line 398), prev.get(c) (src/code/engine/graph.ts:400, never the way not written), several(set) (src/code/engine/graph.ts:421, never the way at line 421), e.name !== name (src/code/engine/graph.ts:456, never the way not written), !seen.has(b) (src/code/engine/graph.ts:458, never the way not written), q (src/code/engine/graph.ts:566, never run), scenario !== undefined (src/code/engine/graph.ts:575, never the way not written), m.counts === undefined (src/code/engine/graph.ts:581, never the way at line 581), r.counted !== undefined (src/code/engine/graph.ts:590, never the way not written), run.counted !== undefined (src/code/engine/graph.ts:591, never the way not written), run.counted (src/code/engine/graph.ts:592, never the way at line 592), scenario !== undefined (src/code/engine/graph.ts:593, never the way not written), run.counted (src/code/engine/graph.ts:593, never the way at line 593), cases !== undefined (src/code/engine/graph.ts:612, never the way not written)"
       ]
     },
     {
@@ -6944,7 +6970,7 @@
       "id": "messages.AdvanceMessages",
       "kind": "catalog",
       "title": "Messages of an advance",
-      "source": "src/messages.ts:886",
+      "source": "src/messages.ts:887",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -6987,7 +7013,7 @@
       "id": "messages.CountsInTheLanguage",
       "kind": "adr",
       "title": "A catalog counts in its language",
-      "source": "src/messages.ts:975",
+      "source": "src/messages.ts:976",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -7387,10 +7413,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "team",
-        "version": "0.4.1",
+        "version": "0.4.3",
         "joins": "library",
         "from": "path",
-        "at": "libs/team/releases/0.4.1"
+        "at": "libs/team/releases/0.4.3"
       },
       "diagnostics": []
     },
@@ -8699,7 +8725,9 @@
           "language": "typescript"
         }
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: 4 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: name.startsWith(before) (src/code/platform/tsx-loader.ts:20, never the way not written), under(file, engine) (src/code/platform/tsx-loader.ts:36, never the way not written), sources === undefined (src/code/platform/tsx-loader.ts:42, never the way at line 42), parentURL === undefined (src/code/platform/tsx-loader.ts:51, never the way at line 51)"
+      ]
     },
     {
       "id": "platform.TsxRuns",
@@ -9365,7 +9393,7 @@
       "kind": "adr",
       "title": "A version ships through the graph",
       "source": "src/principles.ts:492",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "context": "Two products ship differently (a page placed where it is served, an engine frozen into a generation) and their pipelines lived in scripts and in their authors' heads: nothing said what had been checked, by whom, on which version, nor why a version could go.",
@@ -11119,6 +11147,22 @@
         "date": "2026-12-19",
         "what": "g177: a project read apart (ModuleLoader.apart): the names another project leads stay inside, and std's page is bundled with its own on a runner",
         "fingerprint": "22833e6ce16eaeec",
+        "language": "shared",
+        "archive": "65b7699c17b5b8d9"
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "releases.G178",
+      "kind": "release",
+      "title": "Generation 178",
+      "source": "src/releases.ts:2655",
+      "fields": {
+        "owner": "trame",
+        "version": "g178",
+        "date": "2026-12-23",
+        "what": "a name on the line (--by, --for) is an actor's handle or one of its identities elsewhere, such as the login on GitHub a workflow gives, read from the whole graph (ActorNamed)",
+        "fingerprint": "f00bfcbedf576474",
         "language": "shared",
         "archive": "65b7699c17b5b8d9"
       },
@@ -12998,7 +13042,7 @@
           "status": "passed"
         },
         {
-          "name": "The example has 198 nodes, 9 scenarios among them",
+          "name": "The example has 199 nodes, 9 scenarios among them",
           "status": "passed"
         },
         {
@@ -13966,16 +14010,14 @@
       "kind": "check",
       "title": "The candidate plays the laws",
       "source": "src/sdlc.ts:99",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame"
       },
       "result": {
         "code": "f6227919"
       },
-      "diagnostics": [
-        "warning: Checked on another build of its artefacts, by another version of its program or another engine: to check again"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.CandidateRunsOnTheMachine",
@@ -14056,7 +14098,7 @@
       },
       "result": {
         "path": "out/local/trame-cli.ts",
-        "code": "71db1c63"
+        "code": "28a43b4c"
       },
       "diagnostics": []
     },
@@ -14272,6 +14314,11 @@
             "obligation": "sdlc.EngineVerified"
           },
           {
+            "node": "command-scenarios.EvidenceForSomeone",
+            "via": "commands.ActorNamed",
+            "obligation": "sdlc.EngineVerified"
+          },
+          {
             "node": "command-scenarios.ProjectRepaired",
             "via": "commands.AddOns",
             "obligation": "sdlc.EngineVerified"
@@ -14328,11 +14375,6 @@
           },
           {
             "node": "command-scenarios.AdoptionRecorded",
-            "via": "commands.EvidenceGiving",
-            "obligation": "sdlc.EngineVerified"
-          },
-          {
-            "node": "command-scenarios.EvidenceForSomeone",
             "via": "commands.EvidenceGiving",
             "obligation": "sdlc.EngineVerified"
           },
@@ -14673,6 +14715,7 @@
           "command-scenarios.TerraformSamples",
           "command-scenarios.ValueAmended",
           "command-scenarios.ViewSamples",
+          "commands.ActorNamed",
           "commands.AddOns",
           "commands.Advance",
           "commands.Amend",
@@ -15478,7 +15521,7 @@
       "kind": "shipment",
       "title": "The next generation",
       "source": "src/sdlc.ts:435",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "target": "generation"
@@ -15986,12 +16029,12 @@
             "obligation": "sdlc.EngineVerified"
           },
           {
-            "node": "command-scenarios.AdoptionRecorded",
-            "via": "commands.EvidenceGiving",
+            "node": "command-scenarios.EvidenceForSomeone",
+            "via": "commands.ActorNamed",
             "obligation": "sdlc.EngineVerified"
           },
           {
-            "node": "command-scenarios.EvidenceForSomeone",
+            "node": "command-scenarios.AdoptionRecorded",
             "via": "commands.EvidenceGiving",
             "obligation": "sdlc.EngineVerified"
           },
@@ -16300,6 +16343,7 @@
           "commands.ProjectPage",
           "shipping.ShippingRecords",
           "shipping.SdlcEvidence",
+          "commands.ActorNamed",
           "commands.EvidenceGiving",
           "commands.EvidenceBringing",
           "shipping.MeasureRecords",
@@ -16368,9 +16412,7 @@
           "sdlc.ReadTheRepositorySettings"
         ]
       },
-      "diagnostics": [
-        "warning: To ship: The candidate plays the laws is unknown"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.NpmSettings",
@@ -16576,6 +16618,7 @@
           "command-scenarios.TerraformSamples",
           "command-scenarios.ValueAmended",
           "command-scenarios.ViewSamples",
+          "commands.ActorNamed",
           "commands.AddOns",
           "commands.Advance",
           "commands.Amend",
@@ -17378,7 +17421,9 @@
         },
         "body": "(function)"
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: 1 branch the scenarios and the rules' cases do not run each way: play the case that takes the way left: projects.find((p) => p.name === a.project)?.dir (src/sdlc.ts:826, never run)"
+      ]
     },
     {
       "id": "sdlc.OurWayOfMerging",
@@ -18163,14 +18208,16 @@
       "kind": "check",
       "title": "The repository is read from GitHub",
       "source": "src/sdlc.ts:600",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame"
       },
       "result": {
         "code": "3408bea1"
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: Checked on another build of its artefacts, by another version of its program or another engine: to check again"
+      ]
     },
     {
       "id": "sdlc.RepositoryScenarioData",
@@ -18203,7 +18250,7 @@
       "kind": "shipment",
       "title": "The repository as decided",
       "source": "src/sdlc.ts:651",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "target": "github"
@@ -18271,7 +18318,9 @@
           "sdlc.ReadTheRepositorySettings"
         ]
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: To ship: The repository is read from GitHub is unknown"
+      ]
     },
     {
       "id": "sdlc.RepositoryWorkOnAMachine",
@@ -18324,7 +18373,7 @@
       "kind": "binding",
       "title": "The SDLC on the machine",
       "source": "src/sdlc.ts:191",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "context": "The graph page must be opened as a person opens it: the file exported, in a real browser; the repository is set and read by GitHub's command line, with the token of whoever runs it."
@@ -18731,7 +18780,7 @@
       },
       "result": {
         "path": "src",
-        "code": "8130f85c"
+        "code": "a526b5bf"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
@@ -19007,7 +19056,7 @@
         }
       },
       "diagnostics": [
-        "warning: 3 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: a.node === b.node && a.source === b.source && a.at === b.at && a.subject === b.subject && a.language === b.language && a.fingerprint === b.fingerprint (src/code/commands/sdlc-evidence.ts:35, never the way at line 36), !reading.existsSync(path) (src/code/commands/sdlc-evidence.ts:54, never the way at line 54), built.some((b) => b === undefined) (src/code/commands/sdlc-evidence.ts:67, never the way at line 67)"
+        "warning: 2 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: !reading.existsSync(path) (src/code/commands/sdlc-evidence.ts:54, never the way at line 54), built.some((b) => b === undefined) (src/code/commands/sdlc-evidence.ts:67, never the way at line 67)"
       ]
     },
     {
@@ -21893,6 +21942,11 @@
     },
     {
       "from": "command-scenarios.EvidenceForSomeone",
+      "to": "commands.ActorNamed",
+      "kind": "verifies"
+    },
+    {
+      "from": "command-scenarios.EvidenceForSomeone",
       "to": "architecture.Test",
       "kind": "env"
     },
@@ -23882,6 +23936,21 @@
       "kind": "deps"
     },
     {
+      "from": "commands.ActorNamed",
+      "to": "shipping.ShipOnlyWhatHolds",
+      "kind": "serves"
+    },
+    {
+      "from": "commands.ActorNamed",
+      "to": "std/algebra.Counts",
+      "kind": "deps"
+    },
+    {
+      "from": "commands.ActorNamed",
+      "to": "std/algebra.ValueTypes",
+      "kind": "deps"
+    },
+    {
       "from": "commands.AddOns",
       "to": "product.ExecutableSpecification",
       "kind": "serves"
@@ -24779,6 +24848,11 @@
     {
       "from": "commands.EvidenceGiving",
       "to": "shipping.SdlcEvidence",
+      "kind": "deps"
+    },
+    {
+      "from": "commands.EvidenceGiving",
+      "to": "commands.ActorNamed",
       "kind": "deps"
     },
     {
@@ -26249,6 +26323,11 @@
     {
       "from": "commands.Ship",
       "to": "shipping.ShipmentRunPlan",
+      "kind": "deps"
+    },
+    {
+      "from": "commands.Ship",
+      "to": "commands.ActorNamed",
       "kind": "deps"
     },
     {
@@ -32937,6 +33016,16 @@
       "kind": "assembledBy"
     },
     {
+      "from": "releases.G178",
+      "to": "architecture.TrameCli",
+      "kind": "component"
+    },
+    {
+      "from": "releases.G178",
+      "to": "releases.G177",
+      "kind": "assembledBy"
+    },
+    {
       "from": "releases.G18",
       "to": "architecture.TrameCli",
       "kind": "component"
@@ -38431,11 +38520,5 @@
       "reason": "\"C4: libs/signatures is a project of the repository, whose graph the site exports\" replaces \"C7: libs/access is a project of the repository, whose graph the site exports\"; \"The site's workflow installs nothing of Poselia's\" replaces \"C4: libs/signatures is a project of the repository, whose graph the site exports\""
     }
   ],
-  "diagnostics": [
-    {
-      "severity": "warning",
-      "where": "evidence",
-      "what": "3 nodes of code a scenario or a rule's cases check, with branches they must run each way, and no measure of what they run that speaks of the code as it is: trame coverage measures it"
-    }
-  ]
+  "diagnostics": []
 }

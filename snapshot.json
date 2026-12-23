@@ -1647,6 +1647,7 @@
             "check": "OnALaptop",
             "agent": "lea",
             "person": "karim",
+            "login": "karim-on-github",
             "within": "2026-12-01",
             "after": "2027-01-05"
           },
@@ -1947,6 +1948,23 @@
             "draws": "Reservations API"
           },
           "unknown": "nothing-named-so"
+        }
+      }
+    },
+    {
+      "id": "commands.ActorNamed",
+      "kind": "function",
+      "title": "The actor a name speaks for",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "counts": "std/algebra.Counts",
+          "values": "std/algebra.ValueTypes"
+        },
+        "body": {
+          "file": "./code/commands/actor-named.ts",
+          "language": "typescript"
         }
       }
     },
@@ -2305,6 +2323,7 @@
         "deps": {
           "line": "conventions.TrameCommands",
           "sdlc": "shipping.SdlcEvidence",
+          "actors": "commands.ActorNamed",
           "sequences": "std/algebra.Sequences",
           "counts": "std/algebra.Counts",
           "values": "std/algebra.ValueTypes",
@@ -2913,6 +2932,7 @@
           "sdlc": "shipping.SdlcEvidence",
           "sealing": "commands.EvidenceSealing",
           "runPlan": "shipping.ShipmentRunPlan",
+          "actors": "commands.ActorNamed",
           "holds": "(function)",
           "bundler": "architecture.Bundler",
           "led": "delivery.NamesLed",
@@ -5680,10 +5700,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "team",
-        "version": "0.4.1",
+        "version": "0.4.3",
         "joins": "library",
         "from": "path",
-        "at": "libs/team/releases/0.4.1"
+        "at": "libs/team/releases/0.4.3"
       }
     },
     {
@@ -7388,7 +7408,7 @@
       "id": "principles.ShippedThroughTheGraph",
       "kind": "adr",
       "title": "A version ships through the graph",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "context": "Two products ship differently (a page placed where it is served, an engine frozen into a generation) and their pipelines lived in scripts and in their authors' heads: nothing said what had been checked, by whom, on which version, nor why a version could go.",
@@ -8918,6 +8938,20 @@
         "date": "2026-12-19",
         "what": "g177: a project read apart (ModuleLoader.apart): the names another project leads stay inside, and std's page is bundled with its own on a runner",
         "fingerprint": "22833e6ce16eaeec",
+        "language": "shared",
+        "archive": "65b7699c17b5b8d9"
+      }
+    },
+    {
+      "id": "releases.G178",
+      "kind": "release",
+      "title": "Generation 178",
+      "fields": {
+        "owner": "trame",
+        "version": "g178",
+        "date": "2026-12-23",
+        "what": "a name on the line (--by, --for) is an actor's handle or one of its identities elsewhere, such as the login on GitHub a workflow gives, read from the whole graph (ActorNamed)",
+        "fingerprint": "f00bfcbedf576474",
         "language": "shared",
         "archive": "65b7699c17b5b8d9"
       }
@@ -11209,7 +11243,7 @@
       "id": "sdlc.CandidateKeepsTheLaws",
       "kind": "check",
       "title": "The candidate plays the laws",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame"
       }
@@ -11547,7 +11581,7 @@
       "id": "sdlc.NextGeneration",
       "kind": "shipment",
       "title": "The next generation",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "target": "generation"
@@ -12094,7 +12128,7 @@
       "id": "sdlc.RepositoryRead",
       "kind": "check",
       "title": "The repository is read from GitHub",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame"
       }
@@ -12127,7 +12161,7 @@
       "id": "sdlc.RepositorySet",
       "kind": "shipment",
       "title": "The repository as decided",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "target": "github"
@@ -12167,7 +12201,7 @@
       "id": "sdlc.SdlcOnTheMachine",
       "kind": "binding",
       "title": "The SDLC on the machine",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "context": "The graph page must be opened as a person opens it: the file exported, in a real browser; the repository is set and read by GitHub's command line, with the token of whoever runs it."
@@ -14717,6 +14751,11 @@
     },
     {
       "from": "command-scenarios.EvidenceForSomeone",
+      "to": "commands.ActorNamed",
+      "kind": "verifies"
+    },
+    {
+      "from": "command-scenarios.EvidenceForSomeone",
       "to": "architecture.Test",
       "kind": "env"
     },
@@ -16381,6 +16420,11 @@
       "kind": "deps"
     },
     {
+      "from": "commands.ActorNamed",
+      "to": "shipping.ShipOnlyWhatHolds",
+      "kind": "serves"
+    },
+    {
       "from": "commands.AddOns",
       "to": "product.ExecutableSpecification",
       "kind": "serves"
@@ -16978,6 +17022,11 @@
     {
       "from": "commands.EvidenceGiving",
       "to": "shipping.SdlcEvidence",
+      "kind": "deps"
+    },
+    {
+      "from": "commands.EvidenceGiving",
+      "to": "commands.ActorNamed",
       "kind": "deps"
     },
     {
@@ -17888,6 +17937,11 @@
     {
       "from": "commands.Ship",
       "to": "shipping.ShipmentRunPlan",
+      "kind": "deps"
+    },
+    {
+      "from": "commands.Ship",
+      "to": "commands.ActorNamed",
       "kind": "deps"
     },
     {
@@ -22893,6 +22947,16 @@
     {
       "from": "releases.G177",
       "to": "releases.G176",
+      "kind": "assembledBy"
+    },
+    {
+      "from": "releases.G178",
+      "to": "architecture.TrameCli",
+      "kind": "component"
+    },
+    {
+      "from": "releases.G178",
+      "to": "releases.G177",
       "kind": "assembledBy"
     },
     {

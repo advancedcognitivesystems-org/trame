@@ -8,7 +8,7 @@ import { DeclaredOnce } from "./product"
  * The language the people are declared in, at the generation the library pins: reached by its path in Trame's
  * repository.
  */
-export const Language = pkg({ owner: "trame", packageName: "trame", version: "177", joins: "language", from: "path", at: "../../generations/g177", serves: [DeclaredOnce] })
+export const Language = pkg({ owner: "trame", packageName: "trame", version: "178", joins: "language", from: "path", at: "../../generations/g178", serves: [DeclaredOnce] })
 
 /**
  * The library of continuous integration

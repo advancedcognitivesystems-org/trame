@@ -9,7 +9,7 @@
 | Severity | Code | What | Where | Owner | Consequence |
 |---|---|---|---|---|---|
 | warning | `branch-untested` | 3 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: measure.error !== undefined (src/code/commands/measure-records.ts:36, never the way at line 36), unwrittenLeft (src/code/commands/measure-records.ts:44, never the way at line 44), reading.existsSync(file) (src/code/commands/measure-records.ts:48, never the way at line 48) | [A measure recorded](#MeasureRecording) | to be assigned |  |
-| warning | `branch-untested` | 3 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: a.node === b.node && a.source === b.source && a.at === b.at && a.subject === b.subject && a.language === b.language && a.fingerprint === b.fingerprint (src/code/commands/sdlc-evidence.ts:35, never the way at line 36), !reading.existsSync(path) (src/code/commands/sdlc-evidence.ts:54, never the way at line 54), built.some((b) => b === undefined) (src/code/commands/sdlc-evidence.ts:67, never the way at line 67) | [Evidence of the SDLC](#SdlcEvidence) | to be assigned |  |
+| warning | `branch-untested` | 2 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: !reading.existsSync(path) (src/code/commands/sdlc-evidence.ts:54, never the way at line 54), built.some((b) => b === undefined) (src/code/commands/sdlc-evidence.ts:67, never the way at line 67) | [Evidence of the SDLC](#SdlcEvidence) | to be assigned |  |
 | warning | `branch-untested` | 9 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: reading.existsSync(dir) (src/code/commands/run-plan.ts:53, never the way at line 53), relative(base, to) (src/code/commands/run-plan.ts:56, never the way at line 56), s.runs?.kind === KindName.component (src/code/commands/run-plan.ts:65, never the way at line 65), environment (src/code/commands/run-plan.ts:69, never the way at line 72), lib !== undefined && locked(lib.home) (src/code/commands/run-plan.ts:82, never the way at line 82), values.isText(run) (src/code/commands/run-plan.ts:86, never the way at line 86), generationLock !== undefined && generationLock !== repositoryLock (src/code/commands/run-plan.ts:103, never the way at line 103), settingsOf(written) (src/code/commands/run-plan.ts:117, never the way at line 117), written.decl (src/code/commands/run-plan.ts:118, never the way at line 118) | [The plan of a run elsewhere](#ShipmentRunPlan) | to be assigned |  |
 
 ## Requirement
@@ -39,7 +39,7 @@ The scenarios run 1 of the 1 branch they measure each way.
 - Owner: trame
 - Parameters: `counts` ← [Counts](../std/releases/0.53.0/docs/algebra.md#Counts)
 - Refines: [A specification that runs](product.md#ExecutableSpecification)
-- Served by: [Evidence brought back](commands.md#EvidenceBringing), [Evidence given](commands.md#EvidenceGiving), [Record evidence](commands.md#RecordEvidence), [Ship](commands.md#Ship)
+- Served by: [The actor a name speaks for](commands.md#ActorNamed), [Evidence brought back](commands.md#EvidenceBringing), [Evidence given](commands.md#EvidenceGiving), [Record evidence](commands.md#RecordEvidence), [Ship](commands.md#Ship)
 - Used by: [Ship](commands.md#Ship)
 - Applies: [A version ships through the graph](principles.md#ShippedThroughTheGraph)
 
@@ -94,7 +94,7 @@ How trame ship fingerprints a program it assembles: the program bundled with eve
 
 Decides 1 branch of the code:
 
-- [Ship](commands.md#Ship), `src/code/commands/ship.ts:256`, Rule, `fingerprint === undefined`
+- [Ship](commands.md#Ship), `src/code/commands/ship.ts:262`, Rule, `fingerprint === undefined`
 
 - Decided by: trame
 - Rejected: The program's file alone, its bodies are imported, not written in it: g65 and g66 differed in a body, and their candidates had the same fingerprint; Each file it imports, listed, a fingerprint per file says more, but the bundle already holds them all, in the order Node.js reads them
@@ -177,7 +177,7 @@ What trame ship and trame evidence share: the fingerprint of an artefact on disk
 
 - Data: 6
 
-The scenarios run 3 of the 6 branches they measure each way.
+The scenarios run 4 of the 6 branches they measure each way.
 
 - Owner: trame
 - Parameters: `layout` ← [Project layout](conventions.md#Layout) · `records` ← [Where the SDLC's evidence is kept](#ShippingRecords) · `reading` ← [File reading](architecture.md#FileReading) · `paths` ← [Paths](architecture.md#Paths) · `hashing` ← [Hashing](architecture.md#Hashing) · `sha256` ← [SHA-256](../std/releases/0.53.0/docs/algorithms.md#Sha256) · `encodings` ← [Node.js character encodings](../std/releases/0.53.0/docs/system.md#NodeEncodings) · `json` ← [JSON formatting](../std/releases/0.53.0/docs/text.md#JsonFormatting) · `fingerprints` ← [Fingerprints](engine.md#Fingerprints)

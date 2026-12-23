@@ -253,9 +253,9 @@ Package · `Language`
 
 - Owner: trame
 - Name: trame
-- Version: 177
+- Version: 178
 - How it joins the graph: language
-- Its path: ../../generations/g177
+- Its path: ../../generations/g178
 - Serves: Commands every project runs, written once
 
 ### The people of the repository
@@ -264,10 +264,10 @@ Package · `People`
 
 - Owner: trame
 - Name: team
-- Version: 0.4.1
+- Version: 0.4.3
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: ../team/releases/0.4.1
+- Its path: ../team/releases/0.4.3
 - Serves: Commands every project runs, written once
 
 ### std

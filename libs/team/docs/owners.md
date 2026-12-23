@@ -4,14 +4,29 @@
 
 | Owner | To decide or settle | Errors | To watch | Owns |
 |---|---|---|---|---|
-| ghalaax | 0 | 0 | 0 | 6 |
-| trame | 0 | 0 | 0 | 26 |
+| claude | 0 | 0 | 0 | 1 |
+| ghalaax | 0 | 0 | 1 | 6 |
+| trame | 0 | 0 | 0 | 28 |
+
+<a id="claude"></a>
+
+## claude
+
+Nothing to decide or watch.
+
+### Owns
+
+| Node | Kind | State |
+|---|---|---|
+| [Claude on GitHub](people.md#ClaudeOnGitHub) | Amendment | in force |
 
 <a id="ghalaax"></a>
 
 ## ghalaax
 
-Nothing to decide or watch.
+| Severity | Code | What | Where | Owner | Consequence |
+|---|---|---|---|---|---|
+| warning | `amendment-awaits-approval` | Awaits the approval of ghalaax, who answers for “Claude” | [Claude on GitHub](people.md#ClaudeOnGitHub) | ghalaax |  |
 
 ### Owns
 
@@ -43,6 +58,8 @@ Nothing to decide or watch.
 | [Version 0.3.0](releases.md#R0_3_0) | Release |  |
 | [Version 0.4.0](releases.md#R0_4_0) | Release |  |
 | [Version 0.4.1](releases.md#R0_4_1) | Release |  |
+| [Version 0.4.2](releases.md#R0_4_2) | Release |  |
+| [Version 0.4.3](releases.md#R0_4_3) | Release |  |
 | [What people decided is merged by a person](sdlc.md#MergedByPeopleWhenTheyDecided) | Architecture decision | **held** |
 | [The next version](sdlc.md#NextVersion) | Shipment | **held** |
 | [Merged once it holds, unless people decided](sdlc.md#OurWayOfMerging) | Technical choice | **held** |

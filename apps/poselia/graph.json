@@ -4627,10 +4627,10 @@
       "fields": {
         "owner": "ghalaax",
         "packageName": "trame",
-        "version": "177",
+        "version": "178",
         "joins": "language",
         "from": "path",
-        "at": "../../generations/g177"
+        "at": "../../generations/g178"
       },
       "diagnostics": []
     },
@@ -4657,10 +4657,10 @@
       "fields": {
         "owner": "ghalaax",
         "packageName": "team",
-        "version": "0.4.1",
+        "version": "0.4.3",
         "joins": "library",
         "from": "path",
-        "at": "../../libs/team/releases/0.4.1"
+        "at": "../../libs/team/releases/0.4.3"
       },
       "diagnostics": []
     },
@@ -6286,7 +6286,7 @@
       "kind": "shipment",
       "title": "The public environment, set",
       "source": "src/sdlc.ts:528",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "ghalaax",
         "target": "github"
@@ -6317,7 +6317,9 @@
           "sdlc.ReadThePublicEnvironment"
         ]
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: To ship: The public environment, read is unknown"
+      ]
     },
     {
       "id": "sdlc.EnvironmentWords",
@@ -7638,14 +7640,16 @@
       "kind": "check",
       "title": "The public environment, read",
       "source": "src/sdlc.ts:435",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "ghalaax"
       },
       "result": {
         "code": "2fc79e6d"
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: Checked on another build of its artefacts, by another version of its program or another engine: to check again"
+      ]
     },
     {
       "id": "sdlc.PublicMode",
@@ -8491,7 +8495,7 @@
       },
       "result": {
         "path": "src",
-        "code": "e0073f5d"
+        "code": "2d512e73"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"

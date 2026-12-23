@@ -18,7 +18,7 @@
 | warning | `branch-untested` | 10 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: errors.length (src/code/commands/deliver.ts:56, never the way at line 56), !name \|\| d.id === name (src/code/commands/deliver.ts:57, never the way at line 57), !deliveries.length (src/code/commands/deliver.ts:58, never the way at line 58), d.field(DeliveryField.target) !== DeliveryTarget.page \|\| !component \|\| !environment (src/code/commands/deliver.ts:65, never the way at line 65), !assembly (src/code/commands/deliver.ts:69, never the way at line 69), emitErrors.length (src/code/commands/deliver.ts:71, never the way at line 71), files.find((f) => !f.launches) (src/code/commands/deliver.ts:78, never the way at line 78), f (src/code/commands/deliver.ts:92, never the way at line 92), isFileBody(b) && s.decl (src/code/commands/deliver.ts:96, never run), values.isObject(x) (src/code/commands/deliver.ts:100, never run) | [Deliver](#Deliver) | to be assigned |  |
 | warning | `branch-untested` | 2 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: ctx (src/code/commands/doctor.ts:48, never the way not written), refused (src/code/commands/doctor.ts:50, never the way at line 51) | [Ask the machine](#Doctor) | to be assigned |  |
 | warning | `branch-untested` | 3 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: Array.isArray(found) (src/code/commands/bringing.ts:40, never the way at line 40), reading.existsSync(file) (src/code/commands/bringing.ts:42, never the way at line 42), values.isText(e.seal) (src/code/commands/bringing.ts:48, never the way not written) | [Evidence brought back](#EvidenceBringing) | to be assigned |  |
-| warning | `branch-untested` | 25 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: verdict !== line.passed && verdict !== line.failed && verdict !== line.adopted (src/code/commands/giving.ts:57, never the way at line 57), !target (src/code/commands/giving.ts:59, never the way at line 59), verdict === line.failed (src/code/commands/giving.ts:64, never the way at line 64), asked.note === undefined (src/code/commands/giving.ts:65, never the way at line 65), asked.url === undefined (src/code/commands/giving.ts:65, never the way at line 65), !role (src/code/commands/giving.ts:75, never the way at line 75), Array.isArray(people) (src/code/commands/giving.ts:77, never the way at line 77), Array.isArray(declared) (src/code/commands/giving.ts:81, never the way at line 81), d.agent === by (src/code/commands/giving.ts:82, never the way not written), !mine.length (src/code/commands/giving.ts:83, never the way at line 83), values.isText(d.until) (src/code/commands/giving.ts:84, never the way not written), role.field(RoleField.notAuthor) === true && (principal === author \|\| by === author) (src/code/commands/giving.ts:88, never the way at line 88), subject.kind === KindName.dataset (src/code/commands/giving.ts:93, never run), subject.result<{ reviews?: Row[] }>()?.reviews (src/code/commands/giving.ts:94, never run), (asked.subject === undefined \|\| r.row === asked.subject) (src/code/commands/giving.ts:95, never run), !rows.length (src/code/commands/giving.ts:96, never run), r.language === undefined (src/code/commands/giving.ts:98, never run), team !== undefined (src/code/commands/giving.ts:110, never the way not written), target.kind !== KindName.adr \|\| !out(comp, target, AdrEdge.adopts).length (src/code/commands/giving.ts:115, never the way at line 115), target.kind === KindName.check (src/code/commands/giving.ts:120, never the way not written), fingerprint === undefined (src/code/commands/giving.ts:123, never the way at line 123), target.kind === KindName.review (src/code/commands/giving.ts:126, never run), target.kind === KindName.artifact (src/code/commands/giving.ts:135, never run), asked.url === undefined (src/code/commands/giving.ts:136, never run), e instanceof Refused (src/code/commands/giving.ts:141, never the way not written) | [Evidence given](#EvidenceGiving) | to be assigned |  |
+| warning | `branch-untested` | 25 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: verdict !== line.passed && verdict !== line.failed && verdict !== line.adopted (src/code/commands/giving.ts:60, never the way at line 60), !target (src/code/commands/giving.ts:62, never the way at line 62), verdict === line.failed (src/code/commands/giving.ts:71, never the way at line 71), asked.note === undefined (src/code/commands/giving.ts:72, never the way at line 72), asked.url === undefined (src/code/commands/giving.ts:72, never the way at line 72), !role (src/code/commands/giving.ts:82, never the way at line 82), Array.isArray(people) (src/code/commands/giving.ts:84, never the way at line 84), Array.isArray(declared) (src/code/commands/giving.ts:88, never the way at line 88), d.agent === by (src/code/commands/giving.ts:89, never the way not written), !mine.length (src/code/commands/giving.ts:90, never the way at line 90), values.isText(d.until) (src/code/commands/giving.ts:91, never the way not written), role.field(RoleField.notAuthor) === true && (principal === author \|\| by === author) (src/code/commands/giving.ts:95, never the way at line 95), subject.kind === KindName.dataset (src/code/commands/giving.ts:100, never run), subject.result<{ reviews?: Row[] }>()?.reviews (src/code/commands/giving.ts:101, never run), (asked.subject === undefined \|\| r.row === asked.subject) (src/code/commands/giving.ts:102, never run), !rows.length (src/code/commands/giving.ts:103, never run), r.language === undefined (src/code/commands/giving.ts:105, never run), team !== undefined (src/code/commands/giving.ts:117, never the way not written), target.kind !== KindName.adr \|\| !out(comp, target, AdrEdge.adopts).length (src/code/commands/giving.ts:122, never the way at line 122), target.kind === KindName.check (src/code/commands/giving.ts:127, never the way not written), fingerprint === undefined (src/code/commands/giving.ts:130, never the way at line 130), target.kind === KindName.review (src/code/commands/giving.ts:133, never run), target.kind === KindName.artifact (src/code/commands/giving.ts:142, never run), asked.url === undefined (src/code/commands/giving.ts:143, never run), e instanceof Refused (src/code/commands/giving.ts:148, never the way not written) | [Evidence given](#EvidenceGiving) | to be assigned |  |
 | warning | `branch-untested` | 5 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: values.isText(handle) (src/code/commands/sealing.ts:34, never the way at line 34), Array.isArray(keys) (src/code/commands/sealing.ts:34, never the way at line 34), e.seal !== undefined (src/code/commands/sealing.ts:49, never the way at line 49), keys.get(by) (src/code/commands/sealing.ts:51, never the way at line 51), sealed (src/code/commands/sealing.ts:55, never the way not written) | [How the evidence a command writes is sealed](#EvidenceSealing) | to be assigned |  |
 | warning | `branch-untested` | 5 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: o && ts.isObjectLiteralExpression(o) (src/code/commands/example-rewriting.ts:33, never the way at line 35), ts.isPropertyAssignment(p) (src/code/commands/example-rewriting.ts:34, never the way not written), examples && ts.isArrayLiteralExpression(examples) (src/code/commands/example-rewriting.ts:46, never the way at line 46), !joint \|\| !ts.isStringLiteral(joint) (src/code/commands/example-rewriting.ts:59, never the way at line 59), first (src/code/commands/example-rewriting.ts:61, never the way at line 61) | [Rewriting an example](#ExampleRewriting) | to be assigned |  |
 | warning | `branch-untested` | 8 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: v.result<Judged[]>() (src/code/commands/examples.ts:44, never run), r.held (src/code/commands/examples.ts:44, never run), counts.isEmpty(unmet) (src/code/commands/examples.ts:45, never the way not written), r.error (src/code/commands/examples.ts:50, never run), !o.accept (src/code/commands/examples.ts:52, never run), r.error !== undefined \|\| !v.decl (src/code/commands/examples.ts:60, never run), texts.get(file) (src/code/commands/examples.ts:62, never run), again === undefined (src/code/commands/examples.ts:63, never run) | [Examples](#Examples) | to be assigned |  |
@@ -36,7 +36,7 @@
 | warning | `branch-untested` | 16 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: !version \|\| !what (src/code/commands/release.ts:82, never the way at line 82), existsSync(dest) (src/code/commands/release.ts:96, never the way at line 97), shipsVersion (src/code/commands/release.ts:108, never the way at line 108), Array.isArray(leaves) (src/code/commands/release.ts:110, never the way at line 110), graphDriver.read?.({ key: join(sourceDir, f), file: join(sourceDir, f) }).imports (src/code/commands/release.ts:114, never the way at line 114), deps.counts.any(reaching) (src/code/commands/release.ts:118, never the way at line 118), shipsVersion (src/code/commands/release.ts:120, never the way not written), o.by === undefined (src/code/commands/release.ts:121, never the way at line 121), shipped.status !== deps.exitStatus.success (src/code/commands/release.ts:123, never the way at line 123), path === dir (src/code/commands/release.ts:134, never the way not written), path.startsWith(specifiers.parent) (src/code/commands/release.ts:137, never run), graphDriver.read?.({ key: original, file: original }).imports (src/code/commands/release.ts:142, never the way at line 142), v.owner (src/code/commands/release.ts:161, never the way at line 161), y - x (src/code/commands/release.ts:162, never run), deps.counts.any(goals) (src/code/commands/release.ts:167, never the way at line 167), path.startsWith(specifiers.parent) (src/code/commands/release.ts:172, never the way at line 172) | [Release a version](#Release) | to be assigned |  |
 | warning | `branch-untested` | 5 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: name === undefined (src/code/commands/render-view.ts:29, never the way at line 29), answer.refused !== undefined (src/code/commands/render-view.ts:32, never the way at line 32), o.format === undefined (src/code/commands/render-view.ts:34, never the way at line 34), !format (src/code/commands/render-view.ts:35, never the way at line 35), o.format === undefined (src/code/commands/render-view.ts:35, never run) | [Render a view](#RenderView) | to be assigned |  |
 | warning | `branch-untested` | 1 branch the scenarios and the rules' cases do not run each way: play the case that takes the way left: c (src/code/commands/run.ts:21, never the way at line 21) | [Run a component](#Run) | to be assigned |  |
-| warning | `branch-untested` | 53 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: by === undefined (src/code/commands/ship.ts:94, never the way at line 94), !found (src/code/commands/ship.ts:98, never the way at line 98), o.for === undefined (src/code/commands/ship.ts:102, never the way at line 102), pipeline.errors.length (src/code/commands/ship.ts:119, never the way at line 119), o.for !== undefined (src/code/commands/ship.ts:124, never the way at line 125), !role (src/code/commands/ship.ts:127, never run), Array.isArray(people) (src/code/commands/ship.ts:129, never run), !listed.includes(o.for) (src/code/commands/ship.ts:130, never run), Array.isArray(declared) (src/code/commands/ship.ts:132, never run), d.agent === by && d.for === o.for && deps.values.isText(d.until) (src/code/commands/ship.ts:133, never run), !inForce.length (src/code/commands/ship.ts:134, never run), stepsOf(p, PipelineStage.prove).find((s) => s.origin?.foundations)?.origin?.foundations?.problems (src/code/commands/ship.ts:140, never the way at line 140), foundations(pipeline) > zero (src/code/commands/ship.ts:141, never the way at line 141), !where (src/code/commands/ship.ts:151, never the way at line 151), !assembly (src/code/commands/ship.ts:156, never the way at line 156), emitErrors.length (src/code/commands/ship.ts:158, never the way at line 158), files.find((f) => f.launches) (src/code/commands/ship.ts:164, never the way at line 164), files.find((f) => !f.launches) (src/code/commands/ship.ts:165, never the way at line 165), !component (src/code/commands/ship.ts:182, never the way at line 182), trigger?.type === TriggerType.command (src/code/commands/ship.ts:184, never the way at line 184), made.inTheEngine (src/code/commands/ship.ts:188, never the way not written), code (src/code/commands/ship.ts:197, never run), deps.values.isText(code) (src/code/commands/ship.ts:203, never the way at line 203), fingerprint === undefined \|\| fingerprint !== deps.sequences.last(last) (src/code/commands/ship.ts:216, never the way not written), producer?.kind === KindName.component (src/code/commands/ship.ts:223, never the way at line 223), head(out(step.node, EdgeName.environment)) (src/code/commands/ship.ts:223, never run), producer?.kind === KindName.entry (src/code/commands/ship.ts:224, never the way at line 225), code !== exitStatus.success (src/code/commands/ship.ts:226, never run), !runs (src/code/commands/ship.ts:231, never the way at line 231), settings (src/code/commands/ship.ts:233, never the way at line 233), then.length (src/code/commands/ship.ts:239, never the way at line 239), settings (src/code/commands/ship.ts:239, never the way at line 239), language (src/code/commands/ship.ts:243, never the way not written), errors.length (src/code/commands/ship.ts:247, never the way at line 247), producer?.kind === KindName.component && sdlc.built(path) !== undefined (src/code/commands/ship.ts:253, never the way at line 254), fingerprint === undefined (src/code/commands/ship.ts:256, never the way at line 256), command === line.init && o.by !== undefined (src/code/commands/ship.ts:271, never the way at line 271), environment (src/code/commands/ship.ts:271, never the way at line 271), code (src/code/commands/ship.ts:275, never the way at line 275), step.on (src/code/commands/ship.ts:280, never the way at line 280), passed (src/code/commands/ship.ts:282, never the way at line 282), s.standing ?? s.node.status (src/code/commands/ship.ts:295, never the way at line 295), shipment.result<{ gaps?: readonly { node: string; obligation: string; weight?: string }[] }>()?.gaps (src/code/commands/ship.ts:297, never the way at line 297), foundations(proven) > zero (src/code/commands/ship.ts:299, never the way at line 299), !deps.holds(obligations.map(statusOf)) \|\| blocking.length (src/code/commands/ship.ts:300, never the way at line 301), comp.node(ref).first()?.title (src/code/commands/ship.ts:302, never run), o.promote === undefined (src/code/commands/ship.ts:320, never the way at line 320), o.accept (src/code/commands/ship.ts:320, never the way at line 320), code !== exitStatus.success (src/code/commands/ship.ts:325, never the way at line 326), v.kind === KindName.review (src/code/commands/ship.ts:335, never the way at line 335), v.kind === KindName.scenario (src/code/commands/ship.ts:344, never the way at line 344), shipment.result<{ reached?: readonly string[] }>()?.reached (src/code/commands/ship.ts:358, never the way at line 358), deployedAs === undefined (src/code/commands/ship.ts:361, never the way at line 361) | [Ship](#Ship) | to be assigned |  |
+| warning | `branch-untested` | 54 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: o.by === undefined (src/code/commands/ship.ts:96, never the way at line 96), o.for === undefined (src/code/commands/ship.ts:101, never the way at line 101), !found (src/code/commands/ship.ts:104, never the way at line 104), forWhom === undefined (src/code/commands/ship.ts:108, never the way at line 108), pipeline.errors.length (src/code/commands/ship.ts:125, never the way at line 125), forWhom !== undefined (src/code/commands/ship.ts:130, never the way at line 131), !role (src/code/commands/ship.ts:133, never run), Array.isArray(people) (src/code/commands/ship.ts:135, never run), !listed.includes(forWhom) (src/code/commands/ship.ts:136, never run), Array.isArray(declared) (src/code/commands/ship.ts:138, never run), d.agent === by && d.for === forWhom && deps.values.isText(d.until) (src/code/commands/ship.ts:139, never run), !inForce.length (src/code/commands/ship.ts:140, never run), stepsOf(p, PipelineStage.prove).find((s) => s.origin?.foundations)?.origin?.foundations?.problems (src/code/commands/ship.ts:146, never the way at line 146), foundations(pipeline) > zero (src/code/commands/ship.ts:147, never the way at line 147), !where (src/code/commands/ship.ts:157, never the way at line 157), !assembly (src/code/commands/ship.ts:162, never the way at line 162), emitErrors.length (src/code/commands/ship.ts:164, never the way at line 164), files.find((f) => f.launches) (src/code/commands/ship.ts:170, never the way at line 170), files.find((f) => !f.launches) (src/code/commands/ship.ts:171, never the way at line 171), !component (src/code/commands/ship.ts:188, never the way at line 188), trigger?.type === TriggerType.command (src/code/commands/ship.ts:190, never the way at line 190), made.inTheEngine (src/code/commands/ship.ts:194, never the way not written), code (src/code/commands/ship.ts:203, never run), deps.values.isText(code) (src/code/commands/ship.ts:209, never the way at line 209), fingerprint === undefined \|\| fingerprint !== deps.sequences.last(last) (src/code/commands/ship.ts:222, never the way not written), producer?.kind === KindName.component (src/code/commands/ship.ts:229, never the way at line 229), head(out(step.node, EdgeName.environment)) (src/code/commands/ship.ts:229, never run), producer?.kind === KindName.entry (src/code/commands/ship.ts:230, never the way at line 231), code !== exitStatus.success (src/code/commands/ship.ts:232, never run), !runs (src/code/commands/ship.ts:237, never the way at line 237), settings (src/code/commands/ship.ts:239, never the way at line 239), then.length (src/code/commands/ship.ts:245, never the way at line 245), settings (src/code/commands/ship.ts:245, never the way at line 245), language (src/code/commands/ship.ts:249, never the way not written), errors.length (src/code/commands/ship.ts:253, never the way at line 253), producer?.kind === KindName.component && sdlc.built(path) !== undefined (src/code/commands/ship.ts:259, never the way at line 260), fingerprint === undefined (src/code/commands/ship.ts:262, never the way at line 262), command === line.init && o.by !== undefined (src/code/commands/ship.ts:277, never the way at line 277), environment (src/code/commands/ship.ts:277, never the way at line 277), code (src/code/commands/ship.ts:281, never the way at line 281), step.on (src/code/commands/ship.ts:286, never the way at line 286), passed (src/code/commands/ship.ts:288, never the way at line 288), s.standing ?? s.node.status (src/code/commands/ship.ts:301, never the way at line 301), shipment.result<{ gaps?: readonly { node: string; obligation: string; weight?: string }[] }>()?.gaps (src/code/commands/ship.ts:303, never the way at line 303), foundations(proven) > zero (src/code/commands/ship.ts:305, never the way at line 305), !deps.holds(obligations.map(statusOf)) \|\| blocking.length (src/code/commands/ship.ts:306, never the way at line 307), comp.node(ref).first()?.title (src/code/commands/ship.ts:308, never run), o.promote === undefined (src/code/commands/ship.ts:326, never the way at line 326), o.accept (src/code/commands/ship.ts:326, never the way at line 326), code !== exitStatus.success (src/code/commands/ship.ts:331, never the way at line 332), v.kind === KindName.review (src/code/commands/ship.ts:341, never the way at line 341), v.kind === KindName.scenario (src/code/commands/ship.ts:350, never the way at line 350), shipment.result<{ reached?: readonly string[] }>()?.reached (src/code/commands/ship.ts:364, never the way at line 364), deployedAs === undefined (src/code/commands/ship.ts:367, never the way at line 367) | [Ship](#Ship) | to be assigned |  |
 | warning | `branch-untested` | 21 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: v.library === undefined (src/code/commands/taking.ts:85, never run), g (src/code/commands/taking.ts:86, never the way at line 86), g (src/code/commands/taking.ts:87, never the way at line 87), g (src/code/commands/taking.ts:88, never the way at line 88), g (src/code/commands/taking.ts:96, never the way at line 96), g (src/code/commands/taking.ts:115, never the way at line 115), what.libraries.includes(lib.name) && !referenced.has(lib.name) (src/code/commands/taking.ts:120, never the way at line 120), counts.any(packages) (src/code/commands/taking.ts:121, never the way at line 121), g (src/code/commands/taking.ts:125, never the way at line 125), language (src/code/commands/taking.ts:125, never run), language === undefined (src/code/commands/taking.ts:127, never the way at line 127), goal === undefined (src/code/commands/taking.ts:128, never the way at line 128), c.found?.id (src/code/commands/taking.ts:144, never the way not written), counts.any(declared) (src/code/commands/taking.ts:150, never the way at line 150), served !== undefined (src/code/commands/taking.ts:151, never the way at line 151), lib.version (src/code/commands/taking.ts:156, never run), deps.values.isText(origin) (src/code/commands/taking.ts:158, never run), placed (src/code/commands/taking.ts:158, never run), served === undefined (src/code/commands/taking.ts:175, never the way at line 175), counts.any(missing) && deps.reading.existsSync(configuration) (src/code/commands/taking.ts:186, never the way at line 187), config.libraries (src/code/commands/taking.ts:188, never run) | [What a project takes, written](#Taking) | to be assigned |  |
 | warning | `branch-untested` | 3 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: failed.length \|\| imports.length (src/code/commands/test-kinds.ts:43, never the way at line 43), mine.length (src/code/commands/test-kinds.ts:51, never the way at line 51), viewFailures.length (src/code/commands/test-kinds.ts:53, never the way at line 53) | [Test the laws](#TestKinds) | to be assigned |  |
 | warning | `branch-untested` | 11 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: deps.values.isText(x) (src/code/commands/upgrade.ts:48, never the way at line 48), !o.args.length (src/code/commands/upgrade.ts:52, never the way at line 52), current === undefined \|\| !decl (src/code/commands/upgrade.ts:59, never the way at line 59), c.graph.packageVersions?.(v.ref) (src/code/commands/upgrade.ts:60, never the way at line 60), newest === undefined (src/code/commands/upgrade.ts:63, never the way not written), at === undefined (src/code/commands/upgrade.ts:66, never run), edits.get(file) (src/code/commands/upgrade.ts:68, never the way at line 68), at !== undefined && before !== undefined (src/code/commands/upgrade.ts:70, never the way at line 70), v.decl && join(o.root, v.decl.file) === file (src/code/commands/upgrade.ts:84, never run), starts.find((l) => l > e.line) (src/code/commands/upgrade.ts:87, never run), code (src/code/commands/upgrade.ts:102, never run) | [Upgrade](#Upgrade) | to be assigned |  |
@@ -48,7 +48,7 @@
 
 ### A project's packages installed by the engine, from the graph
 
-`InstalledByTheEngine` · `src/commands.ts:410` · status: **held** · published
+`InstalledByTheEngine` · `src/commands.ts:423` · status: **held** · published
 
 The packages a project reads are installed where they lie by the engine, by the rule the run plan follows on a runner (since g174).
 
@@ -70,7 +70,7 @@ Consequences: The run plan and trame install read one rule (PackagesWhereTheyLie
 
 ### What the scenarios run is measured on demand, and kept as evidence
 
-`MeasureAsEvidence` · `src/commands.ts:325` · status: **held** · published
+`MeasureAsEvidence` · `src/commands.ts:338` · status: **held** · published
 
 A build counts nothing; a measure is made when asked, in a process of its own, and recorded as sealed evidence that every build reads while it speaks of the code as it is.
 
@@ -90,6 +90,27 @@ Consequences: A build counts nothing, as before g156. The engine's API measures 
 - Applied by: [Measure what the scenarios run](#Measure), [A measure in a fresh process](engine.md#FreshMeasure), [A measure recorded](shipping.md#MeasureRecording), [Where measures are kept](shipping.md#MeasureRecords)
 
 ## Functions
+
+<a id="ActorNamed"></a>
+
+### The actor a name speaks for
+
+`ActorNamed` · `src/commands.ts:252` · status: **held**
+
+Who acts, or whom for, as a command's line names them (--by, --for): an actor by its handle, or by one of its identities elsewhere when one actor alone declares it, such as the login on GitHub a workflow gives for the person who started it (since g178). A name no actor answers to is kept as it is, and the role that signs refuses it by that name.
+
+3 branches:
+
+- Data: 3
+
+The scenarios run 3 of the 3 branches they measure each way.
+
+- Owner: trame
+- Parameters: `counts` ← [Counts](../std/releases/0.53.0/docs/algebra.md#Counts) · `values` ← [Types of values](../std/releases/0.53.0/docs/algebra.md#ValueTypes)
+- Body: `./code/commands/actor-named.ts` (typescript)
+- Serves: [Ship only what holds](shipping.md#ShipOnlyWhatHolds)
+- Verified by: [Evidence given for someone](command-scenarios.md#EvidenceForSomeone)
+- Used by: [Evidence given](#EvidenceGiving), [Ship](#Ship)
 
 <a id="AddOns"></a>
 
@@ -118,7 +139,7 @@ The scenarios run 2 of the 12 branches they measure each way.
 
 ### An amendment prepared
 
-`Amending` · `src/commands.ts:346` · status: **held**
+`Amending` · `src/commands.ts:359` · status: **held**
 
 A chosen value of a node changed by an amendment, compiled first with the graph in memory, the day it comes into force: what it would change, or why it is refused (a value code is built on, a cited one without its source, a value of another type, an error raised). It writes nothing: trame amend and trame dev record it, through the port "Where an amendment goes".
 
@@ -164,7 +185,7 @@ The scenarios run 8 of the 17 branches they measure each way.
 
 ### Evidence brought back
 
-`EvidenceBringing` · `src/commands.ts:268` · status: **held**
+`EvidenceBringing` · `src/commands.ts:281` · status: **held**
 
 What a run elsewhere recorded and sealed (a runner of GitHub, D2), which a command downloaded and whose attestation it verified: the records the project does not hold yet, refused whole when a seal does not match what a record says, and the dossiers of its shipments not there yet. It writes nothing: the command that asks records what it gives (since g149).
 
@@ -186,19 +207,19 @@ The scenarios run 4 of the 7 branches they measure each way.
 
 ### Evidence given
 
-`EvidenceGiving` · `src/commands.ts:254` · status: **held**
+`EvidenceGiving` · `src/commands.ts:267` · status: **held**
 
 What a person gives, attributed to them, on what is there now: a check made by hand (for the artefacts as last built), a review (each row of a dataset in each language, or a node as it is written), where an artefact was deployed, an adoption of a library's decisions by their owner. Refused to someone not of the role that signs it, or who reviews their own work when the role forbids it. It writes nothing: trame evidence and the page, through trame dev, record what it gives (since g146).
 
-35 branches:
+36 branches:
 
-- Data: 34
+- Data: 35
 - Answer: 1
 
-The scenarios run 10 of the 35 branches they measure each way.
+The scenarios run 11 of the 36 branches they measure each way.
 
 - Owner: trame
-- Parameters: `line` ← [Trame's commands](conventions.md#TrameCommands) · `sdlc` ← [Evidence of the SDLC](shipping.md#SdlcEvidence) · `sequences` ← [Sequences](../std/releases/0.53.0/docs/algebra.md#Sequences) · `counts` ← [Counts](../std/releases/0.53.0/docs/algebra.md#Counts) · `values` ← [Types of values](../std/releases/0.53.0/docs/algebra.md#ValueTypes) · `messages` ← [Messages of the commands](messages.md#CommandMessages)
+- Parameters: `line` ← [Trame's commands](conventions.md#TrameCommands) · `sdlc` ← [Evidence of the SDLC](shipping.md#SdlcEvidence) · `actors` ← [The actor a name speaks for](#ActorNamed) · `sequences` ← [Sequences](../std/releases/0.53.0/docs/algebra.md#Sequences) · `counts` ← [Counts](../std/releases/0.53.0/docs/algebra.md#Counts) · `values` ← [Types of values](../std/releases/0.53.0/docs/algebra.md#ValueTypes) · `messages` ← [Messages of the commands](messages.md#CommandMessages)
 - Body: `./code/commands/giving.ts` (typescript)
 - Effects: read
 - Serves: [Ship only what holds](shipping.md#ShipOnlyWhatHolds)
@@ -231,7 +252,7 @@ The scenarios run 2 of the 7 branches they measure each way.
 
 ### Rewriting an example
 
-`ExampleRewriting` · `src/commands.ts:595` · status: **held**
+`ExampleRewriting` · `src/commands.ts:608` · status: **held**
 
 An example's output written again where its element's declaration has it: as JSON, or as the lines its array joins.
 
@@ -278,7 +299,7 @@ The scenarios run 14 of the 54 branches they measure each way.
 
 ### What a person may do to a project, through the API
 
-`ProjectActs` · `src/commands.ts:519` · status: **held**
+`ProjectActs` · `src/commands.ts:532` · status: **held**
 
 On the project a command runs for: amend a value, give evidence, bring back what a run elsewhere recorded, record a measure of what the scenarios run; each refused with what refuses it, or recorded with the writer of the command that gives them (since g159, the dispatch's until then). The dispatch gives them to a command of the project, trame ship to a check whose program runs in the engine.
 
@@ -344,7 +365,7 @@ The scenarios run 3 of the 9 branches they measure each way.
 
 ### A module of references
 
-`ReferencesModule` · `src/commands.ts:443` · status: **held**
+`ReferencesModule` · `src/commands.ts:456` · status: **held**
 
 Writes the packages of Trame a project uses as package nodes, as a person would: trame init writes the first, an advance the example's language.
 
@@ -387,7 +408,7 @@ The scenarios run 0 of the 5 branches they measure each way.
 
 ### What a project takes, written
 
-`Taking` · `src/commands.ts:458` · status: **held**
+`Taking` · `src/commands.ts:471` · status: **held**
 
 What trame init writes into a project that does not take the libraries' compositions yet (since g139): in a module of its own, a choice that takes each in the project's environment where it belongs (or a new one), the packages of the libraries it lacks, and the decision that adopts the libraries' and applies the choices; never over a file.
 
@@ -442,7 +463,7 @@ The scenarios run 40 of the 66 branches they measure each way.
 
 ### Amend
 
-`Amend` · `src/commands.ts:363` · status: **held**
+`Amend` · `src/commands.ts:376` · status: **held**
 
 Changes a chosen value of a node by an amendment: who, why, from when, the value. What it would change is said first (statuses, issues raised, a criterion or a scenario that would fail); unless it raises an error (or --accept), it is recorded where the project's amendments go, and its owner's approval awaited when someone else wrote it. --dry-run only says. A cited value changes only with its source (--source); a value code is built on, never from here.
 
@@ -468,7 +489,7 @@ The scenarios run 3 of the 7 branches they measure each way.
 
 ### Assemble a component
 
-`Assemble` · `src/commands.ts:494` · status: **held**
+`Assemble` · `src/commands.ts:507` · status: **held**
 
 Triggered by `command assemble`
 
@@ -512,7 +533,7 @@ The scenarios run 0 of the 13 branches they measure each way.
 
 ### A command of the project, or a view
 
-`CommandOrView` · `src/commands.ts:579` · status: **held**
+`CommandOrView` · `src/commands.ts:592` · status: **held**
 
 Any other word: the name of a view, or of a command of the project (E3), whose component is assembled for its environment and run with the rest of the line, as trame run would. A command of the engine it does not keep is asked here first (since g119): the project's of that name replaces it. A program whose commands run in the engine is imported in the engine's process, with the engine's modules.
 
@@ -566,7 +587,7 @@ The scenarios run 0 of the 12 branches they measure each way.
 
 ### Ask the machine
 
-`Doctor` · `src/commands.ts:298` · status: **held**
+`Doctor` · `src/commands.ts:311` · status: **held**
 
 trame doctor: does this machine run Trame? It says the day, writes a file and reads it back, copies a directory and compares the copy, runs a program with the engine's loader, keeps a run until a file changes, serves HTTP on a port the system gives, waits, and asks the registry about the project's packages: one line for each, and the status of the whole. Run on a machine by a check of Trame's shipment, it proves the realizations no scenario in memory can run.
 
@@ -595,7 +616,7 @@ The scenarios run 2 of the 5 branches they measure each way.
 
 ### Examples
 
-`Examples` · `src/commands.ts:607` · status: **held**
+`Examples` · `src/commands.ts:620` · status: **held**
 
 trame examples [--accept]: the examples of the project's syntax elements not met, with what they write; written again in their declarations with --accept.
 
@@ -621,7 +642,7 @@ The scenarios run 0 of the 8 branches they measure each way.
 
 ### Help
 
-`Help` · `src/commands.ts:622` · status: **held**
+`Help` · `src/commands.ts:635` · status: **held**
 
 What a person may type here: the commands of the engine, those of the project with the entry point and the component each runs, and the views.
 
@@ -647,7 +668,7 @@ The scenarios run 0 of the 7 branches they measure each way.
 
 ### Start a project
 
-`Init` · `src/commands.ts:476` · status: **held**
+`Init` · `src/commands.ts:489` · status: **held**
 
 In an empty directory: its configuration (the generation that runs, the libraries the language's home uses), a first module with the goal it serves, the guide for agents and the skill, then its manifest, by a fresh engine.
 
@@ -676,7 +697,7 @@ The scenarios run 12 of the 28 branches they measure each way.
 
 ### Install the packages the project reads
 
-`Install` · `src/commands.ts:395` · status: **held**
+`Install` · `src/commands.ts:408` · status: **held**
 
 The packages the project reads, installed where they lie from each lockfile, as the run plan installs them on a runner (PackagesWhereTheyLie): those of a directory whose packages are not there yet; nothing when all are (since g174). Kept: it runs before the graph can load, and the launcher asks it when the project's packages are missing.
 
@@ -703,7 +724,7 @@ The scenarios run 1 of the 2 branches they measure each way.
 
 ### Measure what the scenarios run
 
-`Measure` · `src/commands.ts:313` · status: **held**
+`Measure` · `src/commands.ts:326` · status: **held**
 
 The project compiled in a process V8 counts from before its code is read, each scenario inside a measure of the code it runs; what the scenarios ran of each node of its code that a scenario verifies, printed as JSON (since g158). The engine's API starts it in a fresh process for trame coverage: a build counts nothing.
 
@@ -757,7 +778,7 @@ The scenarios run 3 of the 5 branches they measure each way.
 
 ### Record evidence
 
-`RecordEvidence` · `src/commands.ts:280` · status: **held**
+`RecordEvidence` · `src/commands.ts:293` · status: **held**
 
 trame evidence <node> passed|failed|adopted --by <name>: records what a person gives, as the function that gives evidence says it.
 
@@ -784,7 +805,7 @@ The scenarios run 2 of the 8 branches they measure each way.
 
 ### Fill the registry
 
-`Registry` · `src/commands.ts:428` · status: **held**
+`Registry` · `src/commands.ts:441` · status: **held**
 
 Publishes to the registry of this machine the generations frozen in the language's home (each with its language) and the releases of its libraries; after a clone, what fills the registry again.
 
@@ -810,7 +831,7 @@ The scenarios run 1 of the 5 branches they measure each way.
 
 ### Release a version
 
-`Release` · `src/commands.ts:558` · status: **held**
+`Release` · `src/commands.ts:571` · status: **held**
 
 Freezes a version of a library under releases/<version>: its graph, its code, and its documents written at that version; links the language at the same place, so that the copy reaches it as the library does; then writes the release in the library's module of releases. Refused when something is left to decide or in error.
 
@@ -837,7 +858,7 @@ The scenarios run 3 of the 19 branches they measure each way.
 
 ### Run a component
 
-`Run` · `src/commands.ts:505` · status: **held**
+`Run` · `src/commands.ts:518` · status: **held**
 
 Assembles, then runs the program and exits with its code.
 
@@ -863,23 +884,23 @@ The scenarios run 0 of the 1 branch they measure each way.
 
 ### Ship
 
-`Ship` · `src/commands.ts:538` · status: **held**
+`Ship` · `src/commands.ts:551` · status: **held**
 
 trame ship <shipment> --by <name>: runs the shipment's pipeline as the engine computes it (the one the view of the pipelines shows): builds its artefacts (and those its checks read), runs the checks a program of the SDLC makes, records what they found as evidence attributed to the person who ships; compiles again, and refuses while an obligation does not hold, saying which and whose (requirement "Ship only what holds"); then runs the programs that deploy it, in order, and writes its dossier. --dry-run stops before deploying. The programs of the SDLC are assembled for the shipment's environment.
 
 Triggered by `command ship`
 
-63 branches:
+64 branches:
 
 - Rule: 1
-- Data: 60
+- Data: 61
 - Answer: 1
 - Own workings: 1
 
-The scenarios run 10 of the 63 branches they measure each way.
+The scenarios run 10 of the 64 branches they measure each way.
 
 - Owner: trame
-- Parameters: `exitStatus` ← [Exit status](../std/releases/0.53.0/docs/system.md#ExitStatus) · `line` ← [Trame's commands](conventions.md#TrameCommands) · `preparation` ← [Preparation](#Preparation) · `deliver` ← [Deliver](#Deliver) · `assembly` ← [Assembly](engine.md#Assembly) · `assembler` ← [Assembler](#Assembler) · `sdlc` ← [Evidence of the SDLC](shipping.md#SdlcEvidence) · `sealing` ← [How the evidence a command writes is sealed](#EvidenceSealing) · `runPlan` ← [The plan of a run elsewhere](shipping.md#ShipmentRunPlan) · `holds` ← [Ship only what holds](shipping.md#ShipOnlyWhatHolds) · `bundler` ← [Bundler](architecture.md#Bundler) · `led` ← [The names a bundle is led by](delivery.md#NamesLed) · `programBundle` ← [The fingerprint of a program](shipping.md#ProgramBundle) · `currentProcess` ← [Process](architecture.md#Process) · `projectCommands` ← [The project's commands](#ProjectCommands) · `events` ← [Node.js events](../std/releases/0.53.0/docs/system.md#NodeEvents) · `reading` ← [File reading](architecture.md#FileReading) · `writing` ← [File writing](architecture.md#FileWriting) · `paths` ← [Paths](architecture.md#Paths) · `encodings` ← [Node.js character encodings](../std/releases/0.53.0/docs/system.md#NodeEncodings) · `terminal` ← [Terminal](architecture.md#Terminal) · `sequences` ← [Sequences](../std/releases/0.53.0/docs/algebra.md#Sequences) · `counts` ← [Counts](../std/releases/0.53.0/docs/algebra.md#Counts) · `values` ← [Types of values](../std/releases/0.53.0/docs/algebra.md#ValueTypes) · `engines` ← [The fingerprint of an engine](engine.md#EngineFingerprint) · `messages` ← [Messages of the commands](messages.md#CommandMessages) · `page` ← [The project's page](#ProjectPage) · `reader` ← [Syntax reader](syntax.md#SyntaxReader) · `gnu` ← [Positions in a file](../std/releases/0.53.0/docs/text.md#GnuPositions) · `person` ← [Who a program is given](shipping.md#ProgramPerson) · `acts` ← [What a person may do to a project, through the API](#ProjectActs) · `place` ← [Where an amendment goes](architecture.md#AmendmentPlace)
+- Parameters: `exitStatus` ← [Exit status](../std/releases/0.53.0/docs/system.md#ExitStatus) · `line` ← [Trame's commands](conventions.md#TrameCommands) · `preparation` ← [Preparation](#Preparation) · `deliver` ← [Deliver](#Deliver) · `assembly` ← [Assembly](engine.md#Assembly) · `assembler` ← [Assembler](#Assembler) · `sdlc` ← [Evidence of the SDLC](shipping.md#SdlcEvidence) · `sealing` ← [How the evidence a command writes is sealed](#EvidenceSealing) · `runPlan` ← [The plan of a run elsewhere](shipping.md#ShipmentRunPlan) · `actors` ← [The actor a name speaks for](#ActorNamed) · `holds` ← [Ship only what holds](shipping.md#ShipOnlyWhatHolds) · `bundler` ← [Bundler](architecture.md#Bundler) · `led` ← [The names a bundle is led by](delivery.md#NamesLed) · `programBundle` ← [The fingerprint of a program](shipping.md#ProgramBundle) · `currentProcess` ← [Process](architecture.md#Process) · `projectCommands` ← [The project's commands](#ProjectCommands) · `events` ← [Node.js events](../std/releases/0.53.0/docs/system.md#NodeEvents) · `reading` ← [File reading](architecture.md#FileReading) · `writing` ← [File writing](architecture.md#FileWriting) · `paths` ← [Paths](architecture.md#Paths) · `encodings` ← [Node.js character encodings](../std/releases/0.53.0/docs/system.md#NodeEncodings) · `terminal` ← [Terminal](architecture.md#Terminal) · `sequences` ← [Sequences](../std/releases/0.53.0/docs/algebra.md#Sequences) · `counts` ← [Counts](../std/releases/0.53.0/docs/algebra.md#Counts) · `values` ← [Types of values](../std/releases/0.53.0/docs/algebra.md#ValueTypes) · `engines` ← [The fingerprint of an engine](engine.md#EngineFingerprint) · `messages` ← [Messages of the commands](messages.md#CommandMessages) · `page` ← [The project's page](#ProjectPage) · `reader` ← [Syntax reader](syntax.md#SyntaxReader) · `gnu` ← [Positions in a file](../std/releases/0.53.0/docs/text.md#GnuPositions) · `person` ← [Who a program is given](shipping.md#ProgramPerson) · `acts` ← [What a person may do to a project, through the API](#ProjectActs) · `place` ← [Where an amendment goes](architecture.md#AmendmentPlace)
 - Body: `./code/commands/ship.ts` (typescript)
 - Effects: asynchronous, execution, keeps, process, read, terminal, time, write
 - Serves: [Ship only what holds](shipping.md#ShipOnlyWhatHolds)
@@ -920,7 +941,7 @@ The scenarios run 0 of the 3 branches they measure each way.
 
 ### Upgrade
 
-`Upgrade` · `src/commands.ts:378` · status: **held**
+`Upgrade` · `src/commands.ts:391` · status: **held**
 
 Moves each package of Trame the project references, or those named, to the newest version its origin holds: the reference written again in its module, then the manifest (C1, since g100).
 
