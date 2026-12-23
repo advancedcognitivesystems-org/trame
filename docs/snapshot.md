@@ -1,6 +1,6 @@
 # Snapshot
 
-*The exact state expected on 19 December 2026, without history: the values in force, without the amendments that produced them.*
+*The exact state expected on 23 December 2026, without history: the values in force, without the amendments that produced them.*
 
 ## Trame · Architecture
 
@@ -429,7 +429,7 @@ Decision · `PersonSamples`
 Decision · `ProjectSamples`
 
 - Decided by: trame
-- Value: { release: { version: 99.0.0, what: A version released in memory, by a scenario, by: claude }, imported: { library: std, specifier: #std/*, module: src/algebra.ts }, delivery: StagedPage, shipments: { runners: RunnersWritten, preview: Preview, publicVersion: PublicVersion }, carried: Note, kept: { decided: { fields: { heading: { type: text }, written: { type: date }, tags: { type: list, of: { type: text } }, mood: { type: text } }, key: heading }, undecided: { fields: { title: { type: text }, written: { type: text }, tags: { type: list, of: { type: text } } }, key: title }, changed: written, subject: Somewhere, by: tester }, handCheck: { check: OnAPhone, tester: ghalaax, stranger: someone-else }, delegated: { check: OnALaptop, agent: lea, person: karim, within: 2026-12-01, after: 2027-01-05 }, command: { name: prepare-storage, argument: --dry-run, environment: Local, component: The service's SDLC }, libraryCommand: { name: pull-request, argument: A change, component: The library's commands }, started: { title: Started in memory, owner: ghalaax }, registry: { home: ., generation: g93 } }
+- Value: { release: { version: 99.0.0, what: A version released in memory, by a scenario, by: claude }, imported: { library: std, specifier: #std/*, module: src/algebra.ts }, delivery: StagedPage, shipments: { runners: RunnersWritten, preview: Preview, publicVersion: PublicVersion }, carried: Note, kept: { decided: { fields: { heading: { type: text }, written: { type: date }, tags: { type: list, of: { type: text } }, mood: { type: text } }, key: heading }, undecided: { fields: { title: { type: text }, written: { type: text }, tags: { type: list, of: { type: text } } }, key: title }, changed: written, subject: Somewhere, by: tester }, handCheck: { check: OnAPhone, tester: ghalaax, stranger: someone-else }, delegated: { check: OnALaptop, agent: lea, person: karim, login: karim-on-github, within: 2026-12-01, after: 2027-01-05 }, command: { name: prepare-storage, argument: --dry-run, environment: Local, component: The service's SDLC }, libraryCommand: { name: pull-request, argument: A change, component: The library's commands }, started: { title: Started in memory, owner: ghalaax }, registry: { home: ., generation: g93 } }
 
 ### Declarations rewritten
 
@@ -623,7 +623,7 @@ Scenario · `EvidenceForSomeone` · **held**
 
 - Owner: trame
 - Parameters: { evidence: commands.RecordEvidence, writeLog: architecture.WriteLog, currentProcess: architecture.Process, paths: architecture.Paths, layout: conventions.Layout, records: shipping.ShippingRecords, samples: command-scenarios.ProjectSamples, line: conventions.TrameCommands, exitStatus: std/system.ExitStatus, checks: signatures/seals.SealChecks, counts: std/algebra.Counts, messages: messages.ScenarioMessages }
-- Verifies: Record evidence, Evidence given
+- Verifies: Record evidence, Evidence given, The actor a name speaks for
 - In: Test
 - Depends on: Record evidence, Write log, Process, Paths, Project layout, Where the SDLC's evidence is kept, What the scenarios ask of those projects, Trame's commands, Messages of the scenarios
 
@@ -901,6 +901,14 @@ Architecture decision · `MeasureAsEvidence` · **held**
 - Serves: Every choice is a strategy of its domain
 - Applied by: Measure what the scenarios run, A measure in a fresh process, A measure recorded, Where measures are kept
 
+### The actor a name speaks for
+
+Function · `ActorNamed` · **held**
+
+- Owner: trame
+- Parameters: { counts: std/algebra.Counts, values: std/algebra.ValueTypes }
+- Serves: Ship only what holds
+
 ### The add-ons of a command the engine keeps
 
 Function · `AddOns` · **held**
@@ -942,9 +950,9 @@ Function · `EvidenceBringing` · **held**
 Function · `EvidenceGiving` · **held**
 
 - Owner: trame
-- Parameters: { line: conventions.TrameCommands, sdlc: shipping.SdlcEvidence, sequences: std/algebra.Sequences, counts: std/algebra.Counts, values: std/algebra.ValueTypes, messages: messages.CommandMessages }
+- Parameters: { line: conventions.TrameCommands, sdlc: shipping.SdlcEvidence, actors: commands.ActorNamed, sequences: std/algebra.Sequences, counts: std/algebra.Counts, values: std/algebra.ValueTypes, messages: messages.CommandMessages }
 - Serves: Ship only what holds
-- Depends on: Trame's commands, Evidence of the SDLC, Messages of the commands
+- Depends on: Trame's commands, Evidence of the SDLC, The actor a name speaks for, Messages of the commands
 
 ### How the evidence a command writes is sealed
 
@@ -1219,10 +1227,10 @@ Entry point · `Ship` · **held**
 
 - Owner: trame
 - Trigger: { type: command, name: ship }
-- Parameters: { exitStatus: std/system.ExitStatus, line: conventions.TrameCommands, preparation: commands.Preparation, deliver: commands.Deliver, assembly: engine.Assembly, assembler: commands.Assembler, sdlc: shipping.SdlcEvidence, sealing: commands.EvidenceSealing, runPlan: shipping.ShipmentRunPlan, holds: (rule), bundler: architecture.Bundler, led: delivery.NamesLed, programBundle: shipping.ProgramBundle, currentProcess: architecture.Process, projectCommands: commands.ProjectCommands, events: std/system.NodeEvents, reading: architecture.FileReading, writing: architecture.FileWriting, paths: architecture.Paths, encodings: std/system.NodeEncodings, terminal: architecture.Terminal, sequences: std/algebra.Sequences, counts: std/algebra.Counts, values: std/algebra.ValueTypes, engines: engine.EngineFingerprint, messages: messages.CommandMessages, page: commands.ProjectPage, reader: syntax.SyntaxReader, gnu: std/text.GnuPositions, person: shipping.ProgramPerson, acts: commands.ProjectActs, place: architecture.AmendmentPlace }
+- Parameters: { exitStatus: std/system.ExitStatus, line: conventions.TrameCommands, preparation: commands.Preparation, deliver: commands.Deliver, assembly: engine.Assembly, assembler: commands.Assembler, sdlc: shipping.SdlcEvidence, sealing: commands.EvidenceSealing, runPlan: shipping.ShipmentRunPlan, actors: commands.ActorNamed, holds: (rule), bundler: architecture.Bundler, led: delivery.NamesLed, programBundle: shipping.ProgramBundle, currentProcess: architecture.Process, projectCommands: commands.ProjectCommands, events: std/system.NodeEvents, reading: architecture.FileReading, writing: architecture.FileWriting, paths: architecture.Paths, encodings: std/system.NodeEncodings, terminal: architecture.Terminal, sequences: std/algebra.Sequences, counts: std/algebra.Counts, values: std/algebra.ValueTypes, engines: engine.EngineFingerprint, messages: messages.CommandMessages, page: commands.ProjectPage, reader: syntax.SyntaxReader, gnu: std/text.GnuPositions, person: shipping.ProgramPerson, acts: commands.ProjectActs, place: architecture.AmendmentPlace }
 - Serves: Ship only what holds
 - Part of: Trame on the command line
-- Depends on: Trame's commands, Preparation, Deliver, Assembly, Assembler, Evidence of the SDLC, How the evidence a command writes is sealed, The plan of a run elsewhere, Ship only what holds, Bundler, The names a bundle is led by, The fingerprint of a program, Process, The project's commands, File reading, File writing, Paths, Terminal, The fingerprint of an engine, Messages of the commands, The project's page, Syntax reader, Who a program is given, What a person may do to a project, through the API, Where an amendment goes
+- Depends on: Trame's commands, Preparation, Deliver, Assembly, Assembler, Evidence of the SDLC, How the evidence a command writes is sealed, The plan of a run elsewhere, The actor a name speaks for, Ship only what holds, Bundler, The names a bundle is led by, The fingerprint of a program, Process, The project's commands, File reading, File writing, Paths, Terminal, The fingerprint of an engine, Messages of the commands, The project's page, Syntax reader, Who a program is given, What a person may do to a project, through the API, Where an amendment goes
 
 ### Test the laws
 
@@ -2414,10 +2422,10 @@ Package · `People`
 
 - Owner: trame
 - Name: team
-- Version: 0.4.0
+- Version: 0.4.3
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: libs/team/releases/0.4.0
+- Its path: libs/team/releases/0.4.3
 - Serves: A single source of truth
 
 ### The signatures
@@ -4921,6 +4929,20 @@ Release · `G177`
 - Language archived: 65b7699c17b5b8d9
 - Releases: Trame on the command line
 - Assembled by: Generation 176
+
+### Generation 178
+
+Release · `G178`
+
+- Released by: trame
+- Version: g178
+- Released on: 2026-12-23
+- What changes: a name on the line (--by, --for) is an actor's handle or one of its identities elsewhere, such as the login on GitHub a workflow gives, read from the whole graph (ActorNamed)
+- Fingerprint: f00bfcbedf576474
+- Language: shared
+- Language archived: 65b7699c17b5b8d9
+- Releases: Trame on the command line
+- Assembled by: Generation 177
 
 ### Generation 18
 

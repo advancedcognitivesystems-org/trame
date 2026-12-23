@@ -13,7 +13,7 @@ import { ReadAsTheRepositorySays } from "./sdlc"
 import { PayloadBuilder, Assembly, Project, PackagesWhereTheyLie, Compiler, Lock, References, DateBundle, Watching, ShipmentPipeline, Views, EngineFingerprint, ProjectRuns, FreshMeasure, Relaunched } from "./engine"
 import {
   CommandOrView, RenderView, Assemble, Assembler, TestKinds, Publish, Audit, Release, WriteManifest, Run,
-  Deliver, Ship, RecordEvidence, EvidenceGiving, EvidenceBringing, Doctor, Advance, Amend, Amending, Init, ReferencesModule, Registry, Upgrade,
+  Deliver, Ship, RecordEvidence, EvidenceGiving, ActorNamed, EvidenceBringing, Doctor, Advance, Amend, Amending, Init, ReferencesModule, Registry, Upgrade,
   ProjectCommands, Help, Examples, ExampleRewriting, Preparation, AddOns, Taking, ProjectPage, Measure, ProjectActs, EvidenceSealing, Install,
 } from "./commands"
 import { DoctorProbe, Asking, ClockAnswers, FilesAnswer, TreesAnswer, ProgramsAnswer, RunsAnswer, ServerAnswers, TimerAnswers, RegistryAnswers, InstallerAnswers } from "./doctor"
@@ -385,7 +385,7 @@ export const ProjectSamples = decision<{
    * A check by hand of the example, which an agent signs for one of the role's people (C4): a day within its delegation,
    * once what it checks was built, and a day the delegation is over.
    */
-  delegated: { check: string; agent: string; person: string; within: string; after: string }
+  delegated: { check: string; agent: string; person: string; login: string; within: string; after: string }
   /**
    * A command of the example (E3): the word typed, a word after it the program receives, the environment the dispatch
    * reads, and the title of the component that runs it.
@@ -411,7 +411,7 @@ export const ProjectSamples = decision<{
       by: "tester",
     },
     handCheck: { check: "OnAPhone", tester: "ghalaax", stranger: "someone-else" },
-    delegated: { check: "OnALaptop", agent: "lea", person: "karim", within: "2026-12-01", after: "2027-01-05" },
+    delegated: { check: "OnALaptop", agent: "lea", person: "karim", login: "karim-on-github", within: "2026-12-01", after: "2027-01-05" },
     command: { name: "prepare-storage", argument: "--dry-run", environment: "Local", component: "The service's SDLC" },
     libraryCommand: { name: "pull-request", argument: "A change", component: "The library's commands" },
     started: { title: "Started in memory", owner: "ghalaax" },
@@ -1066,11 +1066,12 @@ export const EvidenceBroughtBack = scenario({
  * Evidence given for someone
  * In the example, Léa is not an operator: the check she signs alone is refused. A delegation of the role lets her act
  * for Karim until the last day of December: the check she signs for him, on the first of December, is his, she is named
- * with it, sealed with the rest. Once the delegation is over, the same is refused.
+ * with it, sealed with the rest; given for his login on GitHub, as a workflow names him, it is his too (since g178).
+ * Once the delegation is over, the same is refused.
  */
 export const EvidenceForSomeone = scenario({
   owner: "trame",
-  verifies: [RecordEvidence, EvidenceGiving],
+  verifies: [RecordEvidence, EvidenceGiving, ActorNamed],
   env: Test,
   deps: {
     evidence: RecordEvidence, writeLog: WriteLog, currentProcess: Process, paths: Paths, layout: Layout, records: ShippingRecords,
@@ -1078,7 +1079,7 @@ export const EvidenceForSomeone = scenario({
   },
   body: (d) => async (check) => {
     const { writeLog, paths, layout, records, line, messages, counts } = d
-    const { check: node, agent, person, within, after } = d.samples.delegated
+    const { check: node, agent, person, login, within, after } = d.samples.delegated
     const file = paths.join(d.currentProcess.cwd(), layout.evidence, records.evidence + layout.evidenceExtension)
     const recorded = () => (JSON.parse(writeLog.written().get(file) ?? JSON.stringify([])) as { node: string; by?: string; through?: string[]; seal?: string }[])
       .filter((e) => e.node.endsWith(node))
@@ -1093,6 +1094,11 @@ export const EvidenceForSomeone = scenario({
       }
     }
     check(messages.agentAloneRefused(agent), await refused([node, line.passed, line.by, agent, line.at, within]))
+    const byLogin = await d.evidence({ params: { command: line.evidence }, body: { args: [node, line.passed, line.by, agent, line.for, login, line.at, within] } })
+    const theirs = recorded()
+    const [first] = theirs
+    check(messages.givenForTheirLogin(agent, login, person), byLogin.status === d.exitStatus.success && counts.single(theirs) && first?.by === person &&
+      JSON.stringify(first?.through) === JSON.stringify([agent]))
     const given = await d.evidence({ params: { command: line.evidence }, body: { args: [node, line.passed, line.by, agent, line.for, person, line.at, within] } })
     const mine = recorded()
     const [entry] = mine

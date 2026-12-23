@@ -1,6 +1,6 @@
 # Layers
 
-*The graph in force on 19 December 2026, ordered by distance to the goals.*
+*The graph in force on 23 December 2026, ordered by distance to the goals.*
 
 ```mermaid
 flowchart TB
@@ -78,17 +78,17 @@ flowchart TB
   end
   subgraph sdlc["npm · SDLC"]
     n60["What people decided is merged by a person<br/><small>Architecture decision</small>"]:::held
-    n61["The next version<br/><small>Shipment</small>"]:::held
+    n61["The next version<br/><small>Shipment</small>"]:::unknown
     n62["How a version is published on npm<br/><small>Decision</small>"]:::neutral
     n63["The npm workflow<br/><small>Artefact</small>"]:::held
-    n64["On npm<br/><small>Shipment</small>"]:::held
+    n64["On npm<br/><small>Shipment</small>"]:::unknown
     n65["Merged once it holds, unless people decided<br/><small>Technical choice</small>"]:::held
     n66["Its packages safe<br/><small>Obligation</small>"]:::neutral
     n67["How a pull request is checked on GitHub<br/><small>Decision</small>"]:::neutral
     n68["The pull requests' workflow<br/><small>Artefact</small>"]:::held
     n69["The files that run it elsewhere<br/><small>Shipment</small>"]:::held
     n70["What it states, published<br/><small>Obligation</small>"]:::neutral
-    n71["The library of npm<br/><small>Artefact</small>"]:::held
+    n71["The library of npm<br/><small>Artefact</small>"]:::unknown
     n72["How a version is made<br/><small>Policy</small>"]:::neutral
   end
   subgraph taken["npm · What it takes"]

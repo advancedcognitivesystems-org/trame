@@ -1,6 +1,6 @@
 # Snapshot
 
-*The exact state expected on 19 December 2026, without history: the values in force, without the amendments that produced them.*
+*The exact state expected on 23 December 2026, without history: the values in force, without the amendments that produced them.*
 
 ## Poselia · The app in a browser
 
@@ -927,10 +927,10 @@ Package · `Language`
 
 - Owner: ghalaax
 - Name: trame
-- Version: 177
+- Version: 178
 - How it joins the graph: language
 - Where it comes from: path
-- Its path: ../../generations/g177
+- Its path: ../../generations/g178
 - Serves: Practise yoga on one's own, guided
 
 ### The questions of the machine
@@ -951,10 +951,10 @@ Package · `People`
 
 - Owner: ghalaax
 - Name: team
-- Version: 0.4.0
+- Version: 0.4.3
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: ../../libs/team/releases/0.4.0
+- Its path: ../../libs/team/releases/0.4.3
 - Serves: Practise yoga on one's own, guided
 
 ### The standard library

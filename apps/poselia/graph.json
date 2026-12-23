@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-19",
+  "generated": "2026-12-23",
   "nodes": [
     {
       "id": "app.BrowserScreen",
@@ -4627,10 +4627,10 @@
       "fields": {
         "owner": "ghalaax",
         "packageName": "trame",
-        "version": "177",
+        "version": "178",
         "joins": "language",
         "from": "path",
-        "at": "../../generations/g177"
+        "at": "../../generations/g178"
       },
       "diagnostics": []
     },
@@ -4657,10 +4657,10 @@
       "fields": {
         "owner": "ghalaax",
         "packageName": "team",
-        "version": "0.4.0",
+        "version": "0.4.3",
         "joins": "library",
         "from": "path",
-        "at": "../../libs/team/releases/0.4.0"
+        "at": "../../libs/team/releases/0.4.3"
       },
       "diagnostics": []
     },
@@ -7648,7 +7648,7 @@
         "code": "2fc79e6d"
       },
       "diagnostics": [
-        "warning: To run: trame ship runs it on the artefacts it checks"
+        "warning: Checked on another build of its artefacts, by another version of its program or another engine: to check again"
       ]
     },
     {
@@ -8495,7 +8495,7 @@
       },
       "result": {
         "path": "src",
-        "code": "3d157881"
+        "code": "2d512e73"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"

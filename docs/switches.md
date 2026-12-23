@@ -1,14 +1,14 @@
 # Switches
 
-*Every branch of the product's code (each if, conditional expression, switch, logical operator outside a condition and catch), classed by what decides it, as of 19 December 2026. A word of a decision compared is a way of doing chosen inside a body: a strategy hidden there, refused until it is a strategy of a port that a binding chooses. The others are catalogued, the classes the product's scenarios must run both ways first.*
+*Every branch of the product's code (each if, conditional expression, switch, logical operator outside a condition and catch), classed by what decides it, as of 23 December 2026. A word of a decision compared is a way of doing chosen inside a body: a strategy hidden there, refused until it is a strategy of a port that a binding chooses. The others are catalogued, the classes the product's scenarios must run both ways first.*
 
-> **2110 branches in 121 bodies; 0 strategies hidden**
+> **2115 branches in 122 bodies; 0 strategies hidden**
 
 | Class | What decides it | Branches |
 |---|---|---|
 | Word of a decision | A decided value compared with a word: a way of doing chosen inside the body, refused | 0 |
 | Rule | A decided value against what the body receives or is answered: a rule of the product | 174 |
-| Data | What the body receives, or what a port answers with it: the product's data | 1704 |
+| Data | What the body receives, or what a port answers with it: the product's data | 1709 |
 | Decided | A decided value alone: a flag, a threshold | 11 |
 | Answer | What a port answers alone, or a failure caught | 81 |
 | Own workings | Nothing the graph passes: the body's constants and its own values | 140 |
@@ -56,7 +56,7 @@ A decided value against what the body receives or is answered: a rule of the pro
 | [Preparation](commands.md#Preparation) | `src/code/commands/preparation.ts:429` | a truth | `!deps.reading.existsSync(deps.paths.join(at, configuration))` | [Process](architecture.md#Process), [Paths](architecture.md#Paths), [Project layout](conventions.md#Layout), [File reading](architecture.md#FileReading) | both ways |
 | [Preparation](commands.md#Preparation) | `src/code/commands/preparation.ts:434` | a truth | `!read` | [Columns in the terminal](../libs/documents/releases/0.9.0/docs/text.md#TerminalColumns), [Process](architecture.md#Process), [Terminal text](../libs/documents/releases/0.9.0/docs/text.md#TerminalText), [Paths](architecture.md#Paths), [Project layout](conventions.md#Layout) | one way |
 | [Preparation](commands.md#Preparation) | `src/code/commands/preparation.ts:470` | a presence | `c.published` | [Columns in the terminal](../libs/documents/releases/0.9.0/docs/text.md#TerminalColumns), [Terminal text](../libs/documents/releases/0.9.0/docs/text.md#TerminalText), [Project layout](conventions.md#Layout) | one way |
-| [Ship](commands.md#Ship) | `src/code/commands/ship.ts:256` | a presence | `fingerprint === undefined` | [Bundler](architecture.md#Bundler), [Paths](architecture.md#Paths), [The fingerprint of a program](shipping.md#ProgramBundle), [File reading](architecture.md#FileReading) | one way |
+| [Ship](commands.md#Ship) | `src/code/commands/ship.ts:262` | a presence | `fingerprint === undefined` | [Bundler](architecture.md#Bundler), [Paths](architecture.md#Paths), [The fingerprint of a program](shipping.md#ProgramBundle), [File reading](architecture.md#FileReading) | one way |
 | [Write the manifest](commands.md#WriteManifest) | `src/code/commands/manifest.ts:122` | an equality | `!deps.reading.existsSync(tsconfig) \|\| deps.reading.readFileSync(tsconfig, deps.encodings.utf8) !== configured` | [JSON formatting](../std/releases/0.53.0/docs/text.md#JsonFormatting), [Paths](architecture.md#Paths), [Prelude](architecture.md#Prelude), [File reading](architecture.md#FileReading), [Options of the static reading](engine.md#TypeScriptOptions) | both ways |
 | [Write the manifest](commands.md#WriteManifest) | `src/code/commands/manifest.ts:171` | an equality | `JSON.stringify(derived) !== JSON.stringify(configuration)` | [Where a package comes from](../std/releases/0.53.0/docs/tooling.md#PackageSources), [Paths](architecture.md#Paths), [The engine a project runs](generations.md#EnginePin), [File reading](architecture.md#FileReading) | both ways |
 | [A program runs with the engine's loader, and prints what it says](doctor.md#ProgramsAnswer) | `src/doctor.ts:116` | an equality | `ran.status === exitStatus.success` | [Paths](architecture.md#Paths), [What the doctor writes, runs and waits for](doctor.md#DoctorProbe), [Programs](architecture.md#Programs), [File trees](architecture.md#FileTrees) | both ways |
@@ -162,11 +162,11 @@ A decided value against what the body receives or is answered: a rule of the pro
 | [Runs kept on disk](platform.md#RunsOnDisk) | `src/code/platform/runs-on-disk.ts:62` | a presence | `dir === undefined` | [Where the engine's own files are](platform.md#EngineFiles), [Project layout](conventions.md#Layout) | not measured |
 | [Runs kept on disk](platform.md#RunsOnDisk) | `src/code/platform/runs-on-disk.ts:67` | a presence | `file === undefined \|\| !existsSync(file)` | [Where the engine's own files are](platform.md#EngineFiles), [Project layout](conventions.md#Layout) | not measured |
 | [Runs kept on disk](platform.md#RunsOnDisk) | `src/code/platform/runs-on-disk.ts:75` | a presence | `file === undefined \|\| dir === undefined` | [Where the engine's own files are](platform.md#EngineFiles), [Project layout](conventions.md#Layout) | not measured |
-| [tsx loader](platform.md#TsxLoader) | `src/code/platform/tsx-loader.ts:20` | a presence | `after === undefined ? name === key : name.startsWith(before) && name.endsWith(after)` | [The language's names](conventions.md#LanguageNames) | not measured |
-| [tsx loader](platform.md#TsxLoader) | `src/code/platform/tsx-loader.ts:20` | a truth | `name.startsWith(before)` | [The language's names](conventions.md#LanguageNames) | not measured |
-| [tsx loader](platform.md#TsxLoader) | `src/code/platform/tsx-loader.ts:22` | a presence | `rest === undefined` | [The language's names](conventions.md#LanguageNames) | not measured |
-| [tsx loader](platform.md#TsxLoader) | `src/code/platform/tsx-loader.ts:47` | a truth | `specifier.startsWith(prefix)` | [The language's names](conventions.md#LanguageNames) | not measured |
-| [tsx loader](platform.md#TsxLoader) | `src/code/platform/tsx-loader.ts:52` | a presence | `file === undefined` | [The language's names](conventions.md#LanguageNames), [Prelude](architecture.md#Prelude) | not measured |
+| [tsx loader](platform.md#TsxLoader) | `src/code/platform/tsx-loader.ts:20` | a presence | `after === undefined ? name === key : name.startsWith(before) && name.endsWith(after)` | [The language's names](conventions.md#LanguageNames) | both ways |
+| [tsx loader](platform.md#TsxLoader) | `src/code/platform/tsx-loader.ts:20` | a truth | `name.startsWith(before)` | [The language's names](conventions.md#LanguageNames) | one way |
+| [tsx loader](platform.md#TsxLoader) | `src/code/platform/tsx-loader.ts:22` | a presence | `rest === undefined` | [The language's names](conventions.md#LanguageNames) | both ways |
+| [tsx loader](platform.md#TsxLoader) | `src/code/platform/tsx-loader.ts:47` | a truth | `specifier.startsWith(prefix)` | [The language's names](conventions.md#LanguageNames) | both ways |
+| [tsx loader](platform.md#TsxLoader) | `src/code/platform/tsx-loader.ts:52` | a presence | `file === undefined` | [The language's names](conventions.md#LanguageNames), [Prelude](architecture.md#Prelude) | both ways |
 | [Set the repository's settings](sdlc.md#ApplyTheRepositorySettings) | `src/code/sdlc/apply-the-repository-settings.ts:10` | a presence | `refused !== undefined` | [Trame's repository](sdlc.md#TheRepository), [A repository on GitHub](../std/releases/0.53.0/docs/repository.md#RepositoryApi), [How the repository merges into main](sdlc.md#MainBranch) | one way |
 | [Set the repository's settings](sdlc.md#ApplyTheRepositorySettings) | `src/code/sdlc/apply-the-repository-settings.ts:12` | a presence | `state === undefined` | [Trame's repository](sdlc.md#TheRepository), [A repository on GitHub](../std/releases/0.53.0/docs/repository.md#RepositoryApi), [How the repository merges into main](sdlc.md#MainBranch) | one way |
 | [Set the repository's settings](sdlc.md#ApplyTheRepositorySettings) | `src/code/sdlc/apply-the-repository-settings.ts:14` | a truth | `counts.isEmpty(differences)` | [Trame's repository](sdlc.md#TheRepository), [A repository on GitHub](../std/releases/0.53.0/docs/repository.md#RepositoryApi), [How the repository merges into main](sdlc.md#MainBranch) | one way |
@@ -205,6 +205,7 @@ What the body receives, or what a port answers with it: the product's data
 | Node | Branches | Run both ways |
 |---|---|---|
 | [How a branch is classed](branches.md#BranchClassing) | 23 | 21 |
+| [The actor a name speaks for](commands.md#ActorNamed) | 3 | 3 |
 | [The add-ons of a command the engine keeps](commands.md#AddOns) | 11 | 2 |
 | [Advance](commands.md#Advance) | 41 | 20 |
 | [Amend](commands.md#Amend) | 7 | 3 |
@@ -215,7 +216,7 @@ What the body receives, or what a port answers with it: the product's data
 | [Deliver](commands.md#Deliver) | 10 | 0 |
 | [Ask the machine](commands.md#Doctor) | 3 | 1 |
 | [Evidence brought back](commands.md#EvidenceBringing) | 7 | 4 |
-| [Evidence given](commands.md#EvidenceGiving) | 34 | 9 |
+| [Evidence given](commands.md#EvidenceGiving) | 35 | 10 |
 | [How the evidence a command writes is sealed](commands.md#EvidenceSealing) | 7 | 2 |
 | [Rewriting an example](commands.md#ExampleRewriting) | 9 | 4 |
 | [Examples](commands.md#Examples) | 8 | 0 |
@@ -233,7 +234,7 @@ What the body receives, or what a port answers with it: the product's data
 | [Release a version](commands.md#Release) | 19 | 3 |
 | [Render a view](commands.md#RenderView) | 5 | 0 |
 | [Run a component](commands.md#Run) | 1 | 0 |
-| [Ship](commands.md#Ship) | 60 | 8 |
+| [Ship](commands.md#Ship) | 61 | 8 |
 | [What a project takes, written](commands.md#Taking) | 22 | 1 |
 | [Test the laws](commands.md#TestKinds) | 3 | 0 |
 | [Upgrade](commands.md#Upgrade) | 11 | 0 |
@@ -242,14 +243,14 @@ What the body receives, or what a port answers with it: the product's data
 | [The names a bundle is led by](delivery.md#NamesLed) | 1 | 0 |
 | [Visible text](documents.md#VisibleText) | 2 | 2 |
 | [Assembly](engine.md#Assembly) | 47 | 26 |
-| [Compilation API](engine.md#CompilationApi) | 97 | 54 |
-| [Compiler](engine.md#Compiler) | 230 | 126 |
+| [Compilation API](engine.md#CompilationApi) | 97 | 57 |
+| [Compiler](engine.md#Compiler) | 230 | 127 |
 | [Cycles](engine.md#Cycles) | 3 | 3 |
 | [Date bundle](engine.md#DateBundle) | 4 | 0 |
 | [The fingerprint of an engine](engine.md#EngineFingerprint) | 9 | 2 |
 | [Fingerprints](engine.md#Fingerprints) | 3 | 3 |
 | [A measure in a fresh process](engine.md#FreshMeasure) | 3 | 1 |
-| [Graph](engine.md#GraphApi) | 86 | 52 |
+| [Graph](engine.md#GraphApi) | 86 | 54 |
 | [Judged harder](engine.md#JudgedHarder) | 5 | 3 |
 | [Laws](engine.md#Laws) | 41 | 21 |
 | [Lock](engine.md#Lock) | 16 | 2 |
@@ -292,13 +293,13 @@ What the body receives, or what a port answers with it: the product's data
 | [Packages by their origin](platform.md#PackagesByOrigin) | 3 | 1 |
 | [Readings kept on disk](platform.md#ReadingsOnDisk) | 4 | 3 |
 | [Runs kept on disk](platform.md#RunsOnDisk) | 4 | 0 |
-| [tsx loader](platform.md#TsxLoader) | 9 | 0 |
+| [tsx loader](platform.md#TsxLoader) | 9 | 6 |
 | [V8's coverage](platform.md#V8Coverage) | 14 | 9 |
 | [tree-sitter in WebAssembly](platform.md#WebTreeSitter) | 8 | 5 |
 | [Advance](sdlc.md#AdvanceAGeneration) | 3 | 2 |
 | [A measure recorded](shipping.md#MeasureRecording) | 4 | 2 |
 | [Who a program is given](shipping.md#ProgramPerson) | 4 | 4 |
-| [Evidence of the SDLC](shipping.md#SdlcEvidence) | 6 | 3 |
+| [Evidence of the SDLC](shipping.md#SdlcEvidence) | 6 | 4 |
 | [The plan of a run elsewhere](shipping.md#ShipmentRunPlan) | 12 | 5 |
 | [Ship only what holds](shipping.md#ShipOnlyWhatHolds) | 1 | 1 |
 | [Checks of a body](syntax.md#BodyChecks) | 7 | 6 |
@@ -321,13 +322,13 @@ A decided value alone: a flag, a threshold
 | [Laws](engine.md#Laws) | `src/code/engine/laws.ts:333` | a presence | `prefix !== undefined` | [The language's names](conventions.md#LanguageNames) | never |
 | [Views](engine.md#Views) | `src/code/engine/views.ts:81` | a truth | `groupRank(a.group) - groupRank(b.group) \|\| (a.order ?? deps.rank) - (b.order ?? deps.rank)` | [Order of the view groups](conventions.md#ViewGroupOrder), [Default rank](conventions.md#DefaultRank) | one way |
 | [Watching a project](engine.md#Watching) | `src/code/engine/watching.ts:27` | a truth | `!deps.leftovers.endings.some((ending) => path.endsWith(ending))` | [Files an editor leaves](engine.md#EditorLeftovers) | never |
-| [tsx loader](platform.md#TsxLoader) | `src/code/platform/tsx-loader.ts:20` | a presence | `after === undefined` | [The language's names](conventions.md#LanguageNames) | not measured |
-| [tsx loader](platform.md#TsxLoader) | `src/code/platform/tsx-loader.ts:21` | a presence | `after === undefined` | [The language's names](conventions.md#LanguageNames) | not measured |
-| [How a version is carried across Trame's repository](sdlc.md#OurPropagation) | `src/sdlc.ts:1080` | a truth | `scenarios` | [The repository's projects](sdlc.md#RepositoryProjects) | not measured |
-| [How Trame's site is made](sdlc.md#OurSite) | `src/sdlc.ts:824` | a presence | `p.runners !== undefined` | [The repository's projects](sdlc.md#RepositoryProjects) | not measured |
-| [How Trame's site is made](sdlc.md#OurSite) | `src/sdlc.ts:825` | an equality | `p.name === parts.root` | [What Trame's site holds](sdlc.md#TrameSiteParts), [The repository's projects](sdlc.md#RepositoryProjects) | not measured |
-| [How Trame's site is made](sdlc.md#OurSite) | `src/sdlc.ts:826` | a presence | `projects.find((p) => p.name === a.project)?.dir` | [The repository's projects](sdlc.md#RepositoryProjects) | not measured |
-| [What a project of Trame's repository reads](sdlc.md#ReadAsTheRepositorySays) | `src/sdlc.ts:721` | a presence | `projects.find((p) => dirOf(p) === paths.resolve(root))?.reads` | [The repository's projects](sdlc.md#RepositoryProjects) | not measured |
+| [tsx loader](platform.md#TsxLoader) | `src/code/platform/tsx-loader.ts:20` | a presence | `after === undefined` | [The language's names](conventions.md#LanguageNames) | both ways |
+| [tsx loader](platform.md#TsxLoader) | `src/code/platform/tsx-loader.ts:21` | a presence | `after === undefined` | [The language's names](conventions.md#LanguageNames) | both ways |
+| [How a version is carried across Trame's repository](sdlc.md#OurPropagation) | `src/sdlc.ts:1080` | a truth | `scenarios` | [The repository's projects](sdlc.md#RepositoryProjects) | both ways |
+| [How Trame's site is made](sdlc.md#OurSite) | `src/sdlc.ts:824` | a presence | `p.runners !== undefined` | [The repository's projects](sdlc.md#RepositoryProjects) | both ways |
+| [How Trame's site is made](sdlc.md#OurSite) | `src/sdlc.ts:825` | an equality | `p.name === parts.root` | [What Trame's site holds](sdlc.md#TrameSiteParts), [The repository's projects](sdlc.md#RepositoryProjects) | both ways |
+| [How Trame's site is made](sdlc.md#OurSite) | `src/sdlc.ts:826` | a presence | `projects.find((p) => p.name === a.project)?.dir` | [The repository's projects](sdlc.md#RepositoryProjects) | never |
+| [What a project of Trame's repository reads](sdlc.md#ReadAsTheRepositorySays) | `src/sdlc.ts:721` | a presence | `projects.find((p) => dirOf(p) === paths.resolve(root))?.reads` | [The repository's projects](sdlc.md#RepositoryProjects) | both ways |
 
 <a id="answer"></a>
 

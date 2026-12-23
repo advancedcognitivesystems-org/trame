@@ -235,8 +235,9 @@ names who acts, RFC 8693); without the delegation, or once its day is past, it i
 publication; one without a day, or for someone who does not hold the role, is an error, one past its day a warning.
 A runner of GitHub records as itself, for the person who started the workflow (D2, g148, ci 0.10.0): a workflow's
 settings name the runner (`runner: "github-actions"`, libs/team's actor), the writer writes `--by github-actions --for
-"${{ github.actor }}"`, and `trame ship` refuses a check a role signs unless the role delegates to the runner for that
-person (Trame's maintainers, Poselia's publishers, until 30 June 2027); `attest: true` has GitHub attest what a job
+"${{ github.actor }}"`: that login stands for the actor whose identities declare it (`identities: { github }`, since
+g178, `ActorNamed`), as `--by` and `--for` read a name everywhere; and `trame ship` refuses a check a role signs unless
+the role delegates to the runner for that person (Trame's maintainers, Poselia's publishers, until 30 June 2027); `attest: true` has GitHub attest what a job
 recorded and published (artifact attestations, Sigstore). `docs/owners.md` says who
 holds each role and, for each piece of evidence a role awaits, the command that gives it.
 
@@ -1246,6 +1247,12 @@ elements), a port answered differently in several environments is answered as in
 - Two builds of the same change differ by five seconds or more on a machine of two cores: build each side twice before
   believing a gain. On 18 December, asking the disk once per path in the scenarios' files in memory took fourteen
   seconds of calls out of a build's profile, and the build took as long: what they kept made the collector work as much.
+- What the compilation of a project leaves on a library's nodes (their values as amended at its day) is the process's:
+  a project the scenarios compile at their day (the example, `examples/staged`) that reads a library at the version the
+  project reads leaves its nodes as they are at that day, and what the shipment reads after a build from nothing (on a
+  runner) is then the library as it was on 30 October. Claude's login, dated 21 December, was left out so, and Claude's
+  pull requests refused by the CI only (g178): until a compilation's values are kept apart, an amendment a shipment needs
+  has no date (team 0.4.3's `ClaudeOnGitHub`, as libs/npm's `NamesUnderAcsai`).
 - A page exported (`trame-page.html`, the name `trame export` gives it) is made, never committed: Trame's was committed
   at each generation until 18 December, 110 versions of 7 MB, 540 of the 570 MB a clone downloads (a page packs its
   graph compressed, so git cannot store one version against the one before). The advance still exports and checks it;

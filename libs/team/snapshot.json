@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-19",
+  "at": "2026-12-23",
   "nodes": [
     {
       "id": "packages.ContinuousIntegration",
@@ -34,10 +34,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "trame",
-        "version": "177",
+        "version": "178",
         "joins": "language",
         "from": "path",
-        "at": "../../generations/g177"
+        "at": "../../generations/g178"
       }
     },
     {
@@ -47,7 +47,10 @@
       "fields": {
         "owner": "ghalaax",
         "handle": "claude",
-        "sort": "agent"
+        "sort": "agent",
+        "identities": {
+          "github": "advancedcognitivesystems-ai"
+        }
       }
     },
     {
@@ -60,7 +63,10 @@
         "sort": "person",
         "identities": {
           "github": "ghalaax"
-        }
+        },
+        "keys": [
+          "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIKEEgyk7vKap024NmuRCYuukgzECCLmTpdz/xt3my8pu"
+        ]
       }
     },
     {
@@ -147,6 +153,45 @@
       }
     },
     {
+      "id": "releases.R0_4_1",
+      "kind": "release",
+      "title": "Version 0.4.1",
+      "fields": {
+        "owner": "trame",
+        "version": "0.4.1",
+        "date": "2026-12-23",
+        "what": "ghalaax declares the key he signs with",
+        "fingerprint": "8232d822903048c8",
+        "language": "shared"
+      }
+    },
+    {
+      "id": "releases.R0_4_2",
+      "kind": "release",
+      "title": "Version 0.4.2",
+      "fields": {
+        "owner": "trame",
+        "version": "0.4.2",
+        "date": "2026-12-23",
+        "what": "Claude's own login on GitHub",
+        "fingerprint": "418b4c9063ffae0f",
+        "language": "shared"
+      }
+    },
+    {
+      "id": "releases.R0_4_3",
+      "kind": "release",
+      "title": "Version 0.4.3",
+      "fields": {
+        "owner": "trame",
+        "version": "0.4.3",
+        "date": "2026-12-23",
+        "what": "Claude's login at every date",
+        "fingerprint": "06088bd9dd7e93b4",
+        "language": "shared"
+      }
+    },
+    {
       "id": "sdlc.MergedByPeopleWhenTheyDecided",
       "kind": "adr",
       "title": "What people decided is merged by a person",
@@ -165,7 +210,7 @@
       "id": "sdlc.NextVersion",
       "kind": "shipment",
       "title": "The next version",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "target": "version"
@@ -267,7 +312,7 @@
       "id": "sdlc.TheLibrary",
       "kind": "artifact",
       "title": "The people of the repository",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "path": "src",
@@ -435,6 +480,21 @@
     },
     {
       "from": "releases.R0_4_0",
+      "to": "product.DeclaredOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_4_1",
+      "to": "product.DeclaredOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_4_2",
+      "to": "product.DeclaredOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_4_3",
       "to": "product.DeclaredOnce",
       "kind": "serves"
     },

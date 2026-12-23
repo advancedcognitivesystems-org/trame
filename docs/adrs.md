@@ -1,6 +1,6 @@
 # Architecture decisions
 
-*The choices that shape the product without being values, in force on 19 December 2026: why each was taken, what was rejected, and the nodes that apply it.*
+*The choices that shape the product without being values, in force on 23 December 2026: why each was taken, what was rejected, and the nodes that apply it.*
 
 > **67 architecture decisions, 57 held by the nodes that apply them**
 
@@ -148,7 +148,7 @@ Consequences: Trame's environment Browser chooses the library's realizations; th
 
 ### What the scenarios run is measured on demand, and kept as evidence
 
-`MeasureAsEvidence` · `src/commands.ts:325` · status: **held** · published
+`MeasureAsEvidence` · `src/commands.ts:338` · status: **held** · published
 
 A build counts nothing; a measure is made when asked, in a process of its own, and recorded as sealed evidence that every build reads while it speaks of the code as it is.
 
@@ -171,7 +171,7 @@ Consequences: A build counts nothing, as before g156. The engine's API measures 
 
 ### A project's packages installed by the engine, from the graph
 
-`InstalledByTheEngine` · `src/commands.ts:410` · status: **held** · published
+`InstalledByTheEngine` · `src/commands.ts:423` · status: **held** · published
 
 The packages a project reads are installed where they lie by the engine, by the rule the run plan follows on a runner (since g174).
 
@@ -285,7 +285,7 @@ Consequences: Each language has its module (how Trame reads it, what Trame write
 
 ### A catalog counts in its language
 
-`CountsInTheLanguage` · `src/messages.ts:975` · status: **held** · published
+`CountsInTheLanguage` · `src/messages.ts:976` · status: **held** · published
 
 A count and its noun follow the plural rules of the language the catalog is written in, with the forms the catalog writes for each category; nothing below the catalogs presumes a language.
 

@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-19",
+  "at": "2026-12-23",
   "nodes": [
     {
       "id": "packages.ContinuousIntegration",
@@ -34,9 +34,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "trame",
-        "version": "177",
+        "version": "178",
         "joins": "language",
-        "at": "../../generations/g177"
+        "at": "../../generations/g178"
       }
     },
     {
@@ -46,10 +46,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "team",
-        "version": "0.4.0",
+        "version": "0.4.3",
         "joins": "library",
         "from": "path",
-        "at": "../team/releases/0.4.0"
+        "at": "../team/releases/0.4.3"
       }
     },
     {
@@ -1158,7 +1158,7 @@
       "id": "sdlc.NextVersion",
       "kind": "shipment",
       "title": "The next version",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "target": "version"
@@ -1206,7 +1206,7 @@
       "id": "sdlc.OnNpm",
       "kind": "shipment",
       "title": "On npm",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "target": "npm"
@@ -1316,7 +1316,7 @@
       "id": "sdlc.TheLibrary",
       "kind": "artifact",
       "title": "The library of npm",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "path": "src",

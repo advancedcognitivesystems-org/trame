@@ -139,106 +139,107 @@ flowchart TB
   end
   subgraph people["Reservations · People"]
     n111["Karim<br/><small>Actor</small>"]:::neutral
-    n112["Léa<br/><small>Actor</small>"]:::neutral
-    n113["The service's team<br/><small>Actor</small>"]:::neutral
+    n112["Karim on GitHub<br/><small>Amendment</small>"]:::neutral
+    n113["Léa<br/><small>Actor</small>"]:::neutral
+    n114["The service's team<br/><small>Actor</small>"]:::neutral
   end
   subgraph principles["Reservations · Principles"]
-    n114["The service is administered through its API<br/><small>Architecture decision</small>"]:::unknown
-    n115["The service judges itself harder than the language<br/><small>Architecture decision</small>"]:::held
-    n116["What the service keeps is kept in SQL<br/><small>Architecture decision</small>"]:::unknown
-    n117["Who calls is known before the body<br/><small>Architecture decision</small>"]:::unknown
-    n118["A cancellation refunds once<br/><small>Architecture decision</small>"]:::held
-    n119["Refunds go through the provider, simulated outside production<br/><small>Architecture decision</small>"]:::unknown
-    n120["What a caller may do to a reservation is ruled before the body<br/><small>Architecture decision</small>"]:::held
-    n121["The service's SDLC runs with std's tooling and commands<br/><small>Architecture decision</small>"]:::unknown
-    n122["Secrets stay out of the graph<br/><small>Architecture decision</small>"]:::unknown
-    n123["A table starts with reservations only outside production<br/><small>Architecture decision</small>"]:::unknown
-    n124["The API is served by Node<br/><small>Architecture decision</small>"]:::unknown
-    n125["The time is a port<br/><small>Architecture decision</small>"]:::unknown
+    n115["The service is administered through its API<br/><small>Architecture decision</small>"]:::unknown
+    n116["The service judges itself harder than the language<br/><small>Architecture decision</small>"]:::held
+    n117["What the service keeps is kept in SQL<br/><small>Architecture decision</small>"]:::unknown
+    n118["Who calls is known before the body<br/><small>Architecture decision</small>"]:::unknown
+    n119["A cancellation refunds once<br/><small>Architecture decision</small>"]:::held
+    n120["Refunds go through the provider, simulated outside production<br/><small>Architecture decision</small>"]:::unknown
+    n121["What a caller may do to a reservation is ruled before the body<br/><small>Architecture decision</small>"]:::held
+    n122["The service's SDLC runs with std's tooling and commands<br/><small>Architecture decision</small>"]:::unknown
+    n123["Secrets stay out of the graph<br/><small>Architecture decision</small>"]:::unknown
+    n124["A table starts with reservations only outside production<br/><small>Architecture decision</small>"]:::unknown
+    n125["The API is served by Node<br/><small>Architecture decision</small>"]:::unknown
+    n126["The time is a port<br/><small>Architecture decision</small>"]:::unknown
   end
   subgraph rules["Reservations · Rules"]
-    n126["Above their limit<br/><small>Function</small>"]:::held
-    n127["The words of who calls<br/><small>Decision</small>"]:::neutral
-    n128["An agent's limit, carried<br/><small>Function</small>"]:::held
-    n129["A manager of its station<br/><small>Function</small>"]:::held
-    n130["The words of the relations<br/><small>Decision</small>"]:::neutral
-    n131["Not started yet<br/><small>Function</small>"]:::held
-    n132["On an ultra charger<br/><small>Function</small>"]:::held
-    n133["The service's relations follow its model<br/><small>Function</small>"]:::held
-    n134["The service's model of relations<br/><small>Decision</small>"]:::neutral
+    n127["Above their limit<br/><small>Function</small>"]:::held
+    n128["The words of who calls<br/><small>Decision</small>"]:::neutral
+    n129["An agent's limit, carried<br/><small>Function</small>"]:::held
+    n130["A manager of its station<br/><small>Function</small>"]:::held
+    n131["The words of the relations<br/><small>Decision</small>"]:::neutral
+    n132["Not started yet<br/><small>Function</small>"]:::held
+    n133["On an ultra charger<br/><small>Function</small>"]:::held
+    n134["The service's relations follow its model<br/><small>Function</small>"]:::held
+    n135["The service's model of relations<br/><small>Decision</small>"]:::neutral
   end
   subgraph scenarios["Reservations · Scenarios"]
-    n135["Administered through the API<br/><small>Scenario</small>"]:::held
-    n136["Every reservation is refunded according to the rule<br/><small>Scenario</small>"]:::held
-    n137["What guards a reservation<br/><small>Scenario</small>"]:::held
-    n138["Read a reservation<br/><small>Scenario</small>"]:::held
-    n139["A read never writes<br/><small>Scenario</small>"]:::held
-    n140["Cancelling twice refunds only once<br/><small>Scenario</small>"]:::held
-    n141["The scenarios' accounts<br/><small>Decision</small>"]:::neutral
-    n142["An agent's limit, in the scenarios<br/><small>Decision</small>"]:::neutral
-    n143["The scenarios' relations<br/><small>Decision</small>"]:::neutral
-    n144["The root account of the scenarios<br/><small>Decision</small>"]:::neutral
-    n145["Who signs in, and what they may read<br/><small>Scenario</small>"]:::held
-    n146["The storage is prepared<br/><small>Scenario</small>"]:::held
-    n147["Unknown reservation<br/><small>Decision</small>"]:::neutral
+    n136["Administered through the API<br/><small>Scenario</small>"]:::held
+    n137["Every reservation is refunded according to the rule<br/><small>Scenario</small>"]:::held
+    n138["What guards a reservation<br/><small>Scenario</small>"]:::held
+    n139["Read a reservation<br/><small>Scenario</small>"]:::held
+    n140["A read never writes<br/><small>Scenario</small>"]:::held
+    n141["Cancelling twice refunds only once<br/><small>Scenario</small>"]:::held
+    n142["The scenarios' accounts<br/><small>Decision</small>"]:::neutral
+    n143["An agent's limit, in the scenarios<br/><small>Decision</small>"]:::neutral
+    n144["The scenarios' relations<br/><small>Decision</small>"]:::neutral
+    n145["The root account of the scenarios<br/><small>Decision</small>"]:::neutral
+    n146["Who signs in, and what they may read<br/><small>Scenario</small>"]:::held
+    n147["The storage is prepared<br/><small>Scenario</small>"]:::held
+    n148["Unknown reservation<br/><small>Decision</small>"]:::neutral
   end
   subgraph sdlc["Reservations · SDLC"]
-    n148["Who calls, identified<br/><small>Obligation</small>"]:::neutral
-    n149["The code is verified<br/><small>Obligation</small>"]:::neutral
-    n150["Commands on this machine<br/><small>Technical choice</small>"]:::unknown
-    n151["The decisions hold<br/><small>Obligation</small>"]:::neutral
-    n152["Every check is signed<br/><small>Obligation</small>"]:::neutral
-    n153["The service's first administrator<br/><small>Decision</small>"]:::neutral
-    n154["The requirements of the goal hold<br/><small>Obligation</small>"]:::neutral
-    n155["Grant a role<br/><small>Entry point</small>"]:::held
-    n156["How we merge<br/><small>Decision</small>"]:::neutral
-    n157["Into the main branch<br/><small>Shipment</small>"]:::unknown
-    n158["What the service keeps, migrated<br/><small>Obligation</small>"]:::neutral
-    n159["The program for a laptop<br/><small>Artefact</small>"]:::unknown
-    n160["The way of this machine<br/><small>Policy</small>"]:::neutral
-    n161["What people decided is merged by a person<br/><small>Architecture decision</small>"]:::held
-    n162["How a change merges<br/><small>Policy</small>"]:::neutral
-    n163["Merging no longer said in the settings<br/><small>Removal</small>"]:::neutral
-    n164["On a laptop<br/><small>Check</small>"]:::unknown
-    n165["On staging<br/><small>Check</small>"]:::unknown
-    n166["On this machine<br/><small>Shipment</small>"]:::unknown
-    n167["The operators<br/><small>Role</small>"]:::neutral
-    n168["Our pull requests<br/><small>Function</small>"]:::unknown
-    n169["The service's root account<br/><small>Function</small>"]:::held
-    n170["Merged once it holds, unless people decided<br/><small>Technical choice</small>"]:::held
-    n171["The packages are safe<br/><small>Obligation</small>"]:::neutral
-    n172["Prepare the root account<br/><small>Entry point</small>"]:::held
-    n173["Prepare the storage<br/><small>Entry point</small>"]:::held
-    n174["The program for production<br/><small>Artefact</small>"]:::unknown
-    n175["What people decided, published<br/><small>Obligation</small>"]:::neutral
-    n176["How a pull request is checked on GitHub<br/><small>Decision</small>"]:::neutral
-    n177["D2, decided on 4 December: the runner records what it checks as itself, for the person who opened the pull request, never in their name<br/><small>Amendment</small>"]:::neutral
-    n178["Pull requests opened by the library<br/><small>Technical choice</small>"]:::unknown
-    n179["The pull requests' workflow<br/><small>Artefact</small>"]:::unknown
-    n180["Relate<br/><small>Entry point</small>"]:::held
-    n181["A release<br/><small>Shipment</small>"]:::unknown
-    n182["The way of a release<br/><small>Policy</small>"]:::neutral
-    n183["The service's SDLC<br/><small>Component</small>"]:::neutral
-    n184["The root account, in the scenarios<br/><small>Technical choice</small>"]:::held
-    n185["The root account, where the service is deployed<br/><small>Technical choice</small>"]:::held
-    n186["The rules hold<br/><small>Obligation</small>"]:::neutral
-    n187["The files that run it elsewhere<br/><small>Shipment</small>"]:::unknown
-    n188["Secrets where the service is deployed<br/><small>Technical choice</small>"]:::unknown
-    n189["Set an agent's limit<br/><small>Entry point</small>"]:::held
-    n190["The service<br/><small>Artefact</small>"]:::unknown
+    n149["Who calls, identified<br/><small>Obligation</small>"]:::neutral
+    n150["The code is verified<br/><small>Obligation</small>"]:::neutral
+    n151["Commands on this machine<br/><small>Technical choice</small>"]:::unknown
+    n152["The decisions hold<br/><small>Obligation</small>"]:::neutral
+    n153["Every check is signed<br/><small>Obligation</small>"]:::neutral
+    n154["The service's first administrator<br/><small>Decision</small>"]:::neutral
+    n155["The requirements of the goal hold<br/><small>Obligation</small>"]:::neutral
+    n156["Grant a role<br/><small>Entry point</small>"]:::held
+    n157["How we merge<br/><small>Decision</small>"]:::neutral
+    n158["Into the main branch<br/><small>Shipment</small>"]:::unknown
+    n159["What the service keeps, migrated<br/><small>Obligation</small>"]:::neutral
+    n160["The program for a laptop<br/><small>Artefact</small>"]:::unknown
+    n161["The way of this machine<br/><small>Policy</small>"]:::neutral
+    n162["What people decided is merged by a person<br/><small>Architecture decision</small>"]:::held
+    n163["How a change merges<br/><small>Policy</small>"]:::neutral
+    n164["Merging no longer said in the settings<br/><small>Removal</small>"]:::neutral
+    n165["On a laptop<br/><small>Check</small>"]:::unknown
+    n166["On staging<br/><small>Check</small>"]:::unknown
+    n167["On this machine<br/><small>Shipment</small>"]:::unknown
+    n168["The operators<br/><small>Role</small>"]:::neutral
+    n169["Our pull requests<br/><small>Function</small>"]:::unknown
+    n170["The service's root account<br/><small>Function</small>"]:::held
+    n171["Merged once it holds, unless people decided<br/><small>Technical choice</small>"]:::held
+    n172["The packages are safe<br/><small>Obligation</small>"]:::neutral
+    n173["Prepare the root account<br/><small>Entry point</small>"]:::held
+    n174["Prepare the storage<br/><small>Entry point</small>"]:::held
+    n175["The program for production<br/><small>Artefact</small>"]:::unknown
+    n176["What people decided, published<br/><small>Obligation</small>"]:::neutral
+    n177["How a pull request is checked on GitHub<br/><small>Decision</small>"]:::neutral
+    n178["D2, decided on 4 December: the runner records what it checks as itself, for the person who opened the pull request, never in their name<br/><small>Amendment</small>"]:::neutral
+    n179["Pull requests opened by the library<br/><small>Technical choice</small>"]:::unknown
+    n180["The pull requests' workflow<br/><small>Artefact</small>"]:::unknown
+    n181["Relate<br/><small>Entry point</small>"]:::held
+    n182["A release<br/><small>Shipment</small>"]:::unknown
+    n183["The way of a release<br/><small>Policy</small>"]:::neutral
+    n184["The service's SDLC<br/><small>Component</small>"]:::neutral
+    n185["The root account, in the scenarios<br/><small>Technical choice</small>"]:::held
+    n186["The root account, where the service is deployed<br/><small>Technical choice</small>"]:::held
+    n187["The rules hold<br/><small>Obligation</small>"]:::neutral
+    n188["The files that run it elsewhere<br/><small>Shipment</small>"]:::unknown
+    n189["Secrets where the service is deployed<br/><small>Technical choice</small>"]:::unknown
+    n190["Set an agent's limit<br/><small>Entry point</small>"]:::held
+    n191["The service<br/><small>Artefact</small>"]:::unknown
   end
   subgraph standards["Reservations · Standards"]
-    n191["API of the payment provider<br/><small>Standard</small>"]:::neutral
-    n192["Paths of entry points<br/><small>Standard</small>"]:::neutral
+    n192["API of the payment provider<br/><small>Standard</small>"]:::neutral
+    n193["Paths of entry points<br/><small>Standard</small>"]:::neutral
   end
   subgraph support["Support requests"]
-    n193["Ultra period requested by support<br/><small>Amendment</small>"]:::neutral
+    n194["Ultra period requested by support<br/><small>Amendment</small>"]:::neutral
   end
   subgraph taken["Reservations · What it takes"]
-    n194["Browser<br/><small>Environment</small>"]:::neutral
-    n195["What the libraries offer, taken: CommandsOnAMachine<br/><small>Technical choice</small>"]:::unknown
-    n196["What the libraries offer, taken: ThePageInABrowser<br/><small>Technical choice</small>"]:::held
-    n197["Taken from the libraries<br/><small>Architecture decision</small>"]:::unknown
+    n195["Browser<br/><small>Environment</small>"]:::neutral
+    n196["What the libraries offer, taken: CommandsOnAMachine<br/><small>Technical choice</small>"]:::unknown
+    n197["What the libraries offer, taken: ThePageInABrowser<br/><small>Technical choice</small>"]:::held
+    n198["Taken from the libraries<br/><small>Architecture decision</small>"]:::unknown
   end
   n0 -->|Serves| n32
   n1 -->|Serves| n32
@@ -331,7 +332,7 @@ flowchart TB
   n48 -->|Serves| n32
   n49 -->|Serves| n32
   n50 -->|Serves| n32
-  n51 -->|Chooses| n128
+  n51 -->|Chooses| n129
   n51 -->|In| n92
   n51 -->|In| n66
   n51 -->|In| n72
@@ -350,7 +351,7 @@ flowchart TB
   n62 -->|In| n72
   n63 -->|Implements| n24
   n63 -->|Depends on| n75
-  n63 -->|Depends on| n191
+  n63 -->|Depends on| n192
   n63 -->|Depends on| n105
   n64 -->|Chooses| n69
   n64 -->|In| n92
@@ -363,7 +364,7 @@ flowchart TB
   n67 -->|In| n66
   n69 -->|Implements| n22
   n69 -->|Depends on| n23
-  n69 -->|Depends on| n192
+  n69 -->|Depends on| n193
   n69 -->|Depends on| n79
   n69 -->|Depends on| n105
   n70 -->|Depends on| n84
@@ -386,7 +387,7 @@ flowchart TB
   n77 -->|In| n72
   n78 -->|Implements| n27
   n78 -->|Depends on| n49
-  n80 -->|Chooses| n133
+  n80 -->|Chooses| n134
   n80 -->|In| n92
   n80 -->|In| n66
   n80 -->|In| n72
@@ -427,271 +428,272 @@ flowchart TB
   n109 -->|Written in| n106
   n110 -->|Written in| n106
   n111 -->|Serves| n32
-  n112 -->|Serves| n32
-  n113 -->|Members| n111
-  n113 -->|Members| n112
+  n112 -->|Amends| n111
   n113 -->|Serves| n32
+  n114 -->|Members| n111
+  n114 -->|Members| n113
   n114 -->|Serves| n32
-  n114 -->|Applied by| n185
-  n114 -->|Applied by| n188
-  n114 -->|Applied by| n184
-  n114 -->|Applied by| n51
   n115 -->|Serves| n32
-  n115 -->|Applied by| n95
+  n115 -->|Applied by| n186
+  n115 -->|Applied by| n189
+  n115 -->|Applied by| n185
+  n115 -->|Applied by| n51
   n116 -->|Serves| n32
-  n116 -->|Applied by| n65
-  n116 -->|Applied by| n77
-  n116 -->|Applied by| n83
-  n116 -->|Applied by| n67
-  n116 -->|Applied by| n73
+  n116 -->|Applied by| n95
   n117 -->|Serves| n32
-  n117 -->|Applied by| n86
-  n117 -->|Applied by| n62
-  n117 -->|Applied by| n53
-  n117 -->|Applied by| n81
-  n117 -->|Applied by| n85
+  n117 -->|Applied by| n65
+  n117 -->|Applied by| n77
+  n117 -->|Applied by| n83
+  n117 -->|Applied by| n67
+  n117 -->|Applied by| n73
   n118 -->|Serves| n32
-  n118 -->|Applied by| n8
-  n118 -->|Applied by| n18
-  n118 -->|Applied by| n140
+  n118 -->|Applied by| n86
+  n118 -->|Applied by| n62
+  n118 -->|Applied by| n53
+  n118 -->|Applied by| n81
+  n118 -->|Applied by| n85
   n119 -->|Serves| n32
-  n119 -->|Applied by| n74
-  n119 -->|Applied by| n88
+  n119 -->|Applied by| n8
+  n119 -->|Applied by| n18
+  n119 -->|Applied by| n141
   n120 -->|Serves| n32
-  n120 -->|Applied by| n80
+  n120 -->|Applied by| n74
+  n120 -->|Applied by| n88
   n121 -->|Serves| n32
-  n121 -->|Applied by| n150
-  n121 -->|Applied by| n178
+  n121 -->|Applied by| n80
   n122 -->|Serves| n32
-  n122 -->|Applied by| n63
+  n122 -->|Applied by| n151
+  n122 -->|Applied by| n179
   n123 -->|Serves| n32
-  n123 -->|Applied by| n61
-  n123 -->|Applied by| n59
+  n123 -->|Applied by| n63
   n124 -->|Serves| n32
-  n124 -->|Applied by| n64
+  n124 -->|Applied by| n61
+  n124 -->|Applied by| n59
   n125 -->|Serves| n32
-  n125 -->|Applied by| n82
-  n125 -->|Applied by| n76
+  n125 -->|Applied by| n64
   n126 -->|Serves| n32
-  n126 -->|Depends on| n27
-  n126 -->|Depends on| n127
-  n128 -->|Serves| n32
-  n128 -->|Depends on| n46
-  n128 -->|Depends on| n127
+  n126 -->|Applied by| n82
+  n126 -->|Applied by| n76
+  n127 -->|Serves| n32
+  n127 -->|Depends on| n27
+  n127 -->|Depends on| n128
   n129 -->|Serves| n32
-  n129 -->|Depends on| n130
-  n131 -->|Serves| n32
-  n131 -->|Depends on| n27
-  n131 -->|Depends on| n20
+  n129 -->|Depends on| n46
+  n129 -->|Depends on| n128
+  n130 -->|Serves| n32
+  n130 -->|Depends on| n131
   n132 -->|Serves| n32
   n132 -->|Depends on| n27
-  n133 -->|Depends on| n134
-  n135 -->|Verifies| n172
-  n135 -->|Verifies| n169
-  n135 -->|Verifies| n11
-  n135 -->|Verifies| n9
-  n135 -->|In| n92
-  n135 -->|Depends on| n172
-  n135 -->|Depends on| n153
-  n135 -->|Depends on| n144
-  n135 -->|Depends on| n141
-  n135 -->|Depends on| n17
-  n135 -->|Depends on| n16
-  n135 -->|Depends on| n11
-  n135 -->|Depends on| n9
-  n135 -->|Depends on| n1
-  n135 -->|Depends on| n3
-  n135 -->|Depends on| n103
-  n135 -->|Depends on| n107
-  n136 -->|Verifies| n8
-  n136 -->|Verifies| n37
+  n132 -->|Depends on| n20
+  n133 -->|Serves| n32
+  n133 -->|Depends on| n27
+  n134 -->|Depends on| n135
+  n136 -->|Verifies| n173
+  n136 -->|Verifies| n170
+  n136 -->|Verifies| n11
+  n136 -->|Verifies| n9
   n136 -->|In| n92
-  n136 -->|Depends on| n8
-  n136 -->|Depends on| n37
-  n136 -->|Depends on| n49
-  n136 -->|Depends on| n93
-  n136 -->|Depends on| n110
-  n137 -->|Verifies| n15
-  n137 -->|Verifies| n7
-  n137 -->|Verifies| n129
-  n137 -->|Verifies| n131
-  n137 -->|Verifies| n132
-  n137 -->|Verifies| n126
-  n137 -->|Verifies| n128
-  n137 -->|Verifies| n180
-  n137 -->|Verifies| n189
-  n137 -->|Verifies| n133
+  n136 -->|Depends on| n173
+  n136 -->|Depends on| n154
+  n136 -->|Depends on| n145
+  n136 -->|Depends on| n142
+  n136 -->|Depends on| n17
+  n136 -->|Depends on| n16
+  n136 -->|Depends on| n11
+  n136 -->|Depends on| n9
+  n136 -->|Depends on| n1
+  n136 -->|Depends on| n3
+  n136 -->|Depends on| n103
+  n136 -->|Depends on| n107
+  n137 -->|Verifies| n8
+  n137 -->|Verifies| n37
   n137 -->|In| n92
-  n137 -->|Depends on| n17
-  n137 -->|Depends on| n16
-  n137 -->|Depends on| n155
-  n137 -->|Depends on| n180
-  n137 -->|Depends on| n5
-  n137 -->|Depends on| n6
-  n137 -->|Depends on| n15
-  n137 -->|Depends on| n7
-  n137 -->|Depends on| n129
-  n137 -->|Depends on| n131
-  n137 -->|Depends on| n132
-  n137 -->|Depends on| n126
-  n137 -->|Depends on| n189
-  n137 -->|Depends on| n142
-  n137 -->|Depends on| n103
+  n137 -->|Depends on| n8
+  n137 -->|Depends on| n37
   n137 -->|Depends on| n49
-  n137 -->|Depends on| n141
-  n137 -->|Depends on| n143
-  n137 -->|Depends on| n147
-  n137 -->|Depends on| n108
-  n137 -->|Depends on| n107
-  n138 -->|Verifies| n14
-  n138 -->|Verifies| n10
-  n138 -->|Verifies| n78
+  n137 -->|Depends on| n93
+  n137 -->|Depends on| n110
+  n138 -->|Verifies| n15
+  n138 -->|Verifies| n7
+  n138 -->|Verifies| n130
+  n138 -->|Verifies| n132
+  n138 -->|Verifies| n133
+  n138 -->|Verifies| n127
+  n138 -->|Verifies| n129
+  n138 -->|Verifies| n181
+  n138 -->|Verifies| n190
+  n138 -->|Verifies| n134
   n138 -->|In| n92
-  n138 -->|Depends on| n14
+  n138 -->|Depends on| n17
+  n138 -->|Depends on| n16
+  n138 -->|Depends on| n156
+  n138 -->|Depends on| n181
+  n138 -->|Depends on| n5
+  n138 -->|Depends on| n6
+  n138 -->|Depends on| n15
+  n138 -->|Depends on| n7
+  n138 -->|Depends on| n130
+  n138 -->|Depends on| n132
+  n138 -->|Depends on| n133
+  n138 -->|Depends on| n127
+  n138 -->|Depends on| n190
+  n138 -->|Depends on| n143
+  n138 -->|Depends on| n103
   n138 -->|Depends on| n49
-  n138 -->|Depends on| n33
-  n138 -->|Depends on| n147
-  n138 -->|Depends on| n110
+  n138 -->|Depends on| n142
+  n138 -->|Depends on| n144
+  n138 -->|Depends on| n148
+  n138 -->|Depends on| n108
+  n138 -->|Depends on| n107
+  n139 -->|Verifies| n14
+  n139 -->|Verifies| n10
+  n139 -->|Verifies| n78
   n139 -->|In| n92
+  n139 -->|Depends on| n14
   n139 -->|Depends on| n49
-  n139 -->|Depends on| n55
+  n139 -->|Depends on| n33
+  n139 -->|Depends on| n148
   n139 -->|Depends on| n110
-  n140 -->|Verifies| n8
-  n140 -->|Verifies| n12
-  n140 -->|Verifies| n54
-  n140 -->|Verifies| n87
-  n140 -->|Verifies| n90
   n140 -->|In| n92
-  n140 -->|Depends on| n8
-  n140 -->|Depends on| n25
-  n140 -->|Depends on| n24
-  n140 -->|Depends on| n37
   n140 -->|Depends on| n49
-  n140 -->|Depends on| n93
-  n140 -->|Depends on| n147
+  n140 -->|Depends on| n55
   n140 -->|Depends on| n110
-  n140 -->|Depends on| n107
-  n145 -->|Verifies| n17
-  n145 -->|Verifies| n16
-  n145 -->|Verifies| n13
-  n145 -->|Verifies| n155
-  n145 -->|Verifies| n70
-  n145 -->|In| n92
-  n145 -->|Depends on| n17
-  n145 -->|Depends on| n16
-  n145 -->|Depends on| n14
-  n145 -->|Depends on| n13
-  n145 -->|Depends on| n155
-  n145 -->|Depends on| n2
-  n145 -->|Depends on| n6
-  n145 -->|Depends on| n49
-  n145 -->|Depends on| n141
-  n145 -->|Depends on| n101
-  n145 -->|Depends on| n107
-  n146 -->|Verifies| n173
+  n141 -->|Verifies| n8
+  n141 -->|Verifies| n12
+  n141 -->|Verifies| n54
+  n141 -->|Verifies| n87
+  n141 -->|Verifies| n90
+  n141 -->|In| n92
+  n141 -->|Depends on| n8
+  n141 -->|Depends on| n25
+  n141 -->|Depends on| n24
+  n141 -->|Depends on| n37
+  n141 -->|Depends on| n49
+  n141 -->|Depends on| n93
+  n141 -->|Depends on| n148
+  n141 -->|Depends on| n110
+  n141 -->|Depends on| n107
+  n146 -->|Verifies| n17
+  n146 -->|Verifies| n16
+  n146 -->|Verifies| n13
+  n146 -->|Verifies| n156
+  n146 -->|Verifies| n70
   n146 -->|In| n92
-  n146 -->|Depends on| n173
+  n146 -->|Depends on| n17
+  n146 -->|Depends on| n16
+  n146 -->|Depends on| n14
+  n146 -->|Depends on| n13
+  n146 -->|Depends on| n156
+  n146 -->|Depends on| n2
+  n146 -->|Depends on| n6
   n146 -->|Depends on| n49
-  n146 -->|Depends on| n48
-  n146 -->|Depends on| n110
-  n148 -->|Serves| n32
+  n146 -->|Depends on| n142
+  n146 -->|Depends on| n101
+  n146 -->|Depends on| n107
+  n147 -->|Verifies| n174
+  n147 -->|In| n92
+  n147 -->|Depends on| n174
+  n147 -->|Depends on| n49
+  n147 -->|Depends on| n48
+  n147 -->|Depends on| n110
   n149 -->|Serves| n32
-  n150 -->|In| n66
-  n151 -->|Serves| n32
+  n150 -->|Serves| n32
+  n151 -->|In| n66
   n152 -->|Serves| n32
-  n154 -->|Serves| n32
+  n153 -->|Serves| n32
   n155 -->|Serves| n32
-  n155 -->|Part of| n183
-  n155 -->|Depends on| n4
-  n155 -->|Depends on| n102
-  n157 -->|Ships| n190
-  n157 -->|Follows the policy| n162
-  n158 -->|Serves| n32
-  n159 -->|Produced by| n28
-  n159 -->|Assembled for| n66
-  n160 -->|Its obligations| n149
-  n160 -->|Its obligations| n186
-  n160 -->|Its obligations| n158
-  n161 -->|Serves| n32
-  n161 -->|Applied by| n170
-  n162 -->|Its obligations| n175
-  n163 -->|Removes (not in force)| n176
-  n164 -->|Checks| n159
-  n164 -->|Signed by| n167
-  n164 -->|Verifies| n60
-  n165 -->|Checks| n174
-  n165 -->|Signed by| n167
-  n165 -->|Verifies| n69
-  n165 -->|Verifies| n71
-  n165 -->|Verifies| n63
-  n165 -->|Verifies| n91
-  n166 -->|Ships| n159
-  n166 -->|Deployed by| n173
-  n166 -->|Deployed by| n172
-  n166 -->|Programs assembled for| n66
-  n166 -->|Follows the policy| n160
-  n168 -->|Serves| n32
-  n168 -->|Depends on| n156
+  n156 -->|Serves| n32
+  n156 -->|Part of| n184
+  n156 -->|Depends on| n4
+  n156 -->|Depends on| n102
+  n158 -->|Ships| n191
+  n158 -->|Follows the policy| n163
+  n159 -->|Serves| n32
+  n160 -->|Produced by| n28
+  n160 -->|Assembled for| n66
+  n161 -->|Its obligations| n150
+  n161 -->|Its obligations| n187
+  n161 -->|Its obligations| n159
+  n162 -->|Serves| n32
+  n162 -->|Applied by| n171
+  n163 -->|Its obligations| n176
+  n164 -->|Removes (not in force)| n177
+  n165 -->|Checks| n160
+  n165 -->|Signed by| n168
+  n165 -->|Verifies| n60
+  n166 -->|Checks| n175
+  n166 -->|Signed by| n168
+  n166 -->|Verifies| n69
+  n166 -->|Verifies| n71
+  n166 -->|Verifies| n63
+  n166 -->|Verifies| n91
+  n167 -->|Ships| n160
+  n167 -->|Deployed by| n174
+  n167 -->|Deployed by| n173
+  n167 -->|Programs assembled for| n66
+  n167 -->|Follows the policy| n161
   n169 -->|Serves| n32
-  n169 -->|Depends on| n153
-  n170 -->|In| n66
-  n171 -->|Serves| n32
+  n169 -->|Depends on| n157
+  n170 -->|Serves| n32
+  n170 -->|Depends on| n154
+  n171 -->|In| n66
   n172 -->|Serves| n32
-  n172 -->|Part of| n183
-  n172 -->|Depends on| n153
-  n172 -->|Depends on| n104
   n173 -->|Serves| n32
-  n173 -->|Part of| n183
-  n173 -->|Depends on| n49
-  n173 -->|Depends on| n48
-  n173 -->|Depends on| n46
-  n173 -->|Depends on| n105
-  n174 -->|Produced by| n28
-  n175 -->|Serves| n32
-  n177 -->|Amends (not in force)| n176
-  n178 -->|Chooses| n168
-  n178 -->|In| n66
-  n179 -->|Runs elsewhere| n157
-  n179 -->|Its writer's settings| n176
-  n180 -->|Serves| n32
-  n180 -->|Part of| n183
-  n180 -->|Depends on| n109
-  n181 -->|Ships| n174
-  n181 -->|Ships| n159
-  n181 -->|Programs assembled for| n72
-  n181 -->|Follows the policy| n182
-  n182 -->|Its obligations| n149
-  n182 -->|Its obligations| n154
-  n182 -->|Its obligations| n151
-  n182 -->|Its obligations| n152
-  n182 -->|Its obligations| n186
-  n182 -->|Its obligations| n171
-  n182 -->|Its obligations| n158
-  n182 -->|Its obligations| n148
-  n183 -->|Deployed in| n66
-  n184 -->|Chooses| n169
-  n184 -->|In| n92
-  n185 -->|Chooses| n169
-  n185 -->|In| n66
-  n185 -->|In| n72
-  n186 -->|Serves| n32
-  n187 -->|Ships| n179
-  n188 -->|In| n66
-  n188 -->|In| n72
-  n189 -->|Serves| n32
-  n189 -->|Part of| n183
-  n189 -->|Depends on| n46
-  n189 -->|Depends on| n104
-  n193 -->|Amends| n33
-  n195 -->|In| n66
-  n196 -->|In| n194
-  n197 -->|Serves| n32
-  n197 -->|Applied by| n195
-  n197 -->|Applied by| n196
-  n7 -.->|Depends on| n131
+  n173 -->|Part of| n184
+  n173 -->|Depends on| n154
+  n173 -->|Depends on| n104
+  n174 -->|Serves| n32
+  n174 -->|Part of| n184
+  n174 -->|Depends on| n49
+  n174 -->|Depends on| n48
+  n174 -->|Depends on| n46
+  n174 -->|Depends on| n105
+  n175 -->|Produced by| n28
+  n176 -->|Serves| n32
+  n178 -->|Amends (not in force)| n177
+  n179 -->|Chooses| n169
+  n179 -->|In| n66
+  n180 -->|Runs elsewhere| n158
+  n180 -->|Its writer's settings| n177
+  n181 -->|Serves| n32
+  n181 -->|Part of| n184
+  n181 -->|Depends on| n109
+  n182 -->|Ships| n175
+  n182 -->|Ships| n160
+  n182 -->|Programs assembled for| n72
+  n182 -->|Follows the policy| n183
+  n183 -->|Its obligations| n150
+  n183 -->|Its obligations| n155
+  n183 -->|Its obligations| n152
+  n183 -->|Its obligations| n153
+  n183 -->|Its obligations| n187
+  n183 -->|Its obligations| n172
+  n183 -->|Its obligations| n159
+  n183 -->|Its obligations| n149
+  n184 -->|Deployed in| n66
+  n185 -->|Chooses| n170
+  n185 -->|In| n92
+  n186 -->|Chooses| n170
+  n186 -->|In| n66
+  n186 -->|In| n72
+  n187 -->|Serves| n32
+  n188 -->|Ships| n180
+  n189 -->|In| n66
+  n189 -->|In| n72
+  n190 -->|Serves| n32
+  n190 -->|Part of| n184
+  n190 -->|Depends on| n46
+  n190 -->|Depends on| n104
+  n194 -->|Amends| n33
+  n196 -->|In| n66
+  n197 -->|In| n195
+  n198 -->|Serves| n32
+  n198 -->|Applied by| n196
+  n198 -->|Applied by| n197
   n7 -.->|Depends on| n132
-  n7 -.->|Depends on| n126
-  n15 -.->|Depends on| n129
+  n7 -.->|Depends on| n133
+  n7 -.->|Depends on| n127
+  n15 -.->|Depends on| n130
   n38 -.->|Depends on| n33
   n46 -.->|Depends on| n39
   n48 -.->|Depends on| n49
@@ -699,17 +701,17 @@ flowchart TB
   n49 -.->|Depends on| n47
   n49 -.->|Depends on| n39
   n49 -.->|Depends on| n50
-  n41 -.-|Overlaps| n193
+  n41 -.-|Overlaps| n194
   classDef held fill:#e1f1e7,stroke:#26734a,color:#17202a
   classDef blocked fill:#fbf0d9,stroke:#9a6200,color:#17202a
   classDef violated fill:#f9e3e1,stroke:#ad2a22,color:#17202a
   classDef unknown fill:#e9edf0,stroke:#65707c,color:#17202a
   classDef neutral fill:#ffffff,stroke:#5a6672,color:#17202a
-  style n40,n41,n42,n100,n163,n177,n193 stroke-dasharray:4 3
+  style n40,n41,n42,n100,n112,n164,n178,n194 stroke-dasharray:4 3
   style n40 opacity:0.5
   style n100 opacity:0.5
-  style n163 opacity:0.5
-  style n177 opacity:0.5
+  style n164 opacity:0.5
+  style n178 opacity:0.5
 ```
 
 *Each rank is one edge further from a goal than the rank above it. The nodes connected to no goal are at the very bottom.*

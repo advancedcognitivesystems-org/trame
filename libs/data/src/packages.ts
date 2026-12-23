@@ -9,7 +9,7 @@ import { DataDescribedOnce } from "./product"
  * Trame
  * The language the project is written in, at the generation that started it: its owner moves it by an amendment.
  */
-export const Language = pkg({ owner: "trame", packageName: "trame", version: "177", joins: "language", at: "../../generations/g177", serves: [DataDescribedOnce] })
+export const Language = pkg({ owner: "trame", packageName: "trame", version: "178", joins: "language", at: "../../generations/g178", serves: [DataDescribedOnce] })
 
 /**
  * std
@@ -32,7 +32,7 @@ export const ContinuousIntegration = pkg({
  * Who works on Trame's repository, declared once as actors (C4): every owner of this project names one of them.
  */
 export const People = pkg({
-  owner: "trame", packageName: "team", version: "0.4.0", joins: "library", from: "path", at: "../team/releases/0.4.0",
+  owner: "trame", packageName: "team", version: "0.4.3", joins: "library", from: "path", at: "../team/releases/0.4.3",
   serves: [DataDescribedOnce],
 })
 

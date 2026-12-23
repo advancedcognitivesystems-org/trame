@@ -802,6 +802,7 @@ export const ScenarioMessages = catalog({
     linkLeadsToTheLibrary: (library: string) => `The link leads to the version of ${library} the application pins`,
     startedConfiguration: () => "trame init writes the configuration: the generation that runs, the libraries",
     agentAloneRefused: (agent: string) => `${agent}, of no role that signs it, is refused alone`,
+    givenForTheirLogin: (agent: string, login: string, person: string) => `Given by ${agent} for ${login}, the login on GitHub of ${person}: ${person}'s, as if named by the handle`,
     givenForSomeone: (agent: string, person: string) => `Given by ${agent} for ${person} under a delegation of the role: ${person}'s, ${agent} named with it, sealed with the rest`,
     delegationOverRefused: (agent: string) => `Once the delegation is over, ${agent} is refused again`,
     projectCommandRun: (name: string) => `trame ${name} runs the example's command: its component assembled, its program run in the engine's process with the rest of the line`,

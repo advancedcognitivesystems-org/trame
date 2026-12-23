@@ -277,6 +277,15 @@
       "keys": "6a09e667",
       "members": "6a09e667"
     },
+    "people.KarimOnGitHub": {
+      "statement": "3e6d9358",
+      "owner": "05b7abeb",
+      "why": "47aa4e5f",
+      "from": "6a09e667",
+      "until": "6a09e667",
+      "patch": "bb3dfbea",
+      "amends": "4773f106"
+    },
     "people.Lea": {
       "statement": "d26050e5",
       "handle": "5498e5ef",

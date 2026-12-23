@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-19",
+  "at": "2026-12-23",
   "nodes": [
     {
       "id": "architecture.AmendmentPlace",
@@ -1647,6 +1647,7 @@
             "check": "OnALaptop",
             "agent": "lea",
             "person": "karim",
+            "login": "karim-on-github",
             "within": "2026-12-01",
             "after": "2027-01-05"
           },
@@ -1947,6 +1948,23 @@
             "draws": "Reservations API"
           },
           "unknown": "nothing-named-so"
+        }
+      }
+    },
+    {
+      "id": "commands.ActorNamed",
+      "kind": "function",
+      "title": "The actor a name speaks for",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "counts": "std/algebra.Counts",
+          "values": "std/algebra.ValueTypes"
+        },
+        "body": {
+          "file": "./code/commands/actor-named.ts",
+          "language": "typescript"
         }
       }
     },
@@ -2305,6 +2323,7 @@
         "deps": {
           "line": "conventions.TrameCommands",
           "sdlc": "shipping.SdlcEvidence",
+          "actors": "commands.ActorNamed",
           "sequences": "std/algebra.Sequences",
           "counts": "std/algebra.Counts",
           "values": "std/algebra.ValueTypes",
@@ -2913,6 +2932,7 @@
           "sdlc": "shipping.SdlcEvidence",
           "sealing": "commands.EvidenceSealing",
           "runPlan": "shipping.ShipmentRunPlan",
+          "actors": "commands.ActorNamed",
           "holds": "(function)",
           "bundler": "architecture.Bundler",
           "led": "delivery.NamesLed",
@@ -5680,10 +5700,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "team",
-        "version": "0.4.0",
+        "version": "0.4.3",
         "joins": "library",
         "from": "path",
-        "at": "libs/team/releases/0.4.0"
+        "at": "libs/team/releases/0.4.3"
       }
     },
     {
@@ -8918,6 +8938,20 @@
         "date": "2026-12-19",
         "what": "g177: a project read apart (ModuleLoader.apart): the names another project leads stay inside, and std's page is bundled with its own on a runner",
         "fingerprint": "22833e6ce16eaeec",
+        "language": "shared",
+        "archive": "65b7699c17b5b8d9"
+      }
+    },
+    {
+      "id": "releases.G178",
+      "kind": "release",
+      "title": "Generation 178",
+      "fields": {
+        "owner": "trame",
+        "version": "g178",
+        "date": "2026-12-23",
+        "what": "a name on the line (--by, --for) is an actor's handle or one of its identities elsewhere, such as the login on GitHub a workflow gives, read from the whole graph (ActorNamed)",
+        "fingerprint": "f00bfcbedf576474",
         "language": "shared",
         "archive": "65b7699c17b5b8d9"
       }
@@ -14717,6 +14751,11 @@
     },
     {
       "from": "command-scenarios.EvidenceForSomeone",
+      "to": "commands.ActorNamed",
+      "kind": "verifies"
+    },
+    {
+      "from": "command-scenarios.EvidenceForSomeone",
       "to": "architecture.Test",
       "kind": "env"
     },
@@ -16381,6 +16420,11 @@
       "kind": "deps"
     },
     {
+      "from": "commands.ActorNamed",
+      "to": "shipping.ShipOnlyWhatHolds",
+      "kind": "serves"
+    },
+    {
       "from": "commands.AddOns",
       "to": "product.ExecutableSpecification",
       "kind": "serves"
@@ -16978,6 +17022,11 @@
     {
       "from": "commands.EvidenceGiving",
       "to": "shipping.SdlcEvidence",
+      "kind": "deps"
+    },
+    {
+      "from": "commands.EvidenceGiving",
+      "to": "commands.ActorNamed",
       "kind": "deps"
     },
     {
@@ -17888,6 +17937,11 @@
     {
       "from": "commands.Ship",
       "to": "shipping.ShipmentRunPlan",
+      "kind": "deps"
+    },
+    {
+      "from": "commands.Ship",
+      "to": "commands.ActorNamed",
       "kind": "deps"
     },
     {
@@ -22893,6 +22947,16 @@
     {
       "from": "releases.G177",
       "to": "releases.G176",
+      "kind": "assembledBy"
+    },
+    {
+      "from": "releases.G178",
+      "to": "architecture.TrameCli",
+      "kind": "component"
+    },
+    {
+      "from": "releases.G178",
+      "to": "releases.G177",
       "kind": "assembledBy"
     },
     {

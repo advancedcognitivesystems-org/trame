@@ -10,7 +10,7 @@ import { CallersKnown } from "./product"
  * The language the library is written in, at the generation the repository runs, by its path: g153, whose programs ask
  * a component's admission before the body of an entry point whose audience carries an identity.
  */
-export const Language = pkg({ owner: "trame", packageName: "trame", version: "177", joins: "language", at: "../../generations/g177", serves: [CallersKnown] })
+export const Language = pkg({ owner: "trame", packageName: "trame", version: "178", joins: "language", at: "../../generations/g178", serves: [CallersKnown] })
 
 /**
  * std
@@ -41,7 +41,7 @@ export const ContinuousIntegration = pkg({
  * Who works on Trame's repository, declared once as actors (C4): every owner of this project names one of them.
  */
 export const People = pkg({
-  owner: "trame", packageName: "team", version: "0.4.0", joins: "library", from: "path", at: "../team/releases/0.4.0",
+  owner: "trame", packageName: "team", version: "0.4.3", joins: "library", from: "path", at: "../team/releases/0.4.3",
   serves: [CallersKnown],
 })
 

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-19",
+  "generated": "2026-12-23",
   "nodes": [
     {
       "id": "npm.NamesMovedToNpm",
@@ -90,10 +90,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "trame",
-        "version": "177",
+        "version": "178",
         "joins": "language",
         "from": "path",
-        "at": "../../generations/g177"
+        "at": "../../generations/g178"
       },
       "diagnostics": []
     },
@@ -101,34 +101,93 @@
       "id": "people.Claude",
       "kind": "actor",
       "title": "Claude",
-      "source": "src/people.ts:20",
+      "source": "src/people.ts:28",
       "fields": {
         "owner": "ghalaax",
         "handle": "claude",
-        "sort": "agent"
+        "sort": "agent",
+        "identities": {
+          "github": "advancedcognitivesystems-ai"
+        }
       },
+      "amendedBy": [
+        {
+          "by": "people.ClaudeOnGitHub",
+          "paths": [
+            "identities.github"
+          ]
+        }
+      ],
       "diagnostics": []
+    },
+    {
+      "id": "people.ClaudeOnGitHub",
+      "kind": "amendment",
+      "title": "Claude on GitHub",
+      "source": "src/people.ts:37",
+      "fields": {
+        "owner": "claude",
+        "why": "Claude works on GitHub with its own account since 21 December",
+        "patch": {
+          "identities": {
+            "github": "advancedcognitivesystems-ai"
+          }
+        }
+      },
+      "active": true,
+      "diagnostics": [
+        "warning: Awaits the approval of ghalaax, who answers for “Claude”"
+      ]
     },
     {
       "id": "people.Ghalaax",
       "kind": "actor",
       "title": "ghalaax",
-      "source": "src/people.ts:14",
+      "source": "src/people.ts:15",
       "fields": {
         "owner": "ghalaax",
         "handle": "ghalaax",
         "sort": "person",
         "identities": {
           "github": "ghalaax"
+        },
+        "keys": [
+          "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIKEEgyk7vKap024NmuRCYuukgzECCLmTpdz/xt3my8pu"
+        ]
+      },
+      "amendedBy": [
+        {
+          "by": "people.GhalaaxSigningKey",
+          "paths": [
+            "keys"
+          ]
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "id": "people.GhalaaxSigningKey",
+      "kind": "amendment",
+      "title": "ghalaax's signing key",
+      "source": "src/people.ts:21",
+      "fields": {
+        "owner": "ghalaax",
+        "why": "ghalaax declares the key he signs with",
+        "from": "2026-12-21",
+        "patch": {
+          "keys": [
+            "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIKEEgyk7vKap024NmuRCYuukgzECCLmTpdz/xt3my8pu"
+          ]
         }
       },
+      "active": true,
       "diagnostics": []
     },
     {
       "id": "people.GitHubRunner",
       "kind": "actor",
       "title": "The runner of GitHub Actions",
-      "source": "src/people.ts:26",
+      "source": "src/people.ts:43",
       "fields": {
         "owner": "ghalaax",
         "handle": "github-actions",
@@ -143,7 +202,7 @@
       "id": "people.Trame",
       "kind": "actor",
       "title": "Trame's team",
-      "source": "src/people.ts:32",
+      "source": "src/people.ts:49",
       "fields": {
         "owner": "ghalaax",
         "handle": "trame",
@@ -222,6 +281,51 @@
       "diagnostics": []
     },
     {
+      "id": "releases.R0_4_1",
+      "kind": "release",
+      "title": "Version 0.4.1",
+      "source": "src/releases.ts:64",
+      "fields": {
+        "owner": "trame",
+        "version": "0.4.1",
+        "date": "2026-12-23",
+        "what": "ghalaax declares the key he signs with",
+        "fingerprint": "8232d822903048c8",
+        "language": "shared"
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "releases.R0_4_2",
+      "kind": "release",
+      "title": "Version 0.4.2",
+      "source": "src/releases.ts:77",
+      "fields": {
+        "owner": "trame",
+        "version": "0.4.2",
+        "date": "2026-12-23",
+        "what": "Claude's own login on GitHub",
+        "fingerprint": "418b4c9063ffae0f",
+        "language": "shared"
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "releases.R0_4_3",
+      "kind": "release",
+      "title": "Version 0.4.3",
+      "source": "src/releases.ts:90",
+      "fields": {
+        "owner": "trame",
+        "version": "0.4.3",
+        "date": "2026-12-23",
+        "what": "Claude's login at every date",
+        "fingerprint": "06088bd9dd7e93b4",
+        "language": "shared"
+      },
+      "diagnostics": []
+    },
+    {
       "id": "sdlc.MergedByPeopleWhenTheyDecided",
       "kind": "adr",
       "title": "What people decided is merged by a person",
@@ -243,7 +347,7 @@
       "kind": "shipment",
       "title": "The next version",
       "source": "src/sdlc.ts:50",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "target": "version"
@@ -257,15 +361,15 @@
           "npm.NamesMovedToNpm",
           "npm.OurNamesOnNpm",
           "people.Claude",
+          "people.ClaudeOnGitHub",
           "people.Ghalaax",
+          "people.GhalaaxSigningKey",
           "people.GitHubRunner",
           "people.Trame",
           "product.DeclaredOnce"
         ]
       },
-      "diagnostics": [
-        "warning: To ship: The people of the repository is unknown"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.OurWayOfMerging",
@@ -386,7 +490,7 @@
       "kind": "artifact",
       "title": "The people of the repository",
       "source": "src/sdlc.ts:27",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "path": "src",
@@ -400,11 +504,9 @@
       },
       "result": {
         "path": "src",
-        "code": "2563a5ea"
+        "code": "c7111192"
       },
-      "diagnostics": [
-        "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.VersionMode",
@@ -546,9 +648,19 @@
       "kind": "serves"
     },
     {
+      "from": "people.ClaudeOnGitHub",
+      "to": "people.Claude",
+      "kind": "amends"
+    },
+    {
       "from": "people.Ghalaax",
       "to": "product.DeclaredOnce",
       "kind": "serves"
+    },
+    {
+      "from": "people.GhalaaxSigningKey",
+      "to": "people.Ghalaax",
+      "kind": "amends"
     },
     {
       "from": "people.GitHubRunner",
@@ -587,6 +699,21 @@
     },
     {
       "from": "releases.R0_4_0",
+      "to": "product.DeclaredOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_4_1",
+      "to": "product.DeclaredOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_4_2",
+      "to": "product.DeclaredOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_4_3",
       "to": "product.DeclaredOnce",
       "kind": "serves"
     },

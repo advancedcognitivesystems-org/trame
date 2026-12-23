@@ -1,6 +1,6 @@
 # Snapshot
 
-*The exact state expected on 19 December 2026, without history: the values in force, without the amendments that produced them.*
+*The exact state expected on 23 December 2026, without history: the values in force, without the amendments that produced them.*
 
 ## Documents · Appearance
 
@@ -1180,9 +1180,9 @@ Package · `Language`
 
 - Owner: trame
 - Name: trame
-- Version: 177
+- Version: 178
 - How it joins the graph: language
-- Its path: ../../generations/g177
+- Its path: ../../generations/g178
 - Serves: Documents rendered once, for every project
 
 ### The people of the repository
@@ -1191,10 +1191,10 @@ Package · `People`
 
 - Owner: trame
 - Name: team
-- Version: 0.4.0
+- Version: 0.4.3
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: ../team/releases/0.4.0
+- Its path: ../team/releases/0.4.3
 - Serves: Documents rendered once, for every project
 
 ### std

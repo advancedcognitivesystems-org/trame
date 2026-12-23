@@ -2648,3 +2648,18 @@ export const G177 = release({
   archive: "65b7699c17b5b8d9",
   assembledBy: G176,
 })
+
+/**
+ * Generation 178
+ */
+export const G178 = release({
+  owner: "trame",
+  component: TrameCli,
+  version: "g178",
+  date: "2026-12-23",
+  what: "a name on the line (--by, --for) is an actor's handle or one of its identities elsewhere, such as the login on GitHub a workflow gives, read from the whole graph (ActorNamed)",
+  fingerprint: "f00bfcbedf576474",
+  language: "shared",
+  archive: "65b7699c17b5b8d9",
+  assembledBy: G177,
+})

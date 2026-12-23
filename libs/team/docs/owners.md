@@ -1,17 +1,32 @@
 # Owners
 
-*What each person must decide, settle or watch on 19 December 2026, and what they own.*
+*What each person must decide, settle or watch on 23 December 2026, and what they own.*
 
 | Owner | To decide or settle | Errors | To watch | Owns |
 |---|---|---|---|---|
-| ghalaax | 0 | 0 | 0 | 5 |
-| trame | 0 | 0 | 2 | 25 |
+| claude | 0 | 0 | 0 | 1 |
+| ghalaax | 0 | 0 | 1 | 6 |
+| trame | 0 | 0 | 0 | 28 |
+
+<a id="claude"></a>
+
+## claude
+
+Nothing to decide or watch.
+
+### Owns
+
+| Node | Kind | State |
+|---|---|---|
+| [Claude on GitHub](people.md#ClaudeOnGitHub) | Amendment | in force |
 
 <a id="ghalaax"></a>
 
 ## ghalaax
 
-Nothing to decide or watch.
+| Severity | Code | What | Where | Owner | Consequence |
+|---|---|---|---|---|---|
+| warning | `amendment-awaits-approval` | Awaits the approval of ghalaax, who answers for “Claude” | [Claude on GitHub](people.md#ClaudeOnGitHub) | ghalaax |  |
 
 ### Owns
 
@@ -20,6 +35,7 @@ Nothing to decide or watch.
 | [Trame's names, published with libs/npm](npm.md#NamesMovedToNpm) | Repeal | in force |
 | [Claude](people.md#Claude) | Actor |  |
 | [ghalaax](people.md#Ghalaax) | Actor |  |
+| [ghalaax's signing key](people.md#GhalaaxSigningKey) | Amendment | in force |
 | [The runner of GitHub Actions](people.md#GitHubRunner) | Actor |  |
 | [Trame's team](people.md#Trame) | Actor |  |
 
@@ -27,10 +43,7 @@ Nothing to decide or watch.
 
 ## trame
 
-| Severity | Code | What | Where | Owner | Consequence |
-|---|---|---|---|---|---|
-| warning | `shipment-awaits` | To ship: The people of the repository is unknown | [The next version](sdlc.md#NextVersion) | trame |  |
-| warning | `artifact-stale` | Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again | [The people of the repository](sdlc.md#TheLibrary) | trame |  |
+Nothing to decide or watch.
 
 ### Owns
 
@@ -44,14 +57,17 @@ Nothing to decide or watch.
 | [Version 0.2.0](releases.md#R0_2_0) | Release |  |
 | [Version 0.3.0](releases.md#R0_3_0) | Release |  |
 | [Version 0.4.0](releases.md#R0_4_0) | Release |  |
+| [Version 0.4.1](releases.md#R0_4_1) | Release |  |
+| [Version 0.4.2](releases.md#R0_4_2) | Release |  |
+| [Version 0.4.3](releases.md#R0_4_3) | Release |  |
 | [What people decided is merged by a person](sdlc.md#MergedByPeopleWhenTheyDecided) | Architecture decision | **held** |
-| [The next version](sdlc.md#NextVersion) | Shipment | **unknown** |
+| [The next version](sdlc.md#NextVersion) | Shipment | **held** |
 | [Merged once it holds, unless people decided](sdlc.md#OurWayOfMerging) | Technical choice | **held** |
 | [How a pull request is checked on GitHub](sdlc.md#PullRequestsOnGitHub) | Decision |  |
 | [The pull requests' workflow](sdlc.md#PullRequestWorkflow) | Artefact | **held** |
 | [The files that run it elsewhere](sdlc.md#RunnersWritten) | Shipment | **held** |
 | [What it states, published](sdlc.md#StatementsPublished) | Obligation |  |
-| [The people of the repository](sdlc.md#TheLibrary) | Artefact | **unknown** |
+| [The people of the repository](sdlc.md#TheLibrary) | Artefact | **held** |
 | [How a version is made](sdlc.md#VersionMode) | Policy |  |
 | [Browser](taken.md#Browser) | Environment |  |
 | [commands](taken.md#commandsLibrary) | Package |  |

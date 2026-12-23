@@ -6,7 +6,7 @@
 |---|---|---|---|---|
 | The operators | 0 | 0 | 2 | 0 |
 | claude | 0 | 0 | 0 | 2 |
-| karim | 1 | 0 | 21 | 179 |
+| karim | 1 | 0 | 21 | 180 |
 | lea | 0 | 0 | 1 | 17 |
 | trame | 0 | 0 | 3 | 0 |
 
@@ -171,6 +171,7 @@ Nothing to decide or watch.
 | [Language](messages.md#Language) | Decision |  |
 | [Messages of the rules](messages.md#RuleMessages) | Message catalog |  |
 | [Karim](people.md#Karim) | Actor |  |
+| [Karim on GitHub](people.md#KarimOnGitHub) | Amendment | in force |
 | [The service's team](people.md#ServiceTeam) | Actor |  |
 | [The service is administered through its API](principles.md#AdministeredThroughItsApi) | Architecture decision | **unknown** |
 | [The service judges itself harder than the language](principles.md#JudgedHarder) | Architecture decision | **held** |

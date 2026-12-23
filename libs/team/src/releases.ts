@@ -57,3 +57,42 @@ export const R0_4_0 = release({
   language: "shared",
   serves: [DeclaredOnce],
 })
+
+/**
+ * Version 0.4.1
+ */
+export const R0_4_1 = release({
+  owner: "trame",
+  version: "0.4.1",
+  date: "2026-12-23",
+  what: "ghalaax declares the key he signs with",
+  fingerprint: "8232d822903048c8",
+  language: "shared",
+  serves: [DeclaredOnce],
+})
+
+/**
+ * Version 0.4.2
+ */
+export const R0_4_2 = release({
+  owner: "trame",
+  version: "0.4.2",
+  date: "2026-12-23",
+  what: "Claude's own login on GitHub",
+  fingerprint: "418b4c9063ffae0f",
+  language: "shared",
+  serves: [DeclaredOnce],
+})
+
+/**
+ * Version 0.4.3
+ */
+export const R0_4_3 = release({
+  owner: "trame",
+  version: "0.4.3",
+  date: "2026-12-23",
+  what: "Claude's login at every date",
+  fingerprint: "06088bd9dd7e93b4",
+  language: "shared",
+  serves: [DeclaredOnce],
+})

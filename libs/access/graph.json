@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-19",
+  "generated": "2026-12-23",
   "nodes": [
     {
       "id": "accounts.Account",
@@ -859,9 +859,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "trame",
-        "version": "177",
+        "version": "178",
         "joins": "language",
-        "at": "../../generations/g177"
+        "at": "../../generations/g178"
       },
       "diagnostics": []
     },
@@ -873,10 +873,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "team",
-        "version": "0.4.0",
+        "version": "0.4.3",
         "joins": "library",
         "from": "path",
-        "at": "../team/releases/0.4.0"
+        "at": "../team/releases/0.4.3"
       },
       "diagnostics": []
     },

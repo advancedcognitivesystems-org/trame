@@ -27,6 +27,7 @@ import type { Api as SdlcApi, Entry } from "./sdlc-evidence"
 import type { Api as SealingApi } from "./sealing"
 import type { Api as EnginesApi } from "../engine/engine-fingerprint"
 import type { Api as RunPlanApi } from "./run-plan"
+import type { Api as ActorNamedApi } from "./actor-named"
 import type { Api as ProjectCommandsApi } from "./project-commands"
 import type { Api as ReaderApi } from "../syntax/reader"
 import type { Api as PersonApi } from "./program-person"
@@ -58,6 +59,8 @@ export interface Deps {
   sealing: SealingApi
   /** What a runner elsewhere needs to run a shipment, which a writer gives a form. */
   runPlan: RunPlanApi
+  /** The actor a name speaks for: a login on GitHub stands for the actor that declares it (since g178). */
+  actors: ActorNamedApi
   bundler: Bundler
   /** What leads the bundler by the names of packages, as the engine leads Node.js (since g95). */
   led: import("esbuild").Plugin
@@ -90,16 +93,19 @@ const body = (deps: Deps): Handler => async (req) => {
   const { one, zero } = deps.counts
   const o = options(req.params.command, (req.body as { args: string[] }).args, req.params.commands)
   const [name] = o.args
-  const by = o.by
-  if (by === undefined) return refuse(o, [messages.evidenceNeedsBy()])
+  if (o.by === undefined) return refuse(o, [messages.evidenceNeedsBy()])
   let { c, comp } = await prepare(o)
+  // Who ships, and for whom, as the graph knows them, its libraries' actors with its own: an actor's handle, or its login
+  // elsewhere (since g178).
+  const by = deps.actors.handleOf(c.graph, o.by)
+  const forWhom = o.for === undefined ? undefined : deps.actors.handleOf(c.graph, o.for)
   const shipmentsOf = (g: Compilation) => g.all(KindName.shipment).nodes()
   const found = shipmentsOf(comp).find((s) => s.id === name || s.ref === name)
   if (!found) return refuse(o, [messages.noShipment(name, shipmentsOf(comp).map((s) => s.id))])
   const ref = found.ref
   const out = (v: View, edge: string) => comp.from(v).out(edge).nodes()
   // Given for someone (--for, C4): theirs, with the agent who gave it named; the evidence of a program is no role's.
-  const signed = o.for === undefined ? { by } : { by: o.for, through: [by] }
+  const signed = forWhom === undefined ? { by } : { by: forWhom, through: [by] }
   // How each record is sealed: the project's ways, then the engine's (C4, since g161).
   const seal = await deps.sealing.sealer(c, o.root, o.envName)
   const save = (file: string, text: string) => {
@@ -121,17 +127,17 @@ const body = (deps: Deps): Handler => async (req) => {
 
   // Given for someone (--for, C4): a check a role signs is theirs only if they hold the role, and the agent who runs it
   // acts for them under a delegation of the role still in force (since g148: a runner of GitHub, D2), as trame evidence asks.
-  if (o.for !== undefined) {
+  if (forWhom !== undefined) {
     for (const step of stepsOf(pipeline, PipelineStage.check)) {
       const role = head(out(step.node, CheckEdge.by))
       if (!role) continue
       const people = role.field(RoleField.people)
       const listed = Array.isArray(people) ? people.filter(deps.values.isText) : []
-      if (!listed.includes(o.for)) return refuse(o, [messages.notOfTheRole(o.for, role.title, listed)])
+      if (!listed.includes(forWhom)) return refuse(o, [messages.notOfTheRole(forWhom, role.title, listed)])
       const declared = role.field(RoleField.delegations)
       const delegations = (Array.isArray(declared) ? declared : []) as Delegation[]
-      const inForce = delegations.filter((d) => d.agent === by && d.for === o.for && deps.values.isText(d.until) && daysBetween(o.today, d.until) >= zero)
-      if (!inForce.length) return refuse(o, [messages.notDelegated(by, o.for, role.title)])
+      const inForce = delegations.filter((d) => d.agent === by && d.for === forWhom && deps.values.isText(d.until) && daysBetween(o.today, d.until) >= zero)
+      if (!inForce.length) return refuse(o, [messages.notDelegated(by, forWhom, role.title)])
     }
   }
 
@@ -181,7 +187,7 @@ const body = (deps: Deps): Handler => async (req) => {
     const component = head(out(entry, EdgeName.partOf))
     if (!component) return exitStatus.failure
     const trigger = entry.field(EntryField.trigger) as Trigger | undefined
-    const args = [...(trigger?.type === TriggerType.command ? [trigger.name] : []), ...deps.person.given(trigger, by, o.for), ...forwarded]
+    const args = [...(trigger?.type === TriggerType.command ? [trigger.name] : []), ...deps.person.given(trigger, by, forWhom), ...forwarded]
     const made = await assembledProgram(component)
     // A program whose commands run in the engine (since g119): imported here, with the engine's API (since g124).
     // It acts on the project as the dispatch lets a command act (since g159): a measure it makes is recorded.
