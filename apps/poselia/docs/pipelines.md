@@ -1,21 +1,21 @@
 # Pipelines
 
-*What trame ship runs for each shipment on 19 December 2026, in order, as the engine computes it: its artefacts produced, the checks a program makes, the obligations to prove, the programs that deploy it, the dossier.*
+*What trame ship runs for each shipment on 23 December 2026, in order, as the engine computes it: its artefacts produced, the checks a program makes, the obligations to prove, the programs that deploy it, the dossier.*
 
 <a id="EnvironmentSet"></a>
 
 ## The public environment, set
 
-> **The public environment, set does not ship yet: 1 of 2 obligations holds.**
+> **The public environment, set ships: every obligation holds.**
 
 For the target github; its programs are assembled for [A machine](sdlc.md#Machine).
 
 ```mermaid
 flowchart TB
-  n0["The public environment, read<br/><small>Check</small>"]:::unknown
+  n0["The public environment, read<br/><small>Check</small>"]:::held
   n1["Read the public environment<br/><small>Entry point</small>"]:::held
   n2["Set the public environment<br/><small>Entry point</small>"]:::held
-  n3["The public environment, set<br/><small>Shipment</small>"]:::unknown
+  n3["The public environment, set<br/><small>Shipment</small>"]:::held
   n3 -->|Requires| n0
   n3 -->|Deployed by| n2
   n0 -->|Run by| n1
@@ -30,11 +30,11 @@ flowchart TB
 
 |  | Stage | Step | Run by | Why | Status | Latest evidence |
 |---|---|---|---|---|---|---|
-| 1 | check | [The public environment, read](sdlc.md#PublicEnvironmentRead) | [Read the public environment](sdlc.md#ReadThePublicEnvironment) | — | **unknown** |  |
+| 1 | check | [The public environment, read](sdlc.md#PublicEnvironmentRead) | [Read the public environment](sdlc.md#ReadThePublicEnvironment) | — | **held** | passed, 19 December 2026 by claude  |
 | 2 | prove | The foundations | itself | every shipment: no literal in a body, a sound graph | **held** |  |
-| 3 | prove | [The public environment, read](sdlc.md#PublicEnvironmentRead) | [Read the public environment](sdlc.md#ReadThePublicEnvironment) | the shipment | **unknown** |  |
-| 4 | deploy | [Set the public environment](sdlc.md#SetThePublicEnvironment) | itself | — | **held** |  |
-| 5 | record | [The public environment, set](sdlc.md#EnvironmentSet) | — | — | **unknown** |  |
+| 3 | prove | [The public environment, read](sdlc.md#PublicEnvironmentRead) | [Read the public environment](sdlc.md#ReadThePublicEnvironment) | the shipment | **held** | passed, 19 December 2026 by claude  |
+| 4 | deploy | [Set the public environment](sdlc.md#SetThePublicEnvironment) | itself | — | **held** | 19 December 2026 by claude  |
+| 5 | record | [The public environment, set](sdlc.md#EnvironmentSet) | — | — | **held** | 19 December 2026 by claude `evidence/shipments/EnvironmentSet-2026-12-19-0dd8671f.json` |
 
 `trame ship EnvironmentSet --by <name>`
 
@@ -445,13 +445,13 @@ flowchart TB
 
 |  | Stage | Step | Run by | Why | Status | Latest evidence |
 |---|---|---|---|---|---|---|
-| 1 | produce | [The preview's script](sdlc.md#PreviewScript) · `scripts/ship-preview.sh` | [A script of Bash](../.trame/ci/docs/shell.md#ShellScript) | — | **held** | 19 December 2026 by claude  |
-| 2 | produce | [The preview's workflow](sdlc.md#PreviewWorkflow) · `../../.github/workflows/poselia-preview.yml` | [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow) | — | **held** | 19 December 2026 by claude  |
-| 3 | produce | [The pull requests' workflow](sdlc.md#PullRequestWorkflow) · `../../.github/workflows/poselia-pull-request.yml` | [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow) | — | **held** | 19 December 2026 by claude  |
+| 1 | produce | [The preview's script](sdlc.md#PreviewScript) · `scripts/ship-preview.sh` | [A script of Bash](../.trame/ci/docs/shell.md#ShellScript) | — | **held** | 23 December 2026 by claude  |
+| 2 | produce | [The preview's workflow](sdlc.md#PreviewWorkflow) · `../../.github/workflows/poselia-preview.yml` | [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow) | — | **held** | 23 December 2026 by claude  |
+| 3 | produce | [The pull requests' workflow](sdlc.md#PullRequestWorkflow) · `../../.github/workflows/poselia-pull-request.yml` | [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow) | — | **held** | 23 December 2026 by claude  |
 | 4 | prove | The foundations | itself | every shipment: no literal in a body, a sound graph | **held** |  |
-| 5 | prove | [The preview's script](sdlc.md#PreviewScript) | — | the shipment | **held** | 19 December 2026 by claude  |
-| 6 | prove | [The preview's workflow](sdlc.md#PreviewWorkflow) | — | the shipment | **held** | 19 December 2026 by claude  |
-| 7 | prove | [The pull requests' workflow](sdlc.md#PullRequestWorkflow) | — | the shipment | **held** | 19 December 2026 by claude  |
-| 8 | record | [The files that run it elsewhere](sdlc.md#RunnersWritten) | — | — | **held** | 19 December 2026 by claude `evidence/shipments/RunnersWritten-2026-12-19-a3d7bf72.json` |
+| 5 | prove | [The preview's script](sdlc.md#PreviewScript) | — | the shipment | **held** | 23 December 2026 by claude  |
+| 6 | prove | [The preview's workflow](sdlc.md#PreviewWorkflow) | — | the shipment | **held** | 23 December 2026 by claude  |
+| 7 | prove | [The pull requests' workflow](sdlc.md#PullRequestWorkflow) | — | the shipment | **held** | 23 December 2026 by claude  |
+| 8 | record | [The files that run it elsewhere](sdlc.md#RunnersWritten) | — | — | **held** | 23 December 2026 by claude `evidence/shipments/RunnersWritten-2026-12-23-3ab792a0.json` |
 
 `trame ship RunnersWritten --by <name>`

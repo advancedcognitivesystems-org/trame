@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-19",
+  "at": "2026-12-23",
   "nodes": [
     {
       "id": "architecture.AmendmentPlace",
@@ -5680,10 +5680,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "team",
-        "version": "0.4.0",
+        "version": "0.4.1",
         "joins": "library",
         "from": "path",
-        "at": "libs/team/releases/0.4.0"
+        "at": "libs/team/releases/0.4.1"
       }
     },
     {
@@ -7388,7 +7388,7 @@
       "id": "principles.ShippedThroughTheGraph",
       "kind": "adr",
       "title": "A version ships through the graph",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "context": "Two products ship differently (a page placed where it is served, an engine frozen into a generation) and their pipelines lived in scripts and in their authors' heads: nothing said what had been checked, by whom, on which version, nor why a version could go.",
@@ -11209,7 +11209,7 @@
       "id": "sdlc.CandidateKeepsTheLaws",
       "kind": "check",
       "title": "The candidate plays the laws",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame"
       }
@@ -11547,7 +11547,7 @@
       "id": "sdlc.NextGeneration",
       "kind": "shipment",
       "title": "The next generation",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "target": "generation"
@@ -12094,7 +12094,7 @@
       "id": "sdlc.RepositoryRead",
       "kind": "check",
       "title": "The repository is read from GitHub",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame"
       }
@@ -12127,7 +12127,7 @@
       "id": "sdlc.RepositorySet",
       "kind": "shipment",
       "title": "The repository as decided",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "target": "github"
@@ -12167,7 +12167,7 @@
       "id": "sdlc.SdlcOnTheMachine",
       "kind": "binding",
       "title": "The SDLC on the machine",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "context": "The graph page must be opened as a person opens it: the file exported, in a real browser; the repository is set and read by GitHub's command line, with the token of whoever runs it."

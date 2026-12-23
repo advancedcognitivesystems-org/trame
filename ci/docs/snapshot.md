@@ -1,6 +1,6 @@
 # Snapshot
 
-*The exact state expected on 19 December 2026, without history: the values in force, without the amendments that produced them.*
+*The exact state expected on 23 December 2026, without history: the values in force, without the amendments that produced them.*
 
 ## Continuous integration · GitHub Actions
 
@@ -508,10 +508,10 @@ Package · `People`
 
 - Owner: trame
 - Name: team
-- Version: 0.4.0
+- Version: 0.4.1
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: ../libs/team/releases/0.4.0
+- Its path: ../libs/team/releases/0.4.1
 - Serves: A shipment runs elsewhere as it runs here
 
 ## Continuous integration · Product

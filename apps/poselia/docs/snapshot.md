@@ -1,6 +1,6 @@
 # Snapshot
 
-*The exact state expected on 19 December 2026, without history: the values in force, without the amendments that produced them.*
+*The exact state expected on 23 December 2026, without history: the values in force, without the amendments that produced them.*
 
 ## Poselia · The app in a browser
 
@@ -951,10 +951,10 @@ Package · `People`
 
 - Owner: ghalaax
 - Name: team
-- Version: 0.4.0
+- Version: 0.4.1
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: ../../libs/team/releases/0.4.0
+- Its path: ../../libs/team/releases/0.4.1
 - Serves: Practise yoga on one's own, guided
 
 ### The standard library
@@ -1881,7 +1881,7 @@ Check · `PageOpens` · **unknown**
 
 ### The public environment, read
 
-Check · `PublicEnvironmentRead` · **unknown**
+Check · `PublicEnvironmentRead` · **held**
 
 - Owner: ghalaax
 - Run by: Read the public environment
@@ -1896,7 +1896,7 @@ Review · `ContentReviewed` · **unknown**
 
 ### The public environment, set
 
-Shipment · `EnvironmentSet` · **unknown**
+Shipment · `EnvironmentSet` · **held**
 
 - Owner: ghalaax
 - Target: github

@@ -41,7 +41,7 @@ export const ContinuousIntegration = pkg({
  * Who works on Trame's repository, declared once as actors (C4): every owner of this project names one of them.
  */
 export const People = pkg({
-  owner: "trame", packageName: "team", version: "0.4.0", joins: "library", from: "path", at: "../team/releases/0.4.0",
+  owner: "trame", packageName: "team", version: "0.4.1", joins: "library", from: "path", at: "../team/releases/0.4.1",
   serves: [CallersKnown],
 })
 

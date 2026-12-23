@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-19",
+  "at": "2026-12-23",
   "nodes": [
     {
       "id": "packages.ContinuousIntegration",
@@ -60,7 +60,10 @@
         "sort": "person",
         "identities": {
           "github": "ghalaax"
-        }
+        },
+        "keys": [
+          "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIKEEgyk7vKap024NmuRCYuukgzECCLmTpdz/xt3my8pu"
+        ]
       }
     },
     {
@@ -147,6 +150,19 @@
       }
     },
     {
+      "id": "releases.R0_4_1",
+      "kind": "release",
+      "title": "Version 0.4.1",
+      "fields": {
+        "owner": "trame",
+        "version": "0.4.1",
+        "date": "2026-12-23",
+        "what": "ghalaax declares the key he signs with",
+        "fingerprint": "8232d822903048c8",
+        "language": "shared"
+      }
+    },
+    {
       "id": "sdlc.MergedByPeopleWhenTheyDecided",
       "kind": "adr",
       "title": "What people decided is merged by a person",
@@ -165,7 +181,7 @@
       "id": "sdlc.NextVersion",
       "kind": "shipment",
       "title": "The next version",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "target": "version"
@@ -267,7 +283,7 @@
       "id": "sdlc.TheLibrary",
       "kind": "artifact",
       "title": "The people of the repository",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "path": "src",
@@ -435,6 +451,11 @@
     },
     {
       "from": "releases.R0_4_0",
+      "to": "product.DeclaredOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_4_1",
       "to": "product.DeclaredOnce",
       "kind": "serves"
     },

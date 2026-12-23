@@ -727,5 +727,62 @@
     "by": "claude",
     "signature": "attribution",
     "seal": "14c9f874f2de8b65fac7b90cdc9f70e17c37ed78c49d1e79a822da222c32be78"
+  },
+  {
+    "node": "sdlc.NpmWorkflow",
+    "at": "2026-12-23",
+    "source": "built",
+    "value": 1,
+    "fingerprint": "505ce759ea5f0b55206773e418581457aa886f179b967c644467dfe4952c1cb5",
+    "code": "bdefbf06",
+    "by": "claude",
+    "engine": "925c9f246c0d6f4d",
+    "signature": "attribution",
+    "seal": "82539e95bc236b5d35c1ffa52b105f78f904c0c39208ce10cd8840bf08a05d8c"
+  },
+  {
+    "node": "sdlc.NpmWorkflow",
+    "at": "2026-12-23",
+    "source": "shipped",
+    "value": 1,
+    "fingerprint": "505ce759ea5f0b55206773e418581457aa886f179b967c644467dfe4952c1cb5",
+    "subject": "sdlc.RunnersWritten",
+    "by": "claude",
+    "signature": "attribution",
+    "seal": "4c8cfcb6f3b2c6c804a52e8c436d2fbbe09b019c35379cb46cf00306b8ef448a"
+  },
+  {
+    "node": "sdlc.PullRequestWorkflow",
+    "at": "2026-12-23",
+    "source": "built",
+    "value": 1,
+    "fingerprint": "8d0670793bb0ac039d8c7558327dd9068876a4df10285bc187a6542fec5fdab1",
+    "code": "25bca48e",
+    "by": "claude",
+    "engine": "925c9f246c0d6f4d",
+    "signature": "attribution",
+    "seal": "56392264d2155f2bff1b818d4a2bc191cc049f6f3cbb5fe414d6a34420887339"
+  },
+  {
+    "node": "sdlc.PullRequestWorkflow",
+    "at": "2026-12-23",
+    "source": "shipped",
+    "value": 1,
+    "fingerprint": "8d0670793bb0ac039d8c7558327dd9068876a4df10285bc187a6542fec5fdab1",
+    "subject": "sdlc.RunnersWritten",
+    "by": "claude",
+    "signature": "attribution",
+    "seal": "5e70fe1d413c7a9b6d28520555a184e59f269126fb8faf109bcdead82e4c56fe"
+  },
+  {
+    "node": "sdlc.RunnersWritten",
+    "at": "2026-12-23",
+    "source": "shipped",
+    "value": 1,
+    "fingerprint": "fd72156f",
+    "url": "evidence/shipments/RunnersWritten-2026-12-23-fd72156f.json",
+    "by": "claude",
+    "signature": "attribution",
+    "seal": "efeaf04ee824cad60f13f6225c8dd1dc8d726f55578dee362254df1a34f15938"
   }
 ]

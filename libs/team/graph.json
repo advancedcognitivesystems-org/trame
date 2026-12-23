@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-19",
+  "generated": "2026-12-23",
   "nodes": [
     {
       "id": "npm.NamesMovedToNpm",
@@ -101,7 +101,7 @@
       "id": "people.Claude",
       "kind": "actor",
       "title": "Claude",
-      "source": "src/people.ts:20",
+      "source": "src/people.ts:28",
       "fields": {
         "owner": "ghalaax",
         "handle": "claude",
@@ -113,22 +113,51 @@
       "id": "people.Ghalaax",
       "kind": "actor",
       "title": "ghalaax",
-      "source": "src/people.ts:14",
+      "source": "src/people.ts:15",
       "fields": {
         "owner": "ghalaax",
         "handle": "ghalaax",
         "sort": "person",
         "identities": {
           "github": "ghalaax"
+        },
+        "keys": [
+          "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIKEEgyk7vKap024NmuRCYuukgzECCLmTpdz/xt3my8pu"
+        ]
+      },
+      "amendedBy": [
+        {
+          "by": "people.GhalaaxSigningKey",
+          "paths": [
+            "keys"
+          ]
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "id": "people.GhalaaxSigningKey",
+      "kind": "amendment",
+      "title": "ghalaax's signing key",
+      "source": "src/people.ts:21",
+      "fields": {
+        "owner": "ghalaax",
+        "why": "ghalaax declares the key he signs with",
+        "from": "2026-12-21",
+        "patch": {
+          "keys": [
+            "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIKEEgyk7vKap024NmuRCYuukgzECCLmTpdz/xt3my8pu"
+          ]
         }
       },
+      "active": true,
       "diagnostics": []
     },
     {
       "id": "people.GitHubRunner",
       "kind": "actor",
       "title": "The runner of GitHub Actions",
-      "source": "src/people.ts:26",
+      "source": "src/people.ts:34",
       "fields": {
         "owner": "ghalaax",
         "handle": "github-actions",
@@ -143,7 +172,7 @@
       "id": "people.Trame",
       "kind": "actor",
       "title": "Trame's team",
-      "source": "src/people.ts:32",
+      "source": "src/people.ts:40",
       "fields": {
         "owner": "ghalaax",
         "handle": "trame",
@@ -222,6 +251,21 @@
       "diagnostics": []
     },
     {
+      "id": "releases.R0_4_1",
+      "kind": "release",
+      "title": "Version 0.4.1",
+      "source": "src/releases.ts:64",
+      "fields": {
+        "owner": "trame",
+        "version": "0.4.1",
+        "date": "2026-12-23",
+        "what": "ghalaax declares the key he signs with",
+        "fingerprint": "8232d822903048c8",
+        "language": "shared"
+      },
+      "diagnostics": []
+    },
+    {
       "id": "sdlc.MergedByPeopleWhenTheyDecided",
       "kind": "adr",
       "title": "What people decided is merged by a person",
@@ -243,7 +287,7 @@
       "kind": "shipment",
       "title": "The next version",
       "source": "src/sdlc.ts:50",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "target": "version"
@@ -258,14 +302,13 @@
           "npm.OurNamesOnNpm",
           "people.Claude",
           "people.Ghalaax",
+          "people.GhalaaxSigningKey",
           "people.GitHubRunner",
           "people.Trame",
           "product.DeclaredOnce"
         ]
       },
-      "diagnostics": [
-        "warning: To ship: The people of the repository is unknown"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.OurWayOfMerging",
@@ -386,7 +429,7 @@
       "kind": "artifact",
       "title": "The people of the repository",
       "source": "src/sdlc.ts:27",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "path": "src",
@@ -400,11 +443,9 @@
       },
       "result": {
         "path": "src",
-        "code": "2563a5ea"
+        "code": "f3c5ac26"
       },
-      "diagnostics": [
-        "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.VersionMode",
@@ -551,6 +592,11 @@
       "kind": "serves"
     },
     {
+      "from": "people.GhalaaxSigningKey",
+      "to": "people.Ghalaax",
+      "kind": "amends"
+    },
+    {
       "from": "people.GitHubRunner",
       "to": "product.DeclaredOnce",
       "kind": "serves"
@@ -587,6 +633,11 @@
     },
     {
       "from": "releases.R0_4_0",
+      "to": "product.DeclaredOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_4_1",
       "to": "product.DeclaredOnce",
       "kind": "serves"
     },

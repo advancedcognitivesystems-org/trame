@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-19",
+  "at": "2026-12-23",
   "nodes": [
     {
       "id": "app.BrowserScreen",
@@ -3864,10 +3864,10 @@
       "fields": {
         "owner": "ghalaax",
         "packageName": "team",
-        "version": "0.4.0",
+        "version": "0.4.1",
         "joins": "library",
         "from": "path",
-        "at": "../../libs/team/releases/0.4.0"
+        "at": "../../libs/team/releases/0.4.1"
       }
     },
     {
@@ -4969,7 +4969,7 @@
       "id": "sdlc.EnvironmentSet",
       "kind": "shipment",
       "title": "The public environment, set",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "ghalaax",
         "target": "github"
@@ -5447,7 +5447,7 @@
       "id": "sdlc.PublicEnvironmentRead",
       "kind": "check",
       "title": "The public environment, read",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "ghalaax"
       }

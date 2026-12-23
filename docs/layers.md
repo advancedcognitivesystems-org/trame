@@ -1,6 +1,6 @@
 # Layers
 
-*The graph in force on 19 December 2026, ordered by distance to the goals.*
+*The graph in force on 23 December 2026, ordered by distance to the goals.*
 
 ```mermaid
 flowchart TB
@@ -445,7 +445,7 @@ flowchart TB
     n399["A run is kept while what it reads is as it was<br/><small>Architecture decision</small>"]:::held
     n400["A scenario decides for itself<br/><small>Architecture decision</small>"]:::held
     n401["Trame's SDLC runs with std's tooling<br/><small>Architecture decision</small>"]:::unknown
-    n402["A version ships through the graph<br/><small>Architecture decision</small>"]:::held
+    n402["A version ships through the graph<br/><small>Architecture decision</small>"]:::unknown
     n403["A technology is chosen in one node<br/><small>Architecture decision</small>"]:::unknown
     n404["Trame builds Trame<br/><small>Architecture decision</small>"]:::held
     n405["Types checked by TypeScript 7<br/><small>Architecture decision</small>"]:::held
@@ -704,7 +704,7 @@ flowchart TB
     n648["GitHub merges once it holds, asked in a session<br/><small>Technical choice</small>"]:::unknown
     n649["GitHub merges once it holds, asked by its command line<br/><small>Technical choice</small>"]:::unknown
     n650["The candidate is checked by programs<br/><small>Obligation</small>"]:::neutral
-    n651["The candidate plays the laws<br/><small>Check</small>"]:::held
+    n651["The candidate plays the laws<br/><small>Check</small>"]:::unknown
     n652["The candidate runs on the machine<br/><small>Check</small>"]:::held
     n653["The commands Trame takes from std<br/><small>Technical choice</small>"]:::held
     n654["The commands Trame takes from libs/commands<br/><small>Technical choice</small>"]:::unknown
@@ -735,7 +735,7 @@ flowchart TB
     n679["Trame's maintainers<br/><small>Role</small>"]:::neutral
     n680["What people decided is merged by a person<br/><small>Architecture decision</small>"]:::held
     n681["How a change merges<br/><small>Policy</small>"]:::neutral
-    n682["The next generation<br/><small>Shipment</small>"]:::held
+    n682["The next generation<br/><small>Shipment</small>"]:::unknown
     n683["How a generation is published on npm<br/><small>Decision</small>"]:::neutral
     n684["The npm workflow<br/><small>Artefact</small>"]:::held
     n685["One site, made from the graphs<br/><small>Architecture decision</small>"]:::unknown
@@ -771,13 +771,13 @@ flowchart TB
     n715["Trame in public: libs/npm is a project of the repository, carried after the libraries it imports<br/><small>Amendment</small>"]:::neutral
     n716["Trame reads Poselia: its scenarios compile it<br/><small>Amendment</small>"]:::neutral
     n717["Trame reads the application of its scenarios, its own<br/><small>Amendment</small>"]:::neutral
-    n718["The repository is read from GitHub<br/><small>Check</small>"]:::unknown
+    n718["The repository is read from GitHub<br/><small>Check</small>"]:::held
     n719["The repository left by hand, in the scenario<br/><small>Decision</small>"]:::neutral
-    n720["The repository as decided<br/><small>Shipment</small>"]:::unknown
+    n720["The repository as decided<br/><small>Shipment</small>"]:::held
     n721["The repository's work on a machine<br/><small>Technical choice</small>"]:::unknown
     n722["The files that run it elsewhere<br/><small>Shipment</small>"]:::held
     n723["The SDLC in memory<br/><small>Technical choice</small>"]:::held
-    n724["The SDLC on the machine<br/><small>Technical choice</small>"]:::unknown
+    n724["The SDLC on the machine<br/><small>Technical choice</small>"]:::held
     n725["What the programs of Trame's SDLC say<br/><small>Message catalog</small>"]:::neutral
     n726["How the repository is set<br/><small>Policy</small>"]:::neutral
     n727["The repository is set as the graph decides<br/><small>Scenario</small>"]:::held

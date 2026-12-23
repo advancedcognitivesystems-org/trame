@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-19",
+  "generated": "2026-12-23",
   "nodes": [
     {
       "id": "app.BrowserScreen",
@@ -4657,10 +4657,10 @@
       "fields": {
         "owner": "ghalaax",
         "packageName": "team",
-        "version": "0.4.0",
+        "version": "0.4.1",
         "joins": "library",
         "from": "path",
-        "at": "../../libs/team/releases/0.4.0"
+        "at": "../../libs/team/releases/0.4.1"
       },
       "diagnostics": []
     },
@@ -6286,7 +6286,7 @@
       "kind": "shipment",
       "title": "The public environment, set",
       "source": "src/sdlc.ts:528",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "ghalaax",
         "target": "github"
@@ -6317,9 +6317,7 @@
           "sdlc.ReadThePublicEnvironment"
         ]
       },
-      "diagnostics": [
-        "warning: To ship: The public environment, read is unknown"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.EnvironmentWords",
@@ -7640,16 +7638,14 @@
       "kind": "check",
       "title": "The public environment, read",
       "source": "src/sdlc.ts:435",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "ghalaax"
       },
       "result": {
         "code": "2fc79e6d"
       },
-      "diagnostics": [
-        "warning: To run: trame ship runs it on the artefacts it checks"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.PublicMode",
@@ -8495,7 +8491,7 @@
       },
       "result": {
         "path": "src",
-        "code": "3d157881"
+        "code": "e0073f5d"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"

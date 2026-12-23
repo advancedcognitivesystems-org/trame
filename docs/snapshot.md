@@ -1,6 +1,6 @@
 # Snapshot
 
-*The exact state expected on 19 December 2026, without history: the values in force, without the amendments that produced them.*
+*The exact state expected on 23 December 2026, without history: the values in force, without the amendments that produced them.*
 
 ## Trame · Architecture
 
@@ -2414,10 +2414,10 @@ Package · `People`
 
 - Owner: trame
 - Name: team
-- Version: 0.4.0
+- Version: 0.4.1
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: libs/team/releases/0.4.0
+- Its path: libs/team/releases/0.4.1
 - Serves: A single source of truth
 
 ### The signatures
@@ -3526,7 +3526,7 @@ Architecture decision · `SdlcWithStdTooling` · **unknown**
 
 ### A version ships through the graph
 
-Architecture decision · `ShippedThroughTheGraph` · **held**
+Architecture decision · `ShippedThroughTheGraph` · **unknown**
 
 - Decided by: trame
 - Context: Two products ship differently (a page placed where it is served, an engine frozen into a generation) and their pipelines lived in scripts and in their authors' heads: nothing said what had been checked, by whom, on which version, nor why a version could go.
@@ -6942,7 +6942,7 @@ Technical choice · `SdlcInMemory` · **held**
 
 ### The SDLC on the machine
 
-Technical choice · `SdlcOnTheMachine` · **unknown**
+Technical choice · `SdlcOnTheMachine` · **held**
 
 - Decided by: trame
 - Context: The graph page must be opened as a person opens it: the file exported, in a real browser; the repository is set and read by GitHub's command line, with the token of whoever runs it.
@@ -7090,7 +7090,7 @@ Artefact · `TheEngine` · **unknown**
 
 ### The candidate plays the laws
 
-Check · `CandidateKeepsTheLaws` · **held**
+Check · `CandidateKeepsTheLaws` · **unknown**
 
 - Owner: trame
 - Checks: The candidate engine
@@ -7148,7 +7148,7 @@ Check · `PlanRunsInTheEngine` · **unknown**
 
 ### The repository is read from GitHub
 
-Check · `RepositoryRead` · **unknown**
+Check · `RepositoryRead` · **held**
 
 - Owner: trame
 - Run by: Read the repository's settings
@@ -7167,7 +7167,7 @@ Shipment · `IntoMain` · **unknown**
 
 ### The next generation
 
-Shipment · `NextGeneration` · **held**
+Shipment · `NextGeneration` · **unknown**
 
 - Owner: trame
 - Target: generation
@@ -7188,7 +7188,7 @@ Shipment · `OnNpm` · **unknown**
 
 ### The repository as decided
 
-Shipment · `RepositorySet` · **unknown**
+Shipment · `RepositorySet` · **held**
 
 - Owner: trame
 - Target: github

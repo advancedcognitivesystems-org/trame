@@ -1159,5 +1159,62 @@
     "by": "claude",
     "signature": "attribution",
     "seal": "afa48a27d775508a93f2d77107897e32790a83cfb41e79abf711c8a7710c2fa2"
+  },
+  {
+    "node": "sdlc.NpmWorkflow",
+    "at": "2026-12-23",
+    "source": "built",
+    "value": 1,
+    "fingerprint": "cf62a028b98a206d2eb7a76441f7e67c712f953006ccf925ba62a97ba1c409a0",
+    "code": "34a61df1",
+    "by": "claude",
+    "engine": "925c9f246c0d6f4d",
+    "signature": "attribution",
+    "seal": "729b9d82c23c6fcef039a40bfddf2ba28cd8ed50502fa6ef191629cc6da2c968"
+  },
+  {
+    "node": "sdlc.NpmWorkflow",
+    "at": "2026-12-23",
+    "source": "shipped",
+    "value": 1,
+    "fingerprint": "cf62a028b98a206d2eb7a76441f7e67c712f953006ccf925ba62a97ba1c409a0",
+    "subject": "sdlc.RunnersWritten",
+    "by": "claude",
+    "signature": "attribution",
+    "seal": "57f3668cd787776cde73913aac19788cdec99dba69fe2002e362280c79d10a54"
+  },
+  {
+    "node": "sdlc.PullRequestWorkflow",
+    "at": "2026-12-23",
+    "source": "built",
+    "value": 1,
+    "fingerprint": "40f1332fa01d49c3b7a3a16456e17209891e258a1a81774bd6f37cedf84061ba",
+    "code": "0f151142",
+    "by": "claude",
+    "engine": "925c9f246c0d6f4d",
+    "signature": "attribution",
+    "seal": "11103a620d3fd9e19efe4cc78ae0d396e024bacc6e8eb80bb480ed372b8a9cfc"
+  },
+  {
+    "node": "sdlc.PullRequestWorkflow",
+    "at": "2026-12-23",
+    "source": "shipped",
+    "value": 1,
+    "fingerprint": "40f1332fa01d49c3b7a3a16456e17209891e258a1a81774bd6f37cedf84061ba",
+    "subject": "sdlc.RunnersWritten",
+    "by": "claude",
+    "signature": "attribution",
+    "seal": "7634c89f0669f2349d02a1a9e3cb66550be881b906d4001bcd86f733e07db653"
+  },
+  {
+    "node": "sdlc.RunnersWritten",
+    "at": "2026-12-23",
+    "source": "shipped",
+    "value": 1,
+    "fingerprint": "91221a3a",
+    "url": "evidence/shipments/RunnersWritten-2026-12-23-91221a3a.json",
+    "by": "claude",
+    "signature": "attribution",
+    "seal": "7d9b9c15c5271e1130e9a7c3db490d23839f11389b2d88cebb9527fdc539cc3e"
   }
 ]

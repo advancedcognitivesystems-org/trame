@@ -1915,5 +1915,62 @@
     "by": "claude",
     "signature": "attribution",
     "seal": "4dbaa4693ed5b0f67a1629ae1168aa9efea95675cf0e9b131b55f2b01377def6"
+  },
+  {
+    "node": "sdlc.NpmWorkflow",
+    "at": "2026-12-23",
+    "source": "built",
+    "value": 1,
+    "fingerprint": "c4351eaea616e35ff9eaf84b809401297ebedbb2a57e83356e2da6286c014299",
+    "code": "f9f2f026",
+    "by": "claude",
+    "engine": "925c9f246c0d6f4d",
+    "signature": "attribution",
+    "seal": "6dd266af014489ec2b555a3bc887b7210a6ddc6439519f2b50f19f9e11168899"
+  },
+  {
+    "node": "sdlc.NpmWorkflow",
+    "at": "2026-12-23",
+    "source": "shipped",
+    "value": 1,
+    "fingerprint": "c4351eaea616e35ff9eaf84b809401297ebedbb2a57e83356e2da6286c014299",
+    "subject": "sdlc.RunnersWritten",
+    "by": "claude",
+    "signature": "attribution",
+    "seal": "aa2f20d8932fb5e1bf5606e37ccbcd84828c3bfc4fb19e07b96724e5deed3613"
+  },
+  {
+    "node": "sdlc.PullRequestWorkflow",
+    "at": "2026-12-23",
+    "source": "built",
+    "value": 1,
+    "fingerprint": "7a268ec30dbc88e3d28fc28644c0ab99790c04309e5525d84be204555baa5625",
+    "code": "7cce8794",
+    "by": "claude",
+    "engine": "925c9f246c0d6f4d",
+    "signature": "attribution",
+    "seal": "8a278b77292e159ae7df3be8cd8dd305ac7aad63d3b6e1c8ec63866f75d37744"
+  },
+  {
+    "node": "sdlc.PullRequestWorkflow",
+    "at": "2026-12-23",
+    "source": "shipped",
+    "value": 1,
+    "fingerprint": "7a268ec30dbc88e3d28fc28644c0ab99790c04309e5525d84be204555baa5625",
+    "subject": "sdlc.RunnersWritten",
+    "by": "claude",
+    "signature": "attribution",
+    "seal": "6b37a8c963a08bd087432c370505ba574a61ed39600e5ef03c09dba6935c7368"
+  },
+  {
+    "node": "sdlc.RunnersWritten",
+    "at": "2026-12-23",
+    "source": "shipped",
+    "value": 1,
+    "fingerprint": "71575e52",
+    "url": "evidence/shipments/RunnersWritten-2026-12-23-71575e52.json",
+    "by": "claude",
+    "signature": "attribution",
+    "seal": "6c37bb6d52173fe9cdc6628f7788da796ca811106c0bc3c6d49dfea9d0f5861e"
   }
 ]

@@ -1,10 +1,10 @@
 # Journal
 
-*What happened to the project, day by day, the latest first, up to the date of the graph (19 December 2026): the versions released, and the evidence given, each with the node it is about and who gave it.*
+*What happened to the project, day by day, the latest first, up to the date of the graph (23 December 2026): the versions released, and the evidence given, each with the node it is about and who gave it.*
 
-> **32 days · 0 versions released · 349 pieces of evidence**
+> **33 days · 0 versions released · 359 pieces of evidence**
 
-## 19 December 2026
+## 23 December 2026
 
 | What | Node | By |
 |---|---|---|
@@ -15,6 +15,21 @@
 | Built | [The pull requests' workflow](sdlc.md#PullRequestWorkflow) | claude |
 | Shipped | [The pull requests' workflow](sdlc.md#PullRequestWorkflow) | claude |
 | Shipped | [The files that run it elsewhere](sdlc.md#RunnersWritten) | claude |
+
+## 19 December 2026
+
+| What | Node | By |
+|---|---|---|
+| Shipped | [The public environment, set](sdlc.md#EnvironmentSet) | claude |
+| Built | [The preview's script](sdlc.md#PreviewScript) | claude |
+| Shipped | [The preview's script](sdlc.md#PreviewScript) | claude |
+| Built | [The preview's workflow](sdlc.md#PreviewWorkflow) | claude |
+| Shipped | [The preview's workflow](sdlc.md#PreviewWorkflow) | claude |
+| Check passed | [The public environment, read](sdlc.md#PublicEnvironmentRead) | claude |
+| Built | [The pull requests' workflow](sdlc.md#PullRequestWorkflow) | claude |
+| Shipped | [The pull requests' workflow](sdlc.md#PullRequestWorkflow) | claude |
+| Shipped | [The files that run it elsewhere](sdlc.md#RunnersWritten) | claude |
+| Deployed | [Set the public environment](sdlc.md#SetThePublicEnvironment) | claude |
 
 ## 16 December 2026
 

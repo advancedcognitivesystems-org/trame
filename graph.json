@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-19",
+  "generated": "2026-12-23",
   "nodes": [
     {
       "id": "approvals.ExampleShapeAmendmentApproval",
@@ -7387,10 +7387,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "team",
-        "version": "0.4.0",
+        "version": "0.4.1",
         "joins": "library",
         "from": "path",
-        "at": "libs/team/releases/0.4.0"
+        "at": "libs/team/releases/0.4.1"
       },
       "diagnostics": []
     },
@@ -9365,7 +9365,7 @@
       "kind": "adr",
       "title": "A version ships through the graph",
       "source": "src/principles.ts:492",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "context": "Two products ship differently (a page placed where it is served, an engine frozen into a generation) and their pipelines lived in scripts and in their authors' heads: nothing said what had been checked, by whom, on which version, nor why a version could go.",
@@ -13966,14 +13966,16 @@
       "kind": "check",
       "title": "The candidate plays the laws",
       "source": "src/sdlc.ts:99",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame"
       },
       "result": {
         "code": "f6227919"
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: Checked on another build of its artefacts, by another version of its program or another engine: to check again"
+      ]
     },
     {
       "id": "sdlc.CandidateRunsOnTheMachine",
@@ -15476,7 +15478,7 @@
       "kind": "shipment",
       "title": "The next generation",
       "source": "src/sdlc.ts:435",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "target": "generation"
@@ -16366,7 +16368,9 @@
           "sdlc.ReadTheRepositorySettings"
         ]
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: To ship: The candidate plays the laws is unknown"
+      ]
     },
     {
       "id": "sdlc.NpmSettings",
@@ -18159,16 +18163,14 @@
       "kind": "check",
       "title": "The repository is read from GitHub",
       "source": "src/sdlc.ts:600",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame"
       },
       "result": {
         "code": "3408bea1"
       },
-      "diagnostics": [
-        "warning: Checked on another build of its artefacts, by another version of its program or another engine: to check again"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.RepositoryScenarioData",
@@ -18201,7 +18203,7 @@
       "kind": "shipment",
       "title": "The repository as decided",
       "source": "src/sdlc.ts:651",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "target": "github"
@@ -18269,9 +18271,7 @@
           "sdlc.ReadTheRepositorySettings"
         ]
       },
-      "diagnostics": [
-        "warning: To ship: The repository is read from GitHub is unknown"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.RepositoryWorkOnAMachine",
@@ -18324,7 +18324,7 @@
       "kind": "binding",
       "title": "The SDLC on the machine",
       "source": "src/sdlc.ts:191",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "context": "The graph page must be opened as a person opens it: the file exported, in a real browser; the repository is set and read by GitHub's command line, with the token of whoever runs it."
@@ -18731,7 +18731,7 @@
       },
       "result": {
         "path": "src",
-        "code": "9a69d435"
+        "code": "8130f85c"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"

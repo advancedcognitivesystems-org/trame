@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-19",
+  "at": "2026-12-23",
   "nodes": [
     {
       "id": "effects.Commands",
@@ -833,10 +833,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "team",
-        "version": "0.4.0",
+        "version": "0.4.1",
         "joins": "library",
         "from": "path",
-        "at": "../team/releases/0.4.0"
+        "at": "../team/releases/0.4.1"
       }
     },
     {

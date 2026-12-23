@@ -40,7 +40,7 @@ export const ContinuousIntegration = pkg({
  * its path in the repository.
  */
 export const People = pkg({
-  owner: "trame", packageName: "team", version: "0.4.0", joins: "library", from: "path", at: "../team/releases/0.4.0",
+  owner: "trame", packageName: "team", version: "0.4.1", joins: "library", from: "path", at: "../team/releases/0.4.1",
   serves: [GeometryWrittenOnce],
 })
 

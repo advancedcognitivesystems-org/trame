@@ -1,6 +1,6 @@
 # Technical choices
 
-*What answers each port in each environment on 19 December 2026: a technical choice says what it chooses, where, the patterns it follows, why, and what it rejected. The code that uses a port never names what answers it.*
+*What answers each port in each environment on 23 December 2026: a technical choice says what it chooses, where, the patterns it follows, why, and what it rejected. The code that uses a port never names what answers it.*
 
 > **55 technical choices for 84 ports, in 4 environments**
 
@@ -1035,7 +1035,7 @@ Context: An extension point is answered by every realization one choice makes, i
 
 ### The SDLC on the machine
 
-`SdlcOnTheMachine` · `src/sdlc.ts:191` · status: **unknown**
+`SdlcOnTheMachine` · `src/sdlc.ts:191` · status: **held**
 
 On the machine, the programs of the SDLC offer their commands to the engine that runs them, in its own process (since g119), open pages in Chromium driven by Playwright, and set the repository on GitHub by its command line, as the standard library realizes them.
 
