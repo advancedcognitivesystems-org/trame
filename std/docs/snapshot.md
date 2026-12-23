@@ -911,10 +911,10 @@ Package · `People`
 
 - Owner: trame
 - Name: team
-- Version: 0.4.3
+- Version: 0.4.4
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: ../libs/team/releases/0.4.3
+- Its path: ../libs/team/releases/0.4.4
 - Serves: Versions that hold
 
 ## Standard library · Design patterns

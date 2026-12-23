@@ -7413,10 +7413,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "team",
-        "version": "0.4.3",
+        "version": "0.4.4",
         "joins": "library",
         "from": "path",
-        "at": "libs/team/releases/0.4.3"
+        "at": "libs/team/releases/0.4.4"
       },
       "diagnostics": []
     },
@@ -18780,7 +18780,7 @@
       },
       "result": {
         "path": "src",
-        "code": "a526b5bf"
+        "code": "4d533e08"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"

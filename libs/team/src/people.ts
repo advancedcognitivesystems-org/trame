@@ -4,6 +4,7 @@ import { ActorSort } from "#trame/kernel"
 import { actor } from "#trame/kinds/actor"
 import { DeclaredOnce } from "./product"
 import { amend } from "#trame/kinds/amendment"
+import { approval } from "#trame/kinds/approval"
 
 // Who works on Trame's repository (C4): a person, an agent that acts for people, a machine that runs what they start,
 // and the team they make, which owns most of the repository's nodes.
@@ -21,6 +22,17 @@ export const Ghalaax = actor({ owner: "ghalaax", handle: "ghalaax", sort: ActorS
 export const GhalaaxSigningKey = amend(Ghalaax, { keys: ["ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIKEEgyk7vKap024NmuRCYuukgzECCLmTpdz/xt3my8pu"] }, {
     owner: "ghalaax", why: "ghalaax declares the key he signs with", from: "2026-12-21",
 })
+
+/**
+ * ghalaax's signing key, at every date
+ * The same key, without a date, as ghalaax decided on 23 December: a project the engine compiles at the scenarios' day
+ * in the same process reads the same actors, and a key dated after that day was left out of the graph that a runner's
+ * shipment reads, where KeysAsPublished then found no key to check.
+ */
+export const GhalaaxSigningKeyAtEveryDate = amend(Ghalaax, { keys: ["ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIKEEgyk7vKap024NmuRCYuukgzECCLmTpdz/xt3my8pu"] }, {
+  owner: "ghalaax", why: "ghalaax declares the key he signs with at every date; written at his word by claude on 23 December", replaces: [GhalaaxSigningKey],
+})
+
 /**
  * Claude
  * An agent, Anthropic's model, who writes Trame with ghalaax and gives the evidence of what it runs, in its own name.
@@ -35,6 +47,9 @@ export const Claude = actor({ owner: "ghalaax", handle: "claude", sort: ActorSor
  * date after that day would leave the login out of the graph that a shipment reads.
  */
 export const ClaudeOnGitHub = amend(Claude, { identities: { github: "advancedcognitivesystems-ai" } }, { owner: "claude", why: "Claude works on GitHub with its own account since 21 December" })
+
+/** Claude's login on GitHub, approved by ghalaax, who answers for Claude's actor. */
+export const ClaudeOnGitHubApproved = approval({ approves: ClaudeOnGitHub, owner: "ghalaax", why: "approved by ghalaax on 23 December 2026, written at his word by claude" })
 
 /**
  * The runner of GitHub Actions

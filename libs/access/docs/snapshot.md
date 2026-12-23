@@ -412,10 +412,10 @@ Package · `People`
 
 - Owner: trame
 - Name: team
-- Version: 0.4.3
+- Version: 0.4.4
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: ../team/releases/0.4.3
+- Its path: ../team/releases/0.4.4
 - Serves: Callers known
 
 ### std
