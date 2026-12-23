@@ -117,3 +117,19 @@ Claude's login at every date
 
 - Released by: trame
 - Serves: [Who acts is declared once](product.md#DeclaredOnce)
+
+<a id="R0_4_4"></a>
+
+### Version 0.4.4
+
+`R0_4_4` · `src/releases.ts:103`
+
+keys at every date, Claude's login approved
+
+- Version: `0.4.4`
+- Released on: 23 December 2026
+- Fingerprint: `cdf36b741fc9e3b5`
+- Language: the repository's, shared
+
+- Released by: trame
+- Serves: [Who acts is declared once](product.md#DeclaredOnce)

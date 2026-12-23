@@ -177,6 +177,18 @@ Release · `R0_4_3`
 - Language: shared
 - Serves: Who acts is declared once
 
+### Version 0.4.4
+
+Release · `R0_4_4`
+
+- Released by: trame
+- Version: 0.4.4
+- Released on: 2026-12-23
+- What changes: keys at every date, Claude's login approved
+- Fingerprint: cdf36b741fc9e3b5
+- Language: shared
+- Serves: Who acts is declared once
+
 ## Team · SDLC
 
 ### How a pull request is checked on GitHub

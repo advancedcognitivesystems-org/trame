@@ -5,8 +5,8 @@
 | Owner | To decide or settle | Errors | To watch | Owns |
 |---|---|---|---|---|
 | claude | 0 | 0 | 0 | 1 |
-| ghalaax | 0 | 0 | 1 | 6 |
-| trame | 0 | 0 | 0 | 28 |
+| ghalaax | 0 | 0 | 0 | 8 |
+| trame | 0 | 0 | 0 | 29 |
 
 <a id="claude"></a>
 
@@ -24,9 +24,7 @@ Nothing to decide or watch.
 
 ## ghalaax
 
-| Severity | Code | What | Where | Owner | Consequence |
-|---|---|---|---|---|---|
-| warning | `amendment-awaits-approval` | Awaits the approval of ghalaax, who answers for “Claude” | [Claude on GitHub](people.md#ClaudeOnGitHub) | ghalaax |  |
+Nothing to decide or watch.
 
 ### Owns
 
@@ -34,8 +32,10 @@ Nothing to decide or watch.
 |---|---|---|
 | [Trame's names, published with libs/npm](npm.md#NamesMovedToNpm) | Repeal | in force |
 | [Claude](people.md#Claude) | Actor |  |
+| [Claude's login on GitHub, approved by ghalaax, who answers for Claude's actor.](people.md#ClaudeOnGitHubApproved) | Approval |  |
 | [ghalaax](people.md#Ghalaax) | Actor |  |
 | [ghalaax's signing key](people.md#GhalaaxSigningKey) | Amendment | in force |
+| [ghalaax's signing key, at every date](people.md#GhalaaxSigningKeyAtEveryDate) | Amendment | in force |
 | [The runner of GitHub Actions](people.md#GitHubRunner) | Actor |  |
 | [Trame's team](people.md#Trame) | Actor |  |
 
@@ -60,6 +60,7 @@ Nothing to decide or watch.
 | [Version 0.4.1](releases.md#R0_4_1) | Release |  |
 | [Version 0.4.2](releases.md#R0_4_2) | Release |  |
 | [Version 0.4.3](releases.md#R0_4_3) | Release |  |
+| [Version 0.4.4](releases.md#R0_4_4) | Release |  |
 | [What people decided is merged by a person](sdlc.md#MergedByPeopleWhenTheyDecided) | Architecture decision | **held** |
 | [The next version](sdlc.md#NextVersion) | Shipment | **held** |
 | [Merged once it holds, unless people decided](sdlc.md#OurWayOfMerging) | Technical choice | **held** |

@@ -101,7 +101,7 @@
       "id": "people.Claude",
       "kind": "actor",
       "title": "Claude",
-      "source": "src/people.ts:28",
+      "source": "src/people.ts:40",
       "fields": {
         "owner": "ghalaax",
         "handle": "claude",
@@ -124,7 +124,7 @@
       "id": "people.ClaudeOnGitHub",
       "kind": "amendment",
       "title": "Claude on GitHub",
-      "source": "src/people.ts:37",
+      "source": "src/people.ts:49",
       "fields": {
         "owner": "claude",
         "why": "Claude works on GitHub with its own account since 21 December",
@@ -135,15 +135,24 @@
         }
       },
       "active": true,
-      "diagnostics": [
-        "warning: Awaits the approval of ghalaax, who answers for “Claude”"
-      ]
+      "diagnostics": []
+    },
+    {
+      "id": "people.ClaudeOnGitHubApproved",
+      "kind": "approval",
+      "title": "Claude's login on GitHub, approved by ghalaax, who answers for Claude's actor.",
+      "source": "src/people.ts:52",
+      "fields": {
+        "owner": "ghalaax",
+        "why": "approved by ghalaax on 23 December 2026, written at his word by claude"
+      },
+      "diagnostics": []
     },
     {
       "id": "people.Ghalaax",
       "kind": "actor",
       "title": "ghalaax",
-      "source": "src/people.ts:15",
+      "source": "src/people.ts:16",
       "fields": {
         "owner": "ghalaax",
         "handle": "ghalaax",
@@ -157,7 +166,7 @@
       },
       "amendedBy": [
         {
-          "by": "people.GhalaaxSigningKey",
+          "by": "people.GhalaaxSigningKeyAtEveryDate",
           "paths": [
             "keys"
           ]
@@ -169,7 +178,7 @@
       "id": "people.GhalaaxSigningKey",
       "kind": "amendment",
       "title": "ghalaax's signing key",
-      "source": "src/people.ts:21",
+      "source": "src/people.ts:22",
       "fields": {
         "owner": "ghalaax",
         "why": "ghalaax declares the key he signs with",
@@ -184,10 +193,27 @@
       "diagnostics": []
     },
     {
+      "id": "people.GhalaaxSigningKeyAtEveryDate",
+      "kind": "amendment",
+      "title": "ghalaax's signing key, at every date",
+      "source": "src/people.ts:32",
+      "fields": {
+        "owner": "ghalaax",
+        "why": "ghalaax declares the key he signs with at every date; written at his word by claude on 23 December",
+        "patch": {
+          "keys": [
+            "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIKEEgyk7vKap024NmuRCYuukgzECCLmTpdz/xt3my8pu"
+          ]
+        }
+      },
+      "active": true,
+      "diagnostics": []
+    },
+    {
       "id": "people.GitHubRunner",
       "kind": "actor",
       "title": "The runner of GitHub Actions",
-      "source": "src/people.ts:43",
+      "source": "src/people.ts:58",
       "fields": {
         "owner": "ghalaax",
         "handle": "github-actions",
@@ -202,7 +228,7 @@
       "id": "people.Trame",
       "kind": "actor",
       "title": "Trame's team",
-      "source": "src/people.ts:49",
+      "source": "src/people.ts:64",
       "fields": {
         "owner": "ghalaax",
         "handle": "trame",
@@ -326,6 +352,21 @@
       "diagnostics": []
     },
     {
+      "id": "releases.R0_4_4",
+      "kind": "release",
+      "title": "Version 0.4.4",
+      "source": "src/releases.ts:103",
+      "fields": {
+        "owner": "trame",
+        "version": "0.4.4",
+        "date": "2026-12-23",
+        "what": "keys at every date, Claude's login approved",
+        "fingerprint": "cdf36b741fc9e3b5",
+        "language": "shared"
+      },
+      "diagnostics": []
+    },
+    {
       "id": "sdlc.MergedByPeopleWhenTheyDecided",
       "kind": "adr",
       "title": "What people decided is merged by a person",
@@ -362,8 +403,10 @@
           "npm.OurNamesOnNpm",
           "people.Claude",
           "people.ClaudeOnGitHub",
+          "people.ClaudeOnGitHubApproved",
           "people.Ghalaax",
           "people.GhalaaxSigningKey",
+          "people.GhalaaxSigningKeyAtEveryDate",
           "people.GitHubRunner",
           "people.Trame",
           "product.DeclaredOnce"
@@ -504,7 +547,7 @@
       },
       "result": {
         "path": "src",
-        "code": "c7111192"
+        "code": "84ae74a7"
       },
       "diagnostics": []
     },
@@ -653,6 +696,11 @@
       "kind": "amends"
     },
     {
+      "from": "people.ClaudeOnGitHubApproved",
+      "to": "people.ClaudeOnGitHub",
+      "kind": "approves"
+    },
+    {
       "from": "people.Ghalaax",
       "to": "product.DeclaredOnce",
       "kind": "serves"
@@ -661,6 +709,16 @@
       "from": "people.GhalaaxSigningKey",
       "to": "people.Ghalaax",
       "kind": "amends"
+    },
+    {
+      "from": "people.GhalaaxSigningKeyAtEveryDate",
+      "to": "people.Ghalaax",
+      "kind": "amends"
+    },
+    {
+      "from": "people.GhalaaxSigningKeyAtEveryDate",
+      "to": "people.GhalaaxSigningKey",
+      "kind": "replaces"
     },
     {
       "from": "people.GitHubRunner",
@@ -714,6 +772,11 @@
     },
     {
       "from": "releases.R0_4_3",
+      "to": "product.DeclaredOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_4_4",
       "to": "product.DeclaredOnce",
       "kind": "serves"
     },
@@ -1026,8 +1089,36 @@
       "from": "taken.TakenFromTheLibraries",
       "to": "documents/compositions.DocumentsTakenWhole",
       "kind": "adopts"
+    },
+    {
+      "from": "people.GhalaaxSigningKey",
+      "to": "people.GhalaaxSigningKeyAtEveryDate",
+      "kind": "overlaps",
+      "derived": true
     }
   ],
-  "resolutions": [],
+  "resolutions": [
+    {
+      "target": "people.Ghalaax",
+      "paths": [
+        "keys"
+      ],
+      "claimants": [
+        "people.GhalaaxSigningKey",
+        "people.GhalaaxSigningKeyAtEveryDate"
+      ],
+      "outcome": "applied",
+      "applied": [
+        "people.GhalaaxSigningKeyAtEveryDate"
+      ],
+      "replaced": [
+        {
+          "by": "people.GhalaaxSigningKeyAtEveryDate",
+          "replaced": "people.GhalaaxSigningKey"
+        }
+      ],
+      "reason": "\"ghalaax's signing key, at every date\" replaces \"ghalaax's signing key\""
+    }
+  ],
   "diagnostics": []
 }

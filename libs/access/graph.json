@@ -873,10 +873,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "team",
-        "version": "0.4.3",
+        "version": "0.4.4",
         "joins": "library",
         "from": "path",
-        "at": "../team/releases/0.4.3"
+        "at": "../team/releases/0.4.4"
       },
       "diagnostics": []
     },

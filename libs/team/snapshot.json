@@ -192,6 +192,19 @@
       }
     },
     {
+      "id": "releases.R0_4_4",
+      "kind": "release",
+      "title": "Version 0.4.4",
+      "fields": {
+        "owner": "trame",
+        "version": "0.4.4",
+        "date": "2026-12-23",
+        "what": "keys at every date, Claude's login approved",
+        "fingerprint": "cdf36b741fc9e3b5",
+        "language": "shared"
+      }
+    },
+    {
       "id": "sdlc.MergedByPeopleWhenTheyDecided",
       "kind": "adr",
       "title": "What people decided is merged by a person",
@@ -495,6 +508,11 @@
     },
     {
       "from": "releases.R0_4_3",
+      "to": "product.DeclaredOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_4_4",
       "to": "product.DeclaredOnce",
       "kind": "serves"
     },

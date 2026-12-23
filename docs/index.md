@@ -51,7 +51,7 @@ The libraries the project imports: their nodes take part in the graph, their doc
 | [npm 0.4.1](../libs/npm/releases/0.4.1/docs/index.md) | npm · Product, npm · Publication, npm · The registry, npm · Scenarios, npm · Words | 52 | 1 point to watch |
 | [signatures 0.3.0](../libs/signatures/releases/0.3.0/docs/index.md) | Signatures · Scenarios of the keys, Signatures · Product, Signatures · Keys published, Signatures · Scenarios, Signatures · Seals, Signatures · Words | 52 | Nothing to report |
 | [std 0.53.0](../std/releases/0.53.0/docs/index.md) | Standard library · Access, Standard library · Algebra, Standard library · Algorithms, Standard library · Commands, Standard library · ECMAScript, Standard library · The engine, Standard library · HTML and CSS, Standard library · Languages, Standard library · Measures, Standard library · Design patterns, Standard library · Platform, Standard library · Product, Standard library · Repositories on GitHub, Standard library · Running, Standard library · Scenarios, Standard library · System, Standard library · Text, Standard library · Tooling, Standard library · TypeScript, Standard library · Web | 297 | Nothing to report |
-| [team 0.4.3](../libs/team/releases/0.4.3/docs/index.md) | Team · On npm, Team · People, Team · Product | 9 | 2 points to watch |
+| [team 0.4.4](../libs/team/releases/0.4.4/docs/index.md) | Team · On npm, Team · People, Team · Product | 11 | 1 point to watch |
 
 ## Open issues
 
