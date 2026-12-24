@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-23",
+  "generated": "2026-12-24",
   "nodes": [
     {
       "id": "npm.NamesMovedToNpm",
@@ -172,9 +172,18 @@
         }
       },
       "active": true,
-      "diagnostics": [
-        "warning: Awaits the approval of ghalaax, who answers for “Claude”"
-      ]
+      "diagnostics": []
+    },
+    {
+      "id": "people.ClaudeSigningKeyApproved",
+      "kind": "approval",
+      "title": "Claude's signing key, approved by ghalaax, who answers for Claude's actor.",
+      "source": "src/people.ts:62",
+      "fields": {
+        "owner": "ghalaax",
+        "why": "approved by ghalaax on 24 December 2026, written at his word by claude"
+      },
+      "diagnostics": []
     },
     {
       "id": "people.Ghalaax",
@@ -241,7 +250,7 @@
       "id": "people.GitHubRunner",
       "kind": "actor",
       "title": "The runner of GitHub Actions",
-      "source": "src/people.ts:65",
+      "source": "src/people.ts:68",
       "fields": {
         "owner": "ghalaax",
         "handle": "github-actions",
@@ -256,7 +265,7 @@
       "id": "people.Trame",
       "kind": "actor",
       "title": "Trame's team",
-      "source": "src/people.ts:71",
+      "source": "src/people.ts:74",
       "fields": {
         "owner": "ghalaax",
         "handle": "trame",
@@ -410,6 +419,21 @@
       "diagnostics": []
     },
     {
+      "id": "releases.R0_4_6",
+      "kind": "release",
+      "title": "Version 0.4.6",
+      "source": "src/releases.ts:129",
+      "fields": {
+        "owner": "trame",
+        "version": "0.4.6",
+        "date": "2026-12-24",
+        "what": "Claude's key approved",
+        "fingerprint": "95e09140dcfbd914",
+        "language": "shared"
+      },
+      "diagnostics": []
+    },
+    {
       "id": "sdlc.MergedByPeopleWhenTheyDecided",
       "kind": "adr",
       "title": "What people decided is merged by a person",
@@ -431,7 +455,7 @@
       "kind": "shipment",
       "title": "The next version",
       "source": "src/sdlc.ts:50",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "target": "version"
@@ -448,6 +472,7 @@
           "people.ClaudeOnGitHub",
           "people.ClaudeOnGitHubApproved",
           "people.ClaudeSigningKey",
+          "people.ClaudeSigningKeyApproved",
           "people.Ghalaax",
           "people.GhalaaxSigningKey",
           "people.GhalaaxSigningKeyAtEveryDate",
@@ -456,9 +481,7 @@
           "product.DeclaredOnce"
         ]
       },
-      "diagnostics": [
-        "warning: To ship: The people of the repository is unknown"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.OurWayOfMerging",
@@ -579,7 +602,7 @@
       "kind": "artifact",
       "title": "The people of the repository",
       "source": "src/sdlc.ts:27",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "path": "src",
@@ -593,11 +616,9 @@
       },
       "result": {
         "path": "src",
-        "code": "b46d7571"
+        "code": "192bf659"
       },
-      "diagnostics": [
-        "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.VersionMode",
@@ -754,6 +775,11 @@
       "kind": "amends"
     },
     {
+      "from": "people.ClaudeSigningKeyApproved",
+      "to": "people.ClaudeSigningKey",
+      "kind": "approves"
+    },
+    {
       "from": "people.Ghalaax",
       "to": "product.DeclaredOnce",
       "kind": "serves"
@@ -835,6 +861,11 @@
     },
     {
       "from": "releases.R0_4_5",
+      "to": "product.DeclaredOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_4_6",
       "to": "product.DeclaredOnce",
       "kind": "serves"
     },

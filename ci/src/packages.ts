@@ -22,7 +22,7 @@ export const Language = pkg({
  * written (since g114, a project's own name leads to its own sources).
  */
 export const People = pkg({
-  owner: "trame", packageName: "team", version: "0.4.5", joins: "library", from: "path", at: "../libs/team/releases/0.4.5",
+  owner: "trame", packageName: "team", version: "0.4.6", joins: "library", from: "path", at: "../libs/team/releases/0.4.6",
   serves: [RunsElsewhere],
 })
 
