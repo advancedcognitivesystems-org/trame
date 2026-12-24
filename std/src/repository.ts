@@ -881,6 +881,12 @@ export interface RunKept {
   readonly files: readonly FileKept[]
 }
 
+/** A workflow's newest run: its number, and whether it ended in failure (std 0.54.0). */
+export interface RunEnded {
+  readonly run: string
+  readonly failed: boolean
+}
+
 /** What is asked of the runs of a repository's workflows. */
 export interface WorkflowRuns {
   /**
@@ -888,13 +894,24 @@ export interface WorkflowRuns {
    * with whether GitHub attested it for the repository; nothing when the run cannot be read or kept none.
    */
   kept(repository: string, run: string): Promise<readonly RunKept[] | undefined>
+  /**
+   * The newest run of a workflow of the repository, named by its file, with whether it ended in failure (std 0.54.0);
+   * nothing when the workflow never ran or its runs cannot be read.
+   */
+  last(repository: string, workflow: string): Promise<RunEnded | undefined>
+  /** The jobs of a run that failed, run again (std 0.54.0): whether GitHub took the request. */
+  rerun(repository: string, run: string): Promise<boolean>
 }
 
 /**
  * The runs of a repository
- * What a run of a workflow kept, and whether GitHub attests that each file was made by the repository's workflows.
+ * What a run of a workflow kept, and whether GitHub attests that each file was made by the repository's workflows; a
+ * workflow's newest run, and the jobs of a run that failed run again (std 0.54.0).
  */
-export const Runs = port<WorkflowRuns>({ owner: "trame", declaredEffects: { kept: ["process", "network", "read", "write", "asynchronous"] } })
+export const Runs = port<WorkflowRuns>({
+  owner: "trame",
+  declaredEffects: { kept: ["process", "network", "read", "write", "asynchronous"], last: ["process", "network", "asynchronous"], rerun: ["process", "network", "asynchronous"] },
+})
 
 /**
  * GitHub's runs and attestations
@@ -921,20 +938,50 @@ export const GitHubRunsCli = standard({
 })
 
 /**
+ * GitHub's runs, listed and run again
+ * The commands that list a workflow's runs, newest first, with the fields asked as JSON, and run the jobs of a run that
+ * failed again (std 0.54.0).
+ */
+export const GitHubRunsAgain = standard({
+  owner: "trame",
+  serves: [CitedNotCopied],
+  source: "GitHub CLI manual: gh run list (--workflow, --limit, --json, its fields databaseId and conclusion); gh run rerun (--failed)",
+  url: "https://cli.github.com/manual/gh_run_rerun",
+  constants: {
+    list: { value: "list", meaning: "Lists a repository's runs, newest first" },
+    workflow: { value: "--workflow", meaning: "The runs of one workflow, named by its file" },
+    limit: { value: "--limit", meaning: "How many runs are listed" },
+    newest: { value: "1", meaning: "The newest run alone" },
+    json: { value: "--json", meaning: "The fields of each run, written as JSON" },
+    separator: { value: ",", meaning: "Separates the fields asked" },
+    id: { value: "databaseId", meaning: "The field that holds a run's number" },
+    conclusion: { value: "conclusion", meaning: "The field that says how a run ended, empty while it runs" },
+    failure: { value: "failure", meaning: "The conclusion of a run that failed" },
+    rerun: { value: "rerun", meaning: "Runs a run again" },
+    failed: { value: "--failed", meaning: "Only the jobs that failed" },
+  },
+})
+
+/**
  * GitHub's command line, for runs
  * Downloads the artefacts of a run that keep evidence (any name, then the joint and the word) into a directory of its own,
  * verifies each distinct content once (std 0.41.0),, in the machine's temporary directory, reads
- * each file, verifies each file's attestation for the repository, then removes the directory.
+ * each file, verifies each file's attestation for the repository, then removes the directory. A workflow's newest run is
+ * the first gh run list gives of it, and a run's failed jobs are run again by gh run rerun --failed (std 0.54.0).
  */
 export const GitHubCliRuns = implementation({
   owner: "trame", implements: [Runs],
-  deps: { gh: GitHubRunsCli, named: EvidenceArtefacts, sha: Sha256, cli: NodeCli, events: NodeEvents, exit: ExitStatus, encodings: NodeEncodings, texts: Texts },
+  deps: { gh: GitHubRunsCli, again: GitHubRunsAgain, named: EvidenceArtefacts, sha: Sha256, cli: NodeCli, events: NodeEvents, exit: ExitStatus, encodings: NodeEncodings, texts: Texts },
   body: code.file("./code/tooling/github-cli-runs.ts"),
 })
 
-/** What a scenario sets of the runs kept in memory: what a run kept. */
+/** What a scenario sets of the runs kept in memory: what a run kept; a workflow's newest run, and the runs run again (std 0.54.0). */
 export interface RunsScript {
   keep(repository: string, run: string, kept: readonly RunKept[]): void
+  /** A workflow's newest run from now on, and whether it failed. */
+  ran(repository: string, workflow: string, run: string, failed: boolean): void
+  /** The runs run again, in order: the repository and the run. */
+  reruns(): readonly { readonly repository: string; readonly run: string }[]
 }
 
 /**
@@ -945,15 +992,25 @@ export const RunsKept = port<RunsScript>({ owner: "trame", declaredEffects: [] }
 
 /**
  * Runs kept in memory
- * In a scenario, a run kept what the scenario says it kept; a run never kept cannot be read.
+ * In a scenario, a run kept what the scenario says it kept; a run never kept cannot be read. A workflow's newest run is
+ * the one the scenario says it ran, none before; a run asked again is run again, and read back (std 0.54.0).
  */
 export const RunsInMemory = fn({
   owner: "trame", implements: [Runs, RunsKept], serves: [RealizedOnce],
   body: () => {
     const runs = new Map<string, readonly RunKept[]>()
+    const newest = new Map<string, RunEnded>()
+    const again: { repository: string; run: string }[] = []
     return {
       kept: async (repository: string, run: string) => runs.get(repository + run),
       keep: (repository: string, run: string, kept: readonly RunKept[]) => void runs.set(repository + run, kept),
+      last: async (repository: string, workflow: string) => newest.get(repository + workflow),
+      rerun: async (repository: string, run: string) => {
+        again.push({ repository, run })
+        return true
+      },
+      ran: (repository: string, workflow: string, run: string, failed: boolean) => void newest.set(repository + workflow, { run, failed }),
+      reruns: () => again,
     }
   },
 })

@@ -2,7 +2,7 @@
 
 *What answers each port in each environment on 24 December 2026: a technical choice says what it chooses, where, the patterns it follows, why, and what it rejected. The code that uses a port never names what answers it.*
 
-> **18 technical choices for 51 ports, in 10 environments**
+> **18 technical choices for 52 ports, in 10 environments**
 
 | Port | Test | A provider | A provider trusted for its people alone | A model read from its JSON | Permit overrides | First applicable | Deny unless permit | Permit unless deny | Local | Browser |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -49,6 +49,7 @@
 | [Reading a language](../.trame/std/docs/engine.md#LanguageReading) | — | — | — | — | — | — | — | — | [Read by the engine](../.trame/std/docs/engine.md#ReadByTheEngine) | — |
 | [Loading of a page](../.trame/std/docs/platform.md#PageLoading) | — | — | — | — | — | — | — | — | — | [The browser loads the page](../.trame/std/docs/platform.md#BrowserLoading) |
 | [How a pull request is merged](../.trame/std/docs/repository.md#Merging) | — | — | — | — | — | — | — | — | [Merged once it holds, unless people decided](../.trame/std/docs/repository.md#MergedUnlessDecided) | — |
+| [The runs of a repository](../.trame/std/docs/repository.md#Runs) | — | — | — | — | — | — | — | — | [GitHub's command line, for runs](../.trame/std/docs/repository.md#GitHubCliRuns) | — |
 | [The clock](../.trame/std/docs/running.md#TheClock) | [A clock stopped](../.trame/std/docs/running.md#ClockStopped) | [A clock stopped](../.trame/std/docs/running.md#ClockStopped) | [A clock stopped](../.trame/std/docs/running.md#ClockStopped) | [A clock stopped](../.trame/std/docs/running.md#ClockStopped) | — | — | — | — | [The machine's clock](../.trame/std/docs/running.md#MachineClock) | — |
 | [Timers](../.trame/std/docs/running.md#Waiting) | — | — | — | — | — | — | — | — | [The machine's timers](../.trame/std/docs/running.md#MachineTimers) | — |
 | [Serving HTTP](../.trame/std/docs/running.md#HttpServing) | — | — | — | — | — | — | — | — | [A server of Node.js](../.trame/std/docs/running.md#NodeHttpServing) | — |
@@ -520,14 +521,16 @@ Takes [Published on npm, from a machine](../.trame/npm/docs/publication.md#Publi
 |---|---|---|
 | the command npm-publish | [Published on npm](../.trame/npm/docs/publication.md#PublishOnNpm) | a command of a library |
 | [The versions a project froze](../.trame/npm/docs/publication.md#FrozenVersions) | [A library's releases](../.trame/npm/docs/publication.md#ReleasesOfALibrary) | a function |
+| the command npm-trust | [A package's workflow, trusted again](../.trame/npm/docs/publication.md#TrustOnNpm) | a command of a library |
 | [The names on npm](../.trame/npm/docs/registry.md#NpmNames) | [Trame's names](../.trame/npm/docs/registry.md#NamesOfTrame) | a function |
 | [npm's command line](../.trame/npm/docs/registry.md#NpmCli) | [npm on the machine](../.trame/npm/docs/registry.md#NpmOnTheMachine) | an implementation |
 | [The sources of each origin](../.trame/std/docs/tooling.md#OriginSources) | [Packages from npm](../.trame/npm/docs/registry.md#NpmRegistry) | an implementation |
+| [The runs of a repository](../.trame/std/docs/repository.md#Runs) | [GitHub's command line, for runs](../.trame/std/docs/repository.md#GitHubCliRuns) | an implementation |
 
 Context: Each project publishes its own versions: the command reads the project at hand, and asks npm through the source of its origin, npm itself on a machine.
 
 - Decided by: trame
-- Chooses: [Published on npm](../.trame/npm/docs/publication.md#PublishOnNpm), [Packages from npm](../.trame/npm/docs/registry.md#NpmRegistry), [npm on the machine](../.trame/npm/docs/registry.md#NpmOnTheMachine), [Trame's names](../.trame/npm/docs/registry.md#NamesOfTrame), [A library's releases](../.trame/npm/docs/publication.md#ReleasesOfALibrary)
+- Chooses: [Published on npm](../.trame/npm/docs/publication.md#PublishOnNpm), [A package's workflow, trusted again](../.trame/npm/docs/publication.md#TrustOnNpm), [Packages from npm](../.trame/npm/docs/registry.md#NpmRegistry), [npm on the machine](../.trame/npm/docs/registry.md#NpmOnTheMachine), [Trame's names](../.trame/npm/docs/registry.md#NamesOfTrame), [A library's releases](../.trame/npm/docs/publication.md#ReleasesOfALibrary), [GitHub's command line, for runs](../.trame/std/docs/repository.md#GitHubCliRuns)
 - Takes: [Published on npm, from a machine](../.trame/npm/docs/publication.md#PublishedFromAMachine)
 - In: [Local](taken.md#Local)
 - Applies: [Taken from the libraries](taken.md#TakenFromTheLibraries)

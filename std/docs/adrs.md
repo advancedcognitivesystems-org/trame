@@ -182,7 +182,7 @@ Consequences: A project decides its settings (RepositorySettings) and applies th
 
 ### What a run kept comes back by a pull request
 
-`RunsBroughtBack` · `src/repository.ts:967` · status: **held** · published
+`RunsBroughtBack` · `src/repository.ts:1024` · status: **held** · published
 
 The evidence a stage records on GitHub is kept there by its workflow and attested by GitHub; a command brings it back into the project, refused while a file is not attested for the repository, and the project's evidence reaches main by a pull request, as any change (D2).
 
@@ -203,7 +203,7 @@ Consequences: The workflow keeps the evidence as an artefact and has GitHub atte
 
 ### A page carries its day; its history is where the repository keeps it
 
-`HistoryWhereTheRepositoryKeepsIt` · `src/repository.ts:1032` · status: **held** · published
+`HistoryWhereTheRepositoryKeepsIt` · `src/repository.ts:1089` · status: **held** · published
 
 An exported page carries the day it was exported; its earlier days and versions are read where the project's repository keeps them, which the page links to (std 0.46.0).
 

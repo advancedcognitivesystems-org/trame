@@ -5,7 +5,7 @@
 | Owner | To decide or settle | Errors | To watch | Owns |
 |---|---|---|---|---|
 | ghalaax | 0 | 0 | 0 | 3 |
-| trame | 0 | 0 | 3 | 81 |
+| trame | 0 | 0 | 1 | 92 |
 
 <a id="ghalaax"></a>
 
@@ -27,9 +27,7 @@ Nothing to decide or watch.
 
 | Severity | Code | What | Where | Owner | Consequence |
 |---|---|---|---|---|---|
-| warning | `shipment-awaits` | To ship: The library of npm is unknown | [The next version](sdlc.md#NextVersion) | trame |  |
-| warning | `shipment-awaits` | To ship: The library of npm is unknown | [On npm](sdlc.md#OnNpm) | trame |  |
-| warning | `artifact-stale` | Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again | [The library of npm](sdlc.md#TheLibrary) | trame |  |
+| warning | `coverage-awaited` | 5 nodes of code a scenario or a rule's cases check, with branches they must run each way, and no measure of what they run that speaks of the code as it is: trame coverage measures it | evidence | trame |  |
 
 ### Owns
 
@@ -42,7 +40,9 @@ Nothing to decide or watch.
 | [std](packages.md#StandardLibrary) | Package |  |
 | [Reached from npm](product.md#ReachedFromNpm) | Goal |  |
 | [The versions a project froze](publication.md#FrozenVersions) | Port |  |
+| [The newest version frozen](publication.md#NewestFrozen) | Function | **held** |
 | [The library's commands](publication.md#NpmPublication) | Component |  |
+| [The repository's projects on npm](publication.md#ProjectsOnNpm) | Function | **held** |
 | [The line of the library's commands](publication.md#PublicationLine) | Standard |  |
 | [What the publication says](publication.md#PublicationWords) | Message catalog |  |
 | [Every project of the repository, published on npm](publication.md#PublishAllOnNpm) | Entry point | **held** |
@@ -51,6 +51,10 @@ Nothing to decide or watch.
 | [Published from a machine, taken whole, under Trame's names](publication.md#PublishedUnderTrameNames) | Architecture decision |  |
 | [Published on npm](publication.md#PublishOnNpm) | Entry point | **held** |
 | [A library's releases](publication.md#ReleasesOfALibrary) | Function | **unknown** |
+| [Every project's workflow, trusted again](publication.md#TrustAllOnNpm) | Entry point | **held** |
+| [The line of the trust commands](publication.md#TrustLine) | Standard |  |
+| [A package's workflow, trusted again](publication.md#TrustOnNpm) | Entry point | **held** |
+| [What the trust commands say](publication.md#TrustWords) | Message catalog |  |
 | [In the project's modules](registry.md#InTheProjectsModules) | Architecture decision |  |
 | [Trame's names](registry.md#NamesOfTrame) | Function | **unknown** |
 | [npm, a source among the others](registry.md#NpmAnOrigin) | Architecture decision | **held** |
@@ -62,6 +66,7 @@ Nothing to decide or watch.
 | [Installed in the project's modules](registry.md#NpmPlaceRepealed) | Repeal | in force |
 | [Packages from npm](registry.md#NpmRegistry) | Implementation | **held** |
 | [npm's publishers of trust](registry.md#NpmTrust) | Standard |  |
+| [npm's publishers of trust, taken off](registry.md#NpmTrustRevoked) | Standard |  |
 | [npm's command line and manifest](registry.md#NpmWords) | Standard |  |
 | [Version 0.1.0](releases.md#R0_1_0) | Release |  |
 | [Version 0.1.1](releases.md#R0_1_1) | Release |  |
@@ -69,6 +74,7 @@ Nothing to decide or watch.
 | [Version 0.3.0](releases.md#R0_3_0) | Release |  |
 | [Version 0.4.0](releases.md#R0_4_0) | Release |  |
 | [Version 0.4.1](releases.md#R0_4_1) | Release |  |
+| [Version 0.5.0](releases.md#R0_5_0) | Release |  |
 | [A project published by hand](scenarios.md#ByHandLeftUntrusted) | Scenario | **held** |
 | [The command, on a real graph](scenarios.md#CompiledByTheEngine) | Technical choice | **held** |
 | [How the scenarios run](scenarios.md#HowTheScenariosRun) | Architecture decision | **unknown** |
@@ -80,30 +86,33 @@ Nothing to decide or watch.
 | [npm, in memory](scenarios.md#NpmOfTheScenarios) | Technical choice | **unknown** |
 | [npm's source, the one origin of the scenarios](scenarios.md#NpmSourceOfTheScenarios) | Technical choice | **held** |
 | [Played on the small project](scenarios.md#PlayedOnTheReleasedProject) | Technical choice | **unknown** |
+| [A version npm refuses](scenarios.md#PublishRefusedSaid) | Scenario | **held** |
 | [The small project](scenarios.md#ReleasedProject) | Decision |  |
 | [The repository's projects, run in memory](scenarios.md#RepositoryInMemory) | Technical choice | **held** |
 | [The scenarios' repository](scenarios.md#RepositoryOfTheScenarios) | Function | **held** |
 | [The repository, published](scenarios.md#RepositoryPublished) | Scenario | **held** |
 | [The repository's programs, in memory](scenarios.md#RepositoryRunInMemory) | Architecture decision | **held** |
+| [The repository's workflows, trusted again](scenarios.md#RepositoryTrusted) | Scenario | **held** |
 | [The names of the scenarios](scenarios.md#ScenarioNames) | Decision |  |
 | [What the scenarios use](scenarios.md#ScenarioPackages) | Decision |  |
 | [npm's source answers for the names](scenarios.md#SourceAnswersForTheNames) | Scenario | **held** |
 | [Test](scenarios.md#Test) | Environment |  |
 | [The small project, chosen](scenarios.md#TheReleasedProject) | Function | **unknown** |
+| [The workflow, trusted again once refused](scenarios.md#TrustedAgainOnceRefused) | Scenario | **held** |
 | [A workflow npm refuses to attach](scenarios.md#TrustRefusedSaid) | Scenario | **held** |
 | [A project npm does not name](scenarios.md#UnnamedProjectLeft) | Scenario | **held** |
 | [What people decided is merged by a person](sdlc.md#MergedByPeopleWhenTheyDecided) | Architecture decision | **held** |
-| [The next version](sdlc.md#NextVersion) | Shipment | **unknown** |
+| [The next version](sdlc.md#NextVersion) | Shipment | **held** |
 | [How a version is published on npm](sdlc.md#NpmSettings) | Decision |  |
 | [The npm workflow](sdlc.md#NpmWorkflow) | Artefact | **held** |
-| [On npm](sdlc.md#OnNpm) | Shipment | **unknown** |
+| [On npm](sdlc.md#OnNpm) | Shipment | **held** |
 | [Merged once it holds, unless people decided](sdlc.md#OurWayOfMerging) | Technical choice | **held** |
 | [Its packages safe](sdlc.md#PackagesSafe) | Obligation |  |
 | [How a pull request is checked on GitHub](sdlc.md#PullRequestsOnGitHub) | Decision |  |
 | [The pull requests' workflow](sdlc.md#PullRequestWorkflow) | Artefact | **held** |
 | [The files that run it elsewhere](sdlc.md#RunnersWritten) | Shipment | **held** |
 | [What it states, published](sdlc.md#StatementsPublished) | Obligation |  |
-| [The library of npm](sdlc.md#TheLibrary) | Artefact | **unknown** |
+| [The library of npm](sdlc.md#TheLibrary) | Artefact | **held** |
 | [How a version is made](sdlc.md#VersionMode) | Policy |  |
 | [Browser](taken.md#Browser) | Environment |  |
 | [commands](taken.md#commandsLibrary) | Package |  |

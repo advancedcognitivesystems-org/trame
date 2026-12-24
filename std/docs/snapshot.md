@@ -1912,6 +1912,18 @@ Release · `R0_53_0`
 - Language: shared
 - Serves: Who calls, named once, Commands chosen, not written again, A published value is cited, not copied, Known designs, named, Ports of the platform, realized once, Shared operations instead of literals, Rules applied, not written again, Versions that hold
 
+### Version 0.54.0
+
+Release · `R0_54_0`
+
+- Released by: trame
+- Version: 0.54.0
+- Released on: 2026-12-24
+- What changes: A workflow's newest run, and the failed jobs of a run run again: Runs.last and Runs.rerun, realized by GitHub's command line (GitHubCliRuns, with the standard GitHubRunsAgain) and kept in memory (RunsInMemory), for libs/npm's npm-trust
+- Fingerprint: eab6475ddf7c6201
+- Language: shared
+- Serves: Who calls, named once, Commands chosen, not written again, A published value is cited, not copied, Known designs, named, Ports of the platform, realized once, Shared operations instead of literals, Rules applied, not written again, Versions that hold
+
 ### Version 0.6.0
 
 Release · `R0_6_0`
@@ -2020,6 +2032,16 @@ Standard · `GitHubRepositoryApi`
 - Source: GitHub REST API: Repositories (Get, Update a repository), Rules (Get rules for a branch; Get, Create and Update a repository ruleset), Pages (Get, Create a GitHub Pages site, build_type workflow), Deployment environments (Get, Create or update an environment: reviewers, deployment_branch_policy), Deployment branch policies (List, Create), Users (Get a user); GitHub CLI manual: gh api (--method, --input)
 - Address: https://docs.github.com/en/rest/repos/rules
 - Constants: { program: { value: gh, meaning: GitHub's command line, with the token of the person who runs it }, api: { value: api, meaning: Calls GitHub's API }, method: { value: --method, meaning: The method of the call }, patch: { value: PATCH, meaning: Changes what it names }, post: { value: POST, meaning: Creates }, put: { value: PUT, meaning: Replaces }, input: { value: --input, meaning: The body of the call, read from a file }, standardInput: { value: -, meaning: As a file: what the command is given }, repos: { value: repos/, meaning: Before the repository, owner/name }, rulesets: { value: /rulesets, meaning: After it: its rulesets }, branchRules: { value: /rules/branches/, meaning: After it, before a branch: the rules in force on the branch }, pages: { value: /pages, meaning: After it: its pages }, separator: { value: /, meaning: Between the steps of a path }, allowMerge: { value: allow_merge_commit, meaning: Whether a pull request may be merged with a merge commit }, allowSquash: { value: allow_squash_merge, meaning: Whether it may be squashed }, allowRebase: { value: allow_rebase_merge, meaning: Whether it may be rebased }, allowAutoMerge: { value: allow_auto_merge, meaning: Whether GitHub may merge it once it holds, when asked }, deleteBranch: { value: delete_branch_on_merge, meaning: Whether its branch is deleted once merged }, name: { value: name, meaning: The name of a ruleset }, target: { value: target, meaning: What a ruleset protects }, branchTarget: { value: branch, meaning: Branches }, enforcement: { value: enforcement, meaning: Whether a ruleset applies }, active: { value: active, meaning: It applies }, conditions: { value: conditions, meaning: Which branches it protects }, refName: { value: ref_name, meaning: By their names }, include: { value: include, meaning: Those it protects }, exclude: { value: exclude, meaning: Those it leaves out }, heads: { value: refs/heads/, meaning: Before a branch's name }, rules: { value: rules, meaning: Its rules }, type: { value: type, meaning: The kind of a rule }, parameters: { value: parameters, meaning: What a rule is given }, deletion: { value: deletion, meaning: The branch is never deleted }, nonFastForward: { value: non_fast_forward, meaning: The branch is never rewritten }, pullRequest: { value: pull_request, meaning: The branch receives nothing but pull requests }, approvals: { value: required_approving_review_count, meaning: How many approvals a pull request needs }, dismissStale: { value: dismiss_stale_reviews_on_push, meaning: Whether a push dismisses the approvals given (GitHub's default: no) }, codeOwners: { value: require_code_owner_review, meaning: Whether the owners of the files changed must approve (GitHub's default: no) }, lastPush: { value: require_last_push_approval, meaning: Whether the last push needs an approval of its own (GitHub's default: no) }, threads: { value: required_review_thread_resolution, meaning: Whether every thread of the review must be resolved (GitHub's default: no) }, methods: { value: allowed_merge_methods, meaning: How a pull request may be merged }, statusChecks: { value: required_status_checks, meaning: The checks a pull request must pass }, strict: { value: strict_required_status_checks_policy, meaning: Whether the branch must be up to date with the main one first }, context: { value: context, meaning: A check, by the name of the job that runs it }, buildType: { value: build_type, meaning: How the pages are built }, workflow: { value: workflow, meaning: By a workflow }, id: { value: id, meaning: The identifier of a ruleset, or of a user }, environments: { value: /environments/, meaning: After the repository, before an environment's name: a deployment environment }, branchPolicies: { value: /deployment-branch-policies, meaning: After an environment: the branches it deploys from }, users: { value: users/, meaning: Before a login: a user of GitHub }, reviewers: { value: reviewers, meaning: Who must approve a job that deploys to an environment }, reviewer: { value: reviewer, meaning: In a rule that protects an environment: one who approves }, user: { value: User, meaning: The type of a reviewer who is a person }, login: { value: login, meaning: A user's login }, protectionRules: { value: protection_rules, meaning: What protects an environment, as GitHub gives it }, branchPolicy: { value: deployment_branch_policy, meaning: From which branches an environment deploys }, protectedBranches: { value: protected_branches, meaning: Whether it deploys from every protected branch }, customPolicies: { value: custom_branch_policies, meaning: Whether it deploys from the branches its policies name }, policies: { value: branch_policies, meaning: The policies listed, as GitHub gives them } }
+- Serves: A published value is cited, not copied
+
+### GitHub's runs, listed and run again
+
+Standard · `GitHubRunsAgain`
+
+- Maintained by: trame
+- Source: GitHub CLI manual: gh run list (--workflow, --limit, --json, its fields databaseId and conclusion); gh run rerun (--failed)
+- Address: https://cli.github.com/manual/gh_run_rerun
+- Constants: { list: { value: list, meaning: Lists a repository's runs, newest first }, workflow: { value: --workflow, meaning: The runs of one workflow, named by its file }, limit: { value: --limit, meaning: How many runs are listed }, newest: { value: 1, meaning: The newest run alone }, json: { value: --json, meaning: The fields of each run, written as JSON }, separator: { value: ,, meaning: Separates the fields asked }, id: { value: databaseId, meaning: The field that holds a run's number }, conclusion: { value: conclusion, meaning: The field that says how a run ended, empty while it runs }, failure: { value: failure, meaning: The conclusion of a run that failed }, rerun: { value: rerun, meaning: Runs a run again }, failed: { value: --failed, meaning: Only the jobs that failed } }
 - Serves: A published value is cited, not copied
 
 ### GitHub's runs and attestations
@@ -2184,7 +2206,7 @@ Port · `RepositoryKept`
 Port · `Runs`
 
 - Owner: trame
-- Declared effects: { kept: process, network, read, write, asynchronous }
+- Declared effects: { kept: process, network, read, write, asynchronous, last: process, network, asynchronous, rerun: process, network, asynchronous }
 
 ### The runs a scenario keeps
 
@@ -2331,9 +2353,9 @@ Implementation · `GitHubCliRepository`
 Implementation · `GitHubCliRuns`
 
 - Owner: trame
-- Parameters: { gh: repository.GitHubRunsCli, named: repository.EvidenceArtefacts, sha: algorithms.Sha256, cli: system.NodeCli, events: system.NodeEvents, exit: system.ExitStatus, encodings: system.NodeEncodings, texts: algebra.Texts }
+- Parameters: { gh: repository.GitHubRunsCli, again: repository.GitHubRunsAgain, named: repository.EvidenceArtefacts, sha: algorithms.Sha256, cli: system.NodeCli, events: system.NodeEvents, exit: system.ExitStatus, encodings: system.NodeEncodings, texts: algebra.Texts }
 - Implements: The runs of a repository
-- Depends on: GitHub's runs and attestations, The artefact that keeps a shipment's evidence, SHA-256, Node.js command line and child processes, Node.js events, Exit status, Node.js character encodings, Texts
+- Depends on: GitHub's runs and attestations, GitHub's runs, listed and run again, The artefact that keeps a shipment's evidence, SHA-256, Node.js command line and child processes, Node.js events, Exit status, Node.js character encodings, Texts
 
 ## Standard library · Running
 
@@ -2937,7 +2959,7 @@ Artefact · `PullRequestWorkflow` · **held**
 
 ### The standard library
 
-Artefact · `TheLibrary` · **unknown**
+Artefact · `TheLibrary` · **held**
 
 - Owner: trame
 - Path: src
@@ -2946,7 +2968,7 @@ Artefact · `TheLibrary` · **unknown**
 
 ### The next version
 
-Shipment · `NextVersion` · **unknown**
+Shipment · `NextVersion` · **held**
 
 - Owner: trame
 - Target: version
@@ -2955,7 +2977,7 @@ Shipment · `NextVersion` · **unknown**
 
 ### On npm
 
-Shipment · `OnNpm` · **unknown**
+Shipment · `OnNpm` · **held**
 
 - Owner: trame
 - Target: npm
@@ -3190,9 +3212,9 @@ Package · `npmLibrary`
 
 - Owner: trame
 - Name: npm
-- Version: 0.4.1
+- Version: 0.5.0
 - How it joins the graph: library
-- Its path: ../libs/npm/releases/0.4.1
+- Its path: ../libs/npm/releases/0.5.0
 - Serves: Ports of the platform, realized once
 
 ### What the libraries offer, taken: CommandsOnAMachine
@@ -3229,6 +3251,7 @@ Technical choice · `PublishedTaken` · **unknown**
 
 - Decided by: trame
 - Context: Each project publishes its own versions: the command reads the project at hand, and asks npm through the source of its origin, npm itself on a machine.
+- Chooses: GitHub's command line, for runs
 - In: Local
 
 ### Browser

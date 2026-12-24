@@ -11,7 +11,7 @@ import { fn } from "#trame/kinds/function"
 import { amend } from "#trame/kinds/amendment"
 import { OriginSources, PackageOrigins } from "#std/tooling"
 import { NodeCli, NodeEncodings, NodeModuleSpecifiers, NpmManifest } from "#std/system"
-import { JsonFormatting } from "#std/text"
+import { JsonFormatting, TextFile } from "#std/text"
 import { Counts, Texts } from "#std/algebra"
 import { ReachedFromNpm } from "./product"
 
@@ -130,8 +130,13 @@ export interface NpmCommandLine {
   installed(at: string): NpmPackage | undefined
   /** Publishes the files of a directory its manifest names, with that manifest: the version, as npm calls it. */
   publish(from: string, manifest: Readonly<Record<string, unknown>>): string
-  /** Whether npm trusts a publisher for a package (since 0.3.0). */
-  trusted(name: string): boolean
+  /**
+   * The publishers npm trusts for a package, by their ids (since 0.5.0): npm lists one expired as one in force, without
+   * saying which; none when it trusts none or cannot say.
+   */
+  trusts(name: string): readonly string[]
+  /** A publisher of trust taken off a package by its id, npm asking the person a second factor (since 0.5.0): whether npm took it off. */
+  revoke(name: string, id: string): boolean
   /**
    * Attaches a workflow of a repository on GitHub to a package as its publisher of trust, npm asking the person a second
    * factor (since 0.3.0): whether npm attached it.
@@ -148,7 +153,7 @@ export const NpmCli = port<NpmCommandLine>({
   owner: "trame",
   declaredEffects: {
     versions: ["process"], install: ["process", "read", "write"], installed: ["read"], publish: ["process", "read", "write"],
-    trusted: ["process"], trust: ["process"],
+    trusts: ["process"], revoke: ["process"], trust: ["process"],
   },
 })
 
@@ -230,6 +235,23 @@ export const NpmTrust = standard({
 })
 
 /**
+ * npm's publishers of trust, taken off
+ * How a publisher of trust is taken off a package by its id, and which field of a publisher npm trust list --json writes
+ * holds its id; npm writes each publisher as an object of its own, one after the other (since 0.5.0).
+ */
+export const NpmTrustRevoked = standard({
+  owner: "trame",
+  serves: [ReachedFromNpm],
+  source: "npm documentation: npm trust (revoke; --id); npm 11.19.1, lib/trust-cmd.js (each publisher listed written as a JSON object of its own)",
+  url: "https://docs.npmjs.com/cli/v11/commands/npm-trust",
+  constants: {
+    revoke: { value: "revoke", meaning: "Takes a publisher of trust off a package" },
+    id: { value: "--id", meaning: "The id of the publisher taken off" },
+    field: { value: "id", meaning: "The field of a publisher listed that holds its id" },
+  },
+})
+
+/**
  * Where npm's versions go
  * A version installed lies under the project's directory of links, as the other origins place theirs, one directory per
  * package and version; a version published leaves from a directory made for it and removed after. What a package
@@ -292,13 +314,17 @@ export const NpmRegistry = implementation({
  * npm's command line, run by Node: what npm view gives read as JSON (nothing, for a package npm does not know); a
  * version installed in the project, an exact dev dependency, without its scripts, unless its manifest names that version
  * already and the project holds it; the manifest of a directory read as npm wrote it; whether npm trusts a publisher for
- * a package, and a workflow attached as one, npm asking the person a second factor; a version published from a copy of its directory with its manifest, the copy removed after, npm
+ * a package, by their ids, read from the objects npm writes one after the other, a publisher taken off by its id and a
+ * workflow attached as one, npm asking the person a second factor (since 0.5.0); a version published from a copy of its directory with its manifest, the copy removed after, npm
  * writing on the terminal (it may ask the person a second factor).
  */
 export const NpmOnTheMachine = implementation({
   owner: "trame",
   implements: [NpmCli],
-  deps: { words: NpmWords, packaging: NpmPackaging, trusting: NpmTrust, place: NpmPlacement, node: NodeCli, encodings: NodeEncodings, json: JsonFormatting },
+  deps: {
+    words: NpmWords, packaging: NpmPackaging, trusting: NpmTrust, revoking: NpmTrustRevoked, text: TextFile, place: NpmPlacement, node: NodeCli,
+    encodings: NodeEncodings, json: JsonFormatting,
+  },
   body: code.file("./code/npm-on-the-machine.ts"),
 })
 

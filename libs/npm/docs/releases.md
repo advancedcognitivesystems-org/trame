@@ -101,3 +101,19 @@ Trame's repository in the organization advancedcognitivesystems-org, which npm c
 
 - Released by: trame
 - Serves: [Reached from npm](product.md#ReachedFromNpm)
+
+<a id="R0_5_0"></a>
+
+### Version 0.5.0
+
+`R0_5_0` · `src/releases.ts:90`
+
+npm-trust and npm-trust-all: a workflow npm no longer trusts attached again once a version waits for it and its run failed, the publishers npm lists taken off first, then its run run again (std 0.54.0's Runs); the first publication attaches no publisher of trust, which npm lets expire unless its workflow publishes within two days; a version npm refuses says so
+
+- Version: `0.5.0`
+- Released on: 24 December 2026
+- Fingerprint: `d7380d857655d03a`
+- Language: the repository's, shared
+
+- Released by: trame
+- Serves: [Reached from npm](product.md#ReachedFromNpm)

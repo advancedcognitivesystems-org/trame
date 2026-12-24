@@ -19,4 +19,4 @@ What the library says on the terminal and in its scenarios: in British English, 
 | tag | en-GB |
 
 - Decided by: trame
-- Language of: [What the publication says](publication.md#PublicationWords), [What the scenarios check](scenarios.md#NpmChecks)
+- Language of: [What the publication says](publication.md#PublicationWords), [What the trust commands say](publication.md#TrustWords), [What the scenarios check](scenarios.md#NpmChecks)

@@ -26,13 +26,13 @@
         "./libs/machine/releases/0.2.0/src/*"
       ],
       "#npm/*": [
-        "./libs/npm/releases/0.4.1/src/*"
+        "./libs/npm/releases/0.5.0/src/*"
       ],
       "#signatures/*": [
         "./libs/signatures/releases/0.3.0/src/*"
       ],
       "#std/*": [
-        "./std/releases/0.53.0/src/*"
+        "./std/releases/0.54.0/src/*"
       ],
       "#team/*": [
         "./libs/team/releases/0.4.6/src/*"

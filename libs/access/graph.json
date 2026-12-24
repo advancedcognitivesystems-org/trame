@@ -888,10 +888,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "std",
-        "version": "0.53.0",
+        "version": "0.54.0",
         "joins": "library",
         "from": "path",
-        "at": "../../std/releases/0.53.0"
+        "at": "../../std/releases/0.54.0"
       },
       "diagnostics": []
     },
@@ -3274,9 +3274,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "npm",
-        "version": "0.4.1",
+        "version": "0.5.0",
         "joins": "library",
-        "at": "../npm/releases/0.4.1"
+        "at": "../npm/releases/0.5.0"
       },
       "diagnostics": []
     },
@@ -5468,6 +5468,11 @@
     },
     {
       "from": "taken.PublishedTaken",
+      "to": "npm/publication.TrustOnNpm",
+      "kind": "chooses"
+    },
+    {
+      "from": "taken.PublishedTaken",
       "to": "npm/registry.NpmRegistry",
       "kind": "chooses"
     },
@@ -5484,6 +5489,11 @@
     {
       "from": "taken.PublishedTaken",
       "to": "npm/publication.ReleasesOfALibrary",
+      "kind": "chooses"
+    },
+    {
+      "from": "taken.PublishedTaken",
+      "to": "std/repository.GitHubCliRuns",
       "kind": "chooses"
     },
     {

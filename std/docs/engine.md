@@ -195,15 +195,18 @@ The project a command runs for, compiled at the day its command line says: what 
 | [Browser](taken.md#Browser) | none | — |
 | [Local](taken.md#Local) | [The project the engine prepared](#ProjectInTheEngine) | [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken) |
 
-Decides 3 branches of the code:
+Decides 6 branches of the code:
 
-- [Published on npm](../.trame/npm/docs/publication.md#PublishOnNpm), `.trame/npm/src/code/publish-on-npm.ts:21`, Rule, `onNpm === undefined`
-- [Published on npm](../.trame/npm/docs/publication.md#PublishOnNpm), `.trame/npm/src/code/publish-on-npm.ts:44`, Rule, `cli.trusted(onNpm)`
-- [Published on npm](../.trame/npm/docs/publication.md#PublishOnNpm), `.trame/npm/src/code/publish-on-npm.ts:48`, Rule, `attached`
+- [Published on npm](../.trame/npm/docs/publication.md#PublishOnNpm), `.trame/npm/src/code/publish-on-npm.ts:20`, Rule, `names.names[name] === undefined`
+- [A package's workflow, trusted again](../.trame/npm/docs/publication.md#TrustOnNpm), `.trame/npm/src/code/trust-on-npm.ts:20`, Rule, `onNpm === undefined`
+- [A package's workflow, trusted again](../.trame/npm/docs/publication.md#TrustOnNpm), `.trame/npm/src/code/trust-on-npm.ts:35`, Rule, `last?.failed !== true`
+- [A package's workflow, trusted again](../.trame/npm/docs/publication.md#TrustOnNpm), `.trame/npm/src/code/trust-on-npm.ts:37`, Rule, `!cli.revoke(onNpm, id)`
+- [A package's workflow, trusted again](../.trame/npm/docs/publication.md#TrustOnNpm), `.trame/npm/src/code/trust-on-npm.ts:39`, Rule, `!cli.trust(onNpm, repository, file)`
+- [A package's workflow, trusted again](../.trame/npm/docs/publication.md#TrustOnNpm), `.trame/npm/src/code/trust-on-npm.ts:40`, Rule, `(await runs.rerun(repository, last.run))`
 
 - Owner: trame
 - Effects: asynchronous, read
-- Used by: [Build](../.trame/commands/docs/commands.md#Build), [Coverage](../.trame/commands/docs/commands.md#Coverage), [Dev](../.trame/commands/docs/commands.md#Dev), [Export](../.trame/commands/docs/commands.md#Export), [Payload](../.trame/commands/docs/commands.md#Payload), [Plan](../.trame/commands/docs/commands.md#Plan), [Snapshot](../.trame/commands/docs/commands.md#Snapshot), [View](../.trame/commands/docs/commands.md#View), [A build writes the documents and the graph](../.trame/commands/docs/scenarios.md#BuildWritesTheDocuments), [trame dev serves the page](../.trame/commands/docs/scenarios.md#DevServesThePage), [A page exported](../.trame/commands/docs/scenarios.md#PageExported), [After a build, nothing changes](../.trame/commands/docs/scenarios.md#PlanAfterTheSameBuild), [A plan says what a build would change](../.trame/commands/docs/scenarios.md#PlanSaysWhatChanges), [Without a build, a plan says so](../.trame/commands/docs/scenarios.md#PlanWithoutABuild), [A snapshot writes the graph in force](../.trame/commands/docs/scenarios.md#SnapshotTaken), [A view answers its document](../.trame/commands/docs/scenarios.md#ViewAnswersItsDocument), [Published on npm](../.trame/npm/docs/publication.md#PublishOnNpm), [A library's releases](../.trame/npm/docs/publication.md#ReleasesOfALibrary)
+- Used by: [Build](../.trame/commands/docs/commands.md#Build), [Coverage](../.trame/commands/docs/commands.md#Coverage), [Dev](../.trame/commands/docs/commands.md#Dev), [Export](../.trame/commands/docs/commands.md#Export), [Payload](../.trame/commands/docs/commands.md#Payload), [Plan](../.trame/commands/docs/commands.md#Plan), [Snapshot](../.trame/commands/docs/commands.md#Snapshot), [View](../.trame/commands/docs/commands.md#View), [A build writes the documents and the graph](../.trame/commands/docs/scenarios.md#BuildWritesTheDocuments), [trame dev serves the page](../.trame/commands/docs/scenarios.md#DevServesThePage), [A page exported](../.trame/commands/docs/scenarios.md#PageExported), [After a build, nothing changes](../.trame/commands/docs/scenarios.md#PlanAfterTheSameBuild), [A plan says what a build would change](../.trame/commands/docs/scenarios.md#PlanSaysWhatChanges), [Without a build, a plan says so](../.trame/commands/docs/scenarios.md#PlanWithoutABuild), [A snapshot writes the graph in force](../.trame/commands/docs/scenarios.md#SnapshotTaken), [A view answers its document](../.trame/commands/docs/scenarios.md#ViewAnswersItsDocument), [Published on npm](../.trame/npm/docs/publication.md#PublishOnNpm), [A library's releases](../.trame/npm/docs/publication.md#ReleasesOfALibrary), [A package's workflow, trusted again](../.trame/npm/docs/publication.md#TrustOnNpm)
 - Implemented by: [The small project, served](../.trame/commands/docs/scenarios.md#TheSmallProjectServed), [A project compiled by the engine that plays the scenario](#ProjectCompiledHere), [The project the engine prepared](#ProjectInTheEngine)
 - Applies: [The engine is a provider](#EngineAsAProvider)
 
@@ -220,8 +223,6 @@ In a scenario, what is brought back is kept as it was handed, and answered as th
 1 branch:
 
 - Own workings: 1
-
-The scenarios run 1 of the 1 branch they measure each way.
 
 - Owner: trame
 - Parameters: `counts` ← [Counts](algebra.md#Counts)

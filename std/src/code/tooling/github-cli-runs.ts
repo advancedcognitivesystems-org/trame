@@ -2,7 +2,8 @@
 // verify), with the token of whoever runs it: downloaded into a directory of their own in the machine's temporary
 // directory, each file read, and each distinct content verified once for the repository (the stages of a run keep the
 // same files: std 0.41.0), the verifications made together, each one refused asked again alone; then the directory
-// removed. A run that cannot be downloaded is nothing.
+// removed. A run that cannot be downloaded is nothing. A workflow's newest run is the first gh run list gives, read as
+// JSON, with whether it concluded in failure; a run's failed jobs are run again by gh run rerun --failed (std 0.54.0).
 
 import { spawn } from "node:child_process"
 import { createHash } from "node:crypto"
@@ -12,16 +13,19 @@ import { join } from "node:path"
 import type { BodyOf } from "#trame/kernel"
 import type { GitHubCliRuns, RunKept } from "../../repository"
 
-const body: BodyOf<typeof GitHubCliRuns> = ({ gh, named, sha, cli, events, exit, encodings, texts }) => {
-  /** Whether gh, given these words, ends well; what it writes is left aside. */
-  const ends = (args: readonly string[]) =>
-    new Promise<boolean>((done) => {
+const body: BodyOf<typeof GitHubCliRuns> = ({ gh, again, named, sha, cli, events, exit, encodings, texts }) => {
+  /** What gh writes, given these words, when it ends well; nothing when it fails. */
+  const written = (args: readonly string[]) =>
+    new Promise<string | undefined>((done) => {
       const child = spawn(gh.program, args, { stdio: [cli.ignore, cli.pipe, cli.pipe] })
-      child.stdout.on(events.data, () => undefined)
+      const chunks: Buffer[] = []
+      child.stdout.on(events.data, (chunk: Buffer) => void chunks.push(chunk))
       child.stderr.on(events.data, () => undefined)
-      child.on(events.error, () => done(false))
-      child.on(events.close, (status: number | null) => done(status === exit.success))
+      child.on(events.error, () => done(undefined))
+      child.on(events.close, (status: number | null) => done(status === exit.success ? Buffer.concat(chunks).toString(encodings.utf8 as BufferEncoding) : undefined))
     })
+  /** Whether gh, given these words, ends well; what it writes is left aside. */
+  const ends = async (args: readonly string[]) => (await written(args)) !== undefined
 
   return {
     kept: async (repository: string, run: string): Promise<readonly RunKept[] | undefined> => {
@@ -52,6 +56,14 @@ const body: BodyOf<typeof GitHubCliRuns> = ({ gh, named, sha, cli, events, exit,
         rmSync(dir, { recursive: true, force: true })
       }
     },
+    last: async (repository: string, workflow: string) => {
+      const fields = [again.id, again.conclusion].join(again.separator)
+      const listed = await written([gh.run, again.list, gh.repo, repository, again.workflow, workflow, again.limit, again.newest, again.json, fields])
+      if (listed === undefined) return undefined
+      const [newest] = JSON.parse(listed) as readonly Readonly<Record<string, unknown>>[]
+      return newest === undefined ? undefined : { run: String(newest[again.id]), failed: newest[again.conclusion] === again.failure }
+    },
+    rerun: (repository: string, run: string) => ends([gh.run, again.rerun, run, again.failed, gh.repo, repository]),
   }
 }
 

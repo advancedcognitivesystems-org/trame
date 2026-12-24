@@ -72,7 +72,8 @@ the repository, `npx trame` runs the same launcher, installed from npm):
 ../trame.sh init "Title" --by <owner>  # in an empty directory: starts a project (trame.json, src/product.ts, the guide, the skill, package.json); in a project, repairs what it lacks, never over a file (g120); in both, what it takes from the libraries (src/taken.ts, g139)
 ./trame.sh release <version> "what" --by <name>   # in a library: ships its version, then freezes it, with its documents (g101)
 ./trame.sh npm-publish [--first]       # libs/npm's, in each library and in Trame: the newest version (or generation) it froze, on npm unless npm holds it
-./trame.sh npm-publish-all [--first]   # libs/npm's (0.3.0), at the repository's root: npm-publish in each project npm names, the language last; --first, a person's, from a machine: each package's first version, then its workflow attached as its publisher of trust
+./trame.sh npm-publish-all [--first]   # libs/npm's (0.3.0), at the repository's root: npm-publish in each project npm names, the language last; --first, a person's, from a machine: each package's first version
+./trame.sh npm-trust-all               # libs/npm's (0.5.0), at the repository's root, a person's, logged in to npm: in each project whose newest version waits for its workflow and whose run failed, the workflow attached again as its publisher of trust, its run run again
 npx @acsai/trame init "Title" --by <owner>   # outside the repository: starts a project from npm (g172); then npx trame <command>
 ./trame.sh publish [--migrate "why"]   # freezes, part by part, what people decided in trame.lock (--migrate: a form changed, never a value; g108)
 ./trame.sh deliver [delivery]          # writes the deliveries: a page a browser opens as it is
@@ -664,11 +665,17 @@ trusted publishing (ci's `packages: true`: the workflow's identity proves who pu
 trust only to a package it holds: a person brings the repository onto npm once, from a machine, logged in to npm, with
 one command at its root, `./trame.sh npm-publish-all --first` (libs/npm 0.3.0, Trame's ADR `PublishedFromTheRoot`):
 it runs `npm-publish --first` in each project npm names (the repository's projects, `RepositoryProjects`), the language
-last, which publishes the package's first version, then attaches to it the workflow its graph declares to run its
-shipment to npm (`npm trust github`, npm 11.15.0 or later, a second factor) unless npm trusts one already; a project
-that declares none (geometry) is published by hand, from a machine, each time. Until a package is there, its workflow
-says so and publishes nothing; run again, the command publishes what npm does not hold yet and stops at the first
-project that fails. Never run `npm-publish` or `npm-publish-all` for someone: they publish in the name of whoever is
+last, which publishes the package's first version. npm lets a publisher of trust expire unless its workflow publishes
+within two days of it being attached, and lists it expired as one in force: since libs/npm 0.5.0 the first publication
+attaches none (0.3.0's attached one at once, with nothing for the workflow to publish, and npm refused g179 as
+`ENEEDAUTH` on 24 December). Once a version waits for its workflow and its run failed, npm-publish says so, and a person
+logged in to npm runs `./trame.sh npm-trust-all` at the root: npm-trust, in each project npm names, the language last,
+takes off each publisher npm lists for the package, attaches the workflow its graph declares to run its shipment to npm
+(`npm trust github`, npm 11.15.0 or later, a second factor), then runs the run's failed jobs again with GitHub's
+command line (std 0.54.0's `Runs.rerun`, the person's login), which publish it within the two days; a project with
+nothing waiting, or whose run did not fail, is left. A project that declares no workflow (geometry) is published by
+hand, from a machine, each time. Run again, either command does what is left and stops at the first project that
+fails. Never run `npm-publish`, `npm-publish-all` or `npm-trust-all` for someone: they act in the name of whoever is
 logged in to npm.
 Outside the repository, `npx @acsai/trame init "Title" --by <owner>` in an empty directory starts a project from npm (init
 asks the origins which one placed the engine that runs, std's `holds`, and references the language and the libraries
@@ -1237,6 +1244,10 @@ elements), a port answered differently in several environments is answered as in
   "Trame under @acsai" became "Trame under ". Name a scope without its `@` in a node's comment (libs/npm 0.4.0).
 - `npm-publish` in Trame reads the records of the generations from `graph.json` (the archive of each one's language):
   build Trame after a promotion, so that the newest generation is there, before its workflow publishes it.
+- npm lets a publisher of trust expire unless its workflow publishes within two days of it being attached (since 2
+  October 2026), keeps it listed, and its CLI does not say it expired: the publishers `npm-publish-all --first` attached
+  on 21 December had expired when g179 was merged, and its workflow failed (`ENEEDAUTH`). Attach a workflow only when a
+  version waits for it: `npm-trust-all` (libs/npm 0.5.0).
 - Trame's scenarios compiled Poselia, whose code imports three: until g175 `trame install` left Poselia's packages out
   (Trame's workflows listed `apps/poselia` by hand), and a build of Trame on a repository just cloned failed six
   scenarios ("Cannot find module 'three'"). A project's build that reads another project says so in `RepositoryProjects`.
