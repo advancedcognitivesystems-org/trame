@@ -2,13 +2,13 @@
 
 *Every branch of the product's code (each if, conditional expression, switch, logical operator outside a condition and catch), classed by what decides it, as of 24 December 2026. A word of a decision compared is a way of doing chosen inside a body: a strategy hidden there, refused until it is a strategy of a port that a binding chooses. The others are catalogued, the classes the product's scenarios must run both ways first.*
 
-> **217 branches in 41 bodies; 0 strategies hidden**
+> **218 branches in 41 bodies; 0 strategies hidden**
 
 | Class | What decides it | Branches |
 |---|---|---|
 | Word of a decision | A decided value compared with a word: a way of doing chosen inside the body, refused | 0 |
 | Rule | A decided value against what the body receives or is answered: a rule of the product | 38 |
-| Data | What the body receives, or what a port answers with it: the product's data | 134 |
+| Data | What the body receives, or what a port answers with it: the product's data | 135 |
 | Decided | A decided value alone: a flag, a threshold | 0 |
 | Answer | What a port answers alone, or a failure caught | 15 |
 | Own workings | Nothing the graph passes: the body's constants and its own values | 30 |
@@ -77,15 +77,15 @@ What the body receives, or what a port answers with it: the product's data
 | [The browser keeps the preferences](platform.md#BrowserPreferences) | 1 | 0 |
 | [The browser's voice](platform.md#BrowserSpeech) | 3 | 0 |
 | [The automatic merge, by GitHub's command line](repository.md#AutoMergeByGitHubCli) | 1 | 0 |
-| [Branches kept in memory](repository.md#BranchesInMemory) | 2 | 2 |
-| [An environment compared with its settings](repository.md#EnvironmentCompared) | 4 | 4 |
+| [Branches kept in memory](repository.md#BranchesInMemory) | 2 | 0 |
+| [An environment compared with its settings](repository.md#EnvironmentCompared) | 4 | 1 |
 | [Git's branches](repository.md#GitCliBranches) | 3 | 0 |
 | [GitHub's pull requests, by its command line](repository.md#GitHubCliPullRequests) | 17 | 0 |
-| [GitHub's command line](repository.md#GitHubCliRepository) | 21 | 0 |
+| [GitHub's command line](repository.md#GitHubCliRepository) | 22 | 0 |
 | [GitHub's command line, for runs](repository.md#GitHubCliRuns) | 3 | 0 |
-| [Pull requests kept in memory](repository.md#PullRequestsInMemory) | 5 | 5 |
-| [A repository compared with its settings](repository.md#RepositoryCompared) | 3 | 3 |
-| [A repository kept in memory](repository.md#RepositoryInMemory) | 5 | 5 |
+| [Pull requests kept in memory](repository.md#PullRequestsInMemory) | 5 | 0 |
+| [A repository compared with its settings](repository.md#RepositoryCompared) | 3 | 0 |
+| [A repository kept in memory](repository.md#RepositoryInMemory) | 5 | 0 |
 | [A server in memory](running.md#ServerInMemory) | 5 | 0 |
 | [Documents in JSON](tooling.md#AnswersInJson) | 1 | 1 |
 | [A browser kept in memory](tooling.md#BrowserInMemory) | 2 | 2 |

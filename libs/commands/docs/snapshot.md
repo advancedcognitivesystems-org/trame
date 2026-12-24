@@ -276,9 +276,9 @@ Package · `StandardLibrary`
 
 - Owner: trame
 - Name: std
-- Version: 0.54.0
+- Version: 0.55.0
 - How it joins the graph: library
-- Its path: ../../std/releases/0.54.0
+- Its path: ../../std/releases/0.55.0
 - Serves: Commands every project runs, written once
 
 ## Commands · Product
@@ -948,9 +948,9 @@ Package · `npmLibrary`
 
 - Owner: trame
 - Name: npm
-- Version: 0.5.0
+- Version: 0.5.2
 - How it joins the graph: library
-- Its path: ../npm/releases/0.5.0
+- Its path: ../npm/releases/0.5.2
 - Serves: Commands every project runs, written once
 
 ### What the libraries offer, taken: CommandsOnAMachine

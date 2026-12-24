@@ -16,7 +16,7 @@ export const Language = pkg({ owner: "trame", packageName: "trame", version: "17
  * The library the signatures are written with: the operations their bodies share, the patterns their choices follow,
  * the standards they cite.
  */
-export const StandardLibrary = pkg({ owner: "trame", packageName: "std", version: "0.54.0", joins: "library", at: "../../std/releases/0.54.0", serves: [VersionsThatHold] })
+export const StandardLibrary = pkg({ owner: "trame", packageName: "std", version: "0.55.0", joins: "library", at: "../../std/releases/0.55.0", serves: [VersionsThatHold] })
 
 /**
  * The judgment

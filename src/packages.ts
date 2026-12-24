@@ -157,7 +157,7 @@ export const VersionOrder = fn({
  * repository, at the version it froze.
  */
 export const StandardLibrary = pkg({
-  owner: "trame", packageName: "std", version: "0.54.0", joins: "library", from: "path", at: "std/releases/0.54.0", serves: [SingleSource],
+  owner: "trame", packageName: "std", version: "0.55.0", joins: "library", from: "path", at: "std/releases/0.55.0", serves: [SingleSource],
 })
 
 /**
@@ -268,6 +268,6 @@ export const SignaturesLibrary = pkg({
  * the engine installs a project's packages from npm (since g172), at the version it uses, by its path in the repository.
  */
 export const NpmLibrary = pkg({
-  owner: "trame", packageName: "npm", version: "0.5.0", joins: "library", from: "path", at: "libs/npm/releases/0.5.0",
+  owner: "trame", packageName: "npm", version: "0.5.2", joins: "library", from: "path", at: "libs/npm/releases/0.5.2",
   serves: [SingleSource],
 })

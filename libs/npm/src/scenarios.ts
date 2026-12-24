@@ -15,7 +15,7 @@ import { ExitStatus, NpmManifest, NodeModuleSpecifiers, Posix } from "#std/syste
 import { Counts, Sequences } from "#std/algebra"
 import { Strategy, Adapter, Plugin } from "#std/patterns"
 import { RunsInMemory, RunsKept } from "#std/repository"
-import { NpmCli, NpmNames, NpmRegistry, NpmWords, NpmPackaging, type NamesOnNpm } from "./registry"
+import { NpmCli, NpmNames, NpmRegistry, NpmWords, NpmPackaging, NpmPlaceholder, type NamesOnNpm } from "./registry"
 import {
   PublishOnNpm, PublishAllOnNpm, TrustOnNpm, TrustAllOnNpm, NewestFrozen, ProjectsOnNpm, PublicationWords, PublicationLine, TrustLine, TrustWords, ReleasesOfALibrary,
 } from "./publication"
@@ -55,12 +55,14 @@ export interface NpmScript {
   refuses(): void
   /** npm refuses to publish from now on: it no longer trusts the workflow, say (since 0.5.0). */
   refusesPublishing(): void
+  /** The versions deprecated, in order: the package, the version and the message (since 0.5.1). */
+  deprecations(): readonly { readonly name: string; readonly version: string; readonly message: string }[]
 }
 
 /** npm's command line, as a scenario keeps it. */
 export const NpmKept = port<NpmScript>({
   owner: "trame",
-  declaredEffects: { holds: [], lies: [], installs: [], published: [], attached: [], listed: [], revokes: [], refuses: [], refusesPublishing: [] },
+  declaredEffects: { holds: [], lies: [], installs: [], published: [], attached: [], listed: [], revokes: [], refuses: [], refusesPublishing: [], deprecations: [] },
 })
 
 /**
@@ -81,6 +83,7 @@ export const NpmInMemory = fn({
     const trusts: { name: string; repository: string; workflow: string }[] = []
     const listed = new Map<string, readonly string[]>()
     const revokes: { name: string; id: string }[] = []
+    const deprecations: { name: string; version: string; message: string }[] = []
     const refusing = { now: false, publishing: false }
     return {
       versions: (name: string) => held.get(name) ?? [],
@@ -105,6 +108,12 @@ export const NpmInMemory = fn({
         listed.set(name, (listed.get(name) ?? []).filter((i) => i !== id))
         return true
       },
+      deprecated: (name: string, version: string) => deprecations.some((d) => d.name === name && d.version === version),
+      deprecate: (name: string, version: string, message: string) => {
+        if (refusing.now) return false
+        deprecations.push({ name, version, message })
+        return true
+      },
       trust: (name: string, repository: string, workflow: string) => {
         if (refusing.now) return false
         trusts.push({ name, repository, workflow })
@@ -120,6 +129,7 @@ export const NpmInMemory = fn({
       revokes: () => revokes,
       refuses: () => void (refusing.now = true),
       refusesPublishing: () => void (refusing.publishing = true),
+      deprecations: () => deprecations,
     }
   },
 })
@@ -320,7 +330,11 @@ export const NpmChecks = catalog({
     trustedAgain: () => "Once the newest version waits and the workflow's run failed, the publisher npm lists is taken off, the workflow attached again with the repository, and its run run again",
     nothingWaitingLeft: () => "Once npm holds the newest version, nothing more is taken off, attached nor run again",
     trustRefused: () => "A workflow npm refuses to attach fails the command, and its run is not run again",
-    noWorkflowLeft: () => "A project that declares no workflow to publish it has no publisher of trust attached, nor taken off",
+    noWorkflowLeft: () => "A project that declares no workflow to publish it has no publisher of trust attached, nor taken off, and npm holding no placeholder of it, none is deprecated",
+    placeholderNotHeld: () => "npm's placeholder for staged publishing is no version the package holds: its first version is still a person's",
+    workflowPublishesTheNext: () => "Without the line saying it is the first, as the workflow runs it, the newest is published, and the placeholder left as it was",
+    nextLeftToTheWorkflow: () => "Once npm holds a version, the line that says it is the first publishes none: the newest is the workflow's, and npm's placeholder is deprecated still",
+    placeholderDeprecatedOnce: () => "Its first version published, npm's placeholder for it is deprecated with what it is, once, however often the line says it is the first",
     allTrustedInOrder: () => "Each project npm names has its workflow attached again in the repository's order, the language last, the others left",
     allInOrder: () => "Each project npm names is published in the repository's order, the language last, the others left",
     allFirst: () => "The first time, each project's command is told so",
@@ -409,16 +423,22 @@ export const SourceAnswersForTheNames = scenario({
  * The newest version, published once
  * trame npm-publish, on the small project: nothing while npm holds no version and the line does not say it is the first;
  * then its newest version published with the language by its generation and Playwright at its version, no publisher of
- * trust attached (since 0.5.0); once npm holds it, nothing more.
+ * trust attached (since 0.5.0), npm's placeholder deprecated once (since 0.5.1); once npm holds it, nothing more.
  */
 export const NewestPublishedOnce = scenario({
   owner: "trame",
   verifies: [PublishOnNpm, NewestFrozen],
   env: Test,
-  deps: { publish: PublishOnNpm, kept: NpmKept, names: ScenarioNames, packages: ScenarioPackages, words: NpmWords, manifest: NpmManifest, exit: ExitStatus, counts: Counts, say: NpmChecks },
-  body: ({ publish, kept, names, packages, words, manifest, exit, counts, say }) => async (check) => {
+  deps: {
+    publish: PublishOnNpm, kept: NpmKept, names: ScenarioNames, packages: ScenarioPackages, words: NpmWords, manifest: NpmManifest, placeholder: NpmPlaceholder,
+    exit: ExitStatus, counts: Counts, say: NpmChecks,
+  },
+  body: ({ publish, kept, names, packages, words, manifest, placeholder, exit, counts, say }) => async (check) => {
+    const onNpm = String(names.names[packages.library.name])
+    kept.holds(onNpm, [placeholder.stage])
     const unasked = await publish({ params: {}, body: { args: [] } })
     check(say.firstLeft(), unasked.status === exit.success && counts.isEmpty(kept.published()) && counts.isEmpty(kept.attached()))
+    check(say.placeholderNotHeld(), counts.isEmpty(kept.deprecations()))
     const first = await publish({ params: {}, body: { args: [], options: { first: true } } })
     const [published] = kept.published()
     const peers = (published?.manifest[words.peerDependencies] ?? {}) as Readonly<Record<string, string>>
@@ -428,6 +448,33 @@ export const NewestPublishedOnce = scenario({
     check(say.firstAttachesNothing(), counts.isEmpty(kept.attached()))
     const again = await publish({ params: {}, body: { args: [] } })
     check(say.heldLeft(), again.status === exit.success && kept.published().length === counts.one)
+    const firstAgain = await publish({ params: {}, body: { args: [], options: { first: true } } })
+    const [deprecated] = kept.deprecations()
+    check(say.placeholderDeprecatedOnce(), firstAgain.status === exit.success && counts.single(kept.deprecations()) && deprecated?.name === onNpm
+      && deprecated.version === placeholder.stage && kept.published().length === counts.one)
+  },
+})
+
+/**
+ * The next version, left to the workflow
+ * npm holds an older version and its placeholder: npm-publish --first publishes nothing, the newest being the
+ * workflow's, and deprecates the placeholder; run as the workflow runs it, the newest is published (since 0.5.2).
+ */
+export const NextLeftToTheWorkflow = scenario({
+  owner: "trame",
+  verifies: [PublishOnNpm],
+  env: Test,
+  deps: { publish: PublishOnNpm, kept: NpmKept, names: ScenarioNames, packages: ScenarioPackages, placeholder: NpmPlaceholder, words: PublicationWords, exit: ExitStatus, counts: Counts, say: NpmChecks },
+  body: ({ publish, kept, names, packages, placeholder, words, exit, counts, say }) => async (check) => {
+    const onNpm = String(names.names[packages.library.name])
+    const [older] = packages.library.held
+    kept.holds(onNpm, [placeholder.stage, String(older)])
+    const run = await publish({ params: {}, body: { args: [], options: { first: true } } })
+    const [said] = run.body as readonly string[]
+    check(say.nextLeftToTheWorkflow(), run.status === exit.success && counts.isEmpty(kept.published()) && counts.single(kept.deprecations())
+      && said === words.leftToTheWorkflow(packages.library.name, packages.library.version))
+    const byTheWorkflow = await publish({ params: {}, body: { args: [] } })
+    check(say.workflowPublishesTheNext(), byTheWorkflow.status === exit.success && counts.single(kept.published()) && counts.single(kept.deprecations()))
   },
 })
 
@@ -520,7 +567,7 @@ export const ByHandLeftUntrusted = scenario({
     const [published] = kept.published()
     const trusted = await trust({ params: {}, body: { args: [] } })
     check(say.noWorkflowLeft(), run.status === exit.success && trusted.status === exit.success && published?.manifest[words.name] === packages.trust.byHand
-      && counts.isEmpty(kept.attached()) && counts.isEmpty(kept.revokes()))
+      && counts.isEmpty(kept.attached()) && counts.isEmpty(kept.revokes()) && counts.isEmpty(kept.deprecations()))
   },
 })
 

@@ -4672,10 +4672,10 @@
       "fields": {
         "owner": "ghalaax",
         "packageName": "std",
-        "version": "0.54.0",
+        "version": "0.55.0",
         "joins": "library",
         "from": "path",
-        "at": "../../std/releases/0.54.0"
+        "at": "../../std/releases/0.55.0"
       },
       "diagnostics": []
     },
@@ -7645,7 +7645,7 @@
         "owner": "ghalaax"
       },
       "result": {
-        "code": "2fc79e6d"
+        "code": "ba4c4d59"
       },
       "diagnostics": [
         "warning: Checked on another build of its artefacts, by another version of its program or another engine: to check again"
@@ -8495,7 +8495,7 @@
       },
       "result": {
         "path": "src",
-        "code": "92fa6dc9"
+        "code": "72fdc56f"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"

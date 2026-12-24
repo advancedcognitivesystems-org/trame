@@ -10,7 +10,7 @@
 
 ### npm's dev dependencies and Node's package fields
 
-`NpmPackaging` · `src/registry.ts:202` · published
+`NpmPackaging` · `src/registry.ts:206` · published
 
 How a version is installed as an exact dev dependency of a project, and the fields of a manifest by which Node.js resolves what a package's files import and what it offers, and npm runs its programs (since 0.2.0).
 
@@ -28,11 +28,31 @@ Source: npm documentation: npm install (--save-dev, --save-exact); package.json 
 - Serves: [Reached from npm](product.md#ReachedFromNpm)
 - Used by: [npm on the machine](#NpmOnTheMachine), [Packages from npm](#NpmRegistry), [npm's source answers for the names](scenarios.md#SourceAnswersForTheNames)
 
+<a id="NpmPlaceholder"></a>
+
+### npm's placeholder for staged publishing
+
+`NpmPlaceholder` · `src/registry.ts:264` · published
+
+The version npm's registry holds of a package that its first publication created, before that version: a stub npm describes as a temporary placeholder for staged publishing, which is no version of the package; how a version is deprecated, and the field npm view gives of one that is (since 0.5.1).
+
+Source: npm's registry, as it answered for each package of Trame created on 21 December 2026 (a stub version described as "Temporary package placeholder for staged publishing"); npm documentation: npm deprecate, npm view · `https://docs.npmjs.com/cli/v11/commands/npm-deprecate`
+
+| Constant | Value | Meaning |
+|---|---|---|
+| `stage` | `0.0.0-stage` | The placeholder npm's registry holds of a package its first publication created |
+| `deprecate` | `deprecate` | Deprecates a version of a package, with a message |
+| `deprecated` | `deprecated` | The field npm view gives of a deprecated version: its message |
+
+- Maintained by: trame
+- Serves: [Reached from npm](product.md#ReachedFromNpm)
+- Used by: [Published on npm](publication.md#PublishOnNpm), [npm on the machine](#NpmOnTheMachine), [Packages from npm](#NpmRegistry), [The newest version, published once](scenarios.md#NewestPublishedOnce), [The next version, left to the workflow](scenarios.md#NextLeftToTheWorkflow)
+
 <a id="NpmTrust"></a>
 
 ### npm's publishers of trust
 
-`NpmTrust` · `src/registry.ts:221` · published
+`NpmTrust` · `src/registry.ts:225` · published
 
 How a workflow of GitHub is attached to a package as its publisher of trust, and how npm says whether one is (npm 11.15.0 or later; the package must exist, the person has write access and a second factor).
 
@@ -56,7 +76,7 @@ Source: npm documentation: npm trust (github, list; --file, --repo, --allow-publ
 
 ### npm's publishers of trust, taken off
 
-`NpmTrustRevoked` · `src/registry.ts:242` · published
+`NpmTrustRevoked` · `src/registry.ts:246` · published
 
 How a publisher of trust is taken off a package by its id, and which field of a publisher npm trust list --json writes holds its id; npm writes each publisher as an object of its own, one after the other (since 0.5.0).
 
@@ -76,7 +96,7 @@ Source: npm documentation: npm trust (revoke; --id); npm 11.19.1, lib/trust-cmd.
 
 ### npm's command line and manifest
 
-`NpmWords` · `src/registry.ts:164` · published
+`NpmWords` · `src/registry.ts:168` · published
 
 The commands npm's command line is given, and the fields of a manifest npm reads when it publishes a package.
 
@@ -119,7 +139,7 @@ Source: npm documentation: npm view, npm install (--prefix, --no-save, --legacy-
 
 ### Where npm's versions go (repealed)
 
-`NpmPlace` · `src/registry.ts:260` · published
+`NpmPlace` · `src/registry.ts:282` · published
 
 A version installed lies under the project's directory of links, as the other origins place theirs, one directory per package and version; a version published leaves from a directory made for it and removed after. What a package holds is its sources: its documents name who decides, and the repository's site serves them.
 
@@ -134,7 +154,7 @@ A version installed lies under the project's directory of links, as the other or
 
 ### Where npm's versions go, now
 
-`NpmPlacement` · `src/registry.ts:276` · published
+`NpmPlacement` · `src/registry.ts:298` · published
 
 A version installed is an exact dev dependency of the project, in its node_modules: npm keeps it as the manifest says, checks it against the language the project pins (its peers), and gives the engine's launcher its command (npx trame). A version published leaves from a directory made for it and removed after; a library holds its sources and offers each of its modules by its path under them.
 
@@ -174,7 +194,7 @@ The language and each library of Trame are published under the company's scope; 
 
 ### In the project's modules
 
-`InTheProjectsModules` · `src/registry.ts:352` · published
+`InTheProjectsModules` · `src/registry.ts:374` · published
 
 The versions npm installs in a project are its exact dev dependencies, in its node_modules (libs/npm 0.2.0).
 
@@ -195,7 +215,7 @@ Consequences: npm's source installs each version in the project's node_modules a
 
 ### npm, a source among the others
 
-`NpmAnOrigin` · `src/registry.ts:336` · status: **held** · published
+`NpmAnOrigin` · `src/registry.ts:358` · status: **held** · published
 
 A package of Trame reached from npm is one more origin of std's PackageSources: its source answers OriginSources as the path and the registry of the machine do, and asks npm through a port of its own.
 
@@ -291,7 +311,7 @@ ghalaax moved Trame's repository to the organization advancedcognitivesystems-or
 
 ### Installed in the project's modules
 
-`NpmPlaceRepealed` · `src/registry.ts:289` · published
+`NpmPlaceRepealed` · `src/registry.ts:311` · published
 
 The versions from npm move into the project's node_modules, as its dev dependencies (libs/npm 0.2.0).
 
@@ -308,7 +328,7 @@ The versions from npm move into the project's node_modules, as its dev dependenc
 
 ### npm's command line
 
-`NpmCli` · `src/registry.ts:152`
+`NpmCli` · `src/registry.ts:156`
 
 What the library asks of npm: the versions its registry holds, a version installed, a version published. On a machine, npm itself, with the identity it is given there: a person's login, a workflow's for trusted publishing.
 
@@ -321,6 +341,8 @@ What the library asks of npm: the versions its registry holds, a version install
 | `trusts` | process |
 | `revoke` | process |
 | `trust` | process |
+| `deprecated` | process |
+| `deprecate` | process |
 
 | Environment | Answered by | Chosen by |
 |---|---|---|
@@ -337,15 +359,17 @@ What the library asks of npm: the versions its registry holds, a version install
 | [Browser](taken.md#Browser) | none | — |
 | [Local](taken.md#Local) | [npm on the machine](#NpmOnTheMachine) | [What libs/npm offers, taken: PublishedFromAMachine](taken.md#PublishedTaken) |
 
-Decides 3 branches of the code:
+Decides 5 branches of the code:
 
+- [Published on npm](publication.md#PublishOnNpm), `src/code/publish-on-npm.ts:40`, Rule, `first !== true || !cli.versions(onNpm).includes(placeholder.stage) || cli.deprecated(onNpm, placeholder.stage)`
+- [Published on npm](publication.md#PublishOnNpm), `src/code/publish-on-npm.ts:41`, Rule, `cli.deprecate(onNpm, placeholder.stage, say.placeholderMessage())`
 - [A package's workflow, trusted again](publication.md#TrustOnNpm), `src/code/trust-on-npm.ts:37`, Rule, `!cli.revoke(onNpm, id)`
 - [A package's workflow, trusted again](publication.md#TrustOnNpm), `src/code/trust-on-npm.ts:39`, Rule, `!cli.trust(onNpm, repository, file)`
-- [Packages from npm](#NpmRegistry), `src/code/npm-registry.ts:63`, Rule, `found === undefined || name === undefined`
+- [Packages from npm](#NpmRegistry), `src/code/npm-registry.ts:64`, Rule, `found === undefined || name === undefined`
 
 - Owner: trame
 - Effects: process, read, write
-- Used by: [A package's workflow, trusted again](publication.md#TrustOnNpm), [Packages from npm](#NpmRegistry)
+- Used by: [Published on npm](publication.md#PublishOnNpm), [A package's workflow, trusted again](publication.md#TrustOnNpm), [Packages from npm](#NpmRegistry)
 - Applies: [npm, a source among the others](#NpmAnOrigin)
 - Implemented by: [npm on the machine](#NpmOnTheMachine), [npm in memory](scenarios.md#NpmInMemory)
 
@@ -372,21 +396,23 @@ How the packages of Trame a project knows are called on npm, how a generation is
 | [Browser](taken.md#Browser) | none | — |
 | [Local](taken.md#Local) | [Trame's names](#NamesOfTrame) | [What libs/npm offers, taken: PublishedFromAMachine](taken.md#PublishedTaken) |
 
-Decides 13 branches of the code:
+Decides 15 branches of the code:
 
-- [Published on npm](publication.md#PublishOnNpm), `src/code/publish-on-npm.ts:20`, Rule, `names.names[name] === undefined`
+- [Published on npm](publication.md#PublishOnNpm), `src/code/publish-on-npm.ts:23`, Rule, `onNpm === undefined`
+- [Published on npm](publication.md#PublishOnNpm), `src/code/publish-on-npm.ts:40`, Rule, `first !== true || !cli.versions(onNpm).includes(placeholder.stage) || cli.deprecated(onNpm, placeholder.stage)`
+- [Published on npm](publication.md#PublishOnNpm), `src/code/publish-on-npm.ts:41`, Rule, `cli.deprecate(onNpm, placeholder.stage, say.placeholderMessage())`
 - [A package's workflow, trusted again](publication.md#TrustOnNpm), `src/code/trust-on-npm.ts:20`, Rule, `onNpm === undefined`
 - [A package's workflow, trusted again](publication.md#TrustOnNpm), `src/code/trust-on-npm.ts:35`, Rule, `last?.failed !== true`
 - [A package's workflow, trusted again](publication.md#TrustOnNpm), `src/code/trust-on-npm.ts:37`, Rule, `!cli.revoke(onNpm, id)`
 - [A package's workflow, trusted again](publication.md#TrustOnNpm), `src/code/trust-on-npm.ts:39`, Rule, `!cli.trust(onNpm, repository, file)`
 - [A package's workflow, trusted again](publication.md#TrustOnNpm), `src/code/trust-on-npm.ts:40`, Rule, `(await runs.rerun(repository, last.run))`
-- [Packages from npm](#NpmRegistry), `src/code/npm-registry.ts:18`, Rule, `found === undefined`
-- [Packages from npm](#NpmRegistry), `src/code/npm-registry.ts:22`, Rule, `name === names.language`
-- [Packages from npm](#NpmRegistry), `src/code/npm-registry.ts:25`, Rule, `name === names.language && version.startsWith(before) && version.endsWith(after)`
-- [Packages from npm](#NpmRegistry), `src/code/npm-registry.ts:30`, Rule, `onIt === undefined`
-- [Packages from npm](#NpmRegistry), `src/code/npm-registry.ts:59`, Rule, `names.names[name] === undefined`
-- [Packages from npm](#NpmRegistry), `src/code/npm-registry.ts:62`, Decided, `Object.entries(names.names).find(([, onIt]) => onIt === found?.name)`
-- [Packages from npm](#NpmRegistry), `src/code/npm-registry.ts:63`, Rule, `found === undefined || name === undefined`
+- [Packages from npm](#NpmRegistry), `src/code/npm-registry.ts:19`, Rule, `found === undefined`
+- [Packages from npm](#NpmRegistry), `src/code/npm-registry.ts:23`, Rule, `name === names.language`
+- [Packages from npm](#NpmRegistry), `src/code/npm-registry.ts:26`, Rule, `name === names.language && version.startsWith(before) && version.endsWith(after)`
+- [Packages from npm](#NpmRegistry), `src/code/npm-registry.ts:31`, Rule, `onIt === undefined`
+- [Packages from npm](#NpmRegistry), `src/code/npm-registry.ts:60`, Rule, `names.names[name] === undefined`
+- [Packages from npm](#NpmRegistry), `src/code/npm-registry.ts:63`, Decided, `Object.entries(names.names).find(([, onIt]) => onIt === found?.name)`
+- [Packages from npm](#NpmRegistry), `src/code/npm-registry.ts:64`, Rule, `found === undefined || name === undefined`
 
 - Owner: trame
 - Used by: [The repository's projects on npm](publication.md#ProjectsOnNpm), [Published on npm](publication.md#PublishOnNpm), [A package's workflow, trusted again](publication.md#TrustOnNpm), [Packages from npm](#NpmRegistry)
@@ -416,17 +442,17 @@ The names of the packages of Trame on npm, as the library's catalog says: what a
 
 ### npm on the machine
 
-`NpmOnTheMachine` · `src/registry.ts:321`
+`NpmOnTheMachine` · `src/registry.ts:343`
 
 npm's command line, run by Node: what npm view gives read as JSON (nothing, for a package npm does not know); a version installed in the project, an exact dev dependency, without its scripts, unless its manifest names that version already and the project holds it; the manifest of a directory read as npm wrote it; whether npm trusts a publisher for a package, by their ids, read from the objects npm writes one after the other, a publisher taken off by its id and a workflow attached as one, npm asking the person a second factor (since 0.5.0); a version published from a copy of its directory with its manifest, the copy removed after, npm writing on the terminal (it may ask the person a second factor).
 
-10 branches:
+12 branches:
 
 - Data: 5
-- Answer: 5
+- Answer: 7
 
 - Owner: trame
-- Parameters: `words` ← [npm's command line and manifest](#NpmWords) · `packaging` ← [npm's dev dependencies and Node's package fields](#NpmPackaging) · `trusting` ← [npm's publishers of trust](#NpmTrust) · `revoking` ← [npm's publishers of trust, taken off](#NpmTrustRevoked) · `text` ← [Text file](../.trame/std/docs/text.md#TextFile) · `place` ← [Where npm's versions go, now](#NpmPlacement) · `node` ← [Node.js command line and child processes](../.trame/std/docs/system.md#NodeCli) · `encodings` ← [Node.js character encodings](../.trame/std/docs/system.md#NodeEncodings) · `json` ← [JSON formatting](../.trame/std/docs/text.md#JsonFormatting)
+- Parameters: `words` ← [npm's command line and manifest](#NpmWords) · `packaging` ← [npm's dev dependencies and Node's package fields](#NpmPackaging) · `trusting` ← [npm's publishers of trust](#NpmTrust) · `revoking` ← [npm's publishers of trust, taken off](#NpmTrustRevoked) · `placeholder` ← [npm's placeholder for staged publishing](#NpmPlaceholder) · `text` ← [Text file](../.trame/std/docs/text.md#TextFile) · `place` ← [Where npm's versions go, now](#NpmPlacement) · `node` ← [Node.js command line and child processes](../.trame/std/docs/system.md#NodeCli) · `encodings` ← [Node.js character encodings](../.trame/std/docs/system.md#NodeEncodings) · `json` ← [JSON formatting](../.trame/std/docs/text.md#JsonFormatting)
 - Body: `./code/npm-on-the-machine.ts` (typescript)
 - Implements: [npm's command line](#NpmCli)
 - Chosen by: [Published on npm, from a machine](publication.md#PublishedFromAMachine), [What libs/npm offers, taken: PublishedFromAMachine](taken.md#PublishedTaken)
@@ -436,7 +462,7 @@ npm's command line, run by Node: what npm view gives read as JSON (nothing, for 
 
 ### Packages from npm
 
-`NpmRegistry` · `src/registry.ts:302` · status: **held**
+`NpmRegistry` · `src/registry.ts:324` · status: **held**
 
 The source of the origin npm: the versions npm's registry holds of a package the library's names give, a version installed in the project's modules as an exact dev dependency, a version published with a manifest written from its graph: its name on npm, what it carries and offers by name, how its files' names resolve, the packages it is read with from the least version its graph names, those it runs with at theirs; and which package a directory npm placed is. The language's versions are its generations, numbered on npm as the names say.
 
@@ -447,7 +473,7 @@ The source of the origin npm: the versions npm's registry holds of a package the
 - Decided: 1
 
 - Owner: trame
-- Parameters: `cli` ← [npm's command line](#NpmCli) · `names` ← [The names on npm](#NpmNames) · `origins` ← [Where a package comes from](../.trame/std/docs/tooling.md#PackageOrigins) · `words` ← [npm's command line and manifest](#NpmWords) · `packaging` ← [npm's dev dependencies and Node's package fields](#NpmPackaging) · `manifest` ← [npm's manifest](../.trame/std/docs/system.md#NpmManifest) · `specifiers` ← [Node.js module specifiers](../.trame/std/docs/system.md#NodeModuleSpecifiers) · `texts` ← [Texts](../.trame/std/docs/algebra.md#Texts) · `counts` ← [Counts](../.trame/std/docs/algebra.md#Counts)
+- Parameters: `cli` ← [npm's command line](#NpmCli) · `names` ← [The names on npm](#NpmNames) · `origins` ← [Where a package comes from](../.trame/std/docs/tooling.md#PackageOrigins) · `words` ← [npm's command line and manifest](#NpmWords) · `packaging` ← [npm's dev dependencies and Node's package fields](#NpmPackaging) · `placeholder` ← [npm's placeholder for staged publishing](#NpmPlaceholder) · `manifest` ← [npm's manifest](../.trame/std/docs/system.md#NpmManifest) · `specifiers` ← [Node.js module specifiers](../.trame/std/docs/system.md#NodeModuleSpecifiers) · `texts` ← [Texts](../.trame/std/docs/algebra.md#Texts) · `counts` ← [Counts](../.trame/std/docs/algebra.md#Counts)
 - Body: `./code/npm-registry.ts` (typescript)
 - Effects: process, read, write
 - Implements: [The sources of each origin](../.trame/std/docs/tooling.md#OriginSources)

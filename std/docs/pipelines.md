@@ -119,7 +119,7 @@ flowchart TB
 | 45 | prove | [The repository, published](../.trame/npm/docs/scenarios.md#RepositoryPublished) | — | [Its functions verified](sdlc.md#FunctionsVerified) via [Programs run in memory](tooling.md#ProgramRunsInMemory) | **held** |  |
 | 46 | prove | [The repository's workflows, trusted again](../.trame/npm/docs/scenarios.md#RepositoryTrusted) | — | [Its functions verified](sdlc.md#FunctionsVerified) via [Programs run in memory](tooling.md#ProgramRunsInMemory) | **held** |  |
 | 47 | prove | [Playwright](tooling.md#PlaywrightPackage) | — | [Its packages safe](sdlc.md#PackagesSafe) via [Chromium, driven by Playwright](tooling.md#PlaywrightBrowser) | **held** | 1 December 2026 by   |
-| 48 | record | [The next version](sdlc.md#NextVersion) | — | — | **held** | 24 December 2026 by claude `evidence/shipments/NextVersion-2026-12-24-f4cdc9c8.json` |
+| 48 | record | [The next version](sdlc.md#NextVersion) | — | — | **held** | 24 December 2026 by claude `evidence/shipments/NextVersion-2026-12-24-6726ce3b.json` |
 
 `trame ship NextVersion --by <name>`
 

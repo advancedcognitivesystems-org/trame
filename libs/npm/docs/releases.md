@@ -117,3 +117,35 @@ npm-trust and npm-trust-all: a workflow npm no longer trusts attached again once
 
 - Released by: trame
 - Serves: [Reached from npm](product.md#ReachedFromNpm)
+
+<a id="R0_5_1"></a>
+
+### Version 0.5.1
+
+`R0_5_1` · `src/releases.ts:103`
+
+npm-publish --first deprecates, once, the placeholder for staged publishing npm's first publication of a package leaves (0.0.0-stage), the version published or held; npm's source holds that placeholder as no version of the package
+
+- Version: `0.5.1`
+- Released on: 24 December 2026
+- Fingerprint: `9e98ef0add60b42d`
+- Language: the repository's, shared
+
+- Released by: trame
+- Serves: [Reached from npm](product.md#ReachedFromNpm)
+
+<a id="R0_5_2"></a>
+
+### Version 0.5.2
+
+`R0_5_2` · `src/releases.ts:116`
+
+A person publishes the first version alone: once npm holds one, npm-publish --first publishes none, the newest being the workflow's, by trusted publishing, and still deprecates npm's placeholder
+
+- Version: `0.5.2`
+- Released on: 24 December 2026
+- Fingerprint: `90457ba61812a2bf`
+- Language: the repository's, shared
+
+- Released by: trame
+- Serves: [Reached from npm](product.md#ReachedFromNpm)

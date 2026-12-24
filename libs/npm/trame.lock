@@ -65,6 +65,12 @@
       "statement": "efcf8764",
       "rejected": "593aae80"
     },
+    "registry.NpmPlaceholder": {
+      "statement": "b50fea06",
+      "constants": "6f802942",
+      "source": "9526b11d",
+      "url": "9a1bfbc9"
+    },
     "registry.NpmPlacement": {
       "statement": "365e5c37",
       "rejected": "68309980"

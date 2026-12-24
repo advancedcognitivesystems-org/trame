@@ -19,7 +19,7 @@ import { Anyone, TheOperators } from "#std/access"
 import { SemanticVersioning } from "#std/measures"
 import { Counts, Sequences, Texts, ValueTypes } from "#std/algebra"
 import { Command } from "#std/patterns"
-import { NpmNames, NpmRegistry, NpmOnTheMachine, NpmPlacement, NamesOfTrame, NpmCli } from "./registry"
+import { NpmNames, NpmRegistry, NpmOnTheMachine, NpmPlacement, NamesOfTrame, NpmCli, NpmPlaceholder } from "./registry"
 import { ReachedFromNpm } from "./product"
 import { WordsLanguage } from "./words"
 
@@ -150,6 +150,14 @@ export const PublicationWords = catalog({
     held: (name: string, version: string) => `npm-publish: ${name} ${version} is on npm already`,
     /** A version published. */
     published: (name: string, version: string, where: string) => `npm-publish: ${name} ${version} published as ${where}`,
+    /** npm holds a version already, and the newest is the workflow's to publish (since 0.5.2). */
+    leftToTheWorkflow: (name: string, version: string) => `npm-publish: npm holds a version of ${name} already: ${version} is its workflow's to publish, by trusted publishing (trame npm-trust-all, when npm refuses it)`,
+    /** What npm's placeholder says, once deprecated (since 0.5.1). */
+    placeholderMessage: () => "npm's placeholder for staged publishing, left by this package's first publication: not a version of it",
+    /** npm's placeholder deprecated (since 0.5.1). */
+    placeholderDeprecated: (name: string, version: string) => `npm-publish: npm's placeholder ${name}@${version}, left by its first publication, deprecated`,
+    /** npm did not deprecate its placeholder (since 0.5.1). */
+    placeholderRefused: (name: string, version: string) => `npm-publish: npm did not deprecate its placeholder ${name}@${version} (a second factor and write access to the package are needed): run the command again once it can`,
     /** npm refused the version (since 0.5.0). */
     publishRefused: (name: string, version: string) => `npm-publish: npm refused ${name} ${version} (what it said is above): when it says ENEEDAUTH, it no longer trusts this workflow, and a person logged in to npm runs trame npm-trust-all at the repository's root`,
     /** A project of the repository, published. */
@@ -206,7 +214,9 @@ export const TrustWords = catalog({
  * project's way of freezing versions says (a library's release, the language's generation). A project npm does not name,
  * or that froze nothing, publishes nothing; a package npm holds no version of is published only when the line says it
  * is the first (--first): npm attaches a publisher of trust only to a package it holds, so a person publishes the
- * first, from a machine. A version npm refuses says so, and how its workflow is attached again (since 0.5.0).
+ * first, from a machine. A version npm refuses says so, and how its workflow is attached again (since 0.5.0). The first
+ * publication leaves npm's placeholder for staged publishing, which --first deprecates once (since 0.5.1); once npm
+ * holds a version, --first publishes none, the next ones being the workflow's (since 0.5.2).
  */
 export const PublishOnNpm = entryPoint({
   owner: "trame",
@@ -214,11 +224,11 @@ export const PublishOnNpm = entryPoint({
   serves: [ReachedFromNpm],
   trigger: command(publicationCommands.one, {
     help: "Publishes on npm the newest version the project froze, unless npm holds it",
-    options: [{ name: publicationCommands.first, meaning: "a person's, from a machine: the package's first version, which npm holds none of yet" }],
+    options: [{ name: publicationCommands.first, meaning: "a person's, from a machine: the package's first version, which npm holds none of yet, and npm's placeholder deprecated" }],
   }),
   deps: {
-    project: TheProject, sources: OriginSources, origins: PackageOrigins, names: NpmNames, frozen: FrozenVersions, newest: NewestFrozen, say: PublicationWords,
-    exit: ExitStatus, posix: Posix, counts: Counts, sequences: Sequences, texts: Texts,
+    project: TheProject, sources: OriginSources, origins: PackageOrigins, names: NpmNames, frozen: FrozenVersions, newest: NewestFrozen, cli: NpmCli,
+    placeholder: NpmPlaceholder, say: PublicationWords, exit: ExitStatus, posix: Posix, counts: Counts, sequences: Sequences, texts: Texts,
   },
   body: code.file("./code/publish-on-npm.ts"),
 })
@@ -235,7 +245,7 @@ export const PublishAllOnNpm = entryPoint({
   serves: [ReachedFromNpm],
   trigger: command(publicationCommands.all, {
     help: "Publishes on npm the newest version of every project of the repository npm names, unless npm holds it",
-    options: [{ name: publicationCommands.first, meaning: "a person's, from a machine: each package's first version" }],
+    options: [{ name: publicationCommands.first, meaning: "a person's, from a machine: each package's first version, and npm's placeholder deprecated" }],
   }),
   deps: { repository: ProjectsOnNpm, programs: ProgramRuns, line: PublicationLine, long: LongOptions, say: PublicationWords, exit: ExitStatus, texts: Texts },
   body: code.file("./code/publish-all-on-npm.ts"),

@@ -14,6 +14,7 @@ import { Texts, ValueTypes, Counts } from "./algebra"
 import { TextFile } from "./text"
 import { RealizedOnce, CitedNotCopied } from "./product"
 import { Sha256 } from "./algorithms"
+import { Time, s as seconds, type Duration } from "./measures"
 import { EarlierVersions } from "./tooling"
 
 // The settings of a repository on GitHub, as a project's graph decides them: its main branch receives nothing but pull
@@ -265,7 +266,8 @@ export const IdentityPlaces = vocabulary({
 export interface Repository {
   /**
    * Sets the repository (owner/name) as the settings say: its merge methods, automatic merge and deletion of merged
-   * branches, the ruleset of the branch, its pages. The call that failed, by its path; nothing when every call was made.
+   * branches, the ruleset of the branch, its pages. The call that failed, by its path; nothing when every call was made,
+   * once the repository read back holds what was applied, or the patience decided is spent (std 0.55.0).
    */
   apply(repository: string, settings: RepositorySettings): Promise<string | undefined>
   /** The repository's settings as they are, for the branch, its pages when asked; nothing when they cannot be read. */
@@ -287,7 +289,7 @@ export interface Repository {
 export const RepositoryApi = port<Repository>({
   owner: "trame",
   declaredEffects: {
-    apply: ["process", "network", "asynchronous"], read: ["process", "network", "asynchronous"],
+    apply: ["process", "network", "asynchronous", "time"], read: ["process", "network", "asynchronous"],
     environment: ["process", "network", "asynchronous"], readEnvironment: ["process", "network", "asynchronous"],
   },
 })
@@ -367,16 +369,35 @@ export const GitHubRepositoryApi = standard({
 })
 
 /**
+ * How long a repository is read back
+ * GitHub may answer with a repository's settings as they were for a few seconds after they were applied: they are read
+ * back until GitHub gives what was applied, at most as many times as decided, with the wait decided between two
+ * readings (std 0.55.0).
+ */
+export const ReadBackPatience = decision<{ readonly attempts: number; readonly every: Duration }>({
+  owner: "trame",
+  value: { attempts: 10, every: seconds(2) },
+  rejected: {
+    "Read back once": "on 19 December GitHub answered with the old merge settings for a few seconds, and RepositorySet failed though it had applied everything",
+    "A fixed wait before reading back": "every shipment would wait, even when GitHub agrees at once",
+  },
+})
+
+/**
  * GitHub's command line
  * Applies the settings by gh api, with the token of whoever runs it: the merge methods, the automatic merge and the
  * deletion of merged branches; the ruleset named after the branch, created or replaced, whose rule of pull requests asks
- * nothing but the approvals decided (GitHub's defaults otherwise); the pages built by a workflow, created or replaced.
- * Reads back the repository, the rules in force on the branch, and its pages when asked. A call that fails stops what
- * applies, and is answered.
+ * nothing but the approvals decided (GitHub's defaults otherwise); the pages built by a workflow, created or replaced;
+ * then reads the repository back until it holds what was applied, as patient as decided (std 0.55.0). Reads back the
+ * repository, the rules in force on the branch, and its pages when asked. A call that fails stops what applies, and is
+ * answered.
  */
 export const GitHubCliRepository = implementation({
   owner: "trame", implements: [RepositoryApi],
-  deps: { api: GitHubRepositoryApi, cli: NodeCli, events: NodeEvents, exit: ExitStatus, methods: MergeMethods, texts: Texts, values: ValueTypes },
+  deps: {
+    api: GitHubRepositoryApi, compared: RepositoryCompared, patience: ReadBackPatience, time: Time, cli: NodeCli, events: NodeEvents, exit: ExitStatus,
+    methods: MergeMethods, counts: Counts, texts: Texts, values: ValueTypes,
+  },
   body: code.file("./code/tooling/github-cli-repository.ts"),
 })
 

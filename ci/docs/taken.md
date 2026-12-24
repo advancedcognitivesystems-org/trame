@@ -74,13 +74,13 @@ A library the project builds on, at the version the language's home uses.
 The library that publishes the project's versions on npm, at the version the language's home uses.
 
 - Name: `npm`
-- Version: `0.5.0`
+- Version: `0.5.2`
 - Installed: Not installed in the project: its lockfile lists no npm
 - Vulnerabilities: No report yet: trame audit asks the registry
 - Latest version: No report yet: trame audit asks the registry
 - What it may do: not said: an implementation that imports it cannot promise anything
 - How it joins the graph: `library`
-- Its path: `../libs/npm/releases/0.5.0`
+- Its path: `../libs/npm/releases/0.5.2`
 
 - Owner: trame
 - Serves: [A shipment runs elsewhere as it runs here](product.md#RunsElsewhere)
@@ -94,13 +94,13 @@ The library that publishes the project's versions on npm, at the version the lan
 A library the project builds on, at the version the language's home uses.
 
 - Name: `std`
-- Version: `0.54.0`
+- Version: `0.55.0`
 - Installed: Not installed in the project: its lockfile lists no std
 - Vulnerabilities: none known (2026-12-01)
 - Latest version: this one (2026-12-01)
 - What it may do: not said: an implementation that imports it cannot promise anything
 - How it joins the graph: `library`
-- Its path: `../std/releases/0.54.0`
+- Its path: `../std/releases/0.55.0`
 
 - Owner: trame
 - Serves: [A shipment runs elsewhere as it runs here](product.md#RunsElsewhere)

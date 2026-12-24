@@ -68,9 +68,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "std",
-        "version": "0.54.0",
+        "version": "0.55.0",
         "joins": "library",
-        "at": "../../std/releases/0.54.0"
+        "at": "../../std/releases/0.55.0"
       },
       "diagnostics": []
     },
@@ -198,7 +198,7 @@
       "id": "publication.PublishAllOnNpm",
       "kind": "entry",
       "title": "Every project of the repository, published on npm",
-      "source": "src/publication.ts:232",
+      "source": "src/publication.ts:242",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -209,7 +209,7 @@
           "options": [
             {
               "name": "first",
-              "meaning": "a person's, from a machine: each package's first version"
+              "meaning": "a person's, from a machine: each package's first version, and npm's placeholder deprecated"
             }
           ]
         },
@@ -233,7 +233,7 @@
       "id": "publication.PublishedFromAMachine",
       "kind": "binding",
       "title": "Published on npm, from a machine",
-      "source": "src/publication.ts:285",
+      "source": "src/publication.ts:295",
       "fields": {
         "owner": "trame",
         "context": "Each project publishes its own versions: the command reads the project at hand, and asks npm through the source of its origin, npm itself on a machine.",
@@ -248,7 +248,7 @@
       "id": "publication.PublishedTakenWhole",
       "kind": "adr",
       "title": "Published from a machine, taken whole",
-      "source": "src/publication.ts:299",
+      "source": "src/publication.ts:309",
       "fields": {
         "owner": "trame",
         "context": "Every project that publishes on npm chooses the same command and the same realizations for it: written in each, the list would be copied.",
@@ -264,7 +264,7 @@
       "id": "publication.PublishedTakenWholeRepealed",
       "kind": "repeal",
       "title": "Taken whole, under Trame's names",
-      "source": "src/publication.ts:329",
+      "source": "src/publication.ts:339",
       "fields": {
         "owner": "trame",
         "why": "A project's names on npm are no longer its own: the composition chooses Trame's, published with libs/npm (PublishedUnderTrameNames)"
@@ -276,7 +276,7 @@
       "id": "publication.PublishedUnderTrameNames",
       "kind": "adr",
       "title": "Published from a machine, taken whole, under Trame's names",
-      "source": "src/publication.ts:313",
+      "source": "src/publication.ts:323",
       "fields": {
         "owner": "trame",
         "context": "Every project of Trame that publishes on npm chooses the same command, the same realizations and the same names: written in each, the list would be copied, and the names kept where no engine installed from npm reads them.",
@@ -292,7 +292,7 @@
       "id": "publication.PublishOnNpm",
       "kind": "entry",
       "title": "Published on npm",
-      "source": "src/publication.ts:211",
+      "source": "src/publication.ts:221",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -303,7 +303,7 @@
           "options": [
             {
               "name": "first",
-              "meaning": "a person's, from a machine: the package's first version, which npm holds none of yet"
+              "meaning": "a person's, from a machine: the package's first version, which npm holds none of yet, and npm's placeholder deprecated"
             }
           ]
         },
@@ -314,6 +314,8 @@
           "names": "registry.NpmNames",
           "frozen": "publication.FrozenVersions",
           "newest": "publication.NewestFrozen",
+          "cli": "registry.NpmCli",
+          "placeholder": "registry.NpmPlaceholder",
           "say": "publication.PublicationWords",
           "exit": "std/system.ExitStatus",
           "posix": "std/system.Posix",
@@ -353,7 +355,7 @@
       "id": "publication.TrustAllOnNpm",
       "kind": "entry",
       "title": "Every project's workflow, trusted again",
-      "source": "src/publication.ts:270",
+      "source": "src/publication.ts:280",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -401,7 +403,7 @@
       "id": "publication.TrustOnNpm",
       "kind": "entry",
       "title": "A package's workflow, trusted again",
-      "source": "src/publication.ts:252",
+      "source": "src/publication.ts:262",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -437,7 +439,7 @@
       "id": "publication.TrustWords",
       "kind": "catalog",
       "title": "What the trust commands say",
-      "source": "src/publication.ts:168",
+      "source": "src/publication.ts:176",
       "fields": {
         "owner": "trame",
         "messages": "(function)"
@@ -448,7 +450,7 @@
       "id": "registry.InTheProjectsModules",
       "kind": "adr",
       "title": "In the project's modules",
-      "source": "src/registry.ts:352",
+      "source": "src/registry.ts:374",
       "fields": {
         "owner": "trame",
         "context": "A project outside the repository runs the engine its graph pins, and npx runs the one its manifest names: placed apart from the project's modules, the engine would be installed twice, and npm could not check a library's peers against the language the project pins.",
@@ -509,7 +511,7 @@
       "id": "registry.NpmAnOrigin",
       "kind": "adr",
       "title": "npm, a source among the others",
-      "source": "src/registry.ts:336",
+      "source": "src/registry.ts:358",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -526,7 +528,7 @@
       "id": "registry.NpmCli",
       "kind": "port",
       "title": "npm's command line",
-      "source": "src/registry.ts:152",
+      "source": "src/registry.ts:156",
       "fields": {
         "owner": "trame",
         "declaredEffects": {
@@ -554,6 +556,12 @@
           ],
           "trust": [
             "process"
+          ],
+          "deprecated": [
+            "process"
+          ],
+          "deprecate": [
+            "process"
           ]
         }
       },
@@ -574,7 +582,7 @@
       "id": "registry.NpmOnTheMachine",
       "kind": "implementation",
       "title": "npm on the machine",
-      "source": "src/registry.ts:321",
+      "source": "src/registry.ts:343",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -582,6 +590,7 @@
           "packaging": "registry.NpmPackaging",
           "trusting": "registry.NpmTrust",
           "revoking": "registry.NpmTrustRevoked",
+          "placeholder": "registry.NpmPlaceholder",
           "text": "std/text.TextFile",
           "place": "registry.NpmPlacement",
           "node": "std/system.NodeCli",
@@ -599,7 +608,7 @@
       "id": "registry.NpmPackaging",
       "kind": "standard",
       "title": "npm's dev dependencies and Node's package fields",
-      "source": "src/registry.ts:202",
+      "source": "src/registry.ts:206",
       "fields": {
         "owner": "trame",
         "source": "npm documentation: npm install (--save-dev, --save-exact); package.json (bin, devDependencies); Node.js documentation, Packages: \"exports\", \"imports\", subpath patterns",
@@ -633,7 +642,7 @@
       "id": "registry.NpmPlace",
       "kind": "decision",
       "title": "Where npm's versions go",
-      "source": "src/registry.ts:260",
+      "source": "src/registry.ts:282",
       "fields": {
         "owner": "trame",
         "value": {
@@ -652,10 +661,36 @@
       "diagnostics": []
     },
     {
+      "id": "registry.NpmPlaceholder",
+      "kind": "standard",
+      "title": "npm's placeholder for staged publishing",
+      "source": "src/registry.ts:264",
+      "fields": {
+        "owner": "trame",
+        "source": "npm's registry, as it answered for each package of Trame created on 21 December 2026 (a stub version described as \"Temporary package placeholder for staged publishing\"); npm documentation: npm deprecate, npm view",
+        "url": "https://docs.npmjs.com/cli/v11/commands/npm-deprecate",
+        "constants": {
+          "stage": {
+            "value": "0.0.0-stage",
+            "meaning": "The placeholder npm's registry holds of a package its first publication created"
+          },
+          "deprecate": {
+            "value": "deprecate",
+            "meaning": "Deprecates a version of a package, with a message"
+          },
+          "deprecated": {
+            "value": "deprecated",
+            "meaning": "The field npm view gives of a deprecated version: its message"
+          }
+        }
+      },
+      "diagnostics": []
+    },
+    {
       "id": "registry.NpmPlacement",
       "kind": "decision",
       "title": "Where npm's versions go, now",
-      "source": "src/registry.ts:276",
+      "source": "src/registry.ts:298",
       "fields": {
         "owner": "trame",
         "value": {
@@ -680,7 +715,7 @@
       "id": "registry.NpmPlaceRepealed",
       "kind": "repeal",
       "title": "Installed in the project's modules",
-      "source": "src/registry.ts:289",
+      "source": "src/registry.ts:311",
       "fields": {
         "owner": "trame",
         "why": "Saved as exact dev dependencies, the versions npm installs in a project stay there: the reason it rejected the project's node_modules no longer holds, and a project then pinned the engine twice (NpmPlacement)"
@@ -692,7 +727,7 @@
       "id": "registry.NpmRegistry",
       "kind": "implementation",
       "title": "Packages from npm",
-      "source": "src/registry.ts:302",
+      "source": "src/registry.ts:324",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -702,6 +737,7 @@
           "origins": "std/tooling.PackageOrigins",
           "words": "registry.NpmWords",
           "packaging": "registry.NpmPackaging",
+          "placeholder": "registry.NpmPlaceholder",
           "manifest": "std/system.NpmManifest",
           "specifiers": "std/system.NodeModuleSpecifiers",
           "texts": "std/algebra.Texts",
@@ -718,7 +754,7 @@
       "id": "registry.NpmTrust",
       "kind": "standard",
       "title": "npm's publishers of trust",
-      "source": "src/registry.ts:221",
+      "source": "src/registry.ts:225",
       "fields": {
         "owner": "trame",
         "source": "npm documentation: npm trust (github, list; --file, --repo, --allow-publish, --yes, --json)",
@@ -760,7 +796,7 @@
       "id": "registry.NpmTrustRevoked",
       "kind": "standard",
       "title": "npm's publishers of trust, taken off",
-      "source": "src/registry.ts:242",
+      "source": "src/registry.ts:246",
       "fields": {
         "owner": "trame",
         "source": "npm documentation: npm trust (revoke; --id); npm 11.19.1, lib/trust-cmd.js (each publisher listed written as a JSON object of its own)",
@@ -786,7 +822,7 @@
       "id": "registry.NpmWords",
       "kind": "standard",
       "title": "npm's command line and manifest",
-      "source": "src/registry.ts:164",
+      "source": "src/registry.ts:168",
       "fields": {
         "owner": "trame",
         "source": "npm documentation: npm view, npm install (--prefix, --no-save, --legacy-peer-deps, --ignore-scripts), npm publish (--access); package.json (name, version, files, repository, peerDependencies); node-semver ranges",
@@ -1078,10 +1114,40 @@
       "diagnostics": []
     },
     {
+      "id": "releases.R0_5_1",
+      "kind": "release",
+      "title": "Version 0.5.1",
+      "source": "src/releases.ts:103",
+      "fields": {
+        "owner": "trame",
+        "version": "0.5.1",
+        "date": "2026-12-24",
+        "what": "npm-publish --first deprecates, once, the placeholder for staged publishing npm's first publication of a package leaves (0.0.0-stage), the version published or held; npm's source holds that placeholder as no version of the package",
+        "fingerprint": "9e98ef0add60b42d",
+        "language": "shared"
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "releases.R0_5_2",
+      "kind": "release",
+      "title": "Version 0.5.2",
+      "source": "src/releases.ts:116",
+      "fields": {
+        "owner": "trame",
+        "version": "0.5.2",
+        "date": "2026-12-24",
+        "what": "A person publishes the first version alone: once npm holds one, npm-publish --first publishes none, the newest being the workflow's, by trusted publishing, and still deprecates npm's placeholder",
+        "fingerprint": "90457ba61812a2bf",
+        "language": "shared"
+      },
+      "diagnostics": []
+    },
+    {
       "id": "scenarios.ByHandLeftUntrusted",
       "kind": "scenario",
       "title": "A project published by hand",
-      "source": "src/scenarios.ts:512",
+      "source": "src/scenarios.ts:559",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1105,7 +1171,7 @@
       },
       "result": [
         {
-          "name": "A project that declares no workflow to publish it has no publisher of trust attached, nor taken off",
+          "name": "A project that declares no workflow to publish it has no publisher of trust attached, nor taken off, and npm holding no placeholder of it, none is deprecated",
           "status": "passed"
         }
       ],
@@ -1115,7 +1181,7 @@
       "id": "scenarios.CompiledByTheEngine",
       "kind": "binding",
       "title": "The command, on a real graph",
-      "source": "src/scenarios.ts:188",
+      "source": "src/scenarios.ts:198",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1127,7 +1193,7 @@
       "id": "scenarios.HowTheScenariosRun",
       "kind": "adr",
       "title": "How the scenarios run",
-      "source": "src/scenarios.ts:281",
+      "source": "src/scenarios.ts:291",
       "status": "unknown",
       "fields": {
         "owner": "trame",
@@ -1143,7 +1209,7 @@
       "id": "scenarios.NamesOfTheScenarios",
       "kind": "function",
       "title": "Names, as the scenarios decide them",
-      "source": "src/scenarios.ts:144",
+      "source": "src/scenarios.ts:154",
       "status": "unknown",
       "fields": {
         "owner": "trame",
@@ -1158,7 +1224,7 @@
       "id": "scenarios.NewestPublishedOnce",
       "kind": "scenario",
       "title": "The newest version, published once",
-      "source": "src/scenarios.ts:414",
+      "source": "src/scenarios.ts:428",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1169,6 +1235,7 @@
           "packages": "scenarios.ScenarioPackages",
           "words": "registry.NpmWords",
           "manifest": "std/system.NpmManifest",
+          "placeholder": "registry.NpmPlaceholder",
           "exit": "std/system.ExitStatus",
           "counts": "std/algebra.Counts",
           "say": "scenarios.NpmChecks"
@@ -1178,6 +1245,10 @@
       "result": [
         {
           "name": "A package npm holds no version of is not published unless the line says it is the first",
+          "status": "passed"
+        },
+        {
+          "name": "npm's placeholder for staged publishing is no version the package holds: its first version is still a person's",
           "status": "passed"
         },
         {
@@ -1191,6 +1262,43 @@
         {
           "name": "A version npm holds is not published again",
           "status": "passed"
+        },
+        {
+          "name": "Its first version published, npm's placeholder for it is deprecated with what it is, once, however often the line says it is the first",
+          "status": "passed"
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "id": "scenarios.NextLeftToTheWorkflow",
+      "kind": "scenario",
+      "title": "The next version, left to the workflow",
+      "source": "src/scenarios.ts:463",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "publish": "publication.PublishOnNpm",
+          "kept": "scenarios.NpmKept",
+          "names": "scenarios.ScenarioNames",
+          "packages": "scenarios.ScenarioPackages",
+          "placeholder": "registry.NpmPlaceholder",
+          "words": "publication.PublicationWords",
+          "exit": "std/system.ExitStatus",
+          "counts": "std/algebra.Counts",
+          "say": "scenarios.NpmChecks"
+        },
+        "body": "(function)"
+      },
+      "result": [
+        {
+          "name": "Once npm holds a version, the line that says it is the first publishes none: the newest is the workflow's, and npm's placeholder is deprecated still",
+          "status": "passed"
+        },
+        {
+          "name": "Without the line saying it is the first, as the workflow runs it, the newest is published, and the placeholder left as it was",
+          "status": "passed"
         }
       ],
       "diagnostics": []
@@ -1199,7 +1307,7 @@
       "id": "scenarios.NpmChecks",
       "kind": "catalog",
       "title": "What the scenarios check",
-      "source": "src/scenarios.ts:293",
+      "source": "src/scenarios.ts:303",
       "fields": {
         "owner": "trame",
         "messages": "(function)"
@@ -1210,7 +1318,7 @@
       "id": "scenarios.NpmInMemory",
       "kind": "function",
       "title": "npm in memory",
-      "source": "src/scenarios.ts:73",
+      "source": "src/scenarios.ts:75",
       "status": "unknown",
       "fields": {
         "owner": "trame",
@@ -1226,7 +1334,7 @@
       "id": "scenarios.NpmKept",
       "kind": "port",
       "title": "npm's command line, as a scenario keeps it.",
-      "source": "src/scenarios.ts:61",
+      "source": "src/scenarios.ts:63",
       "fields": {
         "owner": "trame",
         "declaredEffects": {
@@ -1238,7 +1346,8 @@
           "listed": [],
           "revokes": [],
           "refuses": [],
-          "refusesPublishing": []
+          "refusesPublishing": [],
+          "deprecations": []
         }
       },
       "diagnostics": []
@@ -1247,7 +1356,7 @@
       "id": "scenarios.NpmOfTheScenarios",
       "kind": "binding",
       "title": "npm, in memory",
-      "source": "src/scenarios.ts:170",
+      "source": "src/scenarios.ts:180",
       "status": "unknown",
       "fields": {
         "owner": "trame",
@@ -1259,7 +1368,7 @@
       "id": "scenarios.NpmSourceOfTheScenarios",
       "kind": "binding",
       "title": "npm's source, the one origin of the scenarios",
-      "source": "src/scenarios.ts:178",
+      "source": "src/scenarios.ts:188",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1271,7 +1380,7 @@
       "id": "scenarios.PlayedOnTheReleasedProject",
       "kind": "binding",
       "title": "Played on the small project",
-      "source": "src/scenarios.ts:196",
+      "source": "src/scenarios.ts:206",
       "status": "unknown",
       "fields": {
         "owner": "trame",
@@ -1283,7 +1392,7 @@
       "id": "scenarios.PublishRefusedSaid",
       "kind": "scenario",
       "title": "A version npm refuses",
-      "source": "src/scenarios.ts:439",
+      "source": "src/scenarios.ts:486",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1308,7 +1417,7 @@
       "id": "scenarios.ReleasedProject",
       "kind": "decision",
       "title": "The small project",
-      "source": "src/scenarios.ts:155",
+      "source": "src/scenarios.ts:165",
       "fields": {
         "owner": "trame",
         "value": {
@@ -1322,7 +1431,7 @@
       "id": "scenarios.RepositoryInMemory",
       "kind": "binding",
       "title": "The repository's projects, run in memory",
-      "source": "src/scenarios.ts:259",
+      "source": "src/scenarios.ts:269",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1334,7 +1443,7 @@
       "id": "scenarios.RepositoryOfTheScenarios",
       "kind": "function",
       "title": "The scenarios' repository",
-      "source": "src/scenarios.ts:248",
+      "source": "src/scenarios.ts:258",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1349,7 +1458,7 @@
       "id": "scenarios.RepositoryPublished",
       "kind": "scenario",
       "title": "The repository, published",
-      "source": "src/scenarios.ts:532",
+      "source": "src/scenarios.ts:579",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1386,7 +1495,7 @@
       "id": "scenarios.RepositoryRunInMemory",
       "kind": "adr",
       "title": "The repository's programs, in memory",
-      "source": "src/scenarios.ts:268",
+      "source": "src/scenarios.ts:278",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1402,7 +1511,7 @@
       "id": "scenarios.RepositoryTrusted",
       "kind": "scenario",
       "title": "The repository's workflows, trusted again",
-      "source": "src/scenarios.ts:565",
+      "source": "src/scenarios.ts:612",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1430,7 +1539,7 @@
       "id": "scenarios.ScenarioNames",
       "kind": "decision",
       "title": "The names of the scenarios",
-      "source": "src/scenarios.ts:131",
+      "source": "src/scenarios.ts:141",
       "fields": {
         "owner": "trame",
         "value": {
@@ -1454,7 +1563,7 @@
       "id": "scenarios.ScenarioPackages",
       "kind": "decision",
       "title": "What the scenarios use",
-      "source": "src/scenarios.ts:205",
+      "source": "src/scenarios.ts:215",
       "fields": {
         "owner": "trame",
         "value": {
@@ -1562,7 +1671,7 @@
       "id": "scenarios.SourceAnswersForTheNames",
       "kind": "scenario",
       "title": "npm's source answers for the names",
-      "source": "src/scenarios.ts:337",
+      "source": "src/scenarios.ts:351",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1661,7 +1770,7 @@
       "id": "scenarios.TheReleasedProject",
       "kind": "function",
       "title": "The small project, chosen",
-      "source": "src/scenarios.ts:160",
+      "source": "src/scenarios.ts:170",
       "status": "unknown",
       "fields": {
         "owner": "trame",
@@ -1676,7 +1785,7 @@
       "id": "scenarios.TrustedAgainOnceRefused",
       "kind": "scenario",
       "title": "The workflow, trusted again once refused",
-      "source": "src/scenarios.ts:457",
+      "source": "src/scenarios.ts:504",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1716,7 +1825,7 @@
       "id": "scenarios.TrustRefusedSaid",
       "kind": "scenario",
       "title": "A workflow npm refuses to attach",
-      "source": "src/scenarios.ts:492",
+      "source": "src/scenarios.ts:539",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1744,7 +1853,7 @@
       "id": "scenarios.UnnamedProjectLeft",
       "kind": "scenario",
       "title": "A project npm does not name",
-      "source": "src/scenarios.ts:584",
+      "source": "src/scenarios.ts:631",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1836,6 +1945,7 @@
           "registry.NpmOnTheMachine",
           "registry.NpmPackaging",
           "registry.NpmPlace",
+          "registry.NpmPlaceholder",
           "registry.NpmPlacement",
           "registry.NpmPlaceRepealed",
           "registry.NpmRegistry",
@@ -1849,6 +1959,7 @@
           "scenarios.HowTheScenariosRun",
           "scenarios.NamesOfTheScenarios",
           "scenarios.NewestPublishedOnce",
+          "scenarios.NextLeftToTheWorkflow",
           "scenarios.NpmChecks",
           "scenarios.NpmInMemory",
           "scenarios.NpmKept",
@@ -1964,6 +2075,7 @@
           "registry.NpmOnTheMachine",
           "registry.NpmPackaging",
           "registry.NpmPlace",
+          "registry.NpmPlaceholder",
           "registry.NpmPlacement",
           "registry.NpmPlaceRepealed",
           "registry.NpmRegistry",
@@ -1977,6 +2089,7 @@
           "scenarios.HowTheScenariosRun",
           "scenarios.NamesOfTheScenarios",
           "scenarios.NewestPublishedOnce",
+          "scenarios.NextLeftToTheWorkflow",
           "scenarios.NpmChecks",
           "scenarios.NpmInMemory",
           "scenarios.NpmKept",
@@ -2147,7 +2260,7 @@
       },
       "result": {
         "path": "src",
-        "code": "6d62af66"
+        "code": "777a2ba4"
       },
       "diagnostics": []
     },
@@ -2541,6 +2654,16 @@
     },
     {
       "from": "publication.PublishOnNpm",
+      "to": "registry.NpmCli",
+      "kind": "deps"
+    },
+    {
+      "from": "publication.PublishOnNpm",
+      "to": "registry.NpmPlaceholder",
+      "kind": "deps"
+    },
+    {
+      "from": "publication.PublishOnNpm",
       "to": "publication.PublicationWords",
       "kind": "deps"
     },
@@ -2821,6 +2944,11 @@
     },
     {
       "from": "registry.NpmOnTheMachine",
+      "to": "registry.NpmPlaceholder",
+      "kind": "deps"
+    },
+    {
+      "from": "registry.NpmOnTheMachine",
       "to": "std/text.TextFile",
       "kind": "deps"
     },
@@ -2846,6 +2974,11 @@
     },
     {
       "from": "registry.NpmPackaging",
+      "to": "product.ReachedFromNpm",
+      "kind": "serves"
+    },
+    {
+      "from": "registry.NpmPlaceholder",
       "to": "product.ReachedFromNpm",
       "kind": "serves"
     },
@@ -2882,6 +3015,11 @@
     {
       "from": "registry.NpmRegistry",
       "to": "registry.NpmPackaging",
+      "kind": "deps"
+    },
+    {
+      "from": "registry.NpmRegistry",
+      "to": "registry.NpmPlaceholder",
       "kind": "deps"
     },
     {
@@ -2956,6 +3094,16 @@
     },
     {
       "from": "releases.R0_5_0",
+      "to": "product.ReachedFromNpm",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_5_1",
+      "to": "product.ReachedFromNpm",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_5_2",
       "to": "product.ReachedFromNpm",
       "kind": "serves"
     },
@@ -3126,6 +3274,11 @@
     },
     {
       "from": "scenarios.NewestPublishedOnce",
+      "to": "registry.NpmPlaceholder",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.NewestPublishedOnce",
       "to": "std/system.ExitStatus",
       "kind": "deps"
     },
@@ -3136,6 +3289,61 @@
     },
     {
       "from": "scenarios.NewestPublishedOnce",
+      "to": "scenarios.NpmChecks",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.NextLeftToTheWorkflow",
+      "to": "publication.PublishOnNpm",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.NextLeftToTheWorkflow",
+      "to": "scenarios.Test",
+      "kind": "env"
+    },
+    {
+      "from": "scenarios.NextLeftToTheWorkflow",
+      "to": "publication.PublishOnNpm",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.NextLeftToTheWorkflow",
+      "to": "scenarios.NpmKept",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.NextLeftToTheWorkflow",
+      "to": "scenarios.ScenarioNames",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.NextLeftToTheWorkflow",
+      "to": "scenarios.ScenarioPackages",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.NextLeftToTheWorkflow",
+      "to": "registry.NpmPlaceholder",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.NextLeftToTheWorkflow",
+      "to": "publication.PublicationWords",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.NextLeftToTheWorkflow",
+      "to": "std/system.ExitStatus",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.NextLeftToTheWorkflow",
+      "to": "std/algebra.Counts",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.NextLeftToTheWorkflow",
       "to": "scenarios.NpmChecks",
       "kind": "deps"
     },

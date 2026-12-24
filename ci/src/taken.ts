@@ -26,7 +26,7 @@ export const documentsLibrary = pkg({ owner: "trame", packageName: "documents", 
  * std
  * A library the project builds on, at the version the language's home uses.
  */
-export const stdLibrary = pkg({ owner: "trame", packageName: "std", version: "0.54.0", joins: "library", at: "../std/releases/0.54.0", serves: [RunsElsewhere] })
+export const stdLibrary = pkg({ owner: "trame", packageName: "std", version: "0.55.0", joins: "library", at: "../std/releases/0.55.0", serves: [RunsElsewhere] })
 
 /**
  * Local
@@ -56,7 +56,7 @@ export const PageTaken = binding({ owner: "trame", takes: [ThePageInABrowser], e
  * npm
  * The library that publishes the project's versions on npm, at the version the language's home uses.
  */
-export const npmLibrary = pkg({ owner: "trame", packageName: "npm", version: "0.5.0", joins: "library", at: "../libs/npm/releases/0.5.0", serves: [RunsElsewhere] })
+export const npmLibrary = pkg({ owner: "trame", packageName: "npm", version: "0.5.2", joins: "library", at: "../libs/npm/releases/0.5.2", serves: [RunsElsewhere] })
 
 /**
  * What libs/npm offers, taken: PublishedFromAMachine

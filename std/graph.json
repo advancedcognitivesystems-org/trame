@@ -5131,6 +5131,21 @@
       "diagnostics": []
     },
     {
+      "id": "releases.R0_55_0",
+      "kind": "release",
+      "title": "Version 0.55.0",
+      "source": "src/releases.ts:844",
+      "fields": {
+        "owner": "trame",
+        "version": "0.55.0",
+        "date": "2026-12-24",
+        "what": "GitHub's command line reads a repository back after applying its settings until it holds what was applied, at most as patient as decided (ReadBackPatience: ten readings, two seconds apart), since GitHub may answer with the settings as they were for a few seconds",
+        "fingerprint": "a3d73dc78725a003",
+        "language": "shared"
+      },
+      "diagnostics": []
+    },
+    {
       "id": "releases.R0_6_0",
       "kind": "release",
       "title": "Version 0.6.0",
@@ -5194,7 +5209,7 @@
       "id": "repository.AutoMerge",
       "kind": "port",
       "title": "The automatic merge",
-      "source": "src/repository.ts:681",
+      "source": "src/repository.ts:702",
       "fields": {
         "owner": "trame",
         "declaredEffects": {
@@ -5211,7 +5226,7 @@
       "id": "repository.AutoMergeByGitHubCli",
       "kind": "implementation",
       "title": "The automatic merge, by GitHub's command line",
-      "source": "src/repository.ts:722",
+      "source": "src/repository.ts:743",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -5233,7 +5248,7 @@
       "id": "repository.AutoMergeInAClaudeSession",
       "kind": "implementation",
       "title": "The automatic merge, in a session of Claude Code",
-      "source": "src/repository.ts:732",
+      "source": "src/repository.ts:753",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -5256,7 +5271,7 @@
       "id": "repository.Branches",
       "kind": "port",
       "title": "The branches",
-      "source": "src/repository.ts:466",
+      "source": "src/repository.ts:487",
       "fields": {
         "owner": "trame",
         "declaredEffects": {
@@ -5288,7 +5303,7 @@
       "id": "repository.BranchesInMemory",
       "kind": "function",
       "title": "Branches kept in memory",
-      "source": "src/repository.ts:536",
+      "source": "src/repository.ts:557",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -5300,7 +5315,7 @@
       "id": "repository.BranchesKept",
       "kind": "port",
       "title": "The branches a scenario keeps",
-      "source": "src/repository.ts:529",
+      "source": "src/repository.ts:550",
       "fields": {
         "owner": "trame",
         "declaredEffects": []
@@ -5311,7 +5326,7 @@
       "id": "repository.EnvironmentCompared",
       "kind": "function",
       "title": "An environment compared with its settings",
-      "source": "src/repository.ts:236",
+      "source": "src/repository.ts:237",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -5326,7 +5341,7 @@
       "id": "repository.EnvironmentParts",
       "kind": "vocabulary",
       "title": "The parts of an environment",
-      "source": "src/repository.ts:213",
+      "source": "src/repository.ts:214",
       "fields": {
         "owner": "trame",
         "words": {
@@ -5341,7 +5356,7 @@
       "id": "repository.EvidenceArtefacts",
       "kind": "decision",
       "title": "The artefact that keeps a shipment's evidence",
-      "source": "src/repository.ts:862",
+      "source": "src/repository.ts:883",
       "fields": {
         "owner": "trame",
         "value": {
@@ -5359,7 +5374,7 @@
       "id": "repository.GitCliBranches",
       "kind": "implementation",
       "title": "Git's branches",
-      "source": "src/repository.ts:510",
+      "source": "src/repository.ts:531",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -5381,7 +5396,7 @@
       "id": "repository.GitCommandLine",
       "kind": "standard",
       "title": "Git's command line",
-      "source": "src/repository.ts:479",
+      "source": "src/repository.ts:500",
       "fields": {
         "owner": "trame",
         "source": "Git manual: git (--version), git-rev-parse (--abbrev-ref), git-push (--set-upstream), git-fetch, git-diff (--name-only, A...B: since the merge base), git-checkout, git-merge (--ff-only)",
@@ -5463,7 +5478,7 @@
       "id": "repository.GitHubAutoMerge",
       "kind": "standard",
       "title": "GitHub's ways of asking a merge once it holds",
-      "source": "src/repository.ts:689",
+      "source": "src/repository.ts:710",
       "fields": {
         "owner": "trame",
         "source": "GitHub CLI manual: gh pr merge (--auto, --merge, --squash, --rebase, --repo); the proxy of a Claude Code session, answering a call to GraphQL: PUT /repos/{owner}/{repo}/pulls/{n}/ccr/auto_merge",
@@ -5513,7 +5528,7 @@
       "id": "repository.GitHubCliPullRequests",
       "kind": "implementation",
       "title": "GitHub's pull requests, by its command line",
-      "source": "src/repository.ts:712",
+      "source": "src/repository.ts:733",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -5537,15 +5552,19 @@
       "id": "repository.GitHubCliRepository",
       "kind": "implementation",
       "title": "GitHub's command line",
-      "source": "src/repository.ts:377",
+      "source": "src/repository.ts:395",
       "fields": {
         "owner": "trame",
         "deps": {
           "api": "repository.GitHubRepositoryApi",
+          "compared": "repository.RepositoryCompared",
+          "patience": "repository.ReadBackPatience",
+          "time": "measures.Time",
           "cli": "system.NodeCli",
           "events": "system.NodeEvents",
           "exit": "system.ExitStatus",
           "methods": "repository.MergeMethods",
+          "counts": "algebra.Counts",
           "texts": "algebra.Texts",
           "values": "algebra.ValueTypes"
         },
@@ -5560,7 +5579,7 @@
       "id": "repository.GitHubCliRuns",
       "kind": "implementation",
       "title": "GitHub's command line, for runs",
-      "source": "src/repository.ts:972",
+      "source": "src/repository.ts:993",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -5585,7 +5604,7 @@
       "id": "repository.GitHubCommitsOfAPath",
       "kind": "standard",
       "title": "GitHub's history of a path",
-      "source": "src/repository.ts:1058",
+      "source": "src/repository.ts:1079",
       "fields": {
         "owner": "trame",
         "source": "GitHub Docs, Differences between commit views (the history of a file or directory: the commits of a branch that changed it)",
@@ -5615,7 +5634,7 @@
       "id": "repository.GitHubPagesSite",
       "kind": "standard",
       "title": "A site on GitHub Pages",
-      "source": "src/repository.ts:847",
+      "source": "src/repository.ts:868",
       "fields": {
         "owner": "trame",
         "source": "GitHub Docs, Creating a GitHub Pages site: the entry file (index.html) at the top of the source",
@@ -5633,7 +5652,7 @@
       "id": "repository.GitHubPullRequestsApi",
       "kind": "standard",
       "title": "GitHub's API for pull requests",
-      "source": "src/repository.ts:629",
+      "source": "src/repository.ts:650",
       "fields": {
         "owner": "trame",
         "source": "GitHub REST API: Pulls (List pull requests: head, state; Create a pull request: title, head, base, body; number, html_url; Get a pull request: head.ref, head.sha, base.ref, state; List pull requests files: filename; Merge a pull request: merge_method), Checks (List check runs for a Git reference: check_runs, name, status, conclusion); GitHub CLI manual: gh api (--method, --input, a query)",
@@ -5775,7 +5794,7 @@
       "id": "repository.GitHubRepositoryApi",
       "kind": "standard",
       "title": "GitHub's API for a repository",
-      "source": "src/repository.ts:302",
+      "source": "src/repository.ts:304",
       "fields": {
         "owner": "trame",
         "source": "GitHub REST API: Repositories (Get, Update a repository), Rules (Get rules for a branch; Get, Create and Update a repository ruleset), Pages (Get, Create a GitHub Pages site, build_type workflow), Deployment environments (Get, Create or update an environment: reviewers, deployment_branch_policy), Deployment branch policies (List, Create), Users (Get a user); GitHub CLI manual: gh api (--method, --input)",
@@ -6021,7 +6040,7 @@
       "id": "repository.GitHubRunsAgain",
       "kind": "standard",
       "title": "GitHub's runs, listed and run again",
-      "source": "src/repository.ts:945",
+      "source": "src/repository.ts:966",
       "fields": {
         "owner": "trame",
         "source": "GitHub CLI manual: gh run list (--workflow, --limit, --json, its fields databaseId and conclusion); gh run rerun (--failed)",
@@ -6079,7 +6098,7 @@
       "id": "repository.GitHubRunsCli",
       "kind": "standard",
       "title": "GitHub's runs and attestations",
-      "source": "src/repository.ts:921",
+      "source": "src/repository.ts:942",
       "fields": {
         "owner": "trame",
         "source": "GitHub CLI manual: gh run download (--repo, --pattern, --dir); gh attestation verify (--repo)",
@@ -6133,7 +6152,7 @@
       "id": "repository.HistoryOnGitHub",
       "kind": "function",
       "title": "A project's history on GitHub",
-      "source": "src/repository.ts:1076",
+      "source": "src/repository.ts:1097",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -6149,7 +6168,7 @@
       "id": "repository.HistoryWhereTheRepositoryKeepsIt",
       "kind": "adr",
       "title": "A page carries its day; its history is where the repository keeps it",
-      "source": "src/repository.ts:1089",
+      "source": "src/repository.ts:1110",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -6166,7 +6185,7 @@
       "id": "repository.IdentityPlaces",
       "kind": "vocabulary",
       "title": "Where an identity is kept",
-      "source": "src/repository.ts:258",
+      "source": "src/repository.ts:259",
       "fields": {
         "owner": "trame",
         "words": {
@@ -6179,7 +6198,7 @@
       "id": "repository.MergedByAPerson",
       "kind": "function",
       "title": "Merged by a person",
-      "source": "src/repository.ts:58",
+      "source": "src/repository.ts:59",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -6191,7 +6210,7 @@
       "id": "repository.MergedUnlessDecided",
       "kind": "function",
       "title": "Merged once it holds, unless people decided",
-      "source": "src/repository.ts:77",
+      "source": "src/repository.ts:78",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -6206,7 +6225,7 @@
       "id": "repository.MergedWhenItHolds",
       "kind": "function",
       "title": "Merged when it holds",
-      "source": "src/repository.ts:67",
+      "source": "src/repository.ts:68",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -6218,7 +6237,7 @@
       "id": "repository.MergeMethods",
       "kind": "vocabulary",
       "title": "How GitHub merges a pull request",
-      "source": "src/repository.ts:31",
+      "source": "src/repository.ts:32",
       "fields": {
         "owner": "trame",
         "words": {
@@ -6233,7 +6252,7 @@
       "id": "repository.Merging",
       "kind": "port",
       "title": "How a pull request is merged",
-      "source": "src/repository.ts:52",
+      "source": "src/repository.ts:53",
       "fields": {
         "owner": "trame",
         "declaredEffects": []
@@ -6244,7 +6263,7 @@
       "id": "repository.MergingAsStrategies",
       "kind": "adr",
       "title": "How a pull request merges is a strategy",
-      "source": "src/repository.ts:88",
+      "source": "src/repository.ts:89",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -6260,7 +6279,7 @@
       "id": "repository.PlaceOnGitHubSettings",
       "kind": "port",
       "title": "Where a project is on GitHub",
-      "source": "src/repository.ts:1051",
+      "source": "src/repository.ts:1072",
       "fields": {
         "owner": "trame",
         "declaredEffects": []
@@ -6271,7 +6290,7 @@
       "id": "repository.PullRequests",
       "kind": "port",
       "title": "Pull requests",
-      "source": "src/repository.ts:616",
+      "source": "src/repository.ts:637",
       "fields": {
         "owner": "trame",
         "declaredEffects": {
@@ -6318,7 +6337,7 @@
       "id": "repository.PullRequestsInMemory",
       "kind": "function",
       "title": "Pull requests kept in memory",
-      "source": "src/repository.ts:766",
+      "source": "src/repository.ts:787",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -6335,7 +6354,7 @@
       "id": "repository.PullRequestsKept",
       "kind": "port",
       "title": "The pull requests a scenario keeps",
-      "source": "src/repository.ts:757",
+      "source": "src/repository.ts:778",
       "fields": {
         "owner": "trame",
         "declaredEffects": []
@@ -6343,17 +6362,36 @@
       "diagnostics": []
     },
     {
+      "id": "repository.ReadBackPatience",
+      "kind": "decision",
+      "title": "How long a repository is read back",
+      "source": "src/repository.ts:377",
+      "fields": {
+        "owner": "trame",
+        "value": {
+          "attempts": 10,
+          "every": 2
+        },
+        "rejected": {
+          "Read back once": "on 19 December GitHub answered with the old merge settings for a few seconds, and RepositorySet failed though it had applied everything",
+          "A fixed wait before reading back": "every shipment would wait, even when GitHub agrees at once"
+        }
+      },
+      "diagnostics": []
+    },
+    {
       "id": "repository.RepositoryApi",
       "kind": "port",
       "title": "A repository on GitHub",
-      "source": "src/repository.ts:287",
+      "source": "src/repository.ts:289",
       "fields": {
         "owner": "trame",
         "declaredEffects": {
           "apply": [
             "process",
             "network",
-            "asynchronous"
+            "asynchronous",
+            "time"
           ],
           "read": [
             "process",
@@ -6378,7 +6416,7 @@
       "id": "repository.RepositoryCompared",
       "kind": "function",
       "title": "A repository compared with its settings",
-      "source": "src/repository.ts:171",
+      "source": "src/repository.ts:172",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -6393,7 +6431,7 @@
       "id": "repository.RepositoryInMemory",
       "kind": "function",
       "title": "A repository kept in memory",
-      "source": "src/repository.ts:409",
+      "source": "src/repository.ts:430",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -6405,7 +6443,7 @@
       "id": "repository.RepositoryKept",
       "kind": "port",
       "title": "The repositories a scenario keeps",
-      "source": "src/repository.ts:399",
+      "source": "src/repository.ts:420",
       "fields": {
         "owner": "trame",
         "declaredEffects": []
@@ -6416,7 +6454,7 @@
       "id": "repository.RepositoryParts",
       "kind": "vocabulary",
       "title": "The parts of a repository's settings",
-      "source": "src/repository.ts:141",
+      "source": "src/repository.ts:142",
       "fields": {
         "owner": "trame",
         "words": {
@@ -6436,7 +6474,7 @@
       "id": "repository.RepositoryThroughItsApi",
       "kind": "adr",
       "title": "A repository is set by its project's graph",
-      "source": "src/repository.ts:828",
+      "source": "src/repository.ts:849",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -6453,7 +6491,7 @@
       "id": "repository.Runs",
       "kind": "port",
       "title": "The runs of a repository",
-      "source": "src/repository.ts:911",
+      "source": "src/repository.ts:932",
       "fields": {
         "owner": "trame",
         "declaredEffects": {
@@ -6482,7 +6520,7 @@
       "id": "repository.RunsBroughtBack",
       "kind": "adr",
       "title": "What a run kept comes back by a pull request",
-      "source": "src/repository.ts:1024",
+      "source": "src/repository.ts:1045",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -6499,7 +6537,7 @@
       "id": "repository.RunsInMemory",
       "kind": "function",
       "title": "Runs kept in memory",
-      "source": "src/repository.ts:998",
+      "source": "src/repository.ts:1019",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -6511,7 +6549,7 @@
       "id": "repository.RunsKept",
       "kind": "port",
       "title": "The runs a scenario keeps",
-      "source": "src/repository.ts:991",
+      "source": "src/repository.ts:1012",
       "fields": {
         "owner": "trame",
         "declaredEffects": []
@@ -8747,6 +8785,7 @@
           "repository.PullRequests",
           "repository.PullRequestsInMemory",
           "repository.PullRequestsKept",
+          "repository.ReadBackPatience",
           "repository.RepositoryApi",
           "repository.RepositoryCompared",
           "repository.RepositoryInMemory",
@@ -9111,6 +9150,7 @@
           "repository.PullRequests",
           "repository.PullRequestsInMemory",
           "repository.PullRequestsKept",
+          "repository.ReadBackPatience",
           "repository.RepositoryApi",
           "repository.RepositoryCompared",
           "repository.RepositoryInMemory",
@@ -9436,7 +9476,7 @@
       },
       "result": {
         "path": "src",
-        "code": "75640959"
+        "code": "f19a31b3"
       },
       "diagnostics": []
     },
@@ -9875,9 +9915,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "npm",
-        "version": "0.5.0",
+        "version": "0.5.2",
         "joins": "library",
-        "at": "../libs/npm/releases/0.5.0"
+        "at": "../libs/npm/releases/0.5.2"
       },
       "diagnostics": []
     },
@@ -15632,6 +15672,46 @@
       "kind": "serves"
     },
     {
+      "from": "releases.R0_55_0",
+      "to": "product.CallersNamed",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_55_0",
+      "to": "product.ChosenCommands",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_55_0",
+      "to": "product.CitedNotCopied",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_55_0",
+      "to": "product.KnownDesigns",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_55_0",
+      "to": "product.RealizedOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_55_0",
+      "to": "product.SharedOperations",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_55_0",
+      "to": "product.SharedRules",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_55_0",
+      "to": "product.VersionsThatHold",
+      "kind": "serves"
+    },
+    {
       "from": "releases.R0_6_0",
       "to": "product.CitedNotCopied",
       "kind": "serves"
@@ -15928,6 +16008,21 @@
     },
     {
       "from": "repository.GitHubCliRepository",
+      "to": "repository.RepositoryCompared",
+      "kind": "deps"
+    },
+    {
+      "from": "repository.GitHubCliRepository",
+      "to": "repository.ReadBackPatience",
+      "kind": "deps"
+    },
+    {
+      "from": "repository.GitHubCliRepository",
+      "to": "measures.Time",
+      "kind": "deps"
+    },
+    {
+      "from": "repository.GitHubCliRepository",
       "to": "system.NodeCli",
       "kind": "deps"
     },
@@ -15944,6 +16039,11 @@
     {
       "from": "repository.GitHubCliRepository",
       "to": "repository.MergeMethods",
+      "kind": "deps"
+    },
+    {
+      "from": "repository.GitHubCliRepository",
+      "to": "algebra.Counts",
       "kind": "deps"
     },
     {

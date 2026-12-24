@@ -5,12 +5,13 @@
 // those of the packages of Trame it is read and runs with), the programs it gives a command to, the packages of Trame
 // it is read with (those the names give), each from the least version its graph names, and those it runs with, each at
 // its very version. The language's versions are its generations: numbered on npm between the words the names give.
+// npm's placeholder for staged publishing is no version a package holds (since 0.5.1).
 
 import { relative } from "node:path"
 import type { BodyOf } from "#trame/kernel"
 import type { NpmRegistry } from "../registry"
 
-const body: BodyOf<typeof NpmRegistry> = ({ cli, names, origins: [, , origin], words, packaging, manifest, specifiers, texts, counts }) => {
+const body: BodyOf<typeof NpmRegistry> = ({ cli, names, origins: [, , origin], words, packaging, placeholder, manifest, specifiers, texts, counts }) => {
   const { before, after } = names.generations
   /** The name a package of Trame is called on npm, when the names give one. */
   const called = (name: string): string => {
@@ -56,7 +57,7 @@ const body: BodyOf<typeof NpmRegistry> = ({ cli, names, origins: [, , origin], w
         [manifest.dependencies]: { ...(dependencies ?? {}), ...Object.fromEntries(runs.map((p) => [p.called, p.version])) },
       })
     },
-    versions: ({ name }) => (names.names[name] === undefined ? [] : cli.versions(called(name)).map((v) => inGraph(name, v))),
+    versions: ({ name }) => (names.names[name] === undefined ? [] : cli.versions(called(name)).filter((v) => v !== placeholder.stage).map((v) => inGraph(name, v))),
     holds: (at) => {
       const found = cli.installed(at)
       const [name] = Object.entries(names.names).find(([, onIt]) => onIt === found?.name) ?? []

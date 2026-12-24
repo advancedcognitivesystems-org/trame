@@ -2,19 +2,27 @@
 
 *What happened to the project, day by day, the latest first, up to the date of the graph (24 December 2026): the versions released, and the evidence given, each with the node it is about and who gave it.*
 
-> **5 days · 7 versions released · 46 pieces of evidence**
+> **5 days · 9 versions released · 52 pieces of evidence**
 
 ## 24 December 2026
 
 | What | Node | By |
 |---|---|---|
 | Released as 0.5.0 | [Version 0.5.0](releases.md#R0_5_0) | trame |
+| Released as 0.5.1 | [Version 0.5.1](releases.md#R0_5_1) | trame |
+| Released as 0.5.2 | [Version 0.5.2](releases.md#R0_5_2) | trame |
+| Shipped | [The next version](sdlc.md#NextVersion) | claude |
+| Shipped | [The next version](sdlc.md#NextVersion) | claude |
 | Shipped | [The next version](sdlc.md#NextVersion) | claude |
 | Built | [The npm workflow](sdlc.md#NpmWorkflow) | claude |
 | Shipped | [The npm workflow](sdlc.md#NpmWorkflow) | claude |
 | Built | [The pull requests' workflow](sdlc.md#PullRequestWorkflow) | claude |
 | Shipped | [The pull requests' workflow](sdlc.md#PullRequestWorkflow) | claude |
 | Shipped | [The files that run it elsewhere](sdlc.md#RunnersWritten) | claude |
+| Built | [The library of npm](sdlc.md#TheLibrary) | claude |
+| Shipped | [The library of npm](sdlc.md#TheLibrary) | claude |
+| Built | [The library of npm](sdlc.md#TheLibrary) | claude |
+| Shipped | [The library of npm](sdlc.md#TheLibrary) | claude |
 | Built | [The library of npm](sdlc.md#TheLibrary) | claude |
 | Shipped | [The library of npm](sdlc.md#TheLibrary) | claude |
 

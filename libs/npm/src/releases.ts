@@ -96,3 +96,29 @@ export const R0_5_0 = release({
   language: "shared",
   serves: [ReachedFromNpm],
 })
+
+/**
+ * Version 0.5.1
+ */
+export const R0_5_1 = release({
+  owner: "trame",
+  version: "0.5.1",
+  date: "2026-12-24",
+  what: "npm-publish --first deprecates, once, the placeholder for staged publishing npm's first publication of a package leaves (0.0.0-stage), the version published or held; npm's source holds that placeholder as no version of the package",
+  fingerprint: "9e98ef0add60b42d",
+  language: "shared",
+  serves: [ReachedFromNpm],
+})
+
+/**
+ * Version 0.5.2
+ */
+export const R0_5_2 = release({
+  owner: "trame",
+  version: "0.5.2",
+  date: "2026-12-24",
+  what: "A person publishes the first version alone: once npm holds one, npm-publish --first publishes none, the newest being the workflow's, by trusted publishing, and still deprecates npm's placeholder",
+  fingerprint: "90457ba61812a2bf",
+  language: "shared",
+  serves: [ReachedFromNpm],
+})

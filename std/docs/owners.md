@@ -4,7 +4,7 @@
 
 | Owner | To decide or settle | Errors | To watch | Owns |
 |---|---|---|---|---|
-| trame | 0 | 0 | 2 | 395 |
+| trame | 0 | 0 | 2 | 397 |
 
 <a id="trame"></a>
 
@@ -189,6 +189,7 @@
 | [Version 0.52.0](releases.md#R0_52_0) | Release |  |
 | [Version 0.53.0](releases.md#R0_53_0) | Release |  |
 | [Version 0.54.0](releases.md#R0_54_0) | Release |  |
+| [Version 0.55.0](releases.md#R0_55_0) | Release |  |
 | [Version 0.6.0](releases.md#R0_6_0) | Release |  |
 | [Version 0.7.0](releases.md#R0_7_0) | Release |  |
 | [Version 0.8.0](releases.md#R0_8_0) | Release |  |
@@ -227,6 +228,7 @@
 | [Pull requests](repository.md#PullRequests) | Port |  |
 | [Pull requests kept in memory](repository.md#PullRequestsInMemory) | Function | **held** |
 | [The pull requests a scenario keeps](repository.md#PullRequestsKept) | Port |  |
+| [How long a repository is read back](repository.md#ReadBackPatience) | Decision |  |
 | [A repository on GitHub](repository.md#RepositoryApi) | Port |  |
 | [A repository compared with its settings](repository.md#RepositoryCompared) | Function | **held** |
 | [A repository kept in memory](repository.md#RepositoryInMemory) | Function | **held** |

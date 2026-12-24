@@ -16,7 +16,7 @@ export const Language = pkg({ owner: "trame", packageName: "trame", version: "17
  * The library the source of npm is written with: its extension point OriginSources, which it answers, the ports of the
  * engine the command reads, and what it says of Node and npm.
  */
-export const StandardLibrary = pkg({ owner: "trame", packageName: "std", version: "0.54.0", joins: "library", at: "../../std/releases/0.54.0", serves: [ReachedFromNpm] })
+export const StandardLibrary = pkg({ owner: "trame", packageName: "std", version: "0.55.0", joins: "library", at: "../../std/releases/0.55.0", serves: [ReachedFromNpm] })
 
 /**
  * The library of continuous integration
