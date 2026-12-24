@@ -206,7 +206,7 @@ export const NpmCleanInstall = standard({
  * Who works on Trame's repository, declared once as actors (C4): every owner of this project names one of them.
  */
 export const People = pkg({
-  owner: "trame", packageName: "team", version: "0.4.5", joins: "library", from: "path", at: "libs/team/releases/0.4.5",
+  owner: "trame", packageName: "team", version: "0.4.6", joins: "library", from: "path", at: "libs/team/releases/0.4.6",
   serves: [SingleSource],
 })
 

@@ -637,5 +637,62 @@
     "by": "claude",
     "signature": "attribution",
     "seal": "51086f7a3b28a7f4edb0986b356092467c5013c2ca78a310819655f803a9a431"
+  },
+  {
+    "node": "sdlc.NpmWorkflow",
+    "at": "2026-12-24",
+    "source": "built",
+    "value": 1,
+    "fingerprint": "6ab7f6d529095ff31b6477cfaff3a5cad7f569b0973bc571387f074cd0ba4372",
+    "code": "94498fe8",
+    "by": "claude",
+    "engine": "891dad7d9b93f568",
+    "signature": "attribution",
+    "seal": "c54d4d518f0b1261800d540d5c3c7d0145f061f7a5751c46a9fbc28b23e45581"
+  },
+  {
+    "node": "sdlc.NpmWorkflow",
+    "at": "2026-12-24",
+    "source": "shipped",
+    "value": 1,
+    "fingerprint": "6ab7f6d529095ff31b6477cfaff3a5cad7f569b0973bc571387f074cd0ba4372",
+    "subject": "sdlc.RunnersWritten",
+    "by": "claude",
+    "signature": "attribution",
+    "seal": "a6a22113dc2afac82229a76dcdeb933196621a1799b2263057811a35f92e9260"
+  },
+  {
+    "node": "sdlc.PullRequestWorkflow",
+    "at": "2026-12-24",
+    "source": "built",
+    "value": 1,
+    "fingerprint": "234348e08923972a349778cf5dd6727fddaa6d249cc1636378cefd1437aa8c4c",
+    "code": "ab34748c",
+    "by": "claude",
+    "engine": "891dad7d9b93f568",
+    "signature": "attribution",
+    "seal": "4630dc17ee2a86462b6b23c05a5bb377aa576c683d4257244afe720289cfef64"
+  },
+  {
+    "node": "sdlc.PullRequestWorkflow",
+    "at": "2026-12-24",
+    "source": "shipped",
+    "value": 1,
+    "fingerprint": "234348e08923972a349778cf5dd6727fddaa6d249cc1636378cefd1437aa8c4c",
+    "subject": "sdlc.RunnersWritten",
+    "by": "claude",
+    "signature": "attribution",
+    "seal": "46b6f2d697ecd1ab4d067a6578b499da85132d25151fb5c834a76c92525b280d"
+  },
+  {
+    "node": "sdlc.RunnersWritten",
+    "at": "2026-12-24",
+    "source": "shipped",
+    "value": 1,
+    "fingerprint": "a458dd26",
+    "url": "evidence/shipments/RunnersWritten-2026-12-24-a458dd26.json",
+    "by": "claude",
+    "signature": "attribution",
+    "seal": "1f452aff34570272cc42c19719d2358c1cea19cb2fab21ffe9d719df53e1002f"
   }
 ]

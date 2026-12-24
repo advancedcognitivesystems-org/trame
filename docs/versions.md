@@ -1,6 +1,6 @@
 # Versions
 
-*The releases of the components on 23 December 2026, newest first. A project runs the release its configuration pins.*
+*The releases of the components on 24 December 2026, newest first. A project runs the release its configuration pins.*
 
 > **179 releases of 1 component; 160 releases on a language of their own**
 

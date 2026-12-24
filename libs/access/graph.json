@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-23",
+  "generated": "2026-12-24",
   "nodes": [
     {
       "id": "accounts.Account",
@@ -873,10 +873,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "team",
-        "version": "0.4.5",
+        "version": "0.4.6",
         "joins": "library",
         "from": "path",
-        "at": "../team/releases/0.4.5"
+        "at": "../team/releases/0.4.6"
       },
       "diagnostics": []
     },

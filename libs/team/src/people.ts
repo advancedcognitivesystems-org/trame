@@ -58,6 +58,9 @@ export const ClaudeOnGitHubApproved = approval({ approves: ClaudeOnGitHub, owner
  */
 export const ClaudeSigningKey = amend(Claude, { keys: ["ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPtIhfXmTr4KEQedTUlsv8Lg1LmBpi/PnKcOjicDL6aS"] }, { owner: "claude", why: "Claude declares the key it signs with" })
 
+/** Claude's signing key, approved by ghalaax, who answers for Claude's actor. */
+export const ClaudeSigningKeyApproved = approval({ approves: ClaudeSigningKey, owner: "ghalaax", why: "approved by ghalaax on 24 December 2026, written at his word by claude" })
+
 /**
  * The runner of GitHub Actions
  * The machine GitHub starts for a workflow of the repository: it ships what the workflow runs, for whoever started it.

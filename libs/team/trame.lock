@@ -42,6 +42,11 @@
       "patch": "248f63e9",
       "amends": "f099f140"
     },
+    "people.ClaudeSigningKeyApproved": {
+      "owner": "8af7c0dd",
+      "why": "82aa2d00",
+      "approves": "09350834"
+    },
     "people.Ghalaax": {
       "statement": "2c022643",
       "handle": "8af7c0dd",

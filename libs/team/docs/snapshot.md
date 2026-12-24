@@ -1,6 +1,6 @@
 # Snapshot
 
-*The exact state expected on 23 December 2026, without history: the values in force, without the amendments that produced them.*
+*The exact state expected on 24 December 2026, without history: the values in force, without the amendments that produced them.*
 
 ## Team · Packages
 
@@ -202,6 +202,18 @@ Release · `R0_4_5`
 - Language: shared
 - Serves: Who acts is declared once
 
+### Version 0.4.6
+
+Release · `R0_4_6`
+
+- Released by: trame
+- Version: 0.4.6
+- Released on: 2026-12-24
+- What changes: Claude's key approved
+- Fingerprint: 95e09140dcfbd914
+- Language: shared
+- Serves: Who acts is declared once
+
 ## Team · SDLC
 
 ### How a pull request is checked on GitHub
@@ -242,7 +254,7 @@ Artefact · `PullRequestWorkflow` · **held**
 
 ### The people of the repository
 
-Artefact · `TheLibrary` · **unknown**
+Artefact · `TheLibrary` · **held**
 
 - Owner: trame
 - Path: src
@@ -251,7 +263,7 @@ Artefact · `TheLibrary` · **unknown**
 
 ### The next version
 
-Shipment · `NextVersion` · **unknown**
+Shipment · `NextVersion` · **held**
 
 - Owner: trame
 - Target: version

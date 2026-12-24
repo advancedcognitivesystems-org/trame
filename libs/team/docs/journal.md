@@ -1,8 +1,17 @@
 # Journal
 
-*What happened to the project, day by day, the latest first, up to the date of the graph (23 December 2026): the versions released, and the evidence given, each with the node it is about and who gave it.*
+*What happened to the project, day by day, the latest first, up to the date of the graph (24 December 2026): the versions released, and the evidence given, each with the node it is about and who gave it.*
 
-> **22 days · 9 versions released · 139 pieces of evidence**
+> **23 days · 10 versions released · 142 pieces of evidence**
+
+## 24 December 2026
+
+| What | Node | By |
+|---|---|---|
+| Released as 0.4.6 | [Version 0.4.6](releases.md#R0_4_6) | trame |
+| Shipped | [The next version](sdlc.md#NextVersion) | claude |
+| Built | [The people of the repository](sdlc.md#TheLibrary) | claude |
+| Shipped | [The people of the repository](sdlc.md#TheLibrary) | claude |
 
 ## 23 December 2026
 

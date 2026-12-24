@@ -1,6 +1,6 @@
 # Snapshot
 
-*The exact state expected on 23 December 2026, without history: the values in force, without the amendments that produced them.*
+*The exact state expected on 24 December 2026, without history: the values in force, without the amendments that produced them.*
 
 ## Trame · Architecture
 
@@ -2422,10 +2422,10 @@ Package · `People`
 
 - Owner: trame
 - Name: team
-- Version: 0.4.5
+- Version: 0.4.6
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: libs/team/releases/0.4.5
+- Its path: libs/team/releases/0.4.6
 - Serves: A single source of truth
 
 ### The signatures

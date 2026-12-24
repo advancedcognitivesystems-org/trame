@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-23",
+  "generated": "2026-12-24",
   "nodes": [
     {
       "id": "approvals.ExampleShapeAmendmentApproval",
@@ -1173,7 +1173,7 @@
           "status": "passed"
         },
         {
-          "name": "A candidate that builds differently and breaks a law is refused, the differences written (  ✗ the generation in place, g179, archived no language that could be given to it | Differences with g179: differences.diff | Not accepted (requirement \"Accept a candidate\"): read the differences, then run again with --accept if they are wanted.)",
+          "name": "A candidate that builds differently and breaks a law is refused, the differences written (  ✓ g178 runs | Differences with g179: differences.diff | Not accepted (requirement \"Accept a candidate\"): read the differences, then run again with --accept if they are wanted.)",
           "status": "passed"
         },
         {
@@ -7413,10 +7413,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "team",
-        "version": "0.4.5",
+        "version": "0.4.6",
         "joins": "library",
         "from": "path",
-        "at": "libs/team/releases/0.4.5"
+        "at": "libs/team/releases/0.4.6"
       },
       "diagnostics": []
     },
@@ -18894,7 +18894,7 @@
       },
       "result": {
         "path": "src",
-        "code": "6665721e"
+        "code": "28b3b1db"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"

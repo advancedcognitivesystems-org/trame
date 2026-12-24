@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-23",
+  "at": "2026-12-24",
   "nodes": [
     {
       "id": "packages.ContinuousIntegration",
@@ -221,6 +221,19 @@
       }
     },
     {
+      "id": "releases.R0_4_6",
+      "kind": "release",
+      "title": "Version 0.4.6",
+      "fields": {
+        "owner": "trame",
+        "version": "0.4.6",
+        "date": "2026-12-24",
+        "what": "Claude's key approved",
+        "fingerprint": "95e09140dcfbd914",
+        "language": "shared"
+      }
+    },
+    {
       "id": "sdlc.MergedByPeopleWhenTheyDecided",
       "kind": "adr",
       "title": "What people decided is merged by a person",
@@ -239,7 +252,7 @@
       "id": "sdlc.NextVersion",
       "kind": "shipment",
       "title": "The next version",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "target": "version"
@@ -341,7 +354,7 @@
       "id": "sdlc.TheLibrary",
       "kind": "artifact",
       "title": "The people of the repository",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "path": "src",
@@ -534,6 +547,11 @@
     },
     {
       "from": "releases.R0_4_5",
+      "to": "product.DeclaredOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_4_6",
       "to": "product.DeclaredOnce",
       "kind": "serves"
     },
