@@ -963,10 +963,10 @@ Package · `StandardLibrary`
 
 - Owner: ghalaax
 - Name: std
-- Version: 0.53.0
+- Version: 0.54.0
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: ../../std/releases/0.53.0
+- Its path: ../../std/releases/0.54.0
 - Serves: Practise yoga on one's own, guided
 
 ## Poselia · Practice

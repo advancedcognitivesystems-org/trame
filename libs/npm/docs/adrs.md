@@ -21,7 +21,7 @@
 
 ### Published from a machine, taken whole, under Trame's names
 
-`PublishedUnderTrameNames` · `src/publication.ts:206` · published
+`PublishedUnderTrameNames` · `src/publication.ts:313` · published
 
 A project takes the command with npm's source, npm's command line, Trame's names on npm and a library's releases, as the library composes them (since 0.2.0).
 
@@ -44,7 +44,7 @@ Consequences: A project takes PublishedFromAMachine by a choice of its own and a
 
 ### npm, a source among the others
 
-`NpmAnOrigin` · `src/registry.ts:310` · status: **held** · published
+`NpmAnOrigin` · `src/registry.ts:336` · status: **held** · published
 
 A package of Trame reached from npm is one more origin of std's PackageSources: its source answers OriginSources as the path and the registry of the machine do, and asks npm through a port of its own.
 
@@ -65,7 +65,7 @@ Consequences: The source of the origin npm is an add-on of std's OriginSources (
 
 ### In the project's modules
 
-`InTheProjectsModules` · `src/registry.ts:326` · published
+`InTheProjectsModules` · `src/registry.ts:352` · published
 
 The versions npm installs in a project are its exact dev dependencies, in its node_modules (libs/npm 0.2.0).
 
@@ -88,7 +88,7 @@ Consequences: npm's source installs each version in the project's node_modules a
 
 ### The repository's programs, in memory
 
-`RepositoryRunInMemory` · `src/scenarios.ts:240` · status: **held** · published
+`RepositoryRunInMemory` · `src/scenarios.ts:268` · status: **held** · published
 
 The repository's publication runs each project's command as a program the scenario keeps (since 0.3.0).
 
@@ -108,7 +108,7 @@ Consequences: The scenarios run the programs in memory (std's ProgramRunsInMemor
 
 ### How the scenarios run
 
-`HowTheScenariosRun` · `src/scenarios.ts:253` · status: **unknown** · published
+`HowTheScenariosRun` · `src/scenarios.ts:281` · status: **unknown** · published
 
 npm in memory, its source as the library offers it, the command on a small project the engine compiles.
 

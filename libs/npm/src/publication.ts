@@ -11,6 +11,7 @@ import { port } from "#trame/kinds/port"
 import { fn } from "#trame/kinds/function"
 import { standard } from "#trame/kinds/standard"
 import { OriginSources, PackageOrigins, ProgramCommands, ProgramRuns, LongOptions, type PackagePublished } from "#std/tooling"
+import { Runs, GitHubCliRuns } from "#std/repository"
 import { PropagationSettings } from "#std/commands"
 import { TheProject } from "#std/engine"
 import { ExitStatus, Posix } from "#std/system"
@@ -27,11 +28,13 @@ import { WordsLanguage } from "./words"
 // each push on main, by trusted publishing. What a version publishes is the project's way of freezing its versions
 // (since 0.2.0): a library's release, its sources, read with the packages of Trame its graph references and run with
 // those that join nothing; the language's generation, its program and what it runs with. The first time, a person
-// publishes every package of the repository with one command at its root (npm-publish-all --first, since 0.3.0), which
-// attaches each package's workflow, as its graph declares it, to npm as its publisher of trust.
+// publishes every package of the repository with one command at its root (npm-publish-all --first, since 0.3.0). npm
+// lets a publisher of trust expire unless its workflow publishes within two days of it being attached: since 0.5.0 the
+// workflow is attached once a version waits for it and its run failed (npm-trust-all, at the root), then its run is run
+// again, and the first publication attaches nothing.
 
 /** The names of the library's commands: the entry points take them, and bodies receive them through PublicationLine. */
-export const publicationCommands = { one: "npm-publish", all: "npm-publish-all", first: "first" } as const
+export const publicationCommands = { one: "npm-publish", all: "npm-publish-all", first: "first", trust: "npm-trust", trustAll: "npm-trust-all" } as const
 
 /**
  * The line of the library's commands
@@ -46,6 +49,21 @@ export const PublicationLine = standard({
     one: { value: publicationCommands.one, meaning: "Publishes on npm the newest version of the project at hand" },
     all: { value: publicationCommands.all, meaning: "Publishes on npm the newest version of every project of the repository npm names" },
     first: { value: publicationCommands.first, meaning: "The option that says a package's first version is published, and its workflow attached" },
+  },
+})
+
+/**
+ * The line of the trust commands
+ * The words a person types to attach again the workflow of the package at hand whose version waits for it, and of every
+ * project of the repository (since 0.5.0).
+ */
+export const TrustLine = standard({
+  owner: "trame",
+  serves: [ReachedFromNpm],
+  source: "libs/npm, its command line (the entry points npm-trust and npm-trust-all)",
+  constants: {
+    one: { value: publicationCommands.trust, meaning: "Attaches again the workflow of the project at hand, whose version waits for it" },
+    all: { value: publicationCommands.trustAll, meaning: "Attaches again the workflow of every project of the repository npm names whose version waits for it" },
   },
 })
 
@@ -80,6 +98,29 @@ export const ReleasesOfALibrary = fn({
 })
 
 /**
+ * The newest version frozen
+ * Of a project's versions, the newest: compared part by part from the major, the first part that differs decides (since
+ * 0.5.0, moved from npm-publish, which npm-trust reads too).
+ */
+export const NewestFrozen = fn({
+  owner: "trame", serves: [ReachedFromNpm],
+  deps: { versions: SemanticVersioning },
+  body: code.file<typeof import("./code/newest-frozen").default>("./code/newest-frozen.ts"),
+})
+
+/**
+ * The repository's projects on npm
+ * The projects of the repository npm names, in the order the repository decides, the language last (an engine published
+ * runs with the libraries' versions), and the launcher each runs, as a path from the repository's root: the order
+ * npm-publish-all and npm-trust-all go through them in (since 0.5.0, moved from npm-publish-all).
+ */
+export const ProjectsOnNpm = fn({
+  owner: "trame", serves: [ReachedFromNpm],
+  deps: { settings: PropagationSettings, names: NpmNames, posix: Posix, texts: Texts },
+  body: code.file<typeof import("./code/projects-on-npm").default>("./code/projects-on-npm.ts"),
+})
+
+/**
  * The library's commands
  * The component whose entry points are the commands the library offers. It names no environment: a project assembles it
  * where its choice holds, in the engine's process.
@@ -104,19 +145,13 @@ export const PublicationWords = catalog({
     /** The project does not publish itself on npm. */
     notNamed: (name: string) => `npm-publish: ${name} is not published on npm (the project names it nowhere there)`,
     /** npm holds no version of the package, and the first is a person's to publish. */
-    firstByAPerson: (name: string) => `npm-publish: npm holds no version of ${name} yet: a person publishes its first from a machine, logged in to npm (trame npm-publish-all --first, at the repository's root), which attaches this repository's workflow as its publisher of trust`,
+    firstByAPerson: (name: string) => `npm-publish: npm holds no version of ${name} yet: a person publishes its first from a machine, logged in to npm (trame npm-publish-all --first, at the repository's root); its workflow is attached as its publisher of trust once a version waits for it (trame npm-trust-all)`,
     /** The newest version is on npm already. */
     held: (name: string, version: string) => `npm-publish: ${name} ${version} is on npm already`,
     /** A version published. */
     published: (name: string, version: string, where: string) => `npm-publish: ${name} ${version} published as ${where}`,
-    /** The project's graph declares no workflow that publishes it on npm. */
-    noWorkflow: (name: string) => `npm-publish: ${name} declares no workflow that publishes it on npm: npm trusts no publisher for it, and a person publishes its versions`,
-    /** npm trusts the workflow already. */
-    trustedAlready: (name: string, workflow: string) => `npm-publish: npm trusts ${workflow} to publish ${name} already`,
-    /** The workflow attached as publisher of trust. */
-    trusted: (name: string, workflow: string) => `npm-publish: ${workflow} attached to ${name} as its publisher of trust: it publishes its next versions`,
-    /** npm refused to attach the workflow. */
-    trustRefused: (name: string, workflow: string) => `npm-publish: npm did not attach ${workflow} to ${name} (npm 11.15.0 or later, a second factor and write access to the package are needed): run the command again once it can`,
+    /** npm refused the version (since 0.5.0). */
+    publishRefused: (name: string, version: string) => `npm-publish: npm refused ${name} ${version} (what it said is above): when it says ENEEDAUTH, it no longer trusts this workflow, and a person logged in to npm runs trame npm-trust-all at the repository's root`,
     /** A project of the repository, published. */
     publishing: (name: string) => `npm-publish-all: ${name}`,
     /** The repository's publication stopped at a project. */
@@ -127,12 +162,51 @@ export const PublicationWords = catalog({
 })
 
 /**
+ * What the trust commands say
+ * (since 0.5.0)
+ */
+export const TrustWords = catalog({
+  owner: "trame",
+  language: WordsLanguage,
+  messages: () => ({
+    /** No source of the origin npm is chosen where the command runs. */
+    noSource: () => "npm-trust: no source of the origin npm is chosen here: a binding takes libs/npm's NpmRegistry",
+    /** The project does not publish itself on npm. */
+    notNamed: (name: string) => `npm-trust: ${name} is not published on npm (the project names it nowhere there)`,
+    /** The project's graph declares no workflow that publishes it on npm. */
+    noWorkflow: (name: string) => `npm-trust: ${name} declares no workflow that publishes it on npm: a person publishes its versions, and npm trusts no publisher for it`,
+    /** The project froze no version. */
+    noVersion: () => "npm-trust: the project froze no version: nothing waits for its workflow",
+    /** npm holds no version of the package. */
+    firstByAPerson: (name: string) => `npm-trust: npm holds no version of ${name} yet, and attaches a publisher of trust only to a package it holds: a person publishes its first (trame npm-publish-all --first)`,
+    /** The newest version is on npm already. */
+    nothingWaiting: (name: string, version: string) => `npm-trust: npm holds ${name} ${version}, the newest: nothing waits for its workflow, and its publisher of trust is left as it is`,
+    /** The workflow's newest run did not fail. */
+    notFailed: (name: string, workflow: string) => `npm-trust: the newest run of ${workflow} did not fail (it ran well, runs, or never ran), or GitHub's command line could not read it (gh, logged in): nothing is changed for ${name}`,
+    /** npm did not take a publisher off. */
+    revokeRefused: (name: string, id: string) => `npm-trust: npm did not take the publisher ${id} off ${name} (a second factor and write access to the package are needed): run the command again once it can`,
+    /** npm refused to attach the workflow. */
+    trustRefused: (name: string, workflow: string) => `npm-trust: npm did not attach ${workflow} to ${name} (npm 11.15.0 or later, a second factor and write access to the package are needed): run the command again once it can`,
+    /** GitHub did not run the run again. */
+    rerunRefused: (name: string, workflow: string, run: string) => `npm-trust: ${workflow} is attached to ${name}, but GitHub did not run its run ${run} again (GitHub's command line, logged in with the right to run workflows, is needed): run its failed jobs again within two days, or npm lets it expire`,
+    /** The workflow attached again, its run running again. */
+    trustedAgain: (name: string, workflow: string, run: string) => `npm-trust: ${workflow} attached again to ${name} as its publisher of trust, and its run ${run} running again: it publishes the version waiting`,
+    /** A project of the repository, trusted again. */
+    trusting: (name: string) => `npm-trust-all: ${name}`,
+    /** The repository's trust stopped at a project. */
+    stoppedAt: (name: string) => `npm-trust-all: stopped at ${name}, which failed; the projects before it are done`,
+    /** Every project npm names, done. */
+    trustedAll: () => "npm-trust-all: every project npm names whose version waited has its workflow attached again and running, or had nothing waiting",
+  }),
+})
+
+/**
  * Published on npm
  * trame npm-publish: the newest version the project at hand froze, published on npm unless npm holds it, as the
  * project's way of freezing versions says (a library's release, the language's generation). A project npm does not name,
  * or that froze nothing, publishes nothing; a package npm holds no version of is published only when the line says it
  * is the first (--first): npm attaches a publisher of trust only to a package it holds, so a person publishes the
- * first, from a machine.
+ * first, from a machine. A version npm refuses says so, and how its workflow is attached again (since 0.5.0).
  */
 export const PublishOnNpm = entryPoint({
   owner: "trame",
@@ -140,11 +214,11 @@ export const PublishOnNpm = entryPoint({
   serves: [ReachedFromNpm],
   trigger: command(publicationCommands.one, {
     help: "Publishes on npm the newest version the project froze, unless npm holds it",
-    options: [{ name: publicationCommands.first, meaning: "a person's, from a machine: the package's first version, which npm holds none of yet, and its workflow attached as its publisher of trust" }],
+    options: [{ name: publicationCommands.first, meaning: "a person's, from a machine: the package's first version, which npm holds none of yet" }],
   }),
   deps: {
-    project: TheProject, sources: OriginSources, origins: PackageOrigins, names: NpmNames, frozen: FrozenVersions, cli: NpmCli, say: PublicationWords,
-    exit: ExitStatus, posix: Posix, versions: SemanticVersioning, counts: Counts, sequences: Sequences, texts: Texts,
+    project: TheProject, sources: OriginSources, origins: PackageOrigins, names: NpmNames, frozen: FrozenVersions, newest: NewestFrozen, say: PublicationWords,
+    exit: ExitStatus, posix: Posix, counts: Counts, sequences: Sequences, texts: Texts,
   },
   body: code.file("./code/publish-on-npm.ts"),
 })
@@ -161,23 +235,56 @@ export const PublishAllOnNpm = entryPoint({
   serves: [ReachedFromNpm],
   trigger: command(publicationCommands.all, {
     help: "Publishes on npm the newest version of every project of the repository npm names, unless npm holds it",
-    options: [{ name: publicationCommands.first, meaning: "a person's, from a machine: each package's first version, and its workflow attached as its publisher of trust" }],
+    options: [{ name: publicationCommands.first, meaning: "a person's, from a machine: each package's first version" }],
   }),
-  deps: {
-    settings: PropagationSettings, names: NpmNames, programs: ProgramRuns, line: PublicationLine, long: LongOptions, say: PublicationWords,
-    exit: ExitStatus, posix: Posix, texts: Texts,
-  },
+  deps: { repository: ProjectsOnNpm, programs: ProgramRuns, line: PublicationLine, long: LongOptions, say: PublicationWords, exit: ExitStatus, texts: Texts },
   body: code.file("./code/publish-all-on-npm.ts"),
+})
+
+/**
+ * A package's workflow, trusted again
+ * trame npm-trust: npm lets a publisher of trust expire unless its workflow publishes within two days of it being
+ * attached, and lists it expired as in force. When the newest version the project froze waits for its workflow (npm
+ * holds it not) and the workflow's newest run failed, each publisher npm lists for the package is taken off, the
+ * workflow the project's graph declares is attached again, then the run's failed jobs run again, which publish it within
+ * the two days; nothing waits, nothing is done (since 0.5.0). A person's, logged in to npm, who gives a second factor.
+ */
+export const TrustOnNpm = entryPoint({
+  owner: "trame",
+  in: NpmPublication, for: Anyone,
+  serves: [ReachedFromNpm],
+  trigger: command(publicationCommands.trust, { help: "Attaches again the workflow of the package whose version waits for it and whose run failed, then runs it again" }),
+  deps: {
+    project: TheProject, sources: OriginSources, origins: PackageOrigins, names: NpmNames, frozen: FrozenVersions, newest: NewestFrozen, cli: NpmCli, runs: Runs,
+    say: TrustWords, exit: ExitStatus, posix: Posix, counts: Counts, sequences: Sequences, texts: Texts,
+  },
+  body: code.file("./code/trust-on-npm.ts"),
+})
+
+/**
+ * Every project's workflow, trusted again
+ * trame npm-trust-all, at the repository's root: npm-trust run in each project of the repository npm names, one after
+ * the other, the language last; it stops at the first that fails. What a person types when npm refused a workflow
+ * (since 0.5.0).
+ */
+export const TrustAllOnNpm = entryPoint({
+  owner: "trame",
+  in: NpmPublication, for: TheOperators,
+  serves: [ReachedFromNpm],
+  trigger: command(publicationCommands.trustAll, { help: "Attaches again, in every project of the repository npm names, the workflow whose version waits and whose run failed" }),
+  deps: { repository: ProjectsOnNpm, programs: ProgramRuns, line: TrustLine, say: TrustWords, exit: ExitStatus },
+  body: code.file("./code/trust-all-on-npm.ts"),
 })
 
 /**
  * Published on npm, from a machine
  * The command, with npm's source of the packages: a project takes it where its commands run, with npm's command line
- * there (NpmOnTheMachine), Trame's names on npm and a library's releases (since 0.2.0).
+ * there (NpmOnTheMachine), Trame's names on npm and a library's releases (since 0.2.0); the command that attaches its
+ * workflow again, with GitHub's command line for its runs (since 0.5.0).
  */
 export const PublishedFromAMachine = binding({
   owner: "trame",
-  chooses: [PublishOnNpm, NpmRegistry, NpmOnTheMachine, NamesOfTrame, ReleasesOfALibrary],
+  chooses: [PublishOnNpm, TrustOnNpm, NpmRegistry, NpmOnTheMachine, NamesOfTrame, ReleasesOfALibrary, GitHubCliRuns],
   follows: [Command],
   serves: [ReachedFromNpm],
   context: "Each project publishes its own versions: the command reads the project at hand, and asks npm through the source of its origin, npm itself on a machine.",

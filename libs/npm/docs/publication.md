@@ -4,13 +4,13 @@
 
 > **Nothing to report**
 
-## Standard
+## Standards
 
 <a id="PublicationLine"></a>
 
 ### The line of the library's commands
 
-`PublicationLine` · `src/publication.ts:41` · published
+`PublicationLine` · `src/publication.ts:44` · published
 
 The words a person types: the command that publishes the project at hand, the one that publishes every project of the repository, the option that says a package's first version is published (since 0.3.0).
 
@@ -26,13 +26,32 @@ Source: libs/npm, its command line (the entry points of the module publication)
 - Serves: [Reached from npm](product.md#ReachedFromNpm)
 - Used by: [Every project of the repository, published on npm](#PublishAllOnNpm), [The repository, published](scenarios.md#RepositoryPublished)
 
+<a id="TrustLine"></a>
+
+### The line of the trust commands
+
+`TrustLine` · `src/publication.ts:60` · published
+
+The words a person types to attach again the workflow of the package at hand whose version waits for it, and of every project of the repository (since 0.5.0).
+
+Source: libs/npm, its command line (the entry points npm-trust and npm-trust-all)
+
+| Constant | Value | Meaning |
+|---|---|---|
+| `one` | `npm-trust` | Attaches again the workflow of the project at hand, whose version waits for it |
+| `all` | `npm-trust-all` | Attaches again the workflow of every project of the repository npm names whose version waits for it |
+
+- Maintained by: trame
+- Serves: [Reached from npm](product.md#ReachedFromNpm)
+- Used by: [Every project's workflow, trusted again](#TrustAllOnNpm), [The repository's workflows, trusted again](scenarios.md#RepositoryTrusted)
+
 ## Architecture decisions
 
 <a id="PublishedTakenWhole"></a>
 
 ### Published from a machine, taken whole (repealed)
 
-`PublishedTakenWhole` · `src/publication.ts:192` · published
+`PublishedTakenWhole` · `src/publication.ts:299` · published
 
 A project takes the command with npm's source and npm's command line, as the library composes them.
 
@@ -49,7 +68,7 @@ A project takes the command with npm's source and npm's command line, as the lib
 
 ### Published from a machine, taken whole, under Trame's names
 
-`PublishedUnderTrameNames` · `src/publication.ts:206` · published
+`PublishedUnderTrameNames` · `src/publication.ts:313` · published
 
 A project takes the command with npm's source, npm's command line, Trame's names on npm and a library's releases, as the library composes them (since 0.2.0).
 
@@ -72,7 +91,7 @@ Consequences: A project takes PublishedFromAMachine by a choice of its own and a
 
 ### Taken whole, under Trame's names
 
-`PublishedTakenWholeRepealed` · `src/publication.ts:222` · published
+`PublishedTakenWholeRepealed` · `src/publication.ts:329` · published
 
 The names a project publishes under are Trame's, chosen with the command (libs/npm 0.2.0).
 
@@ -88,17 +107,17 @@ The names a project publishes under are Trame's, chosen with the command (libs/n
 
 ### The library's commands
 
-`NpmPublication` · `src/publication.ts:87`
+`NpmPublication` · `src/publication.ts:128`
 
 The component whose entry points are the commands the library offers. It names no environment: a project assembles it where its choice holds, in the engine's process.
 
-2 entry points: [Every project of the repository, published on npm](#PublishAllOnNpm), [Published on npm](#PublishOnNpm)
+4 entry points: [Every project of the repository, published on npm](#PublishAllOnNpm), [Published on npm](#PublishOnNpm), [Every project's workflow, trusted again](#TrustAllOnNpm), [A package's workflow, trusted again](#TrustOnNpm)
 
 - Owner: trame
 - Language: typescript
 - Startup: `exposure` ← [Commands of a program](../.trame/std/docs/tooling.md#ProgramCommands)
 - Effects: asynchronous, terminal
-- Exposes: [Every project of the repository, published on npm](#PublishAllOnNpm), [Published on npm](#PublishOnNpm)
+- Exposes: [Every project of the repository, published on npm](#PublishAllOnNpm), [Published on npm](#PublishOnNpm), [Every project's workflow, trusted again](#TrustAllOnNpm), [A package's workflow, trusted again](#TrustOnNpm)
 
 ## Port
 
@@ -106,7 +125,7 @@ The component whose entry points are the commands the library offers. It names n
 
 ### The versions a project froze
 
-`FrozenVersions` · `src/publication.ts:68`
+`FrozenVersions` · `src/publication.ts:86`
 
 Which versions a project froze, and what each publishes, depend on how the project freezes them: a library releases its sources, the language's home its generations (since 0.2.0).
 
@@ -132,16 +151,50 @@ Which versions a project froze, and what each publishes, depend on how the proje
 
 - Owner: trame
 - Effects: asynchronous, read, write
-- Used by: [Published on npm](#PublishOnNpm)
+- Used by: [Published on npm](#PublishOnNpm), [A package's workflow, trusted again](#TrustOnNpm)
 - Implemented by: [A library's releases](#ReleasesOfALibrary)
 
-## Function
+## Functions
+
+<a id="NewestFrozen"></a>
+
+### The newest version frozen
+
+`NewestFrozen` · `src/publication.ts:105` · status: **held**
+
+Of a project's versions, the newest: compared part by part from the major, the first part that differs decides (since 0.5.0, moved from npm-publish, which npm-trust reads too).
+
+1 branch:
+
+- Data: 1
+
+- Owner: trame
+- Parameters: `versions` ← [Semantic versioning](../.trame/std/docs/measures.md#SemanticVersioning)
+- Body: `./code/newest-frozen.ts` (typescript)
+- Serves: [Reached from npm](product.md#ReachedFromNpm)
+- Used by: [Published on npm](#PublishOnNpm), [A package's workflow, trusted again](#TrustOnNpm)
+- Verified by: [The newest version, published once](scenarios.md#NewestPublishedOnce), [The workflow, trusted again once refused](scenarios.md#TrustedAgainOnceRefused)
+
+<a id="ProjectsOnNpm"></a>
+
+### The repository's projects on npm
+
+`ProjectsOnNpm` · `src/publication.ts:117` · status: **held**
+
+The projects of the repository npm names, in the order the repository decides, the language last (an engine published runs with the libraries' versions), and the launcher each runs, as a path from the repository's root: the order npm-publish-all and npm-trust-all go through them in (since 0.5.0, moved from npm-publish-all).
+
+- Owner: trame
+- Parameters: `settings` ← [How a version is carried](../.trame/std/docs/commands.md#PropagationSettings) · `names` ← [The names on npm](registry.md#NpmNames) · `posix` ← [POSIX signals and errors](../.trame/std/docs/system.md#Posix) · `texts` ← [Texts](../.trame/std/docs/algebra.md#Texts)
+- Body: `./code/projects-on-npm.ts` (typescript)
+- Serves: [Reached from npm](product.md#ReachedFromNpm)
+- Used by: [Every project of the repository, published on npm](#PublishAllOnNpm), [Every project's workflow, trusted again](#TrustAllOnNpm)
+- Verified by: [The repository, published](scenarios.md#RepositoryPublished), [The repository's workflows, trusted again](scenarios.md#RepositoryTrusted)
 
 <a id="ReleasesOfALibrary"></a>
 
 ### A library's releases
 
-`ReleasesOfALibrary` · `src/publication.ts:76` · status: **unknown**
+`ReleasesOfALibrary` · `src/publication.ts:94` · status: **unknown**
 
 The versions a library froze are its records of releases; one leaves from where the release froze it, holding its sources, each module offered by its path under them; it is read with the packages of Trame the library's graph references, and runs with those that join nothing (Playwright, say), each at the version its graph names.
 
@@ -163,7 +216,7 @@ The versions a library froze are its records of releases; one leaves from where 
 
 ### Every project of the repository, published on npm
 
-`PublishAllOnNpm` · `src/publication.ts:158` · status: **held**
+`PublishAllOnNpm` · `src/publication.ts:232` · status: **held**
 
 trame npm-publish-all, at the repository's root: npm-publish run in each project of the repository npm names, one after the other, the language last (it runs with the libraries), with --first when the line says it; it stops at the first that fails. What a person types once to bring the repository onto npm (since 0.3.0).
 
@@ -171,17 +224,14 @@ Triggered by `command npm-publish-all`
 
 | Option | Meaning |
 |---|---|
-| `first` | a person's, from a machine: each package's first version, and its workflow attached as its publisher of trust |
+| `first` | a person's, from a machine: each package's first version |
 
 3 branches:
 
-- Rule: 1
-- Data: 2
-
-The scenarios run 3 of the 3 branches they measure each way.
+- Data: 3
 
 - Owner: trame
-- Parameters: `settings` ← [How a version is carried](../.trame/std/docs/commands.md#PropagationSettings) · `names` ← [The names on npm](registry.md#NpmNames) · `programs` ← [Programs run](../.trame/std/docs/tooling.md#ProgramRuns) · `line` ← [The line of the library's commands](#PublicationLine) · `long` ← [Long options](../.trame/std/docs/tooling.md#LongOptions) · `say` ← [What the publication says](#PublicationWords) · `exit` ← [Exit status](../.trame/std/docs/system.md#ExitStatus) · `posix` ← [POSIX signals and errors](../.trame/std/docs/system.md#Posix) · `texts` ← [Texts](../.trame/std/docs/algebra.md#Texts)
+- Parameters: `repository` ← [The repository's projects on npm](#ProjectsOnNpm) · `programs` ← [Programs run](../.trame/std/docs/tooling.md#ProgramRuns) · `line` ← [The line of the library's commands](#PublicationLine) · `long` ← [Long options](../.trame/std/docs/tooling.md#LongOptions) · `say` ← [What the publication says](#PublicationWords) · `exit` ← [Exit status](../.trame/std/docs/system.md#ExitStatus) · `texts` ← [Texts](../.trame/std/docs/algebra.md#Texts)
 - Body: `./code/publish-all-on-npm.ts` (typescript)
 - Effects: asynchronous, process, read, terminal, write
 - Serves: [Reached from npm](product.md#ReachedFromNpm)
@@ -194,43 +244,91 @@ The scenarios run 3 of the 3 branches they measure each way.
 
 ### Published on npm
 
-`PublishOnNpm` · `src/publication.ts:137` · status: **held**
+`PublishOnNpm` · `src/publication.ts:211` · status: **held**
 
-trame npm-publish: the newest version the project at hand froze, published on npm unless npm holds it, as the project's way of freezing versions says (a library's release, the language's generation). A project npm does not name, or that froze nothing, publishes nothing; a package npm holds no version of is published only when the line says it is the first (--first): npm attaches a publisher of trust only to a package it holds, so a person publishes the first, from a machine.
+trame npm-publish: the newest version the project at hand froze, published on npm unless npm holds it, as the project's way of freezing versions says (a library's release, the language's generation). A project npm does not name, or that froze nothing, publishes nothing; a package npm holds no version of is published only when the line says it is the first (--first): npm attaches a publisher of trust only to a package it holds, so a person publishes the first, from a machine. A version npm refuses says so, and how its workflow is attached again (since 0.5.0).
 
 Triggered by `command npm-publish`
 
 | Option | Meaning |
 |---|---|
-| `first` | a person's, from a machine: the package's first version, which npm holds none of yet, and its workflow attached as its publisher of trust |
+| `first` | a person's, from a machine: the package's first version, which npm holds none of yet |
 
-12 branches:
+8 branches:
 
-- Rule: 3
-- Data: 3
-- Answer: 6
-
-The scenarios run 8 of the 12 branches they measure each way.
+- Rule: 1
+- Data: 2
+- Answer: 5
 
 - Owner: trame
-- Parameters: `project` ← [The project at hand](../.trame/std/docs/engine.md#TheProject) · `sources` ← [The sources of each origin](../.trame/std/docs/tooling.md#OriginSources) · `origins` ← [Where a package comes from](../.trame/std/docs/tooling.md#PackageOrigins) · `names` ← [The names on npm](registry.md#NpmNames) · `frozen` ← [The versions a project froze](#FrozenVersions) · `cli` ← [npm's command line](registry.md#NpmCli) · `say` ← [What the publication says](#PublicationWords) · `exit` ← [Exit status](../.trame/std/docs/system.md#ExitStatus) · `posix` ← [POSIX signals and errors](../.trame/std/docs/system.md#Posix) · `versions` ← [Semantic versioning](../.trame/std/docs/measures.md#SemanticVersioning) · `counts` ← [Counts](../.trame/std/docs/algebra.md#Counts) · `sequences` ← [Sequences](../.trame/std/docs/algebra.md#Sequences) · `texts` ← [Texts](../.trame/std/docs/algebra.md#Texts)
+- Parameters: `project` ← [The project at hand](../.trame/std/docs/engine.md#TheProject) · `sources` ← [The sources of each origin](../.trame/std/docs/tooling.md#OriginSources) · `origins` ← [Where a package comes from](../.trame/std/docs/tooling.md#PackageOrigins) · `names` ← [The names on npm](registry.md#NpmNames) · `frozen` ← [The versions a project froze](#FrozenVersions) · `newest` ← [The newest version frozen](#NewestFrozen) · `say` ← [What the publication says](#PublicationWords) · `exit` ← [Exit status](../.trame/std/docs/system.md#ExitStatus) · `posix` ← [POSIX signals and errors](../.trame/std/docs/system.md#Posix) · `counts` ← [Counts](../.trame/std/docs/algebra.md#Counts) · `sequences` ← [Sequences](../.trame/std/docs/algebra.md#Sequences) · `texts` ← [Texts](../.trame/std/docs/algebra.md#Texts)
 - Body: `./code/publish-on-npm.ts` (typescript)
 - Effects: asynchronous, process, read, write
 - Serves: [Reached from npm](product.md#ReachedFromNpm)
 - Part of: [The library's commands](#NpmPublication)
 - For: [Anyone](../.trame/std/docs/access.md#Anyone)
 - Chosen by: [Published on npm, from a machine](#PublishedFromAMachine), [What libs/npm offers, taken: PublishedFromAMachine](taken.md#PublishedTaken)
-- Verified by: [A project published by hand](scenarios.md#ByHandLeftUntrusted), [The newest version, published once](scenarios.md#NewestPublishedOnce), [A workflow npm refuses to attach](scenarios.md#TrustRefusedSaid), [A project npm does not name](scenarios.md#UnnamedProjectLeft)
-- Used by: [A project published by hand](scenarios.md#ByHandLeftUntrusted), [The newest version, published once](scenarios.md#NewestPublishedOnce), [A workflow npm refuses to attach](scenarios.md#TrustRefusedSaid), [A project npm does not name](scenarios.md#UnnamedProjectLeft)
+- Verified by: [A project published by hand](scenarios.md#ByHandLeftUntrusted), [The newest version, published once](scenarios.md#NewestPublishedOnce), [A version npm refuses](scenarios.md#PublishRefusedSaid), [A project npm does not name](scenarios.md#UnnamedProjectLeft)
+- Used by: [A project published by hand](scenarios.md#ByHandLeftUntrusted), [The newest version, published once](scenarios.md#NewestPublishedOnce), [A version npm refuses](scenarios.md#PublishRefusedSaid), [A project npm does not name](scenarios.md#UnnamedProjectLeft)
 - Deploys: [On npm](sdlc.md#OnNpm)
 
-## Message catalog
+<a id="TrustAllOnNpm"></a>
+
+### Every project's workflow, trusted again
+
+`TrustAllOnNpm` · `src/publication.ts:270` · status: **held**
+
+trame npm-trust-all, at the repository's root: npm-trust run in each project of the repository npm names, one after the other, the language last; it stops at the first that fails. What a person types when npm refused a workflow (since 0.5.0).
+
+Triggered by `command npm-trust-all`
+
+1 branch:
+
+- Answer: 1
+
+- Owner: trame
+- Parameters: `repository` ← [The repository's projects on npm](#ProjectsOnNpm) · `programs` ← [Programs run](../.trame/std/docs/tooling.md#ProgramRuns) · `line` ← [The line of the trust commands](#TrustLine) · `say` ← [What the trust commands say](#TrustWords) · `exit` ← [Exit status](../.trame/std/docs/system.md#ExitStatus)
+- Body: `./code/trust-all-on-npm.ts` (typescript)
+- Effects: asynchronous, process, read, terminal, write
+- Serves: [Reached from npm](product.md#ReachedFromNpm)
+- Part of: [The library's commands](#NpmPublication)
+- For: [The operators](../.trame/std/docs/access.md#TheOperators)
+- Verified by: [The repository's workflows, trusted again](scenarios.md#RepositoryTrusted)
+- Used by: [The repository's workflows, trusted again](scenarios.md#RepositoryTrusted)
+
+<a id="TrustOnNpm"></a>
+
+### A package's workflow, trusted again
+
+`TrustOnNpm` · `src/publication.ts:252` · status: **held**
+
+trame npm-trust: npm lets a publisher of trust expire unless its workflow publishes within two days of it being attached, and lists it expired as in force. When the newest version the project froze waits for its workflow (npm holds it not) and the workflow's newest run failed, each publisher npm lists for the package is taken off, the workflow the project's graph declares is attached again, then the run's failed jobs run again, which publish it within the two days; nothing waits, nothing is done (since 0.5.0). A person's, logged in to npm, who gives a second factor.
+
+Triggered by `command npm-trust`
+
+11 branches:
+
+- Rule: 5
+- Answer: 6
+
+- Owner: trame
+- Parameters: `project` ← [The project at hand](../.trame/std/docs/engine.md#TheProject) · `sources` ← [The sources of each origin](../.trame/std/docs/tooling.md#OriginSources) · `origins` ← [Where a package comes from](../.trame/std/docs/tooling.md#PackageOrigins) · `names` ← [The names on npm](registry.md#NpmNames) · `frozen` ← [The versions a project froze](#FrozenVersions) · `newest` ← [The newest version frozen](#NewestFrozen) · `cli` ← [npm's command line](registry.md#NpmCli) · `runs` ← [The runs of a repository](../.trame/std/docs/repository.md#Runs) · `say` ← [What the trust commands say](#TrustWords) · `exit` ← [Exit status](../.trame/std/docs/system.md#ExitStatus) · `posix` ← [POSIX signals and errors](../.trame/std/docs/system.md#Posix) · `counts` ← [Counts](../.trame/std/docs/algebra.md#Counts) · `sequences` ← [Sequences](../.trame/std/docs/algebra.md#Sequences) · `texts` ← [Texts](../.trame/std/docs/algebra.md#Texts)
+- Body: `./code/trust-on-npm.ts` (typescript)
+- Effects: asynchronous, network, process, read, write
+- Serves: [Reached from npm](product.md#ReachedFromNpm)
+- Part of: [The library's commands](#NpmPublication)
+- For: [Anyone](../.trame/std/docs/access.md#Anyone)
+- Chosen by: [Published on npm, from a machine](#PublishedFromAMachine), [What libs/npm offers, taken: PublishedFromAMachine](taken.md#PublishedTaken)
+- Verified by: [A project published by hand](scenarios.md#ByHandLeftUntrusted), [The workflow, trusted again once refused](scenarios.md#TrustedAgainOnceRefused), [A workflow npm refuses to attach](scenarios.md#TrustRefusedSaid)
+- Used by: [A project published by hand](scenarios.md#ByHandLeftUntrusted), [The workflow, trusted again once refused](scenarios.md#TrustedAgainOnceRefused), [A workflow npm refuses to attach](scenarios.md#TrustRefusedSaid)
+
+## Message catalogs
 
 <a id="PublicationWords"></a>
 
 ### What the publication says
 
-`PublicationWords` · `src/publication.ts:96`
+`PublicationWords` · `src/publication.ts:137`
 
 <details><summary>The messages, in code</summary>
 
@@ -243,19 +341,13 @@ The scenarios run 8 of the 12 branches they measure each way.
     /** The project does not publish itself on npm. */
     notNamed: (name: string) => `npm-publish: ${name} is not published on npm (the project names it nowhere there)`,
     /** npm holds no version of the package, and the first is a person's to publish. */
-    firstByAPerson: (name: string) => `npm-publish: npm holds no version of ${name} yet: a person publishes its first from a machine, logged in to npm (trame npm-publish-all --first, at the repository's root), which attaches this repository's workflow as its publisher of trust`,
+    firstByAPerson: (name: string) => `npm-publish: npm holds no version of ${name} yet: a person publishes its first from a machine, logged in to npm (trame npm-publish-all --first, at the repository's root); its workflow is attached as its publisher of trust once a version waits for it (trame npm-trust-all)`,
     /** The newest version is on npm already. */
     held: (name: string, version: string) => `npm-publish: ${name} ${version} is on npm already`,
     /** A version published. */
     published: (name: string, version: string, where: string) => `npm-publish: ${name} ${version} published as ${where}`,
-    /** The project's graph declares no workflow that publishes it on npm. */
-    noWorkflow: (name: string) => `npm-publish: ${name} declares no workflow that publishes it on npm: npm trusts no publisher for it, and a person publishes its versions`,
-    /** npm trusts the workflow already. */
-    trustedAlready: (name: string, workflow: string) => `npm-publish: npm trusts ${workflow} to publish ${name} already`,
-    /** The workflow attached as publisher of trust. */
-    trusted: (name: string, workflow: string) => `npm-publish: ${workflow} attached to ${name} as its publisher of trust: it publishes its next versions`,
-    /** npm refused to attach the workflow. */
-    trustRefused: (name: string, workflow: string) => `npm-publish: npm did not attach ${workflow} to ${name} (npm 11.15.0 or later, a second factor and write access to the package are needed): run the command again once it can`,
+    /** npm refused the version (since 0.5.0). */
+    publishRefused: (name: string, version: string) => `npm-publish: npm refused ${name} ${version} (what it said is above): when it says ENEEDAUTH, it no longer trusts this workflow, and a person logged in to npm runs trame npm-trust-all at the repository's root`,
     /** A project of the repository, published. */
     publishing: (name: string) => `npm-publish-all: ${name}`,
     /** The repository's publication stopped at a project. */
@@ -271,15 +363,64 @@ The scenarios run 8 of the 12 branches they measure each way.
 - Written in: [The language of the library's words](words.md#WordsLanguage)
 - Used by: [Every project of the repository, published on npm](#PublishAllOnNpm), [Published on npm](#PublishOnNpm), [The repository, published](scenarios.md#RepositoryPublished)
 
+<a id="TrustWords"></a>
+
+### What the trust commands say
+
+`TrustWords` · `src/publication.ts:168`
+
+(since 0.5.0)
+
+<details><summary>The messages, in code</summary>
+
+```typescript
+() => ({
+    /** No source of the origin npm is chosen where the command runs. */
+    noSource: () => "npm-trust: no source of the origin npm is chosen here: a binding takes libs/npm's NpmRegistry",
+    /** The project does not publish itself on npm. */
+    notNamed: (name: string) => `npm-trust: ${name} is not published on npm (the project names it nowhere there)`,
+    /** The project's graph declares no workflow that publishes it on npm. */
+    noWorkflow: (name: string) => `npm-trust: ${name} declares no workflow that publishes it on npm: a person publishes its versions, and npm trusts no publisher for it`,
+    /** The project froze no version. */
+    noVersion: () => "npm-trust: the project froze no version: nothing waits for its workflow",
+    /** npm holds no version of the package. */
+    firstByAPerson: (name: string) => `npm-trust: npm holds no version of ${name} yet, and attaches a publisher of trust only to a package it holds: a person publishes its first (trame npm-publish-all --first)`,
+    /** The newest version is on npm already. */
+    nothingWaiting: (name: string, version: string) => `npm-trust: npm holds ${name} ${version}, the newest: nothing waits for its workflow, and its publisher of trust is left as it is`,
+    /** The workflow's newest run did not fail. */
+    notFailed: (name: string, workflow: string) => `npm-trust: the newest run of ${workflow} did not fail (it ran well, runs, or never ran), or GitHub's command line could not read it (gh, logged in): nothing is changed for ${name}`,
+    /** npm did not take a publisher off. */
+    revokeRefused: (name: string, id: string) => `npm-trust: npm did not take the publisher ${id} off ${name} (a second factor and write access to the package are needed): run the command again once it can`,
+    /** npm refused to attach the workflow. */
+    trustRefused: (name: string, workflow: string) => `npm-trust: npm did not attach ${workflow} to ${name} (npm 11.15.0 or later, a second factor and write access to the package are needed): run the command again once it can`,
+    /** GitHub did not run the run again. */
+    rerunRefused: (name: string, workflow: string, run: string) => `npm-trust: ${workflow} is attached to ${name}, but GitHub did not run its run ${run} again (GitHub's command line, logged in with the right to run workflows, is needed): run its failed jobs again within two days, or npm lets it expire`,
+    /** The workflow attached again, its run running again. */
+    trustedAgain: (name: string, workflow: string, run: string) => `npm-trust: ${workflow} attached again to ${name} as its publisher of trust, and its run ${run} running again: it publishes the version waiting`,
+    /** A project of the repository, trusted again. */
+    trusting: (name: string) => `npm-trust-all: ${name}`,
+    /** The repository's trust stopped at a project. */
+    stoppedAt: (name: string) => `npm-trust-all: stopped at ${name}, which failed; the projects before it are done`,
+    /** Every project npm names, done. */
+    trustedAll: () => "npm-trust-all: every project npm names whose version waited has its workflow attached again and running, or had nothing waiting",
+  })
+```
+
+</details>
+
+- Owner: trame
+- Written in: [The language of the library's words](words.md#WordsLanguage)
+- Used by: [Every project's workflow, trusted again](#TrustAllOnNpm), [A package's workflow, trusted again](#TrustOnNpm), [The repository's workflows, trusted again](scenarios.md#RepositoryTrusted)
+
 ## Technical choice
 
 <a id="PublishedFromAMachine"></a>
 
 ### Published on npm, from a machine
 
-`PublishedFromAMachine` · `src/publication.ts:178`
+`PublishedFromAMachine` · `src/publication.ts:285`
 
-The command, with npm's source of the packages: a project takes it where its commands run, with npm's command line there (NpmOnTheMachine), Trame's names on npm and a library's releases (since 0.2.0).
+The command, with npm's source of the packages: a project takes it where its commands run, with npm's command line there (NpmOnTheMachine), Trame's names on npm and a library's releases (since 0.2.0); the command that attaches its workflow again, with GitHub's command line for its runs (since 0.5.0).
 
 A composition offered: it names no environment, and holds where a choice takes it.
 
@@ -287,9 +428,11 @@ A composition offered: it names no environment, and holds where a choice takes i
 |---|---|---|
 | the command npm-publish | [Published on npm](#PublishOnNpm) | a command of a library |
 | [The versions a project froze](#FrozenVersions) | [A library's releases](#ReleasesOfALibrary) | a function |
+| the command npm-trust | [A package's workflow, trusted again](#TrustOnNpm) | a command of a library |
 | [The names on npm](registry.md#NpmNames) | [Trame's names](registry.md#NamesOfTrame) | a function |
 | [npm's command line](registry.md#NpmCli) | [npm on the machine](registry.md#NpmOnTheMachine) | an implementation |
 | [The sources of each origin](../.trame/std/docs/tooling.md#OriginSources) | [Packages from npm](registry.md#NpmRegistry) | an implementation |
+| [The runs of a repository](../.trame/std/docs/repository.md#Runs) | [GitHub's command line, for runs](../.trame/std/docs/repository.md#GitHubCliRuns) | an implementation |
 
 Context: Each project publishes its own versions: the command reads the project at hand, and asks npm through the source of its origin, npm itself on a machine.
 
@@ -300,7 +443,7 @@ Consequences: A project takes it where its commands run, beside libs/commands' C
 | The choices written by each project | the same list everywhere, copied, to keep in step with the library by hand |
 
 - Decided by: trame
-- Chooses: [Published on npm](#PublishOnNpm), [Packages from npm](registry.md#NpmRegistry), [npm on the machine](registry.md#NpmOnTheMachine), [Trame's names](registry.md#NamesOfTrame), [A library's releases](#ReleasesOfALibrary)
+- Chooses: [Published on npm](#PublishOnNpm), [A package's workflow, trusted again](#TrustOnNpm), [Packages from npm](registry.md#NpmRegistry), [npm on the machine](registry.md#NpmOnTheMachine), [Trame's names](registry.md#NamesOfTrame), [A library's releases](#ReleasesOfALibrary), [GitHub's command line, for runs](../.trame/std/docs/repository.md#GitHubCliRuns)
 - Follows: [Command](../.trame/std/docs/patterns.md#Command)
 - Serves: [Reached from npm](product.md#ReachedFromNpm)
 - Applies: [Published from a machine, taken whole, under Trame's names](#PublishedUnderTrameNames)

@@ -30,7 +30,7 @@
 | [The branches a scenario keeps](repository.md#BranchesKept) | [Branches kept in memory](repository.md#BranchesInMemory) | — | — | — | — | — |
 | [Pull requests](repository.md#PullRequests) | [Pull requests kept in memory](repository.md#PullRequestsInMemory) | — | — | — | — | — |
 | [The pull requests a scenario keeps](repository.md#PullRequestsKept) | [Pull requests kept in memory](repository.md#PullRequestsInMemory) | — | — | — | — | — |
-| [The runs of a repository](repository.md#Runs) | [Runs kept in memory](repository.md#RunsInMemory) | — | — | — | — | — |
+| [The runs of a repository](repository.md#Runs) | [Runs kept in memory](repository.md#RunsInMemory) | — | — | — | [GitHub's command line, for runs](repository.md#GitHubCliRuns) | — |
 | [The runs a scenario keeps](repository.md#RunsKept) | [Runs kept in memory](repository.md#RunsInMemory) | — | — | — | — | — |
 | [Where a project is on GitHub](repository.md#PlaceOnGitHubSettings) | [Where the scenarios' project is on GitHub](scenarios.md#ScenarioPlaceOnGitHub) | — | — | — | — | — |
 | [The clock](running.md#TheClock) | [A clock stopped](running.md#ClockStopped) | — | — | — | [The machine's clock](running.md#MachineClock) | — |
@@ -407,14 +407,16 @@ Takes [Published on npm, from a machine](../.trame/npm/docs/publication.md#Publi
 |---|---|---|
 | the command npm-publish | [Published on npm](../.trame/npm/docs/publication.md#PublishOnNpm) | a command of a library |
 | [The versions a project froze](../.trame/npm/docs/publication.md#FrozenVersions) | [A library's releases](../.trame/npm/docs/publication.md#ReleasesOfALibrary) | a function |
+| the command npm-trust | [A package's workflow, trusted again](../.trame/npm/docs/publication.md#TrustOnNpm) | a command of a library |
 | [The names on npm](../.trame/npm/docs/registry.md#NpmNames) | [Trame's names](../.trame/npm/docs/registry.md#NamesOfTrame) | a function |
 | [npm's command line](../.trame/npm/docs/registry.md#NpmCli) | [npm on the machine](../.trame/npm/docs/registry.md#NpmOnTheMachine) | an implementation |
 | [The sources of each origin](tooling.md#OriginSources) | [Packages from npm](../.trame/npm/docs/registry.md#NpmRegistry) | an implementation |
+| [The runs of a repository](repository.md#Runs) | [GitHub's command line, for runs](repository.md#GitHubCliRuns) | an implementation |
 
 Context: Each project publishes its own versions: the command reads the project at hand, and asks npm through the source of its origin, npm itself on a machine.
 
 - Decided by: trame
-- Chooses: [Published on npm](../.trame/npm/docs/publication.md#PublishOnNpm), [Packages from npm](../.trame/npm/docs/registry.md#NpmRegistry), [npm on the machine](../.trame/npm/docs/registry.md#NpmOnTheMachine), [Trame's names](../.trame/npm/docs/registry.md#NamesOfTrame), [A library's releases](../.trame/npm/docs/publication.md#ReleasesOfALibrary)
+- Chooses: [Published on npm](../.trame/npm/docs/publication.md#PublishOnNpm), [A package's workflow, trusted again](../.trame/npm/docs/publication.md#TrustOnNpm), [Packages from npm](../.trame/npm/docs/registry.md#NpmRegistry), [npm on the machine](../.trame/npm/docs/registry.md#NpmOnTheMachine), [Trame's names](../.trame/npm/docs/registry.md#NamesOfTrame), [A library's releases](../.trame/npm/docs/publication.md#ReleasesOfALibrary), [GitHub's command line, for runs](repository.md#GitHubCliRuns)
 - Takes: [Published on npm, from a machine](../.trame/npm/docs/publication.md#PublishedFromAMachine)
 - In: [Local](taken.md#Local)
 - Applies: [Taken from the libraries](taken.md#TakenFromTheLibraries)

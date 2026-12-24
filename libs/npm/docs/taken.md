@@ -208,14 +208,16 @@ Takes [Published on npm, from a machine](publication.md#PublishedFromAMachine), 
 |---|---|---|
 | the command npm-publish | [Published on npm](publication.md#PublishOnNpm) | a command of a library |
 | [The versions a project froze](publication.md#FrozenVersions) | [A library's releases](publication.md#ReleasesOfALibrary) | a function |
+| the command npm-trust | [A package's workflow, trusted again](publication.md#TrustOnNpm) | a command of a library |
 | [The names on npm](registry.md#NpmNames) | [Trame's names](registry.md#NamesOfTrame) | a function |
 | [npm's command line](registry.md#NpmCli) | [npm on the machine](registry.md#NpmOnTheMachine) | an implementation |
 | [The sources of each origin](../.trame/std/docs/tooling.md#OriginSources) | [Packages from npm](registry.md#NpmRegistry) | an implementation |
+| [The runs of a repository](../.trame/std/docs/repository.md#Runs) | [GitHub's command line, for runs](../.trame/std/docs/repository.md#GitHubCliRuns) | an implementation |
 
 Context: Each project publishes its own versions: the command reads the project at hand, and asks npm through the source of its origin, npm itself on a machine.
 
 - Decided by: trame
-- Chooses: [Published on npm](publication.md#PublishOnNpm), [Packages from npm](registry.md#NpmRegistry), [npm on the machine](registry.md#NpmOnTheMachine), [Trame's names](registry.md#NamesOfTrame), [A library's releases](publication.md#ReleasesOfALibrary)
+- Chooses: [Published on npm](publication.md#PublishOnNpm), [A package's workflow, trusted again](publication.md#TrustOnNpm), [Packages from npm](registry.md#NpmRegistry), [npm on the machine](registry.md#NpmOnTheMachine), [Trame's names](registry.md#NamesOfTrame), [A library's releases](publication.md#ReleasesOfALibrary), [GitHub's command line, for runs](../.trame/std/docs/repository.md#GitHubCliRuns)
 - Takes: [Published on npm, from a machine](publication.md#PublishedFromAMachine)
 - In: [Local](#Local)
 - Applies: [Taken from the libraries](#TakenFromTheLibraries)

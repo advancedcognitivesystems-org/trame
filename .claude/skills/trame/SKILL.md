@@ -329,7 +329,8 @@ library's new nodes reach a project that pins a version only after `trame releas
 first, an artefact `version: true` that holds all its code but the modules it `leaves`, its making, since g171, and
 freezes nothing while it does not hold; libs/npm's `trame npm-publish` then publishes it on npm, from GitHub Actions at
 each push on main, once a person brought the repository there with `trame npm-publish-all --first` at its root (each
-package's first version, and its workflow attached as its publisher of trust); Trame publishes its newest
+package's first version) and attached each workflow as its publisher of trust with `trame npm-trust-all` once a version
+waits for it (npm lets one attached earlier expire: libs/npm 0.5.0); Trame publishes its newest
 generation the same way, `@acsai/trame`, its program, the sources it reaches and the language, with `npx trame` as its
 command, since g172) and the new
 version in the project's `trame.json`, then `trame manifest`.

@@ -2,7 +2,7 @@
 
 *What answers each port in each environment on 24 December 2026: a technical choice says what it chooses, where, the patterns it follows, why, and what it rejected. The code that uses a port never names what answers it.*
 
-> **11 technical choices for 37 ports, in 3 environments**
+> **11 technical choices for 39 ports, in 3 environments**
 
 | Port | Test | Local | Browser |
 |---|---|---|---|
@@ -32,6 +32,8 @@
 | [Reading a language](../.trame/std/docs/engine.md#LanguageReading) | — | [Read by the engine](../.trame/std/docs/engine.md#ReadByTheEngine) | — |
 | [Loading of a page](../.trame/std/docs/platform.md#PageLoading) | — | — | [The browser loads the page](../.trame/std/docs/platform.md#BrowserLoading) |
 | [How a pull request is merged](../.trame/std/docs/repository.md#Merging) | — | [Merged once it holds, unless people decided](../.trame/std/docs/repository.md#MergedUnlessDecided) | — |
+| [The runs of a repository](../.trame/std/docs/repository.md#Runs) | [Runs kept in memory](../.trame/std/docs/repository.md#RunsInMemory) | [GitHub's command line, for runs](../.trame/std/docs/repository.md#GitHubCliRuns) | — |
+| [The runs a scenario keeps](../.trame/std/docs/repository.md#RunsKept) | [Runs kept in memory](../.trame/std/docs/repository.md#RunsInMemory) | — | — |
 | [The clock](../.trame/std/docs/running.md#TheClock) | — | [The machine's clock](../.trame/std/docs/running.md#MachineClock) | — |
 | [Timers](../.trame/std/docs/running.md#Waiting) | — | [The machine's timers](../.trame/std/docs/running.md#MachineTimers) | — |
 | [Serving HTTP](../.trame/std/docs/running.md#HttpServing) | — | [A server of Node.js](../.trame/std/docs/running.md#NodeHttpServing) | — |
@@ -57,9 +59,9 @@
 
 ### Published on npm, from a machine
 
-`PublishedFromAMachine` · `src/publication.ts:178`
+`PublishedFromAMachine` · `src/publication.ts:285`
 
-The command, with npm's source of the packages: a project takes it where its commands run, with npm's command line there (NpmOnTheMachine), Trame's names on npm and a library's releases (since 0.2.0).
+The command, with npm's source of the packages: a project takes it where its commands run, with npm's command line there (NpmOnTheMachine), Trame's names on npm and a library's releases (since 0.2.0); the command that attaches its workflow again, with GitHub's command line for its runs (since 0.5.0).
 
 A composition offered: it names no environment, and holds where a choice takes it.
 
@@ -67,9 +69,11 @@ A composition offered: it names no environment, and holds where a choice takes i
 |---|---|---|
 | the command npm-publish | [Published on npm](publication.md#PublishOnNpm) | a command of a library |
 | [The versions a project froze](publication.md#FrozenVersions) | [A library's releases](publication.md#ReleasesOfALibrary) | a function |
+| the command npm-trust | [A package's workflow, trusted again](publication.md#TrustOnNpm) | a command of a library |
 | [The names on npm](registry.md#NpmNames) | [Trame's names](registry.md#NamesOfTrame) | a function |
 | [npm's command line](registry.md#NpmCli) | [npm on the machine](registry.md#NpmOnTheMachine) | an implementation |
 | [The sources of each origin](../.trame/std/docs/tooling.md#OriginSources) | [Packages from npm](registry.md#NpmRegistry) | an implementation |
+| [The runs of a repository](../.trame/std/docs/repository.md#Runs) | [GitHub's command line, for runs](../.trame/std/docs/repository.md#GitHubCliRuns) | an implementation |
 
 Context: Each project publishes its own versions: the command reads the project at hand, and asks npm through the source of its origin, npm itself on a machine.
 
@@ -80,7 +84,7 @@ Consequences: A project takes it where its commands run, beside libs/commands' C
 | The choices written by each project | the same list everywhere, copied, to keep in step with the library by hand |
 
 - Decided by: trame
-- Chooses: [Published on npm](publication.md#PublishOnNpm), [Packages from npm](registry.md#NpmRegistry), [npm on the machine](registry.md#NpmOnTheMachine), [Trame's names](registry.md#NamesOfTrame), [A library's releases](publication.md#ReleasesOfALibrary)
+- Chooses: [Published on npm](publication.md#PublishOnNpm), [A package's workflow, trusted again](publication.md#TrustOnNpm), [Packages from npm](registry.md#NpmRegistry), [npm on the machine](registry.md#NpmOnTheMachine), [Trame's names](registry.md#NamesOfTrame), [A library's releases](publication.md#ReleasesOfALibrary), [GitHub's command line, for runs](../.trame/std/docs/repository.md#GitHubCliRuns)
 - Follows: [Command](../.trame/std/docs/patterns.md#Command)
 - Serves: [Reached from npm](product.md#ReachedFromNpm)
 - Applies: [Published from a machine, taken whole, under Trame's names](publication.md#PublishedUnderTrameNames)
@@ -92,7 +96,7 @@ Consequences: A project takes it where its commands run, beside libs/commands' C
 
 ### npm, in memory
 
-`NpmOfTheScenarios` · `src/scenarios.ts:143` · status: **unknown**
+`NpmOfTheScenarios` · `src/scenarios.ts:170` · status: **unknown**
 
 npm answers only on the network, with an identity: the scenarios say what it holds and read what was published.
 
@@ -117,7 +121,7 @@ Context: npm answers only on the network, with a person's or a workflow's identi
 
 ### npm's source, the one origin of the scenarios
 
-`NpmSourceOfTheScenarios` · `src/scenarios.ts:151` · status: **held**
+`NpmSourceOfTheScenarios` · `src/scenarios.ts:178` · status: **held**
 
 In [Test](scenarios.md#Test):
 
@@ -138,7 +142,7 @@ Context: The scenarios play the source the library offers; the path and the regi
 
 ### The command, on a real graph
 
-`CompiledByTheEngine` · `src/scenarios.ts:161` · status: **held**
+`CompiledByTheEngine` · `src/scenarios.ts:188` · status: **held**
 
 The command reads the project the engine compiled: a graph a scenario wrote by hand would check it against what its author thought the engine gives.
 
@@ -161,7 +165,7 @@ Context: The command reads the project the engine compiled: a graph a scenario w
 
 ### Played on the small project
 
-`PlayedOnTheReleasedProject` · `src/scenarios.ts:169` · status: **unknown**
+`PlayedOnTheReleasedProject` · `src/scenarios.ts:196` · status: **unknown**
 
 In [Test](scenarios.md#Test):
 
@@ -182,22 +186,23 @@ Context: The library's own project is the one being compiled when its scenarios 
 
 ### The repository's projects, run in memory
 
-`RepositoryInMemory` · `src/scenarios.ts:231` · status: **held**
+`RepositoryInMemory` · `src/scenarios.ts:259` · status: **held**
 
-Each project's command runs as a program the scenario keeps, in a repository whose files are in memory.
+Each project's command runs as a program the scenario keeps, in a repository whose files are in memory; the runs of its workflows are kept in memory too (since 0.5.0).
 
 In [Test](scenarios.md#Test):
 
 | Port | Answered by | Which is |
 |---|---|---|
 | [How a version is carried](../.trame/std/docs/commands.md#PropagationSettings) | [The scenarios' repository](scenarios.md#RepositoryOfTheScenarios) | a function |
+| [The runs of a repository](../.trame/std/docs/repository.md#Runs), [The runs a scenario keeps](../.trame/std/docs/repository.md#RunsKept) | [Runs kept in memory](../.trame/std/docs/repository.md#RunsInMemory) | a function |
 | [Project files](../.trame/std/docs/tooling.md#Files), [Files written](../.trame/std/docs/tooling.md#FilesKept) | [Files kept in memory](../.trame/std/docs/tooling.md#FilesInMemory) | a function |
 | [Programs run](../.trame/std/docs/tooling.md#ProgramRuns), [The programs a scenario keeps: the file it says a program writes is written when that program runs.](../.trame/std/docs/tooling.md#ProgramRunsKept) | [Programs run in memory](../.trame/std/docs/tooling.md#ProgramRunsInMemory) | a function |
 
-Context: A program the command runs would publish for real; the repository is the scenarios' own.
+Context: A program the command runs would publish for real, and a run asked again would run on GitHub; the repository is the scenarios' own.
 
 - Decided by: trame
-- Chooses: [Programs run in memory](../.trame/std/docs/tooling.md#ProgramRunsInMemory), [Files kept in memory](../.trame/std/docs/tooling.md#FilesInMemory), [The scenarios' repository](scenarios.md#RepositoryOfTheScenarios)
+- Chooses: [Programs run in memory](../.trame/std/docs/tooling.md#ProgramRunsInMemory), [Files kept in memory](../.trame/std/docs/tooling.md#FilesInMemory), [The scenarios' repository](scenarios.md#RepositoryOfTheScenarios), [Runs kept in memory](../.trame/std/docs/repository.md#RunsInMemory)
 - In: [Test](scenarios.md#Test)
 - Follows: [Strategy](../.trame/std/docs/patterns.md#Strategy)
 - Serves: [Reached from npm](product.md#ReachedFromNpm)
@@ -327,14 +332,16 @@ Takes [Published on npm, from a machine](publication.md#PublishedFromAMachine), 
 |---|---|---|
 | the command npm-publish | [Published on npm](publication.md#PublishOnNpm) | a command of a library |
 | [The versions a project froze](publication.md#FrozenVersions) | [A library's releases](publication.md#ReleasesOfALibrary) | a function |
+| the command npm-trust | [A package's workflow, trusted again](publication.md#TrustOnNpm) | a command of a library |
 | [The names on npm](registry.md#NpmNames) | [Trame's names](registry.md#NamesOfTrame) | a function |
 | [npm's command line](registry.md#NpmCli) | [npm on the machine](registry.md#NpmOnTheMachine) | an implementation |
 | [The sources of each origin](../.trame/std/docs/tooling.md#OriginSources) | [Packages from npm](registry.md#NpmRegistry) | an implementation |
+| [The runs of a repository](../.trame/std/docs/repository.md#Runs) | [GitHub's command line, for runs](../.trame/std/docs/repository.md#GitHubCliRuns) | an implementation |
 
 Context: Each project publishes its own versions: the command reads the project at hand, and asks npm through the source of its origin, npm itself on a machine.
 
 - Decided by: trame
-- Chooses: [Published on npm](publication.md#PublishOnNpm), [Packages from npm](registry.md#NpmRegistry), [npm on the machine](registry.md#NpmOnTheMachine), [Trame's names](registry.md#NamesOfTrame), [A library's releases](publication.md#ReleasesOfALibrary)
+- Chooses: [Published on npm](publication.md#PublishOnNpm), [A package's workflow, trusted again](publication.md#TrustOnNpm), [Packages from npm](registry.md#NpmRegistry), [npm on the machine](registry.md#NpmOnTheMachine), [Trame's names](registry.md#NamesOfTrame), [A library's releases](publication.md#ReleasesOfALibrary), [GitHub's command line, for runs](../.trame/std/docs/repository.md#GitHubCliRuns)
 - Takes: [Published on npm, from a machine](publication.md#PublishedFromAMachine)
 - In: [Local](taken.md#Local)
 - Applies: [Taken from the libraries](taken.md#TakenFromTheLibraries)

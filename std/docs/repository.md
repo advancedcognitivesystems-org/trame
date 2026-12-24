@@ -70,7 +70,7 @@ Source: GitHub CLI manual: gh pr merge (--auto, --merge, --squash, --rebase, --r
 
 ### GitHub's history of a path
 
-`GitHubCommitsOfAPath` · `src/repository.ts:1001` · published
+`GitHubCommitsOfAPath` · `src/repository.ts:1058` · published
 
 GitHub's site shows the commits of a branch that changed a path (the history of a file or a directory), each a link to the repository as that commit left it.
 
@@ -229,11 +229,39 @@ Source: GitHub REST API: Repositories (Get, Update a repository), Rules (Get rul
 - Serves: [A published value is cited, not copied](product.md#CitedNotCopied)
 - Used by: [The automatic merge, by GitHub's command line](#AutoMergeByGitHubCli), [The automatic merge, in a session of Claude Code](#AutoMergeInAClaudeSession), [GitHub's pull requests, by its command line](#GitHubCliPullRequests), [GitHub's command line](#GitHubCliRepository), [Pull requests kept in memory](#PullRequestsInMemory)
 
+<a id="GitHubRunsAgain"></a>
+
+### GitHub's runs, listed and run again
+
+`GitHubRunsAgain` · `src/repository.ts:945` · published
+
+The commands that list a workflow's runs, newest first, with the fields asked as JSON, and run the jobs of a run that failed again (std 0.54.0).
+
+Source: GitHub CLI manual: gh run list (--workflow, --limit, --json, its fields databaseId and conclusion); gh run rerun (--failed) · `https://cli.github.com/manual/gh_run_rerun`
+
+| Constant | Value | Meaning |
+|---|---|---|
+| `list` | `list` | Lists a repository's runs, newest first |
+| `workflow` | `--workflow` | The runs of one workflow, named by its file |
+| `limit` | `--limit` | How many runs are listed |
+| `newest` | `1` | The newest run alone |
+| `json` | `--json` | The fields of each run, written as JSON |
+| `separator` | `,` | Separates the fields asked |
+| `id` | `databaseId` | The field that holds a run's number |
+| `conclusion` | `conclusion` | The field that says how a run ended, empty while it runs |
+| `failure` | `failure` | The conclusion of a run that failed |
+| `rerun` | `rerun` | Runs a run again |
+| `failed` | `--failed` | Only the jobs that failed |
+
+- Maintained by: trame
+- Serves: [A published value is cited, not copied](product.md#CitedNotCopied)
+- Used by: [GitHub's command line, for runs](#GitHubCliRuns)
+
 <a id="GitHubRunsCli"></a>
 
 ### GitHub's runs and attestations
 
-`GitHubRunsCli` · `src/repository.ts:904` · published
+`GitHubRunsCli` · `src/repository.ts:921` · published
 
 The commands that download the artefacts of a run, each into a directory named after it, and verify a file's attestation for a repository (Sigstore, GitHub's artifact attestations).
 
@@ -353,7 +381,7 @@ On GitHub, a workflow keeps the evidence of a shipment in an artefact named afte
 
 Decides 1 branch of the code:
 
-- [GitHub's command line, for runs](#GitHubCliRuns), `src/code/tooling/github-cli-runs.ts:31`, Rule, `!(await ends([gh.run, gh.download, run, gh.repo, repository, gh.pattern, pattern, gh.dir, dir]))`
+- [GitHub's command line, for runs](#GitHubCliRuns), `src/code/tooling/github-cli-runs.ts:35`, Rule, `!(await ends([gh.run, gh.download, run, gh.repo, repository, gh.pattern, pattern, gh.dir, dir]))`
 
 - Decided by: trame
 - Rejected: The shipment's name alone, it names the artefact that holds what the shipment ships; A name each project decides, bring-back would have to be told, for each project, what its writer already knows
@@ -366,7 +394,7 @@ Decides 1 branch of the code:
 
 ### A page carries its day; its history is where the repository keeps it
 
-`HistoryWhereTheRepositoryKeepsIt` · `src/repository.ts:1032` · status: **held** · published
+`HistoryWhereTheRepositoryKeepsIt` · `src/repository.ts:1089` · status: **held** · published
 
 An exported page carries the day it was exported; its earlier days and versions are read where the project's repository keeps them, which the page links to (std 0.46.0).
 
@@ -429,7 +457,7 @@ Consequences: A project decides its settings (RepositorySettings) and applies th
 
 ### What a run kept comes back by a pull request
 
-`RunsBroughtBack` · `src/repository.ts:967` · status: **held** · published
+`RunsBroughtBack` · `src/repository.ts:1024` · status: **held** · published
 
 The evidence a stage records on GitHub is kept there by its workflow and attested by GitHub; a command brings it back into the project, refused while a file is not attested for the repository, and the project's evidence reaches main by a pull request, as any change (D2).
 
@@ -594,7 +622,7 @@ Decides 1 branch of the code:
 
 ### Where a project is on GitHub
 
-`PlaceOnGitHubSettings` · `src/repository.ts:994`
+`PlaceOnGitHubSettings` · `src/repository.ts:1051`
 
 What a project decides when its history is read on GitHub: its repository, the branch its versions merge into, the directory of its documents in the repository.
 
@@ -765,13 +793,15 @@ What a scenario sets of a repository kept in memory, and the settings applied to
 
 ### The runs of a repository
 
-`Runs` · `src/repository.ts:897`
+`Runs` · `src/repository.ts:911`
 
-What a run of a workflow kept, and whether GitHub attests that each file was made by the repository's workflows.
+What a run of a workflow kept, and whether GitHub attests that each file was made by the repository's workflows; a workflow's newest run, and the jobs of a run that failed run again (std 0.54.0).
 
 | Method | What it may do |
 |---|---|
 | `kept` | process, network, read, write, asynchronous |
+| `last` | process, network, asynchronous |
+| `rerun` | process, network, asynchronous |
 
 | Environment | Answered by | Chosen by |
 |---|---|---|
@@ -780,22 +810,24 @@ What a run of a workflow kept, and whether GitHub attests that each file was mad
 | [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
 | [Strict](../.trame/judgment/docs/scenarios.md#Strict) | none | — |
 | [Test](../.trame/judgment/docs/scenarios.md#Test) | none | — |
-| [Test](../.trame/npm/docs/scenarios.md#Test) | none | — |
+| [Test](../.trame/npm/docs/scenarios.md#Test) | [Runs kept in memory](#RunsInMemory) | [The repository's projects, run in memory](../.trame/npm/docs/scenarios.md#RepositoryInMemory) |
 | [Merged by a person](scenarios.md#MergingByAPerson) | none | — |
 | [Test](scenarios.md#Test) | [Runs kept in memory](#RunsInMemory) | [In memory](scenarios.md#InMemory) |
 | [Merged when it holds](scenarios.md#WhenItHolds) | none | — |
 | [Without formats](scenarios.md#WithoutFormats) | none | — |
 | [Browser](taken.md#Browser) | none | — |
-| [Local](taken.md#Local) | none | — |
+| [Local](taken.md#Local) | [GitHub's command line, for runs](#GitHubCliRuns) | [What libs/npm offers, taken: PublishedFromAMachine](taken.md#PublishedTaken) |
 
-Decides 2 branches of the code:
+Decides 4 branches of the code:
 
 - [Bring a run back](commands.md#BringBack), `src/code/commands/bring-back.ts:14`, Rule, `kept === undefined`
 - [Bring a run back](commands.md#BringBack), `src/code/commands/bring-back.ts:15`, Rule, `counts.isEmpty(kept)`
+- [A package's workflow, trusted again](../.trame/npm/docs/publication.md#TrustOnNpm), `.trame/npm/src/code/trust-on-npm.ts:35`, Rule, `last?.failed !== true`
+- [A package's workflow, trusted again](../.trame/npm/docs/publication.md#TrustOnNpm), `.trame/npm/src/code/trust-on-npm.ts:40`, Rule, `(await runs.rerun(repository, last.run))`
 
 - Owner: trame
 - Effects: asynchronous, network, process, read, write
-- Used by: [Bring a run back](commands.md#BringBack)
+- Used by: [Bring a run back](commands.md#BringBack), [A package's workflow, trusted again](../.trame/npm/docs/publication.md#TrustOnNpm)
 - Implemented by: [GitHub's command line, for runs](#GitHubCliRuns), [Runs kept in memory](#RunsInMemory)
 - Applies: [What a run kept comes back by a pull request](#RunsBroughtBack)
 
@@ -803,7 +835,7 @@ Decides 2 branches of the code:
 
 ### The runs a scenario keeps
 
-`RunsKept` · `src/repository.ts:944`
+`RunsKept` · `src/repository.ts:991`
 
 What a scenario sets of a run kept in memory.
 
@@ -814,7 +846,7 @@ What a scenario sets of a run kept in memory.
 | [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
 | [Strict](../.trame/judgment/docs/scenarios.md#Strict) | none | — |
 | [Test](../.trame/judgment/docs/scenarios.md#Test) | none | — |
-| [Test](../.trame/npm/docs/scenarios.md#Test) | none | — |
+| [Test](../.trame/npm/docs/scenarios.md#Test) | [Runs kept in memory](#RunsInMemory) | [The repository's projects, run in memory](../.trame/npm/docs/scenarios.md#RepositoryInMemory) |
 | [Merged by a person](scenarios.md#MergingByAPerson) | none | — |
 | [Test](scenarios.md#Test) | [Runs kept in memory](#RunsInMemory) | [In memory](scenarios.md#InMemory) |
 | [Merged when it holds](scenarios.md#WhenItHolds) | none | — |
@@ -823,9 +855,9 @@ What a scenario sets of a run kept in memory.
 | [Local](taken.md#Local) | none | — |
 
 - Owner: trame
+- Used by: [The workflow, trusted again once refused](../.trame/npm/docs/scenarios.md#TrustedAgainOnceRefused), [A workflow npm refuses to attach](../.trame/npm/docs/scenarios.md#TrustRefusedSaid), [A run brought back only when GitHub attests it](scenarios.md#RunsBroughtBackWhenAttested)
 - Applies: [What a run kept comes back by a pull request](#RunsBroughtBack)
 - Implemented by: [Runs kept in memory](#RunsInMemory)
-- Used by: [A run brought back only when GitHub attests it](scenarios.md#RunsBroughtBackWhenAttested)
 
 ## Functions
 
@@ -876,7 +908,7 @@ The scenarios run 4 of the 4 branches they measure each way.
 
 ### A project's history on GitHub
 
-`HistoryOnGitHub` · `src/repository.ts:1019` · status: **held**
+`HistoryOnGitHub` · `src/repository.ts:1076` · status: **held**
 
 The place an exported page links to for its earlier days and versions: the commits of the project's branch that changed its documents, on GitHub's site.
 
@@ -1008,17 +1040,17 @@ The scenarios run 5 of the 5 branches they measure each way.
 
 ### Runs kept in memory
 
-`RunsInMemory` · `src/repository.ts:950` · status: **held**
+`RunsInMemory` · `src/repository.ts:998` · status: **held**
 
-In a scenario, a run kept what the scenario says it kept; a run never kept cannot be read.
+In a scenario, a run kept what the scenario says it kept; a run never kept cannot be read. A workflow's newest run is the one the scenario says it ran, none before; a run asked again is run again, and read back (std 0.54.0).
 
 - Owner: trame
 - Body: inline, in the declaration
 - Serves: [Ports of the platform, realized once](product.md#RealizedOnce)
 - Implements: [The runs of a repository](#Runs), [The runs a scenario keeps](#RunsKept)
+- Chosen by: [The repository's projects, run in memory](../.trame/npm/docs/scenarios.md#RepositoryInMemory), [In memory](scenarios.md#InMemory)
+- Verified by: [The workflow, trusted again once refused](../.trame/npm/docs/scenarios.md#TrustedAgainOnceRefused), [A run brought back only when GitHub attests it](scenarios.md#RunsBroughtBackWhenAttested)
 - Applies: [What a run kept comes back by a pull request](#RunsBroughtBack)
-- Chosen by: [In memory](scenarios.md#InMemory)
-- Verified by: [A run brought back only when GitHub attests it](scenarios.md#RunsBroughtBackWhenAttested)
 
 ## Implementations
 
@@ -1111,17 +1143,19 @@ Applies the settings by gh api, with the token of whoever runs it: the merge met
 
 ### GitHub's command line, for runs
 
-`GitHubCliRuns` · `src/repository.ts:929`
+`GitHubCliRuns` · `src/repository.ts:972`
 
-Downloads the artefacts of a run that keep evidence (any name, then the joint and the word) into a directory of its own, verifies each distinct content once (std 0.41.0),, in the machine's temporary directory, reads each file, verifies each file's attestation for the repository, then removes the directory.
+Downloads the artefacts of a run that keep evidence (any name, then the joint and the word) into a directory of its own, verifies each distinct content once (std 0.41.0),, in the machine's temporary directory, reads each file, verifies each file's attestation for the repository, then removes the directory. A workflow's newest run is the first gh run list gives of it, and a run's failed jobs are run again by gh run rerun --failed (std 0.54.0).
 
-3 branches:
+6 branches:
 
 - Rule: 1
+- Data: 3
 - Own workings: 2
 
 - Owner: trame
-- Parameters: `gh` ← [GitHub's runs and attestations](#GitHubRunsCli) · `named` ← [The artefact that keeps a shipment's evidence](#EvidenceArtefacts) · `sha` ← [SHA-256](algorithms.md#Sha256) · `cli` ← [Node.js command line and child processes](system.md#NodeCli) · `events` ← [Node.js events](system.md#NodeEvents) · `exit` ← [Exit status](system.md#ExitStatus) · `encodings` ← [Node.js character encodings](system.md#NodeEncodings) · `texts` ← [Texts](algebra.md#Texts)
+- Parameters: `gh` ← [GitHub's runs and attestations](#GitHubRunsCli) · `again` ← [GitHub's runs, listed and run again](#GitHubRunsAgain) · `named` ← [The artefact that keeps a shipment's evidence](#EvidenceArtefacts) · `sha` ← [SHA-256](algorithms.md#Sha256) · `cli` ← [Node.js command line and child processes](system.md#NodeCli) · `events` ← [Node.js events](system.md#NodeEvents) · `exit` ← [Exit status](system.md#ExitStatus) · `encodings` ← [Node.js character encodings](system.md#NodeEncodings) · `texts` ← [Texts](algebra.md#Texts)
 - Body: `./code/tooling/github-cli-runs.ts` (typescript)
 - Implements: [The runs of a repository](#Runs)
+- Chosen by: [Published on npm, from a machine](../.trame/npm/docs/publication.md#PublishedFromAMachine), [What libs/npm offers, taken: PublishedFromAMachine](taken.md#PublishedTaken)
 - Applies: [What a run kept comes back by a pull request](#RunsBroughtBack)

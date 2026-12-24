@@ -27,14 +27,14 @@ import { Adapter, Strategy, Command, Plugin } from "#std/patterns"
 import { SystemSupported, NodeRecentEnough, GitInstalled, WhatTheMachineRuns, type MachineRequired } from "#machine/machine"
 import { OpenPullRequest, MergePullRequest, Propagate, PullRequestSettings, PropagationSettings, MakeSite, SiteSettings } from "#std/commands"
 import { ProjectInTheEngine, TheProject } from "#std/engine"
-import { PublishOnNpm, PublishAllOnNpm, FrozenVersions } from "#npm/publication"
+import { PublishOnNpm, PublishAllOnNpm, TrustOnNpm, TrustAllOnNpm, FrozenVersions } from "#npm/publication"
 import { implementation } from "../kinds/implementation"
 import { ReleaseRecords } from "./generations"
 import { Plan as PlanWrittenOnce, Export as ExportWrittenOnce, Coverage as CoverageWrittenOnce } from "#commands/commands"
 import { CommandsOnAMachine } from "#commands/compositions"
 import { KeysOfTheActors, SigningKeysOnGitHub } from "#signatures/published"
 import { GitCliBranches, GitHubCliPullRequests, AutoMergeByGitHubCli, AutoMergeInAClaudeSession, MergedUnlessDecided } from "#std/repository"
-import { HistoryOnGitHub, PlaceOnGitHubSettings, HistoryWhereTheRepositoryKeepsIt } from "#std/repository"
+import { HistoryOnGitHub, PlaceOnGitHubSettings, HistoryWhereTheRepositoryKeepsIt, GitHubCliRuns } from "#std/repository"
 import { EarlierVersions } from "#std/tooling"
 import { Layout, TrameCommands, TrameEnvironment, ProjectStart, LanguageNames } from "./conventions"
 import { TypeScript } from "#std/languages"
@@ -941,12 +941,14 @@ export const GenerationsOfTheLanguage = implementation({
 /**
  * Trame's generations published from a machine
  * libs/npm's commands, where Trame's commands run: npm-publish, publishing the newest generation, and npm-publish-all,
- * every project of the repository npm names (libs/npm 0.3.0); npm's source, its command line and Trame's names there are
- * the engine's own choices (ProjectsFromNpm), the repository's projects its propagation's (OurPropagation).
+ * every project of the repository npm names (libs/npm 0.3.0); npm-trust and npm-trust-all, which attach again a workflow
+ * npm no longer trusts and run its run again, with GitHub's command line for the runs (libs/npm 0.5.0); npm's source,
+ * its command line and Trame's names there are the engine's own choices (ProjectsFromNpm), the repository's projects its
+ * propagation's (OurPropagation).
  */
 export const GenerationsPublished = binding({
   owner: "trame",
-  chooses: [PublishOnNpm, PublishAllOnNpm, GenerationsOfTheLanguage],
+  chooses: [PublishOnNpm, PublishAllOnNpm, TrustOnNpm, TrustAllOnNpm, GenerationsOfTheLanguage, GitHubCliRuns],
   environments: [Local],
   follows: [Command],
   serves: [ExecutableSpecification],

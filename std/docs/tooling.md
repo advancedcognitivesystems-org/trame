@@ -66,7 +66,7 @@ The origins a reference to a package names: by its path (a directory on the mach
 
 - Owner: trame
 - Serves: [Ports of the platform, realized once](product.md#RealizedOnce)
-- Used by: [Published on npm](../.trame/npm/docs/publication.md#PublishOnNpm), [Packages from npm](../.trame/npm/docs/registry.md#NpmRegistry), [npm's source answers for the names](../.trame/npm/docs/scenarios.md#SourceAnswersForTheNames)
+- Used by: [Published on npm](../.trame/npm/docs/publication.md#PublishOnNpm), [A package's workflow, trusted again](../.trame/npm/docs/publication.md#TrustOnNpm), [Packages from npm](../.trame/npm/docs/registry.md#NpmRegistry), [npm's source answers for the names](../.trame/npm/docs/scenarios.md#SourceAnswersForTheNames)
 
 ## Decisions
 
@@ -421,7 +421,7 @@ An extension point: every realization chosen in an environment answers it, in th
 - Owner: trame
 - Extension point: true
 - Effects: process, read, write
-- Used by: [Published on npm](../.trame/npm/docs/publication.md#PublishOnNpm), [npm's source answers for the names](../.trame/npm/docs/scenarios.md#SourceAnswersForTheNames)
+- Used by: [Published on npm](../.trame/npm/docs/publication.md#PublishOnNpm), [A package's workflow, trusted again](../.trame/npm/docs/publication.md#TrustOnNpm), [npm's source answers for the names](../.trame/npm/docs/scenarios.md#SourceAnswersForTheNames)
 - Implemented by: [Packages from npm](../.trame/npm/docs/registry.md#NpmRegistry)
 
 <a id="PackageSources"></a>
@@ -514,7 +514,7 @@ The programs a command of the library runs for a project, one after the other: t
 | [Browser](taken.md#Browser) | none | — |
 | [Local](taken.md#Local) | none | — |
 
-Decides 7 branches of the code:
+Decides 6 branches of the code:
 
 - [Make the repository's site](commands.md#MakeSite), `src/code/commands/make-site.ts:25`, Rule, `(await run(g.dir, exporting, [engine.export, path(back(g.dir), page(g.at))])) !== exit.success`
 - [Make the repository's site](commands.md#MakeSite), `src/code/commands/make-site.ts:31`, Rule, `(await run(a.dir, delivering, [engine.deliver])) !== exit.success`
@@ -522,11 +522,10 @@ Decides 7 branches of the code:
 - [Propagate](commands.md#Propagate), `src/code/commands/propagate.ts:50`, Rule, `(await run(p, upgrading, [engine.upgrade])) !== exit.success`
 - [Propagate](commands.md#Propagate), `src/code/commands/propagate.ts:54`, Rule, `(await run(p, writing, [engine.ship, p.runners, engine.by, person])) !== exit.success`
 - [Propagate](commands.md#Propagate), `src/code/commands/propagate.ts:57`, Rule, `(await run(p, building, [engine.build], p.day ? { [engine.today]: p.day } : undefined)) !== exit.success`
-- [Every project of the repository, published on npm](../.trame/npm/docs/publication.md#PublishAllOnNpm), `.trame/npm/src/code/publish-all-on-npm.ts:18`, Rule, `(await programs.run({ program: launcher, args, dir: p.dir, said: say.publishing(p.name) })) !== exit.success`
 
 - Owner: trame
 - Effects: asynchronous, process, read, terminal, write
-- Used by: [Make the repository's site](commands.md#MakeSite), [Propagate](commands.md#Propagate), [Every project of the repository, published on npm](../.trame/npm/docs/publication.md#PublishAllOnNpm)
+- Used by: [Make the repository's site](commands.md#MakeSite), [Propagate](commands.md#Propagate), [Every project of the repository, published on npm](../.trame/npm/docs/publication.md#PublishAllOnNpm), [Every project's workflow, trusted again](../.trame/npm/docs/publication.md#TrustAllOnNpm)
 - Implemented by: [Programs run by Node](#NodeProgramRuns), [Programs run in memory](#ProgramRunsInMemory)
 
 <a id="ProgramRunsKept"></a>
@@ -559,7 +558,7 @@ Decides 7 branches of the code:
 
 - Owner: trame
 - Effects: write
-- Used by: [The repository, published](../.trame/npm/docs/scenarios.md#RepositoryPublished), [A version carried across the projects](scenarios.md#PropagatedInOrder), [A site made from its projects](scenarios.md#SiteMadeFromItsProjects)
+- Used by: [The repository, published](../.trame/npm/docs/scenarios.md#RepositoryPublished), [The repository's workflows, trusted again](../.trame/npm/docs/scenarios.md#RepositoryTrusted), [A version carried across the projects](scenarios.md#PropagatedInOrder), [A site made from its projects](scenarios.md#SiteMadeFromItsProjects)
 - Implemented by: [Programs run in memory](#ProgramRunsInMemory)
 
 <a id="ProjectRepairs"></a>
@@ -733,7 +732,7 @@ The scenarios run 2 of the 2 branches they measure each way.
 - Serves: [Ports of the platform, realized once](product.md#RealizedOnce)
 - Implements: [Programs run](#ProgramRuns), [The programs a scenario keeps: the file it says a program writes is written when that program runs.](#ProgramRunsKept)
 - Chosen by: [The repository's projects, run in memory](../.trame/npm/docs/scenarios.md#RepositoryInMemory), [In memory](scenarios.md#InMemory)
-- Verified by: [The repository, published](../.trame/npm/docs/scenarios.md#RepositoryPublished), [A version carried across the projects](scenarios.md#PropagatedInOrder), [A site made from its projects](scenarios.md#SiteMadeFromItsProjects)
+- Verified by: [The repository, published](../.trame/npm/docs/scenarios.md#RepositoryPublished), [The repository's workflows, trusted again](../.trame/npm/docs/scenarios.md#RepositoryTrusted), [A version carried across the projects](scenarios.md#PropagatedInOrder), [A site made from its projects](scenarios.md#SiteMadeFromItsProjects)
 
 ## Message catalogs
 

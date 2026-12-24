@@ -68,9 +68,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "std",
-        "version": "0.53.0",
+        "version": "0.54.0",
         "joins": "library",
-        "at": "../../std/releases/0.53.0"
+        "at": "../../std/releases/0.54.0"
       },
       "diagnostics": []
     },
@@ -88,7 +88,7 @@
       "id": "publication.FrozenVersions",
       "kind": "port",
       "title": "The versions a project froze",
-      "source": "src/publication.ts:68",
+      "source": "src/publication.ts:86",
       "fields": {
         "owner": "trame",
         "declaredEffects": {
@@ -106,10 +106,28 @@
       "diagnostics": []
     },
     {
+      "id": "publication.NewestFrozen",
+      "kind": "function",
+      "title": "The newest version frozen",
+      "source": "src/publication.ts:105",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "versions": "std/measures.SemanticVersioning"
+        },
+        "body": {
+          "file": "./code/newest-frozen.ts",
+          "language": "typescript"
+        }
+      },
+      "diagnostics": []
+    },
+    {
       "id": "publication.NpmPublication",
       "kind": "component",
       "title": "The library's commands",
-      "source": "src/publication.ts:87",
+      "source": "src/publication.ts:128",
       "fields": {
         "owner": "trame",
         "language": "typescript",
@@ -120,10 +138,31 @@
       "diagnostics": []
     },
     {
+      "id": "publication.ProjectsOnNpm",
+      "kind": "function",
+      "title": "The repository's projects on npm",
+      "source": "src/publication.ts:117",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "settings": "std/commands.PropagationSettings",
+          "names": "registry.NpmNames",
+          "posix": "std/system.Posix",
+          "texts": "std/algebra.Texts"
+        },
+        "body": {
+          "file": "./code/projects-on-npm.ts",
+          "language": "typescript"
+        }
+      },
+      "diagnostics": []
+    },
+    {
       "id": "publication.PublicationLine",
       "kind": "standard",
       "title": "The line of the library's commands",
-      "source": "src/publication.ts:41",
+      "source": "src/publication.ts:44",
       "fields": {
         "owner": "trame",
         "source": "libs/npm, its command line (the entry points of the module publication)",
@@ -148,7 +187,7 @@
       "id": "publication.PublicationWords",
       "kind": "catalog",
       "title": "What the publication says",
-      "source": "src/publication.ts:96",
+      "source": "src/publication.ts:137",
       "fields": {
         "owner": "trame",
         "messages": "(function)"
@@ -159,7 +198,7 @@
       "id": "publication.PublishAllOnNpm",
       "kind": "entry",
       "title": "Every project of the repository, published on npm",
-      "source": "src/publication.ts:158",
+      "source": "src/publication.ts:232",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -170,19 +209,17 @@
           "options": [
             {
               "name": "first",
-              "meaning": "a person's, from a machine: each package's first version, and its workflow attached as its publisher of trust"
+              "meaning": "a person's, from a machine: each package's first version"
             }
           ]
         },
         "deps": {
-          "settings": "std/commands.PropagationSettings",
-          "names": "registry.NpmNames",
+          "repository": "publication.ProjectsOnNpm",
           "programs": "std/tooling.ProgramRuns",
           "line": "publication.PublicationLine",
           "long": "std/tooling.LongOptions",
           "say": "publication.PublicationWords",
           "exit": "std/system.ExitStatus",
-          "posix": "std/system.Posix",
           "texts": "std/algebra.Texts"
         },
         "body": {
@@ -196,7 +233,7 @@
       "id": "publication.PublishedFromAMachine",
       "kind": "binding",
       "title": "Published on npm, from a machine",
-      "source": "src/publication.ts:178",
+      "source": "src/publication.ts:285",
       "fields": {
         "owner": "trame",
         "context": "Each project publishes its own versions: the command reads the project at hand, and asks npm through the source of its origin, npm itself on a machine.",
@@ -211,7 +248,7 @@
       "id": "publication.PublishedTakenWhole",
       "kind": "adr",
       "title": "Published from a machine, taken whole",
-      "source": "src/publication.ts:192",
+      "source": "src/publication.ts:299",
       "fields": {
         "owner": "trame",
         "context": "Every project that publishes on npm chooses the same command and the same realizations for it: written in each, the list would be copied.",
@@ -227,7 +264,7 @@
       "id": "publication.PublishedTakenWholeRepealed",
       "kind": "repeal",
       "title": "Taken whole, under Trame's names",
-      "source": "src/publication.ts:222",
+      "source": "src/publication.ts:329",
       "fields": {
         "owner": "trame",
         "why": "A project's names on npm are no longer its own: the composition chooses Trame's, published with libs/npm (PublishedUnderTrameNames)"
@@ -239,7 +276,7 @@
       "id": "publication.PublishedUnderTrameNames",
       "kind": "adr",
       "title": "Published from a machine, taken whole, under Trame's names",
-      "source": "src/publication.ts:206",
+      "source": "src/publication.ts:313",
       "fields": {
         "owner": "trame",
         "context": "Every project of Trame that publishes on npm chooses the same command, the same realizations and the same names: written in each, the list would be copied, and the names kept where no engine installed from npm reads them.",
@@ -255,7 +292,7 @@
       "id": "publication.PublishOnNpm",
       "kind": "entry",
       "title": "Published on npm",
-      "source": "src/publication.ts:137",
+      "source": "src/publication.ts:211",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -266,7 +303,7 @@
           "options": [
             {
               "name": "first",
-              "meaning": "a person's, from a machine: the package's first version, which npm holds none of yet, and its workflow attached as its publisher of trust"
+              "meaning": "a person's, from a machine: the package's first version, which npm holds none of yet"
             }
           ]
         },
@@ -276,11 +313,10 @@
           "origins": "std/tooling.PackageOrigins",
           "names": "registry.NpmNames",
           "frozen": "publication.FrozenVersions",
-          "cli": "registry.NpmCli",
+          "newest": "publication.NewestFrozen",
           "say": "publication.PublicationWords",
           "exit": "std/system.ExitStatus",
           "posix": "std/system.Posix",
-          "versions": "std/measures.SemanticVersioning",
           "counts": "std/algebra.Counts",
           "sequences": "std/algebra.Sequences",
           "texts": "std/algebra.Texts"
@@ -296,7 +332,7 @@
       "id": "publication.ReleasesOfALibrary",
       "kind": "function",
       "title": "A library's releases",
-      "source": "src/publication.ts:76",
+      "source": "src/publication.ts:94",
       "status": "unknown",
       "fields": {
         "owner": "trame",
@@ -314,10 +350,105 @@
       "diagnostics": []
     },
     {
+      "id": "publication.TrustAllOnNpm",
+      "kind": "entry",
+      "title": "Every project's workflow, trusted again",
+      "source": "src/publication.ts:270",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "trigger": {
+          "type": "command",
+          "name": "npm-trust-all",
+          "help": "Attaches again, in every project of the repository npm names, the workflow whose version waits and whose run failed"
+        },
+        "deps": {
+          "repository": "publication.ProjectsOnNpm",
+          "programs": "std/tooling.ProgramRuns",
+          "line": "publication.TrustLine",
+          "say": "publication.TrustWords",
+          "exit": "std/system.ExitStatus"
+        },
+        "body": {
+          "file": "./code/trust-all-on-npm.ts",
+          "language": "typescript"
+        }
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "publication.TrustLine",
+      "kind": "standard",
+      "title": "The line of the trust commands",
+      "source": "src/publication.ts:60",
+      "fields": {
+        "owner": "trame",
+        "source": "libs/npm, its command line (the entry points npm-trust and npm-trust-all)",
+        "constants": {
+          "one": {
+            "value": "npm-trust",
+            "meaning": "Attaches again the workflow of the project at hand, whose version waits for it"
+          },
+          "all": {
+            "value": "npm-trust-all",
+            "meaning": "Attaches again the workflow of every project of the repository npm names whose version waits for it"
+          }
+        }
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "publication.TrustOnNpm",
+      "kind": "entry",
+      "title": "A package's workflow, trusted again",
+      "source": "src/publication.ts:252",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "trigger": {
+          "type": "command",
+          "name": "npm-trust",
+          "help": "Attaches again the workflow of the package whose version waits for it and whose run failed, then runs it again"
+        },
+        "deps": {
+          "project": "std/engine.TheProject",
+          "sources": "std/tooling.OriginSources",
+          "origins": "std/tooling.PackageOrigins",
+          "names": "registry.NpmNames",
+          "frozen": "publication.FrozenVersions",
+          "newest": "publication.NewestFrozen",
+          "cli": "registry.NpmCli",
+          "runs": "std/repository.Runs",
+          "say": "publication.TrustWords",
+          "exit": "std/system.ExitStatus",
+          "posix": "std/system.Posix",
+          "counts": "std/algebra.Counts",
+          "sequences": "std/algebra.Sequences",
+          "texts": "std/algebra.Texts"
+        },
+        "body": {
+          "file": "./code/trust-on-npm.ts",
+          "language": "typescript"
+        }
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "publication.TrustWords",
+      "kind": "catalog",
+      "title": "What the trust commands say",
+      "source": "src/publication.ts:168",
+      "fields": {
+        "owner": "trame",
+        "messages": "(function)"
+      },
+      "diagnostics": []
+    },
+    {
       "id": "registry.InTheProjectsModules",
       "kind": "adr",
       "title": "In the project's modules",
-      "source": "src/registry.ts:326",
+      "source": "src/registry.ts:352",
       "fields": {
         "owner": "trame",
         "context": "A project outside the repository runs the engine its graph pins, and npx runs the one its manifest names: placed apart from the project's modules, the engine would be installed twice, and npm could not check a library's peers against the language the project pins.",
@@ -378,7 +509,7 @@
       "id": "registry.NpmAnOrigin",
       "kind": "adr",
       "title": "npm, a source among the others",
-      "source": "src/registry.ts:310",
+      "source": "src/registry.ts:336",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -395,7 +526,7 @@
       "id": "registry.NpmCli",
       "kind": "port",
       "title": "npm's command line",
-      "source": "src/registry.ts:147",
+      "source": "src/registry.ts:152",
       "fields": {
         "owner": "trame",
         "declaredEffects": {
@@ -415,7 +546,10 @@
             "read",
             "write"
           ],
-          "trusted": [
+          "trusts": [
+            "process"
+          ],
+          "revoke": [
             "process"
           ],
           "trust": [
@@ -440,13 +574,15 @@
       "id": "registry.NpmOnTheMachine",
       "kind": "implementation",
       "title": "npm on the machine",
-      "source": "src/registry.ts:298",
+      "source": "src/registry.ts:321",
       "fields": {
         "owner": "trame",
         "deps": {
           "words": "registry.NpmWords",
           "packaging": "registry.NpmPackaging",
           "trusting": "registry.NpmTrust",
+          "revoking": "registry.NpmTrustRevoked",
+          "text": "std/text.TextFile",
           "place": "registry.NpmPlacement",
           "node": "std/system.NodeCli",
           "encodings": "std/system.NodeEncodings",
@@ -463,7 +599,7 @@
       "id": "registry.NpmPackaging",
       "kind": "standard",
       "title": "npm's dev dependencies and Node's package fields",
-      "source": "src/registry.ts:197",
+      "source": "src/registry.ts:202",
       "fields": {
         "owner": "trame",
         "source": "npm documentation: npm install (--save-dev, --save-exact); package.json (bin, devDependencies); Node.js documentation, Packages: \"exports\", \"imports\", subpath patterns",
@@ -497,7 +633,7 @@
       "id": "registry.NpmPlace",
       "kind": "decision",
       "title": "Where npm's versions go",
-      "source": "src/registry.ts:238",
+      "source": "src/registry.ts:260",
       "fields": {
         "owner": "trame",
         "value": {
@@ -519,7 +655,7 @@
       "id": "registry.NpmPlacement",
       "kind": "decision",
       "title": "Where npm's versions go, now",
-      "source": "src/registry.ts:254",
+      "source": "src/registry.ts:276",
       "fields": {
         "owner": "trame",
         "value": {
@@ -544,7 +680,7 @@
       "id": "registry.NpmPlaceRepealed",
       "kind": "repeal",
       "title": "Installed in the project's modules",
-      "source": "src/registry.ts:267",
+      "source": "src/registry.ts:289",
       "fields": {
         "owner": "trame",
         "why": "Saved as exact dev dependencies, the versions npm installs in a project stay there: the reason it rejected the project's node_modules no longer holds, and a project then pinned the engine twice (NpmPlacement)"
@@ -556,7 +692,7 @@
       "id": "registry.NpmRegistry",
       "kind": "implementation",
       "title": "Packages from npm",
-      "source": "src/registry.ts:280",
+      "source": "src/registry.ts:302",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -582,7 +718,7 @@
       "id": "registry.NpmTrust",
       "kind": "standard",
       "title": "npm's publishers of trust",
-      "source": "src/registry.ts:216",
+      "source": "src/registry.ts:221",
       "fields": {
         "owner": "trame",
         "source": "npm documentation: npm trust (github, list; --file, --repo, --allow-publish, --yes, --json)",
@@ -621,10 +757,36 @@
       "diagnostics": []
     },
     {
+      "id": "registry.NpmTrustRevoked",
+      "kind": "standard",
+      "title": "npm's publishers of trust, taken off",
+      "source": "src/registry.ts:242",
+      "fields": {
+        "owner": "trame",
+        "source": "npm documentation: npm trust (revoke; --id); npm 11.19.1, lib/trust-cmd.js (each publisher listed written as a JSON object of its own)",
+        "url": "https://docs.npmjs.com/cli/v11/commands/npm-trust",
+        "constants": {
+          "revoke": {
+            "value": "revoke",
+            "meaning": "Takes a publisher of trust off a package"
+          },
+          "id": {
+            "value": "--id",
+            "meaning": "The id of the publisher taken off"
+          },
+          "field": {
+            "value": "id",
+            "meaning": "The field of a publisher listed that holds its id"
+          }
+        }
+      },
+      "diagnostics": []
+    },
+    {
       "id": "registry.NpmWords",
       "kind": "standard",
       "title": "npm's command line and manifest",
-      "source": "src/registry.ts:159",
+      "source": "src/registry.ts:164",
       "fields": {
         "owner": "trame",
         "source": "npm documentation: npm view, npm install (--prefix, --no-save, --legacy-peer-deps, --ignore-scripts), npm publish (--access); package.json (name, version, files, repository, peerDependencies); node-semver ranges",
@@ -901,15 +1063,31 @@
       "diagnostics": []
     },
     {
+      "id": "releases.R0_5_0",
+      "kind": "release",
+      "title": "Version 0.5.0",
+      "source": "src/releases.ts:90",
+      "fields": {
+        "owner": "trame",
+        "version": "0.5.0",
+        "date": "2026-12-24",
+        "what": "npm-trust and npm-trust-all: a workflow npm no longer trusts attached again once a version waits for it and its run failed, the publishers npm lists taken off first, then its run run again (std 0.54.0's Runs); the first publication attaches no publisher of trust, which npm lets expire unless its workflow publishes within two days; a version npm refuses says so",
+        "fingerprint": "d7380d857655d03a",
+        "language": "shared"
+      },
+      "diagnostics": []
+    },
+    {
       "id": "scenarios.ByHandLeftUntrusted",
       "kind": "scenario",
       "title": "A project published by hand",
-      "source": "src/scenarios.ts:426",
+      "source": "src/scenarios.ts:512",
       "status": "held",
       "fields": {
         "owner": "trame",
         "deps": {
           "publish": "publication.PublishOnNpm",
+          "trust": "publication.TrustOnNpm",
           "kept": "scenarios.NpmKept",
           "packages": "scenarios.ScenarioPackages",
           "words": "registry.NpmWords",
@@ -927,7 +1105,7 @@
       },
       "result": [
         {
-          "name": "A project that declares no workflow to publish it has no publisher of trust attached",
+          "name": "A project that declares no workflow to publish it has no publisher of trust attached, nor taken off",
           "status": "passed"
         }
       ],
@@ -937,7 +1115,7 @@
       "id": "scenarios.CompiledByTheEngine",
       "kind": "binding",
       "title": "The command, on a real graph",
-      "source": "src/scenarios.ts:161",
+      "source": "src/scenarios.ts:188",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -949,7 +1127,7 @@
       "id": "scenarios.HowTheScenariosRun",
       "kind": "adr",
       "title": "How the scenarios run",
-      "source": "src/scenarios.ts:253",
+      "source": "src/scenarios.ts:281",
       "status": "unknown",
       "fields": {
         "owner": "trame",
@@ -965,7 +1143,7 @@
       "id": "scenarios.NamesOfTheScenarios",
       "kind": "function",
       "title": "Names, as the scenarios decide them",
-      "source": "src/scenarios.ts:117",
+      "source": "src/scenarios.ts:144",
       "status": "unknown",
       "fields": {
         "owner": "trame",
@@ -980,7 +1158,7 @@
       "id": "scenarios.NewestPublishedOnce",
       "kind": "scenario",
       "title": "The newest version, published once",
-      "source": "src/scenarios.ts:381",
+      "source": "src/scenarios.ts:414",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1007,15 +1185,11 @@
           "status": "passed"
         },
         {
-          "name": "Its first version published, the workflow its graph declares to publish it on npm is attached as its publisher of trust, with the repository",
+          "name": "Its first version published, no publisher of trust is attached: its workflow has nothing to publish within npm's two days",
           "status": "passed"
         },
         {
           "name": "A version npm holds is not published again",
-          "status": "passed"
-        },
-        {
-          "name": "A workflow npm trusts already is not attached again",
           "status": "passed"
         }
       ],
@@ -1025,7 +1199,7 @@
       "id": "scenarios.NpmChecks",
       "kind": "catalog",
       "title": "What the scenarios check",
-      "source": "src/scenarios.ts:265",
+      "source": "src/scenarios.ts:293",
       "fields": {
         "owner": "trame",
         "messages": "(function)"
@@ -1036,7 +1210,7 @@
       "id": "scenarios.NpmInMemory",
       "kind": "function",
       "title": "npm in memory",
-      "source": "src/scenarios.ts:59",
+      "source": "src/scenarios.ts:73",
       "status": "unknown",
       "fields": {
         "owner": "trame",
@@ -1052,7 +1226,7 @@
       "id": "scenarios.NpmKept",
       "kind": "port",
       "title": "npm's command line, as a scenario keeps it.",
-      "source": "src/scenarios.ts:51",
+      "source": "src/scenarios.ts:61",
       "fields": {
         "owner": "trame",
         "declaredEffects": {
@@ -1060,8 +1234,11 @@
           "lies": [],
           "installs": [],
           "published": [],
-          "trusts": [],
-          "refuses": []
+          "attached": [],
+          "listed": [],
+          "revokes": [],
+          "refuses": [],
+          "refusesPublishing": []
         }
       },
       "diagnostics": []
@@ -1070,7 +1247,7 @@
       "id": "scenarios.NpmOfTheScenarios",
       "kind": "binding",
       "title": "npm, in memory",
-      "source": "src/scenarios.ts:143",
+      "source": "src/scenarios.ts:170",
       "status": "unknown",
       "fields": {
         "owner": "trame",
@@ -1082,7 +1259,7 @@
       "id": "scenarios.NpmSourceOfTheScenarios",
       "kind": "binding",
       "title": "npm's source, the one origin of the scenarios",
-      "source": "src/scenarios.ts:151",
+      "source": "src/scenarios.ts:178",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1094,7 +1271,7 @@
       "id": "scenarios.PlayedOnTheReleasedProject",
       "kind": "binding",
       "title": "Played on the small project",
-      "source": "src/scenarios.ts:169",
+      "source": "src/scenarios.ts:196",
       "status": "unknown",
       "fields": {
         "owner": "trame",
@@ -1103,10 +1280,35 @@
       "diagnostics": []
     },
     {
+      "id": "scenarios.PublishRefusedSaid",
+      "kind": "scenario",
+      "title": "A version npm refuses",
+      "source": "src/scenarios.ts:439",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "publish": "publication.PublishOnNpm",
+          "kept": "scenarios.NpmKept",
+          "exit": "std/system.ExitStatus",
+          "counts": "std/algebra.Counts",
+          "say": "scenarios.NpmChecks"
+        },
+        "body": "(function)"
+      },
+      "result": [
+        {
+          "name": "A version npm refuses fails the command, nothing published",
+          "status": "passed"
+        }
+      ],
+      "diagnostics": []
+    },
+    {
       "id": "scenarios.ReleasedProject",
       "kind": "decision",
       "title": "The small project",
-      "source": "src/scenarios.ts:128",
+      "source": "src/scenarios.ts:155",
       "fields": {
         "owner": "trame",
         "value": {
@@ -1120,11 +1322,11 @@
       "id": "scenarios.RepositoryInMemory",
       "kind": "binding",
       "title": "The repository's projects, run in memory",
-      "source": "src/scenarios.ts:231",
+      "source": "src/scenarios.ts:259",
       "status": "held",
       "fields": {
         "owner": "trame",
-        "context": "A program the command runs would publish for real; the repository is the scenarios' own."
+        "context": "A program the command runs would publish for real, and a run asked again would run on GitHub; the repository is the scenarios' own."
       },
       "diagnostics": []
     },
@@ -1132,7 +1334,7 @@
       "id": "scenarios.RepositoryOfTheScenarios",
       "kind": "function",
       "title": "The scenarios' repository",
-      "source": "src/scenarios.ts:221",
+      "source": "src/scenarios.ts:248",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1147,7 +1349,7 @@
       "id": "scenarios.RepositoryPublished",
       "kind": "scenario",
       "title": "The repository, published",
-      "source": "src/scenarios.ts:444",
+      "source": "src/scenarios.ts:532",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1184,7 +1386,7 @@
       "id": "scenarios.RepositoryRunInMemory",
       "kind": "adr",
       "title": "The repository's programs, in memory",
-      "source": "src/scenarios.ts:240",
+      "source": "src/scenarios.ts:268",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1197,10 +1399,38 @@
       "diagnostics": []
     },
     {
+      "id": "scenarios.RepositoryTrusted",
+      "kind": "scenario",
+      "title": "The repository's workflows, trusted again",
+      "source": "src/scenarios.ts:565",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "all": "publication.TrustAllOnNpm",
+          "runs": "std/tooling.ProgramRunsKept",
+          "names": "scenarios.ScenarioNames",
+          "packages": "scenarios.ScenarioPackages",
+          "line": "publication.TrustLine",
+          "words": "publication.TrustWords",
+          "exit": "std/system.ExitStatus",
+          "say": "scenarios.NpmChecks"
+        },
+        "body": "(function)"
+      },
+      "result": [
+        {
+          "name": "Each project npm names has its workflow attached again in the repository's order, the language last, the others left",
+          "status": "passed"
+        }
+      ],
+      "diagnostics": []
+    },
+    {
       "id": "scenarios.ScenarioNames",
       "kind": "decision",
       "title": "The names of the scenarios",
-      "source": "src/scenarios.ts:104",
+      "source": "src/scenarios.ts:131",
       "fields": {
         "owner": "trame",
         "value": {
@@ -1224,7 +1454,7 @@
       "id": "scenarios.ScenarioPackages",
       "kind": "decision",
       "title": "What the scenarios use",
-      "source": "src/scenarios.ts:178",
+      "source": "src/scenarios.ts:205",
       "fields": {
         "owner": "trame",
         "value": {
@@ -1288,7 +1518,9 @@
           "trust": {
             "repository": "acme/trame",
             "workflow": "released-npm.yml",
-            "byHand": "@acme/by-hand"
+            "byHand": "@acme/by-hand",
+            "run": "4242",
+            "expired": "expired-publisher"
           },
           "repository": {
             "engine": {
@@ -1330,7 +1562,7 @@
       "id": "scenarios.SourceAnswersForTheNames",
       "kind": "scenario",
       "title": "npm's source answers for the names",
-      "source": "src/scenarios.ts:304",
+      "source": "src/scenarios.ts:337",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1418,7 +1650,7 @@
       "id": "scenarios.Test",
       "kind": "environment",
       "title": "Test",
-      "source": "src/scenarios.ts:32",
+      "source": "src/scenarios.ts:36",
       "fields": {
         "owner": "trame",
         "evaluates": true
@@ -1429,7 +1661,7 @@
       "id": "scenarios.TheReleasedProject",
       "kind": "function",
       "title": "The small project, chosen",
-      "source": "src/scenarios.ts:133",
+      "source": "src/scenarios.ts:160",
       "status": "unknown",
       "fields": {
         "owner": "trame",
@@ -1441,16 +1673,19 @@
       "diagnostics": []
     },
     {
-      "id": "scenarios.TrustRefusedSaid",
+      "id": "scenarios.TrustedAgainOnceRefused",
       "kind": "scenario",
-      "title": "A workflow npm refuses to attach",
-      "source": "src/scenarios.ts:410",
+      "title": "The workflow, trusted again once refused",
+      "source": "src/scenarios.ts:457",
       "status": "held",
       "fields": {
         "owner": "trame",
         "deps": {
-          "publish": "publication.PublishOnNpm",
+          "trust": "publication.TrustOnNpm",
           "kept": "scenarios.NpmKept",
+          "ran": "std/repository.RunsKept",
+          "names": "scenarios.ScenarioNames",
+          "packages": "scenarios.ScenarioPackages",
           "exit": "std/system.ExitStatus",
           "counts": "std/algebra.Counts",
           "say": "scenarios.NpmChecks"
@@ -1459,7 +1694,47 @@
       },
       "result": [
         {
-          "name": "A workflow npm refuses to attach fails the command, once the version is published",
+          "name": "A package npm holds no version of has no publisher of trust attached, and no run is run again",
+          "status": "passed"
+        },
+        {
+          "name": "While the workflow's newest run did not fail, whether it ran well or never ran, no publisher is taken off nor attached",
+          "status": "passed"
+        },
+        {
+          "name": "Once the newest version waits and the workflow's run failed, the publisher npm lists is taken off, the workflow attached again with the repository, and its run run again",
+          "status": "passed"
+        },
+        {
+          "name": "Once npm holds the newest version, nothing more is taken off, attached nor run again",
+          "status": "passed"
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "id": "scenarios.TrustRefusedSaid",
+      "kind": "scenario",
+      "title": "A workflow npm refuses to attach",
+      "source": "src/scenarios.ts:492",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "trust": "publication.TrustOnNpm",
+          "kept": "scenarios.NpmKept",
+          "ran": "std/repository.RunsKept",
+          "names": "scenarios.ScenarioNames",
+          "packages": "scenarios.ScenarioPackages",
+          "exit": "std/system.ExitStatus",
+          "counts": "std/algebra.Counts",
+          "say": "scenarios.NpmChecks"
+        },
+        "body": "(function)"
+      },
+      "result": [
+        {
+          "name": "A workflow npm refuses to attach fails the command, and its run is not run again",
           "status": "passed"
         }
       ],
@@ -1469,7 +1744,7 @@
       "id": "scenarios.UnnamedProjectLeft",
       "kind": "scenario",
       "title": "A project npm does not name",
-      "source": "src/scenarios.ts:476",
+      "source": "src/scenarios.ts:584",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1523,7 +1798,7 @@
       "kind": "shipment",
       "title": "The next version",
       "source": "src/sdlc.ts:57",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "target": "version"
@@ -1536,7 +1811,9 @@
           "sdlc.TheLibrary",
           "product.ReachedFromNpm",
           "publication.FrozenVersions",
+          "publication.NewestFrozen",
           "publication.NpmPublication",
+          "publication.ProjectsOnNpm",
           "publication.PublicationLine",
           "publication.PublicationWords",
           "publication.PublishAllOnNpm",
@@ -1546,6 +1823,10 @@
           "publication.PublishedUnderTrameNames",
           "publication.PublishOnNpm",
           "publication.ReleasesOfALibrary",
+          "publication.TrustAllOnNpm",
+          "publication.TrustLine",
+          "publication.TrustOnNpm",
+          "publication.TrustWords",
           "registry.InTheProjectsModules",
           "registry.NamesOfTrame",
           "registry.NamesUnderAcsai",
@@ -1559,6 +1840,7 @@
           "registry.NpmPlaceRepealed",
           "registry.NpmRegistry",
           "registry.NpmTrust",
+          "registry.NpmTrustRevoked",
           "registry.NpmWords",
           "registry.RepositoryOfTheOrganization",
           "registry.TrameOnNpm",
@@ -1573,24 +1855,25 @@
           "scenarios.NpmOfTheScenarios",
           "scenarios.NpmSourceOfTheScenarios",
           "scenarios.PlayedOnTheReleasedProject",
+          "scenarios.PublishRefusedSaid",
           "scenarios.ReleasedProject",
           "scenarios.RepositoryInMemory",
           "scenarios.RepositoryOfTheScenarios",
           "scenarios.RepositoryPublished",
           "scenarios.RepositoryRunInMemory",
+          "scenarios.RepositoryTrusted",
           "scenarios.ScenarioNames",
           "scenarios.ScenarioPackages",
           "scenarios.SourceAnswersForTheNames",
           "scenarios.Test",
           "scenarios.TheReleasedProject",
+          "scenarios.TrustedAgainOnceRefused",
           "scenarios.TrustRefusedSaid",
           "scenarios.UnnamedProjectLeft",
           "words.WordsLanguage"
         ]
       },
-      "diagnostics": [
-        "warning: To ship: The library of npm is unknown"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.NpmSettings",
@@ -1643,7 +1926,7 @@
       "kind": "shipment",
       "title": "On npm",
       "source": "src/sdlc.ts:121",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "target": "npm"
@@ -1656,7 +1939,9 @@
           "sdlc.TheLibrary",
           "product.ReachedFromNpm",
           "publication.FrozenVersions",
+          "publication.NewestFrozen",
           "publication.NpmPublication",
+          "publication.ProjectsOnNpm",
           "publication.PublicationLine",
           "publication.PublicationWords",
           "publication.PublishAllOnNpm",
@@ -1666,6 +1951,10 @@
           "publication.PublishedUnderTrameNames",
           "publication.PublishOnNpm",
           "publication.ReleasesOfALibrary",
+          "publication.TrustAllOnNpm",
+          "publication.TrustLine",
+          "publication.TrustOnNpm",
+          "publication.TrustWords",
           "registry.InTheProjectsModules",
           "registry.NamesOfTrame",
           "registry.NamesUnderAcsai",
@@ -1679,6 +1968,7 @@
           "registry.NpmPlaceRepealed",
           "registry.NpmRegistry",
           "registry.NpmTrust",
+          "registry.NpmTrustRevoked",
           "registry.NpmWords",
           "registry.RepositoryOfTheOrganization",
           "registry.TrameOnNpm",
@@ -1693,24 +1983,25 @@
           "scenarios.NpmOfTheScenarios",
           "scenarios.NpmSourceOfTheScenarios",
           "scenarios.PlayedOnTheReleasedProject",
+          "scenarios.PublishRefusedSaid",
           "scenarios.ReleasedProject",
           "scenarios.RepositoryInMemory",
           "scenarios.RepositoryOfTheScenarios",
           "scenarios.RepositoryPublished",
           "scenarios.RepositoryRunInMemory",
+          "scenarios.RepositoryTrusted",
           "scenarios.ScenarioNames",
           "scenarios.ScenarioPackages",
           "scenarios.SourceAnswersForTheNames",
           "scenarios.Test",
           "scenarios.TheReleasedProject",
+          "scenarios.TrustedAgainOnceRefused",
           "scenarios.TrustRefusedSaid",
           "scenarios.UnnamedProjectLeft",
           "words.WordsLanguage"
         ]
       },
-      "diagnostics": [
-        "warning: To ship: The library of npm is unknown"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.OurWayOfMerging",
@@ -1842,7 +2133,7 @@
       "kind": "artifact",
       "title": "The library of npm",
       "source": "src/sdlc.ts:28",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "path": "src",
@@ -1856,11 +2147,9 @@
       },
       "result": {
         "path": "src",
-        "code": "2106daad"
+        "code": "6d62af66"
       },
-      "diagnostics": [
-        "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.VersionMode",
@@ -2041,8 +2330,43 @@
       "kind": "serves"
     },
     {
+      "from": "publication.NewestFrozen",
+      "to": "product.ReachedFromNpm",
+      "kind": "serves"
+    },
+    {
+      "from": "publication.NewestFrozen",
+      "to": "std/measures.SemanticVersioning",
+      "kind": "deps"
+    },
+    {
       "from": "publication.NpmPublication",
       "to": "std/tooling.ProgramCommands",
+      "kind": "deps"
+    },
+    {
+      "from": "publication.ProjectsOnNpm",
+      "to": "product.ReachedFromNpm",
+      "kind": "serves"
+    },
+    {
+      "from": "publication.ProjectsOnNpm",
+      "to": "std/commands.PropagationSettings",
+      "kind": "deps"
+    },
+    {
+      "from": "publication.ProjectsOnNpm",
+      "to": "registry.NpmNames",
+      "kind": "deps"
+    },
+    {
+      "from": "publication.ProjectsOnNpm",
+      "to": "std/system.Posix",
+      "kind": "deps"
+    },
+    {
+      "from": "publication.ProjectsOnNpm",
+      "to": "std/algebra.Texts",
       "kind": "deps"
     },
     {
@@ -2072,12 +2396,7 @@
     },
     {
       "from": "publication.PublishAllOnNpm",
-      "to": "std/commands.PropagationSettings",
-      "kind": "deps"
-    },
-    {
-      "from": "publication.PublishAllOnNpm",
-      "to": "registry.NpmNames",
+      "to": "publication.ProjectsOnNpm",
       "kind": "deps"
     },
     {
@@ -2107,17 +2426,17 @@
     },
     {
       "from": "publication.PublishAllOnNpm",
-      "to": "std/system.Posix",
-      "kind": "deps"
-    },
-    {
-      "from": "publication.PublishAllOnNpm",
       "to": "std/algebra.Texts",
       "kind": "deps"
     },
     {
       "from": "publication.PublishedFromAMachine",
       "to": "publication.PublishOnNpm",
+      "kind": "chooses"
+    },
+    {
+      "from": "publication.PublishedFromAMachine",
+      "to": "publication.TrustOnNpm",
       "kind": "chooses"
     },
     {
@@ -2138,6 +2457,11 @@
     {
       "from": "publication.PublishedFromAMachine",
       "to": "publication.ReleasesOfALibrary",
+      "kind": "chooses"
+    },
+    {
+      "from": "publication.PublishedFromAMachine",
+      "to": "std/repository.GitHubCliRuns",
       "kind": "chooses"
     },
     {
@@ -2212,7 +2536,7 @@
     },
     {
       "from": "publication.PublishOnNpm",
-      "to": "registry.NpmCli",
+      "to": "publication.NewestFrozen",
       "kind": "deps"
     },
     {
@@ -2228,11 +2552,6 @@
     {
       "from": "publication.PublishOnNpm",
       "to": "std/system.Posix",
-      "kind": "deps"
-    },
-    {
-      "from": "publication.PublishOnNpm",
-      "to": "std/measures.SemanticVersioning",
       "kind": "deps"
     },
     {
@@ -2279,6 +2598,141 @@
       "from": "publication.ReleasesOfALibrary",
       "to": "std/algebra.ValueTypes",
       "kind": "deps"
+    },
+    {
+      "from": "publication.TrustAllOnNpm",
+      "to": "product.ReachedFromNpm",
+      "kind": "serves"
+    },
+    {
+      "from": "publication.TrustAllOnNpm",
+      "to": "publication.NpmPublication",
+      "kind": "in"
+    },
+    {
+      "from": "publication.TrustAllOnNpm",
+      "to": "std/access.TheOperators",
+      "kind": "for"
+    },
+    {
+      "from": "publication.TrustAllOnNpm",
+      "to": "publication.ProjectsOnNpm",
+      "kind": "deps"
+    },
+    {
+      "from": "publication.TrustAllOnNpm",
+      "to": "std/tooling.ProgramRuns",
+      "kind": "deps"
+    },
+    {
+      "from": "publication.TrustAllOnNpm",
+      "to": "publication.TrustLine",
+      "kind": "deps"
+    },
+    {
+      "from": "publication.TrustAllOnNpm",
+      "to": "publication.TrustWords",
+      "kind": "deps"
+    },
+    {
+      "from": "publication.TrustAllOnNpm",
+      "to": "std/system.ExitStatus",
+      "kind": "deps"
+    },
+    {
+      "from": "publication.TrustLine",
+      "to": "product.ReachedFromNpm",
+      "kind": "serves"
+    },
+    {
+      "from": "publication.TrustOnNpm",
+      "to": "product.ReachedFromNpm",
+      "kind": "serves"
+    },
+    {
+      "from": "publication.TrustOnNpm",
+      "to": "publication.NpmPublication",
+      "kind": "in"
+    },
+    {
+      "from": "publication.TrustOnNpm",
+      "to": "std/access.Anyone",
+      "kind": "for"
+    },
+    {
+      "from": "publication.TrustOnNpm",
+      "to": "std/engine.TheProject",
+      "kind": "deps"
+    },
+    {
+      "from": "publication.TrustOnNpm",
+      "to": "std/tooling.OriginSources",
+      "kind": "deps"
+    },
+    {
+      "from": "publication.TrustOnNpm",
+      "to": "std/tooling.PackageOrigins",
+      "kind": "deps"
+    },
+    {
+      "from": "publication.TrustOnNpm",
+      "to": "registry.NpmNames",
+      "kind": "deps"
+    },
+    {
+      "from": "publication.TrustOnNpm",
+      "to": "publication.FrozenVersions",
+      "kind": "deps"
+    },
+    {
+      "from": "publication.TrustOnNpm",
+      "to": "publication.NewestFrozen",
+      "kind": "deps"
+    },
+    {
+      "from": "publication.TrustOnNpm",
+      "to": "registry.NpmCli",
+      "kind": "deps"
+    },
+    {
+      "from": "publication.TrustOnNpm",
+      "to": "std/repository.Runs",
+      "kind": "deps"
+    },
+    {
+      "from": "publication.TrustOnNpm",
+      "to": "publication.TrustWords",
+      "kind": "deps"
+    },
+    {
+      "from": "publication.TrustOnNpm",
+      "to": "std/system.ExitStatus",
+      "kind": "deps"
+    },
+    {
+      "from": "publication.TrustOnNpm",
+      "to": "std/system.Posix",
+      "kind": "deps"
+    },
+    {
+      "from": "publication.TrustOnNpm",
+      "to": "std/algebra.Counts",
+      "kind": "deps"
+    },
+    {
+      "from": "publication.TrustOnNpm",
+      "to": "std/algebra.Sequences",
+      "kind": "deps"
+    },
+    {
+      "from": "publication.TrustOnNpm",
+      "to": "std/algebra.Texts",
+      "kind": "deps"
+    },
+    {
+      "from": "publication.TrustWords",
+      "to": "words.WordsLanguage",
+      "kind": "language"
     },
     {
       "from": "registry.InTheProjectsModules",
@@ -2358,6 +2812,16 @@
     {
       "from": "registry.NpmOnTheMachine",
       "to": "registry.NpmTrust",
+      "kind": "deps"
+    },
+    {
+      "from": "registry.NpmOnTheMachine",
+      "to": "registry.NpmTrustRevoked",
+      "kind": "deps"
+    },
+    {
+      "from": "registry.NpmOnTheMachine",
+      "to": "std/text.TextFile",
       "kind": "deps"
     },
     {
@@ -2446,6 +2910,11 @@
       "kind": "serves"
     },
     {
+      "from": "registry.NpmTrustRevoked",
+      "to": "product.ReachedFromNpm",
+      "kind": "serves"
+    },
+    {
       "from": "registry.NpmWords",
       "to": "product.ReachedFromNpm",
       "kind": "serves"
@@ -2486,8 +2955,18 @@
       "kind": "serves"
     },
     {
+      "from": "releases.R0_5_0",
+      "to": "product.ReachedFromNpm",
+      "kind": "serves"
+    },
+    {
       "from": "scenarios.ByHandLeftUntrusted",
       "to": "publication.PublishOnNpm",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.ByHandLeftUntrusted",
+      "to": "publication.TrustOnNpm",
       "kind": "verifies"
     },
     {
@@ -2503,6 +2982,11 @@
     {
       "from": "scenarios.ByHandLeftUntrusted",
       "to": "publication.PublishOnNpm",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.ByHandLeftUntrusted",
+      "to": "publication.TrustOnNpm",
       "kind": "deps"
     },
     {
@@ -2598,6 +3082,11 @@
     {
       "from": "scenarios.NewestPublishedOnce",
       "to": "publication.PublishOnNpm",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.NewestPublishedOnce",
+      "to": "publication.NewestFrozen",
       "kind": "verifies"
     },
     {
@@ -2751,6 +3240,41 @@
       "kind": "serves"
     },
     {
+      "from": "scenarios.PublishRefusedSaid",
+      "to": "publication.PublishOnNpm",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.PublishRefusedSaid",
+      "to": "scenarios.Test",
+      "kind": "env"
+    },
+    {
+      "from": "scenarios.PublishRefusedSaid",
+      "to": "publication.PublishOnNpm",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.PublishRefusedSaid",
+      "to": "scenarios.NpmKept",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.PublishRefusedSaid",
+      "to": "std/system.ExitStatus",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.PublishRefusedSaid",
+      "to": "std/algebra.Counts",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.PublishRefusedSaid",
+      "to": "scenarios.NpmChecks",
+      "kind": "deps"
+    },
+    {
       "from": "scenarios.RepositoryInMemory",
       "to": "std/tooling.ProgramRunsInMemory",
       "kind": "chooses"
@@ -2763,6 +3287,11 @@
     {
       "from": "scenarios.RepositoryInMemory",
       "to": "scenarios.RepositoryOfTheScenarios",
+      "kind": "chooses"
+    },
+    {
+      "from": "scenarios.RepositoryInMemory",
+      "to": "std/repository.RunsInMemory",
       "kind": "chooses"
     },
     {
@@ -2798,6 +3327,11 @@
     {
       "from": "scenarios.RepositoryPublished",
       "to": "publication.PublishAllOnNpm",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.RepositoryPublished",
+      "to": "publication.ProjectsOnNpm",
       "kind": "verifies"
     },
     {
@@ -2869,6 +3403,71 @@
       "from": "scenarios.RepositoryRunInMemory",
       "to": "scenarios.RepositoryInMemory",
       "kind": "appliedBy"
+    },
+    {
+      "from": "scenarios.RepositoryTrusted",
+      "to": "publication.TrustAllOnNpm",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.RepositoryTrusted",
+      "to": "publication.ProjectsOnNpm",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.RepositoryTrusted",
+      "to": "std/tooling.ProgramRunsInMemory",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.RepositoryTrusted",
+      "to": "scenarios.RepositoryOfTheScenarios",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.RepositoryTrusted",
+      "to": "scenarios.Test",
+      "kind": "env"
+    },
+    {
+      "from": "scenarios.RepositoryTrusted",
+      "to": "publication.TrustAllOnNpm",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.RepositoryTrusted",
+      "to": "std/tooling.ProgramRunsKept",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.RepositoryTrusted",
+      "to": "scenarios.ScenarioNames",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.RepositoryTrusted",
+      "to": "scenarios.ScenarioPackages",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.RepositoryTrusted",
+      "to": "publication.TrustLine",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.RepositoryTrusted",
+      "to": "publication.TrustWords",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.RepositoryTrusted",
+      "to": "std/system.ExitStatus",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.RepositoryTrusted",
+      "to": "scenarios.NpmChecks",
+      "kind": "deps"
     },
     {
       "from": "scenarios.SourceAnswersForTheNames",
@@ -2956,8 +3555,68 @@
       "kind": "deps"
     },
     {
+      "from": "scenarios.TrustedAgainOnceRefused",
+      "to": "publication.TrustOnNpm",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.TrustedAgainOnceRefused",
+      "to": "publication.NewestFrozen",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.TrustedAgainOnceRefused",
+      "to": "std/repository.RunsInMemory",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.TrustedAgainOnceRefused",
+      "to": "scenarios.Test",
+      "kind": "env"
+    },
+    {
+      "from": "scenarios.TrustedAgainOnceRefused",
+      "to": "publication.TrustOnNpm",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.TrustedAgainOnceRefused",
+      "to": "scenarios.NpmKept",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.TrustedAgainOnceRefused",
+      "to": "std/repository.RunsKept",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.TrustedAgainOnceRefused",
+      "to": "scenarios.ScenarioNames",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.TrustedAgainOnceRefused",
+      "to": "scenarios.ScenarioPackages",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.TrustedAgainOnceRefused",
+      "to": "std/system.ExitStatus",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.TrustedAgainOnceRefused",
+      "to": "std/algebra.Counts",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.TrustedAgainOnceRefused",
+      "to": "scenarios.NpmChecks",
+      "kind": "deps"
+    },
+    {
       "from": "scenarios.TrustRefusedSaid",
-      "to": "publication.PublishOnNpm",
+      "to": "publication.TrustOnNpm",
       "kind": "verifies"
     },
     {
@@ -2967,12 +3626,27 @@
     },
     {
       "from": "scenarios.TrustRefusedSaid",
-      "to": "publication.PublishOnNpm",
+      "to": "publication.TrustOnNpm",
       "kind": "deps"
     },
     {
       "from": "scenarios.TrustRefusedSaid",
       "to": "scenarios.NpmKept",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.TrustRefusedSaid",
+      "to": "std/repository.RunsKept",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.TrustRefusedSaid",
+      "to": "scenarios.ScenarioNames",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.TrustRefusedSaid",
+      "to": "scenarios.ScenarioPackages",
       "kind": "deps"
     },
     {
@@ -3397,6 +4071,11 @@
     },
     {
       "from": "taken.PublishedTaken",
+      "to": "publication.TrustOnNpm",
+      "kind": "chooses"
+    },
+    {
+      "from": "taken.PublishedTaken",
       "to": "registry.NpmRegistry",
       "kind": "chooses"
     },
@@ -3413,6 +4092,11 @@
     {
       "from": "taken.PublishedTaken",
       "to": "publication.ReleasesOfALibrary",
+      "kind": "chooses"
+    },
+    {
+      "from": "taken.PublishedTaken",
+      "to": "std/repository.GitHubCliRuns",
       "kind": "chooses"
     },
     {
@@ -3457,5 +4141,11 @@
     }
   ],
   "resolutions": [],
-  "diagnostics": []
+  "diagnostics": [
+    {
+      "severity": "warning",
+      "where": "evidence",
+      "what": "5 nodes of code a scenario or a rule's cases check, with branches they must run each way, and no measure of what they run that speaks of the code as it is: trame coverage measures it"
+    }
+  ]
 }

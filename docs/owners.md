@@ -4,9 +4,9 @@
 
 | Owner | To decide or settle | Errors | To watch | Owns |
 |---|---|---|---|---|
-| Trame's maintainers | 0 | 0 | 4 | 0 |
+| Trame's maintainers | 0 | 0 | 6 | 0 |
 | claude | 0 | 0 | 0 | 16 |
-| trame | 0 | 0 | 11 | 780 |
+| trame | 0 | 0 | 18 | 780 |
 
 <a id="Trame's maintainers"></a>
 
@@ -16,6 +16,8 @@
 
 | Severity | Code | What | Where | Owner | Consequence |
 |---|---|---|---|---|---|
+| warning | `check-stale` | Checked on another build of its artefacts, by another version of its program or another engine: to check again | [The candidate plays the laws](sdlc.md#CandidateKeepsTheLaws) | Trame's maintainers |  |
+| warning | `check-stale` | Checked on another build of its artefacts, by another version of its program or another engine: to check again | [The candidate runs on the machine](sdlc.md#CandidateRunsOnTheMachine) | Trame's maintainers |  |
 | warning | `check-awaited` | To run: trame ship runs it on the artefacts it checks | [The keys our people declare are those GitHub publishes](sdlc.md#KeysAsPublished) | Trame's maintainers |  |
 | warning | `check-stale` | Checked on another build of its artefacts, by another version of its program or another engine: to check again | [The machine has what Trame needs](sdlc.md#MachineAsked) | Trame's maintainers |  |
 | warning | `check-stale` | Checked on another build of its artefacts, by another version of its program or another engine: to check again | [trame plan runs in the engine](sdlc.md#PlanRunsInTheEngine) | Trame's maintainers |  |
@@ -56,14 +58,21 @@ Nothing to decide or watch.
 
 | Severity | Code | What | Where | Owner | Consequence |
 |---|---|---|---|---|---|
+| warning | `coverage-awaited` | 1 node of code a scenario or a rule's cases check, with branches they must run each way, and no measure of what they run that speaks of the code as it is: trame coverage measures it | evidence | trame |  |
 | warning | `package-behind` | 1 breaking release behind the latest (7.0.2), reported on 2026-12-11 | [TypeScript 7](packages.md#TypeScriptSevenPackage) | trame |  |
 | warning | `adoption-stale` | What it adopts has changed since it was adopted on 10 December 2026: to adopt again (trame evidence principles.EvidenceSealed adopted --by trame), or to decide otherwise | [Evidence is sealed as its project chooses](principles.md#EvidenceSealed) | trame |  |
+| warning | `artifact-stale` | Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again | [The candidate engine](sdlc.md#EngineCandidate) | trame |  |
 | warning | `shipment-awaits` | To ship: The engine is unknown | [Into the main branch](sdlc.md#IntoMain) | trame |  |
 | warning | `shipment-awaits` | To ship: The keys our people declare are those GitHub publishes is unknown | [Into the main branch](sdlc.md#IntoMain) | trame |  |
 | warning | `shipment-awaits` | To ship: The machine has what Trame needs is unknown | [Into the main branch](sdlc.md#IntoMain) | trame |  |
 | warning | `shipment-awaits` | To ship: trame plan runs in the engine is unknown | [Into the main branch](sdlc.md#IntoMain) | trame |  |
+| warning | `shipment-awaits` | To ship: The candidate runs on the machine is unknown | [Into the main branch](sdlc.md#IntoMain) | trame |  |
+| warning | `shipment-awaits` | To ship: The candidate engine is unknown | [The next generation](sdlc.md#NextGeneration) | trame |  |
+| warning | `shipment-awaits` | To ship: The candidate plays the laws is unknown | [The next generation](sdlc.md#NextGeneration) | trame |  |
+| warning | `shipment-awaits` | To ship: The candidate runs on the machine is unknown | [The next generation](sdlc.md#NextGeneration) | trame |  |
 | warning | `shipment-awaits` | To ship: The engine is unknown | [On npm](sdlc.md#OnNpm) | trame |  |
 | warning | `shipment-awaits` | To ship: The repository is read from GitHub is unknown | [The repository as decided](sdlc.md#RepositorySet) | trame |  |
+| warning | `shipment-awaits` | To ship: The candidate runs on the machine is unknown | [The repository as decided](sdlc.md#RepositorySet) | trame |  |
 | warning | `artifact-not-built` | Not built yet: trame ship builds it | [The repository's site](sdlc.md#SiteFiles) | trame |  |
 | warning | `shipment-awaits` | To ship: The repository's site is unknown | [The site on GitHub Pages](sdlc.md#SiteOnPages) | trame |  |
 | warning | `artifact-stale` | Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again | [The engine](sdlc.md#TheEngine) | trame |  |
@@ -377,9 +386,9 @@ Nothing to decide or watch.
 | [Checked by TypeScript 7](platform.md#CheckedByTypeScriptSeven) | Implementation | **held** |
 | [Checked by TypeScript 6](platform.md#CheckedByTypeScriptSix) | Implementation |  |
 | [The TypeScript compiler reads the declarations](platform.md#CompilerReadsDeclarations) | Technical choice | **held** |
-| [System files, for reading](platform.md#DiskReading) | Implementation | **held** |
-| [Trees on disk](platform.md#DiskTrees) | Implementation | **held** |
-| [System files, for writing](platform.md#DiskWriting) | Implementation | **held** |
+| [System files, for reading](platform.md#DiskReading) | Implementation | **unknown** |
+| [Trees on disk](platform.md#DiskTrees) | Implementation | **unknown** |
+| [System files, for writing](platform.md#DiskWriting) | Implementation | **unknown** |
 | [Each origin its source](platform.md#EachOriginItsSource) | Technical choice | **held** |
 | [Where the engine's own files are](platform.md#EngineFiles) | Decision |  |
 | [The engine's own files sit beside its code](platform.md#EngineFilesBesideCode) | Technical choice | **held** |
@@ -401,17 +410,17 @@ Nothing to decide or watch.
 | [Terminal in memory](platform.md#MemoryTerminal) | Function | **held** |
 | [Command line](platform.md#NodeCommandLine) | Implementation | **held** |
 | [SHA-256 hashes](platform.md#NodeHashing) | Implementation | **held** |
-| [On a machine, Node.js reads, writes and runs](platform.md#NodeMachine) | Technical choice | **held** |
+| [On a machine, Node.js reads, writes and runs](platform.md#NodeMachine) | Technical choice | **unknown** |
 | [Node paths](platform.md#NodePaths) | Implementation | **held** |
 | [NodePlatform](platform.md#NodePlatform) | Technical choice | **held** |
-| [Node process](platform.md#NodeProcess) | Implementation | **held** |
-| [Node programs](platform.md#NodePrograms) | Implementation | **held** |
-| [Node terminal](platform.md#NodeTerminal) | Implementation | **held** |
+| [Node process](platform.md#NodeProcess) | Implementation | **unknown** |
+| [Node programs](platform.md#NodePrograms) | Implementation | **unknown** |
+| [Node terminal](platform.md#NodeTerminal) | Implementation | **unknown** |
 | [No installer in test](platform.md#NoInstallsInTest) | Implementation | **held** |
 | [No registry in test](platform.md#NoReportsInTest) | Function | **held** |
-| [npm installs](platform.md#NpmInstall) | Implementation | **held** |
+| [npm installs](platform.md#NpmInstall) | Implementation | **unknown** |
 | [npm on this machine](platform.md#NpmOnThisMachine) | Technical choice | **unknown** |
-| [npm's reports](platform.md#NpmReports) | Implementation | **held** |
+| [npm's reports](platform.md#NpmReports) | Implementation | **unknown** |
 | [The sources of the origins are chosen](platform.md#OriginsChosen) | Architecture decision | **held** |
 | [The origins of the scenarios](platform.md#OriginsOfTheScenarios) | Technical choice | **held** |
 | [Packages by their origin](platform.md#PackagesByOrigin) | Implementation | **held** |
@@ -424,10 +433,10 @@ Nothing to decide or watch.
 | [A run is kept while what it reads is as it was](platform.md#RunsByWhatTheyRead) | Technical choice | **held** |
 | [Runs kept in the process](platform.md#RunsInTheProcess) | Implementation | **held** |
 | [In the scenarios, runs are kept in the process](platform.md#RunsKeptInTheProcess) | Technical choice | **held** |
-| [On a machine, runs are kept on disk](platform.md#RunsKeptOnDisk) | Technical choice | **held** |
-| [Runs kept on disk](platform.md#RunsOnDisk) | Implementation | **held** |
+| [On a machine, runs are kept on disk](platform.md#RunsKeptOnDisk) | Technical choice | **unknown** |
+| [Runs kept on disk](platform.md#RunsOnDisk) | Implementation | **unknown** |
 | [Stopped clock](platform.md#StoppedClock) | Function | **held** |
-| [System clock](platform.md#SystemClock) | Implementation | **held** |
+| [System clock](platform.md#SystemClock) | Implementation | **unknown** |
 | [Day of the scenarios](platform.md#TestDay) | Decision |  |
 | [Time of the scenarios](platform.md#TestTime) | Decision |  |
 | [Trame's names on npm](platform.md#TrameNamesOnNpm) | Technical choice | **unknown** |
@@ -470,10 +479,10 @@ Nothing to decide or watch.
 | [A reading is kept by the code that reads](principles.md#ReadingsKeptByTheirCode) | Architecture decision | **held** |
 | [A part of a value is removed by a removal](principles.md#RemovedByARemoval) | Architecture decision | **held** |
 | [A rule's cases are measured](principles.md#RulesCasesMeasured) | Architecture decision | **held** |
-| [A run is kept while what it reads is as it was](principles.md#RunsKept) | Architecture decision | **held** |
+| [A run is kept while what it reads is as it was](principles.md#RunsKept) | Architecture decision | **unknown** |
 | [A scenario decides for itself](principles.md#ScenariosDecideForThemselves) | Architecture decision | **held** |
 | [Trame's SDLC runs with std's tooling](principles.md#SdlcWithStdTooling) | Architecture decision | **unknown** |
-| [A version ships through the graph](principles.md#ShippedThroughTheGraph) | Architecture decision | **held** |
+| [A version ships through the graph](principles.md#ShippedThroughTheGraph) | Architecture decision | **unknown** |
 | [A technology is chosen in one node](principles.md#TechnologyInOneNode) | Architecture decision | **unknown** |
 | [Trame builds Trame](principles.md#TrameBuildsTrame) | Architecture decision | **held** |
 | [Types checked by TypeScript 7](principles.md#TypesCheckedByTypeScriptSeven) | Architecture decision | **held** |
@@ -725,13 +734,13 @@ Nothing to decide or watch.
 | [GitHub merges once it holds, asked in a session](sdlc.md#AutoMergeInASession) | Technical choice | **unknown** |
 | [GitHub merges once it holds, asked by its command line](sdlc.md#AutoMergeOnTheMachine) | Technical choice | **unknown** |
 | [The candidate is checked by programs](sdlc.md#CandidateChecked) | Obligation |  |
-| [The candidate plays the laws](sdlc.md#CandidateKeepsTheLaws) | Check | **held** |
-| [The candidate runs on the machine](sdlc.md#CandidateRunsOnTheMachine) | Check | **held** |
+| [The candidate plays the laws](sdlc.md#CandidateKeepsTheLaws) | Check | **unknown** |
+| [The candidate runs on the machine](sdlc.md#CandidateRunsOnTheMachine) | Check | **unknown** |
 | [The commands Trame takes from std](sdlc.md#CommandsOfStd) | Technical choice | **held** |
 | [The commands Trame takes from libs/commands](sdlc.md#CommandsWrittenOnce) | Technical choice | **unknown** |
 | [What the scenarios run is measured](sdlc.md#CoverageMeasured) | Check | **held** |
 | [Its callers identified](sdlc.md#EngineCallersIdentified) | Obligation |  |
-| [The candidate engine](sdlc.md#EngineCandidate) | Artefact | **held** |
+| [The candidate engine](sdlc.md#EngineCandidate) | Artefact | **unknown** |
 | [The packages are safe](sdlc.md#EnginePackagesSafe) | Obligation |  |
 | [The engine is verified](sdlc.md#EngineVerified) | Obligation |  |
 | [How a generation is made](sdlc.md#GenerationMode) | Policy |  |
@@ -753,7 +762,7 @@ Nothing to decide or watch.
 | [Trame's maintainers](sdlc.md#Maintainers) | Role |  |
 | [What people decided is merged by a person](sdlc.md#MergedByPeopleWhenTheyDecided) | Architecture decision | **held** |
 | [How a change merges](sdlc.md#MergeMode) | Policy |  |
-| [The next generation](sdlc.md#NextGeneration) | Shipment | **held** |
+| [The next generation](sdlc.md#NextGeneration) | Shipment | **unknown** |
 | [How a generation is published on npm](sdlc.md#NpmSettings) | Decision |  |
 | [The npm workflow](sdlc.md#NpmWorkflow) | Artefact | **held** |
 | [One site, made from the graphs](sdlc.md#OneSiteFromTheGraphs) | Architecture decision | **unknown** |
@@ -929,7 +938,6 @@ Nothing to decide or watch.
 | warning | `branch-untested` | 2 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: r.trigger.type === TriggerType.command (src/code/platform/command-line.ts:14, never the way not written), response.status === undefined (src/code/platform/command-line.ts:32, never the way at line 32) | [Command line](platform.md#NodeCommandLine) | to be assigned |  |
 | warning | `branch-untested` | 2 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: wanted.at !== undefined (src/code/platform/packages-by-origin.ts:18, never the way at line 18), found === undefined (src/code/platform/packages-by-origin.ts:26, never the way at line 26) | [Packages by their origin](platform.md#PackagesByOrigin) | to be assigned |  |
 | warning | `branch-untested` | 2 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: known.has(key) (src/code/platform/runs-on-disk.ts:65, never the way at line 65), file === undefined \|\| dir === undefined (src/code/platform/runs-on-disk.ts:75, never the way not written) | [Readings kept on disk](platform.md#ReadingsOnDisk) | to be assigned |  |
-| warning | `branch-untested` | 4 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: name.startsWith(before) (src/code/platform/tsx-loader.ts:20, never the way not written), under(file, engine) (src/code/platform/tsx-loader.ts:36, never the way not written), sources === undefined (src/code/platform/tsx-loader.ts:42, never the way at line 42), parentURL === undefined (src/code/platform/tsx-loader.ts:51, never the way at line 51) | [tsx loader](platform.md#TsxLoader) | to be assigned |  |
 | warning | `branch-untested` | 5 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: !sourceMap (src/code/platform/v8-coverage.ts:116, never the way at line 116), found (src/code/platform/v8-coverage.ts:130, never the way not written), found && start !== undefined (src/code/platform/v8-coverage.ts:131, never the way at line 131), offset === undefined (src/code/platform/v8-coverage.ts:151, never the way at line 151), m.counts[i] (src/code/platform/v8-coverage.ts:154, never the way at line 154) | [V8's coverage](platform.md#V8Coverage) | to be assigned |  |
 | warning | `branch-untested` | 3 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: !language (src/code/platform/web-tree-sitter.ts:19, never the way at line 19), child (src/code/platform/web-tree-sitter.ts:36, never the way not written), !tree (src/code/platform/web-tree-sitter.ts:50, never the way at line 51) | [tree-sitter in WebAssembly](platform.md#WebTreeSitter) | to be assigned |  |
 | warning | `branch-untested` | 1 branch the scenarios and the rules' cases do not run each way: play the case that takes the way left: code (src/code/sdlc/advance-a-generation.ts:28, never the way at line 28) | [Advance](sdlc.md#AdvanceAGeneration) | to be assigned |  |

@@ -103,7 +103,7 @@ The settings of the command propagate: the project at the repository's root answ
 | [Browser](taken.md#Browser) | none | — |
 | [Local](taken.md#Local) | none | — |
 
-Decides 7 branches of the code:
+Decides 6 branches of the code:
 
 - [Propagate](#Propagate), `src/code/commands/propagate.ts:14`, Rule, `at === undefined`
 - [Propagate](#Propagate), `src/code/commands/propagate.ts:15`, Rule, `!person`
@@ -111,10 +111,9 @@ Decides 7 branches of the code:
 - [Propagate](#Propagate), `src/code/commands/propagate.ts:50`, Rule, `(await run(p, upgrading, [engine.upgrade])) !== exit.success`
 - [Propagate](#Propagate), `src/code/commands/propagate.ts:54`, Rule, `(await run(p, writing, [engine.ship, p.runners, engine.by, person])) !== exit.success`
 - [Propagate](#Propagate), `src/code/commands/propagate.ts:57`, Rule, `(await run(p, building, [engine.build], p.day ? { [engine.today]: p.day } : undefined)) !== exit.success`
-- [Every project of the repository, published on npm](../.trame/npm/docs/publication.md#PublishAllOnNpm), `.trame/npm/src/code/publish-all-on-npm.ts:18`, Rule, `(await programs.run({ program: launcher, args, dir: p.dir, said: say.publishing(p.name) })) !== exit.success`
 
 - Owner: trame
-- Used by: [Propagate](#Propagate), [Every project of the repository, published on npm](../.trame/npm/docs/publication.md#PublishAllOnNpm)
+- Used by: [Propagate](#Propagate), [The repository's projects on npm](../.trame/npm/docs/publication.md#ProjectsOnNpm)
 - Implemented by: [The scenarios' repository](../.trame/npm/docs/scenarios.md#RepositoryOfTheScenarios), [How the scenarios' versions are carried](scenarios.md#ScenarioPropagation)
 
 <a id="PullRequestSettings"></a>
@@ -216,8 +215,6 @@ Triggered by `command bring-back`
 
 - Rule: 2
 - Data: 6
-
-The scenarios run 8 of the 8 branches they measure each way.
 
 - Owner: trame
 - Parameters: `settings` ← [How runs are brought back](#BringingBackSettings) · `runs` ← [The runs of a repository](repository.md#Runs) · `evidence` ← [The project's evidence](engine.md#ProjectEvidence) · `say` ← [What the library's commands say](#CommandWords) · `exit` ← [Exit status](system.md#ExitStatus) · `counts` ← [Counts](algebra.md#Counts) · `texts` ← [Texts](algebra.md#Texts) · `posix` ← [POSIX signals and errors](system.md#Posix)

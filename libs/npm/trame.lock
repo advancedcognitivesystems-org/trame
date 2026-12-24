@@ -28,6 +28,12 @@
       "consequences": "26465b21",
       "rejected": "72f771d8"
     },
+    "publication.TrustLine": {
+      "statement": "68a9d2d9",
+      "constants": "b282dd6f",
+      "source": "47c55af0",
+      "url": "6a09e667"
+    },
     "registry.InTheProjectsModules": {
       "statement": "8591fea2",
       "context": "41dcd5d3",
@@ -74,6 +80,12 @@
       "statement": "9c355533",
       "constants": "f6869ed2",
       "source": "8c9bee2e",
+      "url": "e5485e38"
+    },
+    "registry.NpmTrustRevoked": {
+      "statement": "ba84ac38",
+      "constants": "e20cdb54",
+      "source": "1dc5e136",
       "url": "e5485e38"
     },
     "registry.NpmWords": {

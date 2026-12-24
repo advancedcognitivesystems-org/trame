@@ -137,7 +137,7 @@ Whoever reaches the entry point, unidentified: on a network, anyone on it; on a 
 
 - Owner: trame
 - Serves: [Who calls, named once](product.md#CallersNamed)
-- May call: [Build](../.trame/commands/docs/commands.md#Build), [Coverage](../.trame/commands/docs/commands.md#Coverage), [Dev](../.trame/commands/docs/commands.md#Dev), [Export](../.trame/commands/docs/commands.md#Export), [Payload](../.trame/commands/docs/commands.md#Payload), [Plan](../.trame/commands/docs/commands.md#Plan), [Snapshot](../.trame/commands/docs/commands.md#Snapshot), [View](../.trame/commands/docs/commands.md#View), [Show the graph](../.trame/documents/docs/browser.md#ShowGraph), [Published on npm](../.trame/npm/docs/publication.md#PublishOnNpm)
+- May call: [Build](../.trame/commands/docs/commands.md#Build), [Coverage](../.trame/commands/docs/commands.md#Coverage), [Dev](../.trame/commands/docs/commands.md#Dev), [Export](../.trame/commands/docs/commands.md#Export), [Payload](../.trame/commands/docs/commands.md#Payload), [Plan](../.trame/commands/docs/commands.md#Plan), [Snapshot](../.trame/commands/docs/commands.md#Snapshot), [View](../.trame/commands/docs/commands.md#View), [Show the graph](../.trame/documents/docs/browser.md#ShowGraph), [Published on npm](../.trame/npm/docs/publication.md#PublishOnNpm), [A package's workflow, trusted again](../.trame/npm/docs/publication.md#TrustOnNpm)
 
 <a id="TheOperators"></a>
 
@@ -152,7 +152,7 @@ The people who run the product's machines and its deployments: they reach every 
 
 - Owner: trame
 - Serves: [Who calls, named once](product.md#CallersNamed)
-- May call: [Bring a run back](commands.md#BringBack), [Make the repository's site](commands.md#MakeSite), [Merge a pull request](commands.md#MergePullRequest), [Open a pull request](commands.md#OpenPullRequest), [Propagate](commands.md#Propagate), [Every project of the repository, published on npm](../.trame/npm/docs/publication.md#PublishAllOnNpm)
+- May call: [Bring a run back](commands.md#BringBack), [Make the repository's site](commands.md#MakeSite), [Merge a pull request](commands.md#MergePullRequest), [Open a pull request](commands.md#OpenPullRequest), [Propagate](commands.md#Propagate), [Every project of the repository, published on npm](../.trame/npm/docs/publication.md#PublishAllOnNpm), [Every project's workflow, trusted again](../.trame/npm/docs/publication.md#TrustAllOnNpm)
 
 <a id="TheSystem"></a>
 

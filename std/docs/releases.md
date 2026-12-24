@@ -950,6 +950,22 @@ The package sources say what a version runs with, offers and holds, and which pa
 - Released by: trame
 - Serves: [Who calls, named once](product.md#CallersNamed), [Commands chosen, not written again](product.md#ChosenCommands), [A published value is cited, not copied](product.md#CitedNotCopied), [Known designs, named](product.md#KnownDesigns), [Ports of the platform, realized once](product.md#RealizedOnce), [Shared operations instead of literals](product.md#SharedOperations), [Rules applied, not written again](product.md#SharedRules), [Versions that hold](product.md#VersionsThatHold)
 
+<a id="R0_54_0"></a>
+
+### Version 0.54.0
+
+`R0_54_0` · `src/releases.ts:831`
+
+A workflow's newest run, and the failed jobs of a run run again: Runs.last and Runs.rerun, realized by GitHub's command line (GitHubCliRuns, with the standard GitHubRunsAgain) and kept in memory (RunsInMemory), for libs/npm's npm-trust
+
+- Version: `0.54.0`
+- Released on: 24 December 2026
+- Fingerprint: `eab6475ddf7c6201`
+- Language: the repository's, shared
+
+- Released by: trame
+- Serves: [Who calls, named once](product.md#CallersNamed), [Commands chosen, not written again](product.md#ChosenCommands), [A published value is cited, not copied](product.md#CitedNotCopied), [Known designs, named](product.md#KnownDesigns), [Ports of the platform, realized once](product.md#RealizedOnce), [Shared operations instead of literals](product.md#SharedOperations), [Rules applied, not written again](product.md#SharedRules), [Versions that hold](product.md#VersionsThatHold)
+
 <a id="R0_6_0"></a>
 
 ### Version 0.6.0

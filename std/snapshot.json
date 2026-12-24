@@ -3946,6 +3946,19 @@
       }
     },
     {
+      "id": "releases.R0_54_0",
+      "kind": "release",
+      "title": "Version 0.54.0",
+      "fields": {
+        "owner": "trame",
+        "version": "0.54.0",
+        "date": "2026-12-24",
+        "what": "A workflow's newest run, and the failed jobs of a run run again: Runs.last and Runs.rerun, realized by GitHub's command line (GitHubCliRuns, with the standard GitHubRunsAgain) and kept in memory (RunsInMemory), for libs/npm's npm-trust",
+        "fingerprint": "eab6475ddf7c6201",
+        "language": "shared"
+      }
+    },
+    {
       "id": "releases.R0_6_0",
       "kind": "release",
       "title": "Version 0.6.0",
@@ -4343,6 +4356,7 @@
         "owner": "trame",
         "deps": {
           "gh": "repository.GitHubRunsCli",
+          "again": "repository.GitHubRunsAgain",
           "named": "repository.EvidenceArtefacts",
           "sha": "algorithms.Sha256",
           "cli": "system.NodeCli",
@@ -4786,6 +4800,62 @@
       }
     },
     {
+      "id": "repository.GitHubRunsAgain",
+      "kind": "standard",
+      "title": "GitHub's runs, listed and run again",
+      "fields": {
+        "owner": "trame",
+        "source": "GitHub CLI manual: gh run list (--workflow, --limit, --json, its fields databaseId and conclusion); gh run rerun (--failed)",
+        "url": "https://cli.github.com/manual/gh_run_rerun",
+        "constants": {
+          "list": {
+            "value": "list",
+            "meaning": "Lists a repository's runs, newest first"
+          },
+          "workflow": {
+            "value": "--workflow",
+            "meaning": "The runs of one workflow, named by its file"
+          },
+          "limit": {
+            "value": "--limit",
+            "meaning": "How many runs are listed"
+          },
+          "newest": {
+            "value": "1",
+            "meaning": "The newest run alone"
+          },
+          "json": {
+            "value": "--json",
+            "meaning": "The fields of each run, written as JSON"
+          },
+          "separator": {
+            "value": ",",
+            "meaning": "Separates the fields asked"
+          },
+          "id": {
+            "value": "databaseId",
+            "meaning": "The field that holds a run's number"
+          },
+          "conclusion": {
+            "value": "conclusion",
+            "meaning": "The field that says how a run ended, empty while it runs"
+          },
+          "failure": {
+            "value": "failure",
+            "meaning": "The conclusion of a run that failed"
+          },
+          "rerun": {
+            "value": "rerun",
+            "meaning": "Runs a run again"
+          },
+          "failed": {
+            "value": "--failed",
+            "meaning": "Only the jobs that failed"
+          }
+        }
+      }
+    },
+    {
       "id": "repository.GitHubRunsCli",
       "kind": "standard",
       "title": "GitHub's runs and attestations",
@@ -5131,6 +5201,16 @@
             "network",
             "read",
             "write",
+            "asynchronous"
+          ],
+          "last": [
+            "process",
+            "network",
+            "asynchronous"
+          ],
+          "rerun": [
+            "process",
+            "network",
             "asynchronous"
           ]
         }
@@ -6504,7 +6584,7 @@
       "id": "sdlc.NextVersion",
       "kind": "shipment",
       "title": "The next version",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "target": "version"
@@ -6552,7 +6632,7 @@
       "id": "sdlc.OnNpm",
       "kind": "shipment",
       "title": "On npm",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "target": "npm"
@@ -6678,7 +6758,7 @@
       "id": "sdlc.TheLibrary",
       "kind": "artifact",
       "title": "The standard library",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "path": "src",
@@ -7089,9 +7169,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "npm",
-        "version": "0.4.1",
+        "version": "0.5.0",
         "joins": "library",
-        "at": "../libs/npm/releases/0.4.1"
+        "at": "../libs/npm/releases/0.5.0"
       }
     },
     {
@@ -12216,6 +12296,46 @@
       "kind": "serves"
     },
     {
+      "from": "releases.R0_54_0",
+      "to": "product.CallersNamed",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_54_0",
+      "to": "product.ChosenCommands",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_54_0",
+      "to": "product.CitedNotCopied",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_54_0",
+      "to": "product.KnownDesigns",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_54_0",
+      "to": "product.RealizedOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_54_0",
+      "to": "product.SharedOperations",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_54_0",
+      "to": "product.SharedRules",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_54_0",
+      "to": "product.VersionsThatHold",
+      "kind": "serves"
+    },
+    {
       "from": "releases.R0_6_0",
       "to": "product.CitedNotCopied",
       "kind": "serves"
@@ -12552,6 +12672,11 @@
     },
     {
       "from": "repository.GitHubCliRuns",
+      "to": "repository.GitHubRunsAgain",
+      "kind": "deps"
+    },
+    {
+      "from": "repository.GitHubCliRuns",
       "to": "repository.EvidenceArtefacts",
       "kind": "deps"
     },
@@ -12602,6 +12727,11 @@
     },
     {
       "from": "repository.GitHubRepositoryApi",
+      "to": "product.CitedNotCopied",
+      "kind": "serves"
+    },
+    {
+      "from": "repository.GitHubRunsAgain",
       "to": "product.CitedNotCopied",
       "kind": "serves"
     },
@@ -14694,6 +14824,11 @@
       "from": "taken.PageTaken",
       "to": "taken.Browser",
       "kind": "environments"
+    },
+    {
+      "from": "taken.PublishedTaken",
+      "to": "repository.GitHubCliRuns",
+      "kind": "chooses"
     },
     {
       "from": "taken.PublishedTaken",

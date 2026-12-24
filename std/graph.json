@@ -5116,6 +5116,21 @@
       "diagnostics": []
     },
     {
+      "id": "releases.R0_54_0",
+      "kind": "release",
+      "title": "Version 0.54.0",
+      "source": "src/releases.ts:831",
+      "fields": {
+        "owner": "trame",
+        "version": "0.54.0",
+        "date": "2026-12-24",
+        "what": "A workflow's newest run, and the failed jobs of a run run again: Runs.last and Runs.rerun, realized by GitHub's command line (GitHubCliRuns, with the standard GitHubRunsAgain) and kept in memory (RunsInMemory), for libs/npm's npm-trust",
+        "fingerprint": "eab6475ddf7c6201",
+        "language": "shared"
+      },
+      "diagnostics": []
+    },
+    {
       "id": "releases.R0_6_0",
       "kind": "release",
       "title": "Version 0.6.0",
@@ -5545,11 +5560,12 @@
       "id": "repository.GitHubCliRuns",
       "kind": "implementation",
       "title": "GitHub's command line, for runs",
-      "source": "src/repository.ts:929",
+      "source": "src/repository.ts:972",
       "fields": {
         "owner": "trame",
         "deps": {
           "gh": "repository.GitHubRunsCli",
+          "again": "repository.GitHubRunsAgain",
           "named": "repository.EvidenceArtefacts",
           "sha": "algorithms.Sha256",
           "cli": "system.NodeCli",
@@ -5569,7 +5585,7 @@
       "id": "repository.GitHubCommitsOfAPath",
       "kind": "standard",
       "title": "GitHub's history of a path",
-      "source": "src/repository.ts:1001",
+      "source": "src/repository.ts:1058",
       "fields": {
         "owner": "trame",
         "source": "GitHub Docs, Differences between commit views (the history of a file or directory: the commits of a branch that changed it)",
@@ -6002,10 +6018,68 @@
       "diagnostics": []
     },
     {
+      "id": "repository.GitHubRunsAgain",
+      "kind": "standard",
+      "title": "GitHub's runs, listed and run again",
+      "source": "src/repository.ts:945",
+      "fields": {
+        "owner": "trame",
+        "source": "GitHub CLI manual: gh run list (--workflow, --limit, --json, its fields databaseId and conclusion); gh run rerun (--failed)",
+        "url": "https://cli.github.com/manual/gh_run_rerun",
+        "constants": {
+          "list": {
+            "value": "list",
+            "meaning": "Lists a repository's runs, newest first"
+          },
+          "workflow": {
+            "value": "--workflow",
+            "meaning": "The runs of one workflow, named by its file"
+          },
+          "limit": {
+            "value": "--limit",
+            "meaning": "How many runs are listed"
+          },
+          "newest": {
+            "value": "1",
+            "meaning": "The newest run alone"
+          },
+          "json": {
+            "value": "--json",
+            "meaning": "The fields of each run, written as JSON"
+          },
+          "separator": {
+            "value": ",",
+            "meaning": "Separates the fields asked"
+          },
+          "id": {
+            "value": "databaseId",
+            "meaning": "The field that holds a run's number"
+          },
+          "conclusion": {
+            "value": "conclusion",
+            "meaning": "The field that says how a run ended, empty while it runs"
+          },
+          "failure": {
+            "value": "failure",
+            "meaning": "The conclusion of a run that failed"
+          },
+          "rerun": {
+            "value": "rerun",
+            "meaning": "Runs a run again"
+          },
+          "failed": {
+            "value": "--failed",
+            "meaning": "Only the jobs that failed"
+          }
+        }
+      },
+      "diagnostics": []
+    },
+    {
       "id": "repository.GitHubRunsCli",
       "kind": "standard",
       "title": "GitHub's runs and attestations",
-      "source": "src/repository.ts:904",
+      "source": "src/repository.ts:921",
       "fields": {
         "owner": "trame",
         "source": "GitHub CLI manual: gh run download (--repo, --pattern, --dir); gh attestation verify (--repo)",
@@ -6059,7 +6133,7 @@
       "id": "repository.HistoryOnGitHub",
       "kind": "function",
       "title": "A project's history on GitHub",
-      "source": "src/repository.ts:1019",
+      "source": "src/repository.ts:1076",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -6075,7 +6149,7 @@
       "id": "repository.HistoryWhereTheRepositoryKeepsIt",
       "kind": "adr",
       "title": "A page carries its day; its history is where the repository keeps it",
-      "source": "src/repository.ts:1032",
+      "source": "src/repository.ts:1089",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -6186,7 +6260,7 @@
       "id": "repository.PlaceOnGitHubSettings",
       "kind": "port",
       "title": "Where a project is on GitHub",
-      "source": "src/repository.ts:994",
+      "source": "src/repository.ts:1051",
       "fields": {
         "owner": "trame",
         "declaredEffects": []
@@ -6379,7 +6453,7 @@
       "id": "repository.Runs",
       "kind": "port",
       "title": "The runs of a repository",
-      "source": "src/repository.ts:897",
+      "source": "src/repository.ts:911",
       "fields": {
         "owner": "trame",
         "declaredEffects": {
@@ -6388,6 +6462,16 @@
             "network",
             "read",
             "write",
+            "asynchronous"
+          ],
+          "last": [
+            "process",
+            "network",
+            "asynchronous"
+          ],
+          "rerun": [
+            "process",
+            "network",
             "asynchronous"
           ]
         }
@@ -6398,7 +6482,7 @@
       "id": "repository.RunsBroughtBack",
       "kind": "adr",
       "title": "What a run kept comes back by a pull request",
-      "source": "src/repository.ts:967",
+      "source": "src/repository.ts:1024",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -6415,7 +6499,7 @@
       "id": "repository.RunsInMemory",
       "kind": "function",
       "title": "Runs kept in memory",
-      "source": "src/repository.ts:950",
+      "source": "src/repository.ts:998",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -6427,7 +6511,7 @@
       "id": "repository.RunsKept",
       "kind": "port",
       "title": "The runs a scenario keeps",
-      "source": "src/repository.ts:944",
+      "source": "src/repository.ts:991",
       "fields": {
         "owner": "trame",
         "declaredEffects": []
@@ -8285,7 +8369,7 @@
       "kind": "shipment",
       "title": "The next version",
       "source": "src/sdlc.ts:104",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "target": "version"
@@ -8473,6 +8557,11 @@
             "obligation": "sdlc.FunctionsVerified"
           },
           {
+            "node": "npm/scenarios.TrustedAgainOnceRefused",
+            "via": "repository.RunsInMemory",
+            "obligation": "sdlc.FunctionsVerified"
+          },
+          {
             "node": "commands/scenarios.DevServesThePage",
             "via": "running.ClockStopped",
             "obligation": "sdlc.FunctionsVerified"
@@ -8499,6 +8588,11 @@
           },
           {
             "node": "npm/scenarios.RepositoryPublished",
+            "via": "tooling.ProgramRunsInMemory",
+            "obligation": "sdlc.FunctionsVerified"
+          },
+          {
+            "node": "npm/scenarios.RepositoryTrusted",
             "via": "tooling.ProgramRunsInMemory",
             "obligation": "sdlc.FunctionsVerified"
           },
@@ -8638,6 +8732,7 @@
           "repository.GitHubPagesSite",
           "repository.GitHubPullRequestsApi",
           "repository.GitHubRepositoryApi",
+          "repository.GitHubRunsAgain",
           "repository.GitHubRunsCli",
           "repository.HistoryOnGitHub",
           "repository.HistoryWhereTheRepositoryKeepsIt",
@@ -8811,9 +8906,7 @@
           "web.WebSpeechApi"
         ]
       },
-      "diagnostics": [
-        "warning: To ship: The standard library is unknown"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.NpmSettings",
@@ -8866,7 +8959,7 @@
       "kind": "shipment",
       "title": "On npm",
       "source": "src/sdlc.ts:169",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "target": "npm"
@@ -9003,6 +9096,7 @@
           "repository.GitHubPagesSite",
           "repository.GitHubPullRequestsApi",
           "repository.GitHubRepositoryApi",
+          "repository.GitHubRunsAgain",
           "repository.GitHubRunsCli",
           "repository.HistoryOnGitHub",
           "repository.HistoryWhereTheRepositoryKeepsIt",
@@ -9176,9 +9270,7 @@
           "web.WebSpeechApi"
         ]
       },
-      "diagnostics": [
-        "warning: To ship: The standard library is unknown"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.OurWayOfMerging",
@@ -9330,7 +9422,7 @@
       "kind": "artifact",
       "title": "The standard library",
       "source": "src/sdlc.ts:29",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "path": "src",
@@ -9344,11 +9436,9 @@
       },
       "result": {
         "path": "src",
-        "code": "2973a680"
+        "code": "75640959"
       },
-      "diagnostics": [
-        "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.VersionMode",
@@ -9785,9 +9875,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "npm",
-        "version": "0.4.1",
+        "version": "0.5.0",
         "joins": "library",
-        "at": "../libs/npm/releases/0.4.1"
+        "at": "../libs/npm/releases/0.5.0"
       },
       "diagnostics": []
     },
@@ -15502,6 +15592,46 @@
       "kind": "serves"
     },
     {
+      "from": "releases.R0_54_0",
+      "to": "product.CallersNamed",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_54_0",
+      "to": "product.ChosenCommands",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_54_0",
+      "to": "product.CitedNotCopied",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_54_0",
+      "to": "product.KnownDesigns",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_54_0",
+      "to": "product.RealizedOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_54_0",
+      "to": "product.SharedOperations",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_54_0",
+      "to": "product.SharedRules",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_54_0",
+      "to": "product.VersionsThatHold",
+      "kind": "serves"
+    },
+    {
       "from": "releases.R0_6_0",
       "to": "product.CitedNotCopied",
       "kind": "serves"
@@ -15838,6 +15968,11 @@
     },
     {
       "from": "repository.GitHubCliRuns",
+      "to": "repository.GitHubRunsAgain",
+      "kind": "deps"
+    },
+    {
+      "from": "repository.GitHubCliRuns",
       "to": "repository.EvidenceArtefacts",
       "kind": "deps"
     },
@@ -15888,6 +16023,11 @@
     },
     {
       "from": "repository.GitHubRepositoryApi",
+      "to": "product.CitedNotCopied",
+      "kind": "serves"
+    },
+    {
+      "from": "repository.GitHubRunsAgain",
       "to": "product.CitedNotCopied",
       "kind": "serves"
     },
@@ -18188,6 +18328,11 @@
     },
     {
       "from": "taken.PublishedTaken",
+      "to": "npm/publication.TrustOnNpm",
+      "kind": "chooses"
+    },
+    {
+      "from": "taken.PublishedTaken",
       "to": "npm/registry.NpmRegistry",
       "kind": "chooses"
     },
@@ -18204,6 +18349,11 @@
     {
       "from": "taken.PublishedTaken",
       "to": "npm/publication.ReleasesOfALibrary",
+      "kind": "chooses"
+    },
+    {
+      "from": "taken.PublishedTaken",
+      "to": "repository.GitHubCliRuns",
       "kind": "chooses"
     },
     {
@@ -19134,7 +19284,7 @@
     {
       "severity": "warning",
       "where": "evidence",
-      "what": "2 nodes of code a scenario or a rule's cases check, with branches they must run each way, and no measure of what they run that speaks of the code as it is: trame coverage measures it"
+      "what": "3 nodes of code a scenario or a rule's cases check, with branches they must run each way, and no measure of what they run that speaks of the code as it is: trame coverage measures it"
     }
   ]
 }

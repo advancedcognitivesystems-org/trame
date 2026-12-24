@@ -909,9 +909,9 @@ Package · `npmLibrary`
 
 - Owner: trame
 - Name: npm
-- Version: 0.4.1
+- Version: 0.5.0
 - How it joins the graph: library
-- Its path: ../libs/npm/releases/0.4.1
+- Its path: ../libs/npm/releases/0.5.0
 - Serves: A shipment runs elsewhere as it runs here
 
 ### std
@@ -920,9 +920,9 @@ Package · `stdLibrary`
 
 - Owner: trame
 - Name: std
-- Version: 0.53.0
+- Version: 0.54.0
 - How it joins the graph: library
-- Its path: ../std/releases/0.53.0
+- Its path: ../std/releases/0.54.0
 - Serves: A shipment runs elsewhere as it runs here
 
 ### What the libraries offer, taken: CommandsOnAMachine

@@ -2,9 +2,10 @@
 // a package npm does not know, nothing); a version installed in a project, an exact dev dependency of its manifest,
 // without its scripts, unless its manifest names that version already and the project holds it (since 0.2.0); the manifest of a directory, read
 // as npm wrote it; a version published from a copy of its directory with its manifest beside it, npm writing on the
-// terminal (it may ask the person a second factor), the copy removed after; whether npm trusts a publisher for a package,
-// as npm trust list gives them (none, when it says nothing it can read); a workflow attached, npm asking the person a
-// second factor on the terminal (since 0.3.0).
+// terminal (it may ask the person a second factor), the copy removed after; the publishers npm trusts for a package, by
+// their ids, as npm trust list --json writes them, one object after the other, each read once its lines make one (none,
+// when it writes nothing it can read; since 0.5.0); a publisher taken off by its id, and a workflow attached, npm asking
+// the person a second factor on the terminal (since 0.3.0, 0.5.0).
 
 import { execFileSync } from "node:child_process"
 import { cpSync, existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs"
@@ -13,7 +14,7 @@ import { join } from "node:path"
 import type { BodyOf } from "#trame/kernel"
 import type { NpmOnTheMachine } from "../registry"
 
-const body: BodyOf<typeof NpmOnTheMachine> = ({ words, packaging, trusting, place, node, encodings, json }) => {
+const body: BodyOf<typeof NpmOnTheMachine> = ({ words, packaging, trusting, revoking, text, place, node, encodings, json }) => {
   const installed = (at: string) => {
     const file = join(at, words.manifest)
     if (!existsSync(file)) return undefined
@@ -52,11 +53,33 @@ const body: BodyOf<typeof NpmOnTheMachine> = ({ words, packaging, trusting, plac
         rmSync(staging, { recursive: true, force: true })
       }
     },
-    trusted: (name) => {
+    trusts: (name) => {
       try {
-        // A list of publishers, or an object of them: either holds a key for each one.
-        const read: unknown = JSON.parse(execFileSync(words.program, [trusting.trust, trusting.list, name, words.json], { encoding: encodings.utf8 as BufferEncoding }))
-        return Boolean(Object.keys(Object(read)).length)
+        // npm may ask a second factor on the terminal: only what it writes as its answer is read.
+        const written = execFileSync(words.program, [trusting.trust, trusting.list, name, words.json], {
+          encoding: encodings.utf8 as BufferEncoding, stdio: [node.inherit, node.pipe, node.inherit] as ("inherit" | "pipe")[],
+        })
+        const ids: string[] = []
+        let lines: readonly string[] = []
+        for (const line of written.split(text.endOfLine)) {
+          lines = [...lines, line]
+          try {
+            const id: unknown = Object(JSON.parse(lines.join(text.endOfLine)))[revoking.field]
+            if (id !== undefined) ids.push(String(id))
+            lines = []
+          } catch {
+            // Not an object yet: its next line goes on with it.
+          }
+        }
+        return ids
+      } catch {
+        return []
+      }
+    },
+    revoke: (name, id) => {
+      try {
+        execFileSync(words.program, [trusting.trust, revoking.revoke, name, revoking.id, id], { stdio: node.inherit as "inherit" })
+        return true
       } catch {
         return false
       }

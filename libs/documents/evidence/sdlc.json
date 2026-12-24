@@ -1731,5 +1731,16 @@
     "by": "claude",
     "signature": "ssh",
     "seal": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg+0iF9eZOvgoRB51NSWy/wuDUuY\nGmL8+cpw6OJwMvppIAAAAOdHJhbWUtZXZpZGVuY2UAAAAAAAAABnNoYTUxMgAAAFMAAAAL\nc3NoLWVkMjU1MTkAAABAUspJFqt1PHADR4d+5Hk6sPdvMP5dHdoUOII6mCJfY6l+qjsVtj\nHyMhKhZzxVCV+Vb/RouTVLPqRn70E/lI3GDQ==\n-----END SSH SIGNATURE-----"
+  },
+  {
+    "node": "sdlc.RunnersWritten",
+    "at": "2026-12-24",
+    "source": "shipped",
+    "value": 1,
+    "fingerprint": "64d21349",
+    "url": "evidence/shipments/RunnersWritten-2026-12-24-64d21349.json",
+    "by": "claude",
+    "signature": "ssh",
+    "seal": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg+0iF9eZOvgoRB51NSWy/wuDUuY\nGmL8+cpw6OJwMvppIAAAAOdHJhbWUtZXZpZGVuY2UAAAAAAAAABnNoYTUxMgAAAFMAAAAL\nc3NoLWVkMjU1MTkAAABAAXOAlKNH0VzeiqHMXuhEMwi0UPLiI/aQKqHHHst4/0wPcJu3a3\nDCl5pyv9TADph7QcwirMX1A7k0e3nI82pfAQ==\n-----END SSH SIGNATURE-----"
   }
 ]

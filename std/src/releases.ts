@@ -824,3 +824,16 @@ export const R0_53_0 = release({
   language: "shared",
   serves: [CallersNamed, ChosenCommands, CitedNotCopied, KnownDesigns, RealizedOnce, SharedOperations, SharedRules, VersionsThatHold],
 })
+
+/**
+ * Version 0.54.0
+ */
+export const R0_54_0 = release({
+  owner: "trame",
+  version: "0.54.0",
+  date: "2026-12-24",
+  what: "A workflow's newest run, and the failed jobs of a run run again: Runs.last and Runs.rerun, realized by GitHub's command line (GitHubCliRuns, with the standard GitHubRunsAgain) and kept in memory (RunsInMemory), for libs/npm's npm-trust",
+  fingerprint: "eab6475ddf7c6201",
+  language: "shared",
+  serves: [CallersNamed, ChosenCommands, CitedNotCopied, KnownDesigns, RealizedOnce, SharedOperations, SharedRules, VersionsThatHold],
+})

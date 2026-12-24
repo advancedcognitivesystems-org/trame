@@ -14,8 +14,11 @@ import { ProjectOfTheScenario, ProjectCompiledHere, type ProjectChosen } from "#
 import { ExitStatus, NpmManifest, NodeModuleSpecifiers, Posix } from "#std/system"
 import { Counts, Sequences } from "#std/algebra"
 import { Strategy, Adapter, Plugin } from "#std/patterns"
+import { RunsInMemory, RunsKept } from "#std/repository"
 import { NpmCli, NpmNames, NpmRegistry, NpmWords, NpmPackaging, type NamesOnNpm } from "./registry"
-import { PublishOnNpm, PublishAllOnNpm, PublicationWords, PublicationLine, ReleasesOfALibrary } from "./publication"
+import {
+  PublishOnNpm, PublishAllOnNpm, TrustOnNpm, TrustAllOnNpm, NewestFrozen, ProjectsOnNpm, PublicationWords, PublicationLine, TrustLine, TrustWords, ReleasesOfALibrary,
+} from "./publication"
 import { ReachedFromNpm } from "./product"
 import { WordsLanguage } from "./words"
 
@@ -23,7 +26,8 @@ import { WordsLanguage } from "./words"
 // which versions npm holds and reads what was installed and published; the command played on a real graph, a small
 // project of the library's own compiled by the engine that plays the scenarios (std's ProjectCompiledHere). npm itself
 // answers only on the network, with a person's or a workflow's identity: the projects that publish prove it there. The
-// repository's publication runs each project's command as a program kept in memory (std's ProgramRunsInMemory).
+// repository's publication runs each project's command as a program kept in memory (std's ProgramRunsInMemory), and the
+// runs of its workflows are kept in memory too (std's RunsInMemory, since 0.5.0).
 
 /**
  * Test
@@ -42,19 +46,29 @@ export interface NpmScript {
   /** What was published, in order: the directory, and the manifest beside it. */
   published(): readonly { readonly from: string; readonly manifest: Readonly<Record<string, unknown>> }[]
   /** The workflows attached as publishers of trust, in order: the package, the repository, the workflow's file. */
-  trusts(): readonly { readonly name: string; readonly repository: string; readonly workflow: string }[]
-  /** npm refuses to attach a publisher of trust from now on: the person's npm is too old, or a second factor was not given. */
+  attached(): readonly { readonly name: string; readonly repository: string; readonly workflow: string }[]
+  /** npm lists these publishers of trust for a package from now on, by their ids, expired or not (since 0.5.0). */
+  listed(name: string, ids: readonly string[]): void
+  /** The publishers taken off, in order: the package and the id (since 0.5.0). */
+  revokes(): readonly { readonly name: string; readonly id: string }[]
+  /** npm refuses to attach or take off a publisher of trust from now on: the person's npm is too old, or a second factor was not given. */
   refuses(): void
+  /** npm refuses to publish from now on: it no longer trusts the workflow, say (since 0.5.0). */
+  refusesPublishing(): void
 }
 
 /** npm's command line, as a scenario keeps it. */
-export const NpmKept = port<NpmScript>({ owner: "trame", declaredEffects: { holds: [], lies: [], installs: [], published: [], trusts: [], refuses: [] } })
+export const NpmKept = port<NpmScript>({
+  owner: "trame",
+  declaredEffects: { holds: [], lies: [], installs: [], published: [], attached: [], listed: [], revokes: [], refuses: [], refusesPublishing: [] },
+})
 
 /**
  * npm in memory
  * npm's registry holds what a scenario says; a version installed lies in the project's modules, a version published is
- * held from then on, under the name its manifest gives; a directory holds the package placed there; a workflow attached
- * is trusted from then on, unless the scenario said npm refuses.
+ * held from then on, under the name its manifest gives, unless the scenario said npm refuses to publish; a directory
+ * holds the package placed there; a workflow attached is listed from then on, and a publisher taken off is not, unless
+ * the scenario said npm refuses.
  */
 export const NpmInMemory = fn({
   owner: "trame", implements: [NpmCli, NpmKept], serves: [ReachedFromNpm],
@@ -65,7 +79,9 @@ export const NpmInMemory = fn({
     const installs: { name: string; version: string; project: string }[] = []
     const publications: { from: string; manifest: Readonly<Record<string, unknown>> }[] = []
     const trusts: { name: string; repository: string; workflow: string }[] = []
-    const refusing = { now: false }
+    const listed = new Map<string, readonly string[]>()
+    const revokes: { name: string; id: string }[] = []
+    const refusing = { now: false, publishing: false }
     return {
       versions: (name: string) => held.get(name) ?? [],
       install: (name: string, version: string, project: string) => {
@@ -76,23 +92,34 @@ export const NpmInMemory = fn({
       },
       installed: (at: string) => lying.get(at),
       publish: (from: string, manifest: Readonly<Record<string, unknown>>) => {
-        publications.push({ from, manifest })
         const [called, version] = [String(manifest[words.name]), String(manifest[words.version])]
+        if (refusing.publishing) throw new Error(called)
+        publications.push({ from, manifest })
         held.set(called, [...(held.get(called) ?? []), version])
         return [called, version].join(words.at)
       },
-      trusted: (name: string) => trusts.some((t) => t.name === name),
+      trusts: (name: string) => listed.get(name) ?? [],
+      revoke: (name: string, id: string) => {
+        if (refusing.now) return false
+        revokes.push({ name, id })
+        listed.set(name, (listed.get(name) ?? []).filter((i) => i !== id))
+        return true
+      },
       trust: (name: string, repository: string, workflow: string) => {
         if (refusing.now) return false
         trusts.push({ name, repository, workflow })
+        listed.set(name, [...(listed.get(name) ?? []), workflow])
         return true
       },
       holds: (name: string, versions: readonly string[]) => void held.set(name, versions),
       lies: (at: string, name: string, version: string) => void lying.set(at, { name, version }),
       installs: () => installs,
       published: () => publications,
-      trusts: () => trusts,
+      attached: () => trusts,
+      listed: (name: string, ids: readonly string[]) => void listed.set(name, ids),
+      revokes: () => revokes,
       refuses: () => void (refusing.now = true),
+      refusesPublishing: () => void (refusing.publishing = true),
     }
   },
 })
@@ -187,7 +214,7 @@ export const ScenarioPackages = decision<{
   stranger: { at: string; name: string; version: string }
   peers: Readonly<Record<string, string>>; runsWith: Readonly<Record<string, string>>; dependencies: Readonly<Record<string, string>>
   generation: string
-  trust: { repository: string; workflow: string; byHand: string }
+  trust: { repository: string; workflow: string; byHand: string; run: string; expired: string }
   repository: Propagation
 }>({
   owner: "trame",
@@ -203,7 +230,7 @@ export const ScenarioPackages = decision<{
     stranger: { at: "/projects/released/node_modules/left-pad", name: "left-pad", version: "1.3.0" },
     peers: { trame: "171", std: "0.52.0", team: "0.2.0" }, runsWith: { std: "0.53.0" }, dependencies: { playwright: "1.63.0" },
     generation: "0.171.0",
-    trust: { repository: "acme/trame", workflow: "released-npm.yml", byHand: "@acme/by-hand" },
+    trust: { repository: "acme/trame", workflow: "released-npm.yml", byHand: "@acme/by-hand", run: "4242", expired: "expired-publisher" },
     repository: {
       engine: { launcher: "trame.sh", upgrade: "upgrade", ship: "ship", build: "build", by: "--by", today: "TRAME_TODAY" },
       configuration: "trame.json",
@@ -226,11 +253,12 @@ export const RepositoryOfTheScenarios = fn({
 
 /**
  * The repository's projects, run in memory
- * Each project's command runs as a program the scenario keeps, in a repository whose files are in memory.
+ * Each project's command runs as a program the scenario keeps, in a repository whose files are in memory; the runs of its
+ * workflows are kept in memory too (since 0.5.0).
  */
 export const RepositoryInMemory = binding({
-  owner: "trame", chooses: [ProgramRunsInMemory, FilesInMemory, RepositoryOfTheScenarios], environments: [Test], follows: [Strategy], serves: [ReachedFromNpm],
-  context: "A program the command runs would publish for real; the repository is the scenarios' own.",
+  owner: "trame", chooses: [ProgramRunsInMemory, FilesInMemory, RepositoryOfTheScenarios, RunsInMemory], environments: [Test], follows: [Strategy], serves: [ReachedFromNpm],
+  context: "A program the command runs would publish for real, and a run asked again would run on GitHub; the repository is the scenarios' own.",
 })
 
 /**
@@ -285,10 +313,15 @@ export const NpmChecks = catalog({
     newestPublished: () => "The newest version the project froze is published, with the language by its generation and what its code runs with",
     heldLeft: () => "A version npm holds is not published again",
     unnamedLeft: () => "A project npm does not name publishes nothing",
-    workflowTrusted: () => "Its first version published, the workflow its graph declares to publish it on npm is attached as its publisher of trust, with the repository",
-    trustedOnce: () => "A workflow npm trusts already is not attached again",
-    trustRefused: () => "A workflow npm refuses to attach fails the command, once the version is published",
-    noWorkflowLeft: () => "A project that declares no workflow to publish it has no publisher of trust attached",
+    firstAttachesNothing: () => "Its first version published, no publisher of trust is attached: its workflow has nothing to publish within npm's two days",
+    publishRefused: () => "A version npm refuses fails the command, nothing published",
+    noneHeldLeft: () => "A package npm holds no version of has no publisher of trust attached, and no run is run again",
+    notFailedLeft: () => "While the workflow's newest run did not fail, whether it ran well or never ran, no publisher is taken off nor attached",
+    trustedAgain: () => "Once the newest version waits and the workflow's run failed, the publisher npm lists is taken off, the workflow attached again with the repository, and its run run again",
+    nothingWaitingLeft: () => "Once npm holds the newest version, nothing more is taken off, attached nor run again",
+    trustRefused: () => "A workflow npm refuses to attach fails the command, and its run is not run again",
+    noWorkflowLeft: () => "A project that declares no workflow to publish it has no publisher of trust attached, nor taken off",
+    allTrustedInOrder: () => "Each project npm names has its workflow attached again in the repository's order, the language last, the others left",
     allInOrder: () => "Each project npm names is published in the repository's order, the language last, the others left",
     allFirst: () => "The first time, each project's command is told so",
     allStops: () => "The repository's publication stops at the first project that fails, saying which",
@@ -375,64 +408,119 @@ export const SourceAnswersForTheNames = scenario({
 /**
  * The newest version, published once
  * trame npm-publish, on the small project: nothing while npm holds no version and the line does not say it is the first;
- * then its newest version published with the language by its generation and Playwright at its version; once npm holds
- * it, nothing more.
+ * then its newest version published with the language by its generation and Playwright at its version, no publisher of
+ * trust attached (since 0.5.0); once npm holds it, nothing more.
  */
 export const NewestPublishedOnce = scenario({
   owner: "trame",
-  verifies: [PublishOnNpm],
+  verifies: [PublishOnNpm, NewestFrozen],
   env: Test,
   deps: { publish: PublishOnNpm, kept: NpmKept, names: ScenarioNames, packages: ScenarioPackages, words: NpmWords, manifest: NpmManifest, exit: ExitStatus, counts: Counts, say: NpmChecks },
   body: ({ publish, kept, names, packages, words, manifest, exit, counts, say }) => async (check) => {
     const unasked = await publish({ params: {}, body: { args: [] } })
-    check(say.firstLeft(), unasked.status === exit.success && counts.isEmpty(kept.published()) && counts.isEmpty(kept.trusts()))
+    check(say.firstLeft(), unasked.status === exit.success && counts.isEmpty(kept.published()) && counts.isEmpty(kept.attached()))
     const first = await publish({ params: {}, body: { args: [], options: { first: true } } })
     const [published] = kept.published()
     const peers = (published?.manifest[words.peerDependencies] ?? {}) as Readonly<Record<string, string>>
     const language = Object.entries(names.names).find(([, called]) => peers[called] === words.least + packages.generation)
     check(say.newestPublished(), first.status === exit.success && published?.manifest[words.version] === packages.library.version && language !== undefined
       && JSON.stringify(published.manifest[manifest.dependencies]) === JSON.stringify(packages.dependencies))
-    const [trusted] = kept.trusts()
-    check(say.workflowTrusted(), counts.single(kept.trusts()) && trusted?.name === names.names[packages.library.name]
-      && trusted.repository === packages.trust.repository && trusted.workflow === packages.trust.workflow)
+    check(say.firstAttachesNothing(), counts.isEmpty(kept.attached()))
     const again = await publish({ params: {}, body: { args: [] } })
     check(say.heldLeft(), again.status === exit.success && kept.published().length === counts.one)
-    const firstAgain = await publish({ params: {}, body: { args: [], options: { first: true } } })
-    check(say.trustedOnce(), firstAgain.status === exit.success && counts.single(kept.trusts()) && kept.published().length === counts.one)
   },
 })
 
 /**
- * A workflow npm refuses to attach
- * npm refuses to attach the workflow (an older npm, no second factor): the version is published, the command fails and
- * says so.
+ * A version npm refuses
+ * npm refuses the version (it no longer trusts the workflow, say): nothing is published, the command fails and says so
+ * (since 0.5.0).
  */
-export const TrustRefusedSaid = scenario({
+export const PublishRefusedSaid = scenario({
   owner: "trame",
   verifies: [PublishOnNpm],
   env: Test,
   deps: { publish: PublishOnNpm, kept: NpmKept, exit: ExitStatus, counts: Counts, say: NpmChecks },
   body: ({ publish, kept, exit, counts, say }) => async (check) => {
-    kept.refuses()
+    kept.refusesPublishing()
     const run = await publish({ params: {}, body: { args: [], options: { first: true } } })
-    check(say.trustRefused(), run.status === exit.failure && counts.single(kept.published()) && counts.isEmpty(kept.trusts()))
+    check(say.publishRefused(), run.status === exit.failure && counts.isEmpty(kept.published()))
+  },
+})
+
+/**
+ * The workflow, trusted again once refused
+ * trame npm-trust, on the small project (since 0.5.0): nothing while npm holds no version, nor while the workflow's
+ * newest run did not fail; once the newest version waits and the run failed, the publisher npm lists is taken off, the
+ * workflow attached again and its run run again; once npm holds the newest, nothing more.
+ */
+export const TrustedAgainOnceRefused = scenario({
+  owner: "trame",
+  verifies: [TrustOnNpm, NewestFrozen, RunsInMemory],
+  env: Test,
+  deps: { trust: TrustOnNpm, kept: NpmKept, ran: RunsKept, names: ScenarioNames, packages: ScenarioPackages, exit: ExitStatus, counts: Counts, say: NpmChecks },
+  body: ({ trust, kept, ran, names, packages, exit, counts, say }) => async (check) => {
+    const onNpm = String(names.names[packages.library.name])
+    const { repository, workflow, run, expired } = packages.trust
+    const asked = () => trust({ params: {}, body: { args: [] } })
+    const none = await asked()
+    check(say.noneHeldLeft(), none.status === exit.success && counts.isEmpty(kept.attached()) && counts.isEmpty(ran.reruns()))
+    const [older] = packages.library.held
+    kept.holds(onNpm, [String(older)])
+    kept.listed(onNpm, [expired])
+    const neverRan = await asked()
+    ran.ran(repository, workflow, run, false)
+    const ranWell = await asked()
+    check(say.notFailedLeft(), neverRan.status === exit.success && ranWell.status === exit.success
+      && counts.isEmpty(kept.revokes()) && counts.isEmpty(kept.attached()) && counts.isEmpty(ran.reruns()))
+    ran.ran(repository, workflow, run, true)
+    const again = await asked()
+    const [[revoked], [attached], [rerun]] = [kept.revokes(), kept.attached(), ran.reruns()]
+    check(say.trustedAgain(), again.status === exit.success && revoked?.name === onNpm && revoked.id === expired
+      && attached?.name === onNpm && attached.repository === repository && attached.workflow === workflow && rerun?.repository === repository && rerun.run === run)
+    kept.holds(onNpm, packages.library.held)
+    const held = await asked()
+    check(say.nothingWaitingLeft(), held.status === exit.success && counts.single(kept.revokes()) && counts.single(kept.attached()) && counts.single(ran.reruns()))
+  },
+})
+
+/**
+ * A workflow npm refuses to attach
+ * npm refuses to attach the workflow again (an older npm, no second factor): the command fails and says so, and its run
+ * is not run again.
+ */
+export const TrustRefusedSaid = scenario({
+  owner: "trame",
+  verifies: [TrustOnNpm],
+  env: Test,
+  deps: { trust: TrustOnNpm, kept: NpmKept, ran: RunsKept, names: ScenarioNames, packages: ScenarioPackages, exit: ExitStatus, counts: Counts, say: NpmChecks },
+  body: ({ trust, kept, ran, names, packages, exit, counts, say }) => async (check) => {
+    const [older] = packages.library.held
+    kept.holds(String(names.names[packages.library.name]), [String(older)])
+    ran.ran(packages.trust.repository, packages.trust.workflow, packages.trust.run, true)
+    kept.refuses()
+    const refused = await trust({ params: {}, body: { args: [] } })
+    check(say.trustRefused(), refused.status === exit.failure && counts.isEmpty(kept.attached()) && counts.isEmpty(ran.reruns()))
   },
 })
 
 /**
  * A project published by hand
- * A project that declares no workflow to publish it: its first version is published, no publisher of trust attached.
+ * A project that declares no workflow to publish it: its first version is published, and no publisher of trust is
+ * attached nor taken off.
  */
 export const ByHandLeftUntrusted = scenario({
   owner: "trame",
-  verifies: [PublishOnNpm],
+  verifies: [PublishOnNpm, TrustOnNpm],
   env: Test,
   given: [decides(ReleasedProject, { root: "#npm/samples/by-hand", today: "2026-12-16" })],
-  deps: { publish: PublishOnNpm, kept: NpmKept, packages: ScenarioPackages, words: NpmWords, exit: ExitStatus, counts: Counts, say: NpmChecks },
-  body: ({ publish, kept, packages, words, exit, counts, say }) => async (check) => {
+  deps: { publish: PublishOnNpm, trust: TrustOnNpm, kept: NpmKept, packages: ScenarioPackages, words: NpmWords, exit: ExitStatus, counts: Counts, say: NpmChecks },
+  body: ({ publish, trust, kept, packages, words, exit, counts, say }) => async (check) => {
     const run = await publish({ params: {}, body: { args: [], options: { first: true } } })
     const [published] = kept.published()
-    check(say.noWorkflowLeft(), run.status === exit.success && published?.manifest[words.name] === packages.trust.byHand && counts.isEmpty(kept.trusts()))
+    const trusted = await trust({ params: {}, body: { args: [] } })
+    check(say.noWorkflowLeft(), run.status === exit.success && trusted.status === exit.success && published?.manifest[words.name] === packages.trust.byHand
+      && counts.isEmpty(kept.attached()) && counts.isEmpty(kept.revokes()))
   },
 })
 
@@ -443,7 +531,7 @@ export const ByHandLeftUntrusted = scenario({
  */
 export const RepositoryPublished = scenario({
   owner: "trame",
-  verifies: [PublishAllOnNpm, ProgramRunsInMemory, RepositoryOfTheScenarios],
+  verifies: [PublishAllOnNpm, ProjectsOnNpm, ProgramRunsInMemory, RepositoryOfTheScenarios],
   env: Test,
   deps: {
     all: PublishAllOnNpm, runs: ProgramRunsKept, names: ScenarioNames, packages: ScenarioPackages, line: PublicationLine, words: PublicationWords,
@@ -466,6 +554,26 @@ export const RepositoryPublished = scenario({
     const after = runs.runs().slice(before)
     check(say.allStops(), stopped.status === exit.failure && JSON.stringify(stopped.body) === JSON.stringify([words.stoppedAt(String(failing?.name))])
       && sequences.last(after)?.dir === failing?.dir && after.every((r) => r.dir !== sequences.last(expected)?.dir))
+  },
+})
+
+/**
+ * The repository's workflows, trusted again
+ * trame npm-trust-all, in a repository of four projects: npm-trust run in each one npm names, the language last (since
+ * 0.5.0).
+ */
+export const RepositoryTrusted = scenario({
+  owner: "trame",
+  verifies: [TrustAllOnNpm, ProjectsOnNpm, ProgramRunsInMemory, RepositoryOfTheScenarios],
+  env: Test,
+  deps: { all: TrustAllOnNpm, runs: ProgramRunsKept, names: ScenarioNames, packages: ScenarioPackages, line: TrustLine, words: TrustWords, exit: ExitStatus, say: NpmChecks },
+  body: ({ all, runs, names, packages, line, words, exit, say }) => async (check) => {
+    const { projects } = packages.repository
+    const expected = [...projects.filter((p) => names.names[p.name] !== undefined && p.name !== names.language), ...projects.filter((p) => p.name === names.language)]
+    const done = await all({ params: {}, body: { args: [] } })
+    const ran = [...runs.runs()]
+    check(say.allTrustedInOrder(), done.status === exit.success && JSON.stringify(done.body) === JSON.stringify([words.trustedAll()])
+      && JSON.stringify(ran.map((r) => r.dir)) === JSON.stringify(expected.map((p) => p.dir)) && ran.every((r) => JSON.stringify(r.args) === JSON.stringify([line.one])))
   },
 })
 

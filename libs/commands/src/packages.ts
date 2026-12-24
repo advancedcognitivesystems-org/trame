@@ -17,7 +17,7 @@ export const Language = pkg({ owner: "trame", packageName: "trame", version: "17
  * The library the commands are written with: the ports of the engine (the project at hand), of the files and of the
  * program's command line, its structures and standards.
  */
-export const StandardLibrary = pkg({ owner: "trame", packageName: "std", version: "0.53.0", joins: "library", at: "../../std/releases/0.53.0", serves: [WrittenOnce] })
+export const StandardLibrary = pkg({ owner: "trame", packageName: "std", version: "0.54.0", joins: "library", at: "../../std/releases/0.54.0", serves: [WrittenOnce] })
 
 /**
  * The library of continuous integration
