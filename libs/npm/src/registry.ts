@@ -137,6 +137,10 @@ export interface NpmCommandLine {
   trusts(name: string): readonly string[]
   /** A publisher of trust taken off a package by its id, npm asking the person a second factor (since 0.5.0): whether npm took it off. */
   revoke(name: string, id: string): boolean
+  /** Whether npm deprecated a version of a package (since 0.5.1). */
+  deprecated(name: string, version: string): boolean
+  /** A version of a package deprecated with a message, npm asking the person a second factor (since 0.5.1): whether npm did. */
+  deprecate(name: string, version: string, message: string): boolean
   /**
    * Attaches a workflow of a repository on GitHub to a package as its publisher of trust, npm asking the person a second
    * factor (since 0.3.0): whether npm attached it.
@@ -153,7 +157,7 @@ export const NpmCli = port<NpmCommandLine>({
   owner: "trame",
   declaredEffects: {
     versions: ["process"], install: ["process", "read", "write"], installed: ["read"], publish: ["process", "read", "write"],
-    trusts: ["process"], revoke: ["process"], trust: ["process"],
+    trusts: ["process"], revoke: ["process"], trust: ["process"], deprecated: ["process"], deprecate: ["process"],
   },
 })
 
@@ -252,6 +256,24 @@ export const NpmTrustRevoked = standard({
 })
 
 /**
+ * npm's placeholder for staged publishing
+ * The version npm's registry holds of a package that its first publication created, before that version: a stub npm
+ * describes as a temporary placeholder for staged publishing, which is no version of the package; how a version is
+ * deprecated, and the field npm view gives of one that is (since 0.5.1).
+ */
+export const NpmPlaceholder = standard({
+  owner: "trame",
+  serves: [ReachedFromNpm],
+  source: "npm's registry, as it answered for each package of Trame created on 21 December 2026 (a stub version described as \"Temporary package placeholder for staged publishing\"); npm documentation: npm deprecate, npm view",
+  url: "https://docs.npmjs.com/cli/v11/commands/npm-deprecate",
+  constants: {
+    stage: { value: "0.0.0-stage", meaning: "The placeholder npm's registry holds of a package its first publication created" },
+    deprecate: { value: "deprecate", meaning: "Deprecates a version of a package, with a message" },
+    deprecated: { value: "deprecated", meaning: "The field npm view gives of a deprecated version: its message" },
+  },
+})
+
+/**
  * Where npm's versions go
  * A version installed lies under the project's directory of links, as the other origins place theirs, one directory per
  * package and version; a version published leaves from a directory made for it and removed after. What a package
@@ -303,7 +325,7 @@ export const NpmRegistry = implementation({
   owner: "trame",
   implements: [OriginSources],
   deps: {
-    cli: NpmCli, names: NpmNames, origins: PackageOrigins, words: NpmWords, packaging: NpmPackaging, manifest: NpmManifest,
+    cli: NpmCli, names: NpmNames, origins: PackageOrigins, words: NpmWords, packaging: NpmPackaging, placeholder: NpmPlaceholder, manifest: NpmManifest,
     specifiers: NodeModuleSpecifiers, texts: Texts, counts: Counts,
   },
   body: code.file("./code/npm-registry.ts"),
@@ -322,7 +344,7 @@ export const NpmOnTheMachine = implementation({
   owner: "trame",
   implements: [NpmCli],
   deps: {
-    words: NpmWords, packaging: NpmPackaging, trusting: NpmTrust, revoking: NpmTrustRevoked, text: TextFile, place: NpmPlacement, node: NodeCli,
+    words: NpmWords, packaging: NpmPackaging, trusting: NpmTrust, revoking: NpmTrustRevoked, placeholder: NpmPlaceholder, text: TextFile, place: NpmPlacement, node: NodeCli,
     encodings: NodeEncodings, json: JsonFormatting,
   },
   body: code.file("./code/npm-on-the-machine.ts"),

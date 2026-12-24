@@ -222,7 +222,7 @@ The library as its people write it: what a version freezes, and what projects im
 - Path: `src`
 - Leaves out the modules: `packages`, `releases`, `sdlc`, `taken`
 
-Built 24 December 2026 by claude, fingerprint `b9842a055f763bb466083ae8b1fea893b64cca096c0773338d7890145afd323d`.
+Built 24 December 2026 by claude, fingerprint `342629f54181425ed6b7f7e8b91c5bc7fe857af57582de1c0314a680ac33a047`.
 
 Shipped by [The next version](#NextVersion) 16 December 2026, fingerprint `530430e0272badd23cd92637aef8f2f38b09cc935cc507c5bcf62a29d420194c`.
 
@@ -237,6 +237,10 @@ Shipped by [The next version](#NextVersion) 17 December 2026, fingerprint `ce0d0
 Shipped by [The next version](#NextVersion) 19 December 2026, fingerprint `ed74e2f57fcba022db8ff643a997f13415ad5c80b5f0c6cb4da9b3ba22d9e5c3`.
 
 Shipped by [The next version](#NextVersion) 24 December 2026, fingerprint `b9842a055f763bb466083ae8b1fea893b64cca096c0773338d7890145afd323d`.
+
+Shipped by [The next version](#NextVersion) 24 December 2026, fingerprint `1ecf95cc7395657dad09a4f58e87c3896051a97312b9bd432b034591c81d2ad3`.
+
+Shipped by [The next version](#NextVersion) 24 December 2026, fingerprint `342629f54181425ed6b7f7e8b91c5bc7fe857af57582de1c0314a680ac33a047`.
 
 - Owner: trame
 - A version of the project: true
@@ -259,7 +263,7 @@ A version of the library of npm, for the projects that import it: shipped by tra
 |---|---|---|
 | [The library of npm](#TheLibrary) | **held** | shipped |
 
-Shipped 24 December 2026 by claude; its dossier: `evidence/shipments/NextVersion-2026-12-24-ddf554af.json`.
+Shipped 24 December 2026 by claude; its dossier: `evidence/shipments/NextVersion-2026-12-24-3cdfaa79.json`.
 
 - Owner: trame
 - Ships: [The library of npm](#TheLibrary)

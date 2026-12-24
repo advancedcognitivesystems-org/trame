@@ -59,7 +59,7 @@
 
 ### Published on npm, from a machine
 
-`PublishedFromAMachine` · `src/publication.ts:285`
+`PublishedFromAMachine` · `src/publication.ts:295`
 
 The command, with npm's source of the packages: a project takes it where its commands run, with npm's command line there (NpmOnTheMachine), Trame's names on npm and a library's releases (since 0.2.0); the command that attaches its workflow again, with GitHub's command line for its runs (since 0.5.0).
 
@@ -96,7 +96,7 @@ Consequences: A project takes it where its commands run, beside libs/commands' C
 
 ### npm, in memory
 
-`NpmOfTheScenarios` · `src/scenarios.ts:170` · status: **unknown**
+`NpmOfTheScenarios` · `src/scenarios.ts:180` · status: **unknown**
 
 npm answers only on the network, with an identity: the scenarios say what it holds and read what was published.
 
@@ -121,7 +121,7 @@ Context: npm answers only on the network, with a person's or a workflow's identi
 
 ### npm's source, the one origin of the scenarios
 
-`NpmSourceOfTheScenarios` · `src/scenarios.ts:178` · status: **held**
+`NpmSourceOfTheScenarios` · `src/scenarios.ts:188` · status: **held**
 
 In [Test](scenarios.md#Test):
 
@@ -142,7 +142,7 @@ Context: The scenarios play the source the library offers; the path and the regi
 
 ### The command, on a real graph
 
-`CompiledByTheEngine` · `src/scenarios.ts:188` · status: **held**
+`CompiledByTheEngine` · `src/scenarios.ts:198` · status: **held**
 
 The command reads the project the engine compiled: a graph a scenario wrote by hand would check it against what its author thought the engine gives.
 
@@ -165,7 +165,7 @@ Context: The command reads the project the engine compiled: a graph a scenario w
 
 ### Played on the small project
 
-`PlayedOnTheReleasedProject` · `src/scenarios.ts:196` · status: **unknown**
+`PlayedOnTheReleasedProject` · `src/scenarios.ts:206` · status: **unknown**
 
 In [Test](scenarios.md#Test):
 
@@ -186,7 +186,7 @@ Context: The library's own project is the one being compiled when its scenarios 
 
 ### The repository's projects, run in memory
 
-`RepositoryInMemory` · `src/scenarios.ts:259` · status: **held**
+`RepositoryInMemory` · `src/scenarios.ts:269` · status: **held**
 
 Each project's command runs as a program the scenario keeps, in a repository whose files are in memory; the runs of its workflows are kept in memory too (since 0.5.0).
 

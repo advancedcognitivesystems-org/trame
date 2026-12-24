@@ -72,7 +72,7 @@ the repository, `npx trame` runs the same launcher, installed from npm):
 ../trame.sh init "Title" --by <owner>  # in an empty directory: starts a project (trame.json, src/product.ts, the guide, the skill, package.json); in a project, repairs what it lacks, never over a file (g120); in both, what it takes from the libraries (src/taken.ts, g139)
 ./trame.sh release <version> "what" --by <name>   # in a library: ships its version, then freezes it, with its documents (g101)
 ./trame.sh npm-publish [--first]       # libs/npm's, in each library and in Trame: the newest version (or generation) it froze, on npm unless npm holds it
-./trame.sh npm-publish-all [--first]   # libs/npm's (0.3.0), at the repository's root: npm-publish in each project npm names, the language last; --first, a person's, from a machine: each package's first version
+./trame.sh npm-publish-all [--first]   # libs/npm's (0.3.0), at the repository's root: npm-publish in each project npm names, the language last; --first, a person's, from a machine: each package's first version, and npm's placeholder deprecated (0.5.1)
 ./trame.sh npm-trust-all               # libs/npm's (0.5.0), at the repository's root, a person's, logged in to npm: in each project whose newest version waits for its workflow and whose run failed, the workflow attached again as its publisher of trust, its run run again
 npx @acsai/trame init "Title" --by <owner>   # outside the repository: starts a project from npm (g172); then npx trame <command>
 ./trame.sh publish [--migrate "why"]   # freezes, part by part, what people decided in trame.lock (--migrate: a form changed, never a value; g108)
@@ -258,7 +258,8 @@ name says its job. The repository's settings are a decision of Trame's graph (`M
 the checks, up to date or not, the approvals, the merge method, the automatic merge, merged branches deleted, the
 pages), applied by a shipment of Trame (`RepositorySet`): the check `RepositoryRead` reads the repository through std's
 port `RepositoryApi` (GitHub's command line on the machine), then the program `apply-repository-settings` sets it and
-reads it back, failing on each part that still differs. An administrator of the repository ships it, with their own
+reads it back, failing on each part that still differs (GitHub may answer with the old settings for a few seconds: its
+command line reads back until it agrees, as patient as std 0.55.0's `ReadBackPatience` decides). An administrator of the repository ships it, with their own
 token: `./trame.sh ship RepositorySet --by <name>`; `--dry-run` only reads it and says what differs. The repository
 lives in the organization advancedcognitivesystems-org since 19 December (`TheRepositoryMoved`): a personal account's
 repository has no administrator but its owner, and its history was written again there without the exported pages
@@ -665,7 +666,10 @@ trusted publishing (ci's `packages: true`: the workflow's identity proves who pu
 trust only to a package it holds: a person brings the repository onto npm once, from a machine, logged in to npm, with
 one command at its root, `./trame.sh npm-publish-all --first` (libs/npm 0.3.0, Trame's ADR `PublishedFromTheRoot`):
 it runs `npm-publish --first` in each project npm names (the repository's projects, `RepositoryProjects`), the language
-last, which publishes the package's first version. npm lets a publisher of trust expire unless its workflow publishes
+last, which publishes the package's first version; npm's first publication of a package leaves a placeholder for
+staged publishing (`0.0.0-stage`, which npm's source holds as no version), and `--first` deprecates it once, the
+version published or held (libs/npm 0.5.1); once npm holds a version, `--first` publishes none, the next ones being the
+workflow's (0.5.2). npm lets a publisher of trust expire unless its workflow publishes
 within two days of it being attached, and lists it expired as one in force: since libs/npm 0.5.0 the first publication
 attaches none (0.3.0's attached one at once, with nothing for the workflow to publish, and npm refused g179 as
 `ENEEDAUTH` on 24 December). Once a version waits for its workflow and its run failed, npm-publish says so, and a person

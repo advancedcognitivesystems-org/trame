@@ -3959,6 +3959,19 @@
       }
     },
     {
+      "id": "releases.R0_55_0",
+      "kind": "release",
+      "title": "Version 0.55.0",
+      "fields": {
+        "owner": "trame",
+        "version": "0.55.0",
+        "date": "2026-12-24",
+        "what": "GitHub's command line reads a repository back after applying its settings until it holds what was applied, at most as patient as decided (ReadBackPatience: ten readings, two seconds apart), since GitHub may answer with the settings as they were for a few seconds",
+        "fingerprint": "a3d73dc78725a003",
+        "language": "shared"
+      }
+    },
+    {
       "id": "releases.R0_6_0",
       "kind": "release",
       "title": "Version 0.6.0",
@@ -4335,10 +4348,14 @@
         "owner": "trame",
         "deps": {
           "api": "repository.GitHubRepositoryApi",
+          "compared": "repository.RepositoryCompared",
+          "patience": "repository.ReadBackPatience",
+          "time": "measures.Time",
           "cli": "system.NodeCli",
           "events": "system.NodeEvents",
           "exit": "system.ExitStatus",
           "methods": "repository.MergeMethods",
+          "counts": "algebra.Counts",
           "texts": "algebra.Texts",
           "values": "algebra.ValueTypes"
         },
@@ -5095,6 +5112,22 @@
       }
     },
     {
+      "id": "repository.ReadBackPatience",
+      "kind": "decision",
+      "title": "How long a repository is read back",
+      "fields": {
+        "owner": "trame",
+        "value": {
+          "attempts": 10,
+          "every": 2
+        },
+        "rejected": {
+          "Read back once": "on 19 December GitHub answered with the old merge settings for a few seconds, and RepositorySet failed though it had applied everything",
+          "A fixed wait before reading back": "every shipment would wait, even when GitHub agrees at once"
+        }
+      }
+    },
+    {
       "id": "repository.RepositoryApi",
       "kind": "port",
       "title": "A repository on GitHub",
@@ -5104,7 +5137,8 @@
           "apply": [
             "process",
             "network",
-            "asynchronous"
+            "asynchronous",
+            "time"
           ],
           "read": [
             "process",
@@ -7169,9 +7203,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "npm",
-        "version": "0.5.0",
+        "version": "0.5.2",
         "joins": "library",
-        "at": "../libs/npm/releases/0.5.0"
+        "at": "../libs/npm/releases/0.5.2"
       }
     },
     {
@@ -12336,6 +12370,46 @@
       "kind": "serves"
     },
     {
+      "from": "releases.R0_55_0",
+      "to": "product.CallersNamed",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_55_0",
+      "to": "product.ChosenCommands",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_55_0",
+      "to": "product.CitedNotCopied",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_55_0",
+      "to": "product.KnownDesigns",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_55_0",
+      "to": "product.RealizedOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_55_0",
+      "to": "product.SharedOperations",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_55_0",
+      "to": "product.SharedRules",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_55_0",
+      "to": "product.VersionsThatHold",
+      "kind": "serves"
+    },
+    {
       "from": "releases.R0_6_0",
       "to": "product.CitedNotCopied",
       "kind": "serves"
@@ -12632,6 +12706,21 @@
     },
     {
       "from": "repository.GitHubCliRepository",
+      "to": "repository.RepositoryCompared",
+      "kind": "deps"
+    },
+    {
+      "from": "repository.GitHubCliRepository",
+      "to": "repository.ReadBackPatience",
+      "kind": "deps"
+    },
+    {
+      "from": "repository.GitHubCliRepository",
+      "to": "measures.Time",
+      "kind": "deps"
+    },
+    {
+      "from": "repository.GitHubCliRepository",
       "to": "system.NodeCli",
       "kind": "deps"
     },
@@ -12648,6 +12737,11 @@
     {
       "from": "repository.GitHubCliRepository",
       "to": "repository.MergeMethods",
+      "kind": "deps"
+    },
+    {
+      "from": "repository.GitHubCliRepository",
+      "to": "algebra.Counts",
       "kind": "deps"
     },
     {

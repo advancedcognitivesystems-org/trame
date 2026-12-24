@@ -172,4 +172,4 @@ Source: BIPM, The International System of Units (SI Brochure, 9th edition), Tabl
 - Owner: trame
 - Written with: [Symbols of units](#UnitSymbols)
 - Serves: [A published value is cited, not copied](product.md#CitedNotCopied)
-- Used by: [The browser's frames](platform.md#BrowserFrames), [Chromium, driven by Playwright](tooling.md#PlaywrightBrowser)
+- Used by: [The browser's frames](platform.md#BrowserFrames), [GitHub's command line](repository.md#GitHubCliRepository), [Chromium, driven by Playwright](tooling.md#PlaywrightBrowser)

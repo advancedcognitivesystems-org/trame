@@ -5,32 +5,42 @@
 // (--first), which only a person publishes. Since 0.5.0 the first publication attaches no publisher of trust: npm lets
 // one expire unless its workflow publishes within two days, and the workflow has nothing to publish then (trame
 // npm-trust attaches it once a version waits for it). A version npm refuses says so, and how its workflow is attached
-// again.
+// again. npm's first publication of a package leaves its placeholder for staged publishing, which --first deprecates
+// once, the version published or held (since 0.5.1). A person publishes the first version alone: once npm holds one,
+// --first leaves the newest to the workflow, which publishes it by trusted publishing (since 0.5.2).
 
 import type { BodyOf } from "#trame/kernel"
 import type { CommandRequest } from "#trame/kinds/entry-point"
 import type { PublishOnNpm } from "../publication"
 
-const body: BodyOf<typeof PublishOnNpm> = ({ project, sources, origins: [, , npm], names, frozen, newest, say, exit, posix, counts, sequences, texts }) => async (req) => {
+const body: BodyOf<typeof PublishOnNpm> = ({ project, sources, origins: [, , npm], names, frozen, newest, cli, placeholder, say, exit, posix, counts, sequences, texts }) => async (req) => {
   const { first } = (req as CommandRequest).body?.options ?? {}
   const { root } = await project.compiled()
   const name = sequences.last(root.split(posix.slash)) ?? root
   const source = sources.find((s) => s.origin === npm)
   if (source === undefined) return { status: exit.failure, body: [say.noSource()] }
-  if (names.names[name] === undefined) return { status: exit.success, body: [say.notNamed(name)] }
+  const onNpm = names.names[name]
+  if (onNpm === undefined) return { status: exit.success, body: [say.notNamed(name)] }
   const [one, ...others] = await frozen.frozen()
   if (one === undefined) return { status: exit.success, body: [say.noVersion()] }
   const version = newest(one, others)
   const held = source.versions({ project: root, under: texts.empty, name })
-  if (held.includes(version)) return { status: exit.success, body: [say.held(name, version)] }
-  if (counts.isEmpty(held) && first !== true) return { status: exit.success, body: [say.firstByAPerson(name)] }
-  const published = await frozen.published(version)
-  try {
-    return { status: exit.success, body: [say.published(name, version, source.publish({ name, version, ...published }))] }
-  } catch {
-    // npm wrote on the terminal why it refused.
-    return { status: exit.failure, body: [say.publishRefused(name, version)] }
+  const none = counts.isEmpty(held)
+  if (none && first !== true) return { status: exit.success, body: [say.firstByAPerson(name)] }
+  let said = held.includes(version) ? say.held(name, version) : say.leftToTheWorkflow(name, version)
+  if (!held.includes(version) && (none || first !== true)) {
+    const published = await frozen.published(version)
+    try {
+      said = say.published(name, version, source.publish({ name, version, ...published }))
+    } catch {
+      // npm wrote on the terminal why it refused.
+      return { status: exit.failure, body: [say.publishRefused(name, version)] }
+    }
   }
+  if (first !== true || !cli.versions(onNpm).includes(placeholder.stage) || cli.deprecated(onNpm, placeholder.stage)) return { status: exit.success, body: [said] }
+  return cli.deprecate(onNpm, placeholder.stage, say.placeholderMessage())
+    ? { status: exit.success, body: [said, say.placeholderDeprecated(onNpm, placeholder.stage)] }
+    : { status: exit.failure, body: [said, say.placeholderRefused(onNpm, placeholder.stage)] }
 }
 
 export default body

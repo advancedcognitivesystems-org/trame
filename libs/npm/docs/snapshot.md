@@ -57,9 +57,9 @@ Package · `StandardLibrary`
 
 - Owner: trame
 - Name: std
-- Version: 0.54.0
+- Version: 0.55.0
 - How it joins the graph: library
-- Its path: ../../std/releases/0.54.0
+- Its path: ../../std/releases/0.55.0
 - Serves: Reached from npm
 
 ## npm · Product
@@ -148,7 +148,7 @@ Function · `ReleasesOfALibrary` · **unknown**
 Entry point · `PublishAllOnNpm` · **held**
 
 - Owner: trame
-- Trigger: { type: command, name: npm-publish-all, help: Publishes on npm the newest version of every project of the repository npm names, unless npm holds it, options: { name: first, meaning: a person's, from a machine: each package's first version } }
+- Trigger: { type: command, name: npm-publish-all, help: Publishes on npm the newest version of every project of the repository npm names, unless npm holds it, options: { name: first, meaning: a person's, from a machine: each package's first version, and npm's placeholder deprecated } }
 - Parameters: { repository: publication.ProjectsOnNpm, programs: std/tooling.ProgramRuns, line: publication.PublicationLine, long: std/tooling.LongOptions, say: publication.PublicationWords, exit: std/system.ExitStatus, texts: std/algebra.Texts }
 - Serves: Reached from npm
 - Part of: The library's commands
@@ -159,11 +159,11 @@ Entry point · `PublishAllOnNpm` · **held**
 Entry point · `PublishOnNpm` · **held**
 
 - Owner: trame
-- Trigger: { type: command, name: npm-publish, help: Publishes on npm the newest version the project froze, unless npm holds it, options: { name: first, meaning: a person's, from a machine: the package's first version, which npm holds none of yet } }
-- Parameters: { project: std/engine.TheProject, sources: std/tooling.OriginSources, origins: std/tooling.PackageOrigins, names: registry.NpmNames, frozen: publication.FrozenVersions, newest: publication.NewestFrozen, say: publication.PublicationWords, exit: std/system.ExitStatus, posix: std/system.Posix, counts: std/algebra.Counts, sequences: std/algebra.Sequences, texts: std/algebra.Texts }
+- Trigger: { type: command, name: npm-publish, help: Publishes on npm the newest version the project froze, unless npm holds it, options: { name: first, meaning: a person's, from a machine: the package's first version, which npm holds none of yet, and npm's placeholder deprecated } }
+- Parameters: { project: std/engine.TheProject, sources: std/tooling.OriginSources, origins: std/tooling.PackageOrigins, names: registry.NpmNames, frozen: publication.FrozenVersions, newest: publication.NewestFrozen, cli: registry.NpmCli, placeholder: registry.NpmPlaceholder, say: publication.PublicationWords, exit: std/system.ExitStatus, posix: std/system.Posix, counts: std/algebra.Counts, sequences: std/algebra.Sequences, texts: std/algebra.Texts }
 - Serves: Reached from npm
 - Part of: The library's commands
-- Depends on: The names on npm, The versions a project froze, The newest version frozen, What the publication says
+- Depends on: The names on npm, The versions a project froze, The newest version frozen, npm's command line, npm's placeholder for staged publishing, What the publication says
 
 ### Every project's workflow, trusted again
 
@@ -222,6 +222,16 @@ Standard · `NpmPackaging`
 - Source: npm documentation: npm install (--save-dev, --save-exact); package.json (bin, devDependencies); Node.js documentation, Packages: "exports", "imports", subpath patterns
 - Address: https://nodejs.org/api/packages.html#subpath-patterns
 - Constants: { saveDev: { value: --save-dev, meaning: Written in the manifest's devDependencies: what the project builds with, not what its product runs with }, saveExact: { value: --save-exact, meaning: At the very version installed, not a range from it }, devDependencies: { value: devDependencies, meaning: In a project's manifest: what it builds with, by name, each at its version }, exports: { value: exports, meaning: What the package offers by name: each subpath, opened by ./, and the file it leads to }, bin: { value: bin, meaning: The programs the package gives a command to run: each name and its file } }
+- Serves: Reached from npm
+
+### npm's placeholder for staged publishing
+
+Standard · `NpmPlaceholder`
+
+- Maintained by: trame
+- Source: npm's registry, as it answered for each package of Trame created on 21 December 2026 (a stub version described as "Temporary package placeholder for staged publishing"); npm documentation: npm deprecate, npm view
+- Address: https://docs.npmjs.com/cli/v11/commands/npm-deprecate
+- Constants: { stage: { value: 0.0.0-stage, meaning: The placeholder npm's registry holds of a package its first publication created }, deprecate: { value: deprecate, meaning: Deprecates a version of a package, with a message }, deprecated: { value: deprecated, meaning: The field npm view gives of a deprecated version: its message } }
 - Serves: Reached from npm
 
 ### npm's publishers of trust
@@ -297,7 +307,7 @@ Architecture decision · `NpmAnOrigin` · **held**
 Port · `NpmCli`
 
 - Owner: trame
-- Declared effects: { versions: process, install: process, read, write, installed: read, publish: process, read, write, trusts: process, revoke: process, trust: process }
+- Declared effects: { versions: process, install: process, read, write, installed: read, publish: process, read, write, trusts: process, revoke: process, trust: process, deprecated: process, deprecate: process }
 
 ### The names on npm
 
@@ -321,17 +331,17 @@ Function · `NamesOfTrame` · **unknown**
 Implementation · `NpmOnTheMachine`
 
 - Owner: trame
-- Parameters: { words: registry.NpmWords, packaging: registry.NpmPackaging, trusting: registry.NpmTrust, revoking: registry.NpmTrustRevoked, text: std/text.TextFile, place: registry.NpmPlacement, node: std/system.NodeCli, encodings: std/system.NodeEncodings, json: std/text.JsonFormatting }
+- Parameters: { words: registry.NpmWords, packaging: registry.NpmPackaging, trusting: registry.NpmTrust, revoking: registry.NpmTrustRevoked, placeholder: registry.NpmPlaceholder, text: std/text.TextFile, place: registry.NpmPlacement, node: std/system.NodeCli, encodings: std/system.NodeEncodings, json: std/text.JsonFormatting }
 - Implements: npm's command line
-- Depends on: npm's command line and manifest, npm's dev dependencies and Node's package fields, npm's publishers of trust, npm's publishers of trust, taken off, Where npm's versions go, now
+- Depends on: npm's command line and manifest, npm's dev dependencies and Node's package fields, npm's publishers of trust, npm's publishers of trust, taken off, npm's placeholder for staged publishing, Where npm's versions go, now
 
 ### Packages from npm
 
 Implementation · `NpmRegistry` · **held**
 
 - Owner: trame
-- Parameters: { cli: registry.NpmCli, names: registry.NpmNames, origins: std/tooling.PackageOrigins, words: registry.NpmWords, packaging: registry.NpmPackaging, manifest: std/system.NpmManifest, specifiers: std/system.NodeModuleSpecifiers, texts: std/algebra.Texts, counts: std/algebra.Counts }
-- Depends on: npm's command line, The names on npm, npm's command line and manifest, npm's dev dependencies and Node's package fields
+- Parameters: { cli: registry.NpmCli, names: registry.NpmNames, origins: std/tooling.PackageOrigins, words: registry.NpmWords, packaging: registry.NpmPackaging, placeholder: registry.NpmPlaceholder, manifest: std/system.NpmManifest, specifiers: std/system.NodeModuleSpecifiers, texts: std/algebra.Texts, counts: std/algebra.Counts }
+- Depends on: npm's command line, The names on npm, npm's command line and manifest, npm's dev dependencies and Node's package fields, npm's placeholder for staged publishing
 
 ## npm · Releases
 
@@ -419,6 +429,30 @@ Release · `R0_5_0`
 - Language: shared
 - Serves: Reached from npm
 
+### Version 0.5.1
+
+Release · `R0_5_1`
+
+- Released by: trame
+- Version: 0.5.1
+- Released on: 2026-12-24
+- What changes: npm-publish --first deprecates, once, the placeholder for staged publishing npm's first publication of a package leaves (0.0.0-stage), the version published or held; npm's source holds that placeholder as no version of the package
+- Fingerprint: 9e98ef0add60b42d
+- Language: shared
+- Serves: Reached from npm
+
+### Version 0.5.2
+
+Release · `R0_5_2`
+
+- Released by: trame
+- Version: 0.5.2
+- Released on: 2026-12-24
+- What changes: A person publishes the first version alone: once npm holds one, npm-publish --first publishes none, the newest being the workflow's, by trusted publishing, and still deprecates npm's placeholder
+- Fingerprint: 90457ba61812a2bf
+- Language: shared
+- Serves: Reached from npm
+
 ## npm · Scenarios
 
 ### The small project
@@ -469,7 +503,7 @@ Architecture decision · `RepositoryRunInMemory` · **held**
 Port · `NpmKept`
 
 - Owner: trame
-- Declared effects: { holds: , lies: , installs: , published: , attached: , listed: , revokes: , refuses: , refusesPublishing:  }
+- Declared effects: { holds: , lies: , installs: , published: , attached: , listed: , revokes: , refuses: , refusesPublishing: , deprecations:  }
 
 ### Names, as the scenarios decide them
 
@@ -588,10 +622,20 @@ Scenario · `ByHandLeftUntrusted` · **held**
 Scenario · `NewestPublishedOnce` · **held**
 
 - Owner: trame
-- Parameters: { publish: publication.PublishOnNpm, kept: scenarios.NpmKept, names: scenarios.ScenarioNames, packages: scenarios.ScenarioPackages, words: registry.NpmWords, manifest: std/system.NpmManifest, exit: std/system.ExitStatus, counts: std/algebra.Counts, say: scenarios.NpmChecks }
+- Parameters: { publish: publication.PublishOnNpm, kept: scenarios.NpmKept, names: scenarios.ScenarioNames, packages: scenarios.ScenarioPackages, words: registry.NpmWords, manifest: std/system.NpmManifest, placeholder: registry.NpmPlaceholder, exit: std/system.ExitStatus, counts: std/algebra.Counts, say: scenarios.NpmChecks }
 - Verifies: Published on npm, The newest version frozen
 - In: Test
-- Depends on: Published on npm, npm's command line, as a scenario keeps it., The names of the scenarios, What the scenarios use, npm's command line and manifest, What the scenarios check
+- Depends on: Published on npm, npm's command line, as a scenario keeps it., The names of the scenarios, What the scenarios use, npm's command line and manifest, npm's placeholder for staged publishing, What the scenarios check
+
+### The next version, left to the workflow
+
+Scenario · `NextLeftToTheWorkflow` · **held**
+
+- Owner: trame
+- Parameters: { publish: publication.PublishOnNpm, kept: scenarios.NpmKept, names: scenarios.ScenarioNames, packages: scenarios.ScenarioPackages, placeholder: registry.NpmPlaceholder, words: publication.PublicationWords, exit: std/system.ExitStatus, counts: std/algebra.Counts, say: scenarios.NpmChecks }
+- Verifies: Published on npm
+- In: Test
+- Depends on: Published on npm, npm's command line, as a scenario keeps it., The names of the scenarios, What the scenarios use, npm's placeholder for staged publishing, What the publication says, What the scenarios check
 
 ### A version npm refuses
 

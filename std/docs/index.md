@@ -19,8 +19,8 @@
 | [Standard library · Design patterns](patterns.md) | 0 | 0 | 0 | 0 | 0 | 0 | 7 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | [Standard library · Platform](platform.md) | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 2 | 0 | 0 | 9 | 0 | 4 | 0 | 0 | 6 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | [Standard library · Product](product.md) | 8 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| [Standard library · Releases](releases.md) | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 64 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| [Standard library · Repositories on GitHub](repository.md) | 0 | 8 | 4 | 0 | 0 | 0 | 0 | 1 | 4 | 0 | 0 | 11 | 0 | 10 | 0 | 0 | 6 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| [Standard library · Releases](releases.md) | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 65 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| [Standard library · Repositories on GitHub](repository.md) | 0 | 8 | 4 | 0 | 0 | 0 | 0 | 2 | 4 | 0 | 0 | 11 | 0 | 10 | 0 | 0 | 6 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | [Standard library · Running](running.md) | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 1 | 0 | 0 | 6 | 0 | 3 | 0 | 1 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | [Standard library · Scenarios](scenarios.md) | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 4 | 2 | 0 | 0 | 0 | 0 | 5 | 0 | 2 | 0 | 0 | 8 | 4 | 19 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | [Standard library · SDLC](sdlc.md) | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 2 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 3 | 3 | 8 | 1 | 0 | 0 | 0 |
@@ -41,7 +41,7 @@ The libraries the project imports: their nodes take part in the graph, their doc
 | [commands 0.10.0](../.trame/commands/docs/index.md) | Commands · Commands, Commands · Compositions, Commands · Product, Commands · Scenarios | 57 | 3 points to watch |
 | [documents 0.9.0](../.trame/documents/docs/index.md) | Documents · Appearance, Documents · The page in a browser, Documents · Compositions, Documents · HTML, Documents · Language, Documents · Markdown, Documents · Documents in the page, Documents · Mermaid, Documents · The page, Documents · Product, Documents · Rendering, Documents · Samples, Documents · Scenarios, Documents · Terminal text | 207 | 3 points to watch |
 | [judgment 0.8.0](../.trame/judgment/docs/index.md) | Judgment · Effects, Judgment · Hardening, Judgment · Obligations, Judgment · Product, Judgment · Rules, Judgment · Scenarios | 59 | 1 point to watch |
-| [npm 0.5.0](../.trame/npm/docs/index.md) | npm · Product, npm · Publication, npm · The registry, npm · Scenarios, npm · Words | 62 | Nothing to report |
+| [npm 0.5.2](../.trame/npm/docs/index.md) | npm · Product, npm · Publication, npm · The registry, npm · Scenarios, npm · Words | 64 | Nothing to report |
 | [team 0.4.6](../.trame/team/docs/index.md) | Team · On npm, Team · People, Team · Product | 13 | 1 point to watch |
 
 ## Open issues

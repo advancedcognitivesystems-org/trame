@@ -5,7 +5,7 @@
 | Owner | To decide or settle | Errors | To watch | Owns |
 |---|---|---|---|---|
 | ghalaax | 0 | 0 | 0 | 3 |
-| trame | 0 | 0 | 1 | 92 |
+| trame | 0 | 0 | 1 | 96 |
 
 <a id="ghalaax"></a>
 
@@ -62,6 +62,7 @@ Nothing to decide or watch.
 | [The names on npm](registry.md#NpmNames) | Port |  |
 | [npm on the machine](registry.md#NpmOnTheMachine) | Implementation |  |
 | [npm's dev dependencies and Node's package fields](registry.md#NpmPackaging) | Standard |  |
+| [npm's placeholder for staged publishing](registry.md#NpmPlaceholder) | Standard |  |
 | [Where npm's versions go, now](registry.md#NpmPlacement) | Decision |  |
 | [Installed in the project's modules](registry.md#NpmPlaceRepealed) | Repeal | in force |
 | [Packages from npm](registry.md#NpmRegistry) | Implementation | **held** |
@@ -75,11 +76,14 @@ Nothing to decide or watch.
 | [Version 0.4.0](releases.md#R0_4_0) | Release |  |
 | [Version 0.4.1](releases.md#R0_4_1) | Release |  |
 | [Version 0.5.0](releases.md#R0_5_0) | Release |  |
+| [Version 0.5.1](releases.md#R0_5_1) | Release |  |
+| [Version 0.5.2](releases.md#R0_5_2) | Release |  |
 | [A project published by hand](scenarios.md#ByHandLeftUntrusted) | Scenario | **held** |
 | [The command, on a real graph](scenarios.md#CompiledByTheEngine) | Technical choice | **held** |
 | [How the scenarios run](scenarios.md#HowTheScenariosRun) | Architecture decision | **unknown** |
 | [Names, as the scenarios decide them](scenarios.md#NamesOfTheScenarios) | Function | **unknown** |
 | [The newest version, published once](scenarios.md#NewestPublishedOnce) | Scenario | **held** |
+| [The next version, left to the workflow](scenarios.md#NextLeftToTheWorkflow) | Scenario | **held** |
 | [What the scenarios check](scenarios.md#NpmChecks) | Message catalog |  |
 | [npm in memory](scenarios.md#NpmInMemory) | Function | **unknown** |
 | [npm's command line, as a scenario keeps it.](scenarios.md#NpmKept) | Port |  |

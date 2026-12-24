@@ -1924,6 +1924,18 @@ Release · `R0_54_0`
 - Language: shared
 - Serves: Who calls, named once, Commands chosen, not written again, A published value is cited, not copied, Known designs, named, Ports of the platform, realized once, Shared operations instead of literals, Rules applied, not written again, Versions that hold
 
+### Version 0.55.0
+
+Release · `R0_55_0`
+
+- Released by: trame
+- Version: 0.55.0
+- Released on: 2026-12-24
+- What changes: GitHub's command line reads a repository back after applying its settings until it holds what was applied, at most as patient as decided (ReadBackPatience: ten readings, two seconds apart), since GitHub may answer with the settings as they were for a few seconds
+- Fingerprint: a3d73dc78725a003
+- Language: shared
+- Serves: Who calls, named once, Commands chosen, not written again, A published value is cited, not copied, Known designs, named, Ports of the platform, realized once, Shared operations instead of literals, Rules applied, not written again, Versions that hold
+
 ### Version 0.6.0
 
 Release · `R0_6_0`
@@ -2094,6 +2106,14 @@ Decision · `EvidenceArtefacts`
 - Value: { joint: -, word: evidence }
 - Rejected: The shipment's name alone, it names the artefact that holds what the shipment ships; A name each project decides, bring-back would have to be told, for each project, what its writer already knows
 
+### How long a repository is read back
+
+Decision · `ReadBackPatience`
+
+- Decided by: trame
+- Value: { attempts: 10 s, every: 2 s }
+- Rejected: Read back once, on 19 December GitHub answered with the old merge settings for a few seconds, and RepositorySet failed though it had applied everything; A fixed wait before reading back, every shipment would wait, even when GitHub agrees at once
+
 ### A page carries its day; its history is where the repository keeps it
 
 Architecture decision · `HistoryWhereTheRepositoryKeepsIt` · **held**
@@ -2192,7 +2212,7 @@ Port · `PullRequestsKept`
 Port · `RepositoryApi`
 
 - Owner: trame
-- Declared effects: { apply: process, network, asynchronous, read: process, network, asynchronous, environment: process, network, asynchronous, readEnvironment: process, network, asynchronous }
+- Declared effects: { apply: process, network, asynchronous, time, read: process, network, asynchronous, environment: process, network, asynchronous, readEnvironment: process, network, asynchronous }
 
 ### The repositories a scenario keeps
 
@@ -2344,9 +2364,9 @@ Implementation · `GitHubCliPullRequests`
 Implementation · `GitHubCliRepository`
 
 - Owner: trame
-- Parameters: { api: repository.GitHubRepositoryApi, cli: system.NodeCli, events: system.NodeEvents, exit: system.ExitStatus, methods: repository.MergeMethods, texts: algebra.Texts, values: algebra.ValueTypes }
+- Parameters: { api: repository.GitHubRepositoryApi, compared: repository.RepositoryCompared, patience: repository.ReadBackPatience, time: measures.Time, cli: system.NodeCli, events: system.NodeEvents, exit: system.ExitStatus, methods: repository.MergeMethods, counts: algebra.Counts, texts: algebra.Texts, values: algebra.ValueTypes }
 - Implements: A repository on GitHub
-- Depends on: GitHub's API for a repository, Node.js command line and child processes, Node.js events, Exit status, How GitHub merges a pull request, Texts, Types of values
+- Depends on: GitHub's API for a repository, A repository compared with its settings, How long a repository is read back, Time, Node.js command line and child processes, Node.js events, Exit status, How GitHub merges a pull request, Counts, Texts, Types of values
 
 ### GitHub's command line, for runs
 
@@ -3212,9 +3232,9 @@ Package · `npmLibrary`
 
 - Owner: trame
 - Name: npm
-- Version: 0.5.0
+- Version: 0.5.2
 - How it joins the graph: library
-- Its path: ../libs/npm/releases/0.5.0
+- Its path: ../libs/npm/releases/0.5.2
 - Serves: Ports of the platform, realized once
 
 ### What the libraries offer, taken: CommandsOnAMachine

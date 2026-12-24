@@ -59,9 +59,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "std",
-        "version": "0.54.0",
+        "version": "0.55.0",
         "joins": "library",
-        "at": "../../std/releases/0.54.0"
+        "at": "../../std/releases/0.55.0"
       }
     },
     {
@@ -184,7 +184,7 @@
           "options": [
             {
               "name": "first",
-              "meaning": "a person's, from a machine: each package's first version"
+              "meaning": "a person's, from a machine: each package's first version, and npm's placeholder deprecated"
             }
           ]
         },
@@ -244,7 +244,7 @@
           "options": [
             {
               "name": "first",
-              "meaning": "a person's, from a machine: the package's first version, which npm holds none of yet"
+              "meaning": "a person's, from a machine: the package's first version, which npm holds none of yet, and npm's placeholder deprecated"
             }
           ]
         },
@@ -255,6 +255,8 @@
           "names": "registry.NpmNames",
           "frozen": "publication.FrozenVersions",
           "newest": "publication.NewestFrozen",
+          "cli": "registry.NpmCli",
+          "placeholder": "registry.NpmPlaceholder",
           "say": "publication.PublicationWords",
           "exit": "std/system.ExitStatus",
           "posix": "std/system.Posix",
@@ -447,6 +449,12 @@
           ],
           "trust": [
             "process"
+          ],
+          "deprecated": [
+            "process"
+          ],
+          "deprecate": [
+            "process"
           ]
         }
       }
@@ -471,6 +479,7 @@
           "packaging": "registry.NpmPackaging",
           "trusting": "registry.NpmTrust",
           "revoking": "registry.NpmTrustRevoked",
+          "placeholder": "registry.NpmPlaceholder",
           "text": "std/text.TextFile",
           "place": "registry.NpmPlacement",
           "node": "std/system.NodeCli",
@@ -516,6 +525,30 @@
       }
     },
     {
+      "id": "registry.NpmPlaceholder",
+      "kind": "standard",
+      "title": "npm's placeholder for staged publishing",
+      "fields": {
+        "owner": "trame",
+        "source": "npm's registry, as it answered for each package of Trame created on 21 December 2026 (a stub version described as \"Temporary package placeholder for staged publishing\"); npm documentation: npm deprecate, npm view",
+        "url": "https://docs.npmjs.com/cli/v11/commands/npm-deprecate",
+        "constants": {
+          "stage": {
+            "value": "0.0.0-stage",
+            "meaning": "The placeholder npm's registry holds of a package its first publication created"
+          },
+          "deprecate": {
+            "value": "deprecate",
+            "meaning": "Deprecates a version of a package, with a message"
+          },
+          "deprecated": {
+            "value": "deprecated",
+            "meaning": "The field npm view gives of a deprecated version: its message"
+          }
+        }
+      }
+    },
+    {
       "id": "registry.NpmPlacement",
       "kind": "decision",
       "title": "Where npm's versions go, now",
@@ -551,6 +584,7 @@
           "origins": "std/tooling.PackageOrigins",
           "words": "registry.NpmWords",
           "packaging": "registry.NpmPackaging",
+          "placeholder": "registry.NpmPlaceholder",
           "manifest": "std/system.NpmManifest",
           "specifiers": "std/system.NodeModuleSpecifiers",
           "texts": "std/algebra.Texts",
@@ -862,6 +896,32 @@
       }
     },
     {
+      "id": "releases.R0_5_1",
+      "kind": "release",
+      "title": "Version 0.5.1",
+      "fields": {
+        "owner": "trame",
+        "version": "0.5.1",
+        "date": "2026-12-24",
+        "what": "npm-publish --first deprecates, once, the placeholder for staged publishing npm's first publication of a package leaves (0.0.0-stage), the version published or held; npm's source holds that placeholder as no version of the package",
+        "fingerprint": "9e98ef0add60b42d",
+        "language": "shared"
+      }
+    },
+    {
+      "id": "releases.R0_5_2",
+      "kind": "release",
+      "title": "Version 0.5.2",
+      "fields": {
+        "owner": "trame",
+        "version": "0.5.2",
+        "date": "2026-12-24",
+        "what": "A person publishes the first version alone: once npm holds one, npm-publish --first publishes none, the newest being the workflow's, by trusted publishing, and still deprecates npm's placeholder",
+        "fingerprint": "90457ba61812a2bf",
+        "language": "shared"
+      }
+    },
+    {
       "id": "scenarios.ByHandLeftUntrusted",
       "kind": "scenario",
       "title": "A project published by hand",
@@ -938,6 +998,28 @@
           "packages": "scenarios.ScenarioPackages",
           "words": "registry.NpmWords",
           "manifest": "std/system.NpmManifest",
+          "placeholder": "registry.NpmPlaceholder",
+          "exit": "std/system.ExitStatus",
+          "counts": "std/algebra.Counts",
+          "say": "scenarios.NpmChecks"
+        },
+        "body": "(function)"
+      }
+    },
+    {
+      "id": "scenarios.NextLeftToTheWorkflow",
+      "kind": "scenario",
+      "title": "The next version, left to the workflow",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "publish": "publication.PublishOnNpm",
+          "kept": "scenarios.NpmKept",
+          "names": "scenarios.ScenarioNames",
+          "packages": "scenarios.ScenarioPackages",
+          "placeholder": "registry.NpmPlaceholder",
+          "words": "publication.PublicationWords",
           "exit": "std/system.ExitStatus",
           "counts": "std/algebra.Counts",
           "say": "scenarios.NpmChecks"
@@ -983,7 +1065,8 @@
           "listed": [],
           "revokes": [],
           "refuses": [],
-          "refusesPublishing": []
+          "refusesPublishing": [],
+          "deprecations": []
         }
       }
     },
@@ -1829,6 +1912,16 @@
     },
     {
       "from": "publication.PublishOnNpm",
+      "to": "registry.NpmCli",
+      "kind": "deps"
+    },
+    {
+      "from": "publication.PublishOnNpm",
+      "to": "registry.NpmPlaceholder",
+      "kind": "deps"
+    },
+    {
+      "from": "publication.PublishOnNpm",
       "to": "publication.PublicationWords",
       "kind": "deps"
     },
@@ -1994,11 +2087,21 @@
     },
     {
       "from": "registry.NpmOnTheMachine",
+      "to": "registry.NpmPlaceholder",
+      "kind": "deps"
+    },
+    {
+      "from": "registry.NpmOnTheMachine",
       "to": "registry.NpmPlacement",
       "kind": "deps"
     },
     {
       "from": "registry.NpmPackaging",
+      "to": "product.ReachedFromNpm",
+      "kind": "serves"
+    },
+    {
+      "from": "registry.NpmPlaceholder",
       "to": "product.ReachedFromNpm",
       "kind": "serves"
     },
@@ -2020,6 +2123,11 @@
     {
       "from": "registry.NpmRegistry",
       "to": "registry.NpmPackaging",
+      "kind": "deps"
+    },
+    {
+      "from": "registry.NpmRegistry",
+      "to": "registry.NpmPlaceholder",
       "kind": "deps"
     },
     {
@@ -2069,6 +2177,16 @@
     },
     {
       "from": "releases.R0_5_0",
+      "to": "product.ReachedFromNpm",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_5_1",
+      "to": "product.ReachedFromNpm",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_5_2",
       "to": "product.ReachedFromNpm",
       "kind": "serves"
     },
@@ -2214,6 +2332,56 @@
     },
     {
       "from": "scenarios.NewestPublishedOnce",
+      "to": "registry.NpmPlaceholder",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.NewestPublishedOnce",
+      "to": "scenarios.NpmChecks",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.NextLeftToTheWorkflow",
+      "to": "publication.PublishOnNpm",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.NextLeftToTheWorkflow",
+      "to": "scenarios.Test",
+      "kind": "env"
+    },
+    {
+      "from": "scenarios.NextLeftToTheWorkflow",
+      "to": "publication.PublishOnNpm",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.NextLeftToTheWorkflow",
+      "to": "scenarios.NpmKept",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.NextLeftToTheWorkflow",
+      "to": "scenarios.ScenarioNames",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.NextLeftToTheWorkflow",
+      "to": "scenarios.ScenarioPackages",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.NextLeftToTheWorkflow",
+      "to": "registry.NpmPlaceholder",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.NextLeftToTheWorkflow",
+      "to": "publication.PublicationWords",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.NextLeftToTheWorkflow",
       "to": "scenarios.NpmChecks",
       "kind": "deps"
     },

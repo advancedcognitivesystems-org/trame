@@ -273,6 +273,10 @@
       "consequences": "1bf54c2d",
       "rejected": "d1cecc43"
     },
+    "repository.ReadBackPatience": {
+      "statement": "13b4bbdd",
+      "rejected": "0a12c3c7"
+    },
     "repository.RepositoryThroughItsApi": {
       "statement": "5fb71369",
       "context": "9ec0b887",

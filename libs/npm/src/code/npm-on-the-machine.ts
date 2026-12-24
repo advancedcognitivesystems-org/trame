@@ -5,7 +5,8 @@
 // terminal (it may ask the person a second factor), the copy removed after; the publishers npm trusts for a package, by
 // their ids, as npm trust list --json writes them, one object after the other, each read once its lines make one (none,
 // when it writes nothing it can read; since 0.5.0); a publisher taken off by its id, and a workflow attached, npm asking
-// the person a second factor on the terminal (since 0.3.0, 0.5.0).
+// the person a second factor on the terminal (since 0.3.0, 0.5.0); whether a version is deprecated, as npm view gives
+// its message, and a version deprecated, npm asking the person a second factor (since 0.5.1).
 
 import { execFileSync } from "node:child_process"
 import { cpSync, existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs"
@@ -14,7 +15,7 @@ import { join } from "node:path"
 import type { BodyOf } from "#trame/kernel"
 import type { NpmOnTheMachine } from "../registry"
 
-const body: BodyOf<typeof NpmOnTheMachine> = ({ words, packaging, trusting, revoking, text, place, node, encodings, json }) => {
+const body: BodyOf<typeof NpmOnTheMachine> = ({ words, packaging, trusting, revoking, placeholder, text, place, node, encodings, json }) => {
   const installed = (at: string) => {
     const file = join(at, words.manifest)
     if (!existsSync(file)) return undefined
@@ -74,6 +75,22 @@ const body: BodyOf<typeof NpmOnTheMachine> = ({ words, packaging, trusting, revo
         return ids
       } catch {
         return []
+      }
+    },
+    deprecated: (name, version) => {
+      try {
+        const said = execFileSync(words.program, [words.view, [name, version].join(words.at), placeholder.deprecated, words.json], { encoding: encodings.utf8 as BufferEncoding })
+        return Boolean(said.trim())
+      } catch {
+        return false
+      }
+    },
+    deprecate: (name, version, message) => {
+      try {
+        execFileSync(words.program, [placeholder.deprecate, [name, version].join(words.at), message], { stdio: node.inherit as "inherit" })
+        return true
+      } catch {
+        return false
       }
     },
     revoke: (name, id) => {

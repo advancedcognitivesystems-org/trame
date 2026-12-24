@@ -15,7 +15,7 @@ export const Language = pkg({ owner: "trame", packageName: "trame", version: "tr
  * The standard library
  * The structures, the standards, the ports of the browser and of the SDLC the page and its programs build on.
  */
-export const StandardLibrary = pkg({ owner: "trame", packageName: "std", version: "0.54.0", joins: "library", at: "../../std/releases/0.54.0", serves: [PageInStages] })
+export const StandardLibrary = pkg({ owner: "trame", packageName: "std", version: "0.55.0", joins: "library", at: "../../std/releases/0.55.0", serves: [PageInStages] })
 
 /**
  * Continuous integration

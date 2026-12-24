@@ -3581,9 +3581,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "std",
-        "version": "0.54.0",
+        "version": "0.55.0",
         "joins": "library",
-        "at": "../../std/releases/0.54.0"
+        "at": "../../std/releases/0.55.0"
       }
     },
     {
@@ -7658,9 +7658,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "npm",
-        "version": "0.5.0",
+        "version": "0.5.2",
         "joins": "library",
-        "at": "../npm/releases/0.5.0"
+        "at": "../npm/releases/0.5.2"
       }
     },
     {

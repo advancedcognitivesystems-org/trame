@@ -7354,10 +7354,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "npm",
-        "version": "0.5.0",
+        "version": "0.5.2",
         "joins": "library",
         "from": "path",
-        "at": "libs/npm/releases/0.5.0"
+        "at": "libs/npm/releases/0.5.2"
       },
       "diagnostics": []
     },
@@ -7443,10 +7443,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "std",
-        "version": "0.54.0",
+        "version": "0.55.0",
         "joins": "library",
         "from": "path",
-        "at": "std/releases/0.54.0"
+        "at": "std/releases/0.55.0"
       },
       "diagnostics": []
     },
@@ -14101,7 +14101,7 @@
         "owner": "trame"
       },
       "result": {
-        "code": "33fa69d7"
+        "code": "a654d034"
       },
       "diagnostics": [
         "warning: Checked on another build of its artefacts, by another version of its program or another engine: to check again"
@@ -14117,7 +14117,7 @@
         "owner": "trame"
       },
       "result": {
-        "code": "a395789c"
+        "code": "31d2146f"
       },
       "diagnostics": [
         "warning: Checked on another build of its artefacts, by another version of its program or another engine: to check again"
@@ -14188,7 +14188,7 @@
       },
       "result": {
         "path": "out/local/trame-cli.ts",
-        "code": "777ab5c2"
+        "code": "c3913781"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
@@ -18336,7 +18336,7 @@
         "owner": "trame"
       },
       "result": {
-        "code": "3408bea1"
+        "code": "75ac523c"
       },
       "diagnostics": [
         "warning: Checked on another build of its artefacts, by another version of its program or another engine: to check again"
@@ -18904,7 +18904,7 @@
       },
       "result": {
         "path": "src",
-        "code": "96c151ed"
+        "code": "9b715a6a"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"

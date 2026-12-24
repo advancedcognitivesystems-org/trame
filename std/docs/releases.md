@@ -966,6 +966,22 @@ A workflow's newest run, and the failed jobs of a run run again: Runs.last and R
 - Released by: trame
 - Serves: [Who calls, named once](product.md#CallersNamed), [Commands chosen, not written again](product.md#ChosenCommands), [A published value is cited, not copied](product.md#CitedNotCopied), [Known designs, named](product.md#KnownDesigns), [Ports of the platform, realized once](product.md#RealizedOnce), [Shared operations instead of literals](product.md#SharedOperations), [Rules applied, not written again](product.md#SharedRules), [Versions that hold](product.md#VersionsThatHold)
 
+<a id="R0_55_0"></a>
+
+### Version 0.55.0
+
+`R0_55_0` · `src/releases.ts:844`
+
+GitHub's command line reads a repository back after applying its settings until it holds what was applied, at most as patient as decided (ReadBackPatience: ten readings, two seconds apart), since GitHub may answer with the settings as they were for a few seconds
+
+- Version: `0.55.0`
+- Released on: 24 December 2026
+- Fingerprint: `a3d73dc78725a003`
+- Language: the repository's, shared
+
+- Released by: trame
+- Serves: [Who calls, named once](product.md#CallersNamed), [Commands chosen, not written again](product.md#ChosenCommands), [A published value is cited, not copied](product.md#CitedNotCopied), [Known designs, named](product.md#KnownDesigns), [Ports of the platform, realized once](product.md#RealizedOnce), [Shared operations instead of literals](product.md#SharedOperations), [Rules applied, not written again](product.md#SharedRules), [Versions that hold](product.md#VersionsThatHold)
+
 <a id="R0_6_0"></a>
 
 ### Version 0.6.0

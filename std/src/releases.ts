@@ -837,3 +837,16 @@ export const R0_54_0 = release({
   language: "shared",
   serves: [CallersNamed, ChosenCommands, CitedNotCopied, KnownDesigns, RealizedOnce, SharedOperations, SharedRules, VersionsThatHold],
 })
+
+/**
+ * Version 0.55.0
+ */
+export const R0_55_0 = release({
+  owner: "trame",
+  version: "0.55.0",
+  date: "2026-12-24",
+  what: "GitHub's command line reads a repository back after applying its settings until it holds what was applied, at most as patient as decided (ReadBackPatience: ten readings, two seconds apart), since GitHub may answer with the settings as they were for a few seconds",
+  fingerprint: "a3d73dc78725a003",
+  language: "shared",
+  serves: [CallersNamed, ChosenCommands, CitedNotCopied, KnownDesigns, RealizedOnce, SharedOperations, SharedRules, VersionsThatHold],
+})

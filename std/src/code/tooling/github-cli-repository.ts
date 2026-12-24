@@ -3,6 +3,9 @@
 // created or replaced when one of its name exists; the pages built by a workflow, created or replaced. Read back: the
 // repository, the rules in force on the branch, and its pages when asked. A call that fails stops what applies, and is
 // answered by its path; read back, a repository that cannot be read is nothing, pages GitHub does not have are not built.
+// GitHub may answer with the settings as they were for a few seconds after they were applied (it did on 19 December):
+// once every call was made, the repository is read back until it holds what was applied, at most as many times as
+// decided, with the wait decided between two readings; whatever still differs then is the caller's to read (std 0.55.0).
 // A deployment environment (std 0.38.0): created or replaced with its reviewers, found by their logins, and the one
 // branch it deploys from, added to its policies when missing; read back with its reviewers and branches.
 
@@ -12,7 +15,7 @@ import type { EnvironmentSettings, EnvironmentState, GitHubCliRepository, MergeM
 
 type Json = { readonly [key: string]: unknown }
 
-const body: BodyOf<typeof GitHubCliRepository> = ({ api, cli, events, exit, methods, texts, values }) => {
+const body: BodyOf<typeof GitHubCliRepository> = ({ api, compared, patience, time, cli, events, exit, methods, counts, texts, values }) => {
   const [merge, squash, rebase] = methods as readonly MergeMethod[]
   /** Calls gh api with what it is given: what it answers, when it ends well; nothing otherwise. */
   const call = (args: readonly string[], input?: unknown) =>
@@ -54,6 +57,38 @@ const body: BodyOf<typeof GitHubCliRepository> = ({ api, cli, events, exit, meth
   /** Each element of a list GitHub gives under a key, as objects. */
   const listed = (found: Json | undefined, key: string): readonly Json[] => (found?.[key] as readonly Json[] | undefined) ?? []
   const environmentAt = (repository: string, name: string) => repos(repository, texts.concat([api.environments, name]))
+
+  /** The repository's settings as they are, for the branch, its pages when asked; nothing when they cannot be read. */
+  const read = async (repository: string, branch: string, pages: boolean): Promise<RepositoryState | undefined> => {
+    const repo = parsed<Json>(await call([repos(repository)]))
+    const rules = parsed<readonly Json[]>(await call([repos(repository, texts.concat([api.branchRules, branch]))]))
+    if (repo === undefined || rules === undefined) return undefined
+    const parameters = (type: string) => rules.find((r) => r[api.type] === type)?.[api.parameters] as Json | undefined
+    const asked = parameters(api.pullRequest)
+    const required = parameters(api.statusChecks)
+    const allowed = [[api.allowMerge, merge], [api.allowSquash, squash], [api.allowRebase, rebase]] as const
+    const checks = (required?.[api.statusChecks] as readonly Json[] | undefined) ?? []
+    const built = pages ? parsed<Json>(await call([repos(repository, api.pages)])) : undefined
+    const approvals = asked?.[api.approvals]
+    return {
+      methods: allowed.filter(([flag]) => repo[flag] === true).map(([, method]) => method),
+      autoMerge: repo[api.allowAutoMerge] === true,
+      deletesMerged: repo[api.deleteBranch] === true,
+      protected: [api.deletion, api.nonFastForward, api.pullRequest].every((t) => rules.some((r) => r[api.type] === t)),
+      ...(values.isNumber(approvals) ? { approvals } : {}),
+      checks: checks.map((c) => String(c[api.context])),
+      upToDate: required?.[api.strict] === true,
+      ...(pages ? { pages: built?.[api.buildType] === api.workflow } : {}),
+    }
+  }
+
+  /** Read back until the repository holds what was applied, or the attempts left are spent; the wait decided between two. */
+  const agreed = async (repository: string, settings: RepositorySettings, left: number): Promise<undefined> => {
+    const state = await read(repository, settings.branch, settings.pages)
+    if ((state !== undefined && counts.isEmpty(compared(settings, state))) || left <= counts.one) return undefined
+    await new Promise<void>((done) => void setTimeout(done, time.in.millisecond(patience.every)))
+    return agreed(repository, settings, counts.previous(left))
+  }
 
   return {
     environment: async (repository: string, settings: EnvironmentSettings) => {
@@ -102,30 +137,9 @@ const body: BodyOf<typeof GitHubCliRepository> = ({ api, cli, events, exit, meth
         const made = (await call([api.method, api.post, pages], built)) ?? (await call([api.method, api.put, pages], built))
         if (made === undefined) return pages
       }
-      return undefined
+      return agreed(repository, settings, patience.attempts)
     },
-    read: async (repository: string, branch: string, pages: boolean): Promise<RepositoryState | undefined> => {
-      const repo = parsed<Json>(await call([repos(repository)]))
-      const rules = parsed<readonly Json[]>(await call([repos(repository, texts.concat([api.branchRules, branch]))]))
-      if (repo === undefined || rules === undefined) return undefined
-      const parameters = (type: string) => rules.find((r) => r[api.type] === type)?.[api.parameters] as Json | undefined
-      const asked = parameters(api.pullRequest)
-      const required = parameters(api.statusChecks)
-      const allowed = [[api.allowMerge, merge], [api.allowSquash, squash], [api.allowRebase, rebase]] as const
-      const checks = (required?.[api.statusChecks] as readonly Json[] | undefined) ?? []
-      const built = pages ? parsed<Json>(await call([repos(repository, api.pages)])) : undefined
-      const approvals = asked?.[api.approvals]
-      return {
-        methods: allowed.filter(([flag]) => repo[flag] === true).map(([, method]) => method),
-        autoMerge: repo[api.allowAutoMerge] === true,
-        deletesMerged: repo[api.deleteBranch] === true,
-        protected: [api.deletion, api.nonFastForward, api.pullRequest].every((t) => rules.some((r) => r[api.type] === t)),
-        ...(values.isNumber(approvals) ? { approvals } : {}),
-        checks: checks.map((c) => String(c[api.context])),
-        upToDate: required?.[api.strict] === true,
-        ...(pages ? { pages: built?.[api.buildType] === api.workflow } : {}),
-      }
-    },
+    read,
   }
 }
 

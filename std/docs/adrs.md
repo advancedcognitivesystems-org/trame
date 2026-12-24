@@ -141,7 +141,7 @@ Consequences: Each service is a port with its effects; the browser's realization
 
 ### How a pull request merges is a strategy
 
-`MergingAsStrategies` · `src/repository.ts:88` · status: **held** · published
+`MergingAsStrategies` · `src/repository.ts:89` · status: **held** · published
 
 Three ways of merging, each a strategy of one port, which a project chooses where its commands and its workflows are written: the command that opens a pull request and the writer of its workflow ask the way, never a word for it.
 
@@ -161,7 +161,7 @@ Consequences: The port Merging answers whether a person merges a pull request, g
 
 ### A repository is set by its project's graph
 
-`RepositoryThroughItsApi` · `src/repository.ts:828` · status: **held** · published
+`RepositoryThroughItsApi` · `src/repository.ts:849` · status: **held** · published
 
 The settings of a repository are a decision of the project's graph, applied through a port of the library and read back: realized once for a machine (GitHub's command line) and once in memory. So are its deployment environments (std 0.38.0): who approves a job that deploys there, and from which branch.
 
@@ -182,7 +182,7 @@ Consequences: A project decides its settings (RepositorySettings) and applies th
 
 ### What a run kept comes back by a pull request
 
-`RunsBroughtBack` · `src/repository.ts:1024` · status: **held** · published
+`RunsBroughtBack` · `src/repository.ts:1045` · status: **held** · published
 
 The evidence a stage records on GitHub is kept there by its workflow and attested by GitHub; a command brings it back into the project, refused while a file is not attested for the repository, and the project's evidence reaches main by a pull request, as any change (D2).
 
@@ -203,7 +203,7 @@ Consequences: The workflow keeps the evidence as an artefact and has GitHub atte
 
 ### A page carries its day; its history is where the repository keeps it
 
-`HistoryWhereTheRepositoryKeepsIt` · `src/repository.ts:1089` · status: **held** · published
+`HistoryWhereTheRepositoryKeepsIt` · `src/repository.ts:1110` · status: **held** · published
 
 An exported page carries the day it was exported; its earlier days and versions are read where the project's repository keeps them, which the page links to (std 0.46.0).
 

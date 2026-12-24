@@ -1034,7 +1034,7 @@ A repository left by hand is read back as it was, and compared with the settings
 - Owner: trame
 - Parameters: `repository` ← [A repository on GitHub](repository.md#RepositoryApi) · `kept` ← [The repositories a scenario keeps](repository.md#RepositoryKept) · `compared` ← [A repository compared with its settings](repository.md#RepositoryCompared) · `data` ← [What the library's scenarios are given](#ScenarioData) · `checks` ← [What the library's scenarios check](#ScenarioChecks) · `counts` ← [Counts](algebra.md#Counts)
 - Body: inline, in the declaration
-- Effects: asynchronous, network, process
+- Effects: asynchronous, network, process, time
 - Verifies: [A repository kept in memory](repository.md#RepositoryInMemory), [A repository compared with its settings](repository.md#RepositoryCompared)
 - In: [Test](#Test)
 

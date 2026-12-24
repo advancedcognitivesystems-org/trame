@@ -3154,6 +3154,17 @@
     "seal": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg+0iF9eZOvgoRB51NSWy/wuDUuY\nGmL8+cpw6OJwMvppIAAAAOdHJhbWUtZXZpZGVuY2UAAAAAAAAABnNoYTUxMgAAAFMAAAAL\nc3NoLWVkMjU1MTkAAABAHQfHG3WI0vJBd+wUea5lbvhftjE8ufK9pHMCU9B4IX8Lps08lE\nStwwXDEmwRm1a4dfQRVDLJZe/PzLLvwDtVDQ==\n-----END SSH SIGNATURE-----"
   },
   {
+    "node": "sdlc.NextVersion",
+    "at": "2026-12-24",
+    "source": "shipped",
+    "value": 1,
+    "fingerprint": "6726ce3b",
+    "url": "evidence/shipments/NextVersion-2026-12-24-6726ce3b.json",
+    "by": "claude",
+    "signature": "ssh",
+    "seal": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg+0iF9eZOvgoRB51NSWy/wuDUuY\nGmL8+cpw6OJwMvppIAAAAOdHJhbWUtZXZpZGVuY2UAAAAAAAAABnNoYTUxMgAAAFMAAAAL\nc3NoLWVkMjU1MTkAAABADPxPLhkFZ9I59WdKGVje+usgWBtqS4WYKMxRbI4Qtcf3g0+sR+\nj/opm2pTHBeVit6hA1OHf7oxwg9SP42djSBQ==\n-----END SSH SIGNATURE-----"
+  },
+  {
     "node": "sdlc.NpmWorkflow",
     "at": "2026-12-24",
     "source": "built",
@@ -3243,5 +3254,28 @@
     "by": "claude",
     "signature": "ssh",
     "seal": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg+0iF9eZOvgoRB51NSWy/wuDUuY\nGmL8+cpw6OJwMvppIAAAAOdHJhbWUtZXZpZGVuY2UAAAAAAAAABnNoYTUxMgAAAFMAAAAL\nc3NoLWVkMjU1MTkAAABAaoao7FDrBNp9h7SpQlpl9anY0FlgGvNn6HAYpRJhSyK/ar14h2\n4Fm129uKTe1Y/nPpqQdO+x1VD6Cl7b2xlSCg==\n-----END SSH SIGNATURE-----"
+  },
+  {
+    "node": "sdlc.TheLibrary",
+    "at": "2026-12-24",
+    "source": "built",
+    "value": 1,
+    "fingerprint": "dcb552ceae9ef2fc7b2c58fb879b09f865ce09b0a31d89154ac5e29f2e399810",
+    "code": "f19a31b3",
+    "by": "claude",
+    "engine": "891dad7d9b93f568",
+    "signature": "ssh",
+    "seal": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg+0iF9eZOvgoRB51NSWy/wuDUuY\nGmL8+cpw6OJwMvppIAAAAOdHJhbWUtZXZpZGVuY2UAAAAAAAAABnNoYTUxMgAAAFMAAAAL\nc3NoLWVkMjU1MTkAAABAJxVZU9ysjYRnP96He6D8Vk6lb+wDhMW5PIzGonH9wA+gfvsqfo\nUSvNO6uPmBGU1yHLPXjy76u7vlwWAgv+50Cw==\n-----END SSH SIGNATURE-----"
+  },
+  {
+    "node": "sdlc.TheLibrary",
+    "at": "2026-12-24",
+    "source": "shipped",
+    "value": 1,
+    "fingerprint": "dcb552ceae9ef2fc7b2c58fb879b09f865ce09b0a31d89154ac5e29f2e399810",
+    "subject": "sdlc.NextVersion",
+    "by": "claude",
+    "signature": "ssh",
+    "seal": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg+0iF9eZOvgoRB51NSWy/wuDUuY\nGmL8+cpw6OJwMvppIAAAAOdHJhbWUtZXZpZGVuY2UAAAAAAAAABnNoYTUxMgAAAFMAAAAL\nc3NoLWVkMjU1MTkAAABA+OjsQUzV+jCfW/fFdU5C098SRCOMz0KkODsTJ+u/UAGO9lehYG\n0X2FjeAJ52pAEyY5bd7ds9HqZ9sMcN12xZCQ==\n-----END SSH SIGNATURE-----"
   }
 ]

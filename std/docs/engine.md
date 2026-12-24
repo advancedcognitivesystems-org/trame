@@ -195,9 +195,11 @@ The project a command runs for, compiled at the day its command line says: what 
 | [Browser](taken.md#Browser) | none | — |
 | [Local](taken.md#Local) | [The project the engine prepared](#ProjectInTheEngine) | [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken) |
 
-Decides 6 branches of the code:
+Decides 8 branches of the code:
 
-- [Published on npm](../.trame/npm/docs/publication.md#PublishOnNpm), `.trame/npm/src/code/publish-on-npm.ts:20`, Rule, `names.names[name] === undefined`
+- [Published on npm](../.trame/npm/docs/publication.md#PublishOnNpm), `.trame/npm/src/code/publish-on-npm.ts:23`, Rule, `onNpm === undefined`
+- [Published on npm](../.trame/npm/docs/publication.md#PublishOnNpm), `.trame/npm/src/code/publish-on-npm.ts:40`, Rule, `first !== true || !cli.versions(onNpm).includes(placeholder.stage) || cli.deprecated(onNpm, placeholder.stage)`
+- [Published on npm](../.trame/npm/docs/publication.md#PublishOnNpm), `.trame/npm/src/code/publish-on-npm.ts:41`, Rule, `cli.deprecate(onNpm, placeholder.stage, say.placeholderMessage())`
 - [A package's workflow, trusted again](../.trame/npm/docs/publication.md#TrustOnNpm), `.trame/npm/src/code/trust-on-npm.ts:20`, Rule, `onNpm === undefined`
 - [A package's workflow, trusted again](../.trame/npm/docs/publication.md#TrustOnNpm), `.trame/npm/src/code/trust-on-npm.ts:35`, Rule, `last?.failed !== true`
 - [A package's workflow, trusted again](../.trame/npm/docs/publication.md#TrustOnNpm), `.trame/npm/src/code/trust-on-npm.ts:37`, Rule, `!cli.revoke(onNpm, id)`
