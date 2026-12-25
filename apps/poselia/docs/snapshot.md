@@ -1,6 +1,6 @@
 # Snapshot
 
-*The exact state expected on 24 December 2026, without history: the values in force, without the amendments that produced them.*
+*The exact state expected on 25 December 2026, without history: the values in force, without the amendments that produced them.*
 
 ## Poselia · The app in a browser
 
@@ -963,10 +963,10 @@ Package · `StandardLibrary`
 
 - Owner: ghalaax
 - Name: std
-- Version: 0.55.0
+- Version: 0.56.0
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: ../../std/releases/0.55.0
+- Its path: ../../std/releases/0.56.0
 - Serves: Practise yoga on one's own, guided
 
 ## Poselia · Practice

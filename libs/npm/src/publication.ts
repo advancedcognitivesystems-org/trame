@@ -190,7 +190,9 @@ export const TrustWords = catalog({
     /** The newest version is on npm already. */
     nothingWaiting: (name: string, version: string) => `npm-trust: npm holds ${name} ${version}, the newest: nothing waits for its workflow, and its publisher of trust is left as it is`,
     /** The workflow's newest run did not fail. */
-    notFailed: (name: string, workflow: string) => `npm-trust: the newest run of ${workflow} did not fail (it ran well, runs, or never ran), or GitHub's command line could not read it (gh, logged in): nothing is changed for ${name}`,
+    notFailed: (name: string, workflow: string) => `npm-trust: the newest run of ${workflow} did not fail (it ran well, runs, or never ran): nothing is changed for ${name}`,
+    /** GitHub's command line could not read the workflow's runs (since 0.5.3). */
+    runsUnread: (name: string, workflow: string) => `npm-trust: GitHub's command line could not read the runs of ${workflow} (gh installed, on the PATH and logged in: gh auth status): nothing is changed for ${name}`,
     /** npm did not take a publisher off. */
     revokeRefused: (name: string, id: string) => `npm-trust: npm did not take the publisher ${id} off ${name} (a second factor and write access to the package are needed): run the command again once it can`,
     /** npm refused to attach the workflow. */

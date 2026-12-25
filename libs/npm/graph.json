@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-24",
+  "generated": "2026-12-25",
   "nodes": [
     {
       "id": "packages.ContinuousIntegration",
@@ -68,9 +68,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "std",
-        "version": "0.55.0",
+        "version": "0.56.0",
         "joins": "library",
-        "at": "../../std/releases/0.55.0"
+        "at": "../../std/releases/0.56.0"
       },
       "diagnostics": []
     },
@@ -198,7 +198,7 @@
       "id": "publication.PublishAllOnNpm",
       "kind": "entry",
       "title": "Every project of the repository, published on npm",
-      "source": "src/publication.ts:242",
+      "source": "src/publication.ts:244",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -233,7 +233,7 @@
       "id": "publication.PublishedFromAMachine",
       "kind": "binding",
       "title": "Published on npm, from a machine",
-      "source": "src/publication.ts:295",
+      "source": "src/publication.ts:297",
       "fields": {
         "owner": "trame",
         "context": "Each project publishes its own versions: the command reads the project at hand, and asks npm through the source of its origin, npm itself on a machine.",
@@ -248,7 +248,7 @@
       "id": "publication.PublishedTakenWhole",
       "kind": "adr",
       "title": "Published from a machine, taken whole",
-      "source": "src/publication.ts:309",
+      "source": "src/publication.ts:311",
       "fields": {
         "owner": "trame",
         "context": "Every project that publishes on npm chooses the same command and the same realizations for it: written in each, the list would be copied.",
@@ -264,7 +264,7 @@
       "id": "publication.PublishedTakenWholeRepealed",
       "kind": "repeal",
       "title": "Taken whole, under Trame's names",
-      "source": "src/publication.ts:339",
+      "source": "src/publication.ts:341",
       "fields": {
         "owner": "trame",
         "why": "A project's names on npm are no longer its own: the composition chooses Trame's, published with libs/npm (PublishedUnderTrameNames)"
@@ -276,7 +276,7 @@
       "id": "publication.PublishedUnderTrameNames",
       "kind": "adr",
       "title": "Published from a machine, taken whole, under Trame's names",
-      "source": "src/publication.ts:323",
+      "source": "src/publication.ts:325",
       "fields": {
         "owner": "trame",
         "context": "Every project of Trame that publishes on npm chooses the same command, the same realizations and the same names: written in each, the list would be copied, and the names kept where no engine installed from npm reads them.",
@@ -292,7 +292,7 @@
       "id": "publication.PublishOnNpm",
       "kind": "entry",
       "title": "Published on npm",
-      "source": "src/publication.ts:221",
+      "source": "src/publication.ts:223",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -355,7 +355,7 @@
       "id": "publication.TrustAllOnNpm",
       "kind": "entry",
       "title": "Every project's workflow, trusted again",
-      "source": "src/publication.ts:280",
+      "source": "src/publication.ts:282",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -403,7 +403,7 @@
       "id": "publication.TrustOnNpm",
       "kind": "entry",
       "title": "A package's workflow, trusted again",
-      "source": "src/publication.ts:262",
+      "source": "src/publication.ts:264",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1144,10 +1144,25 @@
       "diagnostics": []
     },
     {
+      "id": "releases.R0_5_3",
+      "kind": "release",
+      "title": "Version 0.5.3",
+      "source": "src/releases.ts:129",
+      "fields": {
+        "owner": "trame",
+        "version": "0.5.3",
+        "date": "2026-12-25",
+        "what": "npm-trust fails, and says what it needs, when GitHub's command line cannot read the workflow's runs (std 0.56.0's Runs.newest), rather than taking them as a run that did not fail",
+        "fingerprint": "b8ac96cedc61067b",
+        "language": "shared"
+      },
+      "diagnostics": []
+    },
+    {
       "id": "scenarios.ByHandLeftUntrusted",
       "kind": "scenario",
       "title": "A project published by hand",
-      "source": "src/scenarios.ts:559",
+      "source": "src/scenarios.ts:582",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1224,7 +1239,7 @@
       "id": "scenarios.NewestPublishedOnce",
       "kind": "scenario",
       "title": "The newest version, published once",
-      "source": "src/scenarios.ts:428",
+      "source": "src/scenarios.ts:429",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1274,7 +1289,7 @@
       "id": "scenarios.NextLeftToTheWorkflow",
       "kind": "scenario",
       "title": "The next version, left to the workflow",
-      "source": "src/scenarios.ts:463",
+      "source": "src/scenarios.ts:464",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1392,7 +1407,7 @@
       "id": "scenarios.PublishRefusedSaid",
       "kind": "scenario",
       "title": "A version npm refuses",
-      "source": "src/scenarios.ts:486",
+      "source": "src/scenarios.ts:487",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1458,7 +1473,7 @@
       "id": "scenarios.RepositoryPublished",
       "kind": "scenario",
       "title": "The repository, published",
-      "source": "src/scenarios.ts:579",
+      "source": "src/scenarios.ts:602",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1511,7 +1526,7 @@
       "id": "scenarios.RepositoryTrusted",
       "kind": "scenario",
       "title": "The repository's workflows, trusted again",
-      "source": "src/scenarios.ts:612",
+      "source": "src/scenarios.ts:635",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1530,6 +1545,34 @@
       "result": [
         {
           "name": "Each project npm names has its workflow attached again in the repository's order, the language last, the others left",
+          "status": "passed"
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "id": "scenarios.RunsUnreadSaid",
+      "kind": "scenario",
+      "title": "Runs that cannot be read",
+      "source": "src/scenarios.ts:560",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "trust": "publication.TrustOnNpm",
+          "kept": "scenarios.NpmKept",
+          "ran": "std/repository.RunsKept",
+          "names": "scenarios.ScenarioNames",
+          "packages": "scenarios.ScenarioPackages",
+          "exit": "std/system.ExitStatus",
+          "counts": "std/algebra.Counts",
+          "say": "scenarios.NpmChecks"
+        },
+        "body": "(function)"
+      },
+      "result": [
+        {
+          "name": "Runs GitHub's command line cannot read fail the command, nothing taken off, attached nor run again",
           "status": "passed"
         }
       ],
@@ -1671,7 +1714,7 @@
       "id": "scenarios.SourceAnswersForTheNames",
       "kind": "scenario",
       "title": "npm's source answers for the names",
-      "source": "src/scenarios.ts:351",
+      "source": "src/scenarios.ts:352",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1785,7 +1828,7 @@
       "id": "scenarios.TrustedAgainOnceRefused",
       "kind": "scenario",
       "title": "The workflow, trusted again once refused",
-      "source": "src/scenarios.ts:504",
+      "source": "src/scenarios.ts:505",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1825,7 +1868,7 @@
       "id": "scenarios.TrustRefusedSaid",
       "kind": "scenario",
       "title": "A workflow npm refuses to attach",
-      "source": "src/scenarios.ts:539",
+      "source": "src/scenarios.ts:540",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1853,7 +1896,7 @@
       "id": "scenarios.UnnamedProjectLeft",
       "kind": "scenario",
       "title": "A project npm does not name",
-      "source": "src/scenarios.ts:631",
+      "source": "src/scenarios.ts:654",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1973,6 +2016,7 @@
           "scenarios.RepositoryPublished",
           "scenarios.RepositoryRunInMemory",
           "scenarios.RepositoryTrusted",
+          "scenarios.RunsUnreadSaid",
           "scenarios.ScenarioNames",
           "scenarios.ScenarioPackages",
           "scenarios.SourceAnswersForTheNames",
@@ -2103,6 +2147,7 @@
           "scenarios.RepositoryPublished",
           "scenarios.RepositoryRunInMemory",
           "scenarios.RepositoryTrusted",
+          "scenarios.RunsUnreadSaid",
           "scenarios.ScenarioNames",
           "scenarios.ScenarioPackages",
           "scenarios.SourceAnswersForTheNames",
@@ -2260,7 +2305,7 @@
       },
       "result": {
         "path": "src",
-        "code": "777a2ba4"
+        "code": "b0ba8aef"
       },
       "diagnostics": []
     },
@@ -3108,6 +3153,11 @@
       "kind": "serves"
     },
     {
+      "from": "releases.R0_5_3",
+      "to": "product.ReachedFromNpm",
+      "kind": "serves"
+    },
+    {
       "from": "scenarios.ByHandLeftUntrusted",
       "to": "publication.PublishOnNpm",
       "kind": "verifies"
@@ -3674,6 +3724,61 @@
     },
     {
       "from": "scenarios.RepositoryTrusted",
+      "to": "scenarios.NpmChecks",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.RunsUnreadSaid",
+      "to": "publication.TrustOnNpm",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.RunsUnreadSaid",
+      "to": "std/repository.RunsInMemory",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.RunsUnreadSaid",
+      "to": "scenarios.Test",
+      "kind": "env"
+    },
+    {
+      "from": "scenarios.RunsUnreadSaid",
+      "to": "publication.TrustOnNpm",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.RunsUnreadSaid",
+      "to": "scenarios.NpmKept",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.RunsUnreadSaid",
+      "to": "std/repository.RunsKept",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.RunsUnreadSaid",
+      "to": "scenarios.ScenarioNames",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.RunsUnreadSaid",
+      "to": "scenarios.ScenarioPackages",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.RunsUnreadSaid",
+      "to": "std/system.ExitStatus",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.RunsUnreadSaid",
+      "to": "std/algebra.Counts",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.RunsUnreadSaid",
       "to": "scenarios.NpmChecks",
       "kind": "deps"
     },

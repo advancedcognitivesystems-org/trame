@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-24",
+  "at": "2026-12-25",
   "nodes": [
     {
       "id": "access.Anyone",
@@ -3972,6 +3972,19 @@
       }
     },
     {
+      "id": "releases.R0_56_0",
+      "kind": "release",
+      "title": "Version 0.56.0",
+      "fields": {
+        "owner": "trame",
+        "version": "0.56.0",
+        "date": "2026-12-25",
+        "what": "Runs.newest tells apart runs that cannot be read (GitHub's command line missing, logged in nowhere, too old for --json) from a workflow that never ran, beside Runs.last, which libraries frozen before read; RunsInMemory can be made unreadable",
+        "fingerprint": "1a0d2c476c26e7ee",
+        "language": "shared"
+      }
+    },
+    {
       "id": "releases.R0_6_0",
       "kind": "release",
       "title": "Version 0.6.0",
@@ -5238,6 +5251,11 @@
             "asynchronous"
           ],
           "last": [
+            "process",
+            "network",
+            "asynchronous"
+          ],
+          "newest": [
             "process",
             "network",
             "asynchronous"
@@ -7203,9 +7221,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "npm",
-        "version": "0.5.2",
+        "version": "0.5.3",
         "joins": "library",
-        "at": "../libs/npm/releases/0.5.2"
+        "at": "../libs/npm/releases/0.5.3"
       }
     },
     {
@@ -12406,6 +12424,46 @@
     },
     {
       "from": "releases.R0_55_0",
+      "to": "product.VersionsThatHold",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_56_0",
+      "to": "product.CallersNamed",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_56_0",
+      "to": "product.ChosenCommands",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_56_0",
+      "to": "product.CitedNotCopied",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_56_0",
+      "to": "product.KnownDesigns",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_56_0",
+      "to": "product.RealizedOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_56_0",
+      "to": "product.SharedOperations",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_56_0",
+      "to": "product.SharedRules",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_56_0",
       "to": "product.VersionsThatHold",
       "kind": "serves"
     },

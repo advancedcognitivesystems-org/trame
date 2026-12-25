@@ -1,10 +1,10 @@
 # Owners
 
-*What each person must decide, settle or watch on 24 December 2026, and what they own.*
+*What each person must decide, settle or watch on 25 December 2026, and what they own.*
 
 | Owner | To decide or settle | Errors | To watch | Owns |
 |---|---|---|---|---|
-| trame | 0 | 0 | 2 | 397 |
+| trame | 0 | 0 | 2 | 398 |
 
 <a id="trame"></a>
 
@@ -12,7 +12,7 @@
 
 | Severity | Code | What | Where | Owner | Consequence |
 |---|---|---|---|---|---|
-| warning | `coverage-awaited` | 3 nodes of code a scenario or a rule's cases check, with branches they must run each way, and no measure of what they run that speaks of the code as it is: trame coverage measures it | evidence | trame |  |
+| warning | `coverage-awaited` | 4 nodes of code a scenario or a rule's cases check, with branches they must run each way, and no measure of what they run that speaks of the code as it is: trame coverage measures it | evidence | trame |  |
 | warning | `port-unrealized` | No realization, in any environment | [Where a package comes from](tooling.md#PackageSources) | trame |  |
 
 ### Owns
@@ -190,6 +190,7 @@
 | [Version 0.53.0](releases.md#R0_53_0) | Release |  |
 | [Version 0.54.0](releases.md#R0_54_0) | Release |  |
 | [Version 0.55.0](releases.md#R0_55_0) | Release |  |
+| [Version 0.56.0](releases.md#R0_56_0) | Release |  |
 | [Version 0.6.0](releases.md#R0_6_0) | Release |  |
 | [Version 0.7.0](releases.md#R0_7_0) | Release |  |
 | [Version 0.8.0](releases.md#R0_8_0) | Release |  |

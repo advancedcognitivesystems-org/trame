@@ -1,6 +1,6 @@
 # Snapshot
 
-*The exact state expected on 24 December 2026, without history: the values in force, without the amendments that produced them.*
+*The exact state expected on 25 December 2026, without history: the values in force, without the amendments that produced them.*
 
 ## Data · Documents
 
@@ -134,9 +134,9 @@ Package · `stdLibrary`
 
 - Owner: trame
 - Name: std
-- Version: 0.55.0
+- Version: 0.56.0
 - How it joins the graph: library
-- Its path: ../../std/releases/0.55.0
+- Its path: ../../std/releases/0.56.0
 - Serves: Data described once
 
 ## Data · Principles
@@ -1024,9 +1024,9 @@ Package · `npmLibrary`
 
 - Owner: trame
 - Name: npm
-- Version: 0.5.2
+- Version: 0.5.3
 - How it joins the graph: library
-- Its path: ../npm/releases/0.5.2
+- Its path: ../npm/releases/0.5.3
 - Serves: Data described once
 
 ### What the libraries offer, taken: CommandsOnAMachine

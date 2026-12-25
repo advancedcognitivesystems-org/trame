@@ -330,6 +330,7 @@ export const NpmChecks = catalog({
     trustedAgain: () => "Once the newest version waits and the workflow's run failed, the publisher npm lists is taken off, the workflow attached again with the repository, and its run run again",
     nothingWaitingLeft: () => "Once npm holds the newest version, nothing more is taken off, attached nor run again",
     trustRefused: () => "A workflow npm refuses to attach fails the command, and its run is not run again",
+    runsUnreadSaid: () => "Runs GitHub's command line cannot read fail the command, nothing taken off, attached nor run again",
     noWorkflowLeft: () => "A project that declares no workflow to publish it has no publisher of trust attached, nor taken off, and npm holding no placeholder of it, none is deprecated",
     placeholderNotHeld: () => "npm's placeholder for staged publishing is no version the package holds: its first version is still a person's",
     workflowPublishesTheNext: () => "Without the line saying it is the first, as the workflow runs it, the newest is published, and the placeholder left as it was",
@@ -548,6 +549,28 @@ export const TrustRefusedSaid = scenario({
     kept.refuses()
     const refused = await trust({ params: {}, body: { args: [] } })
     check(say.trustRefused(), refused.status === exit.failure && counts.isEmpty(kept.attached()) && counts.isEmpty(ran.reruns()))
+  },
+})
+
+/**
+ * Runs that cannot be read
+ * GitHub's command line cannot read the workflow's runs (missing, logged in nowhere): the command fails and says so,
+ * and changes nothing on npm (since 0.5.3).
+ */
+export const RunsUnreadSaid = scenario({
+  owner: "trame",
+  verifies: [TrustOnNpm, RunsInMemory],
+  env: Test,
+  deps: { trust: TrustOnNpm, kept: NpmKept, ran: RunsKept, names: ScenarioNames, packages: ScenarioPackages, exit: ExitStatus, counts: Counts, say: NpmChecks },
+  body: ({ trust, kept, ran, names, packages, exit, counts, say }) => async (check) => {
+    const onNpm = String(names.names[packages.library.name])
+    const [older] = packages.library.held
+    kept.holds(onNpm, [String(older)])
+    kept.listed(onNpm, [packages.trust.expired])
+    ran.ran(packages.trust.repository, packages.trust.workflow, packages.trust.run, true)
+    ran.unreadable()
+    const unread = await trust({ params: {}, body: { args: [] } })
+    check(say.runsUnreadSaid(), unread.status === exit.failure && counts.isEmpty(kept.revokes()) && counts.isEmpty(kept.attached()) && counts.isEmpty(ran.reruns()))
   },
 })
 

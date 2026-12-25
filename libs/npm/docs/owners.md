@@ -1,11 +1,11 @@
 # Owners
 
-*What each person must decide, settle or watch on 24 December 2026, and what they own.*
+*What each person must decide, settle or watch on 25 December 2026, and what they own.*
 
 | Owner | To decide or settle | Errors | To watch | Owns |
 |---|---|---|---|---|
 | ghalaax | 0 | 0 | 0 | 3 |
-| trame | 0 | 0 | 1 | 96 |
+| trame | 0 | 0 | 1 | 98 |
 
 <a id="ghalaax"></a>
 
@@ -78,6 +78,7 @@ Nothing to decide or watch.
 | [Version 0.5.0](releases.md#R0_5_0) | Release |  |
 | [Version 0.5.1](releases.md#R0_5_1) | Release |  |
 | [Version 0.5.2](releases.md#R0_5_2) | Release |  |
+| [Version 0.5.3](releases.md#R0_5_3) | Release |  |
 | [A project published by hand](scenarios.md#ByHandLeftUntrusted) | Scenario | **held** |
 | [The command, on a real graph](scenarios.md#CompiledByTheEngine) | Technical choice | **held** |
 | [How the scenarios run](scenarios.md#HowTheScenariosRun) | Architecture decision | **unknown** |
@@ -97,6 +98,7 @@ Nothing to decide or watch.
 | [The repository, published](scenarios.md#RepositoryPublished) | Scenario | **held** |
 | [The repository's programs, in memory](scenarios.md#RepositoryRunInMemory) | Architecture decision | **held** |
 | [The repository's workflows, trusted again](scenarios.md#RepositoryTrusted) | Scenario | **held** |
+| [Runs that cannot be read](scenarios.md#RunsUnreadSaid) | Scenario | **held** |
 | [The names of the scenarios](scenarios.md#ScenarioNames) | Decision |  |
 | [What the scenarios use](scenarios.md#ScenarioPackages) | Decision |  |
 | [npm's source answers for the names](scenarios.md#SourceAnswersForTheNames) | Scenario | **held** |

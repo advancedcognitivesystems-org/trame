@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-24",
+  "generated": "2026-12-25",
   "nodes": [
     {
       "id": "approvals.ExampleShapeAmendmentApproval",
@@ -7354,10 +7354,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "npm",
-        "version": "0.5.2",
+        "version": "0.5.3",
         "joins": "library",
         "from": "path",
-        "at": "libs/npm/releases/0.5.2"
+        "at": "libs/npm/releases/0.5.3"
       },
       "diagnostics": []
     },
@@ -7443,10 +7443,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "std",
-        "version": "0.55.0",
+        "version": "0.56.0",
         "joins": "library",
         "from": "path",
-        "at": "std/releases/0.55.0"
+        "at": "std/releases/0.56.0"
       },
       "diagnostics": []
     },
@@ -18904,7 +18904,7 @@
       },
       "result": {
         "path": "src",
-        "code": "9b715a6a"
+        "code": "eaac133e"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"

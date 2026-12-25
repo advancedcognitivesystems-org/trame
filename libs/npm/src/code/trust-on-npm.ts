@@ -5,7 +5,7 @@
 // project's graph declares (its own artefact that runs its shipment to npm) is attached again, then the run's failed
 // jobs run again, within the two days. Nothing waits, nothing is done: a publisher attached then would expire before a
 // version came. A person's, logged in to npm: npm asks a second factor, and GitHub's command line runs the run again
-// with the person's login.
+// with the person's login. Runs GitHub's command line cannot read fail the command, saying what it needs (since 0.5.3).
 
 import { ArtifactEdge, ArtifactField, KindName, ShipmentField } from "#trame/kernel"
 import type { BodyOf } from "#trame/kernel"
@@ -31,7 +31,9 @@ const body: BodyOf<typeof TrustOnNpm> = ({ project, sources, origins: [, , npm],
   // The repository as GitHub names it, its owner and its name: the last two steps of where it is.
   const [called, owner] = [...names.repository.split(posix.slash)].reverse()
   const repository = [owner, called].join(posix.slash)
-  const last = await runs.last(repository, file)
+  const found = await runs.newest(repository, file)
+  if (!found.read) return { status: exit.failure, body: [say.runsUnread(onNpm, file)] }
+  const last = found.newest
   if (last?.failed !== true) return { status: exit.success, body: [say.notFailed(onNpm, file)] }
   for (const id of cli.trusts(onNpm)) {
     if (!cli.revoke(onNpm, id)) return { status: exit.failure, body: [say.revokeRefused(onNpm, id)] }

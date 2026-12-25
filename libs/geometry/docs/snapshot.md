@@ -1,6 +1,6 @@
 # Snapshot
 
-*The exact state expected on 24 December 2026, without history: the values in force, without the amendments that produced them.*
+*The exact state expected on 25 December 2026, without history: the values in force, without the amendments that produced them.*
 
 ## Geometry · Angles
 
@@ -77,10 +77,10 @@ Package · `StandardLibrary`
 
 - Owner: trame
 - Name: std
-- Version: 0.55.0
+- Version: 0.56.0
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: ../../std/releases/0.55.0
+- Its path: ../../std/releases/0.56.0
 - Serves: Geometry written once
 
 ## Geometry · Product
@@ -244,10 +244,10 @@ Package · `npmLibrary`
 
 - Owner: trame
 - Name: npm
-- Version: 0.5.2
+- Version: 0.5.3
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: ../npm/releases/0.5.2
+- Its path: ../npm/releases/0.5.3
 - Serves: Geometry written once
 
 ### What the libraries offer, taken: CommandsOnAMachine

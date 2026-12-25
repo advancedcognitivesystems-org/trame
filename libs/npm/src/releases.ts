@@ -122,3 +122,16 @@ export const R0_5_2 = release({
   language: "shared",
   serves: [ReachedFromNpm],
 })
+
+/**
+ * Version 0.5.3
+ */
+export const R0_5_3 = release({
+  owner: "trame",
+  version: "0.5.3",
+  date: "2026-12-25",
+  what: "npm-trust fails, and says what it needs, when GitHub's command line cannot read the workflow's runs (std 0.56.0's Runs.newest), rather than taking them as a run that did not fail",
+  fingerprint: "b8ac96cedc61067b",
+  language: "shared",
+  serves: [ReachedFromNpm],
+})

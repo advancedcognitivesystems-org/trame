@@ -850,3 +850,16 @@ export const R0_55_0 = release({
   language: "shared",
   serves: [CallersNamed, ChosenCommands, CitedNotCopied, KnownDesigns, RealizedOnce, SharedOperations, SharedRules, VersionsThatHold],
 })
+
+/**
+ * Version 0.56.0
+ */
+export const R0_56_0 = release({
+  owner: "trame",
+  version: "0.56.0",
+  date: "2026-12-25",
+  what: "Runs.newest tells apart runs that cannot be read (GitHub's command line missing, logged in nowhere, too old for --json) from a workflow that never ran, beside Runs.last, which libraries frozen before read; RunsInMemory can be made unreadable",
+  fingerprint: "1a0d2c476c26e7ee",
+  language: "shared",
+  serves: [CallersNamed, ChosenCommands, CitedNotCopied, KnownDesigns, RealizedOnce, SharedOperations, SharedRules, VersionsThatHold],
+})

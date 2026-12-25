@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-24",
+  "at": "2026-12-25",
   "nodes": [
     {
       "id": "packages.ContinuousIntegration",
@@ -59,9 +59,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "std",
-        "version": "0.55.0",
+        "version": "0.56.0",
         "joins": "library",
-        "at": "../../std/releases/0.55.0"
+        "at": "../../std/releases/0.56.0"
       }
     },
     {
@@ -922,6 +922,19 @@
       }
     },
     {
+      "id": "releases.R0_5_3",
+      "kind": "release",
+      "title": "Version 0.5.3",
+      "fields": {
+        "owner": "trame",
+        "version": "0.5.3",
+        "date": "2026-12-25",
+        "what": "npm-trust fails, and says what it needs, when GitHub's command line cannot read the workflow's runs (std 0.56.0's Runs.newest), rather than taking them as a run that did not fail",
+        "fingerprint": "b8ac96cedc61067b",
+        "language": "shared"
+      }
+    },
+    {
       "id": "scenarios.ByHandLeftUntrusted",
       "kind": "scenario",
       "title": "A project published by hand",
@@ -1202,6 +1215,26 @@
           "line": "publication.TrustLine",
           "words": "publication.TrustWords",
           "exit": "std/system.ExitStatus",
+          "say": "scenarios.NpmChecks"
+        },
+        "body": "(function)"
+      }
+    },
+    {
+      "id": "scenarios.RunsUnreadSaid",
+      "kind": "scenario",
+      "title": "Runs that cannot be read",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "trust": "publication.TrustOnNpm",
+          "kept": "scenarios.NpmKept",
+          "ran": "std/repository.RunsKept",
+          "names": "scenarios.ScenarioNames",
+          "packages": "scenarios.ScenarioPackages",
+          "exit": "std/system.ExitStatus",
+          "counts": "std/algebra.Counts",
           "say": "scenarios.NpmChecks"
         },
         "body": "(function)"
@@ -2191,6 +2224,11 @@
       "kind": "serves"
     },
     {
+      "from": "releases.R0_5_3",
+      "to": "product.ReachedFromNpm",
+      "kind": "serves"
+    },
+    {
       "from": "scenarios.ByHandLeftUntrusted",
       "to": "publication.PublishOnNpm",
       "kind": "verifies"
@@ -2622,6 +2660,41 @@
     },
     {
       "from": "scenarios.RepositoryTrusted",
+      "to": "scenarios.NpmChecks",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.RunsUnreadSaid",
+      "to": "publication.TrustOnNpm",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.RunsUnreadSaid",
+      "to": "scenarios.Test",
+      "kind": "env"
+    },
+    {
+      "from": "scenarios.RunsUnreadSaid",
+      "to": "publication.TrustOnNpm",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.RunsUnreadSaid",
+      "to": "scenarios.NpmKept",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.RunsUnreadSaid",
+      "to": "scenarios.ScenarioNames",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.RunsUnreadSaid",
+      "to": "scenarios.ScenarioPackages",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.RunsUnreadSaid",
       "to": "scenarios.NpmChecks",
       "kind": "deps"
     },

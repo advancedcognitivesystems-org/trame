@@ -1,6 +1,6 @@
 # Architecture decisions
 
-*The choices that shape the product without being values, in force on 24 December 2026: why each was taken, what was rejected, and the nodes that apply it.*
+*The choices that shape the product without being values, in force on 25 December 2026: why each was taken, what was rejected, and the nodes that apply it.*
 
 > **8 architecture decisions, 4 held by the nodes that apply them**
 
@@ -21,7 +21,7 @@
 
 ### Published from a machine, taken whole, under Trame's names
 
-`PublishedUnderTrameNames` · `src/publication.ts:323` · published
+`PublishedUnderTrameNames` · `src/publication.ts:325` · published
 
 A project takes the command with npm's source, npm's command line, Trame's names on npm and a library's releases, as the library composes them (since 0.2.0).
 
