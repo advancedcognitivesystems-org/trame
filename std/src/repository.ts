@@ -908,6 +908,12 @@ export interface RunEnded {
   readonly failed: boolean
 }
 
+/**
+ * What a workflow's runs say (std 0.56.0): whether they could be read at all, and then its newest run, none when it
+ * never ran.
+ */
+export type RunsRead = { readonly read: false } | { readonly read: true; readonly newest?: RunEnded }
+
 /** What is asked of the runs of a repository's workflows. */
 export interface WorkflowRuns {
   /**
@@ -920,6 +926,11 @@ export interface WorkflowRuns {
    * nothing when the workflow never ran or its runs cannot be read.
    */
   last(repository: string, workflow: string): Promise<RunEnded | undefined>
+  /**
+   * The same, whether the workflow's runs could be read told apart from a workflow that never ran (std 0.56.0): what
+   * last answers, which a library frozen before reads.
+   */
+  newest(repository: string, workflow: string): Promise<RunsRead>
   /** The jobs of a run that failed, run again (std 0.54.0): whether GitHub took the request. */
   rerun(repository: string, run: string): Promise<boolean>
 }
@@ -931,7 +942,7 @@ export interface WorkflowRuns {
  */
 export const Runs = port<WorkflowRuns>({
   owner: "trame",
-  declaredEffects: { kept: ["process", "network", "read", "write", "asynchronous"], last: ["process", "network", "asynchronous"], rerun: ["process", "network", "asynchronous"] },
+  declaredEffects: { kept: ["process", "network", "read", "write", "asynchronous"], last: ["process", "network", "asynchronous"], newest: ["process", "network", "asynchronous"], rerun: ["process", "network", "asynchronous"] },
 })
 
 /**
@@ -1003,6 +1014,8 @@ export interface RunsScript {
   ran(repository: string, workflow: string, run: string, failed: boolean): void
   /** The runs run again, in order: the repository and the run. */
   reruns(): readonly { readonly repository: string; readonly run: string }[]
+  /** No workflow's runs can be read from now on: GitHub's command line is missing, or logged in nowhere (std 0.56.0). */
+  unreadable(): void
 }
 
 /**
@@ -1014,7 +1027,8 @@ export const RunsKept = port<RunsScript>({ owner: "trame", declaredEffects: [] }
 /**
  * Runs kept in memory
  * In a scenario, a run kept what the scenario says it kept; a run never kept cannot be read. A workflow's newest run is
- * the one the scenario says it ran, none before; a run asked again is run again, and read back (std 0.54.0).
+ * the one the scenario says it ran, none before; a run asked again is run again, and read back (std 0.54.0); no run can
+ * be read once the scenario says so (std 0.56.0).
  */
 export const RunsInMemory = fn({
   owner: "trame", implements: [Runs, RunsKept], serves: [RealizedOnce],
@@ -1022,16 +1036,23 @@ export const RunsInMemory = fn({
     const runs = new Map<string, readonly RunKept[]>()
     const newest = new Map<string, RunEnded>()
     const again: { repository: string; run: string }[] = []
+    const blind = { now: false }
     return {
       kept: async (repository: string, run: string) => runs.get(repository + run),
       keep: (repository: string, run: string, kept: readonly RunKept[]) => void runs.set(repository + run, kept),
-      last: async (repository: string, workflow: string) => newest.get(repository + workflow),
+      newest: async (repository: string, workflow: string): Promise<RunsRead> => {
+        if (blind.now) return { read: false }
+        const found = newest.get(repository + workflow)
+        return found === undefined ? { read: true } : { read: true, newest: found }
+      },
+      last: async (repository: string, workflow: string) => (blind.now ? undefined : newest.get(repository + workflow)),
       rerun: async (repository: string, run: string) => {
         again.push({ repository, run })
         return true
       },
       ran: (repository: string, workflow: string, run: string, failed: boolean) => void newest.set(repository + workflow, { run, failed }),
       reruns: () => again,
+      unreadable: () => void (blind.now = true),
     }
   },
 })

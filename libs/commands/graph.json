@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-24",
+  "generated": "2026-12-25",
   "nodes": [
     {
       "id": "commands.Build",
@@ -586,9 +586,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "std",
-        "version": "0.55.0",
+        "version": "0.56.0",
         "joins": "library",
-        "at": "../../std/releases/0.55.0"
+        "at": "../../std/releases/0.56.0"
       },
       "diagnostics": []
     },
@@ -2363,9 +2363,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "npm",
-        "version": "0.5.2",
+        "version": "0.5.3",
         "joins": "library",
-        "at": "../npm/releases/0.5.2"
+        "at": "../npm/releases/0.5.3"
       },
       "diagnostics": []
     },

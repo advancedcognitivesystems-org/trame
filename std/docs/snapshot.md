@@ -1,6 +1,6 @@
 # Snapshot
 
-*The exact state expected on 24 December 2026, without history: the values in force, without the amendments that produced them.*
+*The exact state expected on 25 December 2026, without history: the values in force, without the amendments that produced them.*
 
 ## Standard library · Access
 
@@ -1936,6 +1936,18 @@ Release · `R0_55_0`
 - Language: shared
 - Serves: Who calls, named once, Commands chosen, not written again, A published value is cited, not copied, Known designs, named, Ports of the platform, realized once, Shared operations instead of literals, Rules applied, not written again, Versions that hold
 
+### Version 0.56.0
+
+Release · `R0_56_0`
+
+- Released by: trame
+- Version: 0.56.0
+- Released on: 2026-12-25
+- What changes: Runs.newest tells apart runs that cannot be read (GitHub's command line missing, logged in nowhere, too old for --json) from a workflow that never ran, beside Runs.last, which libraries frozen before read; RunsInMemory can be made unreadable
+- Fingerprint: 1a0d2c476c26e7ee
+- Language: shared
+- Serves: Who calls, named once, Commands chosen, not written again, A published value is cited, not copied, Known designs, named, Ports of the platform, realized once, Shared operations instead of literals, Rules applied, not written again, Versions that hold
+
 ### Version 0.6.0
 
 Release · `R0_6_0`
@@ -2226,7 +2238,7 @@ Port · `RepositoryKept`
 Port · `Runs`
 
 - Owner: trame
-- Declared effects: { kept: process, network, read, write, asynchronous, last: process, network, asynchronous, rerun: process, network, asynchronous }
+- Declared effects: { kept: process, network, read, write, asynchronous, last: process, network, asynchronous, newest: process, network, asynchronous, rerun: process, network, asynchronous }
 
 ### The runs a scenario keeps
 
@@ -3232,9 +3244,9 @@ Package · `npmLibrary`
 
 - Owner: trame
 - Name: npm
-- Version: 0.5.2
+- Version: 0.5.3
 - How it joins the graph: library
-- Its path: ../libs/npm/releases/0.5.2
+- Its path: ../libs/npm/releases/0.5.3
 - Serves: Ports of the platform, realized once
 
 ### What the libraries offer, taken: CommandsOnAMachine

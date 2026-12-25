@@ -4,6 +4,8 @@
 // same files: std 0.41.0), the verifications made together, each one refused asked again alone; then the directory
 // removed. A run that cannot be downloaded is nothing. A workflow's newest run is the first gh run list gives, read as
 // JSON, with whether it concluded in failure; a run's failed jobs are run again by gh run rerun --failed (std 0.54.0).
+// A list gh cannot give (gh missing, logged in nowhere, too old for --json) is told apart from a workflow that never
+// ran (std 0.56.0).
 
 import { spawn } from "node:child_process"
 import { createHash } from "node:crypto"
@@ -11,7 +13,7 @@ import { mkdtempSync, readdirSync, readFileSync, rmSync, statSync } from "node:f
 import { tmpdir } from "node:os"
 import { join } from "node:path"
 import type { BodyOf } from "#trame/kernel"
-import type { GitHubCliRuns, RunKept } from "../../repository"
+import type { GitHubCliRuns, RunKept, RunsRead } from "../../repository"
 
 const body: BodyOf<typeof GitHubCliRuns> = ({ gh, again, named, sha, cli, events, exit, encodings, texts }) => {
   /** What gh writes, given these words, when it ends well; nothing when it fails. */
@@ -26,6 +28,15 @@ const body: BodyOf<typeof GitHubCliRuns> = ({ gh, again, named, sha, cli, events
     })
   /** Whether gh, given these words, ends well; what it writes is left aside. */
   const ends = async (args: readonly string[]) => (await written(args)) !== undefined
+
+  /** A workflow's newest run, read by gh run list; whether the list could be read, told apart. */
+  const newest = async (repository: string, workflow: string): Promise<RunsRead> => {
+    const fields = [again.id, again.conclusion].join(again.separator)
+    const listed = await written([gh.run, again.list, gh.repo, repository, again.workflow, workflow, again.limit, again.newest, again.json, fields])
+    if (listed === undefined) return { read: false }
+    const [first] = JSON.parse(listed) as readonly Readonly<Record<string, unknown>>[]
+    return first === undefined ? { read: true } : { read: true, newest: { run: String(first[again.id]), failed: first[again.conclusion] === again.failure } }
+  }
 
   return {
     kept: async (repository: string, run: string): Promise<readonly RunKept[] | undefined> => {
@@ -56,12 +67,10 @@ const body: BodyOf<typeof GitHubCliRuns> = ({ gh, again, named, sha, cli, events
         rmSync(dir, { recursive: true, force: true })
       }
     },
+    newest,
     last: async (repository: string, workflow: string) => {
-      const fields = [again.id, again.conclusion].join(again.separator)
-      const listed = await written([gh.run, again.list, gh.repo, repository, again.workflow, workflow, again.limit, again.newest, again.json, fields])
-      if (listed === undefined) return undefined
-      const [newest] = JSON.parse(listed) as readonly Readonly<Record<string, unknown>>[]
-      return newest === undefined ? undefined : { run: String(newest[again.id]), failed: newest[again.conclusion] === again.failure }
+      const found = await newest(repository, workflow)
+      return found.read ? found.newest : undefined
     },
     rerun: (repository: string, run: string) => ends([gh.run, again.rerun, run, again.failed, gh.repo, repository]),
   }

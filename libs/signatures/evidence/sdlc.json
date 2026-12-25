@@ -705,5 +705,62 @@
     "by": "claude",
     "signature": "attribution",
     "seal": "4187fe84deacf1df9a7a581025190c76bab3d0eaa133312301d6f871e68060dc"
+  },
+  {
+    "node": "sdlc.NpmWorkflow",
+    "at": "2026-12-25",
+    "source": "built",
+    "value": 1,
+    "fingerprint": "6ab7f6d529095ff31b6477cfaff3a5cad7f569b0973bc571387f074cd0ba4372",
+    "code": "94498fe8",
+    "by": "claude",
+    "engine": "891dad7d9b93f568",
+    "signature": "attribution",
+    "seal": "1fe4287d2cd94d5273ef53da698f49a321bd906bf97780df6df1bd92c3f5fdc3"
+  },
+  {
+    "node": "sdlc.NpmWorkflow",
+    "at": "2026-12-25",
+    "source": "shipped",
+    "value": 1,
+    "fingerprint": "6ab7f6d529095ff31b6477cfaff3a5cad7f569b0973bc571387f074cd0ba4372",
+    "subject": "sdlc.RunnersWritten",
+    "by": "claude",
+    "signature": "attribution",
+    "seal": "4c80d4424dae85b05e82e174e2becd0e436a564dbe733048e312a4797870edb7"
+  },
+  {
+    "node": "sdlc.PullRequestWorkflow",
+    "at": "2026-12-25",
+    "source": "built",
+    "value": 1,
+    "fingerprint": "234348e08923972a349778cf5dd6727fddaa6d249cc1636378cefd1437aa8c4c",
+    "code": "ab34748c",
+    "by": "claude",
+    "engine": "891dad7d9b93f568",
+    "signature": "attribution",
+    "seal": "39c979626a0f1609945a43d93d52fa30038b688c4a749c05b7aa62ca56b5f0e2"
+  },
+  {
+    "node": "sdlc.PullRequestWorkflow",
+    "at": "2026-12-25",
+    "source": "shipped",
+    "value": 1,
+    "fingerprint": "234348e08923972a349778cf5dd6727fddaa6d249cc1636378cefd1437aa8c4c",
+    "subject": "sdlc.RunnersWritten",
+    "by": "claude",
+    "signature": "attribution",
+    "seal": "e5d165ce66018adafa496d553f428bdbcf62b5f8e75351705199897dd4eb0e52"
+  },
+  {
+    "node": "sdlc.RunnersWritten",
+    "at": "2026-12-25",
+    "source": "shipped",
+    "value": 1,
+    "fingerprint": "d9ec1efa",
+    "url": "evidence/shipments/RunnersWritten-2026-12-25-d9ec1efa.json",
+    "by": "claude",
+    "signature": "attribution",
+    "seal": "578d0001b1c38004327a8ae17fbc30542e6513517336ec7e18434e2a8321e5ea"
   }
 ]

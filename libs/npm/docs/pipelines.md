@@ -1,6 +1,6 @@
 # Pipelines
 
-*What trame ship runs for each shipment on 24 December 2026, in order, as the engine computes it: its artefacts produced, the checks a program makes, the obligations to prove, the programs that deploy it, the dossier.*
+*What trame ship runs for each shipment on 25 December 2026, in order, as the engine computes it: its artefacts produced, the checks a program makes, the obligations to prove, the programs that deploy it, the dossier.*
 
 <a id="NextVersion"></a>
 
@@ -28,10 +28,10 @@ flowchart TB
 
 |  | Stage | Step | Run by | Why | Status | Latest evidence |
 |---|---|---|---|---|---|---|
-| 1 | produce | [The library of npm](sdlc.md#TheLibrary) · `src` | — | — | **held** | 24 December 2026 by claude  |
+| 1 | produce | [The library of npm](sdlc.md#TheLibrary) · `src` | — | — | **held** | 25 December 2026 by claude  |
 | 2 | prove | The foundations | itself | every shipment: no literal in a body, a sound graph | **held** |  |
-| 3 | prove | [The library of npm](sdlc.md#TheLibrary) | — | the shipment | **held** | 24 December 2026 by claude  |
-| 4 | record | [The next version](sdlc.md#NextVersion) | — | — | **held** | 24 December 2026 by claude `evidence/shipments/NextVersion-2026-12-24-3cdfaa79.json` |
+| 3 | prove | [The library of npm](sdlc.md#TheLibrary) | — | the shipment | **held** | 25 December 2026 by claude  |
+| 4 | record | [The next version](sdlc.md#NextVersion) | — | — | **held** | 25 December 2026 by claude `evidence/shipments/NextVersion-2026-12-25-53cdbdf8.json` |
 
 `trame ship NextVersion --by <name>`
 
@@ -63,9 +63,9 @@ flowchart TB
 
 |  | Stage | Step | Run by | Why | Status | Latest evidence |
 |---|---|---|---|---|---|---|
-| 1 | produce | [The library of npm](sdlc.md#TheLibrary) · `src` | — | — | **held** | 24 December 2026 by claude  |
+| 1 | produce | [The library of npm](sdlc.md#TheLibrary) · `src` | — | — | **held** | 25 December 2026 by claude  |
 | 2 | prove | The foundations | itself | every shipment: no literal in a body, a sound graph | **held** |  |
-| 3 | prove | [The library of npm](sdlc.md#TheLibrary) | — | the shipment | **held** | 24 December 2026 by claude  |
+| 3 | prove | [The library of npm](sdlc.md#TheLibrary) | — | the shipment | **held** | 25 December 2026 by claude  |
 | 4 | deploy | [Published on npm](publication.md#PublishOnNpm) | itself | — | **held** |  |
 | 5 | record | [On npm](sdlc.md#OnNpm) | — | — | **held** |  |
 

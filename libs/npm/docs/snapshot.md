@@ -1,6 +1,6 @@
 # Snapshot
 
-*The exact state expected on 24 December 2026, without history: the values in force, without the amendments that produced them.*
+*The exact state expected on 25 December 2026, without history: the values in force, without the amendments that produced them.*
 
 ## npm · Packages
 
@@ -57,9 +57,9 @@ Package · `StandardLibrary`
 
 - Owner: trame
 - Name: std
-- Version: 0.55.0
+- Version: 0.56.0
 - How it joins the graph: library
-- Its path: ../../std/releases/0.55.0
+- Its path: ../../std/releases/0.56.0
 - Serves: Reached from npm
 
 ## npm · Product
@@ -453,6 +453,18 @@ Release · `R0_5_2`
 - Language: shared
 - Serves: Reached from npm
 
+### Version 0.5.3
+
+Release · `R0_5_3`
+
+- Released by: trame
+- Version: 0.5.3
+- Released on: 2026-12-25
+- What changes: npm-trust fails, and says what it needs, when GitHub's command line cannot read the workflow's runs (std 0.56.0's Runs.newest), rather than taking them as a run that did not fail
+- Fingerprint: b8ac96cedc61067b
+- Language: shared
+- Serves: Reached from npm
+
 ## npm · Scenarios
 
 ### The small project
@@ -666,6 +678,16 @@ Scenario · `RepositoryTrusted` · **held**
 - Verifies: Every project's workflow, trusted again, The repository's projects on npm, The scenarios' repository
 - In: Test
 - Depends on: Every project's workflow, trusted again, The names of the scenarios, What the scenarios use, The line of the trust commands, What the trust commands say, What the scenarios check
+
+### Runs that cannot be read
+
+Scenario · `RunsUnreadSaid` · **held**
+
+- Owner: trame
+- Parameters: { trust: publication.TrustOnNpm, kept: scenarios.NpmKept, ran: std/repository.RunsKept, names: scenarios.ScenarioNames, packages: scenarios.ScenarioPackages, exit: std/system.ExitStatus, counts: std/algebra.Counts, say: scenarios.NpmChecks }
+- Verifies: A package's workflow, trusted again
+- In: Test
+- Depends on: A package's workflow, trusted again, npm's command line, as a scenario keeps it., The names of the scenarios, What the scenarios use, What the scenarios check
 
 ### npm's source answers for the names
 
