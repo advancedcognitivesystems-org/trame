@@ -889,3 +889,16 @@ export const R0_58_0 = release({
   language: "shared",
   serves: [CallersNamed, ChosenCommands, CitedNotCopied, KnownDesigns, RealizedOnce, SharedOperations, SharedRules, VersionsThatHold],
 })
+
+/**
+ * Version 0.59.0
+ */
+export const R0_59_0 = release({
+  owner: "trame",
+  version: "0.59.0",
+  date: "2026-12-26",
+  what: "g180: the shipments of the sample projects the propagation is played on are named as another project's nodes (foreign), which the law named-by-text asks of a decision's value",
+  fingerprint: "8532fbe78be94247",
+  language: "shared",
+  serves: [CallersNamed, ChosenCommands, CitedNotCopied, KnownDesigns, RealizedOnce, SharedOperations, SharedRules, VersionsThatHold],
+})

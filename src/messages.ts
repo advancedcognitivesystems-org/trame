@@ -880,6 +880,7 @@ export const ScenarioMessages = catalog({
     readApartLeadsInside: (name: string) => `Inside a project read apart, ${name} no longer leads the example's files where the example leads it`,
     sealByAnAmendedKey: (by: string) => `A record ${by} sealed with the key an amendment of her actor declares holds once the amendment is in force, and counts`,
     compilationGivenBack: (by: string) => `What a compilation left on ${by}'s actor (her key) held what another compilation of it at an earlier day left, until it was given back`,
+    nodesNamedInAValue: (decision: string) => `${decision} holds the references of the shipments it links, names another project's as its own text, and nothing is named by a text`,
     readApartGivesBack: (name: string) => `Once the project read apart is left, ${name} leads the example's files as before`,
     handEvidenceRecorded: (check: string) => `trame evidence records ${check}, made by hand, attributed to whoever gives it`,
     strangerRefused: (who: string) => `${who}, who is not of the role, is refused`,

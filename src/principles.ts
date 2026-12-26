@@ -169,6 +169,24 @@ export const RemovedByARemoval = adr({
 })
 
 /**
+ * A node named in a value is linked
+ * A decided value that names a node of its project holds the node, not a text of its name; another project's node is
+ * said to be one (since g180).
+ */
+export const NamedNodesLinked = adr({
+  owner: "trame",
+  context: "Values named nodes by texts nothing checked: the onboarding's steps the shipments they ship, the advance the components it assembles, the repository's projects the shipment that writes their workflows. A node renamed left such a text naming nothing, unseen until a command found nothing; and a text that names another project's node looked the same.",
+  consequences: "link(node), from the kernel, writes the node in a value, typed Ref<K>: the compiler reads it once as the node's reference and keeps that the value names it (linkedBy, with the claims that amend the node); foreign(name) says a name is another project's node (foreignIn). The decision kind's law named-by-text says each text of a value that is the name or the reference of a node of its project, neither linked nor foreign; a link to a node no module exports is an error (link-to-unnamed). Decided by ghalaax on 26 December: a warning first (g180), each case fixed in every project of the repository, then an error.",
+  rejected: {
+    "A rule each project writes": "decided by ghalaax on 26 December: a law of the language, so that no project lets a node be named by a text",
+    "Every text that looks like a node's name refused, with no mark": "decided by ghalaax on 26 December: a text that names another project's node is right, and says so (foreign)",
+    "A reference typed only, never resolved": "a type alone says nothing once the value is a text: the graph would not hold that the value names the node",
+  },
+  serves: [SingleSource],
+  appliedBy: [Compiler],
+})
+
+/**
  * A change to a node is a claim
  * An amendment claims values of another node, a repeal claims its removal. When two claims overlap, the kind concerned
  * settles them; if it cannot, the value is contested.

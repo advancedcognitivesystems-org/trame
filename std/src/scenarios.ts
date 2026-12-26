@@ -14,7 +14,7 @@ import {
 } from "./platform"
 import { EarlierVersions, Files, FilesKept, FilesInMemory, HeadlessBrowser, BrowserScripted, BrowserInMemory, ProgramRunsInMemory, ProgramRunsKept, AnswersInJson, CommandLines, CommandLineRead, LongOptions, LineWords, StandardOptions } from "./tooling"
 import { JsonFormatting } from "./text"
-import type { Document } from "#trame/kernel"
+import { foreign, type Document } from "#trame/kernel"
 import type { Trigger } from "#trame/kinds/entry-point"
 import { fn } from "#trame/kinds/function"
 import {
@@ -267,9 +267,9 @@ export const ScenarioData = decision<{
         configuration: "trame.json",
         references: ["trame.json", "src/packages.ts"],
         projects: [
-          { name: "project", dir: ".", reads: ["example"], runners: "RunnersWritten" },
-          { name: "example", dir: "examples/example", day: "2026-10-30", runners: "RunnersWritten" },
-          { name: "app", dir: "apps/app", runners: "RunnersWritten" },
+          { name: "project", dir: ".", reads: ["example"], runners: foreign("RunnersWritten") },
+          { name: "example", dir: "examples/example", day: "2026-10-30", runners: foreign("RunnersWritten") },
+          { name: "app", dir: "apps/app", runners: foreign("RunnersWritten") },
           { name: "lib", dir: "libs/lib" },
         ],
       },

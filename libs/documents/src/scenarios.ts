@@ -461,7 +461,7 @@ export const DocumentsInThePage = scenario({
 export const PageAsked = decision<{ script: string; program: string; project: string; packed: string; earlier: EarlierPlace[] }>({
   owner: "trame",
   value: {
-    script: "start()", program: "trame", project: "Small", packed: "H4sIAAAA",
+    script: "start()", program: "trame", project: "A small project", packed: "H4sIAAAA",
     earlier: [{ url: "https://github.com/owner/project/commits/main/docs", name: "GitHub" }],
   },
 })

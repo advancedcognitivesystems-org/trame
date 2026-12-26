@@ -2,7 +2,7 @@
 
 *All the dates of the graph, around 26 December 2026: entries into force, ends, and planned checks and reviews.*
 
-> **16 past dates · 2 upcoming dates · next: 26 December 2026, "libs/github joins the repository's projects"**
+> **16 past dates · 3 upcoming dates · next: 26 December 2026, "libs/github joins the repository's projects"**
 
 | Date | When | What happens | Node | Owner |
 |---|---|---|---|---|
@@ -25,3 +25,4 @@
 | 26 December 2026 | today | date of the graph |  |  |
 | 26 December 2026 | today | In force from | [libs/github joins the repository's projects](sdlc.md#RepositoryProjectsAmendment6) | claude |
 | 26 December 2026 | today | In force from | [libs/github's check, required](sdlc.md#MainBranchAmendment6) | trame |
+| 26 December 2026 | today | In force from | [The workflows' shipments, named as nodes](sdlc.md#RepositoryProjectsAmendment7) | claude |

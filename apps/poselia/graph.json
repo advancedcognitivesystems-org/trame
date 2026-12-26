@@ -261,7 +261,7 @@
       "id": "approvals.AxesOfTheMatApproval",
       "kind": "approval",
       "title": "Approval of the axes of the mat",
-      "source": "src/approvals.ts:22",
+      "source": "src/approvals.ts:27",
       "fields": {
         "owner": "trame",
         "why": "approved by ghalaax on 19 December 2026, written at his word by claude"
@@ -280,6 +280,17 @@
       "diagnostics": []
     },
     {
+      "id": "approvals.PreviewOnGitHubAmendment2Approval",
+      "kind": "approval",
+      "title": "Approval of the public stage's approval, named as a node",
+      "source": "src/approvals.ts:19",
+      "fields": {
+        "owner": "ghalaax",
+        "why": "approved by ghalaax on 26 December 2026, written at his word by claude"
+      },
+      "diagnostics": []
+    },
+    {
       "id": "approvals.PreviewOnGitHubAmendmentApproval",
       "kind": "approval",
       "title": "Approval of the preview's runner, attestation and public stage",
@@ -294,7 +305,7 @@
       "id": "approvals.PullRequestsOnGitHubAmendmentApproval",
       "kind": "approval",
       "title": "Approval of the pull requests' runner",
-      "source": "src/approvals.ts:19",
+      "source": "src/approvals.ts:24",
       "fields": {
         "owner": "ghalaax",
         "why": "approved by ghalaax on 19 December 2026, written at his word by claude"
@@ -4627,10 +4638,10 @@
       "fields": {
         "owner": "ghalaax",
         "packageName": "trame",
-        "version": "180",
+        "version": "181",
         "joins": "language",
         "from": "path",
-        "at": "../../generations/g180"
+        "at": "../../generations/g181"
       },
       "diagnostics": []
     },
@@ -4672,10 +4683,10 @@
       "fields": {
         "owner": "ghalaax",
         "packageName": "std",
-        "version": "0.58.0",
+        "version": "0.59.0",
         "joins": "library",
         "from": "path",
-        "at": "../../std/releases/0.58.0"
+        "at": "../../std/releases/0.59.0"
       },
       "diagnostics": []
     },
@@ -6361,6 +6372,7 @@
           "app.ShowHome",
           "approvals.AxesOfTheMatApproval",
           "approvals.MergeNoLongerSaidApproval",
+          "approvals.PreviewOnGitHubAmendment2Approval",
           "approvals.PreviewOnGitHubAmendmentApproval",
           "approvals.PullRequestsOnGitHubAmendmentApproval",
           "architecture.Bowl",
@@ -6570,6 +6582,7 @@
           "sdlc.PreviewMode",
           "sdlc.PreviewOnGitHub",
           "sdlc.PreviewOnGitHubAmendment",
+          "sdlc.PreviewOnGitHubAmendment2",
           "sdlc.PreviewScript",
           "sdlc.PreviewWorkflow",
           "sdlc.ProductServed",
@@ -6724,7 +6737,7 @@
       "id": "sdlc.MergeNoLongerSaid",
       "kind": "removal",
       "title": "Merging no longer said in the settings",
-      "source": "src/sdlc.ts:1034",
+      "source": "src/sdlc.ts:1050",
       "fields": {
         "owner": "claude",
         "why": "How a pull request merges is a strategy of std's port Merging since std 0.44.0; nothing reads this word any more",
@@ -7508,7 +7521,7 @@
           "runner": "github-actions",
           "stages": {
             "PublicVersion": {
-              "approval": "ApprovedForThePublic",
+              "approval": "sdlc.ApprovedForThePublic",
               "environment": "poselia-public",
               "job": "public"
             }
@@ -7523,7 +7536,7 @@
       },
       "amendedBy": [
         {
-          "by": "sdlc.PreviewOnGitHubAmendment",
+          "by": "sdlc.PreviewOnGitHubAmendment2",
           "paths": [
             "value.attest",
             "value.runner",
@@ -7533,9 +7546,7 @@
           ]
         }
       ],
-      "diagnostics": [
-        "warning: Its value names the node sdlc.ApprovedForThePublic by the text \"ApprovedForThePublic\", which nothing checks: link(ApprovedForThePublic) makes it a reference the graph holds, foreign(\"ApprovedForThePublic\") says it is another project's"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.PreviewOnGitHubAmendment",
@@ -7555,6 +7566,32 @@
                 "job": "public",
                 "environment": "poselia-public",
                 "approval": "ApprovedForThePublic"
+              }
+            }
+          }
+        }
+      },
+      "active": true,
+      "diagnostics": []
+    },
+    {
+      "id": "sdlc.PreviewOnGitHubAmendment2",
+      "kind": "amendment",
+      "title": "The approval of the public version, named as a node",
+      "source": "src/sdlc.ts:1029",
+      "fields": {
+        "owner": "claude",
+        "why": "g180: a node named in a value is linked; the public stage names the check its approval is recorded as by a link, the graph holding it",
+        "from": "2026-12-26",
+        "patch": {
+          "value": {
+            "runner": "github-actions",
+            "attest": true,
+            "stages": {
+              "PublicVersion": {
+                "job": "public",
+                "environment": "poselia-public",
+                "approval": "sdlc.ApprovedForThePublic"
               }
             }
           }
@@ -8182,7 +8219,7 @@
       "id": "sdlc.PullRequestsOnGitHubAmendment",
       "kind": "amendment",
       "title": "D2, decided on 4 December: the runner records what it checks as itself, for the person who opened the pull request, never in their name",
-      "source": "src/sdlc.ts:1027",
+      "source": "src/sdlc.ts:1043",
       "fields": {
         "owner": "claude",
         "why": "D2, decided on 4 December: the runner records what it checks as itself, for the person who opened the pull request, never in their name",
@@ -8497,7 +8534,7 @@
       },
       "result": {
         "path": "src",
-        "code": "1d5761eb"
+        "code": "c5eef321"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
@@ -9315,9 +9352,9 @@
       "fields": {
         "owner": "ghalaax",
         "packageName": "documents",
-        "version": "0.9.0",
+        "version": "0.9.1",
         "joins": "library",
-        "at": "../../libs/documents/releases/0.9.0"
+        "at": "../../libs/documents/releases/0.9.1"
       },
       "diagnostics": []
     },
@@ -9691,6 +9728,11 @@
     {
       "from": "approvals.MergeNoLongerSaidApproval",
       "to": "sdlc.MergeNoLongerSaid",
+      "kind": "approves"
+    },
+    {
+      "from": "approvals.PreviewOnGitHubAmendment2Approval",
+      "to": "sdlc.PreviewOnGitHubAmendment2",
       "kind": "approves"
     },
     {
@@ -13049,6 +13091,16 @@
       "kind": "amends"
     },
     {
+      "from": "sdlc.PreviewOnGitHubAmendment2",
+      "to": "sdlc.PreviewOnGitHub",
+      "kind": "amends"
+    },
+    {
+      "from": "sdlc.PreviewOnGitHubAmendment2",
+      "to": "sdlc.PreviewOnGitHubAmendment",
+      "kind": "replaces"
+    },
+    {
       "from": "sdlc.PreviewScript",
       "to": "ci/shell.ShellScript",
       "kind": "producedBy"
@@ -14324,13 +14376,131 @@
       "inferred": true
     },
     {
+      "from": "sdlc.PreviewOnGitHubAmendment2",
+      "to": "sdlc.ApprovedForThePublic",
+      "kind": "uses",
+      "inferred": true
+    },
+    {
       "from": "settings.Breath",
       "to": "std/measures.Time",
       "kind": "uses",
       "inferred": true
+    },
+    {
+      "from": "sdlc.PreviewOnGitHubAmendment",
+      "to": "sdlc.PreviewOnGitHubAmendment2",
+      "kind": "overlaps",
+      "derived": true
     }
   ],
-  "resolutions": [],
+  "resolutions": [
+    {
+      "target": "sdlc.PreviewOnGitHub",
+      "paths": [
+        "value.attest"
+      ],
+      "claimants": [
+        "sdlc.PreviewOnGitHubAmendment",
+        "sdlc.PreviewOnGitHubAmendment2"
+      ],
+      "outcome": "applied",
+      "applied": [
+        "sdlc.PreviewOnGitHubAmendment2"
+      ],
+      "replaced": [
+        {
+          "by": "sdlc.PreviewOnGitHubAmendment2",
+          "replaced": "sdlc.PreviewOnGitHubAmendment"
+        }
+      ],
+      "reason": "\"The approval of the public version, named as a node\" replaces \"D2, decided on 4 December: the runner records what it ships as itself, for the person who started the workflow; GitHub attests what a job made; the public version is a stage after the preview, waiting behind its environment for one of the people who publish Poselia\""
+    },
+    {
+      "target": "sdlc.PreviewOnGitHub",
+      "paths": [
+        "value.runner"
+      ],
+      "claimants": [
+        "sdlc.PreviewOnGitHubAmendment",
+        "sdlc.PreviewOnGitHubAmendment2"
+      ],
+      "outcome": "applied",
+      "applied": [
+        "sdlc.PreviewOnGitHubAmendment2"
+      ],
+      "replaced": [
+        {
+          "by": "sdlc.PreviewOnGitHubAmendment2",
+          "replaced": "sdlc.PreviewOnGitHubAmendment"
+        }
+      ],
+      "reason": "\"The approval of the public version, named as a node\" replaces \"D2, decided on 4 December: the runner records what it ships as itself, for the person who started the workflow; GitHub attests what a job made; the public version is a stage after the preview, waiting behind its environment for one of the people who publish Poselia\""
+    },
+    {
+      "target": "sdlc.PreviewOnGitHub",
+      "paths": [
+        "value.stages.PublicVersion.approval"
+      ],
+      "claimants": [
+        "sdlc.PreviewOnGitHubAmendment",
+        "sdlc.PreviewOnGitHubAmendment2"
+      ],
+      "outcome": "applied",
+      "applied": [
+        "sdlc.PreviewOnGitHubAmendment2"
+      ],
+      "replaced": [
+        {
+          "by": "sdlc.PreviewOnGitHubAmendment2",
+          "replaced": "sdlc.PreviewOnGitHubAmendment"
+        }
+      ],
+      "reason": "\"The approval of the public version, named as a node\" replaces \"D2, decided on 4 December: the runner records what it ships as itself, for the person who started the workflow; GitHub attests what a job made; the public version is a stage after the preview, waiting behind its environment for one of the people who publish Poselia\""
+    },
+    {
+      "target": "sdlc.PreviewOnGitHub",
+      "paths": [
+        "value.stages.PublicVersion.environment"
+      ],
+      "claimants": [
+        "sdlc.PreviewOnGitHubAmendment",
+        "sdlc.PreviewOnGitHubAmendment2"
+      ],
+      "outcome": "applied",
+      "applied": [
+        "sdlc.PreviewOnGitHubAmendment2"
+      ],
+      "replaced": [
+        {
+          "by": "sdlc.PreviewOnGitHubAmendment2",
+          "replaced": "sdlc.PreviewOnGitHubAmendment"
+        }
+      ],
+      "reason": "\"The approval of the public version, named as a node\" replaces \"D2, decided on 4 December: the runner records what it ships as itself, for the person who started the workflow; GitHub attests what a job made; the public version is a stage after the preview, waiting behind its environment for one of the people who publish Poselia\""
+    },
+    {
+      "target": "sdlc.PreviewOnGitHub",
+      "paths": [
+        "value.stages.PublicVersion.job"
+      ],
+      "claimants": [
+        "sdlc.PreviewOnGitHubAmendment",
+        "sdlc.PreviewOnGitHubAmendment2"
+      ],
+      "outcome": "applied",
+      "applied": [
+        "sdlc.PreviewOnGitHubAmendment2"
+      ],
+      "replaced": [
+        {
+          "by": "sdlc.PreviewOnGitHubAmendment2",
+          "replaced": "sdlc.PreviewOnGitHubAmendment"
+        }
+      ],
+      "reason": "\"The approval of the public version, named as a node\" replaces \"D2, decided on 4 December: the runner records what it ships as itself, for the person who started the workflow; GitHub attests what a job made; the public version is a stage after the preview, waiting behind its environment for one of the people who publish Poselia\""
+    }
+  ],
   "diagnostics": [
     {
       "severity": "warning",

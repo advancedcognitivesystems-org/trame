@@ -4,7 +4,7 @@
 
 | Owner | To decide or settle | Errors | To watch | Owns |
 |---|---|---|---|---|
-| trame | 0 | 0 | 7 | 250 |
+| trame | 0 | 0 | 6 | 251 |
 
 <a id="trame"></a>
 
@@ -15,7 +15,6 @@
 | warning | `check-unanswered` | Its language, css, leaves unanswered what every body owes: imports, effects, parameters, gives, types, text-as-code, branches | [Style sheet of a narrow screen](page.md#NarrowScreenStyle) | trame |  |
 | warning | `check-unanswered` | Its language, css, leaves unanswered what every body owes: imports, effects, parameters, gives, types, text-as-code, branches | [Style sheet of the page](page.md#PageStyle) | trame |  |
 | warning | `coverage-awaited` | 19 nodes of code a scenario or a rule's cases check, with branches they must run each way, and no measure of what they run that speaks of the code as it is: trame coverage measures it | evidence | trame |  |
-| warning | `named-by-text` | Its value names the node markdown.Small by the text "Small", which nothing checks: link(Small) makes it a reference the graph holds, foreign("Small") says it is another project's | [A page asked for](scenarios.md#PageAsked) | trame |  |
 | warning | `shipment-awaits` | To ship: The renderers of documents is unknown | [The next version](sdlc.md#NextVersion) | trame |  |
 | warning | `shipment-awaits` | To ship: The renderers of documents is unknown | [On npm](sdlc.md#OnNpm) | trame |  |
 | warning | `artifact-stale` | Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again | [The renderers of documents](sdlc.md#TheLibrary) | trame |  |
@@ -189,6 +188,7 @@
 | [Version 0.7.0](releases.md#R0_7_0) | Release |  |
 | [Version 0.8.0](releases.md#R0_8_0) | Release |  |
 | [Version 0.9.0](releases.md#R0_9_0) | Release |  |
+| [Version 0.9.1](releases.md#R0_9_1) | Release |  |
 | [Documents at a terminal](rendering.md#AnswersAtATerminal) | Function | **held** |
 | [Documents in Markdown](rendering.md#AnswersInMarkdown) | Function | **held** |
 | [Common rendering](rendering.md#Common) | Function | **held** |

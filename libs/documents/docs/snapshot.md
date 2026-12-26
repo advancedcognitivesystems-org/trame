@@ -1180,9 +1180,9 @@ Package · `Language`
 
 - Owner: trame
 - Name: trame
-- Version: 180
+- Version: 181
 - How it joins the graph: language
-- Its path: ../../generations/g180
+- Its path: ../../generations/g181
 - Serves: Documents rendered once, for every project
 
 ### The people of the repository
@@ -1203,9 +1203,9 @@ Package · `StandardLibrary`
 
 - Owner: trame
 - Name: std
-- Version: 0.58.0
+- Version: 0.59.0
 - How it joins the graph: library
-- Its path: ../../std/releases/0.58.0
+- Its path: ../../std/releases/0.59.0
 - Serves: Documents rendered once, for every project
 
 ## Documents · The page
@@ -1780,6 +1780,18 @@ Release · `R0_9_0`
 - Language: shared
 - Serves: Documents rendered once, for every project, A graph shown in a page, for every project
 
+### Version 0.9.1
+
+Release · `R0_9_1`
+
+- Released by: trame
+- Version: 0.9.1
+- Released on: 2026-12-26
+- What changes: g180: the page asked for in the scenarios shows a project whose title no node of the library has, which the law named-by-text asks of a decision's value
+- Fingerprint: 8d98519f5e6fa367
+- Language: shared
+- Serves: Documents rendered once, for every project, A graph shown in a page, for every project
+
 ## Documents · Rendering
 
 ### Names of the documents
@@ -2041,7 +2053,7 @@ Decision · `ExpectedPage`
 Decision · `PageAsked`
 
 - Decided by: trame
-- Value: { script: start(), program: trame, project: Small, packed: H4sIAAAA, earlier: { url: https://github.com/owner/project/commits/main/docs, name: GitHub } }
+- Value: { script: start(), program: trame, project: A small project, packed: H4sIAAAA, earlier: { url: https://github.com/owner/project/commits/main/docs, name: GitHub } }
 
 ### The scenarios render as a project does
 

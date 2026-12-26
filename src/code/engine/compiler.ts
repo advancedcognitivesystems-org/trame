@@ -165,7 +165,7 @@ export interface Loaded {
   /** The nodes created by the modules of the project without being exported. */
   anonymous: AnyNode[]
   /** Each node whose value links one that no module exports, with that node (since g180). */
-  unlinked?: { node: AnyNode; target: AnyNode }[]
+  unlinked: { node: AnyNode; target: AnyNode }[]
   infos: Map<AnyNode, StaticInfo>
   /** What each module holds besides its nodes, by its file (from the project's root). */
   rests: Map<string, string>
@@ -501,7 +501,7 @@ const body = (deps: Deps) => {
       meta(n).data = value as Record<string, unknown>
       meta(n).links = links
       meta(n).foreign = foreign
-      for (const target of links) if (!meta(target).id) unlinked.push({ node: n, target })
+      unlinked.push(...links.filter((target) => !meta(target).id).map((target) => ({ node: n, target })))
     }
     const nodes = [...mine].sort(byRef)
     const infos = new Map<AnyNode, StaticInfo>()
@@ -793,7 +793,7 @@ const body = (deps: Deps) => {
     const title = (n: AnyNode) => infos.get(n)?.title ?? meta(n).id ?? meta(n).def.label.one
     const error = (node: AnyNode, code: HoleCode, what: string, owner?: string) => diags.push({ severity: Severity.error, code, origin: Origin.graph, node, what, owner })
 
-    for (const { node, target } of l.unlinked ?? []) error(node, HoleCode.linkToUnnamed, messages.linkToUnnamedNode(meta(target).def.label.one))
+    for (const { node, target } of l.unlinked) error(node, HoleCode.linkToUnnamed, messages.linkToUnnamedNode(meta(target).def.label.one))
     for (const n of l.anonymous) {
       error(n, HoleCode.nodeUnnamed, messages.unnamedNode(meta(n).def.label.one))
     }

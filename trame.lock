@@ -607,6 +607,12 @@
       "consequences": "72afcc09",
       "rejected": "9cfda70b"
     },
+    "principles.NamedNodesLinked": {
+      "statement": "30a9d65c",
+      "context": "231acfd9",
+      "consequences": "cb4399e3",
+      "rejected": "9e8459e9"
+    },
     "principles.NoHiddenDecision": {
       "statement": "c5a4b9a1",
       "context": "38dc80d1",
@@ -857,6 +863,10 @@
       "statement": "3c3f6ab7",
       "rejected": "6a09e667"
     },
+    "scenarios.NamedSamples": {
+      "statement": "352e3d80",
+      "rejected": "6a09e667"
+    },
     "scenarios.NameReadApart": {
       "statement": "2f47dfaa",
       "rejected": "6a09e667"
@@ -1071,6 +1081,15 @@
       "from": "a87a8876",
       "until": "6a09e667",
       "patch": "d99e2839",
+      "amends": "af207705"
+    },
+    "sdlc.RepositoryProjectsAmendment7": {
+      "statement": "82d9b42d",
+      "owner": "0d9f0cbd",
+      "why": "c102946e",
+      "from": "a87a8876",
+      "until": "6a09e667",
+      "patch": "4464e10f",
       "amends": "af207705"
     },
     "sdlc.RepositoryScenarioData": {

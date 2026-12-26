@@ -2791,10 +2791,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "trame",
-        "version": "180",
+        "version": "181",
         "joins": "language",
         "from": "path",
-        "at": "../generations/g180"
+        "at": "../generations/g181"
       }
     },
     {
@@ -4051,6 +4051,19 @@
         "date": "2026-12-26",
         "what": "trame onboard --by <handle>: each step of the project's onboarding a role of the person takes, in the order the project decides (OnboardingSettings), idempotent, at the repository's root; then each step left to others, with the line they type",
         "fingerprint": "fe1a9568417e60db",
+        "language": "shared"
+      }
+    },
+    {
+      "id": "releases.R0_59_0",
+      "kind": "release",
+      "title": "Version 0.59.0",
+      "fields": {
+        "owner": "trame",
+        "version": "0.59.0",
+        "date": "2026-12-26",
+        "what": "g180: the shipments of the sample projects the propagation is played on are named as another project's nodes (foreign), which the law named-by-text asks of a decision's value",
+        "fingerprint": "8532fbe78be94247",
         "language": "shared"
       }
     },
@@ -7488,9 +7501,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "documents",
-        "version": "0.9.0",
+        "version": "0.9.1",
         "joins": "library",
-        "at": "../libs/documents/releases/0.9.0"
+        "at": "../libs/documents/releases/0.9.1"
       }
     },
     {
@@ -12911,6 +12924,46 @@
     },
     {
       "from": "releases.R0_58_0",
+      "to": "product.VersionsThatHold",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_59_0",
+      "to": "product.CallersNamed",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_59_0",
+      "to": "product.ChosenCommands",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_59_0",
+      "to": "product.CitedNotCopied",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_59_0",
+      "to": "product.KnownDesigns",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_59_0",
+      "to": "product.RealizedOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_59_0",
+      "to": "product.SharedOperations",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_59_0",
+      "to": "product.SharedRules",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_59_0",
       "to": "product.VersionsThatHold",
       "kind": "serves"
     },

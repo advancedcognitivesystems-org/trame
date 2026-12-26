@@ -280,7 +280,7 @@ The library as its people write it: what a version freezes, and what projects im
 - Path: `src`
 - Leaves out the modules: `packages`, `releases`, `sdlc`, `taken`
 
-Built 26 December 2026 by claude, fingerprint `2346ee69360a95530bb50c8f6950f0778293977ba04b9b1c2f6b5029281f6b74`.
+Built 26 December 2026 by claude, fingerprint `285e67ef1e18d30fc12edff22ff513fea1f50582fc003e4fd88c0f75c45dd41b`.
 
 Shipped by [The next version](#NextVersion) 10 November 2026, fingerprint `899a945c8e6cedd8f5b631d42814486280ce02f0b93c4e2b7dac85775c2c8c9d`.
 
@@ -390,6 +390,8 @@ Shipped by [The next version](#NextVersion) 26 December 2026, fingerprint `33caa
 
 Shipped by [The next version](#NextVersion) 26 December 2026, fingerprint `2346ee69360a95530bb50c8f6950f0778293977ba04b9b1c2f6b5029281f6b74`.
 
+Shipped by [The next version](#NextVersion) 26 December 2026, fingerprint `285e67ef1e18d30fc12edff22ff513fea1f50582fc003e4fd88c0f75c45dd41b`.
+
 - Owner: trame
 - A version of the project: true
 - Leaves out the modules: packages, releases, sdlc, taken
@@ -459,7 +461,7 @@ A version of the standard library, for the projects that import it: shipped by t
 | [The repository's workflows, trusted again](../.trame/npm/docs/scenarios.md#RepositoryTrusted) | **held** | [Its functions verified](#FunctionsVerified), for [Programs run in memory](tooling.md#ProgramRunsInMemory) |
 | [Playwright](tooling.md#PlaywrightPackage) | **held** | [Its packages safe](#PackagesSafe), for [Chromium, driven by Playwright](tooling.md#PlaywrightBrowser) |
 
-Shipped 26 December 2026 by claude; its dossier: `evidence/shipments/NextVersion-2026-12-26-585311f8.json`.
+Shipped 26 December 2026 by claude; its dossier: `evidence/shipments/NextVersion-2026-12-26-d88d2177.json`.
 
 - Owner: trame
 - Ships: [The standard library](#TheLibrary)
@@ -503,7 +505,7 @@ The workflow that checks each pull request, written by trame ship from the graph
 | [The npm workflow](#NpmWorkflow) | **held** | shipped |
 | [The pull requests' workflow](#PullRequestWorkflow) | **held** | shipped |
 
-Shipped 26 December 2026 by claude; its dossier: `evidence/shipments/RunnersWritten-2026-12-26-85600933.json`.
+Shipped 26 December 2026 by claude; its dossier: `evidence/shipments/RunnersWritten-2026-12-26-fb15f39a.json`.
 
 - Owner: trame
 - Ships: [The pull requests' workflow](#PullRequestWorkflow), [The npm workflow](#NpmWorkflow)

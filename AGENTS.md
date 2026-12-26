@@ -451,6 +451,18 @@ std's (`ReferenceSyntax` in `#std/engine`, std 0.30.0). libs/commands writes its
   | a name the engine and the language both read (a kind, a view, an edge, a report) | a vocabulary of the prelude |
   | private to one function | that function's `constants` |
 
+- **A node named in a value is linked** (g180, ADR `NamedNodesLinked`): a decided value that names a node of its project
+  writes the node, `link(RunnersWritten)` (from `#trame/kernel`), typed `Ref<K>` (`Ref<"shipment">`, a text TypeScript
+  tells apart): the compiler reads it once as the node's reference (`sdlc.RunnersWritten`) and keeps that the value
+  names it (`linkedBy`), so a node renamed or removed is seen. A name of another project's node (the example's
+  environment `Local`, the shipment each project writes its workflows by) is `foreign("Local")` (`foreignIn`). A text of
+  a decision's value that is the name or the reference of a node of its project, neither linked nor foreign, is an error
+  (`named-by-text`, a warning in g180 while the projects got there); a link to a node no module exports is one too
+  (`link-to-unnamed`). A link or a foreign name an amendment writes counts for the node it amends, whatever its day (a
+  build at an earlier day reads the published values before it, which it cannot change). What receives a reference finds
+  the node by it (`trame ship sdlc.RunnersWritten`, `trame assemble architecture.TrameCli --env architecture.Local`);
+  code that needs the name takes it from the reference by std's `ReferenceSyntax`.
+
 - **A body receives what it needs as parameters** (its `deps`): it imports only the prelude's public API
   (`#trame/kernel`) as a value, and types from anywhere. A body that keeps what it computes beyond its process names
   `OwnCode` (from `#trame/kernel`) among its dependencies (g169): the wiring gives it the fingerprint of the code that
@@ -1288,6 +1300,12 @@ elements), a port answered differently in several environments is answered as in
 - Until g179 a seal was checked against the keys the actors declared as declared, before their amendments: every record
   sealed by a key an amendment declares was read as changed after it was recorded (`seal-broken`). Since g179 a
   compilation counts too the records whose seal holds with the keys as amended at its day (`SealByAnAmendedKey`).
+- A text that names a node only by coincidence is read as naming it: TypeScript's `moduleResolution: "Bundler"` named
+  Trame's port `Bundler`, which became `Bundling` (g181). The law reads a value's texts, not its keys: a record keyed
+  by a node's name (Poselia's `stages: { PublicVersion: … }`) is not seen yet.
+- A value that named a node by its name and now links it holds its reference (`architecture.TrameCli`): the code that
+  built a path or an import from the name (`kebab(advancement.component)`) takes the name from the reference first
+  (g180's advance, the engine's fingerprint).
 - A page exported (`trame-page.html`, the name `trame export` gives it) is made, never committed: Trame's was committed
   at each generation until 18 December, 110 versions of 7 MB, 540 of the 570 MB a clone downloads (a page packs its
   graph compressed, so git cannot store one version against the one before). The advance still exports and checks it;

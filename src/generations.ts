@@ -1,12 +1,13 @@
 /** Trame · Generations */
 
 import { ReferenceSyntax } from "#std/engine"
-import { code } from "../trame/kernel"
+import { code, link, type Ref } from "../trame/kernel"
 import { decision } from "../kinds/decision"
 import { requirement } from "../kinds/requirement"
 import { acceptance } from "../kinds/acceptance"
 import { fn } from "../kinds/function"
 import { ExecutableSpecification } from "./product"
+import { TrameCli, Local } from "./architecture"
 import { TypeScriptSyntax, DocBlock, ModuleTitle, LineComment, NamedImport, ExportDeclaration, ConstDeclaration, Call, ObjectBlock, Property, StringLiteral, InlineArray } from "#std/typescript"
 import { GnuPositions } from "#std/text"
 import { Texts, ValueTypes } from "#std/algebra"
@@ -48,16 +49,16 @@ export interface AdvanceReport {
  * differ; the file of differences has them all.
  */
 export const Advancement = decision<{
-  component: string
-  environment: string
+  component: Ref<"component">
+  environment: Ref<"environment">
   terminal: string
   saves: { reference: string; candidate: string; second: string }
   shown: number
 }>({
   owner: "trame",
   value: {
-    component: "TrameCli",
-    environment: "Local",
+    component: link(TrameCli),
+    environment: link(Local),
     terminal: "terminal.txt",
     saves: { reference: "reference", candidate: "candidate", second: "second" },
     shown: 12,

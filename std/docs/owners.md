@@ -4,7 +4,7 @@
 
 | Owner | To decide or settle | Errors | To watch | Owns |
 |---|---|---|---|---|
-| trame | 0 | 0 | 6 | 414 |
+| trame | 0 | 0 | 5 | 415 |
 
 <a id="trame"></a>
 
@@ -13,7 +13,6 @@
 | Severity | Code | What | Where | Owner | Consequence |
 |---|---|---|---|---|---|
 | warning | `coverage-awaited` | 22 nodes of code a scenario or a rule's cases check, with branches they must run each way, and no measure of what they run that speaks of the code as it is: trame coverage measures it | evidence | trame |  |
-| warning | `named-by-text` | Its value names the node sdlc.RunnersWritten by the text "RunnersWritten", which nothing checks: link(RunnersWritten) makes it a reference the graph holds, foreign("RunnersWritten") says it is another project's | [What the library's scenarios are given](scenarios.md#ScenarioData) | trame |  |
 | warning | `shipment-awaits` | To ship: The standard library is unknown | [The next version](sdlc.md#NextVersion) | trame |  |
 | warning | `shipment-awaits` | To ship: The standard library is unknown | [On npm](sdlc.md#OnNpm) | trame |  |
 | warning | `artifact-stale` | Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again | [The standard library](sdlc.md#TheLibrary) | trame |  |
@@ -199,6 +198,7 @@
 | [Version 0.56.0](releases.md#R0_56_0) | Release |  |
 | [Version 0.57.0](releases.md#R0_57_0) | Release |  |
 | [Version 0.58.0](releases.md#R0_58_0) | Release |  |
+| [Version 0.59.0](releases.md#R0_59_0) | Release |  |
 | [Version 0.6.0](releases.md#R0_6_0) | Release |  |
 | [Version 0.7.0](releases.md#R0_7_0) | Release |  |
 | [Version 0.8.0](releases.md#R0_8_0) | Release |  |

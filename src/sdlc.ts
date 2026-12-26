@@ -10,7 +10,7 @@ import { role } from "../kinds/role"
 import { shipment } from "../kinds/shipment"
 import { obligation } from "../kinds/obligation"
 import { policy } from "../kinds/policy"
-import { code, EngineCommand, KindName, Severity, ViewName } from "../trame/kernel"
+import { code, EngineCommand, KindName, Severity, ViewName, link, foreign, type Ref } from "../trame/kernel"
 import { component } from "../kinds/component"
 import { binding } from "../kinds/binding"
 import { fn } from "../kinds/function"
@@ -1275,8 +1275,8 @@ export const OurOnboardingSteps = decision<readonly { readonly role: "maintainer
   owner: "trame",
   value: [
     { role: "maintainers", line: ["doctor"] },
-    { role: "administrators", line: ["ship", "RepositorySet"], by: true },
-    { role: "administrators", line: ["ship", "PeopleSet"], by: true },
+    { role: "administrators", line: ["ship", link(RepositorySet)], by: true },
+    { role: "administrators", line: ["ship", link(PeopleSet)], by: true },
     { role: "administrators", line: ["npm-trust-all"] },
     { role: "administrators", line: ["npm-publish-all", "--first"] },
   ],
@@ -1497,9 +1497,9 @@ export const OurCommandsSettled = scenario({
 
 /** What an advance assembles, for where, and the shipment the candidate then ships: named as the command line names them. */
 export interface GenerationAdvance {
-  readonly assembled: readonly string[]
-  readonly environment: string
-  readonly shipment: string
+  readonly assembled: readonly Ref<"component">[]
+  readonly environment: Ref<"environment">
+  readonly shipment: Ref<"shipment">
 }
 
 /**
@@ -1510,7 +1510,7 @@ export interface GenerationAdvance {
  */
 export const HowAGenerationAdvances = decision<GenerationAdvance>({
   owner: "trame",
-  value: { assembled: ["TrameCli", "TrameSdlc"], environment: "Local", shipment: "NextGeneration" },
+  value: { assembled: [link(TrameCli), link(TrameSdlc)], environment: link(Local), shipment: link(NextGeneration) },
   rejected: {
     "Each step typed by hand": "three commands and the candidate called by its path, in an order nothing checked (until g118)",
     "Shipped by the generation in place": "what it built would be judged by the engine that is leaving: evidence of another engine than the one pinned once it is deployed",
@@ -1665,6 +1665,38 @@ export const RepositoryProjectsAmendment5 = amend(RepositoryProjects, { value: [
  * Onboarding, 26 December: GitHub's strategies are a library of their own, carried after the libraries it imports.
  */
 export const RepositoryProjectsAmendment6 = amend(RepositoryProjects, { value: [{ name: "trame", dir: ".", runners: "RunnersWritten", reads: ["reservations", "staged"] }, { name: "std", dir: "std", runners: "RunnersWritten" }, { name: "ci", dir: "ci", runners: "RunnersWritten" }, { name: "team", dir: "libs/team", runners: "RunnersWritten" }, { name: "data", dir: "libs/data", runners: "RunnersWritten" }, { name: "machine", dir: "libs/machine", runners: "RunnersWritten" }, { name: "judgment", dir: "libs/judgment", runners: "RunnersWritten" }, { name: "commands", dir: "libs/commands", runners: "RunnersWritten" }, { name: "documents", dir: "libs/documents", runners: "RunnersWritten" }, { name: "npm", dir: "libs/npm", runners: "RunnersWritten" }, { name: "github", dir: "libs/github", runners: "RunnersWritten" }, { name: "access", dir: "libs/access", runners: "RunnersWritten" }, { name: "signatures", dir: "libs/signatures", runners: "RunnersWritten" }, { name: "geometry", dir: "libs/geometry" }, { name: "reservations", dir: "examples/reservations", runners: "RunnersWritten", scenarios: true }, { name: "staged", dir: "examples/staged" }, { name: "poselia", dir: "apps/poselia", runners: "RunnersWritten" }] }, { owner: "claude", why: "Onboarding: libs/github, GitHub's strategies, is a project of the repository, carried after the libraries it imports", from: "2026-12-26", replaces: [RepositoryProjectsAmendment5] })
+
+/**
+ * The workflows' shipments, named as nodes
+ * 26 December, with g180: Trame's shipment that writes its workflows is linked, the graph holding that the value names
+ * it; every other project's, of the same name, is another project's node, said so.
+ */
+export const RepositoryProjectsAmendment7 = amend(RepositoryProjects, {
+  value: [
+    { name: "trame", dir: ".", runners: link(RunnersWritten), reads: ["reservations", "staged"] },
+    { name: "std", dir: "std", runners: foreign("RunnersWritten") },
+    { name: "ci", dir: "ci", runners: foreign("RunnersWritten") },
+    { name: "team", dir: "libs/team", runners: foreign("RunnersWritten") },
+    { name: "data", dir: "libs/data", runners: foreign("RunnersWritten") },
+    { name: "machine", dir: "libs/machine", runners: foreign("RunnersWritten") },
+    { name: "judgment", dir: "libs/judgment", runners: foreign("RunnersWritten") },
+    { name: "commands", dir: "libs/commands", runners: foreign("RunnersWritten") },
+    { name: "documents", dir: "libs/documents", runners: foreign("RunnersWritten") },
+    { name: "npm", dir: "libs/npm", runners: foreign("RunnersWritten") },
+    { name: "github", dir: "libs/github", runners: foreign("RunnersWritten") },
+    { name: "access", dir: "libs/access", runners: foreign("RunnersWritten") },
+    { name: "signatures", dir: "libs/signatures", runners: foreign("RunnersWritten") },
+    { name: "geometry", dir: "libs/geometry" },
+    { name: "reservations", dir: "examples/reservations", runners: foreign("RunnersWritten"), scenarios: true },
+    { name: "staged", dir: "examples/staged" },
+    { name: "poselia", dir: "apps/poselia", runners: foreign("RunnersWritten") },
+  ],
+}, {
+  owner: "claude",
+  why: "g180: a node named in a value is linked, or said to be another project's; Trame's shipment of its workflows is linked, each other project's said to be its own",
+  from: "2026-12-26",
+  replaces: [RepositoryProjectsAmendment6],
+})
 
 /**
  * The pull requests' workflow installs nothing besides

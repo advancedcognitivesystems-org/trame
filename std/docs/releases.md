@@ -1030,6 +1030,22 @@ trame onboard --by <handle>: each step of the project's onboarding a role of the
 - Released by: trame
 - Serves: [Who calls, named once](product.md#CallersNamed), [Commands chosen, not written again](product.md#ChosenCommands), [A published value is cited, not copied](product.md#CitedNotCopied), [Known designs, named](product.md#KnownDesigns), [Ports of the platform, realized once](product.md#RealizedOnce), [Shared operations instead of literals](product.md#SharedOperations), [Rules applied, not written again](product.md#SharedRules), [Versions that hold](product.md#VersionsThatHold)
 
+<a id="R0_59_0"></a>
+
+### Version 0.59.0
+
+`R0_59_0` · `src/releases.ts:896`
+
+g180: the shipments of the sample projects the propagation is played on are named as another project's nodes (foreign), which the law named-by-text asks of a decision's value
+
+- Version: `0.59.0`
+- Released on: 26 December 2026
+- Fingerprint: `8532fbe78be94247`
+- Language: the repository's, shared
+
+- Released by: trame
+- Serves: [Who calls, named once](product.md#CallersNamed), [Commands chosen, not written again](product.md#ChosenCommands), [A published value is cited, not copied](product.md#CitedNotCopied), [Known designs, named](product.md#KnownDesigns), [Ports of the platform, realized once](product.md#RealizedOnce), [Shared operations instead of literals](product.md#SharedOperations), [Rules applied, not written again](product.md#SharedRules), [Versions that hold](product.md#VersionsThatHold)
+
 <a id="R0_6_0"></a>
 
 ### Version 0.6.0

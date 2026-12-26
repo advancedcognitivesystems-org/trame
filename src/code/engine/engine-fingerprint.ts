@@ -11,7 +11,7 @@ import type { Api as ProjectApi } from "./project"
 
 export interface Deps {
   layout: Layout
-  /** The components the engine is made of, and the environments they are assembled for. */
+  /** The component the engine is made of, and the environment it is assembled for, by their references (since g180). */
   advancement: { component: string; environment: string }
   /** The language of the engine's programs: the extension of their files. */
   language: { extensions: readonly string[] }
@@ -27,6 +27,8 @@ export interface Deps {
   sequences: ProvidedBy<typeof Sequences>
   texts: ProvidedBy<typeof Texts>
   values: ProvidedBy<typeof ValueTypes>
+  /** How a reference separates its module from the node's name. */
+  references: { separator: string }
 }
 
 const body = (deps: Deps) => {
@@ -36,9 +38,14 @@ const body = (deps: Deps) => {
   const { head, take } = deps.sequences
   const { lowerWords, optional } = deps.texts
 
+  /** A node's name, from its reference (the component and its environment are given so, since g180). */
+  const nameOf = (ref: string) => {
+    const [name] = ref.split(deps.references.separator).reverse()
+    return name
+  }
   /** The engine's program under a directory, as the assembly names it. */
   const programIn = (base: string) =>
-    join(base, layout.output, lowerWords(advancement.environment, layout.wordJoint), lowerWords(advancement.component, layout.wordJoint) + optional(head(deps.language.extensions)))
+    join(base, layout.output, lowerWords(nameOf(advancement.environment), layout.wordJoint), lowerWords(nameOf(advancement.component), layout.wordJoint) + optional(head(deps.language.extensions)))
   const hash = (data: string | Buffer) => hashing.createHash(sha256.algorithm).update(data).digest(encodings.hex)
   /** Every file under a directory, relative to it, in the order of their names. */
   const filesUnder = (dir: string): string[] => existsSync(dir)

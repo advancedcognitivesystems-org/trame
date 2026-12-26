@@ -43,6 +43,8 @@ gantt
     In force : 2026-12-26, 2027-01-25
   section libs/github's check, required
     In force : 2026-12-26, 2027-01-25
+  section The workflows' shipments, named as nodes
+    In force : 2026-12-26, 2027-01-25
   section Date of the graph
     26 December 2026 : milestone, 2026-12-26, 0d
 ```

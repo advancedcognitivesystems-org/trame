@@ -74,7 +74,7 @@ jobs:
       - run: |
           who="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/approvals" --jq '[.[] | select(.state == "approved")][0].user.login // empty')"
           test -n "$who"
-          ../../trame.sh evidence ApprovedForThePublic passed --by github-actions --for "$who"
+          ../../trame.sh evidence sdlc.ApprovedForThePublic passed --by github-actions --for "$who"
         working-directory: apps/poselia
         env:
           GH_TOKEN: "${{ github.token }}"

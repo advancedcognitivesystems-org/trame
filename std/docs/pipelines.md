@@ -127,7 +127,7 @@ flowchart TB
 | 49 | prove | [The repository, published](../.trame/npm/docs/scenarios.md#RepositoryPublished) | — | [Its functions verified](sdlc.md#FunctionsVerified) via [Programs run in memory](tooling.md#ProgramRunsInMemory) | **held** |  |
 | 50 | prove | [The repository's workflows, trusted again](../.trame/npm/docs/scenarios.md#RepositoryTrusted) | — | [Its functions verified](sdlc.md#FunctionsVerified) via [Programs run in memory](tooling.md#ProgramRunsInMemory) | **held** |  |
 | 51 | prove | [Playwright](tooling.md#PlaywrightPackage) | — | [Its packages safe](sdlc.md#PackagesSafe) via [Chromium, driven by Playwright](tooling.md#PlaywrightBrowser) | **held** | 1 December 2026 by   |
-| 52 | record | [The next version](sdlc.md#NextVersion) | — | — | **unknown** | 26 December 2026 by claude `evidence/shipments/NextVersion-2026-12-26-585311f8.json` |
+| 52 | record | [The next version](sdlc.md#NextVersion) | — | — | **unknown** | 26 December 2026 by claude `evidence/shipments/NextVersion-2026-12-26-d88d2177.json` |
 
 `trame ship NextVersion --by <name>`
 
@@ -201,6 +201,6 @@ flowchart TB
 | 3 | prove | The foundations | itself | every shipment: no literal in a body, a sound graph | **held** |  |
 | 4 | prove | [The npm workflow](sdlc.md#NpmWorkflow) | — | the shipment | **held** | 26 December 2026 by claude  |
 | 5 | prove | [The pull requests' workflow](sdlc.md#PullRequestWorkflow) | — | the shipment | **held** | 26 December 2026 by claude  |
-| 6 | record | [The files that run it elsewhere](sdlc.md#RunnersWritten) | — | — | **held** | 26 December 2026 by claude `evidence/shipments/RunnersWritten-2026-12-26-85600933.json` |
+| 6 | record | [The files that run it elsewhere](sdlc.md#RunnersWritten) | — | — | **held** | 26 December 2026 by claude `evidence/shipments/RunnersWritten-2026-12-26-fb15f39a.json` |
 
 `trame ship RunnersWritten --by <name>`

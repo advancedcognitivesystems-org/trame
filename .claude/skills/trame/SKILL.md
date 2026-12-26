@@ -80,6 +80,10 @@ on a decision's word in a body.
   `decision`, a shared operation in a `structure`, a closed set of words in a `vocabulary`, words for people in a
   `catalog` (a scenario's check labels too), a name shared by engine and language in a prelude vocabulary, a private
   value in the function's constants, what a number measures in a `quantity`.
+- A decided value that names a node of its project links it (g180): `link(Node)`, typed `Ref<K>`, read as the node's
+  reference, the graph holding that the value names it; another project's node is `foreign("Name")`. A text that is the
+  name or reference of a node of the project, neither linked nor foreign, is an error (`named-by-text`); commands take a
+  reference where they take a name (`trame ship sdlc.RunnersWritten`).
 - A requirement's rule is a body (g79): `body: ({ … }) => (x) => …` with what it reads in `deps` (decisions, structures
   such as `Counts`, other rules), never a node named inside it; held to every check of a body (the only form since
   g97). An amendment of a rule patches `body` with `(previous) => (deps) => …`. The prelude has no unit: durations and

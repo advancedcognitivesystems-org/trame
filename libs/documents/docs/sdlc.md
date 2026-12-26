@@ -270,7 +270,7 @@ The library as its people write it: what a version freezes, and what projects im
 - Path: `src`
 - Leaves out the modules: `packages`, `releases`, `sdlc`, `taken`
 
-Built 16 December 2026 by claude, fingerprint `efb487ebdd1ab7de05a0355c4edc26533c53e4e6ddf766852a1726984c7fda86`.
+Built 26 December 2026 by claude, fingerprint `ae03f85e4a0b765c2f5b0c701edc67fac268396b348d102de366031f725ab5f7`.
 
 Shipped by [The next version](#NextVersion) 26 November 2026, fingerprint `c129edb86a12dca60dd21dfcf77b504ac47a7e649c124520e962fb790a76c725`.
 
@@ -299,6 +299,8 @@ Shipped by [The next version](#NextVersion) 4 December 2026, fingerprint `aa22d7
 Shipped by [The next version](#NextVersion) 10 December 2026, fingerprint `b3db712c5e22cef6aa86217d2075f0dc01c0247f37d3707ecdec32e1d4a64dea`.
 
 Shipped by [The next version](#NextVersion) 16 December 2026, fingerprint `efb487ebdd1ab7de05a0355c4edc26533c53e4e6ddf766852a1726984c7fda86`.
+
+Shipped by [The next version](#NextVersion) 26 December 2026, fingerprint `ae03f85e4a0b765c2f5b0c701edc67fac268396b348d102de366031f725ab5f7`.
 
 - Owner: trame
 - A version of the project: true
@@ -336,7 +338,7 @@ A version of the renderers, for the projects that import it: shipped by trame re
 | [One renderer, its syntax a choice](rendering.md#OneRendererManySyntaxes) | **held** | [Its decisions applied](#DecisionsApplied), for [Rendering of the files](rendering.md#FileRendering) |
 | [The scenarios render as a project does](scenarios.md#HowTheScenariosRender) | **held** | [Its decisions applied](#DecisionsApplied), for [Figures in Mermaid](scenarios.md#FiguresInMermaid) |
 
-Shipped 16 December 2026 by claude; its dossier: `evidence/shipments/NextVersion-2026-12-16-be866553.json`.
+Shipped 26 December 2026 by claude; its dossier: `evidence/shipments/NextVersion-2026-12-26-ffce3b97.json`.
 
 - Owner: trame
 - Ships: [The renderers of documents](#TheLibrary)
@@ -380,7 +382,7 @@ The workflow that checks each pull request, written by trame ship from the graph
 | [The npm workflow](#NpmWorkflow) | **held** | shipped |
 | [The pull requests' workflow](#PullRequestWorkflow) | **held** | shipped |
 
-Shipped 26 December 2026 by claude; its dossier: `evidence/shipments/RunnersWritten-2026-12-26-aa9f2225.json`.
+Shipped 26 December 2026 by claude; its dossier: `evidence/shipments/RunnersWritten-2026-12-26-81e5444c.json`.
 
 - Owner: trame
 - Ships: [The pull requests' workflow](#PullRequestWorkflow), [The npm workflow](#NpmWorkflow)

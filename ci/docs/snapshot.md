@@ -496,10 +496,10 @@ Package · `Language`
 
 - Owner: trame
 - Name: trame
-- Version: 180
+- Version: 181
 - How it joins the graph: language
 - Where it comes from: path
-- Its path: ../generations/g180
+- Its path: ../generations/g181
 - Serves: A shipment runs elsewhere as it runs here
 
 ### The people of the repository
@@ -898,9 +898,9 @@ Package · `documentsLibrary`
 
 - Owner: trame
 - Name: documents
-- Version: 0.9.0
+- Version: 0.9.1
 - How it joins the graph: library
-- Its path: ../libs/documents/releases/0.9.0
+- Its path: ../libs/documents/releases/0.9.1
 - Serves: A shipment runs elsewhere as it runs here
 
 ### npm
@@ -920,9 +920,9 @@ Package · `stdLibrary`
 
 - Owner: trame
 - Name: std
-- Version: 0.58.0
+- Version: 0.59.0
 - How it joins the graph: library
-- Its path: ../std/releases/0.58.0
+- Its path: ../std/releases/0.59.0
 - Serves: A shipment runs elsewhere as it runs here
 
 ### What the libraries offer, taken: CommandsOnAMachine

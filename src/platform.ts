@@ -7,7 +7,7 @@ import { implementation } from "../kinds/implementation"
 import { fn } from "../kinds/function"
 import { binding } from "../kinds/binding"
 import { adr } from "../kinds/adr"
-import { Prelude, FileReading, FileWriting, Paths, ModuleLoader, TypeScriptCompiler, TypeChecking, SyntaxTrees, Hashing, KeptResults, Process, Terminal, Clock, Bundler, CommandLine, WriteLog, TerminalLog, ProcessLog, Programs, FileTrees, PackageReports, PackageInstalls, Local, Test, Browser, RunStore, ReadingStore, AmendmentPlace, CodeCoverage } from "./architecture"
+import { Prelude, FileReading, FileWriting, Paths, ModuleLoader, TypeScriptCompiler, TypeChecking, SyntaxTrees, Hashing, KeptResults, Process, Terminal, Clock, Bundling, CommandLine, WriteLog, TerminalLog, ProcessLog, Programs, FileTrees, PackageReports, PackageInstalls, Local, Test, Browser, RunStore, ReadingStore, AmendmentPlace, CodeCoverage } from "./architecture"
 import { TypeScriptSyntax, DocBlock, ExportDeclaration, ConstDeclaration, Call, ObjectLiteral, Property, StringLiteral, InlineArray, NamedImport } from "#std/typescript"
 import { EngineFingerprint, KeptRunsScope, ProjectRuns, Positions } from "./engine"
 import { PageLoading } from "#std/platform"
@@ -178,7 +178,7 @@ export const NpmReports = implementation({
  * esbuild
  */
 export const Esbuild = implementation({
-  owner: "trame", implements: [Bundler],
+  owner: "trame", implements: [Bundling],
   packages: [EsbuildPackage],
   body: code.file("./code/platform/esbuild.ts"),
 })

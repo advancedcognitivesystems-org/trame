@@ -37,6 +37,11 @@
       "why": "d64d05be",
       "approves": "daec1cca"
     },
+    "approvals.PreviewOnGitHubAmendment2Approval": {
+      "owner": "8af7c0dd",
+      "why": "1eebeb62",
+      "approves": "9b13ba5c"
+    },
     "approvals.PreviewOnGitHubAmendmentApproval": {
       "owner": "8af7c0dd",
       "why": "d64d05be",
@@ -790,6 +795,15 @@
       "from": "a451f177",
       "until": "6a09e667",
       "patch": "8c58422d",
+      "amends": "8d7f820f"
+    },
+    "sdlc.PreviewOnGitHubAmendment2": {
+      "statement": "d023c02e",
+      "owner": "0d9f0cbd",
+      "why": "e4bacdd7",
+      "from": "a87a8876",
+      "until": "6a09e667",
+      "patch": "047dad3b",
       "amends": "8d7f820f"
     },
     "sdlc.PublicEnvironment": {

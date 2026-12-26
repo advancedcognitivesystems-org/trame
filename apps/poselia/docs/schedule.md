@@ -2,7 +2,7 @@
 
 *All the dates of the graph, around 26 December 2026: entries into force, ends, and planned checks and reviews.*
 
-> **4 past dates · 1 upcoming date · next: 1 March 2027, "The phone stays on the mat"**
+> **4 past dates · 2 upcoming dates · next: 26 December 2026, "The approval of the public version, named as a node"**
 
 | Date | When | What happens | Node | Owner |
 |---|---|---|---|---|
@@ -11,4 +11,5 @@
 | 12 December 2026 | 14 days ago | In force from | [Merging no longer said in the settings](sdlc.md#MergeNoLongerSaid) | claude |
 | 19 December 2026 | 7 days ago | In force from | [Poselia moved with Trame](sdlc.md#PoseliaRepositoryMoved) | ghalaax |
 | 26 December 2026 | today | date of the graph |  |  |
+| 26 December 2026 | today | In force from | [The approval of the public version, named as a node](sdlc.md#PreviewOnGitHubAmendment2) | claude |
 | 1 March 2027 | in 65 days | Check before | [The phone stays on the mat](product.md#PhoneOnTheMat) | ghalaax |

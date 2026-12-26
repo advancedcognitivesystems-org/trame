@@ -2693,3 +2693,18 @@ export const G180 = release({
   archive: "8e52cd40c7c9a60c",
   assembledBy: G179,
 })
+
+/**
+ * Generation 181
+ */
+export const G181 = release({
+  owner: "trame",
+  component: TrameCli,
+  version: "g181",
+  date: "2026-12-26",
+  what: "A node named in a value is an error unless linked or said to be another project's (named-by-text); the advance reads its component and environment by their references; the port Bundler is Bundling",
+  fingerprint: "7ce8e8cb629ab2fd",
+  language: "shared",
+  archive: "050b02bb55031297",
+  assembledBy: G180,
+})

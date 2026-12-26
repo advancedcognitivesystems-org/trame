@@ -75,13 +75,13 @@ A library the project builds on, at the version the language's home uses.
 A library the project builds on, at the version the language's home uses.
 
 - Name: `documents`
-- Version: `0.9.0`
+- Version: `0.9.1`
 - Installed: Not installed in the project: its lockfile lists no documents
 - Vulnerabilities: none known (2026-12-01)
 - Latest version: this one (2026-12-01)
 - What it may do: not said: an implementation that imports it cannot promise anything
 - How it joins the graph: `library`
-- Its path: `../libs/documents/releases/0.9.0`
+- Its path: `../libs/documents/releases/0.9.1`
 
 - Owner: trame
 - Serves: [Ports of the platform, realized once](product.md#RealizedOnce)

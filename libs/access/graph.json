@@ -859,9 +859,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "trame",
-        "version": "180",
+        "version": "181",
         "joins": "language",
-        "at": "../../generations/g180"
+        "at": "../../generations/g181"
       },
       "diagnostics": []
     },
@@ -888,10 +888,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "std",
-        "version": "0.58.0",
+        "version": "0.59.0",
         "joins": "library",
         "from": "path",
-        "at": "../../std/releases/0.58.0"
+        "at": "../../std/releases/0.59.0"
       },
       "diagnostics": []
     },
@@ -3250,9 +3250,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "documents",
-        "version": "0.9.0",
+        "version": "0.9.1",
         "joins": "library",
-        "at": "../documents/releases/0.9.0"
+        "at": "../documents/releases/0.9.1"
       },
       "diagnostics": []
     },

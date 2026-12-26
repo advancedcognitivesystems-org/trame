@@ -22,7 +22,7 @@ export const commandsLibrary = pkg({ owner: "trame", packageName: "commands", ve
  * documents
  * A library the project builds on, at the version the language's home uses.
  */
-export const documentsLibrary = pkg({ owner: "trame", packageName: "documents", version: "0.9.0", joins: "library", at: "../documents/releases/0.9.0", serves: [ReachedFromNpm] })
+export const documentsLibrary = pkg({ owner: "trame", packageName: "documents", version: "0.9.1", joins: "library", at: "../documents/releases/0.9.1", serves: [ReachedFromNpm] })
 
 /**
  * Local

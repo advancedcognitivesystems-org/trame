@@ -1,6 +1,6 @@
 /** Poselia · SDLC */
 
-import { code, EdgeName, EngineCommand, KindName, Severity } from "#trame/kernel"
+import { code, EdgeName, EngineCommand, KindName, Severity, link } from "#trame/kernel"
 import { decision } from "#trame/kinds/decision"
 import { catalog } from "#trame/kinds/catalog"
 import { component } from "#trame/kinds/component"
@@ -1018,6 +1018,22 @@ export const PreviewOnGitHubAmendment = amend(
     owner: "claude",
     why: "D2, decided on 4 December: the runner records what it ships as itself, for the person who started the workflow; GitHub attests what a job made; the public version is a stage after the preview, waiting behind its environment for one of the people who publish Poselia",
     from: "2026-12-05",
+  },
+)
+
+/**
+ * The approval of the public version, named as a node
+ * 26 December, with g180: the check the public stage records its approval as is linked, the graph holding that the
+ * preview's settings name it, rather than written by a text nothing checks.
+ */
+export const PreviewOnGitHubAmendment2 = amend(
+  PreviewOnGitHub,
+  { value: { runner: "github-actions", attest: true, stages: { PublicVersion: { job: "public", environment: "poselia-public", approval: link(ApprovedForThePublic) } } } },
+  {
+    owner: "claude",
+    why: "g180: a node named in a value is linked; the public stage names the check its approval is recorded as by a link, the graph holding it",
+    from: "2026-12-26",
+    replaces: [PreviewOnGitHubAmendment],
   },
 )
 

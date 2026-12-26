@@ -7,8 +7,8 @@
 | A teacher who practises | 0 | 0 | 4 | 0 |
 | People who try it on a phone | 0 | 0 | 1 | 0 |
 | Who publishes Poselia | 0 | 0 | 1 | 0 |
-| claude | 0 | 0 | 0 | 3 |
-| ghalaax | 0 | 0 | 26 | 281 |
+| claude | 0 | 0 | 0 | 4 |
+| ghalaax | 0 | 0 | 25 | 282 |
 | trame | 0 | 0 | 1 | 2 |
 
 <a id="A teacher who practises"></a>
@@ -69,6 +69,7 @@ Nothing to decide or watch.
 |---|---|---|
 | [Merging no longer said in the settings](sdlc.md#MergeNoLongerSaid) | Removal | in force |
 | [D2, decided on 4 December: the runner records what it ships as itself, for the person who started the workflow; GitHub attests what a job made; the public version is a stage after the preview, waiting behind its environment for one of the people who publish Poselia](sdlc.md#PreviewOnGitHubAmendment) | Amendment | in force |
+| [The approval of the public version, named as a node](sdlc.md#PreviewOnGitHubAmendment2) | Amendment | in force |
 | [D2, decided on 4 December: the runner records what it checks as itself, for the person who opened the pull request, never in their name](sdlc.md#PullRequestsOnGitHubAmendment) | Amendment | in force |
 
 <a id="ghalaax"></a>
@@ -91,7 +92,6 @@ Nothing to decide or watch.
 | warning | `shipment-awaits` | To ship: Poselia's page is unknown | [A preview](sdlc.md#Preview) | ghalaax |  |
 | warning | `shipment-awaits` | To ship: The machine has what Poselia needs is unknown | [A preview](sdlc.md#Preview) | ghalaax |  |
 | warning | `shipment-awaits` | To ship: The page opens is unknown | [A preview](sdlc.md#Preview) | ghalaax |  |
-| warning | `named-by-text` | Its value names the node sdlc.ApprovedForThePublic by the text "ApprovedForThePublic", which nothing checks: link(ApprovedForThePublic) makes it a reference the graph holds, foreign("ApprovedForThePublic") says it is another project's | [When the preview runs on GitHub, and what it keeps there](sdlc.md#PreviewOnGitHub) | ghalaax |  |
 | warning | `check-stale` | Checked on another build of its artefacts, by another version of its program or another engine: to check again | [The public environment, read](sdlc.md#PublicEnvironmentRead) | ghalaax |  |
 | warning | `shipment-awaits` | To ship: Poselia's page is unknown | [A public version](sdlc.md#PublicVersion) | ghalaax |  |
 | warning | `shipment-awaits` | To ship: The machine has what Poselia needs is unknown | [A public version](sdlc.md#PublicVersion) | ghalaax |  |
@@ -122,6 +122,7 @@ Nothing to decide or watch.
 | [Names of the screen](app.md#ScreenNames) | Decision |  |
 | [Show the home page](app.md#ShowHome) | Entry point | **held** |
 | [Approval of the merging word leaving the settings](sdlc.md#MergeNoLongerSaidApproval) | Approval |  |
+| [Approval of the public stage's approval, named as a node](sdlc.md#PreviewOnGitHubAmendment2Approval) | Approval |  |
 | [Approval of the preview's runner, attestation and public stage](sdlc.md#PreviewOnGitHubAmendmentApproval) | Approval |  |
 | [Approval of the pull requests' runner](sdlc.md#PullRequestsOnGitHubAmendmentApproval) | Approval |  |
 | [Bowl](architecture.md#Bowl) | Port |  |

@@ -1917,6 +1917,27 @@ Releases [Trame on the command line](architecture.md#TrameCli), assembled by [Ge
 - Released by: trame
 - Releases: [Trame on the command line](architecture.md#TrameCli)
 - Assembled by: [Generation 179](#G179)
+- Assembled: [Generation 181](#G181)
+
+<a id="G181"></a>
+
+### Generation 181
+
+`G181` · `src/releases.ts:2700`
+
+A node named in a value is an error unless linked or said to be another project's (named-by-text); the advance reads its component and environment by their references; the port Bundler is Bundling
+
+Releases [Trame on the command line](architecture.md#TrameCli), assembled by [Generation 180](#G180).
+
+- Version: `g181`
+- Released on: 26 December 2026
+- Fingerprint: `7ce8e8cb629ab2fd`
+- Language: the repository's, shared
+- Language archived: `050b02bb55031297`
+
+- Released by: trame
+- Releases: [Trame on the command line](architecture.md#TrameCli)
+- Assembled by: [Generation 180](#G180)
 
 <a id="G19"></a>
 

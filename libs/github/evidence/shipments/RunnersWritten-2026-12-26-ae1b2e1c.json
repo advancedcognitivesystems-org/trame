@@ -1,0 +1,51 @@
+{
+  "shipment": "sdlc.RunnersWritten",
+  "title": "The files that run it elsewhere",
+  "target": "repository",
+  "at": "2026-12-26",
+  "by": "claude",
+  "artifacts": [
+    {
+      "node": "sdlc.PullRequestWorkflow",
+      "path": "../../.github/workflows/github-pull-request.yml",
+      "fingerprint": "f9f0b3b8652289969c00d6787d9b517a8be16c5a80da3a67231e03daeb05a95e"
+    }
+  ],
+  "foundations": {
+    "problems": 0
+  },
+  "obligations": [
+    {
+      "node": "sdlc.PullRequestWorkflow",
+      "kind": "artifact",
+      "status": "held",
+      "owner": "trame",
+      "evidence": [
+        {
+          "node": "sdlc.PullRequestWorkflow",
+          "at": "2026-12-26",
+          "source": "shipped",
+          "value": 1,
+          "fingerprint": "f9f0b3b8652289969c00d6787d9b517a8be16c5a80da3a67231e03daeb05a95e",
+          "subject": "sdlc.RunnersWritten",
+          "by": "claude",
+          "signature": "ssh",
+          "seal": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg+0iF9eZOvgoRB51NSWy/wuDUuY\nGmL8+cpw6OJwMvppIAAAAOdHJhbWUtZXZpZGVuY2UAAAAAAAAABnNoYTUxMgAAAFMAAAAL\nc3NoLWVkMjU1MTkAAABA8iNlfFnMscmOlbx54EeKl4jVAc79TLeeGUd+PDxh/9fyBhr7Fu\n2L2sVZDKrWO1MqqduFaG1n8GvuspHL6HPPAw==\n-----END SSH SIGNATURE-----"
+        },
+        {
+          "node": "sdlc.PullRequestWorkflow",
+          "at": "2026-12-26",
+          "source": "built",
+          "value": 1,
+          "fingerprint": "f9f0b3b8652289969c00d6787d9b517a8be16c5a80da3a67231e03daeb05a95e",
+          "code": "798100c9",
+          "by": "claude",
+          "engine": "a73ff2737826864e",
+          "signature": "ssh",
+          "seal": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg+0iF9eZOvgoRB51NSWy/wuDUuY\nGmL8+cpw6OJwMvppIAAAAOdHJhbWUtZXZpZGVuY2UAAAAAAAAABnNoYTUxMgAAAFMAAAAL\nc3NoLWVkMjU1MTkAAABAYTE7jGJBgb77xpn09ATA0dcv3dngYMOG+9l9DK4GvwYg215JBe\nuAi48bvGNSIxD0A0V73NWslRR/HDkbQHiOCg==\n-----END SSH SIGNATURE-----"
+        }
+      ]
+    }
+  ],
+  "deployed": []
+}
