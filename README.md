@@ -1277,7 +1277,9 @@ only by a pull request that passes the checks of Trame, std, ci, data, the examp
 commit, its branch deleted, no approval asked) are a decision of Trame's graph, which a shipment of Trame applies: it
 reads the repository from GitHub, then a program of its SDLC sets it through std's port `RepositoryApi` (GitHub's
 command line, with the token of the administrator who ships it) and reads it back, failing on each part that still
-differs (`./trame.sh ship RepositorySet --by <name>`). A file written from the graph names, at its top, the nodes it
+differs (`./trame.sh ship RepositorySet --by <name>`); who holds which role on it is given the same way, from the
+roles of the graph, through std's extension point `PlatformMembers` and libs/github's `MembersOnGitHub`, nothing taken
+away (`./trame.sh ship PeopleSet --by <name>`). A file written from the graph names, at its top, the nodes it
 comes from: the artefact, the decision of its settings, the file that declares them.
 
 ## Amending a value

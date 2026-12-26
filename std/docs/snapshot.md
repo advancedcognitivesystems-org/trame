@@ -1,6 +1,6 @@
 # Snapshot
 
-*The exact state expected on 25 December 2026, without history: the values in force, without the amendments that produced them.*
+*The exact state expected on 26 December 2026, without history: the values in force, without the amendments that produced them.*
 
 ## Standard library · Access
 
@@ -1948,6 +1948,18 @@ Release · `R0_56_0`
 - Language: shared
 - Serves: Who calls, named once, Commands chosen, not written again, A published value is cited, not copied, Known designs, named, Ports of the platform, realized once, Shared operations instead of literals, Rules applied, not written again, Versions that hold
 
+### Version 0.57.0
+
+Release · `R0_57_0`
+
+- Released by: trame
+- Version: 0.57.0
+- Released on: 2026-12-26
+- What changes: The members of a platform (PlatformMembers, an extension point: each add-on answers for one platform, its rights in order, reads who holds which on a place and gives a right, never taking one away), MembersCompared, MembersInMemory, for Trame's PeopleSet
+- Fingerprint: ec0f91710a09809e
+- Language: shared
+- Serves: Who calls, named once, Commands chosen, not written again, A published value is cited, not copied, Known designs, named, Ports of the platform, realized once, Shared operations instead of literals, Rules applied, not written again, Versions that hold
+
 ### Version 0.6.0
 
 Release · `R0_6_0`
@@ -2118,6 +2130,13 @@ Decision · `EvidenceArtefacts`
 - Value: { joint: -, word: evidence }
 - Rejected: The shipment's name alone, it names the artefact that holds what the shipment ships; A name each project decides, bring-back would have to be told, for each project, what its writer already knows
 
+### The platform of the members kept in memory
+
+Decision · `PlatformInMemory`
+
+- Decided by: trame
+- Value: { platform: github, rights: read, triage, write, maintain, admin }
+
 ### How long a repository is read back
 
 Decision · `ReadBackPatience`
@@ -2191,6 +2210,13 @@ Port · `BranchesKept`
 - Owner: trame
 - Declared effects: 
 
+### The members a scenario keeps
+
+Port · `MembersKept`
+
+- Owner: trame
+- Declared effects: 
+
 ### How a pull request is merged
 
 Port · `Merging`
@@ -2204,6 +2230,14 @@ Port · `PlaceOnGitHubSettings`
 
 - Owner: trame
 - Declared effects: 
+
+### The members of a platform
+
+Port · `PlatformMembers`
+
+- Owner: trame
+- Declared effects: { platform: , rights: , read: process, network, asynchronous, grant: process, network, asynchronous }
+- Extension point: true
 
 ### Pull requests
 
@@ -2273,6 +2307,23 @@ Function · `HistoryOnGitHub` · **held**
 - Serves: Ports of the platform, realized once
 - Implements: Where the earlier versions are read
 - Depends on: Where a project is on GitHub, GitHub's history of a path
+
+### Members compared with what the roles give
+
+Function · `MembersCompared` · **held**
+
+- Owner: trame
+- Serves: Ports of the platform, realized once
+
+### Members kept in memory
+
+Function · `MembersInMemory` · **held**
+
+- Owner: trame
+- Parameters: { platform: repository.PlatformInMemory }
+- Serves: Ports of the platform, realized once
+- Implements: The members of a platform, The members a scenario keeps
+- Depends on: The platform of the members kept in memory
 
 ### Merged by a person
 
@@ -2516,6 +2567,13 @@ Implementation · `StandardOutput`
 
 ## Standard library · Scenarios
 
+### What the members' scenario decides
+
+Decision · `MembersScenarioData`
+
+- Decided by: trame
+- Value: { place: acme/trame, elsewhere: acme/other, held: { login: Ada, right: admin }, { login: bea, right: read }, { login: cy, right: write }, decided: { login: ada, right: write }, { login: bea, right: write }, { login: dan, right: read } }
+
 ### Ways of merging, played
 
 Decision · `MergingSamples`
@@ -2565,6 +2623,17 @@ Architecture decision · `HowTheScenariosRun` · **held**
 - Rejected: Scenarios on the machine, they would touch the disk, a browser and GitHub at each build of the library; Strict judgment for the library itself, a library's warnings are often what its projects decide (a port nobody realizes here)
 - Serves: Ports of the platform, realized once
 - Applied by: In memory, Waiting on the machine, The scenarios' settings, Read by the engine that builds, The formats of the scenarios, The scenarios' history, on GitHub
+
+### Members kept in memory, in the scenarios
+
+Architecture decision · `MembersPlayedInMemory` · **held**
+
+- Decided by: trame
+- Context: Who holds which right on GitHub changes only with an administrator's token, and the library offers no realization of a platform's members: the providers' libraries do.
+- Consequences: The library's scenarios choose MembersInMemory as the add-on of PlatformMembers in Test, and prove MembersCompared and it on the data they decide.
+- Rejected: A platform's members in the scenarios, each build would need an administrator's token, and would change who may act
+- Serves: Ports of the platform, realized once
+- Applied by: The members of the scenarios
 
 ### Where the scenarios' runs are brought back from
 
@@ -2671,6 +2740,17 @@ Technical choice · `InMemory` · **held**
 - Chooses: Preferences kept in memory, A voice that writes down, The screen kept awake, in memory, Frames turned by hand, Files kept in memory, A browser kept in memory, A repository kept in memory, Branches kept in memory, Pull requests kept in memory, Programs run in memory, A clock stopped, A server in memory, Lines kept, Runs kept in memory, Evidence kept in memory, The caller kept in memory, Merged once it holds, unless people decided
 - In: Test
 - Follows: Strategy
+- Serves: Ports of the platform, realized once
+
+### The members of the scenarios
+
+Technical choice · `MembersOfTheScenarios` · **held**
+
+- Decided by: trame
+- Context: A platform's members are changed only by an administrator, with a token: the library's scenarios keep them in memory.
+- Chooses: Members kept in memory
+- In: Test
+- Follows: Plugin
 - Serves: Ports of the platform, realized once
 
 ### Read by the engine that builds
@@ -2810,6 +2890,16 @@ Scenario · `LinesReadAnswersWritten` · **held**
 - Verifies: Commands, their lines read and their answers written, A command's line, read, Documents in JSON
 - In: Test
 - Depends on: Commands, their lines read and their answers written, A command's line, read, A command's line, in the scenarios, JSON formatting, Long options, The options of every command, Exit status, What std's exposures say of a line, What the library's scenarios check, Counts
+
+### Members given as decided
+
+Scenario · `MembersGivenAsDecided` · **held**
+
+- Owner: trame
+- Parameters: { members: repository.PlatformMembers, kept: repository.MembersKept, compared: repository.MembersCompared, data: scenarios.MembersScenarioData, checks: scenarios.ScenarioChecks, counts: algebra.Counts }
+- Verifies: Members compared with what the roles give, Members kept in memory
+- In: Test
+- Depends on: The members of a platform, The members a scenario keeps, Members compared with what the roles give, What the members' scenario decides, What the library's scenarios check, Counts
 
 ### Merged by a person, played
 

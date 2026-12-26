@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-25",
+  "at": "2026-12-26",
   "nodes": [
     {
       "id": "architecture.AmendmentPlace",
@@ -699,7 +699,7 @@
       "id": "browser.OurPageAssembled",
       "kind": "adr",
       "title": "Trame's page, assembled",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "context": "The page's program is libs/documents' component, which names no environment: a project assembles it where it chooses the browser's realizations.",
@@ -713,7 +713,7 @@
       "id": "browser.TheBrowserRunsThePage",
       "kind": "binding",
       "title": "The browser runs the page",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "context": "The page's script took what it needed from the browser itself, here and there: the graph could not say what the page asks of the browser, nor try it elsewhere."
@@ -5558,6 +5558,19 @@
       }
     },
     {
+      "id": "packages.GitHubLibrary",
+      "kind": "package",
+      "title": "GitHub",
+      "fields": {
+        "owner": "trame",
+        "packageName": "github",
+        "version": "0.1.0",
+        "joins": "library",
+        "from": "path",
+        "at": "libs/github/releases/0.1.0"
+      }
+    },
+    {
       "id": "packages.HclGrammar",
       "kind": "package",
       "title": "Grammar of HCL",
@@ -5726,10 +5739,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "std",
-        "version": "0.56.0",
+        "version": "0.57.0",
         "joins": "library",
         "from": "path",
-        "at": "std/releases/0.56.0"
+        "at": "std/releases/0.57.0"
       }
     },
     {
@@ -11443,6 +11456,55 @@
       }
     },
     {
+      "id": "sdlc.GiveThePeople",
+      "kind": "entry",
+      "title": "Give the roles the graph gives",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "trigger": {
+          "type": "command",
+          "name": "apply-people"
+        },
+        "deps": {
+          "members": "std/repository.PlatformMembers",
+          "places": "std/repository.IdentityPlaces",
+          "name": "sdlc.TheRepository",
+          "decided": "sdlc.PeopleDecided",
+          "compared": "std/repository.MembersCompared",
+          "say": "sdlc.SdlcWords",
+          "exit": "std/system.ExitStatus",
+          "counts": "std/algebra.Counts"
+        },
+        "body": {
+          "file": "./code/sdlc/give-the-people.ts",
+          "language": "typescript"
+        }
+      }
+    },
+    {
+      "id": "sdlc.GivingThePeople",
+      "kind": "scenario",
+      "title": "The roles are given as the graph gives them",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "read": "sdlc.ReadThePeople",
+          "give": "sdlc.GiveThePeople",
+          "kept": "std/repository.MembersKept",
+          "decided": "sdlc.PeopleDecided",
+          "name": "sdlc.TheRepository",
+          "data": "sdlc.PeopleScenarioData",
+          "say": "sdlc.SdlcWords",
+          "exit": "std/system.ExitStatus",
+          "counts": "std/algebra.Counts",
+          "messages": "messages.ScenarioMessages"
+        },
+        "body": "(function)"
+      }
+    },
+    {
       "id": "sdlc.GraphPage",
       "kind": "artifact",
       "title": "The graph page",
@@ -11468,7 +11530,7 @@
       "id": "sdlc.GraphPageOpens",
       "kind": "check",
       "title": "The graph page opens",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame"
       }
@@ -11578,6 +11640,7 @@
             "documents",
             "judgment",
             "npm",
+            "github",
             "access",
             "signatures",
             "reservations"
@@ -11965,6 +12028,94 @@
       }
     },
     {
+      "id": "sdlc.PeopleAsTheRolesGive",
+      "kind": "adr",
+      "title": "Who may act, as the roles give it",
+      "status": "unknown",
+      "fields": {
+        "owner": "trame",
+        "context": "Who may act on Trame's repository was set by hand on GitHub, and changes with each contributor who joins; the graph already says who holds each role, and each actor's login there.",
+        "consequences": "PeopleSet gives on GitHub the rights Trame's roles give (RightsOnGitHub), through std's PlatformMembers: libs/github's MembersOnGitHub on the machine, MembersInMemory in the scenarios. It says who holds a role no role of the graph gives, and takes nothing away.",
+        "rejected": {
+          "Rights given by hand on GitHub": "each contributor who joins, or leaves a role, would be one more act nobody records",
+          "Rights taken away when no role gives them": "decided by ghalaax on 26 December: said, and taken away by an administrator, apart",
+          "The organization's npm members in the same shipment": "decided by ghalaax on 26 December: GitHub first; npm's add-on of PlatformMembers comes after"
+        }
+      }
+    },
+    {
+      "id": "sdlc.PeopleDecided",
+      "kind": "function",
+      "title": "The roles, as the graph gives them on GitHub",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "maintainers": "sdlc.Maintainers",
+          "rights": "sdlc.RightsOnGitHub",
+          "places": "std/repository.IdentityPlaces"
+        },
+        "body": "(function)"
+      }
+    },
+    {
+      "id": "sdlc.PeopleInMemory",
+      "kind": "binding",
+      "title": "Members kept in memory, in Trame's scenarios",
+      "status": "held",
+      "fields": {
+        "owner": "trame"
+      }
+    },
+    {
+      "id": "sdlc.PeopleOnTheMachine",
+      "kind": "binding",
+      "title": "GitHub's members, on the machine",
+      "status": "unknown",
+      "fields": {
+        "owner": "trame"
+      }
+    },
+    {
+      "id": "sdlc.PeopleRead",
+      "kind": "check",
+      "title": "Who holds which role, read from GitHub",
+      "status": "unknown",
+      "fields": {
+        "owner": "trame"
+      }
+    },
+    {
+      "id": "sdlc.PeopleScenarioData",
+      "kind": "decision",
+      "title": "The people left by hand, in the scenario",
+      "fields": {
+        "owner": "trame",
+        "value": {
+          "left": [
+            {
+              "login": "ghalaax",
+              "right": "admin"
+            }
+          ],
+          "stranger": {
+            "login": "someone-else",
+            "right": "read"
+          }
+        }
+      }
+    },
+    {
+      "id": "sdlc.PeopleSet",
+      "kind": "shipment",
+      "title": "Who holds which role, as the graph gives it",
+      "status": "unknown",
+      "fields": {
+        "owner": "trame",
+        "target": "github"
+      }
+    },
+    {
       "id": "sdlc.PlanRunsInTheEngine",
       "kind": "check",
       "title": "trame plan runs in the engine",
@@ -12070,6 +12221,33 @@
       }
     },
     {
+      "id": "sdlc.ReadThePeople",
+      "kind": "entry",
+      "title": "Read who holds which role",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "trigger": {
+          "type": "command",
+          "name": "read-people"
+        },
+        "deps": {
+          "members": "std/repository.PlatformMembers",
+          "places": "std/repository.IdentityPlaces",
+          "name": "sdlc.TheRepository",
+          "decided": "sdlc.PeopleDecided",
+          "compared": "std/repository.MembersCompared",
+          "say": "sdlc.SdlcWords",
+          "exit": "std/system.ExitStatus",
+          "counts": "std/algebra.Counts"
+        },
+        "body": {
+          "file": "./code/sdlc/read-the-people.ts",
+          "language": "typescript"
+        }
+      }
+    },
+    {
       "id": "sdlc.ReadTheRepositorySettings",
       "kind": "entry",
       "title": "Read the repository's settings",
@@ -12154,6 +12332,11 @@
           {
             "name": "npm",
             "dir": "libs/npm",
+            "runners": "RunnersWritten"
+          },
+          {
+            "name": "github",
+            "dir": "libs/github",
             "runners": "RunnersWritten"
           },
           {
@@ -12243,6 +12426,21 @@
       "fields": {
         "owner": "trame",
         "context": "A pull request is opened, and a version carried, from the repository checked out, with the rights of whoever runs it."
+      }
+    },
+    {
+      "id": "sdlc.RightsOnGitHub",
+      "kind": "decision",
+      "title": "The rights Trame's roles give on GitHub",
+      "fields": {
+        "owner": "trame",
+        "value": {
+          "maintainers": "write"
+        },
+        "rejected": {
+          "A right written on each role": "the role would speak of GitHub, one provider among those where a role gives a right",
+          "Maintainers administer the repository": "an administrator changes who may act and the repository's settings, which stay the organization's owner's"
+        }
       }
     },
     {
@@ -20098,6 +20296,11 @@
       "kind": "serves"
     },
     {
+      "from": "packages.GitHubLibrary",
+      "to": "product.SingleSource",
+      "kind": "serves"
+    },
+    {
       "from": "packages.Judgment",
       "to": "product.SingleSource",
       "kind": "serves"
@@ -25288,6 +25491,86 @@
       "kind": "serves"
     },
     {
+      "from": "sdlc.GiveThePeople",
+      "to": "product.ExecutableSpecification",
+      "kind": "serves"
+    },
+    {
+      "from": "sdlc.GiveThePeople",
+      "to": "sdlc.TrameSdlc",
+      "kind": "in"
+    },
+    {
+      "from": "sdlc.GiveThePeople",
+      "to": "sdlc.TheRepository",
+      "kind": "deps"
+    },
+    {
+      "from": "sdlc.GiveThePeople",
+      "to": "sdlc.PeopleDecided",
+      "kind": "deps"
+    },
+    {
+      "from": "sdlc.GiveThePeople",
+      "to": "sdlc.SdlcWords",
+      "kind": "deps"
+    },
+    {
+      "from": "sdlc.GivingThePeople",
+      "to": "sdlc.ReadThePeople",
+      "kind": "verifies"
+    },
+    {
+      "from": "sdlc.GivingThePeople",
+      "to": "sdlc.GiveThePeople",
+      "kind": "verifies"
+    },
+    {
+      "from": "sdlc.GivingThePeople",
+      "to": "sdlc.PeopleDecided",
+      "kind": "verifies"
+    },
+    {
+      "from": "sdlc.GivingThePeople",
+      "to": "architecture.Test",
+      "kind": "env"
+    },
+    {
+      "from": "sdlc.GivingThePeople",
+      "to": "sdlc.ReadThePeople",
+      "kind": "deps"
+    },
+    {
+      "from": "sdlc.GivingThePeople",
+      "to": "sdlc.GiveThePeople",
+      "kind": "deps"
+    },
+    {
+      "from": "sdlc.GivingThePeople",
+      "to": "sdlc.PeopleDecided",
+      "kind": "deps"
+    },
+    {
+      "from": "sdlc.GivingThePeople",
+      "to": "sdlc.TheRepository",
+      "kind": "deps"
+    },
+    {
+      "from": "sdlc.GivingThePeople",
+      "to": "sdlc.PeopleScenarioData",
+      "kind": "deps"
+    },
+    {
+      "from": "sdlc.GivingThePeople",
+      "to": "sdlc.SdlcWords",
+      "kind": "deps"
+    },
+    {
+      "from": "sdlc.GivingThePeople",
+      "to": "messages.ScenarioMessages",
+      "kind": "deps"
+    },
+    {
       "from": "sdlc.GraphPageOpens",
       "to": "sdlc.GraphPage",
       "kind": "on"
@@ -25828,6 +26111,81 @@
       "kind": "environments"
     },
     {
+      "from": "sdlc.PeopleAsTheRolesGive",
+      "to": "product.ExecutableSpecification",
+      "kind": "serves"
+    },
+    {
+      "from": "sdlc.PeopleAsTheRolesGive",
+      "to": "sdlc.PeopleOnTheMachine",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "sdlc.PeopleAsTheRolesGive",
+      "to": "sdlc.PeopleInMemory",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "sdlc.PeopleAsTheRolesGive",
+      "to": "sdlc.PeopleDecided",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "sdlc.PeopleDecided",
+      "to": "product.ExecutableSpecification",
+      "kind": "serves"
+    },
+    {
+      "from": "sdlc.PeopleDecided",
+      "to": "sdlc.Maintainers",
+      "kind": "deps"
+    },
+    {
+      "from": "sdlc.PeopleDecided",
+      "to": "sdlc.RightsOnGitHub",
+      "kind": "deps"
+    },
+    {
+      "from": "sdlc.PeopleInMemory",
+      "to": "architecture.Test",
+      "kind": "environments"
+    },
+    {
+      "from": "sdlc.PeopleOnTheMachine",
+      "to": "architecture.Local",
+      "kind": "environments"
+    },
+    {
+      "from": "sdlc.PeopleRead",
+      "to": "sdlc.ReadThePeople",
+      "kind": "runs"
+    },
+    {
+      "from": "sdlc.PeopleRead",
+      "to": "sdlc.Maintainers",
+      "kind": "by"
+    },
+    {
+      "from": "sdlc.PeopleSet",
+      "to": "sdlc.PeopleRead",
+      "kind": "requires"
+    },
+    {
+      "from": "sdlc.PeopleSet",
+      "to": "sdlc.GiveThePeople",
+      "kind": "deploys"
+    },
+    {
+      "from": "sdlc.PeopleSet",
+      "to": "architecture.Local",
+      "kind": "environment"
+    },
+    {
+      "from": "sdlc.PeopleSet",
+      "to": "sdlc.SettingsMode",
+      "kind": "policy"
+    },
+    {
       "from": "sdlc.PlanRunsInTheEngine",
       "to": "sdlc.Maintainers",
       "kind": "by"
@@ -25901,6 +26259,31 @@
       "from": "sdlc.ReadsSaidOnce",
       "to": "sdlc.ReadsOfTheRepository",
       "kind": "appliedBy"
+    },
+    {
+      "from": "sdlc.ReadThePeople",
+      "to": "product.ExecutableSpecification",
+      "kind": "serves"
+    },
+    {
+      "from": "sdlc.ReadThePeople",
+      "to": "sdlc.TrameSdlc",
+      "kind": "in"
+    },
+    {
+      "from": "sdlc.ReadThePeople",
+      "to": "sdlc.TheRepository",
+      "kind": "deps"
+    },
+    {
+      "from": "sdlc.ReadThePeople",
+      "to": "sdlc.PeopleDecided",
+      "kind": "deps"
+    },
+    {
+      "from": "sdlc.ReadThePeople",
+      "to": "sdlc.SdlcWords",
+      "kind": "deps"
     },
     {
       "from": "sdlc.ReadTheRepositorySettings",

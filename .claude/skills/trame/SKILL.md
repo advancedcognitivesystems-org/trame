@@ -67,7 +67,9 @@ on a decision's word in a body.
   everything the graph says of a node; `./trame.sh examples --accept` writes again the outputs of syntax examples a
   writer's change moved. The
   repository's settings are a decision of Trame's graph (`MainBranch`), which an administrator applies with
-  `./trame.sh ship RepositorySet --by <name>` (it reads them back; `--dry-run` only says what differs).
+  `./trame.sh ship RepositorySet --by <name>` (it reads them back; `--dry-run` only says what differs); who holds which
+  role there is the graph's too: `./trame.sh ship PeopleSet --by <name>` gives the rights Trame's roles give
+  (`RightsOnGitHub`), through std's `PlatformMembers` and libs/github's `MembersOnGitHub`, and takes nothing away.
 - A value holds at every date (g106): only an amendment has an end; one that ends over a value nobody decided is an
   error, and its owner is warned before it ends. A program switches at the days its amendments start or end, by
   `TRAME_TODAY` or today's UTC day. What the project decides and ships lives in the graph; what the product writes while

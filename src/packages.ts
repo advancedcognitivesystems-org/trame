@@ -157,7 +157,7 @@ export const VersionOrder = fn({
  * repository, at the version it froze.
  */
 export const StandardLibrary = pkg({
-  owner: "trame", packageName: "std", version: "0.56.0", joins: "library", from: "path", at: "std/releases/0.56.0", serves: [SingleSource],
+  owner: "trame", packageName: "std", version: "0.57.0", joins: "library", from: "path", at: "std/releases/0.57.0", serves: [SingleSource],
 })
 
 /**
@@ -269,5 +269,15 @@ export const SignaturesLibrary = pkg({
  */
 export const NpmLibrary = pkg({
   owner: "trame", packageName: "npm", version: "0.5.3", joins: "library", from: "path", at: "libs/npm/releases/0.5.3",
+  serves: [SingleSource],
+})
+
+/**
+ * GitHub
+ * GitHub as a provider (onboarding, 26 December): who holds which role on Trame's repository, read and given through
+ * GitHub's command line, at the version Trame uses, by its path in the repository.
+ */
+export const GitHubLibrary = pkg({
+  owner: "trame", packageName: "github", version: "0.1.0", joins: "library", from: "path", at: "libs/github/releases/0.1.0",
   serves: [SingleSource],
 })

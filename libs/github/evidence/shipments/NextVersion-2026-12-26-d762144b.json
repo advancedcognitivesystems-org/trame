@@ -1,0 +1,40 @@
+{
+  "shipment": "sdlc.NextVersion",
+  "title": "The next version",
+  "target": "version",
+  "at": "2026-12-26",
+  "by": "claude",
+  "artifacts": [
+    {
+      "node": "sdlc.TheLibrary",
+      "path": "src",
+      "fingerprint": "abd0bcfc7b60b0057dec739346e8df4b0416916b9523e4f5425f36417fffb5a2"
+    }
+  ],
+  "foundations": {
+    "problems": 0
+  },
+  "obligations": [
+    {
+      "node": "sdlc.TheLibrary",
+      "kind": "artifact",
+      "status": "held",
+      "owner": "trame",
+      "evidence": [
+        {
+          "node": "sdlc.TheLibrary",
+          "at": "2026-12-26",
+          "source": "built",
+          "value": 1,
+          "fingerprint": "abd0bcfc7b60b0057dec739346e8df4b0416916b9523e4f5425f36417fffb5a2",
+          "code": "567e84f3",
+          "by": "claude",
+          "engine": "891dad7d9b93f568",
+          "signature": "ssh",
+          "seal": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg+0iF9eZOvgoRB51NSWy/wuDUuY\nGmL8+cpw6OJwMvppIAAAAOdHJhbWUtZXZpZGVuY2UAAAAAAAAABnNoYTUxMgAAAFMAAAAL\nc3NoLWVkMjU1MTkAAABA7qs/T4VTo2+2UzDB9sAhqQ/BKyf+hdK5a/VacF2d5VmqwDpLDP\nmPtpx10wYCdPRMQ/OLfsE5XHp0xW1m0BEUCA==\n-----END SSH SIGNATURE-----"
+        }
+      ]
+    }
+  ],
+  "deployed": []
+}

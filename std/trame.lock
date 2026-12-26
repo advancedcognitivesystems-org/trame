@@ -273,6 +273,10 @@
       "consequences": "1bf54c2d",
       "rejected": "d1cecc43"
     },
+    "repository.PlatformInMemory": {
+      "statement": "367fa538",
+      "rejected": "6a09e667"
+    },
     "repository.ReadBackPatience": {
       "statement": "13b4bbdd",
       "rejected": "0a12c3c7"
@@ -310,6 +314,16 @@
       "context": "2fddd3d8",
       "consequences": "3e2c5cdd",
       "rejected": "3ceed182"
+    },
+    "scenarios.MembersPlayedInMemory": {
+      "statement": "9a8c2ba2",
+      "context": "6afe2e6f",
+      "consequences": "2278b9e1",
+      "rejected": "6f04f42b"
+    },
+    "scenarios.MembersScenarioData": {
+      "statement": "ea88ac03",
+      "rejected": "6a09e667"
     },
     "scenarios.MergingSamples": {
       "statement": "d9dfa32d",

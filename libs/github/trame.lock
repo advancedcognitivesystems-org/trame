@@ -1,0 +1,41 @@
+{
+  "published": {
+    "members.GitHubCollaborators": {
+      "statement": "c19fc71a",
+      "constants": "643bf796",
+      "source": "c8de9819",
+      "url": "98292d42"
+    },
+    "members.GitHubRoles": {
+      "statement": "0b5007d9",
+      "constants": "e9cd782d",
+      "source": "ffa2713d",
+      "url": "2f85a759"
+    },
+    "members.MembersByGitHubsCommandLine": {
+      "statement": "160fc369",
+      "context": "2690cfac",
+      "consequences": "2696f472",
+      "rejected": "7230ecd0"
+    },
+    "product.GitHubAProvider": {
+      "statement": "8648ed72"
+    },
+    "sdlc.MergedByPeopleWhenTheyDecided": {
+      "statement": "a4ca42de",
+      "context": "abc042af",
+      "consequences": "7100bb90",
+      "rejected": "b7f95ecd"
+    },
+    "sdlc.PullRequestsOnGitHub": {
+      "statement": "058b43cd",
+      "rejected": "20a27e26"
+    },
+    "taken.TakenFromTheLibraries": {
+      "statement": "6056c3db",
+      "context": "0eccf6bb",
+      "consequences": "5f9816a4",
+      "rejected": "6a09e667"
+    }
+  }
+}

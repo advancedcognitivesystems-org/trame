@@ -1,6 +1,6 @@
 # Snapshot
 
-*The exact state expected on 25 December 2026, without history: the values in force, without the amendments that produced them.*
+*The exact state expected on 26 December 2026, without history: the values in force, without the amendments that produced them.*
 
 ## Trame · Architecture
 
@@ -347,7 +347,7 @@ Function · `TwoWays` · **held**
 
 ### Trame's page, assembled
 
-Architecture decision · `OurPageAssembled` · **held**
+Architecture decision · `OurPageAssembled` · **unknown**
 
 - Decided by: trame
 - Context: The page's program is libs/documents' component, which names no environment: a project assembles it where it chooses the browser's realizations.
@@ -358,7 +358,7 @@ Architecture decision · `OurPageAssembled` · **held**
 
 ### The browser runs the page
 
-Technical choice · `TheBrowserRunsThePage` · **held**
+Technical choice · `TheBrowserRunsThePage` · **unknown**
 
 - Decided by: trame
 - Context: The page's script took what it needed from the browser itself, here and there: the graph could not say what the page asks of the browser, nor try it elsewhere.
@@ -2348,6 +2348,18 @@ Package · `GenericCommands`
 - Its path: libs/commands/releases/0.10.0
 - Serves: A single source of truth
 
+### GitHub
+
+Package · `GitHubLibrary`
+
+- Owner: trame
+- Name: github
+- Version: 0.1.0
+- How it joins the graph: library
+- Where it comes from: path
+- Its path: libs/github/releases/0.1.0
+- Serves: A single source of truth
+
 ### Grammar of HCL
 
 Package · `HclGrammar` · **held**
@@ -2446,10 +2458,10 @@ Package · `StandardLibrary`
 
 - Owner: trame
 - Name: std
-- Version: 0.56.0
+- Version: 0.57.0
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: std/releases/0.56.0
+- Its path: std/releases/0.57.0
 - Serves: A single source of truth
 
 ### tsx
@@ -6627,7 +6639,7 @@ Decision · `HowAGenerationAdvances`
 Decision · `MainBranch`
 
 - Decided by: trame
-- Value: { branch: main, checks: trame, std, ci, data, team, machine, commands, documents, judgment, npm, access, signatures, reservations, upToDate: false, approvals: 0, method: merge, autoMerge: true, deletesMerged: true, pages: true }
+- Value: { branch: main, checks: trame, std, ci, data, team, machine, commands, documents, judgment, npm, github, access, signatures, reservations, upToDate: false, approvals: 0, method: merge, autoMerge: true, deletesMerged: true, pages: true }
 - Rejected: Squashed, a branch would merge as one commit, and the generations it advances are each a commit; An approval required, the person who opens a pull request with their own account cannot approve it; Up to date with main first, each pull request would merge main into itself again, and run its checks again, whenever another one merged; The check of geometry, geometry runs from the registry of a machine, which a runner of GitHub does not have yet; Pages now, the site that gathers Trame's graph and Poselia's preview is still to be decided
 
 ### How a generation is published on npm
@@ -6646,6 +6658,13 @@ Decision · `OurMachines`
 - Value: { systems: linux, darwin, node: 22 }
 - Rejected: Windows too, trame.sh is a POSIX shell script, and the links under .trame are symbolic ones; Node 20, the engine's loader registers its hooks with module.registerHooks, which Node 22 brings
 
+### The people left by hand, in the scenario
+
+Decision · `PeopleScenarioData`
+
+- Decided by: trame
+- Value: { left: { login: ghalaax, right: admin }, stranger: { login: someone-else, right: read } }
+
 ### How a pull request is checked on GitHub
 
 Decision · `PullRequestsOnGitHub`
@@ -6659,7 +6678,7 @@ Decision · `PullRequestsOnGitHub`
 Decision · `RepositoryProjects`
 
 - Decided by: trame
-- Value: { name: trame, dir: ., runners: RunnersWritten, reads: reservations, staged }, { name: std, dir: std, runners: RunnersWritten }, { name: ci, dir: ci, runners: RunnersWritten }, { name: team, dir: libs/team, runners: RunnersWritten }, { name: data, dir: libs/data, runners: RunnersWritten }, { name: machine, dir: libs/machine, runners: RunnersWritten }, { name: judgment, dir: libs/judgment, runners: RunnersWritten }, { name: commands, dir: libs/commands, runners: RunnersWritten }, { name: documents, dir: libs/documents, runners: RunnersWritten }, { name: npm, dir: libs/npm, runners: RunnersWritten }, { name: access, dir: libs/access, runners: RunnersWritten }, { name: signatures, dir: libs/signatures, runners: RunnersWritten }, { name: geometry, dir: libs/geometry }, { name: reservations, dir: examples/reservations, runners: RunnersWritten, scenarios: true }, { name: staged, dir: examples/staged }, { name: poselia, dir: apps/poselia, runners: RunnersWritten }
+- Value: { name: trame, dir: ., runners: RunnersWritten, reads: reservations, staged }, { name: std, dir: std, runners: RunnersWritten }, { name: ci, dir: ci, runners: RunnersWritten }, { name: team, dir: libs/team, runners: RunnersWritten }, { name: data, dir: libs/data, runners: RunnersWritten }, { name: machine, dir: libs/machine, runners: RunnersWritten }, { name: judgment, dir: libs/judgment, runners: RunnersWritten }, { name: commands, dir: libs/commands, runners: RunnersWritten }, { name: documents, dir: libs/documents, runners: RunnersWritten }, { name: npm, dir: libs/npm, runners: RunnersWritten }, { name: github, dir: libs/github, runners: RunnersWritten }, { name: access, dir: libs/access, runners: RunnersWritten }, { name: signatures, dir: libs/signatures, runners: RunnersWritten }, { name: geometry, dir: libs/geometry }, { name: reservations, dir: examples/reservations, runners: RunnersWritten, scenarios: true }, { name: staged, dir: examples/staged }, { name: poselia, dir: apps/poselia, runners: RunnersWritten }
 - Rejected: Found on the disk, by their trame.json, a generation keeps a copy of the example, which is not a project of the repository; In the order they are carried, the order follows from the libraries each one imports; what one reads besides is said
 
 ### The repository left by hand, in the scenario
@@ -6668,6 +6687,14 @@ Decision · `RepositoryScenarioData`
 
 - Decided by: trame
 - Value: { left: { methods: merge, squash, rebase, autoMerge: false, deletesMerged: false, protected: false, checks: trame, upToDate: false } }
+
+### The rights Trame's roles give on GitHub
+
+Decision · `RightsOnGitHub`
+
+- Decided by: trame
+- Value: { maintainers: write }
+- Rejected: A right written on each role, the role would speak of GitHub, one provider among those where a role gives a right; Maintainers administer the repository, an administrator changes who may act and the repository's settings, which stay the organization's owner's
 
 ### When the site is made on GitHub
 
@@ -6735,6 +6762,17 @@ Architecture decision · `OurPageLinksItsHistory` · **held**
 - Rejected: Every date in the page, the page grows with the history, and a host refuses it past 16 MB; Its history on Trame's site, the site would keep a copy of each day the repository keeps already
 - Serves: A specification that runs
 - Applied by: Trame's history, on GitHub, Where Trame is, on the machine
+
+### Who may act, as the roles give it
+
+Architecture decision · `PeopleAsTheRolesGive` · **unknown**
+
+- Decided by: trame
+- Context: Who may act on Trame's repository was set by hand on GitHub, and changes with each contributor who joins; the graph already says who holds each role, and each actor's login there.
+- Consequences: PeopleSet gives on GitHub the rights Trame's roles give (RightsOnGitHub), through std's PlatformMembers: libs/github's MembersOnGitHub on the machine, MembersInMemory in the scenarios. It says who holds a role no role of the graph gives, and takes nothing away.
+- Rejected: Rights given by hand on GitHub, each contributor who joins, or leaves a role, would be one more act nobody records; Rights taken away when no role gives them, decided by ghalaax on 26 December: said, and taken away by an administrator, apart; The organization's npm members in the same shipment, decided by ghalaax on 26 December: GitHub first; npm's add-on of PlatformMembers comes after
+- Serves: A specification that runs
+- Applied by: GitHub's members, on the machine, Members kept in memory, in Trame's scenarios, The roles, as the graph gives them on GitHub
 
 ### The repository brought onto npm by one command
 
@@ -6830,6 +6868,15 @@ Function · `OurSite` · **held**
 - Serves: A specification that runs
 - Depends on: The repository's site, What Trame's site holds, The repository's projects, Project layout, Trame's commands
 
+### The roles, as the graph gives them on GitHub
+
+Function · `PeopleDecided` · **held**
+
+- Owner: trame
+- Parameters: { maintainers: sdlc.Maintainers, rights: sdlc.RightsOnGitHub, places: std/repository.IdentityPlaces }
+- Serves: A specification that runs
+- Depends on: Trame's maintainers, The rights Trame's roles give on GitHub
+
 ### What a project of Trame's repository reads
 
 Function · `ReadAsTheRepositorySays` · **held**
@@ -6862,6 +6909,17 @@ Entry point · `ApplyTheRepositorySettings` · **held**
 - Part of: Trame's SDLC
 - Depends on: Trame's repository, How the repository merges into main, What the programs of Trame's SDLC say
 
+### Give the roles the graph gives
+
+Entry point · `GiveThePeople` · **held**
+
+- Owner: trame
+- Trigger: { type: command, name: apply-people }
+- Parameters: { members: std/repository.PlatformMembers, places: std/repository.IdentityPlaces, name: sdlc.TheRepository, decided: sdlc.PeopleDecided, compared: std/repository.MembersCompared, say: sdlc.SdlcWords, exit: std/system.ExitStatus, counts: std/algebra.Counts }
+- Serves: A specification that runs
+- Part of: Trame's SDLC
+- Depends on: Trame's repository, The roles, as the graph gives them on GitHub, What the programs of Trame's SDLC say
+
 ### Open the graph page
 
 Entry point · `OpenTheGraphPage` · **held**
@@ -6872,6 +6930,17 @@ Entry point · `OpenTheGraphPage` · **held**
 - Serves: A specification that runs
 - Part of: Trame's SDLC
 - Depends on: The graph page, Language, What the graph page is asked, How the graph page is opened, What the programs of Trame's SDLC say
+
+### Read who holds which role
+
+Entry point · `ReadThePeople` · **held**
+
+- Owner: trame
+- Trigger: { type: command, name: read-people }
+- Parameters: { members: std/repository.PlatformMembers, places: std/repository.IdentityPlaces, name: sdlc.TheRepository, decided: sdlc.PeopleDecided, compared: std/repository.MembersCompared, say: sdlc.SdlcWords, exit: std/system.ExitStatus, counts: std/algebra.Counts }
+- Serves: A specification that runs
+- Part of: Trame's SDLC
+- Depends on: Trame's repository, The roles, as the graph gives them on GitHub, What the programs of Trame's SDLC say
 
 ### Read the repository's settings
 
@@ -6978,6 +7047,20 @@ Technical choice · `OurWayOfMerging` · **held**
 - Decided by: trame
 - In: Local, A session of Claude Code
 
+### Members kept in memory, in Trame's scenarios
+
+Technical choice · `PeopleInMemory` · **held**
+
+- Decided by: trame
+- In: Test
+
+### GitHub's members, on the machine
+
+Technical choice · `PeopleOnTheMachine` · **unknown**
+
+- Decided by: trame
+- In: Local
+
 ### What a project reads, as the repository says
 
 Technical choice · `ReadsOfTheRepository` · **held**
@@ -7040,6 +7123,16 @@ Scenario · `AdvancedInOneCommand` · **held**
 - Verifies: Advance
 - In: Test
 - Depends on: Advance, Process log, Trame's commands, How a generation advances, Who advances, and what changes, Names of a program, Messages of the scenarios
+
+### The roles are given as the graph gives them
+
+Scenario · `GivingThePeople` · **held**
+
+- Owner: trame
+- Parameters: { read: sdlc.ReadThePeople, give: sdlc.GiveThePeople, kept: std/repository.MembersKept, decided: sdlc.PeopleDecided, name: sdlc.TheRepository, data: sdlc.PeopleScenarioData, say: sdlc.SdlcWords, exit: std/system.ExitStatus, counts: std/algebra.Counts, messages: messages.ScenarioMessages }
+- Verifies: Read who holds which role, Give the roles the graph gives, The roles, as the graph gives them on GitHub
+- In: Test
+- Depends on: Read who holds which role, Give the roles the graph gives, The roles, as the graph gives them on GitHub, Trame's repository, The people left by hand, in the scenario, What the programs of Trame's SDLC say, Messages of the scenarios
 
 ### The graph page is opened as a person would
 
@@ -7179,7 +7272,7 @@ Check · `CoverageMeasured` · **held**
 
 ### The graph page opens
 
-Check · `GraphPageOpens` · **held**
+Check · `GraphPageOpens` · **unknown**
 
 - Owner: trame
 - Checks: The graph page
@@ -7201,6 +7294,14 @@ Check · `MachineAsked` · **unknown**
 - Run by the engine's command: doctor
 - Signed by: Trame's maintainers
 - Verifies: What the machine runs, for Trame
+
+### Who holds which role, read from GitHub
+
+Check · `PeopleRead` · **unknown**
+
+- Owner: trame
+- Run by: Read who holds which role
+- Signed by: Trame's maintainers
 
 ### trame plan runs in the engine
 
@@ -7248,6 +7349,17 @@ Shipment · `OnNpm` · **unknown**
 - Target: npm
 - Ships: The engine
 - Programs assembled for: Local
+
+### Who holds which role, as the graph gives it
+
+Shipment · `PeopleSet` · **unknown**
+
+- Owner: trame
+- Target: github
+- Requires: Who holds which role, read from GitHub
+- Deployed by: Give the roles the graph gives
+- Programs assembled for: Local
+- Follows the policy: How the repository is set
 
 ### The repository as decided
 
