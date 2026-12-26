@@ -10,7 +10,7 @@ import { Anchor, BacktickString, BlankLine, BlockQuote, Blocks, CodeBlock, CodeS
 import { ClassDefinition, Flowchart, Gantt, GanttName, GanttSection, GanttTask, MermaidLabel, MermaidLink, MermaidNode, Milestone, NodeStyle, StyleProperties, Subgraph } from "#documents/mermaid"
 import { FileRendering, TerminalRendering } from "#documents/rendering"
 import { CodeLines, Columns, ItemLine, PaddedCell, PathStep, TerminalLines, TreeBranch } from "#documents/text"
-import { OurPropagation, OurPullRequests, OurSite } from "../../src/sdlc.ts"
+import { OurOnboarding, OurPropagation, OurPullRequests, OurSite, SdlcWords } from "../../src/sdlc.ts"
 import { CommandWords, LibraryCommands } from "#std/commands"
 import { MergedUnlessDecided } from "#std/repository"
 import { LineWords } from "#std/tooling"
@@ -38,6 +38,7 @@ import body_gitCliBranches from "#std/code/tooling/git-cli-branches"
 import body_autoMergeByGitHubCli from "#std/code/tooling/auto-merge-by-github-cli"
 import body_gitHubCliPullRequests from "#std/code/tooling/github-cli-pull-requests"
 import body_mergePullRequest from "#std/code/commands/merge-pull-request"
+import body_onboard from "#std/code/commands/onboard"
 import body_openPullRequest from "#std/code/commands/open-pull-request"
 import body_propagate from "#std/code/commands/propagate"
 
@@ -281,10 +282,16 @@ const autoMergeByGitHubCli = await body_autoMergeByGitHubCli({ auto: gitHubAutoM
 const gitHubCliPullRequests = await body_gitHubCliPullRequests({ repos: gitHubRepositoryApi, api: gitHubPullRequestsApi, cli: nodeCli, events: nodeEvents, exit: exitStatus, texts, values: valueTypes, merging: frozen.limited(autoMergeByGitHubCli, ["ask"]) })
 // "Merge a pull request" · entry point
 const mergePullRequest = await body_mergePullRequest({ settings: frozen.limited(ourPullRequests, ["lock","method","projects","repository"]), branches: frozen.limited(gitCliBranches, ["current","update"]), pulls: frozen.limited(gitHubCliPullRequests, ["checks","files","find","merge","read"]), say: commandWords, exit: exitStatus, counts, posix, texts, values: valueTypes })
-// "Merged once it holds, unless people decided" · function, for "How a pull request is merged"
-const mergedUnlessDecided = await frozen.body(MergedUnlessDecided)({ counts })
-// "Open a pull request" · entry point
-const openPullRequest = await body_openPullRequest({ settings: frozen.limited(ourPullRequests, ["base","lock","method","projects","repository"]), branches: frozen.limited(gitCliBranches, ["changed","current","push"]), pulls: frozen.limited(gitHubCliPullRequests, ["find","mergeOnceItHolds","open"]), merging: frozen.limited(mergedUnlessDecided, ["byAPerson"]), say: commandWords, exit: exitStatus, counts, posix, texts })
+// "How Trame onboards its people" · decision
+const ourOnboardingSteps = [{"role":"maintainers","line":["doctor"]},{"role":"administrators","line":["ship","RepositorySet"],"by":true},{"role":"administrators","line":["ship","PeopleSet"],"by":true},{"role":"administrators","line":["npm-trust-all"]},{"role":"administrators","line":["npm-publish-all","--first"]}]
+// "Trame's maintainers" · role
+const maintainers = {"people":[{"handle":"ghalaax","identities":{"github":"ghalaax"}},{"handle":"claude","identities":{"github":"advancedcognitivesystems-ai"}}]}
+// "Trame's administrators" · role
+const administrators = {"people":[{"handle":"ghalaax","identities":{"github":"ghalaax"}}]}
+// "What the programs of Trame's SDLC say" · message catalog
+const sdlcWords = await frozen.body(SdlcWords)({})
+// "Trame's onboarding" · function, for "How a project onboards its people"
+const ourOnboarding = await frozen.body(OurOnboarding)({ steps: ourOnboardingSteps, maintainers, administrators, say: sdlcWords })
 // "How a project starts" · decision
 const projectStart = {"module":"product","goal":"Purpose","goalKind":"kinds/goal","owner":"owner","actor":"Owner","actorKind":"kinds/actor","kernel":"kernel","actorSorts":"ActorSort","references":"packages","packageKind":"kinds/package","packageFacade":"pkg","language":"Language","library":"Library","guides":["AGENTS.md",".claude/skills/trame/SKILL.md"],"pointer":"CLAUDE.md","pointerText":"@AGENTS.md"}
 // "TypeScript" · language
@@ -295,12 +302,19 @@ const trameEnvironment = {"today":"TRAME_TODAY","launcher":"TRAME_LAUNCHER"}
 const testDay = "2026-10-30"
 // "How a version is carried across Trame's repository" · function, for "How a version is carried"
 const ourPropagation = await frozen.body(OurPropagation)({ layout, start: projectStart, typescript: typeScript, posix, texts, line: trameCommands, variables: trameEnvironment, day: testDay, projects: repositoryProjects })
+// "Onboard" · entry point
+const onboard = await body_onboard({ settings: frozen.limited(ourOnboarding, ["steps"]), propagation: frozen.limited(ourPropagation, ["engine"]), programs: frozen.limited(nodeProgramRuns, ["run"]), say: commandWords, exit: exitStatus, posix, texts, values: valueTypes })
+// "Merged once it holds, unless people decided" · function, for "How a pull request is merged"
+const mergedUnlessDecided = await frozen.body(MergedUnlessDecided)({ counts })
+// "Open a pull request" · entry point
+const openPullRequest = await body_openPullRequest({ settings: frozen.limited(ourPullRequests, ["base","lock","method","projects","repository"]), branches: frozen.limited(gitCliBranches, ["changed","current","push"]), pulls: frozen.limited(gitHubCliPullRequests, ["find","mergeOnceItHolds","open"]), merging: frozen.limited(mergedUnlessDecided, ["byAPerson"]), say: commandWords, exit: exitStatus, counts, posix, texts })
 // "Propagate" · entry point
 const propagate = await body_propagate({ settings: frozen.limited(ourPropagation, ["configuration","engine","projects","references"]), files: frozen.limited(machineFiles, ["exists","read"]), programs: frozen.limited(nodeProgramRuns, ["run"]), say: commandWords, exit: exitStatus, sequences, posix, texts })
 
 const started = (await frozen.start(LibraryCommands, { exposure: commandsInTheEngine }, [
   { title: "Make the repository's site", fields: {"trigger":{"type":"command","name":"make-site","help":"The repository's site: each project's graph, each app as its project ships it to the site","options":[{"name":"by","meaning":"Who makes it: the person each app's shipment is attributed to","takes":"a handle"},{"name":"for","meaning":"For whom, when an agent makes it under a delegation","takes":"a handle"}]}}, value: makeSite },
   { title: "Merge a pull request", fields: {"trigger":{"type":"command","name":"merge"}}, value: mergePullRequest },
+  { title: "Onboard", fields: {"trigger":{"type":"command","name":"onboard","help":"Every step of the project's onboarding the person's roles take, idempotent; then what is left to others","options":[{"name":"by","meaning":"Who onboards: the person whose roles say which steps are theirs","takes":"a handle"}]}}, value: onboard },
   { title: "Open a pull request", fields: {"trigger":{"type":"command","name":"pull-request"}}, value: openPullRequest },
   { title: "Propagate", fields: {"trigger":{"type":"command","name":"propagate"}}, value: propagate },
 ])) as { address?: string; code?: number } | undefined

@@ -16,7 +16,7 @@ export const Language = pkg({ owner: "trame", packageName: "trame", version: "17
  * The library whose ports the strategies answer: its extension point PlatformMembers, and what it says of GitHub's
  * command line and API.
  */
-export const StandardLibrary = pkg({ owner: "trame", packageName: "std", version: "0.57.0", joins: "library", at: "../../std/releases/0.57.0", serves: [GitHubAProvider] })
+export const StandardLibrary = pkg({ owner: "trame", packageName: "std", version: "0.58.0", joins: "library", at: "../../std/releases/0.58.0", serves: [GitHubAProvider] })
 
 /**
  * The library of continuous integration

@@ -98,9 +98,9 @@ Package · `StandardLibrary`
 
 - Owner: trame
 - Name: std
-- Version: 0.57.0
+- Version: 0.58.0
 - How it joins the graph: library
-- Its path: ../../std/releases/0.57.0
+- Its path: ../../std/releases/0.58.0
 - Serves: GitHub, a provider
 
 ## GitHub · Product
@@ -155,7 +155,7 @@ Technical choice · `OurWayOfMerging` · **held**
 
 ### The pull requests' workflow
 
-Artefact · `PullRequestWorkflow` · **unknown**
+Artefact · `PullRequestWorkflow` · **held**
 
 - Owner: trame
 - Path: ../../.github/workflows/github-pull-request.yml
@@ -183,7 +183,7 @@ Shipment · `NextVersion` · **held**
 
 ### The files that run it elsewhere
 
-Shipment · `RunnersWritten` · **unknown**
+Shipment · `RunnersWritten` · **held**
 
 - Owner: trame
 - Target: repository

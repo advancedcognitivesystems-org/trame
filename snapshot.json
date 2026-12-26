@@ -5739,10 +5739,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "std",
-        "version": "0.57.0",
+        "version": "0.58.0",
         "joins": "library",
         "from": "path",
-        "at": "std/releases/0.57.0"
+        "at": "std/releases/0.58.0"
       }
     },
     {
@@ -11165,6 +11165,17 @@
       }
     },
     {
+      "id": "sdlc.Administrators",
+      "kind": "role",
+      "title": "Trame's administrators",
+      "fields": {
+        "owner": "trame",
+        "people": [
+          "ghalaax"
+        ]
+      }
+    },
+    {
       "id": "sdlc.AdvanceAGeneration",
       "kind": "entry",
       "title": "Advance",
@@ -11911,6 +11922,72 @@
           "machines": "sdlc.OurMachines"
         },
         "body": "(function)"
+      }
+    },
+    {
+      "id": "sdlc.OurOnboarding",
+      "kind": "function",
+      "title": "Trame's onboarding",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "steps": "sdlc.OurOnboardingSteps",
+          "maintainers": "sdlc.Maintainers",
+          "administrators": "sdlc.Administrators",
+          "say": "sdlc.SdlcWords"
+        },
+        "body": "(function)"
+      }
+    },
+    {
+      "id": "sdlc.OurOnboardingSteps",
+      "kind": "decision",
+      "title": "How Trame onboards its people",
+      "fields": {
+        "owner": "trame",
+        "value": [
+          {
+            "role": "maintainers",
+            "line": [
+              "doctor"
+            ]
+          },
+          {
+            "role": "administrators",
+            "line": [
+              "ship",
+              "RepositorySet"
+            ],
+            "by": true
+          },
+          {
+            "role": "administrators",
+            "line": [
+              "ship",
+              "PeopleSet"
+            ],
+            "by": true
+          },
+          {
+            "role": "administrators",
+            "line": [
+              "npm-trust-all"
+            ]
+          },
+          {
+            "role": "administrators",
+            "line": [
+              "npm-publish-all",
+              "--first"
+            ]
+          }
+        ],
+        "rejected": {
+          "Every step for whoever runs it": "a step one person takes for another would act in that person's name",
+          "A command for each person": "decided by ghalaax on 26 December: one command, which each person runs, taking their roles' steps",
+          "The steps typed by hand, from the guide": "each newcomer would miss one, and nothing would say which, nor whose it is"
+        }
       }
     },
     {
@@ -12672,6 +12749,24 @@
         "value": {
           "name": "advancedcognitivesystems-org/trame"
         }
+      }
+    },
+    {
+      "id": "sdlc.TrameOnboarding",
+      "kind": "scenario",
+      "title": "Trame's onboarding, as its roles give it",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "onboarding": "std/commands.OnboardingSettings",
+          "steps": "sdlc.OurOnboardingSteps",
+          "maintainers": "sdlc.Maintainers",
+          "administrators": "sdlc.Administrators",
+          "say": "sdlc.SdlcWords",
+          "messages": "messages.ScenarioMessages"
+        },
+        "body": "(function)"
       }
     },
     {
@@ -25357,6 +25452,11 @@
     },
     {
       "from": "sdlc.CommandsOfStd",
+      "to": "sdlc.OurOnboarding",
+      "kind": "chooses"
+    },
+    {
+      "from": "sdlc.CommandsOfStd",
       "to": "architecture.Local",
       "kind": "environments"
     },
@@ -25936,6 +26036,31 @@
       "kind": "deps"
     },
     {
+      "from": "sdlc.OurOnboarding",
+      "to": "product.ExecutableSpecification",
+      "kind": "serves"
+    },
+    {
+      "from": "sdlc.OurOnboarding",
+      "to": "sdlc.OurOnboardingSteps",
+      "kind": "deps"
+    },
+    {
+      "from": "sdlc.OurOnboarding",
+      "to": "sdlc.Maintainers",
+      "kind": "deps"
+    },
+    {
+      "from": "sdlc.OurOnboarding",
+      "to": "sdlc.Administrators",
+      "kind": "deps"
+    },
+    {
+      "from": "sdlc.OurOnboarding",
+      "to": "sdlc.SdlcWords",
+      "kind": "deps"
+    },
+    {
       "from": "sdlc.OurPageLinksItsHistory",
       "to": "product.ExecutableSpecification",
       "kind": "serves"
@@ -26063,6 +26188,11 @@
     {
       "from": "sdlc.OurSettingsInTheScenarios",
       "to": "sdlc.OurPlaceOnGitHub",
+      "kind": "chooses"
+    },
+    {
+      "from": "sdlc.OurSettingsInTheScenarios",
+      "to": "sdlc.OurOnboarding",
       "kind": "chooses"
     },
     {
@@ -26524,6 +26654,41 @@
       "from": "sdlc.TheEngineOnNpm",
       "to": "sdlc.NpmSettings",
       "kind": "appliedBy"
+    },
+    {
+      "from": "sdlc.TrameOnboarding",
+      "to": "sdlc.OurOnboarding",
+      "kind": "verifies"
+    },
+    {
+      "from": "sdlc.TrameOnboarding",
+      "to": "architecture.Test",
+      "kind": "env"
+    },
+    {
+      "from": "sdlc.TrameOnboarding",
+      "to": "sdlc.OurOnboardingSteps",
+      "kind": "deps"
+    },
+    {
+      "from": "sdlc.TrameOnboarding",
+      "to": "sdlc.Maintainers",
+      "kind": "deps"
+    },
+    {
+      "from": "sdlc.TrameOnboarding",
+      "to": "sdlc.Administrators",
+      "kind": "deps"
+    },
+    {
+      "from": "sdlc.TrameOnboarding",
+      "to": "sdlc.SdlcWords",
+      "kind": "deps"
+    },
+    {
+      "from": "sdlc.TrameOnboarding",
+      "to": "messages.ScenarioMessages",
+      "kind": "deps"
     },
     {
       "from": "sdlc.TrameSdlc",

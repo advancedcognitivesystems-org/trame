@@ -61,6 +61,7 @@ the repository, `npx trame` runs the same launcher, installed from npm):
 ./trame.sh bring-back <run>            # std's command Poselia takes (std 0.39.0): the evidence a run on GitHub kept, attested, added to the project's
 ./trame.sh make-site --by <name>       # std's command Trame takes (std 0.40.0): the repository's site in site/, each graph exported, each app shipped to it
 ./trame.sh propagate --by <name> --env Local|Session   # std's command Trame takes (g117): each project of the repository upgraded, its workflow written again, built
+./trame.sh onboard --by <handle> --env Local   # std's command Trame takes (std 0.58.0): each step of Trame's onboarding the person's roles take, idempotent; then what is left to others
 ./trame.sh examples [--accept]         # the examples of the syntax elements not met; written again in their declarations with --accept (g118)
 ./trame.sh dev [--port <port>]         # the page, recompiled at each change (libs/commands' since g140)
 ./trame.sh export [page.html] [--fragment]   # the page, standalone: the day of the line, linked to where its earlier days are read (libs/commands' 0.9.0)
@@ -265,7 +266,11 @@ on the repository is the graph's too (onboarding, 26 December): `PeopleSet` give
 (`RightsOnGitHub`: maintainers write; administering stays the organization's owner's), through std 0.57.0's extension
 point `PlatformMembers`, which libs/github's `MembersOnGitHub` answers on the machine; its check `PeopleRead` reads them
 first, and it takes nothing away: who holds a role no role gives is named, and the shipment fails, for an administrator
-to take it away or a role to give it. An administrator ships it: `./trame.sh ship PeopleSet --by <name>`. An administrator of the repository ships it, with their own
+to take it away or a role to give it. An administrator ships it: `./trame.sh ship PeopleSet --by <name>`. Each person
+onboards with one command, run as often as wanted: `./trame.sh onboard --by <handle> --env Local` (std 0.58.0's
+`Onboard`, with Trame's `OurOnboardingSteps`) takes, in order, each step a role of theirs takes (`trame doctor` for the
+maintainers; `RepositorySet`, `PeopleSet`, `npm-trust-all` and `npm-publish-all --first` for the `Administrators`),
+stops at the first that fails, then says each step left to others, with the line they type; never another's step. An administrator of the repository ships it, with their own
 token: `./trame.sh ship RepositorySet --by <name>`; `--dry-run` only reads it and says what differs. The repository
 lives in the organization advancedcognitivesystems-org since 19 December (`TheRepositoryMoved`): a personal account's
 repository has no administrator but its owner, and its history was written again there without the exported pages

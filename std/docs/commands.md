@@ -10,7 +10,7 @@
 
 ### A library offers commands, a project chooses them
 
-`CommandsOfALibrary` · `src/commands.ts:293` · status: **held** · published
+`CommandsOfALibrary` · `src/commands.ts:342` · status: **held** · published
 
 The commands any project of a repository needs (open a pull request, carry a version across) are written once, in the library; a project runs one when a technical choice of its own chooses it, with its decisions as settings.
 
@@ -37,13 +37,13 @@ Consequences: The library's component LibraryCommands holds the commands; a proj
 
 The component whose entry points are the commands the library offers: a program's command line, whose first argument names the command. It names no environment: a project assembles it where its choice holds.
 
-5 entry points: [Bring a run back](#BringBack), [Make the repository's site](#MakeSite), [Merge a pull request](#MergePullRequest), [Open a pull request](#OpenPullRequest), [Propagate](#Propagate)
+6 entry points: [Bring a run back](#BringBack), [Make the repository's site](#MakeSite), [Merge a pull request](#MergePullRequest), [Onboard](#Onboard), [Open a pull request](#OpenPullRequest), [Propagate](#Propagate)
 
 - Owner: trame
 - Language: typescript
 - Startup: `exposure` ← [Commands of a program](tooling.md#ProgramCommands)
 - Effects: asynchronous, terminal
-- Exposes: [Bring a run back](#BringBack), [Make the repository's site](#MakeSite), [Merge a pull request](#MergePullRequest), [Open a pull request](#OpenPullRequest), [Propagate](#Propagate)
+- Exposes: [Bring a run back](#BringBack), [Make the repository's site](#MakeSite), [Merge a pull request](#MergePullRequest), [Onboard](#Onboard), [Open a pull request](#OpenPullRequest), [Propagate](#Propagate)
 - Applies: [A library offers commands, a project chooses them](#CommandsOfALibrary)
 
 ## Ports
@@ -80,6 +80,37 @@ Decides 2 branches of the code:
 - Used by: [Bring a run back](#BringBack)
 - Implemented by: [Where the scenarios' runs are brought back from](scenarios.md#ScenarioBringingBack)
 
+<a id="OnboardingSettings"></a>
+
+### How a project onboards its people
+
+`OnboardingSettings` · `src/commands.ts:289`
+
+The steps a person takes to work on the project, each the act of a role's people, in the order the project decides (std 0.58.0): what onboard runs for whoever runs it, and says of the others.
+
+| Environment | Answered by | Chosen by |
+|---|---|---|
+| [Served](../.trame/commands/docs/scenarios.md#Served) | none | — |
+| [Test](../.trame/commands/docs/scenarios.md#Test) | none | — |
+| [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
+| [Strict](../.trame/judgment/docs/scenarios.md#Strict) | none | — |
+| [Test](../.trame/judgment/docs/scenarios.md#Test) | none | — |
+| [Test](../.trame/npm/docs/scenarios.md#Test) | none | — |
+| [Merged by a person](scenarios.md#MergingByAPerson) | none | — |
+| [Test](scenarios.md#Test) | [The onboarding of the scenarios](scenarios.md#ScenarioOnboarding) | [The scenarios' settings](scenarios.md#ScenarioSettings) |
+| [Merged when it holds](scenarios.md#WhenItHolds) | none | — |
+| [Without formats](scenarios.md#WithoutFormats) | none | — |
+| [Browser](taken.md#Browser) | none | — |
+| [Local](taken.md#Local) | none | — |
+
+Decides 1 branch of the code:
+
+- [Onboard](#Onboard), `src/code/commands/onboard.ts:22`, Rule, `(await programs.run({ program: launcher, args: line, dir: posix.currentDirectory, said })) !== exit.success`
+
+- Owner: trame
+- Used by: [Onboard](#Onboard)
+- Implemented by: [The onboarding of the scenarios](scenarios.md#ScenarioOnboarding)
+
 <a id="PropagationSettings"></a>
 
 ### How a version is carried
@@ -103,8 +134,9 @@ The settings of the command propagate: the project at the repository's root answ
 | [Browser](taken.md#Browser) | none | — |
 | [Local](taken.md#Local) | none | — |
 
-Decides 6 branches of the code:
+Decides 7 branches of the code:
 
+- [Onboard](#Onboard), `src/code/commands/onboard.ts:22`, Rule, `(await programs.run({ program: launcher, args: line, dir: posix.currentDirectory, said })) !== exit.success`
 - [Propagate](#Propagate), `src/code/commands/propagate.ts:14`, Rule, `at === undefined`
 - [Propagate](#Propagate), `src/code/commands/propagate.ts:15`, Rule, `!person`
 - [Propagate](#Propagate), `src/code/commands/propagate.ts:45`, Rule, `files.exists(path)`
@@ -113,7 +145,7 @@ Decides 6 branches of the code:
 - [Propagate](#Propagate), `src/code/commands/propagate.ts:57`, Rule, `(await run(p, building, [engine.build], p.day ? { [engine.today]: p.day } : undefined)) !== exit.success`
 
 - Owner: trame
-- Used by: [Propagate](#Propagate), [The repository's projects on npm](../.trame/npm/docs/publication.md#ProjectsOnNpm)
+- Used by: [Onboard](#Onboard), [Propagate](#Propagate), [The repository's projects on npm](../.trame/npm/docs/publication.md#ProjectsOnNpm)
 - Implemented by: [The scenarios' repository](../.trame/npm/docs/scenarios.md#RepositoryOfTheScenarios), [How the scenarios' versions are carried](scenarios.md#ScenarioPropagation)
 
 <a id="PullRequestSettings"></a>
@@ -165,7 +197,7 @@ Decides 15 branches of the code:
 
 ### How a site is made
 
-`SiteSettings` · `src/commands.ts:260`
+`SiteSettings` · `src/commands.ts:265`
 
 The settings of the command make-site: a project answers it with its own decisions.
 
@@ -201,7 +233,7 @@ Decides 4 branches of the code:
 
 ### Bring a run back
 
-`BringBack` · `src/commands.ts:227` · status: **held**
+`BringBack` · `src/commands.ts:232` · status: **held**
 
 trame bring-back <run>: the evidence a run of the project's workflows kept on GitHub (D2), artefact by artefact. It is each artefact whose files GitHub all attests for the repository goes to the engine (std 0.41.0: one that is not is left, and said; nothing attested, nothing is brought back), which adds the records the project does not hold, sealed as they were, and the dossiers not there yet. A pull request then brings them into main, as any change.
 
@@ -230,7 +262,7 @@ Triggered by `command bring-back`
 
 ### Make the repository's site
 
-`MakeSite` · `src/commands.ts:270` · status: **held**
+`MakeSite` · `src/commands.ts:319` · status: **held**
 
 trame make-site --by <name> [--for <name>]: the site of a repository of Trame projects, made in its directory: the page of each project's graph (trame export), then each app, delivered again from its code as it is and given to the site by its project's shipment for the same person, which proves it is the file the shipment it follows made public; its file copied there. It stops at the first step that fails. A shipment that publishes the site runs it to produce it (since g150, trame ship gives it who ships).
 
@@ -260,7 +292,7 @@ Triggered by `command make-site`
 
 ### Merge a pull request
 
-`MergePullRequest` · `src/commands.ts:194` · status: **held**
+`MergePullRequest` · `src/commands.ts:199` · status: **held**
 
 trame merge [number]: the pull request of the branch checked out, or the one named by its number. Refused while no check ran on its last commit, or one failed or still runs; says whose decisions it changes (a project's lock); merges it now by the method decided; then, when its branch was the one checked out, checks the base out as the repository has it.
 
@@ -283,11 +315,40 @@ Triggered by `command merge`
 - Verified by: [A pull request merged once it holds](scenarios.md#MergedOnceItHolds)
 - Used by: [A pull request merged once it holds](scenarios.md#MergedOnceItHolds)
 
+<a id="Onboard"></a>
+
+### Onboard
+
+`Onboard` · `src/commands.ts:299` · status: **held**
+
+trame onboard --by <handle>: each step of the project's onboarding a role of the person takes, in the order the project decides, at the repository's root; each is idempotent (a shipment reads, applies what differs only and reads back; a command does what is left), so that it runs again as often as wanted. It stops at the first step that fails; then it says each step left to others, whose and the line they type. What a person does for another is never one of their steps (std 0.58.0).
+
+Triggered by `command onboard`
+
+| Option | Meaning |
+|---|---|
+| `by` | Who onboards: the person whose roles say which steps are theirs; followed by a handle |
+
+4 branches:
+
+- Rule: 1
+- Data: 3
+
+- Owner: trame
+- Parameters: `settings` ← [How a project onboards its people](#OnboardingSettings) · `propagation` ← [How a version is carried](#PropagationSettings) · `programs` ← [Programs run](tooling.md#ProgramRuns) · `say` ← [What the library's commands say](#CommandWords) · `exit` ← [Exit status](system.md#ExitStatus) · `posix` ← [POSIX signals and errors](system.md#Posix) · `texts` ← [Texts](algebra.md#Texts) · `values` ← [Types of values](algebra.md#ValueTypes)
+- Body: `./code/commands/onboard.ts` (typescript)
+- Effects: asynchronous, process, read, terminal, write
+- Serves: [Commands chosen, not written again](product.md#ChosenCommands)
+- Part of: [The library's commands](#LibraryCommands)
+- For: [The operators](access.md#TheOperators)
+- Verified by: [Onboarded by role](scenarios.md#OnboardedByRole)
+- Used by: [Onboarded by role](scenarios.md#OnboardedByRole)
+
 <a id="OpenPullRequest"></a>
 
 ### Open a pull request
 
-`OpenPullRequest` · `src/commands.ts:175` · status: **held**
+`OpenPullRequest` · `src/commands.ts:180` · status: **held**
 
 trame pull-request "Title" ["What it changes"]: pushes the branch checked out, opens its pull request into the base (or finds the one open), saying which projects it changes and whether it changes what people decided (a project's lock); then asks GitHub to merge it once it holds, unless it changes what people decided and the project's way says a person merges it then. Refused on the base itself.
 
@@ -314,7 +375,7 @@ Triggered by `command pull-request`
 
 ### Propagate
 
-`Propagate` · `src/commands.ts:210` · status: **held**
+`Propagate` · `src/commands.ts:215` · status: **held**
 
 trame propagate --by <name>: carries the versions published across the projects of the repository, each after the libraries it imports and the projects it reads (two that import each other: the one decided first): its packages at their newest versions, its files that run elsewhere written again when a reference moved, its documents built again (at its day, when it has one). It stops at the first step that fails, saying where.
 
@@ -388,6 +449,11 @@ Triggered by `command propagate`
     building: (name: string, day?: string) => (day ? `${name}: built at ${day}` : `${name}: built`),
     propagationStopped: (name: string, step: string) => `Propagation stopped in ${name}, when ${step}`,
     propagated: (names: readonly string[]) => `Propagated: ${names.join(", ")}`,
+    onboardUsage: () => "Say who onboards, by their handle: trame onboard --by <handle>",
+    onboarding: (role: string, line: string) => `${role}: ${line}`,
+    onboardingStopped: (step: string) => `Onboarding stopped at ${step}: the steps after it wait for it`,
+    onboarded: (handle: string) => `Every step ${handle}'s roles take is done`,
+    leftTo: (handle: string, role: string, line: string) => `  left to ${handle} (${role}): ${line}`,
     siteUsage: (by: string) => `Say who makes the site: trame make-site ${by} <name>`,
     exportingGraph: (dir: string, page: string) => `${dir}: its graph's page, into ${page}`,
     deliveringApp: (dir: string) => `${dir}: the app delivered again from its code`,
@@ -410,4 +476,4 @@ Triggered by `command propagate`
 
 - Owner: trame
 - Written in: [The language the library's commands and tools speak in.](tooling.md#CommandLanguage)
-- Used by: [Bring a run back](#BringBack), [Make the repository's site](#MakeSite), [Merge a pull request](#MergePullRequest), [Open a pull request](#OpenPullRequest), [Propagate](#Propagate), [A pull request merged once it holds](scenarios.md#MergedOnceItHolds), [A version carried across the projects](scenarios.md#PropagatedInOrder), [A pull request opened](scenarios.md#PullRequestOpened), [A run brought back only when GitHub attests it](scenarios.md#RunsBroughtBackWhenAttested), [A site made from its projects](scenarios.md#SiteMadeFromItsProjects)
+- Used by: [Bring a run back](#BringBack), [Make the repository's site](#MakeSite), [Merge a pull request](#MergePullRequest), [Onboard](#Onboard), [Open a pull request](#OpenPullRequest), [Propagate](#Propagate), [A pull request merged once it holds](scenarios.md#MergedOnceItHolds), [Onboarded by role](scenarios.md#OnboardedByRole), [A version carried across the projects](scenarios.md#PropagatedInOrder), [A pull request opened](scenarios.md#PullRequestOpened), [A run brought back only when GitHub attests it](scenarios.md#RunsBroughtBackWhenAttested), [A site made from its projects](scenarios.md#SiteMadeFromItsProjects)

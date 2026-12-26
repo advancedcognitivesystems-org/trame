@@ -184,9 +184,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "std",
-        "version": "0.57.0",
+        "version": "0.58.0",
         "joins": "library",
-        "at": "../../std/releases/0.57.0"
+        "at": "../../std/releases/0.58.0"
       },
       "diagnostics": []
     },
@@ -314,7 +314,7 @@
       "kind": "artifact",
       "title": "The pull requests' workflow",
       "source": "src/sdlc.ts:105",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "path": "../../.github/workflows/github-pull-request.yml",
@@ -324,16 +324,14 @@
         "path": "../../.github/workflows/github-pull-request.yml",
         "code": "798100c9"
       },
-      "diagnostics": [
-        "warning: Not built yet: trame ship builds it"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.RunnersWritten",
       "kind": "shipment",
       "title": "The files that run it elsewhere",
       "source": "src/sdlc.ts:119",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "target": "repository"
@@ -346,9 +344,7 @@
           "sdlc.PullRequestWorkflow"
         ]
       },
-      "diagnostics": [
-        "warning: To ship: The pull requests' workflow is unknown"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.StatementsPublished",

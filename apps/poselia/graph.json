@@ -4672,10 +4672,10 @@
       "fields": {
         "owner": "ghalaax",
         "packageName": "std",
-        "version": "0.57.0",
+        "version": "0.58.0",
         "joins": "library",
         "from": "path",
-        "at": "../../std/releases/0.57.0"
+        "at": "../../std/releases/0.58.0"
       },
       "diagnostics": []
     },
@@ -8495,7 +8495,7 @@
       },
       "result": {
         "path": "src",
-        "code": "6a31d4c5"
+        "code": "bc433ab1"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"

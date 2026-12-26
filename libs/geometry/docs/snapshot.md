@@ -77,10 +77,10 @@ Package · `StandardLibrary`
 
 - Owner: trame
 - Name: std
-- Version: 0.57.0
+- Version: 0.58.0
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: ../../std/releases/0.57.0
+- Its path: ../../std/releases/0.58.0
 - Serves: Geometry written once
 
 ## Geometry · Product

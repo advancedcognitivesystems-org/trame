@@ -4,7 +4,7 @@
 
 | Owner | To decide or settle | Errors | To watch | Owns |
 |---|---|---|---|---|
-| trame | 0 | 0 | 2 | 408 |
+| trame | 0 | 0 | 2 | 414 |
 
 <a id="trame"></a>
 
@@ -12,7 +12,7 @@
 
 | Severity | Code | What | Where | Owner | Consequence |
 |---|---|---|---|---|---|
-| warning | `coverage-awaited` | 21 nodes of code a scenario or a rule's cases check, with branches they must run each way, and no measure of what they run that speaks of the code as it is: trame coverage measures it | evidence | trame |  |
+| warning | `coverage-awaited` | 22 nodes of code a scenario or a rule's cases check, with branches they must run each way, and no measure of what they run that speaks of the code as it is: trame coverage measures it | evidence | trame |  |
 | warning | `port-unrealized` | No realization, in any environment | [Where a package comes from](tooling.md#PackageSources) | trame |  |
 
 ### Owns
@@ -43,6 +43,8 @@
 | [The library's commands](commands.md#LibraryCommands) | Component |  |
 | [Make the repository's site](commands.md#MakeSite) | Entry point | **held** |
 | [Merge a pull request](commands.md#MergePullRequest) | Entry point | **held** |
+| [Onboard](commands.md#Onboard) | Entry point | **held** |
+| [How a project onboards its people](commands.md#OnboardingSettings) | Port |  |
 | [Open a pull request](commands.md#OpenPullRequest) | Entry point | **held** |
 | [Propagate](commands.md#Propagate) | Entry point | **held** |
 | [How a version is carried](commands.md#PropagationSettings) | Port |  |
@@ -192,6 +194,7 @@
 | [Version 0.55.0](releases.md#R0_55_0) | Release |  |
 | [Version 0.56.0](releases.md#R0_56_0) | Release |  |
 | [Version 0.57.0](releases.md#R0_57_0) | Release |  |
+| [Version 0.58.0](releases.md#R0_58_0) | Release |  |
 | [Version 0.6.0](releases.md#R0_6_0) | Release |  |
 | [Version 0.7.0](releases.md#R0_7_0) | Release |  |
 | [Version 0.8.0](releases.md#R0_8_0) | Release |  |
@@ -287,6 +290,8 @@
 | [What the scenarios of merging check](scenarios.md#MergingChecks) | Message catalog |  |
 | [Ways of merging, played](scenarios.md#MergingSamples) | Decision |  |
 | [Documents without a format](scenarios.md#NoFormatChosen) | Scenario | **held** |
+| [Onboarded by role](scenarios.md#OnboardedByRole) | Scenario | **held** |
+| [What the onboarding's scenario decides](scenarios.md#OnboardingScenarioData) | Decision |  |
 | [A version carried across the projects](scenarios.md#PropagatedInOrder) | Scenario | **held** |
 | [A pull request opened](scenarios.md#PullRequestOpened) | Scenario | **held** |
 | [Read by the engine that builds](scenarios.md#ReadInTheEngine) | Technical choice | **held** |
@@ -298,6 +303,7 @@
 | [A command's line, in the scenarios](scenarios.md#ScenarioCommand) | Decision |  |
 | [What the library's scenarios are given](scenarios.md#ScenarioData) | Decision |  |
 | [The language of the library's scenarios](scenarios.md#ScenarioLanguage) | Decision |  |
+| [The onboarding of the scenarios](scenarios.md#ScenarioOnboarding) | Function | **held** |
 | [Where the scenarios' project is on GitHub](scenarios.md#ScenarioPlaceOnGitHub) | Function | **held** |
 | [How the scenarios' versions are carried](scenarios.md#ScenarioPropagation) | Function | **held** |
 | [How the scenarios' pull requests are opened](scenarios.md#ScenarioPullRequests) | Function | **held** |

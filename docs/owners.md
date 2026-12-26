@@ -6,7 +6,7 @@
 |---|---|---|---|---|
 | Trame's maintainers | 0 | 0 | 8 | 0 |
 | claude | 0 | 0 | 0 | 17 |
-| trame | 0 | 0 | 23 | 793 |
+| trame | 0 | 0 | 23 | 797 |
 
 <a id="Trame's maintainers"></a>
 
@@ -733,6 +733,7 @@ Nothing to decide or watch.
 | [The second sample add-on](scenarios.md#SecondSampleAddOn) | Function | **held** |
 | [A file with a type error](scenarios.md#TypedSamples) | Decision |  |
 | [TypeScript 7 checks as TypeScript 6 does](scenarios.md#TypesCheckedAsTypeScriptSixChecks) | Scenario | **held** |
+| [Trame's administrators](sdlc.md#Administrators) | Role |  |
 | [Advance](sdlc.md#AdvanceAGeneration) | Entry point | **held** |
 | [A generation advanced in one command](sdlc.md#AdvancedInOneCommand) | Scenario | **held** |
 | [Who advances, and what changes](sdlc.md#AdvanceSample) | Decision |  |
@@ -786,6 +787,8 @@ Nothing to decide or watch.
 | [Trame's history, on GitHub](sdlc.md#OurHistoryOnGitHub) | Technical choice | **held** |
 | [The machines Trame runs on](sdlc.md#OurMachines) | Decision |  |
 | [What the machine runs, for Trame](sdlc.md#OurMachineSettings) | Function | **unknown** |
+| [Trame's onboarding](sdlc.md#OurOnboarding) | Function | **held** |
+| [How Trame onboards its people](sdlc.md#OurOnboardingSteps) | Decision |  |
 | [Trame's page carries its day, and links to its history](sdlc.md#OurPageLinksItsHistory) | Architecture decision | **held** |
 | [Where Trame is, on the machine](sdlc.md#OurPlaceChosen) | Technical choice | **held** |
 | [Where Trame is on GitHub](sdlc.md#OurPlaceOnGitHub) | Function | **held** |
@@ -835,6 +838,7 @@ Nothing to decide or watch.
 | [The engine on npm](sdlc.md#TheEngineOnNpm) | Architecture decision | **unknown** |
 | [Trame's repository](sdlc.md#TheRepository) | Decision |  |
 | [Trame moved to an organization](sdlc.md#TheRepositoryMoved) | Amendment | in force |
+| [Trame's onboarding, as its roles give it](sdlc.md#TrameOnboarding) | Scenario | **held** |
 | [Trame's SDLC](sdlc.md#TrameSdlc) | Component |  |
 | [What Trame's site holds](sdlc.md#TrameSiteParts) | Decision |  |
 | [What the machine must also have](sdlc.md#WhatTheMachineMustHave) | Technical choice | **unknown** |

@@ -33,37 +33,38 @@ flowchart TB
   n16["A run brought back only when GitHub attests it<br/><small>Scenario</small>"]:::held
   n17["A site made from its projects<br/><small>Scenario</small>"]:::held
   n18["A pull request merged once it holds<br/><small>Scenario</small>"]:::held
-  n19["A pull request opened<br/><small>Scenario</small>"]:::held
-  n20["A version carried across the projects<br/><small>Scenario</small>"]:::held
-  n21["A build writes the documents and the graph<br/><small>Scenario</small>"]:::held
-  n22["A payload of the graph<br/><small>Scenario</small>"]:::held
-  n23["After a build, nothing changes<br/><small>Scenario</small>"]:::held
-  n24["A plan says what a build would change<br/><small>Scenario</small>"]:::held
-  n25["Without a build, a plan says so<br/><small>Scenario</small>"]:::held
-  n26["A snapshot writes the graph in force<br/><small>Scenario</small>"]:::held
-  n27["A view answers its document<br/><small>Scenario</small>"]:::held
-  n28["A page exported<br/><small>Scenario</small>"]:::held
-  n29["The languages read by the engine<br/><small>Scenario</small>"]:::held
-  n30["The device, in memory<br/><small>Scenario</small>"]:::held
-  n31["An environment kept in memory<br/><small>Scenario</small>"]:::held
-  n32["A project's history on GitHub<br/><small>Scenario</small>"]:::held
-  n33["Members given as decided<br/><small>Scenario</small>"]:::held
-  n34["Merged by a person, played<br/><small>Scenario</small>"]:::held
-  n35["Merged unless people decided, played<br/><small>Scenario</small>"]:::held
-  n36["Merged when it holds, played<br/><small>Scenario</small>"]:::held
-  n37["A repository kept in memory<br/><small>Scenario</small>"]:::held
-  n38["Runs that cannot be read<br/><small>Scenario</small>"]:::held
-  n39["The workflow, trusted again once refused<br/><small>Scenario</small>"]:::held
-  n40["trame dev serves the page<br/><small>Scenario</small>"]:::held
-  n41["Running, in memory<br/><small>Scenario</small>"]:::held
-  n42["A command's line read, its answer written<br/><small>Scenario</small>"]:::held
-  n43["The tooling, in memory<br/><small>Scenario</small>"]:::held
-  n44["Documents without a format<br/><small>Scenario</small>"]:::held
-  n45["The repository, published<br/><small>Scenario</small>"]:::held
-  n46["The repository's workflows, trusted again<br/><small>Scenario</small>"]:::held
-  n47["Playwright<br/><small>Package</small>"]:::held
-  n48["The next version<br/><small>Shipment</small>"]:::held
-  n48 -->|Ships| n0
+  n19["Onboarded by role<br/><small>Scenario</small>"]:::held
+  n20["A pull request opened<br/><small>Scenario</small>"]:::held
+  n21["A version carried across the projects<br/><small>Scenario</small>"]:::held
+  n22["A build writes the documents and the graph<br/><small>Scenario</small>"]:::held
+  n23["A payload of the graph<br/><small>Scenario</small>"]:::held
+  n24["After a build, nothing changes<br/><small>Scenario</small>"]:::held
+  n25["A plan says what a build would change<br/><small>Scenario</small>"]:::held
+  n26["Without a build, a plan says so<br/><small>Scenario</small>"]:::held
+  n27["A snapshot writes the graph in force<br/><small>Scenario</small>"]:::held
+  n28["A view answers its document<br/><small>Scenario</small>"]:::held
+  n29["A page exported<br/><small>Scenario</small>"]:::held
+  n30["The languages read by the engine<br/><small>Scenario</small>"]:::held
+  n31["The device, in memory<br/><small>Scenario</small>"]:::held
+  n32["An environment kept in memory<br/><small>Scenario</small>"]:::held
+  n33["A project's history on GitHub<br/><small>Scenario</small>"]:::held
+  n34["Members given as decided<br/><small>Scenario</small>"]:::held
+  n35["Merged by a person, played<br/><small>Scenario</small>"]:::held
+  n36["Merged unless people decided, played<br/><small>Scenario</small>"]:::held
+  n37["Merged when it holds, played<br/><small>Scenario</small>"]:::held
+  n38["A repository kept in memory<br/><small>Scenario</small>"]:::held
+  n39["Runs that cannot be read<br/><small>Scenario</small>"]:::held
+  n40["The workflow, trusted again once refused<br/><small>Scenario</small>"]:::held
+  n41["trame dev serves the page<br/><small>Scenario</small>"]:::held
+  n42["Running, in memory<br/><small>Scenario</small>"]:::held
+  n43["A command's line read, its answer written<br/><small>Scenario</small>"]:::held
+  n44["The tooling, in memory<br/><small>Scenario</small>"]:::held
+  n45["Documents without a format<br/><small>Scenario</small>"]:::held
+  n46["The repository, published<br/><small>Scenario</small>"]:::held
+  n47["The repository's workflows, trusted again<br/><small>Scenario</small>"]:::held
+  n48["Playwright<br/><small>Package</small>"]:::held
+  n49["The next version<br/><small>Shipment</small>"]:::held
+  n49 -->|Ships| n0
   classDef held fill:#e1f1e7,stroke:#26734a,color:#17202a
   classDef blocked fill:#fbf0d9,stroke:#9a6200,color:#17202a
   classDef violated fill:#f9e3e1,stroke:#ad2a22,color:#17202a
@@ -96,36 +97,37 @@ flowchart TB
 | 19 | prove | [A run brought back only when GitHub attests it](scenarios.md#RunsBroughtBackWhenAttested) | — | [Its functions verified](sdlc.md#FunctionsVerified) via [Bring a run back](commands.md#BringBack) | **held** |  |
 | 20 | prove | [A site made from its projects](scenarios.md#SiteMadeFromItsProjects) | — | [Its functions verified](sdlc.md#FunctionsVerified) via [Make the repository's site](commands.md#MakeSite) | **held** |  |
 | 21 | prove | [A pull request merged once it holds](scenarios.md#MergedOnceItHolds) | — | [Its functions verified](sdlc.md#FunctionsVerified) via [Merge a pull request](commands.md#MergePullRequest) | **held** |  |
-| 22 | prove | [A pull request opened](scenarios.md#PullRequestOpened) | — | [Its functions verified](sdlc.md#FunctionsVerified) via [Open a pull request](commands.md#OpenPullRequest) | **held** |  |
-| 23 | prove | [A version carried across the projects](scenarios.md#PropagatedInOrder) | — | [Its functions verified](sdlc.md#FunctionsVerified) via [Propagate](commands.md#Propagate) | **held** |  |
-| 24 | prove | [A build writes the documents and the graph](../.trame/commands/docs/scenarios.md#BuildWritesTheDocuments) | — | [Its functions verified](sdlc.md#FunctionsVerified) via [A project compiled by the engine that plays the scenario](engine.md#ProjectCompiledHere) | **held** |  |
-| 25 | prove | [A payload of the graph](../.trame/commands/docs/scenarios.md#PayloadOfTheSmallProject) | — | [Its functions verified](sdlc.md#FunctionsVerified) via [A project compiled by the engine that plays the scenario](engine.md#ProjectCompiledHere) | **held** |  |
-| 26 | prove | [After a build, nothing changes](../.trame/commands/docs/scenarios.md#PlanAfterTheSameBuild) | — | [Its functions verified](sdlc.md#FunctionsVerified) via [A project compiled by the engine that plays the scenario](engine.md#ProjectCompiledHere) | **held** |  |
-| 27 | prove | [A plan says what a build would change](../.trame/commands/docs/scenarios.md#PlanSaysWhatChanges) | — | [Its functions verified](sdlc.md#FunctionsVerified) via [A project compiled by the engine that plays the scenario](engine.md#ProjectCompiledHere) | **held** |  |
-| 28 | prove | [Without a build, a plan says so](../.trame/commands/docs/scenarios.md#PlanWithoutABuild) | — | [Its functions verified](sdlc.md#FunctionsVerified) via [A project compiled by the engine that plays the scenario](engine.md#ProjectCompiledHere) | **held** |  |
-| 29 | prove | [A snapshot writes the graph in force](../.trame/commands/docs/scenarios.md#SnapshotTaken) | — | [Its functions verified](sdlc.md#FunctionsVerified) via [A project compiled by the engine that plays the scenario](engine.md#ProjectCompiledHere) | **held** |  |
-| 30 | prove | [A view answers its document](../.trame/commands/docs/scenarios.md#ViewAnswersItsDocument) | — | [Its functions verified](sdlc.md#FunctionsVerified) via [A project compiled by the engine that plays the scenario](engine.md#ProjectCompiledHere) | **held** |  |
-| 31 | prove | [A page exported](../.trame/commands/docs/scenarios.md#PageExported) | — | [Its functions verified](sdlc.md#FunctionsVerified) via [Read by the engine](engine.md#ReadByTheEngine) | **held** |  |
-| 32 | prove | [The languages read by the engine](scenarios.md#LanguagesRead) | — | [Its functions verified](sdlc.md#FunctionsVerified) via [Read by the engine](engine.md#ReadByTheEngine) | **held** |  |
-| 33 | prove | [The device, in memory](scenarios.md#DeviceInMemory) | — | [Its functions verified](sdlc.md#FunctionsVerified) via [The screen kept awake, in memory](platform.md#AwakeInMemory) | **held** |  |
-| 34 | prove | [An environment kept in memory](scenarios.md#EnvironmentInMemoryKeeps) | — | [Its functions verified](sdlc.md#FunctionsVerified) via [An environment compared with its settings](repository.md#EnvironmentCompared) | **held** |  |
-| 35 | prove | [A project's history on GitHub](scenarios.md#HistoryOnGitHubPlayed) | — | [Its functions verified](sdlc.md#FunctionsVerified) via [A project's history on GitHub](repository.md#HistoryOnGitHub) | **held** |  |
-| 36 | prove | [Members given as decided](scenarios.md#MembersGivenAsDecided) | — | [Its functions verified](sdlc.md#FunctionsVerified) via [Members compared with what the roles give](repository.md#MembersCompared) | **held** |  |
-| 37 | prove | [Merged by a person, played](scenarios.md#MergedByAPersonPlayed) | — | [Its functions verified](sdlc.md#FunctionsVerified) via [Merged by a person](repository.md#MergedByAPerson) | **held** |  |
-| 38 | prove | [Merged unless people decided, played](scenarios.md#MergedUnlessDecidedPlayed) | — | [Its functions verified](sdlc.md#FunctionsVerified) via [Merged once it holds, unless people decided](repository.md#MergedUnlessDecided) | **held** |  |
-| 39 | prove | [Merged when it holds, played](scenarios.md#MergedWhenItHoldsPlayed) | — | [Its functions verified](sdlc.md#FunctionsVerified) via [Merged when it holds](repository.md#MergedWhenItHolds) | **held** |  |
-| 40 | prove | [A repository kept in memory](scenarios.md#RepositoryInMemoryKeeps) | — | [Its functions verified](sdlc.md#FunctionsVerified) via [A repository compared with its settings](repository.md#RepositoryCompared) | **held** |  |
-| 41 | prove | [Runs that cannot be read](../.trame/npm/docs/scenarios.md#RunsUnreadSaid) | — | [Its functions verified](sdlc.md#FunctionsVerified) via [Runs kept in memory](repository.md#RunsInMemory) | **held** |  |
-| 42 | prove | [The workflow, trusted again once refused](../.trame/npm/docs/scenarios.md#TrustedAgainOnceRefused) | — | [Its functions verified](sdlc.md#FunctionsVerified) via [Runs kept in memory](repository.md#RunsInMemory) | **held** |  |
-| 43 | prove | [trame dev serves the page](../.trame/commands/docs/scenarios.md#DevServesThePage) | — | [Its functions verified](sdlc.md#FunctionsVerified) via [A clock stopped](running.md#ClockStopped) | **held** |  |
-| 44 | prove | [Running, in memory](scenarios.md#RunningInMemory) | — | [Its functions verified](sdlc.md#FunctionsVerified) via [A clock stopped](running.md#ClockStopped) | **held** |  |
-| 45 | prove | [A command's line read, its answer written](scenarios.md#LinesReadAnswersWritten) | — | [Its functions verified](sdlc.md#FunctionsVerified) via [Documents in JSON](tooling.md#AnswersInJson) | **held** |  |
-| 46 | prove | [The tooling, in memory](scenarios.md#ToolingInMemory) | — | [Its functions verified](sdlc.md#FunctionsVerified) via [A browser kept in memory](tooling.md#BrowserInMemory) | **held** |  |
-| 47 | prove | [Documents without a format](scenarios.md#NoFormatChosen) | — | [Its functions verified](sdlc.md#FunctionsVerified) via [A command's line, read](tooling.md#CommandLineRead) | **held** |  |
-| 48 | prove | [The repository, published](../.trame/npm/docs/scenarios.md#RepositoryPublished) | — | [Its functions verified](sdlc.md#FunctionsVerified) via [Programs run in memory](tooling.md#ProgramRunsInMemory) | **held** |  |
-| 49 | prove | [The repository's workflows, trusted again](../.trame/npm/docs/scenarios.md#RepositoryTrusted) | — | [Its functions verified](sdlc.md#FunctionsVerified) via [Programs run in memory](tooling.md#ProgramRunsInMemory) | **held** |  |
-| 50 | prove | [Playwright](tooling.md#PlaywrightPackage) | — | [Its packages safe](sdlc.md#PackagesSafe) via [Chromium, driven by Playwright](tooling.md#PlaywrightBrowser) | **held** | 1 December 2026 by   |
-| 51 | record | [The next version](sdlc.md#NextVersion) | — | — | **held** | 26 December 2026 by claude `evidence/shipments/NextVersion-2026-12-26-911e6efa.json` |
+| 22 | prove | [Onboarded by role](scenarios.md#OnboardedByRole) | — | [Its functions verified](sdlc.md#FunctionsVerified) via [Onboard](commands.md#Onboard) | **held** |  |
+| 23 | prove | [A pull request opened](scenarios.md#PullRequestOpened) | — | [Its functions verified](sdlc.md#FunctionsVerified) via [Open a pull request](commands.md#OpenPullRequest) | **held** |  |
+| 24 | prove | [A version carried across the projects](scenarios.md#PropagatedInOrder) | — | [Its functions verified](sdlc.md#FunctionsVerified) via [Propagate](commands.md#Propagate) | **held** |  |
+| 25 | prove | [A build writes the documents and the graph](../.trame/commands/docs/scenarios.md#BuildWritesTheDocuments) | — | [Its functions verified](sdlc.md#FunctionsVerified) via [A project compiled by the engine that plays the scenario](engine.md#ProjectCompiledHere) | **held** |  |
+| 26 | prove | [A payload of the graph](../.trame/commands/docs/scenarios.md#PayloadOfTheSmallProject) | — | [Its functions verified](sdlc.md#FunctionsVerified) via [A project compiled by the engine that plays the scenario](engine.md#ProjectCompiledHere) | **held** |  |
+| 27 | prove | [After a build, nothing changes](../.trame/commands/docs/scenarios.md#PlanAfterTheSameBuild) | — | [Its functions verified](sdlc.md#FunctionsVerified) via [A project compiled by the engine that plays the scenario](engine.md#ProjectCompiledHere) | **held** |  |
+| 28 | prove | [A plan says what a build would change](../.trame/commands/docs/scenarios.md#PlanSaysWhatChanges) | — | [Its functions verified](sdlc.md#FunctionsVerified) via [A project compiled by the engine that plays the scenario](engine.md#ProjectCompiledHere) | **held** |  |
+| 29 | prove | [Without a build, a plan says so](../.trame/commands/docs/scenarios.md#PlanWithoutABuild) | — | [Its functions verified](sdlc.md#FunctionsVerified) via [A project compiled by the engine that plays the scenario](engine.md#ProjectCompiledHere) | **held** |  |
+| 30 | prove | [A snapshot writes the graph in force](../.trame/commands/docs/scenarios.md#SnapshotTaken) | — | [Its functions verified](sdlc.md#FunctionsVerified) via [A project compiled by the engine that plays the scenario](engine.md#ProjectCompiledHere) | **held** |  |
+| 31 | prove | [A view answers its document](../.trame/commands/docs/scenarios.md#ViewAnswersItsDocument) | — | [Its functions verified](sdlc.md#FunctionsVerified) via [A project compiled by the engine that plays the scenario](engine.md#ProjectCompiledHere) | **held** |  |
+| 32 | prove | [A page exported](../.trame/commands/docs/scenarios.md#PageExported) | — | [Its functions verified](sdlc.md#FunctionsVerified) via [Read by the engine](engine.md#ReadByTheEngine) | **held** |  |
+| 33 | prove | [The languages read by the engine](scenarios.md#LanguagesRead) | — | [Its functions verified](sdlc.md#FunctionsVerified) via [Read by the engine](engine.md#ReadByTheEngine) | **held** |  |
+| 34 | prove | [The device, in memory](scenarios.md#DeviceInMemory) | — | [Its functions verified](sdlc.md#FunctionsVerified) via [The screen kept awake, in memory](platform.md#AwakeInMemory) | **held** |  |
+| 35 | prove | [An environment kept in memory](scenarios.md#EnvironmentInMemoryKeeps) | — | [Its functions verified](sdlc.md#FunctionsVerified) via [An environment compared with its settings](repository.md#EnvironmentCompared) | **held** |  |
+| 36 | prove | [A project's history on GitHub](scenarios.md#HistoryOnGitHubPlayed) | — | [Its functions verified](sdlc.md#FunctionsVerified) via [A project's history on GitHub](repository.md#HistoryOnGitHub) | **held** |  |
+| 37 | prove | [Members given as decided](scenarios.md#MembersGivenAsDecided) | — | [Its functions verified](sdlc.md#FunctionsVerified) via [Members compared with what the roles give](repository.md#MembersCompared) | **held** |  |
+| 38 | prove | [Merged by a person, played](scenarios.md#MergedByAPersonPlayed) | — | [Its functions verified](sdlc.md#FunctionsVerified) via [Merged by a person](repository.md#MergedByAPerson) | **held** |  |
+| 39 | prove | [Merged unless people decided, played](scenarios.md#MergedUnlessDecidedPlayed) | — | [Its functions verified](sdlc.md#FunctionsVerified) via [Merged once it holds, unless people decided](repository.md#MergedUnlessDecided) | **held** |  |
+| 40 | prove | [Merged when it holds, played](scenarios.md#MergedWhenItHoldsPlayed) | — | [Its functions verified](sdlc.md#FunctionsVerified) via [Merged when it holds](repository.md#MergedWhenItHolds) | **held** |  |
+| 41 | prove | [A repository kept in memory](scenarios.md#RepositoryInMemoryKeeps) | — | [Its functions verified](sdlc.md#FunctionsVerified) via [A repository compared with its settings](repository.md#RepositoryCompared) | **held** |  |
+| 42 | prove | [Runs that cannot be read](../.trame/npm/docs/scenarios.md#RunsUnreadSaid) | — | [Its functions verified](sdlc.md#FunctionsVerified) via [Runs kept in memory](repository.md#RunsInMemory) | **held** |  |
+| 43 | prove | [The workflow, trusted again once refused](../.trame/npm/docs/scenarios.md#TrustedAgainOnceRefused) | — | [Its functions verified](sdlc.md#FunctionsVerified) via [Runs kept in memory](repository.md#RunsInMemory) | **held** |  |
+| 44 | prove | [trame dev serves the page](../.trame/commands/docs/scenarios.md#DevServesThePage) | — | [Its functions verified](sdlc.md#FunctionsVerified) via [A clock stopped](running.md#ClockStopped) | **held** |  |
+| 45 | prove | [Running, in memory](scenarios.md#RunningInMemory) | — | [Its functions verified](sdlc.md#FunctionsVerified) via [A clock stopped](running.md#ClockStopped) | **held** |  |
+| 46 | prove | [A command's line read, its answer written](scenarios.md#LinesReadAnswersWritten) | — | [Its functions verified](sdlc.md#FunctionsVerified) via [Documents in JSON](tooling.md#AnswersInJson) | **held** |  |
+| 47 | prove | [The tooling, in memory](scenarios.md#ToolingInMemory) | — | [Its functions verified](sdlc.md#FunctionsVerified) via [A browser kept in memory](tooling.md#BrowserInMemory) | **held** |  |
+| 48 | prove | [Documents without a format](scenarios.md#NoFormatChosen) | — | [Its functions verified](sdlc.md#FunctionsVerified) via [A command's line, read](tooling.md#CommandLineRead) | **held** |  |
+| 49 | prove | [The repository, published](../.trame/npm/docs/scenarios.md#RepositoryPublished) | — | [Its functions verified](sdlc.md#FunctionsVerified) via [Programs run in memory](tooling.md#ProgramRunsInMemory) | **held** |  |
+| 50 | prove | [The repository's workflows, trusted again](../.trame/npm/docs/scenarios.md#RepositoryTrusted) | — | [Its functions verified](sdlc.md#FunctionsVerified) via [Programs run in memory](tooling.md#ProgramRunsInMemory) | **held** |  |
+| 51 | prove | [Playwright](tooling.md#PlaywrightPackage) | — | [Its packages safe](sdlc.md#PackagesSafe) via [Chromium, driven by Playwright](tooling.md#PlaywrightBrowser) | **held** | 1 December 2026 by   |
+| 52 | record | [The next version](sdlc.md#NextVersion) | — | — | **held** | 26 December 2026 by claude `evidence/shipments/NextVersion-2026-12-26-585311f8.json` |
 
 `trame ship NextVersion --by <name>`
 

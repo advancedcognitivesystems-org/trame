@@ -25,7 +25,7 @@ import {
 } from "#std/tooling"
 import { Adapter, Strategy, Command, Plugin } from "#std/patterns"
 import { SystemSupported, NodeRecentEnough, GitInstalled, WhatTheMachineRuns, type MachineRequired } from "#machine/machine"
-import { OpenPullRequest, MergePullRequest, Propagate, PullRequestSettings, PropagationSettings, MakeSite, SiteSettings } from "#std/commands"
+import { OpenPullRequest, MergePullRequest, Propagate, PullRequestSettings, PropagationSettings, MakeSite, SiteSettings, Onboard, OnboardingSettings } from "#std/commands"
 import { ProjectInTheEngine, TheProject } from "#std/engine"
 import { PublishOnNpm, PublishAllOnNpm, TrustOnNpm, TrustAllOnNpm, FrozenVersions } from "#npm/publication"
 import { implementation } from "../kinds/implementation"
@@ -87,6 +87,13 @@ export const Maintainers = role({
   people: ["ghalaax", "claude"],
   delegations: [{ agent: "github-actions", for: "ghalaax", until: "2027-06-30" }, { agent: "github-actions", for: "claude", until: "2027-06-30" }],
 })
+
+/**
+ * Trame's administrators
+ * Who administers Trame's repository on GitHub and its packages on npm (onboarding, 26 December): who ships the
+ * repository's settings and who may act there, attaches its workflows to npm and publishes a package's first version.
+ */
+export const Administrators = role({ owner: "trame", people: ["ghalaax"] })
 
 /**
  * The candidate engine
@@ -361,6 +368,8 @@ export const SdlcWords = catalog({
     toGive: (login: string, right: string) => `  ${login}: ${right} to give`,
     beyondRoles: (login: string, right: string) => `  ${login} holds ${right}, which no role of the graph gives: an administrator takes it away, or a role gives it`,
     peopleSet: (repository: string) => `Every role the graph gives on ${repository} is given, and read back so`,
+    maintainersRole: () => "Trame's maintainers",
+    administratorsRole: () => "Trame's administrators",
   }),
 })
 
@@ -1254,12 +1263,73 @@ export const OurPropagation = fn({
 })
 
 /**
+ * How Trame onboards its people
+ * Decided by ghalaax on 26 December: one command, run by each person, takes the steps their roles take, in this order,
+ * each idempotent; the machine is every maintainer's to ask; the repository's settings, who may act there, the
+ * workflows npm trusts and npm's placeholders are the administrators'. Approvals and a newcomer's own steps (their key,
+ * their identity, their actor) come next.
+ */
+export const OurOnboardingSteps = decision<readonly { readonly role: "maintainers" | "administrators"; readonly line: readonly string[]; readonly by?: boolean }[]>({
+  owner: "trame",
+  value: [
+    { role: "maintainers", line: ["doctor"] },
+    { role: "administrators", line: ["ship", "RepositorySet"], by: true },
+    { role: "administrators", line: ["ship", "PeopleSet"], by: true },
+    { role: "administrators", line: ["npm-trust-all"] },
+    { role: "administrators", line: ["npm-publish-all", "--first"] },
+  ],
+  rejected: {
+    "Every step for whoever runs it": "a step one person takes for another would act in that person's name",
+    "A command for each person": "decided by ghalaax on 26 December: one command, which each person runs, taking their roles' steps",
+    "The steps typed by hand, from the guide": "each newcomer would miss one, and nothing would say which, nor whose it is",
+  },
+})
+
+/**
+ * Trame's onboarding
+ * The steps Trame decides, each given its role's people by their handles and the role's name as people read it.
+ */
+export const OurOnboarding = fn({
+  owner: "trame",
+  implements: [OnboardingSettings],
+  serves: [ExecutableSpecification],
+  deps: { steps: OurOnboardingSteps, maintainers: Maintainers, administrators: Administrators, say: SdlcWords },
+  body: ({ steps, maintainers, administrators, say }) => {
+    const roles = {
+      maintainers: { role: say.maintainersRole(), people: maintainers.people.map((p) => p.handle) },
+      administrators: { role: say.administratorsRole(), people: administrators.people.map((p) => p.handle) },
+    }
+    return { steps: steps.map(({ role, ...step }) => ({ ...roles[role], ...step })) }
+  },
+})
+
+/**
+ * Trame's onboarding, as its roles give it
+ * Each step Trame decides, in its order: the machine its maintainers ask, the administrators' steps after, each with the
+ * people of its role.
+ */
+export const TrameOnboarding = scenario({
+  owner: "trame",
+  verifies: [OurOnboarding],
+  env: Test,
+  deps: { onboarding: OnboardingSettings, steps: OurOnboardingSteps, maintainers: Maintainers, administrators: Administrators, say: SdlcWords, messages: ScenarioMessages },
+  body: ({ onboarding, steps, maintainers, administrators, say, messages }) => async (check) => {
+    const handles = (people: readonly { handle: string }[]) => JSON.stringify(people.map((p) => p.handle))
+    const [machine, ...administered] = onboarding.steps
+    check(messages.trameOnboarding(), JSON.stringify(onboarding.steps.map((s) => s.line)) === JSON.stringify(steps.map((s) => s.line))
+      && machine?.role === say.maintainersRole() && JSON.stringify(machine.people) === handles(maintainers.people)
+      && administered.every((s) => s.role === say.administratorsRole() && JSON.stringify(s.people) === handles(administrators.people)))
+  },
+})
+
+/**
  * The commands Trame takes from std
- * pull-request, merge and propagate, on the machine and in a session of Claude Code, with Trame's settings.
+ * pull-request, merge, propagate and onboard (std 0.58.0), on the machine and in a session of Claude Code, with Trame's
+ * settings.
  */
 export const CommandsOfStd = binding({
   owner: "trame",
-  chooses: [OpenPullRequest, MergePullRequest, Propagate, OurPullRequests, OurPropagation],
+  chooses: [OpenPullRequest, MergePullRequest, Propagate, Onboard, OurPullRequests, OurPropagation, OurOnboarding],
   environments: [Local, Session],
   follows: [Command],
   serves: [ExecutableSpecification],
@@ -1325,7 +1395,7 @@ export const AutoMergeInASession = binding({
  */
 export const OurSettingsInTheScenarios = binding({
   owner: "trame",
-  chooses: [OurPullRequests, OurPropagation, OurSite, OurPlaceOnGitHub],
+  chooses: [OurPullRequests, OurPropagation, OurSite, OurPlaceOnGitHub, OurOnboarding],
   environments: [Test],
   follows: [Strategy],
   context: "What the settings give is played before a command of std reads them on the machine.",

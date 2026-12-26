@@ -2,13 +2,13 @@
 
 *Every branch of the product's code (each if, conditional expression, switch, logical operator outside a condition and catch), classed by what decides it, as of 26 December 2026. A word of a decision compared is a way of doing chosen inside a body: a strategy hidden there, refused until it is a strategy of a port that a binding chooses. The others are catalogued, the classes the product's scenarios must run both ways first.*
 
-> **224 branches in 44 bodies; 0 strategies hidden**
+> **228 branches in 45 bodies; 0 strategies hidden**
 
 | Class | What decides it | Branches |
 |---|---|---|
 | Word of a decision | A decided value compared with a word: a way of doing chosen inside the body, refused | 0 |
-| Rule | A decided value against what the body receives or is answered: a rule of the product | 38 |
-| Data | What the body receives, or what a port answers with it: the product's data | 139 |
+| Rule | A decided value against what the body receives or is answered: a rule of the product | 39 |
+| Data | What the body receives, or what a port answers with it: the product's data | 142 |
 | Decided | A decided value alone: a flag, a threshold | 0 |
 | Answer | What a port answers alone, or a failure caught | 15 |
 | Own workings | Nothing the graph passes: the body's constants and its own values | 32 |
@@ -36,6 +36,7 @@ A decided value against what the body receives or is answered: a rule of the pro
 | [Merge a pull request](commands.md#MergePullRequest) | `src/code/commands/merge-pull-request.ts:36` | a truth | `!(await pulls.merge(repository, number, method))` | [The branches](repository.md#Branches), [Pull requests](repository.md#PullRequests), [How pull requests are opened](commands.md#PullRequestSettings) | not measured |
 | [Merge a pull request](commands.md#MergePullRequest) | `src/code/commands/merge-pull-request.ts:38` | an equality | `branch === read.head` | [The branches](repository.md#Branches), [Pull requests](repository.md#PullRequests), [How pull requests are opened](commands.md#PullRequestSettings) | not measured |
 | [Merge a pull request](commands.md#MergePullRequest) | `src/code/commands/merge-pull-request.ts:38` | a truth | `(await branches.update(read.base))` | [The branches](repository.md#Branches), [Pull requests](repository.md#PullRequests), [How pull requests are opened](commands.md#PullRequestSettings) | not measured |
+| [Onboard](commands.md#Onboard) | `src/code/commands/onboard.ts:22` | an equality | `(await programs.run({ program: launcher, args: line, dir: posix.currentDirectory, said })) !== exit.success` | [Programs run](tooling.md#ProgramRuns), [How a version is carried](commands.md#PropagationSettings), [How a project onboards its people](commands.md#OnboardingSettings) | not measured |
 | [Open a pull request](commands.md#OpenPullRequest) | `src/code/commands/open-pull-request.ts:15` | an equality | `branch === base` | [The branches](repository.md#Branches), [How pull requests are opened](commands.md#PullRequestSettings) | not measured |
 | [Open a pull request](commands.md#OpenPullRequest) | `src/code/commands/open-pull-request.ts:18` | a presence | `changed === undefined` | [The branches](repository.md#Branches), [How pull requests are opened](commands.md#PullRequestSettings) | not measured |
 | [Open a pull request](commands.md#OpenPullRequest) | `src/code/commands/open-pull-request.ts:32` | a presence | `found` | [The branches](repository.md#Branches), [Pull requests](repository.md#PullRequests), [How pull requests are opened](commands.md#PullRequestSettings) | not measured |
@@ -72,6 +73,7 @@ What the body receives, or what a port answers with it: the product's data
 | [Bring a run back](commands.md#BringBack) | 6 | 0 |
 | [Make the repository's site](commands.md#MakeSite) | 5 | 0 |
 | [Merge a pull request](commands.md#MergePullRequest) | 6 | 0 |
+| [Onboard](commands.md#Onboard) | 3 | 0 |
 | [Open a pull request](commands.md#OpenPullRequest) | 4 | 0 |
 | [Propagate](commands.md#Propagate) | 4 | 0 |
 | [The browser keeps the preferences](platform.md#BrowserPreferences) | 1 | 0 |

@@ -514,18 +514,19 @@ The programs a command of the library runs for a project, one after the other: t
 | [Browser](taken.md#Browser) | none | — |
 | [Local](taken.md#Local) | none | — |
 
-Decides 6 branches of the code:
+Decides 7 branches of the code:
 
 - [Make the repository's site](commands.md#MakeSite), `src/code/commands/make-site.ts:25`, Rule, `(await run(g.dir, exporting, [engine.export, path(back(g.dir), page(g.at))])) !== exit.success`
 - [Make the repository's site](commands.md#MakeSite), `src/code/commands/make-site.ts:31`, Rule, `(await run(a.dir, delivering, [engine.deliver])) !== exit.success`
 - [Make the repository's site](commands.md#MakeSite), `src/code/commands/make-site.ts:33`, Rule, `(await run(a.dir, shipping, [engine.ship, a.shipment, ...person])) !== exit.success`
+- [Onboard](commands.md#Onboard), `src/code/commands/onboard.ts:22`, Rule, `(await programs.run({ program: launcher, args: line, dir: posix.currentDirectory, said })) !== exit.success`
 - [Propagate](commands.md#Propagate), `src/code/commands/propagate.ts:50`, Rule, `(await run(p, upgrading, [engine.upgrade])) !== exit.success`
 - [Propagate](commands.md#Propagate), `src/code/commands/propagate.ts:54`, Rule, `(await run(p, writing, [engine.ship, p.runners, engine.by, person])) !== exit.success`
 - [Propagate](commands.md#Propagate), `src/code/commands/propagate.ts:57`, Rule, `(await run(p, building, [engine.build], p.day ? { [engine.today]: p.day } : undefined)) !== exit.success`
 
 - Owner: trame
 - Effects: asynchronous, process, read, terminal, write
-- Used by: [Make the repository's site](commands.md#MakeSite), [Propagate](commands.md#Propagate), [Every project of the repository, published on npm](../.trame/npm/docs/publication.md#PublishAllOnNpm), [Every project's workflow, trusted again](../.trame/npm/docs/publication.md#TrustAllOnNpm)
+- Used by: [Make the repository's site](commands.md#MakeSite), [Onboard](commands.md#Onboard), [Propagate](commands.md#Propagate), [Every project of the repository, published on npm](../.trame/npm/docs/publication.md#PublishAllOnNpm), [Every project's workflow, trusted again](../.trame/npm/docs/publication.md#TrustAllOnNpm)
 - Implemented by: [Programs run by Node](#NodeProgramRuns), [Programs run in memory](#ProgramRunsInMemory)
 
 <a id="ProgramRunsKept"></a>
@@ -558,7 +559,7 @@ Decides 6 branches of the code:
 
 - Owner: trame
 - Effects: write
-- Used by: [The repository, published](../.trame/npm/docs/scenarios.md#RepositoryPublished), [The repository's workflows, trusted again](../.trame/npm/docs/scenarios.md#RepositoryTrusted), [A version carried across the projects](scenarios.md#PropagatedInOrder), [A site made from its projects](scenarios.md#SiteMadeFromItsProjects)
+- Used by: [The repository, published](../.trame/npm/docs/scenarios.md#RepositoryPublished), [The repository's workflows, trusted again](../.trame/npm/docs/scenarios.md#RepositoryTrusted), [Onboarded by role](scenarios.md#OnboardedByRole), [A version carried across the projects](scenarios.md#PropagatedInOrder), [A site made from its projects](scenarios.md#SiteMadeFromItsProjects)
 - Implemented by: [Programs run in memory](#ProgramRunsInMemory)
 
 <a id="ProjectRepairs"></a>
@@ -722,7 +723,7 @@ In a scenario, a program run is kept, writes the file the scenario said it would
 - Serves: [Ports of the platform, realized once](product.md#RealizedOnce)
 - Implements: [Programs run](#ProgramRuns), [The programs a scenario keeps: the file it says a program writes is written when that program runs.](#ProgramRunsKept)
 - Chosen by: [The repository's projects, run in memory](../.trame/npm/docs/scenarios.md#RepositoryInMemory), [In memory](scenarios.md#InMemory)
-- Verified by: [The repository, published](../.trame/npm/docs/scenarios.md#RepositoryPublished), [The repository's workflows, trusted again](../.trame/npm/docs/scenarios.md#RepositoryTrusted), [A version carried across the projects](scenarios.md#PropagatedInOrder), [A site made from its projects](scenarios.md#SiteMadeFromItsProjects)
+- Verified by: [The repository, published](../.trame/npm/docs/scenarios.md#RepositoryPublished), [The repository's workflows, trusted again](../.trame/npm/docs/scenarios.md#RepositoryTrusted), [Onboarded by role](scenarios.md#OnboardedByRole), [A version carried across the projects](scenarios.md#PropagatedInOrder), [A site made from its projects](scenarios.md#SiteMadeFromItsProjects)
 
 ## Message catalogs
 
