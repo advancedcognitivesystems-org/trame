@@ -3772,10 +3772,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "trame",
-        "version": "179",
+        "version": "180",
         "joins": "language",
         "from": "path",
-        "at": "../generations/g179"
+        "at": "../generations/g180"
       },
       "diagnostics": []
     },
@@ -8485,7 +8485,9 @@
           }
         }
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: Its value names the node sdlc.RunnersWritten by the text \"RunnersWritten\", which nothing checks: link(RunnersWritten) makes it a reference the graph holds, foreign(\"RunnersWritten\") says it is another project's"
+      ]
     },
     {
       "id": "scenarios.ScenarioLanguage",
@@ -8799,7 +8801,7 @@
       "kind": "shipment",
       "title": "The next version",
       "source": "src/sdlc.ts:104",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "target": "version"
@@ -9371,7 +9373,9 @@
           "web.WebSpeechApi"
         ]
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: To ship: The standard library is unknown"
+      ]
     },
     {
       "id": "sdlc.NpmSettings",
@@ -9424,7 +9428,7 @@
       "kind": "shipment",
       "title": "On npm",
       "source": "src/sdlc.ts:169",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "target": "npm"
@@ -9750,7 +9754,9 @@
           "web.WebSpeechApi"
         ]
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: To ship: The standard library is unknown"
+      ]
     },
     {
       "id": "sdlc.OurWayOfMerging",
@@ -9902,7 +9908,7 @@
       "kind": "artifact",
       "title": "The standard library",
       "source": "src/sdlc.ts:29",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "path": "src",
@@ -9918,7 +9924,9 @@
         "path": "src",
         "code": "d1f731d6"
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
+      ]
     },
     {
       "id": "sdlc.VersionMode",

@@ -164,6 +164,8 @@ export interface Loaded {
   nodes: AnyNode[]
   /** The nodes created by the modules of the project without being exported. */
   anonymous: AnyNode[]
+  /** Each node whose value links one that no module exports, with that node (since g180). */
+  unlinked?: { node: AnyNode; target: AnyNode }[]
   infos: Map<AnyNode, StaticInfo>
   /** What each module holds besides its nodes, by its file (from the project's root). */
   rests: Map<string, string>
@@ -282,7 +284,9 @@ const body = (deps: Deps) => {
   const { makeGraph } = deps.graph
   const { wireDeps, bodyPath, bodyOf, depsOf, plan, constantsOf } = deps.wiring
   const { driverFor, graphDriver } = deps.drivers
-  const { kinds, allNodes, meta, isNode, isHole, refOf, ownerOf, Hole, Contested, HOLE, REMOVE, getPath, setPath, unsetPath, cloneData, overlaps, isFileBody } = deps.prelude.internal
+  const {
+    kinds, allNodes, meta, isNode, isHole, refOf, ownerOf, Hole, Contested, HOLE, REMOVE, getPath, setPath, unsetPath, cloneData, overlaps, isFileBody, resolveMarks,
+  } = deps.prelude.internal
 
   const moduleOf = (d: Diag): string | undefined => (d.node ? meta(d.node).module : d.module)
 
@@ -487,6 +491,18 @@ const body = (deps: Deps) => {
       }
     }
     const anonymous = allNodes().slice(before).filter((n) => !meta(n).id)
+    // Links and foreign names in values (since g180): each link written as the reference of its node, each name of
+    // another project's node as its text, what each node links and names elsewhere kept with it; once, when its module is
+    // first read. A node linked that no module exports has no reference: it is said, as an edge to an unnamed node is.
+    const unlinked: { node: AnyNode; target: AnyNode }[] = []
+    for (const n of mine) {
+      const { value, links, foreign } = resolveMarks(meta(n).data)
+      if (isEmpty(links) && isEmpty(foreign)) continue
+      meta(n).data = value as Record<string, unknown>
+      meta(n).links = links
+      meta(n).foreign = foreign
+      for (const target of links) if (!meta(target).id) unlinked.push({ node: n, target })
+    }
     const nodes = [...mine].sort(byRef)
     const infos = new Map<AnyNode, StaticInfo>()
     const uses = new Map<AnyNode, Record<string, Record<string, string[]>>>()
@@ -527,7 +543,7 @@ const body = (deps: Deps) => {
       versions,
       code: codeOf(root, nodes, infos),
       parts: partsOf(root, nodes, infos),
-      root, modules: own.map((m) => m.module), moduleTitle, nodes, anonymous, infos, rests, typeErrors, quantityErrors, textAsCode, forgedCommands, uses, referenced, reaches, branches, ...readEvidence(root, nodes), installed: loadInstalled(root),
+      root, modules: own.map((m) => m.module), moduleTitle, nodes, anonymous, unlinked, infos, rests, typeErrors, quantityErrors, textAsCode, forgedCommands, uses, referenced, reaches, branches, ...readEvidence(root, nodes), installed: loadInstalled(root),
       engine: dirs.engine === undefined ? undefined : deps.engines.recorded(dirs.engine),
       libraries: libraries.map(({ name, root: at, path, version, files }) => ({ name, root: at, path, version, modules: files.map((m) => m.module) })),
       bodies: new Map([...bodies].map(([language, { sources }]) => [language, sources])),
@@ -777,6 +793,7 @@ const body = (deps: Deps) => {
     const title = (n: AnyNode) => infos.get(n)?.title ?? meta(n).id ?? meta(n).def.label.one
     const error = (node: AnyNode, code: HoleCode, what: string, owner?: string) => diags.push({ severity: Severity.error, code, origin: Origin.graph, node, what, owner })
 
+    for (const { node, target } of l.unlinked ?? []) error(node, HoleCode.linkToUnnamed, messages.linkToUnnamedNode(meta(target).def.label.one))
     for (const n of l.anonymous) {
       error(n, HoleCode.nodeUnnamed, messages.unnamedNode(meta(n).def.label.one))
     }

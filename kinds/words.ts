@@ -155,6 +155,8 @@ const body = () => ({
   decisionExceeds: (p0: unknown, p1: unknown, p2: unknown) => `${p0} exceeds "${p1}" (${p2})`,
   decisionAmendedBy: () => " · amended by ",
   decisionCase: () => "Case",
+  decisionNamesANodeByText: (text: string, ref: string) =>
+    `Its value names the node ${ref} by the text "${text}", which nothing checks: link(${text}) makes it a reference the graph holds, foreign("${text}") says it is another project's`,
   decisionIsOutsideTheRange: (value: string, key: string | undefined, lo: string, hi: string) =>
     `${value}${key ? ` for ${key}` : ""} is outside the range from ${lo} to ${hi}`,
   decisionFromTo: (lo: Inline, hi: Inline): Inline[] => ["from ", lo, " to ", hi],

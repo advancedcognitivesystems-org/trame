@@ -2,7 +2,31 @@
 
 *What happened to the project, day by day, the latest first, up to the date of the graph (26 December 2026): the versions released, and the evidence given, each with the node it is about and who gave it.*
 
-> **52 days · 179 versions released · 1528 pieces of evidence**
+> **53 days · 180 versions released · 1546 pieces of evidence**
+
+## 26 December 2026
+
+| What | Node | By |
+|---|---|---|
+| Released as g180 | [Generation 180](releases.md#G180) | trame |
+| Deployed | [Advance](commands.md#Advance) | claude |
+| Check passed | [The candidate plays the laws](sdlc.md#CandidateKeepsTheLaws) | claude |
+| Check passed | [The candidate plays the laws](sdlc.md#CandidateKeepsTheLaws) | claude |
+| Check passed | [The candidate runs on the machine](sdlc.md#CandidateRunsOnTheMachine) | claude |
+| Check passed | [The candidate runs on the machine](sdlc.md#CandidateRunsOnTheMachine) | claude |
+| Check passed | [What the scenarios run is measured](sdlc.md#CoverageMeasured) | claude |
+| Built | [The candidate engine](sdlc.md#EngineCandidate) | claude |
+| Built | [The candidate engine](sdlc.md#EngineCandidate) | claude |
+| Shipped | [The candidate engine](sdlc.md#EngineCandidate) | claude |
+| Built | [The graph page](sdlc.md#GraphPage) | claude |
+| Built | [The graph page](sdlc.md#GraphPage) | claude |
+| Built | [The graph page](sdlc.md#GraphPage) | claude |
+| Shipped | [The graph page](sdlc.md#GraphPage) | claude |
+| Check passed | [The graph page opens](sdlc.md#GraphPageOpens) | claude |
+| Check passed | [The graph page opens](sdlc.md#GraphPageOpens) | claude |
+| Check passed | [The graph page opens](sdlc.md#GraphPageOpens) | claude |
+| Shipped | [The next generation](sdlc.md#NextGeneration) | claude |
+| Check passed | [Who holds which role, read from GitHub](sdlc.md#PeopleRead) | claude |
 
 ## 25 December 2026
 

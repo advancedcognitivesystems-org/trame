@@ -4795,9 +4795,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "trame",
-        "version": "179",
+        "version": "180",
         "joins": "language",
-        "at": "../../generations/g179"
+        "at": "../../generations/g180"
       },
       "diagnostics": []
     },
@@ -9364,7 +9364,9 @@
           ]
         }
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: Its value names the node markdown.Small by the text \"Small\", which nothing checks: link(Small) makes it a reference the graph holds, foreign(\"Small\") says it is another project's"
+      ]
     },
     {
       "id": "scenarios.PageFiguresDrawn",

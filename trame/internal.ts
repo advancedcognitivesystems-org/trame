@@ -10,6 +10,42 @@ const META = Symbol.for("trame.meta")
 
 export const isHole = (v: unknown): boolean => v === HOLE
 
+// Links and foreign names in values (since g180) -------------------------------------------------------------------
+
+const LINK = Symbol.for("trame.link")
+const FOREIGN = Symbol.for("trame.foreign")
+
+/** A node named in a value, before the engine names it. */
+export const linkMark = (n: AnyNode): unknown => ({ [LINK]: n })
+/** A name of a node another project holds, which no link reaches. */
+export const foreignMark = (name: string): unknown => ({ [FOREIGN]: name })
+const isMark = (v: unknown): boolean => v !== null && typeof v === "object" && (LINK in (v as object) || FOREIGN in (v as object))
+
+/**
+ * A value with each link written as the reference of its node and each foreign name as its text: the nodes it links
+ * and the names it gives as another project's, in the order the value holds them.
+ */
+export function resolveMarks(v: unknown): { value: unknown; links: AnyNode[]; foreign: string[] } {
+  const links: AnyNode[] = []
+  const foreign: string[] = []
+  const walk = (x: unknown): unknown => {
+    if (isMark(x) && LINK in (x as object)) {
+      const n = (x as Record<symbol, AnyNode>)[LINK]
+      links.push(n)
+      return refOf(n)
+    }
+    if (isMark(x)) {
+      const name = (x as Record<symbol, string>)[FOREIGN]
+      foreign.push(name)
+      return name
+    }
+    if (Array.isArray(x)) return x.map(walk)
+    if (isPlain(x)) return Object.fromEntries(Object.entries(x).map(([k, y]) => [k, walk(y)]))
+    return x
+  }
+  return { value: walk(v), links, foreign }
+}
+
 export interface Applied {
   by: AnyNode
   paths: string[]
@@ -26,6 +62,9 @@ export interface NodeMeta {
   contested?: Set<string>
   id?: string
   module?: string
+  /** The nodes its values link, and the names they give as another project's nodes (since g180). */
+  links?: AnyNode[]
+  foreign?: string[]
   /**
    * What the node gives once the engine wired it, when its kind's callable field is a body (a requirement's rule with
    * its dependencies, since g79): the node called is then that. It throws what wiring met (a value nobody decided).
@@ -112,7 +151,7 @@ export const fileBody = (file: string, language: string): FileBody<any> => ({ [F
 export const isFileBody = (v: unknown): v is FileBody => typeof v === "object" && v !== null && FILE in v
 
 export const isPlain = (v: unknown): v is Record<string, unknown> =>
-  v !== null && typeof v === "object" && !Array.isArray(v) && !isNode(v) && !isFileBody(v)
+  v !== null && typeof v === "object" && !Array.isArray(v) && !isNode(v) && !isFileBody(v) && !isMark(v)
 
 export function patchLeaves(patch: unknown, path = ""): [string, unknown][] {
   if (isPlain(patch)) return Object.entries(patch).flatMap(([k, v]) => patchLeaves(v, path ? `${path}.${k}` : k))

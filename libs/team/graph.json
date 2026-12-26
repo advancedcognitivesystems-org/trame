@@ -90,10 +90,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "trame",
-        "version": "179",
+        "version": "180",
         "joins": "language",
         "from": "path",
-        "at": "../../generations/g179"
+        "at": "../../generations/g180"
       },
       "diagnostics": []
     },
@@ -455,7 +455,7 @@
       "kind": "shipment",
       "title": "The next version",
       "source": "src/sdlc.ts:50",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "target": "version"
@@ -481,7 +481,9 @@
           "product.DeclaredOnce"
         ]
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: To ship: The people of the repository is unknown"
+      ]
     },
     {
       "id": "sdlc.OurWayOfMerging",
@@ -602,7 +604,7 @@
       "kind": "artifact",
       "title": "The people of the repository",
       "source": "src/sdlc.ts:27",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "path": "src",
@@ -618,7 +620,9 @@
         "path": "src",
         "code": "192bf659"
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
+      ]
     },
     {
       "id": "sdlc.VersionMode",

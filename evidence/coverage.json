@@ -2,9 +2,9 @@
   {
     "node": "branches.BranchClassing",
     "source": "measured",
-    "at": "2026-12-23",
+    "at": "2026-12-26",
     "by": "claude",
-    "fingerprint": "404ea308",
+    "fingerprint": "ffb19c5c",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.ComponentAssembled",
@@ -210,15 +210,15 @@
         "left": []
       }
     ],
-    "signature": "attribution",
-    "seal": "e49604601167daec6877250ec157d576b2b808cba9e8d689cee79bc5dd2a8a7a"
+    "signature": "ssh",
+    "seal": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg+0iF9eZOvgoRB51NSWy/wuDUuY\nGmL8+cpw6OJwMvppIAAAAOdHJhbWUtZXZpZGVuY2UAAAAAAAAABnNoYTUxMgAAAFMAAAAL\nc3NoLWVkMjU1MTkAAABAye3Yom+e3upWtoNwk0+qwbQB+ebBGzMKxVgL5oEfLuhsFtvw+/\ngHKXCV0sEs9RZbesMVedW8f3kgdvqEkBueCA==\n-----END SSH SIGNATURE-----"
   },
   {
     "node": "branches.TwoWays",
     "source": "measured",
-    "at": "2026-12-23",
+    "at": "2026-12-26",
     "by": "claude",
-    "fingerprint": "89330115",
+    "fingerprint": "9abf7bdf",
     "scenarios": [
       "scenarios.CountedEachWay"
     ],
@@ -231,15 +231,15 @@
         "left": []
       }
     ],
-    "signature": "attribution",
-    "seal": "1bdb35bbb53b00ce7c84a0c1975f5141ad0b04a3ce676cf27a232f99a5bd0748"
+    "signature": "ssh",
+    "seal": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg+0iF9eZOvgoRB51NSWy/wuDUuY\nGmL8+cpw6OJwMvppIAAAAOdHJhbWUtZXZpZGVuY2UAAAAAAAAABnNoYTUxMgAAAFMAAAAL\nc3NoLWVkMjU1MTkAAABAWbpWjgyzCjom/GL3nP4Hn7vS/zV/2xif8RXcbYKg5kEc9eOu6R\nUBJe/+yAPGMSyoEFB6zhdWuq+t9yAL99KxAQ==\n-----END SSH SIGNATURE-----"
   },
   {
     "node": "commands.ActorNamed",
     "source": "measured",
-    "at": "2026-12-23",
+    "at": "2026-12-26",
     "by": "claude",
-    "fingerprint": "c93c6d3a",
+    "fingerprint": "14f7b5a4",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.EvidenceForSomeone",
@@ -268,15 +268,15 @@
         "left": []
       }
     ],
-    "signature": "attribution",
-    "seal": "66633fdf53412a23948f38c606b4ca576cc08dc050fa020d10a6823922e15120"
+    "signature": "ssh",
+    "seal": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg+0iF9eZOvgoRB51NSWy/wuDUuY\nGmL8+cpw6OJwMvppIAAAAOdHJhbWUtZXZpZGVuY2UAAAAAAAAABnNoYTUxMgAAAFMAAAAL\nc3NoLWVkMjU1MTkAAABAFSVo8cgQXoKr8Vi9n3dzvDAKIkcg+OWUWPm/BXOeSdsHHDNcMd\nMvS6OFVCoV7IBOH7h1TG4VpqQuZZKLEGwiDQ==\n-----END SSH SIGNATURE-----"
   },
   {
     "node": "commands.AddOns",
     "source": "measured",
-    "at": "2026-12-23",
+    "at": "2026-12-26",
     "by": "claude",
-    "fingerprint": "3f3aa7f8",
+    "fingerprint": "ee68d92e",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.DoctorAsks",
@@ -386,15 +386,15 @@
         "unwrittenLeft": true
       }
     ],
-    "signature": "attribution",
-    "seal": "db85ba792132747c0eb7e2cf6558f91f08b721030cd925b576a5ac27b861e012"
+    "signature": "ssh",
+    "seal": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg+0iF9eZOvgoRB51NSWy/wuDUuY\nGmL8+cpw6OJwMvppIAAAAOdHJhbWUtZXZpZGVuY2UAAAAAAAAABnNoYTUxMgAAAFMAAAAL\nc3NoLWVkMjU1MTkAAABAOhQX78NkRcygEEh/YK/Vs0WWvaX5lNlyG9Dx584SXER9xHWcjr\nwdqAo5rEjVFaLBgpyuq6mlS/EkypF50JzPCw==\n-----END SSH SIGNATURE-----"
   },
   {
     "node": "commands.Advance",
     "source": "measured",
-    "at": "2026-12-23",
+    "at": "2026-12-26",
     "by": "claude",
-    "fingerprint": "fd815603",
+    "fingerprint": "003d4877",
     "scenarios": [
       "command-scenarios.AdvanceInMemory",
       "command-scenarios.AdvanceStopsOrRefuses"
@@ -776,9 +776,8 @@
         "line": 375,
         "column": 8,
         "run": "one-way",
-        "left": [
-          377
-        ]
+        "left": [],
+        "unwrittenLeft": true
       },
       {
         "line": 383,
@@ -849,15 +848,15 @@
         "left": []
       }
     ],
-    "signature": "attribution",
-    "seal": "07f0b35150f6a4f02eaad8b11f0ddf61c66bbc344bd5cf94a0e682affd52474d"
+    "signature": "ssh",
+    "seal": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg+0iF9eZOvgoRB51NSWy/wuDUuY\nGmL8+cpw6OJwMvppIAAAAOdHJhbWUtZXZpZGVuY2UAAAAAAAAABnNoYTUxMgAAAFMAAAAL\nc3NoLWVkMjU1MTkAAABAoO4p2ywS+O7rb4vuEwkrOtsOu88DaMCXhYKHjsNj8p1VrWp4Zs\npkaS5uzXaSUnOmtTqP1MDUK7IrVxFhEiRCAA==\n-----END SSH SIGNATURE-----"
   },
   {
     "node": "commands.Amend",
     "source": "measured",
-    "at": "2026-12-23",
+    "at": "2026-12-26",
     "by": "claude",
-    "fingerprint": "0f63d3d0",
+    "fingerprint": "c72365ed",
     "scenarios": [
       "command-scenarios.ValueAmended"
     ],
@@ -914,15 +913,15 @@
         ]
       }
     ],
-    "signature": "attribution",
-    "seal": "cdf84f40daaf32bccec3733a98c3efaaf5534e8c8c0dd6153a7d87287dcbdfa1"
+    "signature": "ssh",
+    "seal": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg+0iF9eZOvgoRB51NSWy/wuDUuY\nGmL8+cpw6OJwMvppIAAAAOdHJhbWUtZXZpZGVuY2UAAAAAAAAABnNoYTUxMgAAAFMAAAAL\nc3NoLWVkMjU1MTkAAABAlM0ALOxsfgeqmKhMX9gKPuF8s11c+O2RKPU/HmBgP9AuMltoJW\ndFEkyZKsXRPrOGivdoSjh2iAYy61nZHk97Cg==\n-----END SSH SIGNATURE-----"
   },
   {
     "node": "commands.Amending",
     "source": "measured",
-    "at": "2026-12-23",
+    "at": "2026-12-26",
     "by": "claude",
-    "fingerprint": "3bd8a1ec",
+    "fingerprint": "e879be91",
     "scenarios": [
       "command-scenarios.ValueAmended"
     ],
@@ -1104,15 +1103,15 @@
         "left": []
       }
     ],
-    "signature": "attribution",
-    "seal": "a78abd19ca30ebd0d5df92bd5ecc14617679be7d4c09f3d38383ba20dc402890"
+    "signature": "ssh",
+    "seal": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg+0iF9eZOvgoRB51NSWy/wuDUuY\nGmL8+cpw6OJwMvppIAAAAOdHJhbWUtZXZpZGVuY2UAAAAAAAAABnNoYTUxMgAAAFMAAAAL\nc3NoLWVkMjU1MTkAAABAttBkBBx3FnVMFllRiy5OwwUde+RwmAXYuV5Va0EuAd8b8B8CVx\nC5IhxluQR0LNBBNX9fqAYlCCxl7cWNyYxrAw==\n-----END SSH SIGNATURE-----"
   },
   {
     "node": "commands.Assembler",
     "source": "measured",
-    "at": "2026-12-23",
+    "at": "2026-12-26",
     "by": "claude",
-    "fingerprint": "4df4c4c7",
+    "fingerprint": "7f6b82fb",
     "scenarios": [
       "command-scenarios.ComponentAssembled",
       "command-scenarios.ComponentRun",
@@ -1248,15 +1247,15 @@
         "left": []
       }
     ],
-    "signature": "attribution",
-    "seal": "0d13598036cfc7e017fdfc30b54c7ee5e055a8d4163eb9675c4e0932d99c92a2"
+    "signature": "ssh",
+    "seal": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg+0iF9eZOvgoRB51NSWy/wuDUuY\nGmL8+cpw6OJwMvppIAAAAOdHJhbWUtZXZpZGVuY2UAAAAAAAAABnNoYTUxMgAAAFMAAAAL\nc3NoLWVkMjU1MTkAAABAUbONHkSXw1oWgvoQ7YlW7YING61CLes2rYLEfhZMWWBJdsw8sE\nJT3LTxDLZFDjt7vyLbIhBov24UHS15eRQHCw==\n-----END SSH SIGNATURE-----"
   },
   {
     "node": "commands.Audit",
     "source": "measured",
-    "at": "2026-12-23",
+    "at": "2026-12-26",
     "by": "claude",
-    "fingerprint": "e2855927",
+    "fingerprint": "a5dab957",
     "scenarios": [
       "command-scenarios.PackagesAudited"
     ],
@@ -1370,15 +1369,15 @@
         ]
       }
     ],
-    "signature": "attribution",
-    "seal": "401e1c2b5a35651a0f6a77fb99be000557177a4e07a266a8c3ac204b3fc47131"
+    "signature": "ssh",
+    "seal": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg+0iF9eZOvgoRB51NSWy/wuDUuY\nGmL8+cpw6OJwMvppIAAAAOdHJhbWUtZXZpZGVuY2UAAAAAAAAABnNoYTUxMgAAAFMAAAAL\nc3NoLWVkMjU1MTkAAABA9qF7cfTKs0EvdQdWiS2tcDKjQnGPBOfcfO8eixmqKSBYSZCkdj\nJrMOYSHDtp+vEKEM1WDoC2d8xHYMOkwaxECg==\n-----END SSH SIGNATURE-----"
   },
   {
     "node": "commands.CommandOrView",
     "source": "measured",
-    "at": "2026-12-23",
+    "at": "2026-12-26",
     "by": "claude",
-    "fingerprint": "05dcd6b0",
+    "fingerprint": "76250a7d",
     "scenarios": [
       "command-scenarios.LibraryCommandRun",
       "command-scenarios.ProjectCommandRun"
@@ -1503,15 +1502,15 @@
         "unwrittenLeft": true
       }
     ],
-    "signature": "attribution",
-    "seal": "b9c08fd09040522ed6ded94b8b0e0a21910c380527a69280f7bdbd701a097e52"
+    "signature": "ssh",
+    "seal": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg+0iF9eZOvgoRB51NSWy/wuDUuY\nGmL8+cpw6OJwMvppIAAAAOdHJhbWUtZXZpZGVuY2UAAAAAAAAABnNoYTUxMgAAAFMAAAAL\nc3NoLWVkMjU1MTkAAABA7TTd1fmgHykQlFWnhBqYYA8AJEAWZZ2yFW18enBr1X1Gqep7bc\n4dYvji+nuGgXrl8bsvROie3omnopAMTm41Dw==\n-----END SSH SIGNATURE-----"
   },
   {
     "node": "commands.Deliver",
     "source": "measured",
-    "at": "2026-12-23",
+    "at": "2026-12-26",
     "by": "claude",
-    "fingerprint": "285190c6",
+    "fingerprint": "2d1b0ee3",
     "scenarios": [
       "command-scenarios.PageDelivered",
       "command-scenarios.ShipmentsRun",
@@ -1617,15 +1616,15 @@
         ]
       }
     ],
-    "signature": "attribution",
-    "seal": "8a59a77dd12b5daaa4de4607d68d653b7782d7682092a5e77e55149da5b57398"
+    "signature": "ssh",
+    "seal": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg+0iF9eZOvgoRB51NSWy/wuDUuY\nGmL8+cpw6OJwMvppIAAAAOdHJhbWUtZXZpZGVuY2UAAAAAAAAABnNoYTUxMgAAAFMAAAAL\nc3NoLWVkMjU1MTkAAABAbgPPENWYTPh4yBDEAgdXAAIii7hHD9TQbGO/5uZLpsQ2N1OKMw\n5EyJP8qLhbFe/Xdc9MWHEo2OQNg5o1dGoXAw==\n-----END SSH SIGNATURE-----"
   },
   {
     "node": "commands.Doctor",
     "source": "measured",
-    "at": "2026-12-23",
+    "at": "2026-12-26",
     "by": "claude",
-    "fingerprint": "3c1c5a7c",
+    "fingerprint": "ca5a6881",
     "scenarios": [
       "command-scenarios.DoctorAsks"
     ],
@@ -1667,15 +1666,15 @@
         "left": []
       }
     ],
-    "signature": "attribution",
-    "seal": "00635093f5057e8702e51b2aa4ff3e3e364961292bc0c3a154ca54e5181409f0"
+    "signature": "ssh",
+    "seal": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg+0iF9eZOvgoRB51NSWy/wuDUuY\nGmL8+cpw6OJwMvppIAAAAOdHJhbWUtZXZpZGVuY2UAAAAAAAAABnNoYTUxMgAAAFMAAAAL\nc3NoLWVkMjU1MTkAAABATB5A4Al94MTEq/KmVa8xK5MTTU18G+a6NBNiCGruhyzi9sC6Dm\n7LkTz3V08A/ApzCvWetTcSRoY5fX/JXHc4Ag==\n-----END SSH SIGNATURE-----"
   },
   {
     "node": "commands.EvidenceBringing",
     "source": "measured",
-    "at": "2026-12-23",
+    "at": "2026-12-26",
     "by": "claude",
-    "fingerprint": "0d8f0255",
+    "fingerprint": "fbf4cb75",
     "scenarios": [
       "command-scenarios.EvidenceBroughtBack"
     ],
@@ -1729,15 +1728,15 @@
         "left": []
       }
     ],
-    "signature": "attribution",
-    "seal": "a650c0f7b7f68e440b96ebc4105c12417f4a42f3f4439e5258cb5c476b7a44fd"
+    "signature": "ssh",
+    "seal": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg+0iF9eZOvgoRB51NSWy/wuDUuY\nGmL8+cpw6OJwMvppIAAAAOdHJhbWUtZXZpZGVuY2UAAAAAAAAABnNoYTUxMgAAAFMAAAAL\nc3NoLWVkMjU1MTkAAABAnyqsvPmdEWPLwn65eQsXAHJxsQFAIHEY7nGiDA75mnfkxywfUN\n4YyEh9JXGyqBImz7JVUt6047M/7vzqTG3mAw==\n-----END SSH SIGNATURE-----"
   },
   {
     "node": "commands.EvidenceGiving",
     "source": "measured",
-    "at": "2026-12-23",
+    "at": "2026-12-26",
     "by": "claude",
-    "fingerprint": "f07a64a0",
+    "fingerprint": "0a92b987",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.EvidenceForSomeone",
@@ -2015,15 +2014,15 @@
         "unwrittenLeft": true
       }
     ],
-    "signature": "attribution",
-    "seal": "70620b019d50aa68d26c91ac6f00c0487c54354f741f9c5c86ee305bbe02e0cc"
+    "signature": "ssh",
+    "seal": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg+0iF9eZOvgoRB51NSWy/wuDUuY\nGmL8+cpw6OJwMvppIAAAAOdHJhbWUtZXZpZGVuY2UAAAAAAAAABnNoYTUxMgAAAFMAAAAL\nc3NoLWVkMjU1MTkAAABAgvxe0D1gkXIl0fxOZ28l71EfzvViy5jXl6WNtPuBOwRRTFud+U\nAeLa+8BAaElT2Z+cDz3mQmyVHVt8EzlqkCAw==\n-----END SSH SIGNATURE-----"
   },
   {
     "node": "commands.EvidenceSealing",
     "source": "measured",
-    "at": "2026-12-23",
+    "at": "2026-12-26",
     "by": "claude",
-    "fingerprint": "9c9750a7",
+    "fingerprint": "a227264e",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.EvidenceForSomeone",
@@ -2084,15 +2083,15 @@
         "unwrittenLeft": true
       }
     ],
-    "signature": "attribution",
-    "seal": "ab26061b0c9097dfe51d253feb964babeb17d7f9130a6071655976164a4acbf1"
+    "signature": "ssh",
+    "seal": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg+0iF9eZOvgoRB51NSWy/wuDUuY\nGmL8+cpw6OJwMvppIAAAAOdHJhbWUtZXZpZGVuY2UAAAAAAAAABnNoYTUxMgAAAFMAAAAL\nc3NoLWVkMjU1MTkAAABAfGf4Omd1XVo+ax/RmMgwDq+olzI2OObC0IHNVSY2CDS5ku1O7d\niYt6eJD1k//rSCP+JFkIvKKVekHZ2Q+d/DBw==\n-----END SSH SIGNATURE-----"
   },
   {
     "node": "commands.ExampleRewriting",
     "source": "measured",
-    "at": "2026-12-23",
+    "at": "2026-12-26",
     "by": "claude",
-    "fingerprint": "265f3c13",
+    "fingerprint": "7d10ce53",
     "scenarios": [
       "command-scenarios.ExampleOutputRewritten"
     ],
@@ -2162,15 +2161,15 @@
         ]
       }
     ],
-    "signature": "attribution",
-    "seal": "8284be7c4477f7e471a10b06df4a602c6e2ca1b956a0f881b2eca0af34475884"
+    "signature": "ssh",
+    "seal": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg+0iF9eZOvgoRB51NSWy/wuDUuY\nGmL8+cpw6OJwMvppIAAAAOdHJhbWUtZXZpZGVuY2UAAAAAAAAABnNoYTUxMgAAAFMAAAAL\nc3NoLWVkMjU1MTkAAABALlgWzbh9bP+rMypnLiAcoi9guoq8byBR48vSGgjt/4bMQekitT\nxwV9nPSn9r2jJ9vY6RguPfu1q2sZFsyzlBBw==\n-----END SSH SIGNATURE-----"
   },
   {
     "node": "commands.Examples",
     "source": "measured",
-    "at": "2026-12-23",
+    "at": "2026-12-26",
     "by": "claude",
-    "fingerprint": "7be38372",
+    "fingerprint": "9e3bc871",
     "scenarios": [
       "command-scenarios.ExamplesMet"
     ],
@@ -2247,15 +2246,15 @@
         ]
       }
     ],
-    "signature": "attribution",
-    "seal": "4c9ad7b7c322ef581c1c8383f648450c9ca58e83dc7f6d7183dff3c2fc523654"
+    "signature": "ssh",
+    "seal": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg+0iF9eZOvgoRB51NSWy/wuDUuY\nGmL8+cpw6OJwMvppIAAAAOdHJhbWUtZXZpZGVuY2UAAAAAAAAABnNoYTUxMgAAAFMAAAAL\nc3NoLWVkMjU1MTkAAABA/SDSz5w2XZM7k4ewjGPgxdiznYAh1gDIjaqz3h6ZZSWLP3bKjU\nHkFF7hkRXHXnQMs9pdvnGhn270+koeMUbYDw==\n-----END SSH SIGNATURE-----"
   },
   {
     "node": "commands.Help",
     "source": "measured",
-    "at": "2026-12-23",
+    "at": "2026-12-26",
     "by": "claude",
-    "fingerprint": "e23e7b96",
+    "fingerprint": "f670e99b",
     "scenarios": [
       "command-scenarios.LibraryCommandRun",
       "command-scenarios.ProjectCommandRun"
@@ -2323,15 +2322,15 @@
         "unwrittenLeft": true
       }
     ],
-    "signature": "attribution",
-    "seal": "e5b93c4606ef6bb351982c377f39da1bd659b61f630ac7c5b52261c0997fbca9"
+    "signature": "ssh",
+    "seal": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg+0iF9eZOvgoRB51NSWy/wuDUuY\nGmL8+cpw6OJwMvppIAAAAOdHJhbWUtZXZpZGVuY2UAAAAAAAAABnNoYTUxMgAAAFMAAAAL\nc3NoLWVkMjU1MTkAAABAPaiMiTY41hX6zVF+gKhPZ5zmtOHxoU7RWulN3V3VWn978vpytY\n6GbGvyNTJ9nkHt01+uH9MJSfF3SDunGbwnCw==\n-----END SSH SIGNATURE-----"
   },
   {
     "node": "commands.Init",
     "source": "measured",
-    "at": "2026-12-23",
+    "at": "2026-12-26",
     "by": "claude",
-    "fingerprint": "fdeeff18",
+    "fingerprint": "92db51b8",
     "scenarios": [
       "command-scenarios.ProjectRepaired",
       "command-scenarios.ProjectStarted"
@@ -2537,15 +2536,15 @@
         ]
       }
     ],
-    "signature": "attribution",
-    "seal": "a462262b94c50c1507e85fd18adf319300ef9b2e6d160ab3ddf77a0a13165442"
+    "signature": "ssh",
+    "seal": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg+0iF9eZOvgoRB51NSWy/wuDUuY\nGmL8+cpw6OJwMvppIAAAAOdHJhbWUtZXZpZGVuY2UAAAAAAAAABnNoYTUxMgAAAFMAAAAL\nc3NoLWVkMjU1MTkAAABAyfKsk6UM5peAiFDysQHD3fGrX0WTu5IIORKqgtojwlHlAJDZ5r\nktd9IJ6pPC4GCQ/FD7RvKIoFlwvdq3D+Z2Bw==\n-----END SSH SIGNATURE-----"
   },
   {
     "node": "commands.Install",
     "source": "measured",
-    "at": "2026-12-23",
+    "at": "2026-12-26",
     "by": "claude",
-    "fingerprint": "c12efdee",
+    "fingerprint": "6cd6bf90",
     "scenarios": [
       "command-scenarios.PackagesInstalledWhereTheyLie"
     ],
@@ -2566,15 +2565,15 @@
         ]
       }
     ],
-    "signature": "attribution",
-    "seal": "69459d5aae7a0a392408e4581ba3c52d8491818fbc412d93758df29b4e86f1ef"
+    "signature": "ssh",
+    "seal": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg+0iF9eZOvgoRB51NSWy/wuDUuY\nGmL8+cpw6OJwMvppIAAAAOdHJhbWUtZXZpZGVuY2UAAAAAAAAABnNoYTUxMgAAAFMAAAAL\nc3NoLWVkMjU1MTkAAABAEHRYAwnsORLCkbfSzzra8o6j0bQjtXb9emVSzuGCW0fp0s7ONg\nnXTEj4fAx/7QZxpyrchDb//r2vS+mAnwogDg==\n-----END SSH SIGNATURE-----"
   },
   {
     "node": "commands.Measure",
     "source": "measured",
-    "at": "2026-12-23",
+    "at": "2026-12-26",
     "by": "claude",
-    "fingerprint": "ad031529",
+    "fingerprint": "f84ee9ee",
     "scenarios": [
       "command-scenarios.MeasuredOnDemand"
     ],
@@ -2589,15 +2588,15 @@
         ]
       }
     ],
-    "signature": "attribution",
-    "seal": "5ef6daf7547e78bbd1d89a7fc5ec6366d72fbd19939b7be857a8affde8c48c70"
+    "signature": "ssh",
+    "seal": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg+0iF9eZOvgoRB51NSWy/wuDUuY\nGmL8+cpw6OJwMvppIAAAAOdHJhbWUtZXZpZGVuY2UAAAAAAAAABnNoYTUxMgAAAFMAAAAL\nc3NoLWVkMjU1MTkAAABARQxxpNXOY+/XpgWuFIuXcd5QM/nTPbAxuKfzWE4gkgsyTM1WL6\n0TKdBfkNcvt4J9GEca+bODLPugof7nVxhwBw==\n-----END SSH SIGNATURE-----"
   },
   {
     "node": "commands.Preparation",
     "source": "measured",
-    "at": "2026-12-23",
+    "at": "2026-12-26",
     "by": "claude",
-    "fingerprint": "35ad7f8d",
+    "fingerprint": "c0ddd5ca",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.AdvanceInMemory",
@@ -3034,15 +3033,15 @@
         ]
       }
     ],
-    "signature": "attribution",
-    "seal": "b401be476e6106c7c225e63f1eb90c961e3f680a283f44187d3e78b91b067ae0"
+    "signature": "ssh",
+    "seal": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg+0iF9eZOvgoRB51NSWy/wuDUuY\nGmL8+cpw6OJwMvppIAAAAOdHJhbWUtZXZpZGVuY2UAAAAAAAAABnNoYTUxMgAAAFMAAAAL\nc3NoLWVkMjU1MTkAAABAwBi9eDFBn7xjEnePh0Ko62Nl3sIhq1nv47/giK21wiMZrrKDgO\nCoDsukTd0OfaUm7RqDbU+55bWAAiIhpz+QDw==\n-----END SSH SIGNATURE-----"
   },
   {
     "node": "commands.ProjectActs",
     "source": "measured",
-    "at": "2026-12-23",
+    "at": "2026-12-26",
     "by": "claude",
-    "fingerprint": "26610643",
+    "fingerprint": "69a3bc44",
     "scenarios": [
       "command-scenarios.MeasuredOnDemand"
     ],
@@ -3082,15 +3081,15 @@
         "left": []
       }
     ],
-    "signature": "attribution",
-    "seal": "4b246585eba6ed3f1d348e690011b7d653a67d6aeea25c938b0c588c1a7506c3"
+    "signature": "ssh",
+    "seal": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg+0iF9eZOvgoRB51NSWy/wuDUuY\nGmL8+cpw6OJwMvppIAAAAOdHJhbWUtZXZpZGVuY2UAAAAAAAAABnNoYTUxMgAAAFMAAAAL\nc3NoLWVkMjU1MTkAAABAV+A2WeUmzjHh4xh8auTbmcuC/ejAvh6z/AfAWbODVC5bwaM55g\n/7RbjLab0rY29AbiDXGq6vwrFZ0eR1m5kCBA==\n-----END SSH SIGNATURE-----"
   },
   {
     "node": "commands.ProjectCommands",
     "source": "measured",
-    "at": "2026-12-23",
+    "at": "2026-12-26",
     "by": "claude",
-    "fingerprint": "a48ceec3",
+    "fingerprint": "b4b774da",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.ComponentAssembled",
@@ -3200,15 +3199,15 @@
         "left": []
       }
     ],
-    "signature": "attribution",
-    "seal": "689c3ec07727cb1faac3db5726ab1316d68bad5da374aac9986dd83db59de6be"
+    "signature": "ssh",
+    "seal": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg+0iF9eZOvgoRB51NSWy/wuDUuY\nGmL8+cpw6OJwMvppIAAAAOdHJhbWUtZXZpZGVuY2UAAAAAAAAABnNoYTUxMgAAAFMAAAAL\nc3NoLWVkMjU1MTkAAABAzf1p9rPEMgeKHl+Nk6h8RdNrwkkRrPXGE/PDid+GByp+9e7quF\nQXGZytP+PMftfV9rCFNboZEGHbW0u7lnlcBA==\n-----END SSH SIGNATURE-----"
   },
   {
     "node": "commands.ProjectPage",
     "source": "measured",
-    "at": "2026-12-23",
+    "at": "2026-12-26",
     "by": "claude",
-    "fingerprint": "db20a0a9",
+    "fingerprint": "2a0cb79d",
     "scenarios": [
       "command-scenarios.PageAsTheProjectAssemblesIt"
     ],
@@ -3283,15 +3282,15 @@
         "left": []
       }
     ],
-    "signature": "attribution",
-    "seal": "1c07bbb23db940e05e04ca97254ce29cd2a2e4840932d7b88700b3238772c19e"
+    "signature": "ssh",
+    "seal": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg+0iF9eZOvgoRB51NSWy/wuDUuY\nGmL8+cpw6OJwMvppIAAAAOdHJhbWUtZXZpZGVuY2UAAAAAAAAABnNoYTUxMgAAAFMAAAAL\nc3NoLWVkMjU1MTkAAABAILddj+NNIjaSR//Y+2dP2Qvc/o4sRHwFuxSuXRr+dLg6gk7p+1\nXPTwj0s42dGVbhS5TFPhMqHK3yoYOX8G1mCA==\n-----END SSH SIGNATURE-----"
   },
   {
     "node": "commands.Publish",
     "source": "measured",
-    "at": "2026-12-23",
+    "at": "2026-12-26",
     "by": "claude",
-    "fingerprint": "5b13fae8",
+    "fingerprint": "034e64f5",
     "scenarios": [
       "command-scenarios.DeclarationsPublished",
       "command-scenarios.PartsChosenPublished",
@@ -3333,15 +3332,15 @@
         "left": []
       }
     ],
-    "signature": "attribution",
-    "seal": "cbdc41455d2077825868444f14643349a38123df88b90a5004e2ca938b60f6fc"
+    "signature": "ssh",
+    "seal": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg+0iF9eZOvgoRB51NSWy/wuDUuY\nGmL8+cpw6OJwMvppIAAAAOdHJhbWUtZXZpZGVuY2UAAAAAAAAABnNoYTUxMgAAAFMAAAAL\nc3NoLWVkMjU1MTkAAABAD6eiwgdy0A/G5rQmTGPgdOD/BSAgaF8OZ6zaOOTQwRxMKIs4XF\nZD2u14ow3LJJYZhuOh31P7NZvhgI1gMb/rCw==\n-----END SSH SIGNATURE-----"
   },
   {
     "node": "commands.RecordEvidence",
     "source": "measured",
-    "at": "2026-12-23",
+    "at": "2026-12-26",
     "by": "claude",
-    "fingerprint": "38129ef7",
+    "fingerprint": "52834970",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.EvidenceForSomeone",
@@ -3410,15 +3409,15 @@
         "left": []
       }
     ],
-    "signature": "attribution",
-    "seal": "aa73bd7353b3cf0751eda1479b915d447719ea620df74bdffb1cde88a25f178a"
+    "signature": "ssh",
+    "seal": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg+0iF9eZOvgoRB51NSWy/wuDUuY\nGmL8+cpw6OJwMvppIAAAAOdHJhbWUtZXZpZGVuY2UAAAAAAAAABnNoYTUxMgAAAFMAAAAL\nc3NoLWVkMjU1MTkAAABAq1ut3AlvnPIaHRg8JuGoV3kZV/IGq5Sd3jm9C9ZYcK9umZWTF5\nR5Bgwg8SbLasLzVrHGHDLtcpEEEWOw4ZprDQ==\n-----END SSH SIGNATURE-----"
   },
   {
     "node": "commands.ReferencesModule",
     "source": "measured",
-    "at": "2026-12-23",
+    "at": "2026-12-26",
     "by": "claude",
-    "fingerprint": "c7800bb1",
+    "fingerprint": "4a7f6593",
     "scenarios": [
       "command-scenarios.ProjectStarted"
     ],
@@ -3457,15 +3456,15 @@
         ]
       }
     ],
-    "signature": "attribution",
-    "seal": "ebd4df1dc961dcc1fe42cb51a543881f747d8ed0e1d4c3790d3613db62c2dafd"
+    "signature": "ssh",
+    "seal": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg+0iF9eZOvgoRB51NSWy/wuDUuY\nGmL8+cpw6OJwMvppIAAAAOdHJhbWUtZXZpZGVuY2UAAAAAAAAABnNoYTUxMgAAAFMAAAAL\nc3NoLWVkMjU1MTkAAABAZyUFr+26IqbKw2DVKuJEvddgamOk+eO8XQS+09SrkibfQqmoJl\nSzA6Kevmf26oDENSXZHMgDY7l+2V9NeRAxAw==\n-----END SSH SIGNATURE-----"
   },
   {
     "node": "commands.Registry",
     "source": "measured",
-    "at": "2026-12-23",
+    "at": "2026-12-26",
     "by": "claude",
-    "fingerprint": "679a33e6",
+    "fingerprint": "336e10f0",
     "scenarios": [
       "command-scenarios.RegistryFilled"
     ],
@@ -3508,15 +3507,15 @@
         "unwrittenLeft": true
       }
     ],
-    "signature": "attribution",
-    "seal": "9a48c3fde037ab91a839794967eb263546f3e8259cb71646e5e1b107a6dabd8c"
+    "signature": "ssh",
+    "seal": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg+0iF9eZOvgoRB51NSWy/wuDUuY\nGmL8+cpw6OJwMvppIAAAAOdHJhbWUtZXZpZGVuY2UAAAAAAAAABnNoYTUxMgAAAFMAAAAL\nc3NoLWVkMjU1MTkAAABAzW35mfqF76ZnpyCtzgXYQqihtNBZlOP7X+WsWYSFme+3jJzlPU\nJMn2w4rLZ3RPUhgo+w4lcfD7Zw0unmb6o3Aw==\n-----END SSH SIGNATURE-----"
   },
   {
     "node": "commands.Release",
     "source": "measured",
-    "at": "2026-12-23",
+    "at": "2026-12-26",
     "by": "claude",
-    "fingerprint": "c089f7ca",
+    "fingerprint": "0777052f",
     "scenarios": [
       "command-scenarios.LibraryReleased"
     ],
@@ -3669,15 +3668,15 @@
         ]
       }
     ],
-    "signature": "attribution",
-    "seal": "9a1eed42d2aeebd24e4a7aee9f85340f4fb1bb9c8cc4ff58abd0f285007e4756"
+    "signature": "ssh",
+    "seal": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg+0iF9eZOvgoRB51NSWy/wuDUuY\nGmL8+cpw6OJwMvppIAAAAOdHJhbWUtZXZpZGVuY2UAAAAAAAAABnNoYTUxMgAAAFMAAAAL\nc3NoLWVkMjU1MTkAAABAZ6Up0OoJy2H3b0KMmEOuKjhr8JrwpuzalJTJV6upcrrqkbdYAG\ntHMscTfoLZeIq+BB8RVto02DdHf9bsyhS4Dg==\n-----END SSH SIGNATURE-----"
   },
   {
     "node": "commands.RenderView",
     "source": "measured",
-    "at": "2026-12-23",
+    "at": "2026-12-26",
     "by": "claude",
-    "fingerprint": "d7bcd2d2",
+    "fingerprint": "a435b45a",
     "scenarios": [
       "command-scenarios.ProjectCommandRun"
     ],
@@ -3725,15 +3724,15 @@
         ]
       }
     ],
-    "signature": "attribution",
-    "seal": "d513c46f002f9f260a9cf7706bd09de96b3d7110fde081498e819d516bbe9aef"
+    "signature": "ssh",
+    "seal": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg+0iF9eZOvgoRB51NSWy/wuDUuY\nGmL8+cpw6OJwMvppIAAAAOdHJhbWUtZXZpZGVuY2UAAAAAAAAABnNoYTUxMgAAAFMAAAAL\nc3NoLWVkMjU1MTkAAABA8+DX8dDgEKXBaT7QYKz6xm5F9bkkaugBysSOQ+mBXIcRBtlRuT\nzg6ljdbTnc6OG6vPn/MTeexQ2Ml5JuSkNcCg==\n-----END SSH SIGNATURE-----"
   },
   {
     "node": "commands.Run",
     "source": "measured",
-    "at": "2026-12-23",
+    "at": "2026-12-26",
     "by": "claude",
-    "fingerprint": "f4555ca4",
+    "fingerprint": "55d5c04d",
     "scenarios": [
       "command-scenarios.ComponentRun"
     ],
@@ -3748,15 +3747,15 @@
         ]
       }
     ],
-    "signature": "attribution",
-    "seal": "3d406734c467cc1c1113b22c9ae6dd2ca6981d1b1afbd32f2fa106a3883f23b9"
+    "signature": "ssh",
+    "seal": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg+0iF9eZOvgoRB51NSWy/wuDUuY\nGmL8+cpw6OJwMvppIAAAAOdHJhbWUtZXZpZGVuY2UAAAAAAAAABnNoYTUxMgAAAFMAAAAL\nc3NoLWVkMjU1MTkAAABAUqqzMyEZKIwV/EZGii6/6GcR5mxdZwx1YhBvrH4izgZ+g+tDy2\nqpDrq9lDNVd71L9dpYfaLE20yFxnPe28LYBw==\n-----END SSH SIGNATURE-----"
   },
   {
     "node": "commands.Ship",
     "source": "measured",
-    "at": "2026-12-23",
+    "at": "2026-12-26",
     "by": "claude",
-    "fingerprint": "03d4af6d",
+    "fingerprint": "9cb155b8",
     "scenarios": [
       "command-scenarios.LibraryReleased",
       "command-scenarios.ShipmentsRun",
@@ -4264,15 +4263,15 @@
         ]
       }
     ],
-    "signature": "attribution",
-    "seal": "52ad3e1b05947c0f1d710cc1d4ad100e411ee17a5b0458e22a4019b0e0ebb936"
+    "signature": "ssh",
+    "seal": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg+0iF9eZOvgoRB51NSWy/wuDUuY\nGmL8+cpw6OJwMvppIAAAAOdHJhbWUtZXZpZGVuY2UAAAAAAAAABnNoYTUxMgAAAFMAAAAL\nc3NoLWVkMjU1MTkAAABAYiM3VRC108OlbFxZM/1nWpMU9l3IWFRxLlklsT/jCtv3F0gAz/\nyDhs+JQGU7exyz916YMFpyPeK33eK61hslBQ==\n-----END SSH SIGNATURE-----"
   },
   {
     "node": "commands.Taking",
     "source": "measured",
-    "at": "2026-12-23",
+    "at": "2026-12-26",
     "by": "claude",
-    "fingerprint": "1847a71b",
+    "fingerprint": "6410ed5b",
     "scenarios": [
       "command-scenarios.ProjectRepaired",
       "command-scenarios.ProjectStarted"
@@ -4506,15 +4505,15 @@
         "unwrittenLeft": true
       }
     ],
-    "signature": "attribution",
-    "seal": "535fb983f96311aa9408583fde4d8ee16e624af71afbd5473d90c2324c6f56b2"
+    "signature": "ssh",
+    "seal": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg+0iF9eZOvgoRB51NSWy/wuDUuY\nGmL8+cpw6OJwMvppIAAAAOdHJhbWUtZXZpZGVuY2UAAAAAAAAABnNoYTUxMgAAAFMAAAAL\nc3NoLWVkMjU1MTkAAABA82Id/65TG2P+YrvH6D5f/EU5FgC2+e1hMuyVBVxYvyhFx2n5lX\ntdS0rPqwdbW/cgywMOpHuX6Co70kEd+/m3AA==\n-----END SSH SIGNATURE-----"
   },
   {
     "node": "commands.TestKinds",
     "source": "measured",
-    "at": "2026-12-23",
+    "at": "2026-12-26",
     "by": "claude",
-    "fingerprint": "5c45b80c",
+    "fingerprint": "387defab",
     "scenarios": [
       "command-scenarios.LawsTested"
     ],
@@ -4545,15 +4544,15 @@
         ]
       }
     ],
-    "signature": "attribution",
-    "seal": "e2c13fbe3cd7eef71f462d1045dd81b5ef036fc39263978ebf1c1f4542f222d0"
+    "signature": "ssh",
+    "seal": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg+0iF9eZOvgoRB51NSWy/wuDUuY\nGmL8+cpw6OJwMvppIAAAAOdHJhbWUtZXZpZGVuY2UAAAAAAAAABnNoYTUxMgAAAFMAAAAL\nc3NoLWVkMjU1MTkAAABAFfpKJ+akH0Agm0QI7Z5G15dRQw/FAwnpi9nHMNCBIb0vG5KKoG\nkLNr0ZYaxFHwnRRfwy+hxNlvqMgLF5C7upCw==\n-----END SSH SIGNATURE-----"
   },
   {
     "node": "commands.Upgrade",
     "source": "measured",
-    "at": "2026-12-23",
+    "at": "2026-12-26",
     "by": "claude",
-    "fingerprint": "346e0015",
+    "fingerprint": "523aac01",
     "scenarios": [
       "command-scenarios.PackagesUpgraded"
     ],
@@ -4658,15 +4657,15 @@
         "unwrittenLeft": true
       }
     ],
-    "signature": "attribution",
-    "seal": "cb5a5914a9ef65b6869ba94d8cb6cbe1d258b44ffc4e27731c50c92dbc2dfc20"
+    "signature": "ssh",
+    "seal": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg+0iF9eZOvgoRB51NSWy/wuDUuY\nGmL8+cpw6OJwMvppIAAAAOdHJhbWUtZXZpZGVuY2UAAAAAAAAABnNoYTUxMgAAAFMAAAAL\nc3NoLWVkMjU1MTkAAABAyZfYnzYwg2kfmiP9ZzGI54kyDGreJxumwxkg/VO6qPIoA8hraU\n5MOrr9YMbcLMMhU+Ho+4Wr7rBLPpfEYWmRDA==\n-----END SSH SIGNATURE-----"
   },
   {
     "node": "commands.WriteManifest",
     "source": "measured",
-    "at": "2026-12-23",
+    "at": "2026-12-26",
     "by": "claude",
-    "fingerprint": "8517320f",
+    "fingerprint": "f7d8f6b3",
     "scenarios": [
       "command-scenarios.ManifestWritten"
     ],
@@ -4860,15 +4859,15 @@
         ]
       }
     ],
-    "signature": "attribution",
-    "seal": "d1d69923495798f3c0df49ce3c3f78a57e873ab65b32823207e4da3258f6ccd2"
+    "signature": "ssh",
+    "seal": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg+0iF9eZOvgoRB51NSWy/wuDUuY\nGmL8+cpw6OJwMvppIAAAAOdHJhbWUtZXZpZGVuY2UAAAAAAAAABnNoYTUxMgAAAFMAAAAL\nc3NoLWVkMjU1MTkAAABAW5OigQATWZRxrgy11P3ZMMOfFO5+WC25ADLsm/qbhC4QhgD9p1\nGIPQu/BufQVNo0FPx3ibjQDDEXhgyrLkNIDg==\n-----END SSH SIGNATURE-----"
   },
   {
     "node": "delivery.DeliveredStyle",
     "source": "measured",
-    "at": "2026-12-23",
+    "at": "2026-12-26",
     "by": "claude",
-    "fingerprint": "82118ac0",
+    "fingerprint": "c58a8735",
     "scenarios": [
       "command-scenarios.PageDelivered",
       "command-scenarios.ShipmentsRun",
@@ -4884,15 +4883,15 @@
         "left": []
       }
     ],
-    "signature": "attribution",
-    "seal": "e86bfecd4094dfb012bc8fc681ad5676325f520903a64ef81439440b84840cfc"
+    "signature": "ssh",
+    "seal": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg+0iF9eZOvgoRB51NSWy/wuDUuY\nGmL8+cpw6OJwMvppIAAAAOdHJhbWUtZXZpZGVuY2UAAAAAAAAABnNoYTUxMgAAAFMAAAAL\nc3NoLWVkMjU1MTkAAABAB9KJGkLgrfraEWxBnM/PPnX8IC98mE585Qsj+yROUwrB6YlX4h\nPUxXUbBdqfSmNhpW/sRQ43aaRcfWfc2qLzDQ==\n-----END SSH SIGNATURE-----"
   },
   {
     "node": "delivery.NamesLed",
     "source": "measured",
-    "at": "2026-12-23",
+    "at": "2026-12-26",
     "by": "claude",
-    "fingerprint": "5d370edd",
+    "fingerprint": "fcbafe6c",
     "scenarios": [
       "command-scenarios.PageAsTheProjectAssemblesIt",
       "command-scenarios.PageDelivered",
@@ -4910,15 +4909,15 @@
         ]
       }
     ],
-    "signature": "attribution",
-    "seal": "61c5e6c5b9e85f98e851ceafcfc4b4b97b32cad564a886ddb3c6af7a705f0d46"
+    "signature": "ssh",
+    "seal": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg+0iF9eZOvgoRB51NSWy/wuDUuY\nGmL8+cpw6OJwMvppIAAAAOdHJhbWUtZXZpZGVuY2UAAAAAAAAABnNoYTUxMgAAAFMAAAAL\nc3NoLWVkMjU1MTkAAABAYkjLEKw3P0If5zNhC75CEHs/X9Q9uoptWbO9TKGwrdLlJ/FWpw\nwMANDatUzcwdgzhRq49/CG4/YCoS8keaDoCQ==\n-----END SSH SIGNATURE-----"
   },
   {
     "node": "doctor.Asking",
     "source": "measured",
-    "at": "2026-12-23",
+    "at": "2026-12-26",
     "by": "claude",
-    "fingerprint": "81d6bbf6",
+    "fingerprint": "454903cb",
     "scenarios": [
       "command-scenarios.DoctorAsks"
     ],
@@ -4933,15 +4932,15 @@
         ]
       }
     ],
-    "signature": "attribution",
-    "seal": "97b131c8bd60588666ae9a7eaa05d991af12ea95240a2e6cfc11cc3ab29281d0"
+    "signature": "ssh",
+    "seal": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg+0iF9eZOvgoRB51NSWy/wuDUuY\nGmL8+cpw6OJwMvppIAAAAOdHJhbWUtZXZpZGVuY2UAAAAAAAAABnNoYTUxMgAAAFMAAAAL\nc3NoLWVkMjU1MTkAAABAGLqiyZh7OkXgdSZreH6SJalveNKsR4z2FDNzMRTViEZtNUzIyk\ntLa8Wf5YrUhBnoPLKsOBAguslkX3DQxkevDQ==\n-----END SSH SIGNATURE-----"
   },
   {
     "node": "doctor.InstallerAnswers",
     "source": "measured",
-    "at": "2026-12-23",
+    "at": "2026-12-26",
     "by": "claude",
-    "fingerprint": "626165f2",
+    "fingerprint": "814a674f",
     "scenarios": [
       "command-scenarios.DoctorAsks"
     ],
@@ -4955,15 +4954,15 @@
         "unwrittenLeft": true
       }
     ],
-    "signature": "attribution",
-    "seal": "3d46048e13ad1564f1c30867923bbf0d6674a73ebb5d56026f9e9f97bced36bf"
+    "signature": "ssh",
+    "seal": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg+0iF9eZOvgoRB51NSWy/wuDUuY\nGmL8+cpw6OJwMvppIAAAAOdHJhbWUtZXZpZGVuY2UAAAAAAAAABnNoYTUxMgAAAFMAAAAL\nc3NoLWVkMjU1MTkAAABAH8rOqLG+8Vxbwlrf8so9naE8ZaY4qCuVCN2Nfc1ijgnBOzzOic\n4XTKo1YY3csYvO4xfu8uUwTerXdCYO8kybBQ==\n-----END SSH SIGNATURE-----"
   },
   {
     "node": "doctor.ProgramsAnswer",
     "source": "measured",
-    "at": "2026-12-23",
+    "at": "2026-12-26",
     "by": "claude",
-    "fingerprint": "e91e151a",
+    "fingerprint": "8267f667",
     "scenarios": [
       "command-scenarios.DoctorAsks"
     ],
@@ -4976,15 +4975,15 @@
         "left": []
       }
     ],
-    "signature": "attribution",
-    "seal": "bc11966259e35fc4587ceca80113a3f41c6c414c8cb050e7f6528676b11eca30"
+    "signature": "ssh",
+    "seal": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg+0iF9eZOvgoRB51NSWy/wuDUuY\nGmL8+cpw6OJwMvppIAAAAOdHJhbWUtZXZpZGVuY2UAAAAAAAAABnNoYTUxMgAAAFMAAAAL\nc3NoLWVkMjU1MTkAAABAG4V9/X9NbdQJr9/u/yy3WQRAy5a4Tx/q6nSH2XEi7Z0RopEGGx\nctQsvyAfNHJQXwVPzolyAaP6Tnh8mfRiuvDA==\n-----END SSH SIGNATURE-----"
   },
   {
     "node": "doctor.RunsAnswer",
     "source": "measured",
-    "at": "2026-12-23",
+    "at": "2026-12-26",
     "by": "claude",
-    "fingerprint": "413af9e0",
+    "fingerprint": "8d64f03d",
     "scenarios": [
       "command-scenarios.DoctorAsks"
     ],
@@ -4998,15 +4997,15 @@
         "unwrittenLeft": true
       }
     ],
-    "signature": "attribution",
-    "seal": "1a39e7bac2b22d768433a300a59cdd3744de1b014fe05ca5c41438a19f445b40"
+    "signature": "ssh",
+    "seal": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg+0iF9eZOvgoRB51NSWy/wuDUuY\nGmL8+cpw6OJwMvppIAAAAOdHJhbWUtZXZpZGVuY2UAAAAAAAAABnNoYTUxMgAAAFMAAAAL\nc3NoLWVkMjU1MTkAAABAArzH4siKz5d0O2XX5GYpWTLtDOmstR3q1fF1xIp3eG4ADWnkxP\nrmpNcKqzs1X3YaglFeLKsK3YmOTk6GPi/ECQ==\n-----END SSH SIGNATURE-----"
   },
   {
     "node": "doctor.TreesAnswer",
     "source": "measured",
-    "at": "2026-12-23",
+    "at": "2026-12-26",
     "by": "claude",
-    "fingerprint": "1c870806",
+    "fingerprint": "31e5739b",
     "scenarios": [
       "command-scenarios.DoctorAsks"
     ],
@@ -5020,15 +5019,15 @@
         "unwrittenLeft": true
       }
     ],
-    "signature": "attribution",
-    "seal": "3d34c19dec1412684a7f5070fe4d0349c5bd29bb3a6cf148fe61d1b6c67cfc76"
+    "signature": "ssh",
+    "seal": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg+0iF9eZOvgoRB51NSWy/wuDUuY\nGmL8+cpw6OJwMvppIAAAAOdHJhbWUtZXZpZGVuY2UAAAAAAAAABnNoYTUxMgAAAFMAAAAL\nc3NoLWVkMjU1MTkAAABAPu6fLLbTkA7TUUh5dHzgWScArl6jns31ZcsoF2nk2suuPpFk79\npjWtfuXbmqCsZMmrBwUYMmQGWZEZq92xReBA==\n-----END SSH SIGNATURE-----"
   },
   {
     "node": "documents.VisibleText",
     "source": "measured",
-    "at": "2026-12-23",
+    "at": "2026-12-26",
     "by": "claude",
-    "fingerprint": "23562840",
+    "fingerprint": "81c8fdd1",
     "scenarios": [
       "scenarios.DocumentWords"
     ],
@@ -5047,15 +5046,15 @@
         "left": []
       }
     ],
-    "signature": "attribution",
-    "seal": "c562f2708650db6d0456706d369b755e2061fa83eefb60e99bac9dd03e80a315"
+    "signature": "ssh",
+    "seal": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg+0iF9eZOvgoRB51NSWy/wuDUuY\nGmL8+cpw6OJwMvppIAAAAOdHJhbWUtZXZpZGVuY2UAAAAAAAAABnNoYTUxMgAAAFMAAAAL\nc3NoLWVkMjU1MTkAAABAwDOx5SHn45xtPRQ0DgbrdLm5x1rOjyWc2zYt5RM7W3ZSJ+x0UL\nh2rOJXYnARB6vF9dXEoH5tUutLGPXHyx0BCw==\n-----END SSH SIGNATURE-----"
   },
   {
     "node": "engine.Assembly",
     "source": "measured",
-    "at": "2026-12-23",
+    "at": "2026-12-26",
     "by": "claude",
-    "fingerprint": "e68b98e0",
+    "fingerprint": "206c0d15",
     "scenarios": [
       "command-scenarios.ComponentAssembled",
       "command-scenarios.ComponentRun",
@@ -5438,15 +5437,15 @@
         ]
       }
     ],
-    "signature": "attribution",
-    "seal": "c956946b429ab1c5a15c0a1085b621ef6ca15c950547602fe00444a87c2d71ed"
+    "signature": "ssh",
+    "seal": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg+0iF9eZOvgoRB51NSWy/wuDUuY\nGmL8+cpw6OJwMvppIAAAAOdHJhbWUtZXZpZGVuY2UAAAAAAAAABnNoYTUxMgAAAFMAAAAL\nc3NoLWVkMjU1MTkAAABAsRSG/c2SYahVeYeJgsh6gyaProFBGXhd33qTCD5ko+w1RyZ1sr\ngGpl3T0DivKwevmr1DhuGQdT7NcO38JERPAA==\n-----END SSH SIGNATURE-----"
   },
   {
     "node": "engine.CompilationApi",
     "source": "measured",
-    "at": "2026-12-23",
+    "at": "2026-12-26",
     "by": "claude",
-    "fingerprint": "f77cf45a",
+    "fingerprint": "767a5d43",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.ComponentAssembled",
@@ -6247,15 +6246,15 @@
         "unwrittenLeft": true
       }
     ],
-    "signature": "attribution",
-    "seal": "46b760e2b1c68af5f8c3830b072dca6385036ed8f69346167f3b28963f01042c"
+    "signature": "ssh",
+    "seal": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg+0iF9eZOvgoRB51NSWy/wuDUuY\nGmL8+cpw6OJwMvppIAAAAOdHJhbWUtZXZpZGVuY2UAAAAAAAAABnNoYTUxMgAAAFMAAAAL\nc3NoLWVkMjU1MTkAAABAWGlR5YdW9m8ACZdr8RkdBf3usxNMqC5cX8p8JcpEEGht55liQO\n6rKxbGxV2OrgWWOBSoTQMNs8l0dYwj1nhKBQ==\n-----END SSH SIGNATURE-----"
   },
   {
     "node": "engine.Compiler",
     "source": "measured",
-    "at": "2026-12-23",
+    "at": "2026-12-26",
     "by": "claude",
-    "fingerprint": "f4d09074",
+    "fingerprint": "83bb7708",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.ComponentAssembled",
@@ -6284,22 +6283,6 @@
       "command-scenarios.ShipmentsRun",
       "command-scenarios.StagesShipped",
       "command-scenarios.ValueAmended",
-      "judgment/obligations.AppliedCriteria",
-      "judgment/obligations.CheckedCriteria",
-      "judgment/obligations.IdentifiedCriteria",
-      "judgment/obligations.PartPublishedCriteria",
-      "judgment/obligations.PrecededCriteria",
-      "judgment/obligations.PublishedCriteria",
-      "judgment/obligations.ReviewedCriteria",
-      "judgment/obligations.RuledCriteria",
-      "judgment/obligations.SafeCriteria",
-      "judgment/obligations.ServedCriteria",
-      "judgment/obligations.VerifiedCriteria",
-      "judgment/rules.LinkedCriteria",
-      "judgment/rules.NeverReachesCriteria",
-      "judgment/rules.ReachesCriteria",
-      "judgment/rules.WithoutEffectsCriteria",
-      "judgment/rules.WordsOfCriteria",
       "scenarios.AdmissionWrittenBeforeTheBody",
       "scenarios.AmendedBodiesRun",
       "scenarios.BranchesClassed",
@@ -6311,100 +6294,94 @@
       "scenarios.ReadApart",
       "scenarios.SealByAnAmendedKey"
     ],
-    "value": 119,
+    "value": 120,
     "ran": [
       {
-        "line": 286,
+        "line": 290,
         "column": 53,
         "run": "both",
         "left": []
       },
       {
-        "line": 291,
+        "line": 295,
         "column": 4,
         "run": "both",
         "left": []
       },
       {
-        "line": 294,
+        "line": 298,
         "column": 4,
         "run": "one-way",
         "left": [
-          300
+          304
         ]
       },
       {
-        "line": 311,
+        "line": 315,
         "column": 29,
         "run": "both",
         "left": []
       },
       {
-        "line": 317,
+        "line": 321,
         "column": 8,
         "run": "both",
         "left": []
       },
       {
-        "line": 320,
+        "line": 324,
         "column": 34,
         "run": "one-way",
         "left": [
-          321
+          325
         ]
       },
       {
-        "line": 321,
+        "line": 325,
         "column": 29,
         "run": "both",
         "left": []
       },
       {
-        "line": 331,
+        "line": 335,
         "column": 10,
         "run": "both",
         "left": []
       },
       {
-        "line": 333,
+        "line": 337,
         "column": 23,
         "run": "both",
         "left": []
       },
       {
-        "line": 346,
+        "line": 350,
         "column": 20,
         "run": "both",
         "left": []
       },
       {
-        "line": 347,
+        "line": 351,
         "column": 11,
         "run": "both",
         "left": []
       },
       {
-        "line": 347,
+        "line": 351,
         "column": 72,
         "run": "one-way",
         "left": [],
         "unwrittenLeft": true
       },
       {
-        "line": 357,
+        "line": 361,
         "column": 8,
         "run": "both",
         "left": []
       },
       {
-        "line": 359,
+        "line": 363,
         "column": 10,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 362,
-        "column": 12,
         "run": "both",
         "left": []
       },
@@ -6416,646 +6393,634 @@
       },
       {
         "line": 370,
+        "column": 12,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 374,
         "column": 29,
         "run": "both",
         "left": []
       },
       {
-        "line": 384,
+        "line": 388,
         "column": 20,
         "run": "one-way",
         "left": [
-          385
+          389
         ]
       },
       {
-        "line": 384,
+        "line": 388,
         "column": 50,
         "run": "one-way",
         "left": [],
         "unwrittenLeft": true
       },
       {
-        "line": 387,
+        "line": 391,
         "column": 32,
         "run": "never",
         "left": [
-          388
+          392
         ],
         "unwrittenLeft": true
       },
       {
-        "line": 391,
+        "line": 395,
         "column": 15,
         "run": "one-way",
         "left": [
-          392
+          396
         ]
       },
       {
-        "line": 392,
+        "line": 396,
         "column": 21,
         "run": "one-way",
         "left": [
-          393
+          397
         ]
       },
       {
-        "line": 417,
+        "line": 421,
         "column": 17,
         "run": "one-way",
         "left": [
-          418
+          422
         ]
       },
       {
-        "line": 431,
+        "line": 435,
         "column": 35,
         "run": "never",
         "left": [
-          432,
-          432
+          436,
+          436
         ]
       },
       {
-        "line": 441,
+        "line": 445,
         "column": 37,
         "run": "one-way",
         "left": [
-          442
+          446
         ]
       },
       {
-        "line": 447,
+        "line": 451,
         "column": 55,
         "run": "one-way",
         "left": [
-          448
+          452
         ]
       },
       {
-        "line": 469,
+        "line": 473,
         "column": 23,
         "run": "one-way",
         "left": [
-          470
+          474
         ]
       },
       {
-        "line": 480,
+        "line": 484,
         "column": 12,
         "run": "both",
         "left": []
       },
       {
-        "line": 481,
+        "line": 485,
         "column": 12,
         "run": "both",
         "left": []
       },
       {
-        "line": 497,
+        "line": 499,
         "column": 10,
         "run": "one-way",
         "left": [],
         "unwrittenLeft": true
       },
       {
-        "line": 499,
-        "column": 10,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 501,
-        "column": 10,
-        "run": "both",
-        "left": []
-      },
-      {
         "line": 503,
-        "column": 10,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 505,
-        "column": 10,
-        "run": "both",
-        "left": []
+        "column": 38,
+        "run": "never",
+        "left": [
+          504
+        ],
+        "unwrittenLeft": true
       },
       {
         "line": 513,
         "column": 10,
-        "run": "both",
-        "left": []
+        "run": "one-way",
+        "left": [],
+        "unwrittenLeft": true
       },
       {
-        "line": 514,
-        "column": 35,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 519,
-        "column": 45,
+        "line": 515,
+        "column": 10,
         "run": "both",
         "left": []
       },
       {
         "line": 517,
-        "column": 8,
-        "run": "one-way",
-        "left": [
-          522
-        ]
+        "column": 10,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 519,
+        "column": 10,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 521,
+        "column": 10,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 529,
+        "column": 10,
+        "run": "both",
+        "left": []
       },
       {
         "line": 530,
+        "column": 35,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 535,
+        "column": 45,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 533,
+        "column": 8,
+        "run": "one-way",
+        "left": [
+          538
+        ]
+      },
+      {
+        "line": 546,
         "column": 14,
         "run": "both",
         "left": []
       },
       {
-        "line": 544,
+        "line": 560,
         "column": 36,
         "run": "one-way",
         "left": [
-          545
+          561
         ]
       },
       {
-        "line": 555,
+        "line": 571,
         "column": 8,
         "run": "one-way",
         "left": [
-          556
+          572
         ]
       },
       {
-        "line": 558,
+        "line": 574,
         "column": 69,
         "run": "never",
         "left": [
-          559
+          575
         ],
         "unwrittenLeft": true
       },
       {
-        "line": 582,
+        "line": 598,
         "column": 80,
         "run": "both",
         "left": []
       },
       {
-        "line": 590,
+        "line": 606,
         "column": 10,
         "run": "both",
         "left": []
       },
       {
-        "line": 591,
+        "line": 607,
         "column": 10,
         "run": "both",
         "left": []
       },
       {
-        "line": 592,
+        "line": 608,
         "column": 21,
         "run": "one-way",
         "left": [
-          593
+          609
         ]
       },
       {
-        "line": 593,
+        "line": 609,
         "column": 21,
         "run": "both",
         "left": []
       },
       {
-        "line": 594,
+        "line": 610,
         "column": 15,
         "run": "one-way",
         "left": [
-          595
+          611
         ]
       },
       {
-        "line": 596,
+        "line": 612,
         "column": 10,
         "run": "both",
         "left": []
       },
       {
-        "line": 597,
+        "line": 613,
         "column": 10,
         "run": "both",
         "left": []
       },
       {
-        "line": 616,
+        "line": 632,
         "column": 41,
         "run": "both",
         "left": []
       },
       {
-        "line": 618,
+        "line": 634,
         "column": 54,
         "run": "both",
         "left": []
       },
       {
-        "line": 620,
+        "line": 636,
         "column": 10,
         "run": "both",
         "left": []
       },
       {
-        "line": 623,
+        "line": 639,
         "column": 19,
         "run": "both",
         "left": []
       },
       {
-        "line": 625,
+        "line": 641,
         "column": 71,
         "run": "both",
         "left": []
       },
       {
-        "line": 626,
+        "line": 642,
         "column": 36,
         "run": "both",
         "left": []
       },
       {
-        "line": 627,
+        "line": 643,
         "column": 12,
         "run": "both",
         "left": []
       },
       {
-        "line": 630,
+        "line": 646,
         "column": 19,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 633,
-        "column": 24,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 637,
-        "column": 10,
         "run": "both",
         "left": []
       },
       {
         "line": 649,
+        "column": 24,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 653,
         "column": 10,
         "run": "both",
         "left": []
       },
       {
-        "line": 650,
+        "line": 665,
+        "column": 10,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 666,
         "column": 10,
         "run": "one-way",
         "left": [
-          651
+          667
         ]
       },
       {
-        "line": 652,
+        "line": 668,
         "column": 20,
         "run": "one-way",
         "left": [
-          653
+          669
         ]
       },
       {
-        "line": 652,
+        "line": 668,
         "column": 68,
         "run": "both",
         "left": []
       },
       {
-        "line": 660,
+        "line": 676,
         "column": 8,
         "run": "both",
         "left": []
       },
       {
-        "line": 669,
+        "line": 685,
         "column": 10,
         "run": "one-way",
         "left": [
-          670
+          686
         ]
       },
       {
-        "line": 671,
+        "line": 687,
         "column": 12,
         "run": "both",
         "left": []
       },
       {
-        "line": 674,
+        "line": 690,
         "column": 12,
         "run": "both",
         "left": []
       },
       {
-        "line": 678,
+        "line": 694,
         "column": 19,
         "run": "both",
         "left": []
       },
       {
-        "line": 681,
+        "line": 697,
         "column": 22,
         "run": "both",
         "left": []
       },
       {
-        "line": 685,
+        "line": 701,
         "column": 31,
         "run": "both",
         "left": []
       },
       {
-        "line": 686,
+        "line": 702,
         "column": 12,
         "run": "both",
         "left": []
       },
       {
-        "line": 687,
+        "line": 703,
         "column": 42,
         "run": "both",
         "left": []
       },
       {
-        "line": 697,
+        "line": 713,
         "column": 13,
         "run": "both",
         "left": []
       },
       {
-        "line": 697,
+        "line": 713,
         "column": 78,
         "run": "one-way",
         "left": [
-          698
+          714
         ]
       },
       {
-        "line": 702,
+        "line": 718,
         "column": 10,
         "run": "one-way",
         "left": [
-          703
+          719
         ]
       },
       {
-        "line": 704,
+        "line": 720,
         "column": 37,
         "run": "one-way",
         "left": [
-          705
+          721
         ]
       },
       {
-        "line": 707,
+        "line": 723,
         "column": 28,
         "run": "both",
         "left": []
       },
       {
-        "line": 707,
+        "line": 723,
         "column": 51,
         "run": "one-way",
         "left": [
-          708
+          724
         ]
       },
       {
-        "line": 708,
+        "line": 724,
         "column": 29,
         "run": "both",
         "left": []
       },
       {
-        "line": 724,
+        "line": 740,
         "column": 6,
         "run": "both",
         "left": []
       },
       {
-        "line": 724,
+        "line": 740,
         "column": 36,
         "run": "both",
         "left": []
       },
       {
-        "line": 724,
+        "line": 740,
         "column": 59,
         "run": "one-way",
         "left": [
-          725
+          741
         ]
       },
       {
-        "line": 727,
+        "line": 743,
         "column": 10,
         "run": "both",
         "left": []
       },
       {
-        "line": 729,
+        "line": 745,
         "column": 19,
         "run": "one-way",
         "left": [],
         "unwrittenLeft": true
       },
       {
-        "line": 731,
+        "line": 747,
         "column": 10,
         "run": "both",
         "left": []
       },
       {
-        "line": 731,
+        "line": 747,
         "column": 50,
         "run": "both",
         "left": []
       },
       {
-        "line": 734,
+        "line": 750,
         "column": 52,
         "run": "both",
         "left": []
       },
       {
-        "line": 735,
+        "line": 751,
         "column": 13,
         "run": "both",
         "left": []
       },
       {
-        "line": 738,
+        "line": 754,
         "column": 10,
         "run": "both",
         "left": []
       },
       {
-        "line": 738,
+        "line": 754,
         "column": 41,
         "run": "both",
         "left": []
       },
       {
-        "line": 739,
+        "line": 755,
         "column": 10,
         "run": "one-way",
         "left": [
-          740
+          756
         ]
       },
       {
-        "line": 741,
+        "line": 757,
         "column": 10,
         "run": "one-way",
         "left": [
-          742
+          758
         ]
       },
       {
-        "line": 741,
+        "line": 757,
         "column": 60,
         "run": "never",
         "left": [
-          742,
-          742
+          758,
+          758
         ]
       },
       {
-        "line": 742,
+        "line": 758,
         "column": 10,
         "run": "both",
         "left": []
       },
       {
-        "line": 742,
+        "line": 758,
         "column": 31,
         "run": "both",
         "left": []
       },
       {
-        "line": 742,
+        "line": 758,
         "column": 32,
         "run": "both",
         "left": []
       },
       {
-        "line": 742,
+        "line": 758,
         "column": 81,
         "run": "one-way",
         "left": [
-          743
+          759
         ]
       },
       {
-        "line": 746,
+        "line": 762,
         "column": 31,
         "run": "one-way",
         "left": [
-          747
+          763
         ]
       },
       {
-        "line": 769,
+        "line": 785,
         "column": 10,
         "run": "both",
         "left": []
       },
       {
-        "line": 776,
+        "line": 792,
         "column": 34,
         "run": "one-way",
         "left": [
-          777
+          793
         ]
       },
       {
-        "line": 791,
+        "line": 795,
+        "column": 35,
+        "run": "one-way",
+        "left": [
+          796
+        ]
+      },
+      {
+        "line": 808,
         "column": 26,
         "run": "both",
         "left": []
       },
       {
-        "line": 791,
+        "line": 808,
         "column": 57,
         "run": "both",
         "left": []
       },
       {
-        "line": 791,
+        "line": 808,
         "column": 86,
         "run": "both",
         "left": []
       },
       {
-        "line": 792,
+        "line": 809,
         "column": 14,
         "run": "one-way",
         "left": [
-          794
+          811
         ]
-      },
-      {
-        "line": 796,
-        "column": 16,
-        "run": "one-way",
-        "left": [
-          797
-        ]
-      },
-      {
-        "line": 798,
-        "column": 16,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 800,
-        "column": 16,
-        "run": "one-way",
-        "left": [
-          802
-        ]
-      },
-      {
-        "line": 803,
-        "column": 16,
-        "run": "one-way",
-        "left": [
-          804
-        ]
-      },
-      {
-        "line": 808,
-        "column": 14,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 810,
-        "column": 14,
-        "run": "both",
-        "left": []
       },
       {
         "line": 813,
@@ -7066,393 +7031,393 @@
         ]
       },
       {
-        "line": 814,
+        "line": 815,
+        "column": 16,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 817,
         "column": 16,
         "run": "one-way",
         "left": [
-          816
+          819
         ]
       },
       {
-        "line": 815,
-        "column": 18,
-        "run": "never",
-        "left": [
-          816
-        ],
-        "unwrittenLeft": true
-      },
-      {
         "line": 820,
-        "column": 69,
+        "column": 16,
         "run": "one-way",
         "left": [
           821
         ]
       },
       {
-        "line": 822,
+        "line": 825,
+        "column": 14,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 827,
+        "column": 14,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 830,
         "column": 16,
         "run": "one-way",
         "left": [
-          823
+          831
         ]
       },
       {
-        "line": 828,
-        "column": 24,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 829,
-        "column": 14,
-        "run": "both",
-        "left": []
-      },
-      {
         "line": 831,
-        "column": 14,
+        "column": 16,
         "run": "one-way",
         "left": [
           833
         ]
       },
       {
-        "line": 835,
+        "line": 832,
+        "column": 18,
+        "run": "never",
+        "left": [
+          833
+        ],
+        "unwrittenLeft": true
+      },
+      {
+        "line": 837,
+        "column": 69,
+        "run": "one-way",
+        "left": [
+          838
+        ]
+      },
+      {
+        "line": 839,
+        "column": 16,
+        "run": "one-way",
+        "left": [
+          840
+        ]
+      },
+      {
+        "line": 845,
+        "column": 24,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 846,
         "column": 14,
         "run": "both",
         "left": []
       },
       {
-        "line": 836,
+        "line": 848,
+        "column": 14,
+        "run": "one-way",
+        "left": [
+          850
+        ]
+      },
+      {
+        "line": 852,
         "column": 14,
         "run": "both",
         "left": []
       },
       {
-        "line": 836,
+        "line": 853,
+        "column": 14,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 853,
         "column": 32,
         "run": "both",
         "left": []
       },
       {
-        "line": 838,
+        "line": 855,
         "column": 27,
         "run": "both",
         "left": []
       },
       {
-        "line": 840,
+        "line": 857,
         "column": 39,
         "run": "both",
         "left": []
       },
       {
-        "line": 841,
+        "line": 858,
         "column": 19,
         "run": "both",
         "left": []
       },
       {
-        "line": 841,
+        "line": 858,
         "column": 82,
         "run": "both",
         "left": []
       },
       {
-        "line": 855,
+        "line": 872,
         "column": 10,
         "run": "both",
         "left": []
-      },
-      {
-        "line": 857,
-        "column": 10,
-        "run": "one-way",
-        "left": [
-          858
-        ]
-      },
-      {
-        "line": 858,
-        "column": 10,
-        "run": "one-way",
-        "left": [
-          859
-        ]
-      },
-      {
-        "line": 859,
-        "column": 15,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 867,
-        "column": 10,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 869,
-        "column": 10,
-        "run": "one-way",
-        "left": [
-          871
-        ]
-      },
-      {
-        "line": 870,
-        "column": 12,
-        "run": "never",
-        "left": [
-          871
-        ],
-        "unwrittenLeft": true
-      },
-      {
-        "line": 873,
-        "column": 22,
-        "run": "one-way",
-        "left": [
-          874
-        ]
       },
       {
         "line": 874,
-        "column": 12,
+        "column": 10,
         "run": "one-way",
         "left": [
           875
         ]
       },
       {
-        "line": 876,
-        "column": 12,
+        "line": 875,
+        "column": 10,
         "run": "one-way",
         "left": [
-          878
+          876
         ]
       },
       {
-        "line": 881,
+        "line": 876,
+        "column": 15,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 884,
+        "column": 10,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 886,
+        "column": 10,
+        "run": "one-way",
+        "left": [
+          888
+        ]
+      },
+      {
+        "line": 887,
+        "column": 12,
+        "run": "never",
+        "left": [
+          888
+        ],
+        "unwrittenLeft": true
+      },
+      {
+        "line": 890,
+        "column": 22,
+        "run": "one-way",
+        "left": [
+          891
+        ]
+      },
+      {
+        "line": 891,
+        "column": 12,
+        "run": "one-way",
+        "left": [
+          892
+        ]
+      },
+      {
+        "line": 893,
+        "column": 12,
+        "run": "one-way",
+        "left": [
+          895
+        ]
+      },
+      {
+        "line": 898,
         "column": 12,
         "run": "both",
         "left": []
       },
       {
-        "line": 882,
+        "line": 899,
         "column": 14,
         "run": "one-way",
         "left": [
-          884
+          901
         ]
       },
       {
-        "line": 888,
+        "line": 905,
         "column": 14,
         "run": "one-way",
         "left": [
-          890
+          907
         ]
       },
       {
-        "line": 900,
+        "line": 917,
         "column": 53,
         "run": "both",
         "left": []
       },
       {
-        "line": 913,
+        "line": 930,
         "column": 12,
         "run": "both",
         "left": []
       },
       {
-        "line": 916,
+        "line": 933,
         "column": 14,
         "run": "one-way",
         "left": [],
         "unwrittenLeft": true
       },
       {
-        "line": 916,
+        "line": 933,
         "column": 35,
         "run": "never",
         "left": [
-          917
+          934
         ],
         "unwrittenLeft": true
       },
       {
-        "line": 924,
+        "line": 941,
         "column": 27,
         "run": "never",
         "left": [
-          925
+          942
         ],
         "unwrittenLeft": true
       },
       {
-        "line": 929,
-        "column": 12,
-        "run": "one-way",
-        "left": [
-          931
-        ]
-      },
-      {
-        "line": 930,
-        "column": 18,
-        "run": "never",
-        "left": [
-          931,
-          931
-        ]
-      },
-      {
-        "line": 942,
-        "column": 12,
-        "run": "one-way",
-        "left": [
-          944
-        ]
-      },
-      {
-        "line": 944,
-        "column": 14,
-        "run": "never",
-        "left": [
-          945,
-          947
-        ]
-      },
-      {
         "line": 946,
-        "column": 16,
-        "run": "never",
+        "column": 12,
+        "run": "one-way",
         "left": [
-          947,
           948
         ]
       },
       {
-        "line": 952,
-        "column": 55,
-        "run": "one-way",
+        "line": 947,
+        "column": 18,
+        "run": "never",
         "left": [
-          955
+          948,
+          948
         ]
       },
       {
-        "line": 953,
-        "column": 73,
-        "run": "one-way",
-        "left": [
-          954
-        ]
-      },
-      {
-        "line": 955,
+        "line": 959,
         "column": 12,
         "run": "one-way",
         "left": [
-          957
+          961
         ]
       },
       {
         "line": 961,
-        "column": 12,
-        "run": "one-way",
+        "column": 14,
+        "run": "never",
         "left": [
-          975
-        ]
-      },
-      {
-        "line": 963,
-        "column": 45,
-        "run": "one-way",
-        "left": [
+          962,
           964
         ]
       },
       {
-        "line": 965,
-        "column": 14,
-        "run": "one-way",
+        "line": 963,
+        "column": 16,
+        "run": "never",
         "left": [
-          967
+          964,
+          965
         ]
       },
       {
-        "line": 971,
-        "column": 29,
+        "line": 969,
+        "column": 55,
         "run": "one-way",
         "left": [
           972
         ]
       },
       {
-        "line": 976,
+        "line": 970,
+        "column": 73,
+        "run": "one-way",
+        "left": [
+          971
+        ]
+      },
+      {
+        "line": 972,
+        "column": 12,
+        "run": "one-way",
+        "left": [
+          974
+        ]
+      },
+      {
+        "line": 978,
+        "column": 12,
+        "run": "one-way",
+        "left": [
+          992
+        ]
+      },
+      {
+        "line": 980,
+        "column": 45,
+        "run": "one-way",
+        "left": [
+          981
+        ]
+      },
+      {
+        "line": 982,
+        "column": 14,
+        "run": "one-way",
+        "left": [
+          984
+        ]
+      },
+      {
+        "line": 988,
+        "column": 29,
+        "run": "one-way",
+        "left": [
+          989
+        ]
+      },
+      {
+        "line": 993,
         "column": 56,
         "run": "both",
         "left": []
       },
       {
-        "line": 983,
+        "line": 1000,
         "column": 10,
         "run": "both",
         "left": []
       },
       {
-        "line": 987,
+        "line": 1004,
         "column": 6,
         "run": "one-way",
         "left": [],
         "unwrittenLeft": true
-      },
-      {
-        "line": 991,
-        "column": 10,
-        "run": "one-way",
-        "left": [
-          993
-        ]
-      },
-      {
-        "line": 992,
-        "column": 23,
-        "run": "never",
-        "left": [
-          993,
-          993
-        ]
-      },
-      {
-        "line": 998,
-        "column": 10,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 999,
-        "column": 12,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 1002,
-        "column": 21,
-        "run": "one-way",
-        "left": [],
-        "unwrittenLeft": true
-      },
-      {
-        "line": 1003,
-        "column": 10,
-        "run": "both",
-        "left": []
       },
       {
         "line": 1008,
@@ -7464,232 +7429,237 @@
       },
       {
         "line": 1009,
-        "column": 8,
+        "column": 23,
         "run": "never",
         "left": [
+          1010,
           1010
-        ],
-        "unwrittenLeft": true
+        ]
       },
       {
-        "line": 1012,
-        "column": 14,
-        "run": "never",
-        "left": [
-          1013
-        ],
-        "unwrittenLeft": true
-      },
-      {
-        "line": 1013,
+        "line": 1015,
         "column": 10,
-        "run": "never",
-        "left": [
-          1014
-        ],
-        "unwrittenLeft": true
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 1016,
+        "column": 12,
+        "run": "both",
+        "left": []
       },
       {
         "line": 1019,
-        "column": 56,
+        "column": 21,
+        "run": "one-way",
+        "left": [],
+        "unwrittenLeft": true
+      },
+      {
+        "line": 1020,
+        "column": 10,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 1025,
+        "column": 10,
+        "run": "one-way",
+        "left": [
+          1027
+        ]
+      },
+      {
+        "line": 1026,
+        "column": 8,
         "run": "never",
         "left": [
-          1020
+          1027
+        ],
+        "unwrittenLeft": true
+      },
+      {
+        "line": 1029,
+        "column": 14,
+        "run": "never",
+        "left": [
+          1030
+        ],
+        "unwrittenLeft": true
+      },
+      {
+        "line": 1030,
+        "column": 10,
+        "run": "never",
+        "left": [
+          1031
         ],
         "unwrittenLeft": true
       },
       {
         "line": 1036,
+        "column": 56,
+        "run": "never",
+        "left": [
+          1037
+        ],
+        "unwrittenLeft": true
+      },
+      {
+        "line": 1053,
         "column": 8,
         "run": "one-way",
         "left": [],
         "unwrittenLeft": true
       },
       {
-        "line": 1042,
+        "line": 1059,
         "column": 14,
         "run": "both",
         "left": []
       },
       {
-        "line": 1043,
+        "line": 1060,
         "column": 23,
         "run": "both",
         "left": []
       },
       {
-        "line": 1043,
+        "line": 1060,
         "column": 45,
         "run": "both",
         "left": []
       },
       {
-        "line": 1044,
+        "line": 1061,
         "column": 14,
         "run": "both",
         "left": []
       },
       {
-        "line": 1051,
+        "line": 1068,
         "column": 12,
         "run": "both",
         "left": []
       },
       {
-        "line": 1080,
+        "line": 1097,
         "column": 17,
         "run": "both",
         "left": []
       },
       {
-        "line": 1085,
+        "line": 1102,
         "column": 100,
         "run": "both",
         "left": []
       },
       {
-        "line": 1101,
+        "line": 1118,
         "column": 36,
         "run": "both",
         "left": []
       },
       {
-        "line": 1103,
+        "line": 1120,
         "column": 21,
         "run": "both",
         "left": []
       },
       {
-        "line": 1107,
+        "line": 1124,
         "column": 31,
         "run": "both",
         "left": []
       },
       {
-        "line": 1107,
+        "line": 1124,
         "column": 42,
         "run": "one-way",
         "left": [
-          1108
+          1125
         ]
       },
       {
-        "line": 1108,
+        "line": 1125,
         "column": 10,
         "run": "both",
         "left": []
       },
       {
-        "line": 1110,
+        "line": 1127,
         "column": 29,
         "run": "one-way",
         "left": [
-          1111
+          1128
         ]
       },
       {
-        "line": 1110,
+        "line": 1127,
         "column": 64,
         "run": "one-way",
         "left": [
-          1111
+          1128
         ]
       },
       {
-        "line": 1112,
+        "line": 1129,
         "column": 14,
         "run": "both",
         "left": []
       },
       {
-        "line": 1135,
+        "line": 1152,
         "column": 22,
         "run": "never",
         "left": [
-          1136
+          1153
         ],
         "unwrittenLeft": true
       },
       {
-        "line": 1137,
+        "line": 1154,
         "column": 20,
         "run": "never",
         "left": [
-          1138
+          1155
         ],
         "unwrittenLeft": true
       },
       {
-        "line": 1151,
+        "line": 1168,
         "column": 19,
         "run": "both",
         "left": []
       },
       {
-        "line": 1151,
+        "line": 1168,
         "column": 8,
         "run": "one-way",
         "left": [
-          1154
+          1171
         ]
       },
       {
-        "line": 1153,
+        "line": 1170,
         "column": 12,
         "run": "never",
         "left": [
-          1154
+          1171
         ],
         "unwrittenLeft": true
       },
       {
-        "line": 1160,
+        "line": 1177,
         "column": 10,
         "run": "both",
         "left": []
       },
       {
-        "line": 1161,
+        "line": 1178,
         "column": 74,
         "run": "both",
         "left": []
-      },
-      {
-        "line": 1163,
-        "column": 10,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 1164,
-        "column": 46,
-        "run": "one-way",
-        "left": [
-          1165
-        ]
-      },
-      {
-        "line": 1170,
-        "column": 15,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 1170,
-        "column": 8,
-        "run": "one-way",
-        "left": [
-          1173
-        ]
-      },
-      {
-        "line": 1172,
-        "column": 15,
-        "run": "never",
-        "left": [
-          1173
-        ],
-        "unwrittenLeft": true
       },
       {
         "line": 1180,
@@ -7699,1027 +7669,1064 @@
       },
       {
         "line": 1181,
-        "column": 10,
+        "column": 46,
         "run": "one-way",
         "left": [
           1182
         ]
       },
       {
-        "line": 1185,
-        "column": 12,
+        "line": 1187,
+        "column": 15,
         "run": "both",
         "left": []
       },
       {
         "line": 1187,
+        "column": 8,
+        "run": "one-way",
+        "left": [
+          1190
+        ]
+      },
+      {
+        "line": 1189,
+        "column": 15,
+        "run": "never",
+        "left": [
+          1190
+        ],
+        "unwrittenLeft": true
+      },
+      {
+        "line": 1197,
+        "column": 10,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 1198,
+        "column": 10,
+        "run": "one-way",
+        "left": [
+          1199
+        ]
+      },
+      {
+        "line": 1202,
+        "column": 12,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 1204,
         "column": 24,
         "run": "both",
         "left": []
       },
       {
-        "line": 1196,
+        "line": 1213,
         "column": 10,
         "run": "both",
         "left": []
       },
       {
-        "line": 1197,
+        "line": 1214,
         "column": 35,
         "run": "one-way",
         "left": [
-          1198
+          1215
         ]
       },
       {
-        "line": 1204,
+        "line": 1221,
         "column": 10,
         "run": "both",
         "left": []
       },
       {
-        "line": 1205,
+        "line": 1222,
         "column": 22,
         "run": "both",
         "left": []
       },
       {
-        "line": 1206,
-        "column": 10,
-        "run": "one-way",
-        "left": [
-          1207
-        ]
-      },
-      {
-        "line": 1215,
-        "column": 12,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 1216,
-        "column": 12,
-        "run": "one-way",
-        "left": [
-          1218
-        ]
-      },
-      {
-        "line": 1217,
-        "column": 74,
-        "run": "never",
-        "left": [
-          1218
-        ],
-        "unwrittenLeft": true
-      },
-      {
-        "line": 1222,
-        "column": 24,
-        "run": "one-way",
-        "left": [
-          1223
-        ]
-      },
-      {
         "line": 1223,
-        "column": 26,
+        "column": 10,
         "run": "one-way",
         "left": [
           1224
         ]
       },
       {
-        "line": 1224,
-        "column": 14,
+        "line": 1232,
+        "column": 12,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 1233,
+        "column": 12,
         "run": "one-way",
         "left": [
-          1226
+          1235
         ]
       },
       {
-        "line": 1227,
-        "column": 14,
-        "run": "one-way",
-        "left": [
-          1228
-        ]
-      },
-      {
-        "line": 1229,
-        "column": 26,
-        "run": "one-way",
-        "left": [
-          1230
-        ]
-      },
-      {
-        "line": 1230,
-        "column": 14,
-        "run": "one-way",
-        "left": [
-          1232
-        ]
-      },
-      {
-        "line": 1231,
-        "column": 99,
+        "line": 1234,
+        "column": 74,
         "run": "never",
         "left": [
-          1232
+          1235
         ],
         "unwrittenLeft": true
       },
       {
+        "line": 1239,
+        "column": 24,
+        "run": "one-way",
+        "left": [
+          1240
+        ]
+      },
+      {
+        "line": 1240,
+        "column": 26,
+        "run": "one-way",
+        "left": [
+          1241
+        ]
+      },
+      {
+        "line": 1241,
+        "column": 14,
+        "run": "one-way",
+        "left": [
+          1243
+        ]
+      },
+      {
         "line": 1244,
+        "column": 14,
+        "run": "one-way",
+        "left": [
+          1245
+        ]
+      },
+      {
+        "line": 1246,
+        "column": 26,
+        "run": "one-way",
+        "left": [
+          1247
+        ]
+      },
+      {
+        "line": 1247,
+        "column": 14,
+        "run": "one-way",
+        "left": [
+          1249
+        ]
+      },
+      {
+        "line": 1248,
+        "column": 99,
+        "run": "never",
+        "left": [
+          1249
+        ],
+        "unwrittenLeft": true
+      },
+      {
+        "line": 1261,
         "column": 10,
         "run": "both",
         "left": []
       },
       {
-        "line": 1245,
+        "line": 1262,
         "column": 37,
         "run": "both",
         "left": []
       },
       {
-        "line": 1247,
+        "line": 1264,
         "column": 19,
         "run": "both",
         "left": []
       },
       {
-        "line": 1249,
+        "line": 1266,
         "column": 22,
         "run": "both",
         "left": []
       },
       {
-        "line": 1250,
+        "line": 1267,
         "column": 122,
         "run": "one-way",
         "left": [
-          1251
+          1268
         ]
       },
       {
-        "line": 1252,
+        "line": 1269,
         "column": 22,
         "run": "both",
         "left": []
       },
       {
-        "line": 1252,
+        "line": 1269,
         "column": 30,
         "run": "one-way",
         "left": [
-          1253
+          1270
         ]
       },
       {
-        "line": 1252,
+        "line": 1269,
         "column": 143,
         "run": "one-way",
         "left": [
-          1253
+          1270
         ]
       },
       {
-        "line": 1253,
+        "line": 1270,
         "column": 88,
         "run": "both",
         "left": []
       },
       {
-        "line": 1257,
+        "line": 1274,
         "column": 8,
         "run": "one-way",
         "left": [
-          1260
+          1277
         ]
       },
       {
-        "line": 1262,
+        "line": 1279,
         "column": 12,
         "run": "both",
         "left": []
       },
       {
-        "line": 1263,
+        "line": 1280,
         "column": 26,
         "run": "one-way",
         "left": [
-          1264
+          1281
         ]
       },
       {
-        "line": 1264,
+        "line": 1281,
         "column": 17,
         "run": "one-way",
         "left": [
-          1265
+          1282
         ]
       },
       {
-        "line": 1266,
+        "line": 1283,
         "column": 12,
         "run": "one-way",
         "left": [],
         "unwrittenLeft": true
       },
       {
-        "line": 1266,
+        "line": 1283,
         "column": 49,
         "run": "one-way",
         "left": [
-          1267
+          1284
         ]
       },
       {
-        "line": 1271,
+        "line": 1288,
         "column": 12,
         "run": "one-way",
         "left": [
-          1272
+          1289
         ]
       },
       {
-        "line": 1273,
+        "line": 1290,
         "column": 12,
         "run": "one-way",
         "left": [
-          1275
+          1292
         ]
       },
       {
-        "line": 1274,
+        "line": 1291,
         "column": 17,
         "run": "never",
         "left": [
-          1275
+          1292
         ],
         "unwrittenLeft": true
       },
       {
-        "line": 1284,
+        "line": 1301,
         "column": 10,
         "run": "both",
         "left": []
       },
       {
-        "line": 1292,
+        "line": 1309,
         "column": 10,
         "run": "both",
         "left": []
       },
       {
-        "line": 1296,
+        "line": 1313,
         "column": 23,
         "run": "both",
         "left": []
       },
       {
-        "line": 1297,
+        "line": 1314,
         "column": 30,
         "run": "both",
         "left": []
       },
       {
-        "line": 1299,
+        "line": 1316,
         "column": 17,
         "run": "one-way",
         "left": [
-          1300
+          1317
         ]
       },
       {
-        "line": 1302,
+        "line": 1319,
         "column": 47,
         "run": "both",
         "left": []
       },
       {
-        "line": 1305,
+        "line": 1322,
         "column": 12,
         "run": "both",
         "left": []
       },
       {
-        "line": 1307,
+        "line": 1324,
         "column": 43,
         "run": "both",
         "left": []
       },
       {
-        "line": 1307,
+        "line": 1324,
         "column": 77,
         "run": "both",
         "left": []
       },
       {
-        "line": 1313,
+        "line": 1330,
         "column": 46,
         "run": "one-way",
         "left": [
-          1314
+          1331
         ]
       },
       {
-        "line": 1313,
+        "line": 1330,
         "column": 72,
         "run": "both",
         "left": []
       },
       {
-        "line": 1318,
+        "line": 1335,
         "column": 34,
         "run": "both",
         "left": []
       },
       {
-        "line": 1323,
+        "line": 1340,
         "column": 10,
         "run": "both",
         "left": []
       },
       {
-        "line": 1325,
+        "line": 1342,
         "column": 43,
         "run": "both",
         "left": []
       },
       {
-        "line": 1335,
+        "line": 1352,
         "column": 12,
         "run": "both",
         "left": []
       },
       {
-        "line": 1337,
+        "line": 1354,
         "column": 33,
         "run": "one-way",
         "left": [
-          1338
+          1355
         ]
       },
       {
-        "line": 1338,
+        "line": 1355,
         "column": 14,
         "run": "one-way",
         "left": [],
         "unwrittenLeft": true
       },
       {
-        "line": 1344,
+        "line": 1361,
         "column": 52,
         "run": "one-way",
         "left": [
-          1345
+          1362
         ]
-      },
-      {
-        "line": 1348,
-        "column": 12,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 1350,
-        "column": 12,
-        "run": "one-way",
-        "left": [
-          1352
-        ]
-      },
-      {
-        "line": 1355,
-        "column": 32,
-        "run": "one-way",
-        "left": [
-          1356
-        ]
-      },
-      {
-        "line": 1359,
-        "column": 69,
-        "run": "both",
-        "left": []
       },
       {
         "line": 1365,
-        "column": 22,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 1366,
         "column": 12,
         "run": "both",
         "left": []
       },
       {
         "line": 1367,
+        "column": 12,
+        "run": "one-way",
+        "left": [
+          1369
+        ]
+      },
+      {
+        "line": 1372,
+        "column": 32,
+        "run": "one-way",
+        "left": [
+          1373
+        ]
+      },
+      {
+        "line": 1376,
+        "column": 69,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 1382,
+        "column": 22,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 1383,
+        "column": 12,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 1384,
         "column": 30,
         "run": "one-way",
         "left": [],
         "unwrittenLeft": true
       },
       {
-        "line": 1376,
+        "line": 1393,
         "column": 31,
         "run": "one-way",
         "left": [
-          1377
+          1394
         ]
       },
       {
-        "line": 1384,
+        "line": 1401,
         "column": 10,
         "run": "both",
         "left": []
-      },
-      {
-        "line": 1389,
-        "column": 8,
-        "run": "one-way",
-        "left": [
-          1392
-        ]
-      },
-      {
-        "line": 1394,
-        "column": 12,
-        "run": "one-way",
-        "left": [
-          1395
-        ]
-      },
-      {
-        "line": 1402,
-        "column": 10,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 1405,
-        "column": 21,
-        "run": "one-way",
-        "left": [
-          1406
-        ]
       },
       {
         "line": 1406,
-        "column": 58,
+        "column": 8,
         "run": "one-way",
         "left": [
-          1407
+          1409
         ]
       },
       {
         "line": 1411,
         "column": 12,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 1411,
-        "column": 8,
         "run": "one-way",
         "left": [
-          1413
+          1412
         ]
       },
       {
-        "line": 1422,
-        "column": 24,
+        "line": 1419,
+        "column": 10,
         "run": "both",
         "left": []
       },
       {
+        "line": 1422,
+        "column": 21,
+        "run": "one-way",
+        "left": [
+          1423
+        ]
+      },
+      {
         "line": 1423,
-        "column": 10,
+        "column": 58,
         "run": "one-way",
         "left": [
           1424
         ]
       },
       {
-        "line": 1429,
-        "column": 55,
+        "line": 1428,
+        "column": 12,
         "run": "both",
         "left": []
       },
       {
-        "line": 1432,
-        "column": 12,
+        "line": 1428,
+        "column": 8,
         "run": "one-way",
-        "left": [],
-        "unwrittenLeft": true
+        "left": [
+          1430
+        ]
       },
       {
         "line": 1439,
-        "column": 39,
-        "run": "one-way",
-        "left": [
-          1440
-        ]
+        "column": 24,
+        "run": "both",
+        "left": []
       },
       {
         "line": 1440,
         "column": 10,
         "run": "one-way",
         "left": [
-          1442
+          1441
         ]
       },
       {
-        "line": 1455,
+        "line": 1446,
+        "column": 55,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 1449,
+        "column": 12,
+        "run": "one-way",
+        "left": [],
+        "unwrittenLeft": true
+      },
+      {
+        "line": 1456,
+        "column": 39,
+        "run": "one-way",
+        "left": [
+          1457
+        ]
+      },
+      {
+        "line": 1457,
+        "column": 10,
+        "run": "one-way",
+        "left": [
+          1459
+        ]
+      },
+      {
+        "line": 1472,
         "column": 10,
         "run": "both",
         "left": []
       },
       {
-        "line": 1458,
+        "line": 1475,
         "column": 8,
         "run": "one-way",
         "left": [
-          1461
+          1478
         ]
       },
       {
-        "line": 1460,
+        "line": 1477,
         "column": 12,
         "run": "never",
         "left": [
-          1461
+          1478
         ],
         "unwrittenLeft": true
       },
       {
-        "line": 1463,
+        "line": 1480,
         "column": 10,
         "run": "both",
         "left": []
       },
       {
-        "line": 1480,
+        "line": 1497,
         "column": 15,
         "run": "one-way",
         "left": [
-          1481
+          1498
         ]
       },
       {
-        "line": 1487,
+        "line": 1504,
         "column": 70,
         "run": "both",
         "left": []
       },
       {
-        "line": 1488,
+        "line": 1505,
         "column": 10,
         "run": "both",
         "left": []
       },
       {
-        "line": 1489,
+        "line": 1506,
         "column": 13,
         "run": "one-way",
         "left": [
-          1490
+          1507
         ]
       },
       {
-        "line": 1489,
+        "line": 1506,
         "column": 66,
         "run": "one-way",
         "left": [
-          1490
+          1507
         ]
       },
       {
-        "line": 1489,
+        "line": 1506,
         "column": 90,
         "run": "one-way",
         "left": [
-          1490
+          1507
         ]
       },
       {
-        "line": 1494,
+        "line": 1511,
         "column": 6,
         "run": "both",
         "left": []
       },
       {
-        "line": 1500,
+        "line": 1517,
         "column": 10,
         "run": "both",
         "left": []
       },
       {
-        "line": 1503,
+        "line": 1520,
         "column": 10,
         "run": "both",
         "left": []
       },
       {
-        "line": 1508,
+        "line": 1525,
         "column": 14,
         "run": "one-way",
         "left": [
-          1509
+          1526
         ]
       },
       {
-        "line": 1509,
+        "line": 1526,
         "column": 48,
         "run": "both",
         "left": []
       },
       {
-        "line": 1510,
+        "line": 1527,
         "column": 42,
         "run": "one-way",
         "left": [
-          1511
+          1528
         ]
       },
       {
-        "line": 1511,
+        "line": 1528,
         "column": 14,
         "run": "one-way",
         "left": [
-          1512
+          1529
         ]
       },
       {
-        "line": 1513,
+        "line": 1530,
         "column": 127,
         "run": "one-way",
         "left": [
-          1514
+          1531
         ]
       },
       {
-        "line": 1518,
+        "line": 1535,
         "column": 61,
         "run": "one-way",
         "left": [
-          1519
+          1536
         ]
       },
       {
-        "line": 1522,
+        "line": 1539,
         "column": 10,
         "run": "both",
         "left": []
       },
       {
-        "line": 1523,
+        "line": 1540,
         "column": 12,
         "run": "both",
         "left": []
       },
       {
-        "line": 1523,
+        "line": 1540,
         "column": 54,
         "run": "both",
         "left": []
       },
       {
-        "line": 1531,
+        "line": 1548,
         "column": 18,
         "run": "one-way",
         "left": [],
         "unwrittenLeft": true
       },
       {
-        "line": 1532,
+        "line": 1549,
         "column": 12,
         "run": "one-way",
         "left": [
-          1533
+          1550
         ]
       },
       {
-        "line": 1535,
+        "line": 1552,
         "column": 12,
         "run": "one-way",
         "left": [],
         "unwrittenLeft": true
       },
       {
-        "line": 1539,
+        "line": 1556,
         "column": 16,
         "run": "never",
         "left": [
-          1540,
-          1540
+          1557,
+          1557
         ]
       },
       {
-        "line": 1542,
+        "line": 1559,
         "column": 10,
         "run": "one-way",
         "left": [
-          1543
+          1560
         ]
       },
       {
-        "line": 1546,
+        "line": 1563,
         "column": 46,
         "run": "one-way",
         "left": [
-          1547
+          1564
         ]
       },
       {
-        "line": 1546,
+        "line": 1563,
         "column": 51,
         "run": "one-way",
         "left": [
-          1547
+          1564
         ]
       },
       {
-        "line": 1547,
+        "line": 1564,
         "column": 10,
         "run": "one-way",
         "left": [
-          1548
+          1565
         ]
       },
       {
-        "line": 1548,
+        "line": 1565,
         "column": 163,
         "run": "one-way",
         "left": [
-          1549
+          1566
         ]
       },
       {
-        "line": 1553,
+        "line": 1570,
         "column": 37,
         "run": "one-way",
         "left": [
-          1554
+          1571
         ]
       },
       {
-        "line": 1555,
+        "line": 1572,
         "column": 10,
         "run": "one-way",
         "left": [
-          1556
+          1573
         ]
       },
       {
-        "line": 1556,
+        "line": 1573,
         "column": 50,
         "run": "both",
         "left": []
       },
       {
-        "line": 1557,
+        "line": 1574,
         "column": 13,
         "run": "one-way",
         "left": [
-          1558
+          1575
         ]
       },
       {
-        "line": 1562,
+        "line": 1579,
         "column": 10,
         "run": "both",
         "left": []
       },
       {
-        "line": 1563,
+        "line": 1580,
         "column": 49,
         "run": "one-way",
         "left": [],
         "unwrittenLeft": true
       },
       {
-        "line": 1566,
+        "line": 1583,
         "column": 12,
         "run": "both",
         "left": []
       },
       {
-        "line": 1567,
+        "line": 1584,
         "column": 14,
         "run": "one-way",
         "left": [],
         "unwrittenLeft": true
       },
       {
-        "line": 1568,
+        "line": 1585,
         "column": 19,
         "run": "both",
         "left": []
       },
       {
-        "line": 1572,
+        "line": 1589,
         "column": 59,
         "run": "both",
         "left": []
       },
       {
-        "line": 1575,
+        "line": 1592,
         "column": 24,
         "run": "one-way",
         "left": [
-          1576
+          1593
         ]
       },
       {
-        "line": 1576,
+        "line": 1593,
         "column": 21,
         "run": "one-way",
         "left": [
-          1579
+          1596
         ]
       },
       {
-        "line": 1578,
+        "line": 1595,
         "column": 38,
         "run": "never",
         "left": [
-          1579
+          1596
         ],
         "unwrittenLeft": true
       },
       {
-        "line": 1584,
+        "line": 1601,
         "column": 40,
         "run": "never",
         "left": [
-          1585,
-          1585
+          1602,
+          1602
         ]
       },
       {
-        "line": 1591,
+        "line": 1608,
         "column": 15,
         "run": "never",
         "left": [
-          1592
+          1609
         ],
         "unwrittenLeft": true
       },
       {
-        "line": 1592,
+        "line": 1609,
         "column": 16,
         "run": "never",
         "left": [
-          1593
+          1610
         ],
         "unwrittenLeft": true
       },
       {
-        "line": 1598,
+        "line": 1615,
         "column": 10,
         "run": "both",
         "left": []
       },
       {
-        "line": 1601,
+        "line": 1618,
         "column": 8,
         "run": "one-way",
         "left": [
-          1604
+          1621
         ]
       },
       {
-        "line": 1603,
+        "line": 1620,
         "column": 12,
         "run": "never",
         "left": [
-          1604
+          1621
         ],
         "unwrittenLeft": true
       },
       {
-        "line": 1606,
+        "line": 1623,
         "column": 19,
         "run": "one-way",
         "left": [
-          1607
+          1624
         ]
       },
       {
-        "line": 1607,
+        "line": 1624,
         "column": 116,
         "run": "one-way",
         "left": [
-          1608
+          1625
         ]
       },
       {
-        "line": 1615,
+        "line": 1632,
         "column": 21,
         "run": "both",
         "left": []
       },
       {
-        "line": 1616,
+        "line": 1633,
         "column": 13,
         "run": "both",
         "left": []
       },
       {
-        "line": 1623,
+        "line": 1640,
         "column": 8,
         "run": "both",
         "left": []
       },
       {
-        "line": 1624,
+        "line": 1641,
         "column": 10,
         "run": "one-way",
         "left": [],
         "unwrittenLeft": true
       },
       {
-        "line": 1628,
+        "line": 1645,
         "column": 12,
         "run": "one-way",
         "left": [
-          1630
+          1647
         ]
       },
       {
-        "line": 1639,
+        "line": 1656,
         "column": 64,
         "run": "both",
         "left": []
       },
       {
-        "line": 1642,
+        "line": 1659,
         "column": 19,
         "run": "both",
         "left": []
       },
       {
-        "line": 1643,
+        "line": 1660,
         "column": 20,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 1650,
-        "column": 8,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 1653,
-        "column": 8,
-        "run": "one-way",
-        "left": [
-          1656
-        ]
-      },
-      {
-        "line": 1658,
-        "column": 20,
-        "run": "one-way",
-        "left": [
-          1659
-        ]
-      },
-      {
-        "line": 1658,
-        "column": 68,
         "run": "both",
         "left": []
       },
       {
         "line": 1667,
+        "column": 8,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 1670,
+        "column": 8,
+        "run": "one-way",
+        "left": [
+          1673
+        ]
+      },
+      {
+        "line": 1675,
+        "column": 20,
+        "run": "one-way",
+        "left": [
+          1676
+        ]
+      },
+      {
+        "line": 1675,
+        "column": 68,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 1684,
         "column": 10,
         "run": "both",
         "left": []
       },
       {
-        "line": 1671,
+        "line": 1688,
         "column": 35,
         "run": "both",
         "left": []
       }
     ],
-    "signature": "attribution",
-    "seal": "d3a20d44fad4076baeb177ccac5f19e3eb65dd94eeb890b2619e641305a7c152"
+    "signature": "ssh",
+    "seal": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg+0iF9eZOvgoRB51NSWy/wuDUuY\nGmL8+cpw6OJwMvppIAAAAOdHJhbWUtZXZpZGVuY2UAAAAAAAAABnNoYTUxMgAAAFMAAAAL\nc3NoLWVkMjU1MTkAAABAJaGHj7zLdGZ45XhNkmP4qg4EcSNv5ePEaovKB1vBf2GkI0t3zJ\nCmSEe/I3MlmqTPyzja9oYQerkVlxSxH6TxDA==\n-----END SSH SIGNATURE-----"
   },
   {
     "node": "engine.Cycles",
     "source": "measured",
-    "at": "2026-12-23",
+    "at": "2026-12-26",
     "by": "claude",
-    "fingerprint": "98dec15c",
+    "fingerprint": "878f72f2",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.ComponentAssembled",
@@ -8778,13 +8785,13 @@
         "left": []
       }
     ],
-    "signature": "attribution",
-    "seal": "c8dfd319e67fea4ae734efe54ae5c7b6c3d454ea42f0669d49502c93ca08bdf7"
+    "signature": "ssh",
+    "seal": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg+0iF9eZOvgoRB51NSWy/wuDUuY\nGmL8+cpw6OJwMvppIAAAAOdHJhbWUtZXZpZGVuY2UAAAAAAAAABnNoYTUxMgAAAFMAAAAL\nc3NoLWVkMjU1MTkAAABATM/Y29hVD3+G/t4iEIcWPvFD4/4iwCVvOn0aDvAvNS/vhFzEGe\nhg4zyqy0WD6Qhso0UpzyrFNWUm1nnsn54LAg==\n-----END SSH SIGNATURE-----"
   },
   {
     "node": "engine.DateBundle",
     "source": "measured",
-    "at": "2026-12-23",
+    "at": "2026-12-26",
     "by": "claude",
     "fingerprint": "d0496e56",
     "scenarios": [],
@@ -8836,15 +8843,15 @@
         "unwrittenLeft": true
       }
     ],
-    "signature": "attribution",
-    "seal": "d434f88435106608fec6ca1c565b658dfc7d6780f0b6764dd7524858f05437b8"
+    "signature": "ssh",
+    "seal": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg+0iF9eZOvgoRB51NSWy/wuDUuY\nGmL8+cpw6OJwMvppIAAAAOdHJhbWUtZXZpZGVuY2UAAAAAAAAABnNoYTUxMgAAAFMAAAAL\nc3NoLWVkMjU1MTkAAABA1H+E/jLHEjQXAIwreq5m5pJFLwc6mVDtL9YzC6Lv0JQEGkSiRf\nZmarUFib4jvhK2aiYB5qFXIJma3DIob+DYBA==\n-----END SSH SIGNATURE-----"
   },
   {
     "node": "engine.EngineFingerprint",
     "source": "measured",
-    "at": "2026-12-23",
+    "at": "2026-12-26",
     "by": "claude",
-    "fingerprint": "be954846",
+    "fingerprint": "05866abf",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.AdvanceInMemory",
@@ -8955,15 +8962,15 @@
         ]
       }
     ],
-    "signature": "attribution",
-    "seal": "fdd4a2809bd8ce8f8c6ca58f987e461369ea4868452464806885004a0349700e"
+    "signature": "ssh",
+    "seal": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg+0iF9eZOvgoRB51NSWy/wuDUuY\nGmL8+cpw6OJwMvppIAAAAOdHJhbWUtZXZpZGVuY2UAAAAAAAAABnNoYTUxMgAAAFMAAAAL\nc3NoLWVkMjU1MTkAAABA3pgDYW+c/LiAa4lCI75GRUygTrvMswzTnyStVJ8/Zwldy/P3C2\n7rcnm6985MXIuPSXAj+Cbg1Q8VX8wNatNvBg==\n-----END SSH SIGNATURE-----"
   },
   {
     "node": "engine.Fingerprints",
     "source": "measured",
-    "at": "2026-12-23",
+    "at": "2026-12-26",
     "by": "claude",
-    "fingerprint": "4522d283",
+    "fingerprint": "41b265c6",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.ComponentAssembled",
@@ -9023,15 +9030,15 @@
         "left": []
       }
     ],
-    "signature": "attribution",
-    "seal": "c1c6845e54be0ba1f9561620f1387f69290006ab9cabba3a759d394fc29dbfca"
+    "signature": "ssh",
+    "seal": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg+0iF9eZOvgoRB51NSWy/wuDUuY\nGmL8+cpw6OJwMvppIAAAAOdHJhbWUtZXZpZGVuY2UAAAAAAAAABnNoYTUxMgAAAFMAAAAL\nc3NoLWVkMjU1MTkAAABAQYLpZM21uOP5lSP34YvSsW6nNEM9BczXNO8GCpbF3jXrqWAupq\nlRJk2HynN9UbYfu0DZ0jixWxyd49Kjb9C6CA==\n-----END SSH SIGNATURE-----"
   },
   {
     "node": "engine.FreshMeasure",
     "source": "measured",
-    "at": "2026-12-23",
+    "at": "2026-12-26",
     "by": "claude",
-    "fingerprint": "c4c62b73",
+    "fingerprint": "2c6eb294",
     "scenarios": [
       "command-scenarios.MeasuredOnDemand"
     ],
@@ -9066,15 +9073,15 @@
         ]
       }
     ],
-    "signature": "attribution",
-    "seal": "cc242b2877287d14dc5da9529f2642eb00f0f0c4e9c928c619e9f37c343656fa"
+    "signature": "ssh",
+    "seal": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg+0iF9eZOvgoRB51NSWy/wuDUuY\nGmL8+cpw6OJwMvppIAAAAOdHJhbWUtZXZpZGVuY2UAAAAAAAAABnNoYTUxMgAAAFMAAAAL\nc3NoLWVkMjU1MTkAAABAiC7KquzuGtU9qFIgLwstZFw4Yh3SnK/9j53HIgBV+ndYSbB+GU\nofoE0glgMks3gfDe4gwr8r3ZbCDG9j7w7jAw==\n-----END SSH SIGNATURE-----"
   },
   {
     "node": "engine.GraphApi",
     "source": "measured",
-    "at": "2026-12-23",
+    "at": "2026-12-26",
     "by": "claude",
-    "fingerprint": "d3e7ac27",
+    "fingerprint": "aafc8123",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.AdvanceStopsOrRefuses",
@@ -9715,15 +9722,15 @@
         ]
       }
     ],
-    "signature": "attribution",
-    "seal": "8dd6635cdccaddca9689bed33764b5b430b1ee4617d094a41c931236559db842"
+    "signature": "ssh",
+    "seal": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg+0iF9eZOvgoRB51NSWy/wuDUuY\nGmL8+cpw6OJwMvppIAAAAOdHJhbWUtZXZpZGVuY2UAAAAAAAAABnNoYTUxMgAAAFMAAAAL\nc3NoLWVkMjU1MTkAAABAVlm5DyGk+P43ciJmoQJ5wzlIvaz+B7uzn3qt4NcVgYkeEtiwx6\nXCSVmj4u5hQHwhy1EaeIadA/cs686RZ95fCA==\n-----END SSH SIGNATURE-----"
   },
   {
     "node": "engine.JudgedHarder",
     "source": "measured",
-    "at": "2026-12-23",
+    "at": "2026-12-26",
     "by": "claude",
-    "fingerprint": "6a73abfe",
+    "fingerprint": "2247eecd",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.ComponentAssembled",
@@ -9793,15 +9800,15 @@
         "left": []
       }
     ],
-    "signature": "attribution",
-    "seal": "06f59c19d4df27c028886f5e12f9817aa2034ee1abb38840f64f8a79e9c12441"
+    "signature": "ssh",
+    "seal": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg+0iF9eZOvgoRB51NSWy/wuDUuY\nGmL8+cpw6OJwMvppIAAAAOdHJhbWUtZXZpZGVuY2UAAAAAAAAABnNoYTUxMgAAAFMAAAAL\nc3NoLWVkMjU1MTkAAABAvhTUU8nMPaBjX4AMQ/L3G5h7qmtlRS5gTvb5HHBN5KoWluq6Jo\n51gAKLaQG9h1c/VqS1nNEpCZ0OzytAsXEcBA==\n-----END SSH SIGNATURE-----"
   },
   {
     "node": "engine.Laws",
     "source": "measured",
-    "at": "2026-12-23",
+    "at": "2026-12-26",
     "by": "claude",
-    "fingerprint": "afbe625c",
+    "fingerprint": "52543fac",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.ComponentAssembled",
@@ -10363,15 +10370,15 @@
         ]
       }
     ],
-    "signature": "attribution",
-    "seal": "310a0a75705ccfdca10d00f494af5445d17a13bca0f91c832ab0b149e968a48f"
+    "signature": "ssh",
+    "seal": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg+0iF9eZOvgoRB51NSWy/wuDUuY\nGmL8+cpw6OJwMvppIAAAAOdHJhbWUtZXZpZGVuY2UAAAAAAAAABnNoYTUxMgAAAFMAAAAL\nc3NoLWVkMjU1MTkAAABAslQi0EFSyyB5F3Duyf8ctTKpfmQjUS5hsCfCgAg71Dt+w6M1rp\nOstfSgTa0t2SAiFcOjnvpsXPlfyEk4vOWMBw==\n-----END SSH SIGNATURE-----"
   },
   {
     "node": "engine.Lock",
     "source": "measured",
-    "at": "2026-12-23",
+    "at": "2026-12-26",
     "by": "claude",
-    "fingerprint": "2d256a07",
+    "fingerprint": "358a5e9e",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.ComponentAssembled",
@@ -10573,15 +10580,15 @@
         "left": []
       }
     ],
-    "signature": "attribution",
-    "seal": "91b89fb6cca2ac54c047cda7780f7391c9f251a633b865c1368fb6b98e7d3054"
+    "signature": "ssh",
+    "seal": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg+0iF9eZOvgoRB51NSWy/wuDUuY\nGmL8+cpw6OJwMvppIAAAAOdHJhbWUtZXZpZGVuY2UAAAAAAAAABnNoYTUxMgAAAFMAAAAL\nc3NoLWVkMjU1MTkAAABAjXFF8oakctbZ6aV07HtuN3gEkM5WrmruoCyTeODoKrXBck71s/\nPhgGF1s2Xbr4ZYREXi9+NefW6KWeetYAgTCg==\n-----END SSH SIGNATURE-----"
   },
   {
     "node": "engine.MachineOutputs",
     "source": "measured",
-    "at": "2026-12-23",
+    "at": "2026-12-26",
     "by": "claude",
-    "fingerprint": "43c01f65",
+    "fingerprint": "c1425123",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.EngineApiGiven",
@@ -10712,15 +10719,15 @@
         "left": []
       }
     ],
-    "signature": "attribution",
-    "seal": "e2f12408936d70547607ffe1ce71bf7547bc3c5f6941fe5ccd0059a3df541fae"
+    "signature": "ssh",
+    "seal": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg+0iF9eZOvgoRB51NSWy/wuDUuY\nGmL8+cpw6OJwMvppIAAAAOdHJhbWUtZXZpZGVuY2UAAAAAAAAABnNoYTUxMgAAAFMAAAAL\nc3NoLWVkMjU1MTkAAABAF7XW2rKr/nQaIiJV0pyAhg7DPkRBObFkIxtO80LJDgi4wcEdBV\ngGOfruN4UxmgTsF4Atu0BSiqihoCFgYnWhDw==\n-----END SSH SIGNATURE-----"
   },
   {
     "node": "engine.PackagesWhereTheyLie",
     "source": "measured",
-    "at": "2026-12-23",
+    "at": "2026-12-26",
     "by": "claude",
-    "fingerprint": "8e497f97",
+    "fingerprint": "d378c285",
     "scenarios": [
       "command-scenarios.PackagesInstalledWhereTheyLie",
       "command-scenarios.ShipmentsRun"
@@ -10744,15 +10751,15 @@
         ]
       }
     ],
-    "signature": "attribution",
-    "seal": "3a3d2d626b7c7d6b276d11889463df99055dece936b60114cc9e2710ad624c37"
+    "signature": "ssh",
+    "seal": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg+0iF9eZOvgoRB51NSWy/wuDUuY\nGmL8+cpw6OJwMvppIAAAAOdHJhbWUtZXZpZGVuY2UAAAAAAAAABnNoYTUxMgAAAFMAAAAL\nc3NoLWVkMjU1MTkAAABAfnOiQ+kUW9Vh1P4aGA+w9Sg4Ud/BTU7Js0pdROeyqnsjm5dtpl\nO/bl3//DhFyL2i4aT66kdcgLZpsSG3weoxCA==\n-----END SSH SIGNATURE-----"
   },
   {
     "node": "engine.PayloadBuilder",
     "source": "measured",
-    "at": "2026-12-23",
+    "at": "2026-12-26",
     "by": "claude",
-    "fingerprint": "0283592f",
+    "fingerprint": "b0a820d9",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.EngineApiGiven",
@@ -10818,15 +10825,15 @@
         ]
       }
     ],
-    "signature": "attribution",
-    "seal": "3152e82b78d36a92a275b229e45007c3fec6d260758bce5752f292b7554addd6"
+    "signature": "ssh",
+    "seal": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg+0iF9eZOvgoRB51NSWy/wuDUuY\nGmL8+cpw6OJwMvppIAAAAOdHJhbWUtZXZpZGVuY2UAAAAAAAAABnNoYTUxMgAAAFMAAAAL\nc3NoLWVkMjU1MTkAAABAheKshRy+6O2bhUWAuF9u/Ctjs43iUOmAV/OXV4CypZuUrHdLTW\nDh3DJ+1QGLQEnSdxdqC0Lc2Ycwy2GXZ2RmAg==\n-----END SSH SIGNATURE-----"
   },
   {
     "node": "engine.Project",
     "source": "measured",
-    "at": "2026-12-23",
+    "at": "2026-12-26",
     "by": "claude",
-    "fingerprint": "6cfd8ec4",
+    "fingerprint": "d0b18f5e",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.AdvanceInMemory",
@@ -10987,15 +10994,15 @@
         "unwrittenLeft": true
       }
     ],
-    "signature": "attribution",
-    "seal": "ce926ee2427c092fab539142f3a5f447ac5c7111ef901a3ae0715902a48d140f"
+    "signature": "ssh",
+    "seal": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg+0iF9eZOvgoRB51NSWy/wuDUuY\nGmL8+cpw6OJwMvppIAAAAOdHJhbWUtZXZpZGVuY2UAAAAAAAAABnNoYTUxMgAAAFMAAAAL\nc3NoLWVkMjU1MTkAAABAHk9BEeeQqEt2CeWl/NI1bVAYgDRE60F1uflwDcXlOeKXJwzmCF\nTn5nuyhD0gfExU/Gq5mwyFX0zfIiwAHZUoCg==\n-----END SSH SIGNATURE-----"
   },
   {
     "node": "engine.ProjectRuns",
     "source": "measured",
-    "at": "2026-12-23",
+    "at": "2026-12-26",
     "by": "claude",
-    "fingerprint": "4bcd00a8",
+    "fingerprint": "bbe03c7c",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.ComponentAssembled",
@@ -11073,15 +11080,15 @@
         ]
       }
     ],
-    "signature": "attribution",
-    "seal": "7bac59fb97b51d0b2bc14a1544faba1efb85bb524027bdcc8976608410d995ee"
+    "signature": "ssh",
+    "seal": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg+0iF9eZOvgoRB51NSWy/wuDUuY\nGmL8+cpw6OJwMvppIAAAAOdHJhbWUtZXZpZGVuY2UAAAAAAAAABnNoYTUxMgAAAFMAAAAL\nc3NoLWVkMjU1MTkAAABAAx3caHvwjrFG/RV5SeSc6TtMOt5jqC5anVeHnqbDheaAjHqK6x\nWuTTwCN07EbKPnGHa3fbCjD+hv98+hH+OKCg==\n-----END SSH SIGNATURE-----"
   },
   {
     "node": "engine.References",
     "source": "measured",
-    "at": "2026-12-23",
+    "at": "2026-12-26",
     "by": "claude",
-    "fingerprint": "fd5863f4",
+    "fingerprint": "6f4f4f7c",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.ComponentAssembled",
@@ -11169,15 +11176,15 @@
         ]
       }
     ],
-    "signature": "attribution",
-    "seal": "a6eeb2886afbe971e0c1f84360d40f5d3299e49789a48e6bfc8d06fb87a27cc9"
+    "signature": "ssh",
+    "seal": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg+0iF9eZOvgoRB51NSWy/wuDUuY\nGmL8+cpw6OJwMvppIAAAAOdHJhbWUtZXZpZGVuY2UAAAAAAAAABnNoYTUxMgAAAFMAAAAL\nc3NoLWVkMjU1MTkAAABAmeEFIPGJ16jO6wPNYcdkWG/QRZbivHoI3/xFZU4ziIZgCjVlQH\nOUTqr3MHQGdL+ihW3Po3o5T1XLj/2cqLKLCQ==\n-----END SSH SIGNATURE-----"
   },
   {
     "node": "engine.ShipmentPipeline",
     "source": "measured",
-    "at": "2026-12-23",
+    "at": "2026-12-26",
     "by": "claude",
-    "fingerprint": "e6269c77",
+    "fingerprint": "b5ba8127",
     "scenarios": [
       "command-scenarios.EngineApiGiven",
       "command-scenarios.LawsTested",
@@ -11306,15 +11313,15 @@
         "left": []
       }
     ],
-    "signature": "attribution",
-    "seal": "9c868def30bc852ed17aff05dc26c6143aaa791a5ccce89b5fb255cd0f90b1df"
+    "signature": "ssh",
+    "seal": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg+0iF9eZOvgoRB51NSWy/wuDUuY\nGmL8+cpw6OJwMvppIAAAAOdHJhbWUtZXZpZGVuY2UAAAAAAAAABnNoYTUxMgAAAFMAAAAL\nc3NoLWVkMjU1MTkAAABAWVUO6hqHeTt76m9sDkRsrPhHar+Juwn10qD+CJmCE5rZP/GCUN\nrG8exMKZ3eHd2c3tkYG3UnlSP2RRX5JgChBw==\n-----END SSH SIGNATURE-----"
   },
   {
     "node": "engine.StaticAnalysis",
     "source": "measured",
-    "at": "2026-12-23",
+    "at": "2026-12-26",
     "by": "claude",
-    "fingerprint": "b82580f9",
+    "fingerprint": "5c572404",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.ComponentAssembled",
@@ -11353,7 +11360,7 @@
       "scenarios.ReadApart",
       "scenarios.SealByAnAmendedKey"
     ],
-    "value": 62,
+    "value": 58,
     "ran": [
       {
         "line": 172,
@@ -12621,29 +12628,25 @@
       {
         "line": 831,
         "column": 10,
-        "run": "never",
-        "left": [
-          833
-        ],
+        "run": "one-way",
+        "left": [],
         "unwrittenLeft": true
       },
       {
         "line": 832,
         "column": 24,
-        "run": "never",
+        "run": "one-way",
         "left": [
           833
-        ],
-        "unwrittenLeft": true
+        ]
       },
       {
         "line": 832,
         "column": 49,
-        "run": "never",
+        "run": "one-way",
         "left": [
           833
-        ],
-        "unwrittenLeft": true
+        ]
       },
       {
         "line": 839,
@@ -12654,18 +12657,14 @@
       {
         "line": 841,
         "column": 18,
-        "run": "one-way",
-        "left": [
-          842
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 842,
         "column": 12,
-        "run": "one-way",
-        "left": [
-          843
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 852,
@@ -12901,17 +12900,14 @@
       {
         "line": 983,
         "column": 22,
-        "run": "one-way",
-        "left": [],
-        "unwrittenLeft": true
+        "run": "both",
+        "left": []
       },
       {
         "line": 984,
         "column": 16,
-        "run": "one-way",
-        "left": [
-          985
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 989,
@@ -12956,15 +12952,15 @@
         "left": []
       }
     ],
-    "signature": "attribution",
-    "seal": "969392318d99157eeb5fdf0eda432eb441cf531471aca07e04fe00e9dffc1393"
+    "signature": "ssh",
+    "seal": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg+0iF9eZOvgoRB51NSWy/wuDUuY\nGmL8+cpw6OJwMvppIAAAAOdHJhbWUtZXZpZGVuY2UAAAAAAAAABnNoYTUxMgAAAFMAAAAL\nc3NoLWVkMjU1MTkAAABAIRmHst58qQiDkhMrR+rh3mCIKhgpjt8XSUitxuelYieK7Qm+87\nSjLbsi74O4zKJVe2DsG+rYYC74OxtoLlh9Dg==\n-----END SSH SIGNATURE-----"
   },
   {
     "node": "engine.Views",
     "source": "measured",
-    "at": "2026-12-23",
+    "at": "2026-12-26",
     "by": "claude",
-    "fingerprint": "d3707444",
+    "fingerprint": "83cb6b5f",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.ComponentAssembled",
@@ -13230,15 +13226,15 @@
         "unwrittenLeft": true
       }
     ],
-    "signature": "attribution",
-    "seal": "ed7fb188200035cf8d8dd644d5e35ab96ab607a0b3b0a6ba77480b2da4b9baa2"
+    "signature": "ssh",
+    "seal": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg+0iF9eZOvgoRB51NSWy/wuDUuY\nGmL8+cpw6OJwMvppIAAAAOdHJhbWUtZXZpZGVuY2UAAAAAAAAABnNoYTUxMgAAAFMAAAAL\nc3NoLWVkMjU1MTkAAABAJbVEkebMrSnQsQEOyYilFpfhKe+kxP4zdP3stymP/33v2ikntC\n2bOWM29z0v7/jOIaOISzIx9BJwfj4lGJ/JCA==\n-----END SSH SIGNATURE-----"
   },
   {
     "node": "engine.Watching",
     "source": "measured",
-    "at": "2026-12-23",
+    "at": "2026-12-26",
     "by": "claude",
-    "fingerprint": "987d9237",
+    "fingerprint": "b04d3e35",
     "scenarios": [
       "command-scenarios.EngineApiGiven"
     ],
@@ -13269,15 +13265,15 @@
         "unwrittenLeft": true
       }
     ],
-    "signature": "attribution",
-    "seal": "14b96733e93385a7cb20e1660edcf9088e345d5945762e194757f765a7b90d70"
+    "signature": "ssh",
+    "seal": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg+0iF9eZOvgoRB51NSWy/wuDUuY\nGmL8+cpw6OJwMvppIAAAAOdHJhbWUtZXZpZGVuY2UAAAAAAAAABnNoYTUxMgAAAFMAAAAL\nc3NoLWVkMjU1MTkAAABAbRWQKZlZS91rEdtW+gJJ6yJw+ldYJWIwfxBQiA9NIGDVd1zVgb\nWvuTniB8O9hcPxikOsz6HQShx0mxGA8mX6AA==\n-----END SSH SIGNATURE-----"
   },
   {
     "node": "engine.Wiring",
     "source": "measured",
-    "at": "2026-12-23",
+    "at": "2026-12-26",
     "by": "claude",
-    "fingerprint": "f2417810",
+    "fingerprint": "51e6242a",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.AdvanceInMemory",
@@ -13675,15 +13671,15 @@
         "left": []
       }
     ],
-    "signature": "attribution",
-    "seal": "068223ab2736b25a800d59746ca90cc0b40d840c9abfdac1d9f0b22d68717f71"
+    "signature": "ssh",
+    "seal": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg+0iF9eZOvgoRB51NSWy/wuDUuY\nGmL8+cpw6OJwMvppIAAAAOdHJhbWUtZXZpZGVuY2UAAAAAAAAABnNoYTUxMgAAAFMAAAAL\nc3NoLWVkMjU1MTkAAABAd6OJT0f3SFJxyaxQfZbPWE+eS8jPA7/+67l9pK0zzNaUC7vQQ9\ncHZD3peBcrMJM0xRQk9K17CcHfv+oK9O7tCQ==\n-----END SSH SIGNATURE-----"
   },
   {
     "node": "generations.AcceptCandidate",
     "source": "measured",
-    "at": "2026-12-23",
+    "at": "2026-12-26",
     "by": "claude",
-    "fingerprint": "7c3ae1ac",
+    "fingerprint": "6777c718",
     "scenarios": [
       "command-scenarios.AdvanceInMemory",
       "command-scenarios.AdvanceStopsOrRefuses",
@@ -13698,15 +13694,15 @@
         "left": []
       }
     ],
-    "signature": "attribution",
-    "seal": "e0e4a2027b4eb4c7ea22116887029f180d236522cbe651b55a18bfe5e028c14f"
+    "signature": "ssh",
+    "seal": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg+0iF9eZOvgoRB51NSWy/wuDUuY\nGmL8+cpw6OJwMvppIAAAAOdHJhbWUtZXZpZGVuY2UAAAAAAAAABnNoYTUxMgAAAFMAAAAL\nc3NoLWVkMjU1MTkAAABAluasf+c9wfozSal7Kdn8zKQeSO6pRiVa/qhpvqdg3+UCHQcIND\nyVRVrSavNcteEpB20M7JfVbvKrzJTUorZDBQ==\n-----END SSH SIGNATURE-----"
   },
   {
     "node": "generations.ReleaseRecords",
     "source": "measured",
-    "at": "2026-12-23",
+    "at": "2026-12-26",
     "by": "claude",
-    "fingerprint": "bc326344",
+    "fingerprint": "3f083375",
     "scenarios": [
       "command-scenarios.AdvanceInMemory",
       "command-scenarios.AdvanceStopsOrRefuses",
@@ -13777,15 +13773,15 @@
         "left": []
       }
     ],
-    "signature": "attribution",
-    "seal": "3837617c7b0d5e7844a0abda791ffef29156ccc736a740f75b082dfa400cedf7"
+    "signature": "ssh",
+    "seal": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg+0iF9eZOvgoRB51NSWy/wuDUuY\nGmL8+cpw6OJwMvppIAAAAOdHJhbWUtZXZpZGVuY2UAAAAAAAAABnNoYTUxMgAAAFMAAAAL\nc3NoLWVkMjU1MTkAAABALVvbAckTRXmx/Aj+xdGLKj5aKs2oToI3jvbe2UcY6Im12nHn6x\nXrrKGg0NGMWpU1KLBS0/dWSY7k+ue4abogDQ==\n-----END SSH SIGNATURE-----"
   },
   {
     "node": "languages.Drivers",
     "source": "measured",
-    "at": "2026-12-23",
+    "at": "2026-12-26",
     "by": "claude",
-    "fingerprint": "d7b95bbf",
+    "fingerprint": "d7f61760",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.ComponentAssembled",
@@ -13972,15 +13968,15 @@
         ]
       }
     ],
-    "signature": "attribution",
-    "seal": "3c76ba3337c6f229c44fe53bc24decb0451b83d36ec602c597a7710aa768757f"
+    "signature": "ssh",
+    "seal": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg+0iF9eZOvgoRB51NSWy/wuDUuY\nGmL8+cpw6OJwMvppIAAAAOdHJhbWUtZXZpZGVuY2UAAAAAAAAABnNoYTUxMgAAAFMAAAAL\nc3NoLWVkMjU1MTkAAABA6SMv1b8n52plX01jNoA5DQczExNErhke86hbc0gxnWVQApeRVY\naH0okdhQu1VYHCqRUCIl4NF6i5gVIzecoZAg==\n-----END SSH SIGNATURE-----"
   },
   {
     "node": "laws.AnswersWithoutCrashing",
     "source": "measured",
-    "at": "2026-12-23",
+    "at": "2026-12-26",
     "by": "claude",
-    "fingerprint": "eb76c0c0",
+    "fingerprint": "4b09031b",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.EvidenceForSomeone",
@@ -13995,15 +13991,15 @@
         "left": []
       }
     ],
-    "signature": "attribution",
-    "seal": "74ccdaa4101e57342ad84f117b398dec7447bee91d3bd8ba8e0ad340360a815c"
+    "signature": "ssh",
+    "seal": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg+0iF9eZOvgoRB51NSWy/wuDUuY\nGmL8+cpw6OJwMvppIAAAAOdHJhbWUtZXZpZGVuY2UAAAAAAAAABnNoYTUxMgAAAFMAAAAL\nc3NoLWVkMjU1MTkAAABAxJMxLSXh7VmdgumAdSPx8Ih3wIzmZ+zKlv9ParzvmqjSCbgnfa\nKMBBjorJo469LuATk2OAD4HKvUjwDf2lvsCw==\n-----END SSH SIGNATURE-----"
   },
   {
     "node": "laws.BlockingHoleHasOwner",
     "source": "measured",
-    "at": "2026-12-23",
+    "at": "2026-12-26",
     "by": "claude",
-    "fingerprint": "016733e9",
+    "fingerprint": "2a841c52",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.EvidenceForSomeone",
@@ -14025,15 +14021,15 @@
         "unwrittenLeft": true
       }
     ],
-    "signature": "attribution",
-    "seal": "0e2e340563189dd1f5e6c4f171fddb666b3248aca281a7d35fc432f9d238da73"
+    "signature": "ssh",
+    "seal": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg+0iF9eZOvgoRB51NSWy/wuDUuY\nGmL8+cpw6OJwMvppIAAAAOdHJhbWUtZXZpZGVuY2UAAAAAAAAABnNoYTUxMgAAAFMAAAAL\nc3NoLWVkMjU1MTkAAABAk6UlqQDVeeLYAjxgx+nSMd9USDieWbFkl9aQCz4tvgmJ5jqnkS\nycahNvIijTCR0XTPPBnv6LzciUZjrUD8ksBw==\n-----END SSH SIGNATURE-----"
   },
   {
     "node": "laws.CompleteDeclaration",
     "source": "measured",
-    "at": "2026-12-23",
+    "at": "2026-12-26",
     "by": "claude",
-    "fingerprint": "aff0cb9b",
+    "fingerprint": "c599c550",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.EvidenceForSomeone",
@@ -14054,15 +14050,15 @@
         "left": []
       }
     ],
-    "signature": "attribution",
-    "seal": "4ae327d72474ea3038efab6066f87e1f9d8b97e28353726cf1f29f17e8a846c4"
+    "signature": "ssh",
+    "seal": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg+0iF9eZOvgoRB51NSWy/wuDUuY\nGmL8+cpw6OJwMvppIAAAAOdHJhbWUtZXZpZGVuY2UAAAAAAAAABnNoYTUxMgAAAFMAAAAL\nc3NoLWVkMjU1MTkAAABAZLmKMjyguotnuOIImJdzZ1gE28bHumd5Va6MLUnS1Kr4yKlzsk\nqw1I4oO6m4ihrofUk/r2IciDUjGEIlrVJiDg==\n-----END SSH SIGNATURE-----"
   },
   {
     "node": "laws.CompleteViewDeclaration",
     "source": "measured",
-    "at": "2026-12-23",
+    "at": "2026-12-26",
     "by": "claude",
-    "fingerprint": "cf61b637",
+    "fingerprint": "388033cc",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.ComponentAssembled",
@@ -14107,15 +14103,15 @@
         "left": []
       }
     ],
-    "signature": "attribution",
-    "seal": "655e6fe2606b2cbe94f31e5bb13d5bbc138caf2fa90190a60b775db18b6330c5"
+    "signature": "ssh",
+    "seal": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg+0iF9eZOvgoRB51NSWy/wuDUuY\nGmL8+cpw6OJwMvppIAAAAOdHJhbWUtZXZpZGVuY2UAAAAAAAAABnNoYTUxMgAAAFMAAAAL\nc3NoLWVkMjU1MTkAAABABGgMHC2zwc0xSpF+g5uvQgTpdn1fjcL3QCJL7XLdoSWTAKuekX\nVwqFh31wOMwPm9EMIAwGqdZMk50gUeAvnxDg==\n-----END SSH SIGNATURE-----"
   },
   {
     "node": "laws.HoleHasCode",
     "source": "measured",
-    "at": "2026-12-23",
+    "at": "2026-12-26",
     "by": "claude",
-    "fingerprint": "174975c2",
+    "fingerprint": "391f8c69",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.EvidenceForSomeone",
@@ -14130,15 +14126,15 @@
         "left": []
       }
     ],
-    "signature": "attribution",
-    "seal": "e8035c7efe0d220a335033b729b5c1f42dbf851551f8770edd8f2803ba84e38b"
+    "signature": "ssh",
+    "seal": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg+0iF9eZOvgoRB51NSWy/wuDUuY\nGmL8+cpw6OJwMvppIAAAAOdHJhbWUtZXZpZGVuY2UAAAAAAAAABnNoYTUxMgAAAFMAAAAL\nc3NoLWVkMjU1MTkAAABAJouVCWEzH0TwZcM8+GbZFE5yBg0P0Hsbvn+/QLO4FQDjJzrsqM\nSc45H9CfhLs4LqdPNIALmMk4J+9ZoqioMiAA==\n-----END SSH SIGNATURE-----"
   },
   {
     "node": "laws.IntermediateFormatOnly",
     "source": "measured",
-    "at": "2026-12-23",
+    "at": "2026-12-26",
     "by": "claude",
-    "fingerprint": "8d42066f",
+    "fingerprint": "6743a9ae",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.EngineApiGiven",
@@ -14159,15 +14155,15 @@
         "left": []
       }
     ],
-    "signature": "attribution",
-    "seal": "1cd13ef01328ad0ee762baeb42178073edd1d06eecac0646600e6722d76abb59"
+    "signature": "ssh",
+    "seal": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg+0iF9eZOvgoRB51NSWy/wuDUuY\nGmL8+cpw6OJwMvppIAAAAOdHJhbWUtZXZpZGVuY2UAAAAAAAAABnNoYTUxMgAAAFMAAAAL\nc3NoLWVkMjU1MTkAAABAtTaA611FoRRqyfISLxDlpvkSeiE24JxnmdZvhqiaeHbCQ5p3y4\nzneQvC55zU5FoDFi02qMivmcAXXPGJRWEyAg==\n-----END SSH SIGNATURE-----"
   },
   {
     "node": "laws.UnknownWithoutEvidence",
     "source": "measured",
-    "at": "2026-12-23",
+    "at": "2026-12-26",
     "by": "claude",
-    "fingerprint": "8c0da4de",
+    "fingerprint": "09921585",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.EvidenceForSomeone",
@@ -14182,15 +14178,15 @@
         "left": []
       }
     ],
-    "signature": "attribution",
-    "seal": "61f9249fd9a4820c4041d1d3bf87e8ad87ab0194eed56d8a63e0059ed16211b2"
+    "signature": "ssh",
+    "seal": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg+0iF9eZOvgoRB51NSWy/wuDUuY\nGmL8+cpw6OJwMvppIAAAAOdHJhbWUtZXZpZGVuY2UAAAAAAAAABnNoYTUxMgAAAFMAAAAL\nc3NoLWVkMjU1MTkAAABAcZpldVVI3iY99+yyGhfcPuSXOHS0mytbPa++ztf7gZBT3QQbzH\nsManyr6hgQaSavjqPO2uBs1I65mo3U6uC4Aw==\n-----END SSH SIGNATURE-----"
   },
   {
     "node": "libraries.LibraryOfAModule",
     "source": "measured",
-    "at": "2026-12-23",
+    "at": "2026-12-26",
     "by": "claude",
-    "fingerprint": "94f0872b",
+    "fingerprint": "b183106e",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.ComponentAssembled",
@@ -14239,15 +14235,15 @@
         "left": []
       }
     ],
-    "signature": "attribution",
-    "seal": "221c97a5779169247d4c44a74fd31df8a45d3c799d9816b2668de9dc5f8f2ede"
+    "signature": "ssh",
+    "seal": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg+0iF9eZOvgoRB51NSWy/wuDUuY\nGmL8+cpw6OJwMvppIAAAAOdHJhbWUtZXZpZGVuY2UAAAAAAAAABnNoYTUxMgAAAFMAAAAL\nc3NoLWVkMjU1MTkAAABA5m3JwZR2fWzZX9XnlMJxOs3Y9EfdVly63ZcBYoAas7HxrLLZx9\nQG/QnXmV6cKPMrOmGPTLTXP/5XB/rTBkbvBg==\n-----END SSH SIGNATURE-----"
   },
   {
     "node": "libraries.ReleaseIsSettled",
     "source": "measured",
-    "at": "2026-12-23",
+    "at": "2026-12-26",
     "by": "claude",
-    "fingerprint": "a81a72d5",
+    "fingerprint": "fe86f370",
     "scenarios": [
       "command-scenarios.LibraryReleased",
       "libraries.ReleaseIsSettledCriteria"
@@ -14261,15 +14257,15 @@
         "left": []
       }
     ],
-    "signature": "attribution",
-    "seal": "dd3d02395c9f3916eb4afae839ae916695fabfa920c6c3fe20f9a08c24a1ea0b"
+    "signature": "ssh",
+    "seal": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg+0iF9eZOvgoRB51NSWy/wuDUuY\nGmL8+cpw6OJwMvppIAAAAOdHJhbWUtZXZpZGVuY2UAAAAAAAAABnNoYTUxMgAAAFMAAAAL\nc3NoLWVkMjU1MTkAAABAuS1TVAKnIWfKaZSV/v0ErtUbOlqhr6bhnhsTKjMSPPDLRPw9dx\n2xEXaVNn3elplmPmADXY/JMaG9PWRpgRTtDQ==\n-----END SSH SIGNATURE-----"
   },
   {
     "node": "packages.VersionOrder",
     "source": "measured",
-    "at": "2026-12-23",
+    "at": "2026-12-26",
     "by": "claude",
-    "fingerprint": "20a09c52",
+    "fingerprint": "8dffb7b7",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.ComponentAssembled",
@@ -14346,15 +14342,15 @@
         ]
       }
     ],
-    "signature": "attribution",
-    "seal": "bf1b63e6e88ff4f49c0a41b698234a90959489cd4f9018c5105600a543282af5"
+    "signature": "ssh",
+    "seal": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg+0iF9eZOvgoRB51NSWy/wuDUuY\nGmL8+cpw6OJwMvppIAAAAOdHJhbWUtZXZpZGVuY2UAAAAAAAAABnNoYTUxMgAAAFMAAAAL\nc3NoLWVkMjU1MTkAAABAGnveoI7xRSZrjSN626WtXEbW1Pn6ztst3I9WqXNOScEK11y1Tf\ndIcYzkWOJFVCDgWdPobdEABNGygMvikW7sAA==\n-----END SSH SIGNATURE-----"
   },
   {
     "node": "platform.CheckedByTypeScriptSeven",
     "source": "measured",
-    "at": "2026-12-23",
+    "at": "2026-12-26",
     "by": "claude",
-    "fingerprint": "26cd8e68",
+    "fingerprint": "d0e92e48",
     "scenarios": [
       "command-scenarios.ProjectStarted",
       "scenarios.TypesCheckedAsTypeScriptSixChecks"
@@ -14390,15 +14386,15 @@
         "left": []
       }
     ],
-    "signature": "attribution",
-    "seal": "6d396b13ab7d253b65736d3123e0485e1dda9ce19672bfbeb22ae674da32d7b2"
+    "signature": "ssh",
+    "seal": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg+0iF9eZOvgoRB51NSWy/wuDUuY\nGmL8+cpw6OJwMvppIAAAAOdHJhbWUtZXZpZGVuY2UAAAAAAAAABnNoYTUxMgAAAFMAAAAL\nc3NoLWVkMjU1MTkAAABA59LzT8QYiIeHFDSF5kolH00r7+8L7+FnepvdOBmisXsuVRAvuE\nNVxlJ6V7KltTBKGfDujZQSYChNtz/zZwVWDw==\n-----END SSH SIGNATURE-----"
   },
   {
     "node": "platform.CheckedByTypeScriptSix",
     "source": "measured",
-    "at": "2026-12-23",
+    "at": "2026-12-26",
     "by": "claude",
-    "fingerprint": "d7a191d5",
+    "fingerprint": "4d153557",
     "scenarios": [
       "scenarios.TypesCheckedAsTypeScriptSixChecks"
     ],
@@ -14411,15 +14407,15 @@
         "left": []
       }
     ],
-    "signature": "attribution",
-    "seal": "d2d3ba7c87d9322cd2c8f1aed94645775a88250d02a97f34bfc8be0c9bf80c43"
+    "signature": "ssh",
+    "seal": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg+0iF9eZOvgoRB51NSWy/wuDUuY\nGmL8+cpw6OJwMvppIAAAAOdHJhbWUtZXZpZGVuY2UAAAAAAAAABnNoYTUxMgAAAFMAAAAL\nc3NoLWVkMjU1MTkAAABAKNQl7C3WnTsj6G5j2SU/npfB64SA3sVkYEdoExMHMMOhpGewJc\nwPJFnJnGKuBD6966xVVnPIXeMK+msirQh0BQ==\n-----END SSH SIGNATURE-----"
   },
   {
     "node": "platform.ExampleProcess",
     "source": "measured",
-    "at": "2026-12-23",
+    "at": "2026-12-26",
     "by": "claude",
-    "fingerprint": "8555c4a9",
+    "fingerprint": "711c4734",
     "scenarios": [
       "command-scenarios.AdvanceInMemory",
       "command-scenarios.AdvanceStopsOrRefuses",
@@ -14459,15 +14455,15 @@
         "left": []
       }
     ],
-    "signature": "attribution",
-    "seal": "bb0bf63bce6bd7bf5662d4d1b1e8f8fcaab89dcae39a285abd2b58b34a59e576"
+    "signature": "ssh",
+    "seal": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg+0iF9eZOvgoRB51NSWy/wuDUuY\nGmL8+cpw6OJwMvppIAAAAOdHJhbWUtZXZpZGVuY2UAAAAAAAAABnNoYTUxMgAAAFMAAAAL\nc3NoLWVkMjU1MTkAAABAR20foz0KMwG7W1+mpgj83mT/+/kiFDfQO9gEWp1MWC6o5Yymxd\nUby05AzZD9nxB44itEBVPAnSkPg2ApaP3yCQ==\n-----END SSH SIGNATURE-----"
   },
   {
     "node": "platform.InPlaceSources",
     "source": "measured",
-    "at": "2026-12-23",
+    "at": "2026-12-26",
     "by": "claude",
-    "fingerprint": "3c3a0745",
+    "fingerprint": "a8ce85f8",
     "scenarios": [
       "command-scenarios.ValueAmended"
     ],
@@ -14534,15 +14530,15 @@
         ]
       }
     ],
-    "signature": "attribution",
-    "seal": "0f77ec6d3275810ae34ed972486d4ff8213af622d853c19df78cf489645c2bde"
+    "signature": "ssh",
+    "seal": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg+0iF9eZOvgoRB51NSWy/wuDUuY\nGmL8+cpw6OJwMvppIAAAAOdHJhbWUtZXZpZGVuY2UAAAAAAAAABnNoYTUxMgAAAFMAAAAL\nc3NoLWVkMjU1MTkAAABAlKHdtwHNGaqlj0p3RUFQhlMgbO92lNuVENljh5sfju3FNQeF83\nzUMViLeOnwab6AOxfapHCmjqqTeqJbomK8Ag==\n-----END SSH SIGNATURE-----"
   },
   {
     "node": "platform.LocalPaths",
     "source": "measured",
-    "at": "2026-12-23",
+    "at": "2026-12-26",
     "by": "claude",
-    "fingerprint": "d915e293",
+    "fingerprint": "c757c248",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.AdvanceInMemory",
@@ -14626,15 +14622,15 @@
         "left": []
       }
     ],
-    "signature": "attribution",
-    "seal": "120f96249db9d5495311623c38116c25bceaa8327b6229ec2b48051a27046ecb"
+    "signature": "ssh",
+    "seal": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg+0iF9eZOvgoRB51NSWy/wuDUuY\nGmL8+cpw6OJwMvppIAAAAOdHJhbWUtZXZpZGVuY2UAAAAAAAAABnNoYTUxMgAAAFMAAAAL\nc3NoLWVkMjU1MTkAAABARTuFeVxGo1VR837jIBFQoMRQ8/8eO0YuVpAiOgldl794gepRCQ\n9ryE3hMIdzzQvle9t3KWAKyXkFvS9hQ83dAg==\n-----END SSH SIGNATURE-----"
   },
   {
     "node": "platform.LocalRegistry",
     "source": "measured",
-    "at": "2026-12-23",
+    "at": "2026-12-26",
     "by": "claude",
-    "fingerprint": "259dd000",
+    "fingerprint": "d0304e9a",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.AdvanceInMemory",
@@ -14646,7 +14642,7 @@
       "command-scenarios.PublishedValueChanged",
       "command-scenarios.RegistryFilled"
     ],
-    "value": 1,
+    "value": 2,
     "ran": [
       {
         "line": 12,
@@ -14677,19 +14673,21 @@
       {
         "line": 39,
         "column": 13,
-        "run": "both",
-        "left": []
+        "run": "one-way",
+        "left": [
+          40
+        ]
       }
     ],
-    "signature": "attribution",
-    "seal": "34bea8a75d1ed93eab91e534c3e294bc909899a941dbadfc7d1694bd6244add2"
+    "signature": "ssh",
+    "seal": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg+0iF9eZOvgoRB51NSWy/wuDUuY\nGmL8+cpw6OJwMvppIAAAAOdHJhbWUtZXZpZGVuY2UAAAAAAAAABnNoYTUxMgAAAFMAAAAL\nc3NoLWVkMjU1MTkAAABAWMQut+KfgZClumpzmlaIuQ895HmAWxtFvAn3eYcONYbEPIvZ5n\naeP9YGvOSWv/XqI3nQu0P73k5rUj8NsKPsAA==\n-----END SSH SIGNATURE-----"
   },
   {
     "node": "platform.MemoryFiles",
     "source": "measured",
-    "at": "2026-12-23",
+    "at": "2026-12-26",
     "by": "claude",
-    "fingerprint": "92625663",
+    "fingerprint": "5636e0a9",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.AdvanceInMemory",
@@ -14947,15 +14945,15 @@
         ]
       }
     ],
-    "signature": "attribution",
-    "seal": "56dc19dc2b7af36f529ab725057a690c7d36cc954a2ac39aee32dc8a0ee1837d"
+    "signature": "ssh",
+    "seal": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg+0iF9eZOvgoRB51NSWy/wuDUuY\nGmL8+cpw6OJwMvppIAAAAOdHJhbWUtZXZpZGVuY2UAAAAAAAAABnNoYTUxMgAAAFMAAAAL\nc3NoLWVkMjU1MTkAAABAXNrkY+xfDJLrevtHUhGjux9DyVdbvf6XeMjBOVQMnjLhaHWW4M\n2Tn52iXx0eWu4+SdfKMShoBhrQ4nYNfmg9DQ==\n-----END SSH SIGNATURE-----"
   },
   {
     "node": "platform.NodeCommandLine",
     "source": "measured",
-    "at": "2026-12-23",
+    "at": "2026-12-26",
     "by": "claude",
-    "fingerprint": "36cf99ef",
+    "fingerprint": "2161ee02",
     "scenarios": [
       "command-scenarios.CommandLineChooses"
     ],
@@ -15025,15 +15023,15 @@
         "left": []
       }
     ],
-    "signature": "attribution",
-    "seal": "7d6316b8a341921d25bbadf47daf5a53bcb318ca41578baeab8ddf6a5735c296"
+    "signature": "ssh",
+    "seal": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg+0iF9eZOvgoRB51NSWy/wuDUuY\nGmL8+cpw6OJwMvppIAAAAOdHJhbWUtZXZpZGVuY2UAAAAAAAAABnNoYTUxMgAAAFMAAAAL\nc3NoLWVkMjU1MTkAAABAmVojh3mrauBLhjQVd4IHFd8/x/dm/6N8JQ8ydGLNlHoW4frB7v\nB0GUxb7pC+nRdXO1RQBGz60YsBjo521+PiDQ==\n-----END SSH SIGNATURE-----"
   },
   {
     "node": "platform.PackagesByOrigin",
     "source": "measured",
-    "at": "2026-12-23",
+    "at": "2026-12-26",
     "by": "claude",
-    "fingerprint": "704d4430",
+    "fingerprint": "d4135e5f",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.AdvanceInMemory",
@@ -15107,15 +15105,15 @@
         ]
       }
     ],
-    "signature": "attribution",
-    "seal": "963361349b3186b7275c54542aec28b46d161e6fbe29a03dd9ec74faaded79e3"
+    "signature": "ssh",
+    "seal": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg+0iF9eZOvgoRB51NSWy/wuDUuY\nGmL8+cpw6OJwMvppIAAAAOdHJhbWUtZXZpZGVuY2UAAAAAAAAABnNoYTUxMgAAAFMAAAAL\nc3NoLWVkMjU1MTkAAABAR7edto/veL3sGbjf8caSwxc5QMxCsZQIRxK1Dlze7KNbMhGDZp\nAZyAHuD50ymS3mxc9c9WB9Niy57ed/0LRNAw==\n-----END SSH SIGNATURE-----"
   },
   {
     "node": "platform.ReadingsOnDisk",
     "source": "measured",
-    "at": "2026-12-23",
+    "at": "2026-12-26",
     "by": "claude",
-    "fingerprint": "0d2fd726",
+    "fingerprint": "0b38409f",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.AdvanceInMemory",
@@ -15221,15 +15219,15 @@
         "unwrittenLeft": true
       }
     ],
-    "signature": "attribution",
-    "seal": "20c056ec81cea5ef88e14ffa3a98fc64b7d8880d916b1f23e7d2aa2d049550c1"
+    "signature": "ssh",
+    "seal": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg+0iF9eZOvgoRB51NSWy/wuDUuY\nGmL8+cpw6OJwMvppIAAAAOdHJhbWUtZXZpZGVuY2UAAAAAAAAABnNoYTUxMgAAAFMAAAAL\nc3NoLWVkMjU1MTkAAABAbRVSoy0s/nqONRB2cFDhhJP2ll2VmSZNH0kAgQiVm1GHBYr6IB\n3FiEs//OM2xeCtzopn2H43fQKQp6cP6RfVDQ==\n-----END SSH SIGNATURE-----"
   },
   {
     "node": "platform.TsxLoader",
     "source": "measured",
-    "at": "2026-12-23",
+    "at": "2026-12-26",
     "by": "claude",
-    "fingerprint": "78a67674",
+    "fingerprint": "41247dca",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.AdvanceInMemory",
@@ -15290,9 +15288,14 @@
       "judgment/scenarios.JudgedStrictly",
       "npm/scenarios.ByHandLeftUntrusted",
       "npm/scenarios.NewestPublishedOnce",
+      "npm/scenarios.NextLeftToTheWorkflow",
+      "npm/scenarios.PublishRefusedSaid",
       "npm/scenarios.RepositoryPublished",
+      "npm/scenarios.RepositoryTrusted",
+      "npm/scenarios.RunsUnreadSaid",
       "npm/scenarios.SourceAnswersForTheNames",
       "npm/scenarios.TrustRefusedSaid",
+      "npm/scenarios.TrustedAgainOnceRefused",
       "npm/scenarios.UnnamedProjectLeft",
       "scenarios.AdmissionWrittenBeforeTheBody",
       "scenarios.AmendedBodiesRun",
@@ -15310,6 +15313,7 @@
       "scenarios.SealByAnAmendedKey",
       "scenarios.TypesCheckedAsTypeScriptSixChecks",
       "sdlc.AdvancedInOneCommand",
+      "sdlc.GivingThePeople",
       "sdlc.OpeningTheGraphPage",
       "sdlc.OurCommandsSettled",
       "sdlc.SettingTheRepository",
@@ -15323,9 +15327,11 @@
       "std/scenarios.EnvironmentInMemoryKeeps",
       "std/scenarios.LanguagesRead",
       "std/scenarios.LinesReadAnswersWritten",
+      "std/scenarios.MembersGivenAsDecided",
       "std/scenarios.MergedOnceItHolds",
       "std/scenarios.MergedUnlessDecidedPlayed",
       "std/scenarios.NoFormatChosen",
+      "std/scenarios.OnboardedByRole",
       "std/scenarios.PropagatedInOrder",
       "std/scenarios.PullRequestOpened",
       "std/scenarios.RepositoryInMemoryKeeps",
@@ -15447,15 +15453,15 @@
         "left": []
       }
     ],
-    "signature": "attribution",
-    "seal": "b16ba1b09ff252645f875d3de833a08b034b3d0b5d2535e53b1c366131001714"
+    "signature": "ssh",
+    "seal": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg+0iF9eZOvgoRB51NSWy/wuDUuY\nGmL8+cpw6OJwMvppIAAAAOdHJhbWUtZXZpZGVuY2UAAAAAAAAABnNoYTUxMgAAAFMAAAAL\nc3NoLWVkMjU1MTkAAABApEZd1dPdugiozce6AjgcWI2xN7nUZWy2KjkErPgcFeDd+KDA/T\n/rRZfrzIlND/k4Yw3f56H8ujIE5PBtAi3uCQ==\n-----END SSH SIGNATURE-----"
   },
   {
     "node": "platform.V8Coverage",
     "source": "measured",
-    "at": "2026-12-23",
+    "at": "2026-12-26",
     "by": "claude",
-    "fingerprint": "7b075844",
+    "fingerprint": "01ddfba9",
     "scenarios": [
       "command-scenarios.MeasuredOnDemand",
       "scenarios.CountedEachWay"
@@ -15599,15 +15605,15 @@
         "left": []
       }
     ],
-    "signature": "attribution",
-    "seal": "0397896e258a4e0f3892be1c6869d34d73ee26c2c1647891fb70999299e3ef0e"
+    "signature": "ssh",
+    "seal": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg+0iF9eZOvgoRB51NSWy/wuDUuY\nGmL8+cpw6OJwMvppIAAAAOdHJhbWUtZXZpZGVuY2UAAAAAAAAABnNoYTUxMgAAAFMAAAAL\nc3NoLWVkMjU1MTkAAABAAh+oFzbUF2R5x3yddYGoBo6VqhFzt39oiOY5oKoeG/yibWTrQz\nm03Xy3tzbRXP/NVLopvHlGPoBWZyRkdhwWBw==\n-----END SSH SIGNATURE-----"
   },
   {
     "node": "platform.WebTreeSitter",
     "source": "measured",
-    "at": "2026-12-23",
+    "at": "2026-12-26",
     "by": "claude",
-    "fingerprint": "5c78062e",
+    "fingerprint": "eeb5eab4",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.AdvanceInMemory",
@@ -15709,15 +15715,15 @@
         ]
       }
     ],
-    "signature": "attribution",
-    "seal": "024f7247e5df87e7266c09b9e989ca75f52abea3f225dd99882dc7d23d976a66"
+    "signature": "ssh",
+    "seal": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg+0iF9eZOvgoRB51NSWy/wuDUuY\nGmL8+cpw6OJwMvppIAAAAOdHJhbWUtZXZpZGVuY2UAAAAAAAAABnNoYTUxMgAAAFMAAAAL\nc3NoLWVkMjU1MTkAAABA0lviYxAT9NHJh/jSUdVASSs1KvOBgyRad2ZuAqXuqHn+BInwqK\n2ctkeT8pTy0O7+LVA0+eCQ1ZH6wr+ZAHGrDA==\n-----END SSH SIGNATURE-----"
   },
   {
     "node": "sdlc.AdvanceAGeneration",
     "source": "measured",
-    "at": "2026-12-23",
+    "at": "2026-12-26",
     "by": "claude",
-    "fingerprint": "291edd75",
+    "fingerprint": "fd9e6a7e",
     "scenarios": [
       "sdlc.AdvancedInOneCommand"
     ],
@@ -15768,15 +15774,15 @@
         ]
       }
     ],
-    "signature": "attribution",
-    "seal": "06ff02502c513d08ce2ce960a804ecc4f715a24386b9694dd121e3d884f6fa71"
+    "signature": "ssh",
+    "seal": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg+0iF9eZOvgoRB51NSWy/wuDUuY\nGmL8+cpw6OJwMvppIAAAAOdHJhbWUtZXZpZGVuY2UAAAAAAAAABnNoYTUxMgAAAFMAAAAL\nc3NoLWVkMjU1MTkAAABAExPqUdyrhRgLas28Y4G1L0TJyycT4C7TPghwgtSC11dmAnhrcM\ntMblZ9QS63vVosmH7KUtaYiN70rZLL+n75DQ==\n-----END SSH SIGNATURE-----"
   },
   {
     "node": "sdlc.ApplyTheRepositorySettings",
     "source": "measured",
-    "at": "2026-12-23",
+    "at": "2026-12-26",
     "by": "claude",
-    "fingerprint": "6adc4807",
+    "fingerprint": "59d54d59",
     "scenarios": [
       "sdlc.SettingTheRepository"
     ],
@@ -15825,15 +15831,68 @@
         "unwrittenLeft": true
       }
     ],
-    "signature": "attribution",
-    "seal": "9d510c3b46f4cf23ad004af25de5ff33243e6050232eccf5559dbed1f2719c29"
+    "signature": "ssh",
+    "seal": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg+0iF9eZOvgoRB51NSWy/wuDUuY\nGmL8+cpw6OJwMvppIAAAAOdHJhbWUtZXZpZGVuY2UAAAAAAAAABnNoYTUxMgAAAFMAAAAL\nc3NoLWVkMjU1MTkAAABAro6D6KTmnlDLcGR3Sb0C3o9XDPce2WXQnTlHS4f3vROVn1Ngj8\nN6bTnBWgcliaGapXSqiqGp3siYYiPZP17YAQ==\n-----END SSH SIGNATURE-----"
+  },
+  {
+    "node": "sdlc.GiveThePeople",
+    "source": "measured",
+    "at": "2026-12-26",
+    "by": "claude",
+    "fingerprint": "e84ee404",
+    "scenarios": [
+      "sdlc.GivingThePeople"
+    ],
+    "value": 3,
+    "ran": [
+      {
+        "line": 11,
+        "column": 6,
+        "run": "one-way",
+        "left": [
+          12
+        ]
+      },
+      {
+        "line": 13,
+        "column": 6,
+        "run": "one-way",
+        "left": [
+          14
+        ]
+      },
+      {
+        "line": 15,
+        "column": 6,
+        "run": "one-way",
+        "left": [
+          16
+        ]
+      },
+      {
+        "line": 17,
+        "column": 6,
+        "run": "one-way",
+        "left": [
+          18
+        ]
+      },
+      {
+        "line": 19,
+        "column": 9,
+        "run": "both",
+        "left": []
+      }
+    ],
+    "signature": "ssh",
+    "seal": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg+0iF9eZOvgoRB51NSWy/wuDUuY\nGmL8+cpw6OJwMvppIAAAAOdHJhbWUtZXZpZGVuY2UAAAAAAAAABnNoYTUxMgAAAFMAAAAL\nc3NoLWVkMjU1MTkAAABAEMeBW5j1Tb42dZ4G5hJp5dAB+m/1kWydkmle/zufgOjkGCdd6T\noLqQA79ov/nx6Hx0vMAVcUObTF272BW61FAA==\n-----END SSH SIGNATURE-----"
   },
   {
     "node": "sdlc.OpenTheGraphPage",
     "source": "measured",
-    "at": "2026-12-23",
+    "at": "2026-12-26",
     "by": "claude",
-    "fingerprint": "f32919ff",
+    "fingerprint": "3fb88bad",
     "scenarios": [
       "sdlc.OpeningTheGraphPage"
     ],
@@ -15876,80 +15935,103 @@
         "left": []
       }
     ],
-    "signature": "attribution",
-    "seal": "42bf7732d27e3d3e41b6f8442175f77136658cac1b14fc7c3d281ff23dc446c3"
+    "signature": "ssh",
+    "seal": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg+0iF9eZOvgoRB51NSWy/wuDUuY\nGmL8+cpw6OJwMvppIAAAAOdHJhbWUtZXZpZGVuY2UAAAAAAAAABnNoYTUxMgAAAFMAAAAL\nc3NoLWVkMjU1MTkAAABA9ugvhwEN5ByBIvzoRa2EIr0IH18Zamkn3z7yCw6wmuhi+mvC+O\n7VoRIobACI8yiNGfnO/RTE6W06PbXpKl4VBg==\n-----END SSH SIGNATURE-----"
   },
   {
     "node": "sdlc.OurPropagation",
     "source": "measured",
-    "at": "2026-12-23",
+    "at": "2026-12-26",
     "by": "claude",
-    "fingerprint": "0bb52f3f",
+    "fingerprint": "d92bfa05",
     "scenarios": [
       "sdlc.OurCommandsSettled"
     ],
     "value": 0,
     "ran": [
       {
-        "line": 1074,
+        "line": 1256,
         "column": 21,
         "run": "one-way",
         "left": [
-          1075
+          1257
         ]
       },
       {
-        "line": 1079,
+        "line": 1261,
         "column": 55,
         "run": "both",
         "left": []
       }
     ],
-    "signature": "attribution",
-    "seal": "e7442774a5921ab2b26257ba18ad5a1f489dbbd1b6e8003d0116d1397bfdd42f"
+    "signature": "ssh",
+    "seal": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg+0iF9eZOvgoRB51NSWy/wuDUuY\nGmL8+cpw6OJwMvppIAAAAOdHJhbWUtZXZpZGVuY2UAAAAAAAAABnNoYTUxMgAAAFMAAAAL\nc3NoLWVkMjU1MTkAAABAP2VTPdTfxa23rg71U0/9iDmrHwyQpPaMo2xoT9QwgyYhcOhK25\nbZ5avAB2LZiol6PFBxE2StZy8JoSPwrRh8Aw==\n-----END SSH SIGNATURE-----"
   },
   {
     "node": "sdlc.OurSite",
     "source": "measured",
-    "at": "2026-12-23",
+    "at": "2026-12-26",
     "by": "claude",
-    "fingerprint": "46fc0ca3",
+    "fingerprint": "497b98d9",
     "scenarios": [
       "sdlc.OurCommandsSettled"
     ],
     "value": 1,
     "ran": [
       {
-        "line": 823,
+        "line": 1003,
         "column": 21,
         "run": "both",
         "left": []
       },
       {
-        "line": 824,
+        "line": 1004,
         "column": 37,
         "run": "both",
         "left": []
       },
       {
-        "line": 825,
+        "line": 1005,
         "column": 40,
         "run": "never",
         "left": [
-          826
+          1006
         ],
         "unwrittenLeft": true
       }
     ],
-    "signature": "attribution",
-    "seal": "0453bb4af0a4da46113ef852c6aa821bc34137dd1e2693e2efe0bad0c17f270b"
+    "signature": "ssh",
+    "seal": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg+0iF9eZOvgoRB51NSWy/wuDUuY\nGmL8+cpw6OJwMvppIAAAAOdHJhbWUtZXZpZGVuY2UAAAAAAAAABnNoYTUxMgAAAFMAAAAL\nc3NoLWVkMjU1MTkAAABAc/IRuaYMbMeoTyyI8tKCJW8y4BMW6k2+vBFqfEDlPEao48DY+C\nQ6eJGuKmvnFzQE3oDudhJy1Vq8OUg/A8hsDQ==\n-----END SSH SIGNATURE-----"
+  },
+  {
+    "node": "sdlc.PeopleDecided",
+    "source": "measured",
+    "at": "2026-12-26",
+    "by": "claude",
+    "fingerprint": "66d72a8a",
+    "scenarios": [
+      "sdlc.GivingThePeople"
+    ],
+    "value": 0,
+    "ran": [
+      {
+        "line": 686,
+        "column": 46,
+        "run": "one-way",
+        "left": [
+          687
+        ]
+      }
+    ],
+    "signature": "ssh",
+    "seal": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg+0iF9eZOvgoRB51NSWy/wuDUuY\nGmL8+cpw6OJwMvppIAAAAOdHJhbWUtZXZpZGVuY2UAAAAAAAAABnNoYTUxMgAAAFMAAAAL\nc3NoLWVkMjU1MTkAAABAt6gPVaLCiYpf21MQEaB+G1u+sT1HWL7r4rvNsup3Uw8212nvWw\nkRShpyQ637oUhdl0VBZwvRTEiSF8A6pwDJCQ==\n-----END SSH SIGNATURE-----"
   },
   {
     "node": "sdlc.ReadAsTheRepositorySays",
     "source": "measured",
-    "at": "2026-12-23",
+    "at": "2026-12-26",
     "by": "claude",
-    "fingerprint": "105f5e14",
+    "fingerprint": "5d99f146",
     "scenarios": [
       "command-scenarios.PackagesInstalledWhereTheyLie",
       "command-scenarios.ShipmentsRun"
@@ -15957,21 +16039,60 @@
     "value": 0,
     "ran": [
       {
-        "line": 720,
+        "line": 900,
         "column": 20,
         "run": "both",
         "left": []
       }
     ],
-    "signature": "attribution",
-    "seal": "655500e6085e8f4e0ec9a19f4b92855e8f25a65cfe9373c9f438ee1ed547cf7c"
+    "signature": "ssh",
+    "seal": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg+0iF9eZOvgoRB51NSWy/wuDUuY\nGmL8+cpw6OJwMvppIAAAAOdHJhbWUtZXZpZGVuY2UAAAAAAAAABnNoYTUxMgAAAFMAAAAL\nc3NoLWVkMjU1MTkAAABAfYsJvAvyk5iYaZZA5RL5aRdpAD+IZu6Pq34q0SqdPyXF49xTfV\n8MoL47pkvend/8SqiWb88N/kxRguIfwYMzBQ==\n-----END SSH SIGNATURE-----"
+  },
+  {
+    "node": "sdlc.ReadThePeople",
+    "source": "measured",
+    "at": "2026-12-26",
+    "by": "claude",
+    "fingerprint": "bf8192d2",
+    "scenarios": [
+      "sdlc.GivingThePeople"
+    ],
+    "value": 2,
+    "ran": [
+      {
+        "line": 10,
+        "column": 6,
+        "run": "one-way",
+        "left": [
+          11
+        ]
+      },
+      {
+        "line": 12,
+        "column": 6,
+        "run": "one-way",
+        "left": [
+          13
+        ]
+      },
+      {
+        "line": 14,
+        "column": 9,
+        "run": "one-way",
+        "left": [
+          16
+        ]
+      }
+    ],
+    "signature": "ssh",
+    "seal": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg+0iF9eZOvgoRB51NSWy/wuDUuY\nGmL8+cpw6OJwMvppIAAAAOdHJhbWUtZXZpZGVuY2UAAAAAAAAABnNoYTUxMgAAAFMAAAAL\nc3NoLWVkMjU1MTkAAABAUdVqQRHatkUrXBYCZ9wQKrqoIsy09E5Lp1QquwlogGmkXoSbuw\n7n3EjkXhakK+O4GSRYB04FgEbuwAAWlnFzDQ==\n-----END SSH SIGNATURE-----"
   },
   {
     "node": "sdlc.ReadTheRepositorySettings",
     "source": "measured",
-    "at": "2026-12-23",
+    "at": "2026-12-26",
     "by": "claude",
-    "fingerprint": "20382a43",
+    "fingerprint": "31bbbe9d",
     "scenarios": [
       "sdlc.SettingTheRepository"
     ],
@@ -16006,15 +16127,15 @@
         "left": []
       }
     ],
-    "signature": "attribution",
-    "seal": "698d08e6892c0cbdeaeedfab4ca2cbd12934460a26976dfe7041e902e535e3c5"
+    "signature": "ssh",
+    "seal": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg+0iF9eZOvgoRB51NSWy/wuDUuY\nGmL8+cpw6OJwMvppIAAAAOdHJhbWUtZXZpZGVuY2UAAAAAAAAABnNoYTUxMgAAAFMAAAAL\nc3NoLWVkMjU1MTkAAABAtErXN556OQHDhr+nelHynDpIKgLDBcxvyHVhUEXoYEu6qtdxGj\nbG/3B8NLHV/6Z2+GjLshgaqL9NRZuSy9sEBg==\n-----END SSH SIGNATURE-----"
   },
   {
     "node": "shipping.MeasureRecording",
     "source": "measured",
-    "at": "2026-12-23",
+    "at": "2026-12-26",
     "by": "claude",
-    "fingerprint": "4ef9b0bd",
+    "fingerprint": "5199919a",
     "scenarios": [
       "command-scenarios.MeasuredOnDemand"
     ],
@@ -16057,15 +16178,15 @@
         ]
       }
     ],
-    "signature": "attribution",
-    "seal": "6cdd1331104499cd68a6fc1f434e28f6dee9de62e9fc09d4af8902bbce94ed48"
+    "signature": "ssh",
+    "seal": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg+0iF9eZOvgoRB51NSWy/wuDUuY\nGmL8+cpw6OJwMvppIAAAAOdHJhbWUtZXZpZGVuY2UAAAAAAAAABnNoYTUxMgAAAFMAAAAL\nc3NoLWVkMjU1MTkAAABAPZkb/CvRrsQDVw5VBZKH5DmbSm+bpg6r/FiydhbYXFDdGAF/2q\nFPiWhFrEgIL7wB+CW27ATpVxtTPPJnikrmAg==\n-----END SSH SIGNATURE-----"
   },
   {
     "node": "shipping.ProgramPerson",
     "source": "measured",
-    "at": "2026-12-23",
+    "at": "2026-12-26",
     "by": "claude",
-    "fingerprint": "5f8e6bca",
+    "fingerprint": "ebe13f2e",
     "scenarios": [
       "command-scenarios.ProgramsGivenThePerson",
       "command-scenarios.ShipmentsRun",
@@ -16098,15 +16219,15 @@
         "left": []
       }
     ],
-    "signature": "attribution",
-    "seal": "fdda787717d42d3f695a7116a2c4f56adcd6af628e1ee00cc9d485d187bc2ee9"
+    "signature": "ssh",
+    "seal": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg+0iF9eZOvgoRB51NSWy/wuDUuY\nGmL8+cpw6OJwMvppIAAAAOdHJhbWUtZXZpZGVuY2UAAAAAAAAABnNoYTUxMgAAAFMAAAAL\nc3NoLWVkMjU1MTkAAABA4P4XIH7zjLairPqS9/HroUXNWY/UOvAdXmLJ/z+HzHxE2tsI40\nHwG8fNMD3bi9/diFOg3o3Lgvlwr0WIzKBBAA==\n-----END SSH SIGNATURE-----"
   },
   {
     "node": "shipping.SdlcEvidence",
     "source": "measured",
-    "at": "2026-12-23",
+    "at": "2026-12-26",
     "by": "claude",
-    "fingerprint": "4774604b",
+    "fingerprint": "5c9f2f87",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.EvidenceBroughtBack",
@@ -16159,15 +16280,15 @@
         "left": []
       }
     ],
-    "signature": "attribution",
-    "seal": "9f9e1790b54359ab118e537cf8fca43b9b10b75049aaf53ce130530555b21504"
+    "signature": "ssh",
+    "seal": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg+0iF9eZOvgoRB51NSWy/wuDUuY\nGmL8+cpw6OJwMvppIAAAAOdHJhbWUtZXZpZGVuY2UAAAAAAAAABnNoYTUxMgAAAFMAAAAL\nc3NoLWVkMjU1MTkAAABAXHpX8z4GtxTJDQ5TL0lFjeidJ0STHobKZjRlOYiKSH0a/RjhQi\nIDONu86JpE33y4QABjrqGXBYwzgqf+leR0Bw==\n-----END SSH SIGNATURE-----"
   },
   {
     "node": "shipping.ShipmentRunPlan",
     "source": "measured",
-    "at": "2026-12-23",
+    "at": "2026-12-26",
     "by": "claude",
-    "fingerprint": "9e7d3f25",
+    "fingerprint": "c4976ef0",
     "scenarios": [
       "command-scenarios.LibraryReleased",
       "command-scenarios.ShipmentsRun",
@@ -16286,15 +16407,15 @@
         ]
       }
     ],
-    "signature": "attribution",
-    "seal": "2059f56c4c7a0a885c8d1abb49b35262e42cfbb1df8c1bd41d68b1d4084a565d"
+    "signature": "ssh",
+    "seal": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg+0iF9eZOvgoRB51NSWy/wuDUuY\nGmL8+cpw6OJwMvppIAAAAOdHJhbWUtZXZpZGVuY2UAAAAAAAAABnNoYTUxMgAAAFMAAAAL\nc3NoLWVkMjU1MTkAAABA0x7A6btvDanODDpsRlTzMEDf/j88j5nLsJhCRXha7Kdiwqd1zW\nO7FsKbA5qlSfj5uEtU2Nsar6c29NVRkFBjBA==\n-----END SSH SIGNATURE-----"
   },
   {
     "node": "shipping.ShipOnlyWhatHolds",
     "source": "measured",
-    "at": "2026-12-23",
+    "at": "2026-12-26",
     "by": "claude",
-    "fingerprint": "43732347",
+    "fingerprint": "6e867612",
     "scenarios": [
       "command-scenarios.LibraryReleased",
       "command-scenarios.ShipmentsRun",
@@ -16310,15 +16431,15 @@
         "left": []
       }
     ],
-    "signature": "attribution",
-    "seal": "4e6322c27d7bf8a5544100d2a8a2178f6b5c70a0e5c224df7e4e2cea829a6190"
+    "signature": "ssh",
+    "seal": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg+0iF9eZOvgoRB51NSWy/wuDUuY\nGmL8+cpw6OJwMvppIAAAAOdHJhbWUtZXZpZGVuY2UAAAAAAAAABnNoYTUxMgAAAFMAAAAL\nc3NoLWVkMjU1MTkAAABA3gdZBQ4Iv4VQHNkW1RMefJqumBLmevqWLMwv0RG/97GvXTSYyQ\ncK4qCEdpHAN975Zj8ewTuhduIImH9YNVx0AQ==\n-----END SSH SIGNATURE-----"
   },
   {
     "node": "syntax.BodyChecks",
     "source": "measured",
-    "at": "2026-12-23",
+    "at": "2026-12-26",
     "by": "claude",
-    "fingerprint": "e52027f5",
+    "fingerprint": "73dc2dbc",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.BodiesReadAndChecked",
@@ -16409,15 +16530,15 @@
         "left": []
       }
     ],
-    "signature": "attribution",
-    "seal": "579b7d18c7a4b00548a756fbdff726de521f3ec01f50b6b943df821c89090dd6"
+    "signature": "ssh",
+    "seal": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg+0iF9eZOvgoRB51NSWy/wuDUuY\nGmL8+cpw6OJwMvppIAAAAOdHJhbWUtZXZpZGVuY2UAAAAAAAAABnNoYTUxMgAAAFMAAAAL\nc3NoLWVkMjU1MTkAAABADW3LFYTEkObOFXfEif7drHT4L9GikLEqbWptgjoGwiNlyKTd8p\n3c6UXR69cdAYYoaAPKn1H1f41QWxiXXa+PCQ==\n-----END SSH SIGNATURE-----"
   },
   {
     "node": "syntax.SyntaxReader",
     "source": "measured",
-    "at": "2026-12-23",
+    "at": "2026-12-26",
     "by": "claude",
-    "fingerprint": "10ef5f17",
+    "fingerprint": "03688b8d",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.AdvanceInMemory",
@@ -16893,15 +17014,15 @@
         "left": []
       }
     ],
-    "signature": "attribution",
-    "seal": "624a6bd8896b62b8e05fc53a472ea2a2c93aa7b22ee8adcb3b25a3cdddd0aab2"
+    "signature": "ssh",
+    "seal": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg+0iF9eZOvgoRB51NSWy/wuDUuY\nGmL8+cpw6OJwMvppIAAAAOdHJhbWUtZXZpZGVuY2UAAAAAAAAABnNoYTUxMgAAAFMAAAAL\nc3NoLWVkMjU1MTkAAABAQ5kB8AOf8OH9rdI6WsZrCpQ6ona2N7KVPT0KfOQ8kBcqci8SON\n37TdTxyLQc3pvtOtM+PGxcw3g7jhG0oBX2BA==\n-----END SSH SIGNATURE-----"
   },
   {
     "node": "terraform.HclString",
     "source": "measured",
-    "at": "2026-12-23",
+    "at": "2026-12-26",
     "by": "claude",
-    "fingerprint": "fcb3c982",
+    "fingerprint": "181514b8",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.AdvanceInMemory",
@@ -17021,15 +17142,15 @@
         ]
       }
     ],
-    "signature": "attribution",
-    "seal": "0ad608e13b9b15b3e9e3d9641a640eac557381fbe1020a9c2be636303229b8df"
+    "signature": "ssh",
+    "seal": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg+0iF9eZOvgoRB51NSWy/wuDUuY\nGmL8+cpw6OJwMvppIAAAAOdHJhbWUtZXZpZGVuY2UAAAAAAAAABnNoYTUxMgAAAFMAAAAL\nc3NoLWVkMjU1MTkAAABA20Ud9y5oneNqQM0U53/+y1gw4Pa86YG0BSBoYb8Mae9Go0v+c5\nJs2dUYIqyn4cmmAMhYHaxxRXPEoxk6MMmaDQ==\n-----END SSH SIGNATURE-----"
   },
   {
     "node": "terraform.HclValue",
     "source": "measured",
-    "at": "2026-12-23",
+    "at": "2026-12-26",
     "by": "claude",
-    "fingerprint": "5bde2aaa",
+    "fingerprint": "86dfb123",
     "scenarios": [
       "command-scenarios.ComponentAssembled",
       "terraform.HclValue"
@@ -17073,15 +17194,15 @@
         "left": []
       }
     ],
-    "signature": "attribution",
-    "seal": "88ea9d99c8605ce1dd885e1c0fb8fd5420d24ebfe01354b322070ee2f85021e4"
+    "signature": "ssh",
+    "seal": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg+0iF9eZOvgoRB51NSWy/wuDUuY\nGmL8+cpw6OJwMvppIAAAAOdHJhbWUtZXZpZGVuY2UAAAAAAAAABnNoYTUxMgAAAFMAAAAL\nc3NoLWVkMjU1MTkAAABAYkvtnsAgUlhwz4pIdcKy01i5/UuWZbclAo1r+1FM8RBdOIH+Sf\nT6SkwT0upewHhtMAS2Cgs+APmnQK6bQPPCAg==\n-----END SSH SIGNATURE-----"
   },
   {
     "node": "terraform.TerraformChecks",
     "source": "measured",
-    "at": "2026-12-23",
+    "at": "2026-12-26",
     "by": "claude",
-    "fingerprint": "6a875ae9",
+    "fingerprint": "b2f7eef8",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.ComponentAssembled",
@@ -17329,15 +17450,15 @@
         "left": []
       }
     ],
-    "signature": "attribution",
-    "seal": "1d84583a397229128451bae126db82b9f0a2fa8fef3782b97e5306e03834a741"
+    "signature": "ssh",
+    "seal": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg+0iF9eZOvgoRB51NSWy/wuDUuY\nGmL8+cpw6OJwMvppIAAAAOdHJhbWUtZXZpZGVuY2UAAAAAAAAABnNoYTUxMgAAAFMAAAAL\nc3NoLWVkMjU1MTkAAABAKwHeHO18Entgcm24ymPBAVKztE4ucwAGWf/qeflt+ISEMa6rqk\nnfOCtXbzOQR1hLavG4keYqpk0kiLbgtKSTBQ==\n-----END SSH SIGNATURE-----"
   },
   {
     "node": "terraform.TerraformWriter",
     "source": "measured",
-    "at": "2026-12-23",
+    "at": "2026-12-26",
     "by": "claude",
-    "fingerprint": "357c5996",
+    "fingerprint": "e8b5e1bf",
     "scenarios": [
       "command-scenarios.ComponentAssembled"
     ],
@@ -17368,15 +17489,15 @@
         ]
       }
     ],
-    "signature": "attribution",
-    "seal": "44c9c11a2511a332f3dc6d3dc99678f093e0f5950c0e1cf29d42877742b0356b"
+    "signature": "ssh",
+    "seal": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg+0iF9eZOvgoRB51NSWy/wuDUuY\nGmL8+cpw6OJwMvppIAAAAOdHJhbWUtZXZpZGVuY2UAAAAAAAAABnNoYTUxMgAAAFMAAAAL\nc3NoLWVkMjU1MTkAAABApUSOm4ESo2X9GoUrRi75geOM7fMkSXYFfHqD4cvBXsLECOO9Lp\njGayfp1bg/HHRbqLzAxnSqf+K5TtrUO0NJCA==\n-----END SSH SIGNATURE-----"
   },
   {
     "node": "typescript.TypeScriptWriter",
     "source": "measured",
-    "at": "2026-12-23",
+    "at": "2026-12-26",
     "by": "claude",
-    "fingerprint": "2a898701",
+    "fingerprint": "fff36cb4",
     "scenarios": [
       "command-scenarios.ComponentAssembled",
       "command-scenarios.ComponentRun",
@@ -17616,7 +17737,7 @@
         "left": []
       }
     ],
-    "signature": "attribution",
-    "seal": "2ba1ecdbec60c80c3f0db33b728ff5542cafe8bb0a94a504f285360486eb79fe"
+    "signature": "ssh",
+    "seal": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg+0iF9eZOvgoRB51NSWy/wuDUuY\nGmL8+cpw6OJwMvppIAAAAOdHJhbWUtZXZpZGVuY2UAAAAAAAAABnNoYTUxMgAAAFMAAAAL\nc3NoLWVkMjU1MTkAAABAtcdzFIYVf5TUq1UztJ34l2/MlQs2sw6C2N+CkJZEkTD9VTmqmg\nB5s8ucfXT+piYv1KY28+HlLOevxixBX1riCA==\n-----END SSH SIGNATURE-----"
   }
 ]

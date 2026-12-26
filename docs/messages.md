@@ -38,7 +38,7 @@ Decides 5 branches of the code:
 
 ### A catalog counts in its language
 
-`CountsInTheLanguage` · `src/messages.ts:982` · status: **held** · published
+`CountsInTheLanguage` · `src/messages.ts:983` · status: **held** · published
 
 A count and its noun follow the plural rules of the language the catalog is written in, with the forms the catalog writes for each category; nothing below the catalogs presumes a language.
 
@@ -61,7 +61,7 @@ Consequences: A catalog that counts receives the decided language and counts by 
 
 ### Messages of an advance
 
-`AdvanceMessages` · `src/messages.ts:893`
+`AdvanceMessages` · `src/messages.ts:894`
 
 What trame advance says as it goes, and what a generation says of itself.
 
@@ -160,7 +160,7 @@ What trame advance says as it goes, and what a generation says of itself.
 
 ### Messages of the commands
 
-`CommandMessages` · `src/messages.ts:371`
+`CommandMessages` · `src/messages.ts:372`
 
 What the commands print: summaries, usage, refusals.
 
@@ -452,6 +452,7 @@ What the compiler, the wiring and the assembly say: diagnostics on the graph, re
     missingEdge: (edge: string) => `The required edge "${edge}" is missing`,
     wrongEdgeTarget: (edge: string, expected: string[], actual: string) => `"${edge}" must point to ${expected.join(" or ")}, not ${actual}`,
     edgeToUnnamedNode: (edge: string) => `"${edge}" points to a node without a name`,
+    linkToUnnamedNode: (kind: string) => `Its value links a ${kind} that no module exports: it has no reference to be read by`,
     parameterNotANode: (param: string) => `The parameter "${param}" does not designate a node`,
     parameterToUnnamedNode: (param: string) => `The parameter "${param}" points to a node without a name`,
     /** The label of a dependency edge. The views look for this exact label. */
@@ -601,7 +602,7 @@ What the compiler, the wiring and the assembly say: diagnostics on the graph, re
 
 ### Messages of the drivers
 
-`DriverMessages` · `src/messages.ts:188`
+`DriverMessages` · `src/messages.ts:189`
 
 What the drivers say about a body: hidden dependencies, access to the platform, a missing file; and the comments of the programs they write.
 
@@ -665,7 +666,7 @@ What the drivers say about a body: hidden dependencies, access to the platform, 
 
 ### Words of Trame's views
 
-`EngineViewWords` · `src/messages.ts:659`
+`EngineViewWords` · `src/messages.ts:660`
 
 What the views of Trame's own graph say: the catalogue of literals, the versions of the engine.
 
@@ -678,7 +679,7 @@ The messages are written in `../engine-views/words.ts`.
 
 ### Words of the kinds
 
-`KindWords` · `src/messages.ts:639`
+`KindWords` · `src/messages.ts:640`
 
 What the kinds say: their labels, the labels of their fields and edges, what their holes say, what they render. The kinds are files of the language, outside the graph: their words are a catalog all the same, which they call; a kind writes no text of its own.
 
@@ -691,7 +692,7 @@ The messages are written in `../kinds/words.ts`.
 
 ### Messages of the laws
 
-`LawMessages` · `src/messages.ts:241`
+`LawMessages` · `src/messages.ts:242`
 
 What the laws of kinds and views report when one does not hold.
 
@@ -747,7 +748,7 @@ What the laws of kinds and views report when one does not hold.
 
 ### Messages of the outputs
 
-`OutputMessages` · `src/messages.ts:344`
+`OutputMessages` · `src/messages.ts:345`
 
 What the machine outputs, the lock, the payload, the date bundle, the differences and the page say.
 
@@ -785,7 +786,7 @@ What the machine outputs, the lock, the payload, the date bundle, the difference
 
 ### Messages of the platform
 
-`PlatformMessages` · `src/messages.ts:669`
+`PlatformMessages` · `src/messages.ts:670`
 
 What the implementations of the ports say (the command line, the terminal, the processes).
 
@@ -822,7 +823,7 @@ What the implementations of the ports say (the command line, the terminal, the p
 
 ### Messages of the scenarios
 
-`ScenarioMessages` · `src/messages.ts:695`
+`ScenarioMessages` · `src/messages.ts:696`
 
 The names of the checks that the engine's scenarios make.
 
@@ -1031,7 +1032,7 @@ The names of the checks that the engine's scenarios make.
 
 ### Messages of the views
 
-`ViewMessages` · `src/messages.ts:286`
+`ViewMessages` · `src/messages.ts:287`
 
 What the loading of views and the compilation API say.
 
@@ -1100,7 +1101,7 @@ What the loading of views and the compilation API say.
 
 ### Words of the views
 
-`ViewWords` · `src/messages.ts:649`
+`ViewWords` · `src/messages.ts:650`
 
 What the views say: their titles, their introductions, their headings, what they say of the graph.
 

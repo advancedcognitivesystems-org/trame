@@ -8,7 +8,7 @@
 | People who try it on a phone | 0 | 0 | 1 | 0 |
 | Who publishes Poselia | 0 | 0 | 1 | 0 |
 | claude | 0 | 0 | 0 | 3 |
-| ghalaax | 0 | 0 | 25 | 281 |
+| ghalaax | 0 | 0 | 26 | 281 |
 | trame | 0 | 0 | 1 | 2 |
 
 <a id="A teacher who practises"></a>
@@ -91,6 +91,7 @@ Nothing to decide or watch.
 | warning | `shipment-awaits` | To ship: Poselia's page is unknown | [A preview](sdlc.md#Preview) | ghalaax |  |
 | warning | `shipment-awaits` | To ship: The machine has what Poselia needs is unknown | [A preview](sdlc.md#Preview) | ghalaax |  |
 | warning | `shipment-awaits` | To ship: The page opens is unknown | [A preview](sdlc.md#Preview) | ghalaax |  |
+| warning | `named-by-text` | Its value names the node sdlc.ApprovedForThePublic by the text "ApprovedForThePublic", which nothing checks: link(ApprovedForThePublic) makes it a reference the graph holds, foreign("ApprovedForThePublic") says it is another project's | [When the preview runs on GitHub, and what it keeps there](sdlc.md#PreviewOnGitHub) | ghalaax |  |
 | warning | `check-stale` | Checked on another build of its artefacts, by another version of its program or another engine: to check again | [The public environment, read](sdlc.md#PublicEnvironmentRead) | ghalaax |  |
 | warning | `shipment-awaits` | To ship: Poselia's page is unknown | [A public version](sdlc.md#PublicVersion) | ghalaax |  |
 | warning | `shipment-awaits` | To ship: The machine has what Poselia needs is unknown | [A public version](sdlc.md#PublicVersion) | ghalaax |  |

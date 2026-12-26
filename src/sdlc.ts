@@ -443,24 +443,6 @@ export const OpeningTheGraphPage = scenario({
 })
 
 /**
- * The next generation
- * The engine as the graph describes it now, frozen into the next generation and pinned by Trame and the example, the
- * way a generation is made: what it must prove is derived from what the candidate reaches (the laws it plays, the
- * scenarios of its code, the requirements of the goals it serves, the rules, the packages), nothing listed by hand; and
- * what the scenarios run, measured (since g158), which no derivation sees. The advance deploys it, and refuses a candidate
- * the requirement "Accept a candidate" does not accept.
- */
-export const NextGeneration = shipment({
-  owner: "trame",
-  target: "generation",
-  ships: [EngineCandidate, GraphPage],
-  requires: [CoverageMeasured],
-  policy: GenerationMode,
-  deploys: [Advance],
-  environment: Local,
-})
-
-/**
  * The engine
  * Trame as its people write it: what a pull request brings into the main branch, all its code.
  */
@@ -834,6 +816,26 @@ export const PeopleAsTheRolesGive = adr({
   },
   serves: [ExecutableSpecification],
   appliedBy: [PeopleOnTheMachine, PeopleInMemory, PeopleDecided],
+})
+
+/**
+ * The next generation
+ * The engine as the graph describes it now, frozen into the next generation and pinned by Trame and the example, the
+ * way a generation is made: what it must prove is derived from what the candidate reaches (the laws it plays, the
+ * scenarios of its code, the requirements of the goals it serves, the rules, the packages), nothing listed by hand; and
+ * what the scenarios run, measured (since g158), and who holds which role, read from GitHub by the candidate's own
+ * programs (since g180: the SDLC it ships gives the roles there, and a check holds for the engine that ran it), which no
+ * derivation sees. The advance deploys it, and refuses a candidate the requirement "Accept a candidate" does not
+ * accept.
+ */
+export const NextGeneration = shipment({
+  owner: "trame",
+  target: "generation",
+  ships: [EngineCandidate, GraphPage],
+  requires: [CoverageMeasured, PeopleRead],
+  policy: GenerationMode,
+  deploys: [Advance],
+  environment: Local,
 })
 
 

@@ -44,6 +44,7 @@ export const CompilerMessages = catalog({
     missingEdge: (edge: string) => `The required edge "${edge}" is missing`,
     wrongEdgeTarget: (edge: string, expected: string[], actual: string) => `"${edge}" must point to ${expected.join(" or ")}, not ${actual}`,
     edgeToUnnamedNode: (edge: string) => `"${edge}" points to a node without a name`,
+    linkToUnnamedNode: (kind: string) => `Its value links a ${kind} that no module exports: it has no reference to be read by`,
     parameterNotANode: (param: string) => `The parameter "${param}" does not designate a node`,
     parameterToUnnamedNode: (param: string) => `The parameter "${param}" points to a node without a name`,
     /** The label of a dependency edge. The views look for this exact label. */

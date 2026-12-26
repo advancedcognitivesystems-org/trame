@@ -10,7 +10,7 @@ import { GeometryWrittenOnce } from "./product"
  * The language the library is written in, at the generation it pins: by its path in the repository.
  */
 export const Language = pkg({
-  owner: "trame", packageName: "trame", version: "179", joins: "language", from: "path", at: "../../generations/g179",
+  owner: "trame", packageName: "trame", version: "180", joins: "language", from: "path", at: "../../generations/g180",
   serves: [GeometryWrittenOnce],
 })
 

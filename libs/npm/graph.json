@@ -39,9 +39,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "trame",
-        "version": "179",
+        "version": "180",
         "joins": "language",
-        "at": "../../generations/g179"
+        "at": "../../generations/g180"
       },
       "diagnostics": []
     },
@@ -1950,7 +1950,7 @@
       "kind": "shipment",
       "title": "The next version",
       "source": "src/sdlc.ts:57",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "target": "version"
@@ -2028,7 +2028,9 @@
           "words.WordsLanguage"
         ]
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: To ship: The library of npm is unknown"
+      ]
     },
     {
       "id": "sdlc.NpmSettings",
@@ -2081,7 +2083,7 @@
       "kind": "shipment",
       "title": "On npm",
       "source": "src/sdlc.ts:121",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "target": "npm"
@@ -2159,7 +2161,9 @@
           "words.WordsLanguage"
         ]
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: To ship: The library of npm is unknown"
+      ]
     },
     {
       "id": "sdlc.OurWayOfMerging",
@@ -2291,7 +2295,7 @@
       "kind": "artifact",
       "title": "The library of npm",
       "source": "src/sdlc.ts:28",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "path": "src",
@@ -2307,7 +2311,9 @@
         "path": "src",
         "code": "b0ba8aef"
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
+      ]
     },
     {
       "id": "sdlc.VersionMode",

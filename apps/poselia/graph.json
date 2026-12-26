@@ -4627,10 +4627,10 @@
       "fields": {
         "owner": "ghalaax",
         "packageName": "trame",
-        "version": "179",
+        "version": "180",
         "joins": "language",
         "from": "path",
-        "at": "../../generations/g179"
+        "at": "../../generations/g180"
       },
       "diagnostics": []
     },
@@ -7533,7 +7533,9 @@
           ]
         }
       ],
-      "diagnostics": []
+      "diagnostics": [
+        "warning: Its value names the node sdlc.ApprovedForThePublic by the text \"ApprovedForThePublic\", which nothing checks: link(ApprovedForThePublic) makes it a reference the graph holds, foreign(\"ApprovedForThePublic\") says it is another project's"
+      ]
     },
     {
       "id": "sdlc.PreviewOnGitHubAmendment",
@@ -8495,7 +8497,7 @@
       },
       "result": {
         "path": "src",
-        "code": "bc433ab1"
+        "code": "1d5761eb"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"

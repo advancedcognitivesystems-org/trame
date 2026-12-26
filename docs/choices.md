@@ -110,7 +110,7 @@
 
 ### The browser runs the page
 
-`TheBrowserRunsThePage` · `src/browser.ts:18` · status: **unknown**
+`TheBrowserRunsThePage` · `src/browser.ts:18` · status: **held**
 
 In the browser, the page loads, writes in its window, keeps the person's place, receives the graph and makes it whole again with what every browser has: libs/documents' composition, taken whole (since documents 0.6.0).
 
@@ -261,7 +261,7 @@ Consequences: Node's built-in modules appear only in these implementations; movi
 
 ### On a machine, Node.js reads, writes and runs
 
-`NodeMachine` · `src/platform.ts:430` · status: **unknown**
+`NodeMachine` · `src/platform.ts:430` · status: **held**
 
 On the machine where trame is started, Node.js reads and writes the files, copies and compares trees, starts processes and other engines, serves HTTP, shows the terminal and gives the time.
 
@@ -393,7 +393,7 @@ Consequences: A scenario is played again only when the code it wires or a file i
 
 ### On a machine, runs are kept on disk
 
-`RunsKeptOnDisk` · `src/platform.ts:497` · status: **unknown**
+`RunsKeptOnDisk` · `src/platform.ts:497` · status: **held**
 
 In [Local](architecture.md#Local):
 
@@ -1114,7 +1114,7 @@ Context: A program of the SDLC is code like the engine's: its scenarios play it 
 
 ### Merged once it holds, unless people decided
 
-`OurWayOfMerging` · `src/sdlc.ts:520` · status: **held**
+`OurWayOfMerging` · `src/sdlc.ts:502` · status: **held**
 
 GitHub merges a pull request once its checks hold, unless it changes what people decided (a lock of the repository's projects): a person merges it then. std's way of merging, chosen where the project's commands run and its workflows are written (std 0.44.0, ci 0.13.0).
 
@@ -1136,7 +1136,7 @@ Context:
 
 ### GitHub's members, on the machine
 
-`PeopleOnTheMachine` · `src/sdlc.ts:813` · status: **unknown**
+`PeopleOnTheMachine` · `src/sdlc.ts:795` · status: **held**
 
 Where Trame's commands run, who holds which role on GitHub is libs/github's MembersOnGitHub, the add-on of PlatformMembers for GitHub.
 
@@ -1158,7 +1158,7 @@ Context:
 
 ### Members kept in memory, in Trame's scenarios
 
-`PeopleInMemory` · `src/sdlc.ts:819` · status: **held**
+`PeopleInMemory` · `src/sdlc.ts:801` · status: **held**
 
 Trame's scenarios keep who holds which role in memory, with GitHub's roles.
 
@@ -1180,7 +1180,7 @@ Context:
 
 ### What a project reads, as the repository says
 
-`ReadsOfTheRepository` · `src/sdlc.ts:910` · status: **held**
+`ReadsOfTheRepository` · `src/sdlc.ts:912` · status: **held**
 
 Wherever the engine installs a project's packages (trame install on a machine, the plan of a run, the scenarios), the projects it reads besides its libraries are those Trame's repository says.
 
@@ -1203,7 +1203,7 @@ Context:
 
 ### The site Trame takes from std
 
-`SiteOfStd` · `src/sdlc.ts:1012` · status: **held**
+`SiteOfStd` · `src/sdlc.ts:1014` · status: **held**
 
 make-site, on the machine, with Trame's settings.
 
@@ -1231,7 +1231,7 @@ Context: The pages of the graphs were exported by hand, one project at a time, a
 
 ### Trame's generations published from a machine
 
-`GenerationsPublished` · `src/sdlc.ts:1127` · status: **unknown**
+`GenerationsPublished` · `src/sdlc.ts:1129` · status: **unknown**
 
 libs/npm's commands, where Trame's commands run: npm-publish, publishing the newest generation, and npm-publish-all, every project of the repository npm names (libs/npm 0.3.0); npm-trust and npm-trust-all, which attach again a workflow npm no longer trusts and run its run again, with GitHub's command line for the runs (libs/npm 0.5.0); npm's source, its command line and Trame's names there are the engine's own choices (ProjectsFromNpm), the repository's projects its propagation's (OurPropagation).
 
@@ -1259,7 +1259,7 @@ Context:
 
 ### The commands Trame takes from std
 
-`CommandsOfStd` · `src/sdlc.ts:1330` · status: **held**
+`CommandsOfStd` · `src/sdlc.ts:1332` · status: **held**
 
 pull-request, merge, propagate and onboard (std 0.58.0), on the machine and in a session of Claude Code, with Trame's settings.
 
@@ -1292,7 +1292,7 @@ Context: Opening a pull request and carrying a version across the repository wer
 
 ### The commands Trame takes from libs/commands
 
-`CommandsWrittenOnce` · `src/sdlc.ts:1346` · status: **unknown**
+`CommandsWrittenOnce` · `src/sdlc.ts:1348` · status: **unknown**
 
 The commands every project runs (plan, build, snapshot, view, payload, export, dev), with what they need on a machine: libs/commands' composition, taken whole (since commands 0.6.0), in the engine's process on the project the engine prepared for it.
 
@@ -1346,7 +1346,7 @@ Consequences: Chosen for Local only: the dispatch asks for no environment. The e
 
 ### The repository's work on a machine
 
-`RepositoryWorkOnAMachine` · `src/sdlc.ts:1360` · status: **unknown**
+`RepositoryWorkOnAMachine` · `src/sdlc.ts:1362` · status: **unknown**
 
 Git's command line for the branches, GitHub's for the pull requests, Node to run trame.sh in each project, and the machine's files; on the machine and in a session.
 
@@ -1371,7 +1371,7 @@ Context: A pull request is opened, and a version carried, from the repository ch
 
 ### GitHub merges once it holds, asked by its command line
 
-`AutoMergeOnTheMachine` · `src/sdlc.ts:1372` · status: **unknown**
+`AutoMergeOnTheMachine` · `src/sdlc.ts:1374` · status: **unknown**
 
 On a person's machine, gh pr merge --auto: GitHub's GraphQL.
 
@@ -1393,7 +1393,7 @@ Context: GitHub asks the automatic merge by GraphQL, which GitHub's command line
 
 ### GitHub merges once it holds, asked in a session
 
-`AutoMergeInASession` · `src/sdlc.ts:1384` · status: **unknown**
+`AutoMergeInASession` · `src/sdlc.ts:1386` · status: **unknown**
 
 In a session of Claude Code, the route of its proxy: GraphQL is refused there.
 
@@ -1415,7 +1415,7 @@ Context: A session's proxy refuses GitHub's GraphQL, and offers PUT on the pull 
 
 ### Trame's settings in the scenarios
 
-`OurSettingsInTheScenarios` · `src/sdlc.ts:1396` · status: **held**
+`OurSettingsInTheScenarios` · `src/sdlc.ts:1398` · status: **held**
 
 In the scenarios, std's commands read Trame's settings as on the machine.
 
@@ -1441,7 +1441,7 @@ Context: What the settings give is played before a command of std reads them on 
 
 ### Trame's history, on GitHub
 
-`OurHistoryOnGitHub` · `src/sdlc.ts:1409` · status: **held**
+`OurHistoryOnGitHub` · `src/sdlc.ts:1411` · status: **held**
 
 Trame's page links to the commits of its main branch that changed its documents: each day and each version before, as GitHub keeps them.
 
@@ -1464,7 +1464,7 @@ Context:
 
 ### Where Trame is, on the machine
 
-`OurPlaceChosen` · `src/sdlc.ts:1421` · status: **held**
+`OurPlaceChosen` · `src/sdlc.ts:1423` · status: **held**
 
 Where its commands run, Trame's place on GitHub is the one its graph decides.
 

@@ -75,9 +75,9 @@ Package · `Language`
 
 - Owner: trame
 - Name: trame
-- Version: 179
+- Version: 180
 - How it joins the graph: language
-- Its path: ../../generations/g179
+- Its path: ../../generations/g180
 - Serves: GitHub, a provider
 
 ### The people of the repository
@@ -165,7 +165,7 @@ Artefact · `PullRequestWorkflow` · **held**
 
 ### The strategies of GitHub
 
-Artefact · `TheLibrary` · **held**
+Artefact · `TheLibrary` · **unknown**
 
 - Owner: trame
 - Path: src
@@ -174,7 +174,7 @@ Artefact · `TheLibrary` · **held**
 
 ### The next version
 
-Shipment · `NextVersion` · **held**
+Shipment · `NextVersion` · **unknown**
 
 - Owner: trame
 - Target: version

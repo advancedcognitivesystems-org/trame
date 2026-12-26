@@ -95,17 +95,17 @@ flowchart TB
   end
   subgraph sdlc["npm · SDLC"]
     n77["What people decided is merged by a person<br/><small>Architecture decision</small>"]:::held
-    n78["The next version<br/><small>Shipment</small>"]:::held
+    n78["The next version<br/><small>Shipment</small>"]:::unknown
     n79["How a version is published on npm<br/><small>Decision</small>"]:::neutral
     n80["The npm workflow<br/><small>Artefact</small>"]:::held
-    n81["On npm<br/><small>Shipment</small>"]:::held
+    n81["On npm<br/><small>Shipment</small>"]:::unknown
     n82["Merged once it holds, unless people decided<br/><small>Technical choice</small>"]:::held
     n83["Its packages safe<br/><small>Obligation</small>"]:::neutral
     n84["How a pull request is checked on GitHub<br/><small>Decision</small>"]:::neutral
     n85["The pull requests' workflow<br/><small>Artefact</small>"]:::held
     n86["The files that run it elsewhere<br/><small>Shipment</small>"]:::held
     n87["What it states, published<br/><small>Obligation</small>"]:::neutral
-    n88["The library of npm<br/><small>Artefact</small>"]:::held
+    n88["The library of npm<br/><small>Artefact</small>"]:::unknown
     n89["How a version is made<br/><small>Policy</small>"]:::neutral
   end
   subgraph taken["npm · What it takes"]

@@ -1875,6 +1875,7 @@ Releases [Trame on the command line](architecture.md#TrameCli), assembled by [Ge
 - Released by: trame
 - Releases: [Trame on the command line](architecture.md#TrameCli)
 - Assembled by: [Generation 178](#G178)
+- Assembled: [Generation 180](#G180)
 
 <a id="G18"></a>
 
@@ -1896,6 +1897,26 @@ Releases [Trame on the command line](architecture.md#TrameCli), assembled by [Ge
 - Releases: [Trame on the command line](architecture.md#TrameCli)
 - Assembled by: [Generation 17](#G17)
 - Assembled: [Generation 19](#G19)
+
+<a id="G180"></a>
+
+### Generation 180
+
+`G180` · `src/releases.ts:2685`
+
+A node named in a value: link(node) writes it, typed Ref<K>, read as its reference, the graph holding that the value names it; foreign(name) names another project's node; a decision whose text names a node of its project, neither linked nor foreign, is warned (named-by-text)
+
+Releases [Trame on the command line](architecture.md#TrameCli), assembled by [Generation 179](#G179).
+
+- Version: `g180`
+- Released on: 26 December 2026
+- Fingerprint: `05a164a98eb383cb`
+- Language: the repository's, shared
+- Language archived: `8e52cd40c7c9a60c`
+
+- Released by: trame
+- Releases: [Trame on the command line](architecture.md#TrameCli)
+- Assembled by: [Generation 179](#G179)
 
 <a id="G19"></a>
 

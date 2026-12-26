@@ -341,10 +341,10 @@ flowchart TB
     n299["Its decisions applied<br/><small>Obligation</small>"]:::neutral
     n300["Its functions verified<br/><small>Obligation</small>"]:::neutral
     n301["What people decided is merged by a person<br/><small>Architecture decision</small>"]:::held
-    n302["The next version<br/><small>Shipment</small>"]:::held
+    n302["The next version<br/><small>Shipment</small>"]:::unknown
     n303["How a version is published on npm<br/><small>Decision</small>"]:::neutral
     n304["The npm workflow<br/><small>Artefact</small>"]:::held
-    n305["On npm<br/><small>Shipment</small>"]:::held
+    n305["On npm<br/><small>Shipment</small>"]:::unknown
     n306["Merged once it holds, unless people decided<br/><small>Technical choice</small>"]:::held
     n307["Its packages safe<br/><small>Obligation</small>"]:::neutral
     n308["How a pull request is checked on GitHub<br/><small>Decision</small>"]:::neutral
@@ -353,7 +353,7 @@ flowchart TB
     n311["Its rules held<br/><small>Obligation</small>"]:::neutral
     n312["The files that run it elsewhere<br/><small>Shipment</small>"]:::held
     n313["What it states, published<br/><small>Obligation</small>"]:::neutral
-    n314["The standard library<br/><small>Artefact</small>"]:::held
+    n314["The standard library<br/><small>Artefact</small>"]:::unknown
     n315["How a version is made<br/><small>Policy</small>"]:::neutral
   end
   subgraph system["Standard library · System"]
