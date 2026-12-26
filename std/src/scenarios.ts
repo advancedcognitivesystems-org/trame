@@ -33,6 +33,7 @@ import { HtmlMarkup, CssStyleSheets, TypeScript } from "./languages"
 import { Counts, Sequences } from "./algebra"
 import { ExitStatus, Posix } from "./system"
 import { RepositoryApi, RepositoryKept, RepositoryInMemory, RepositoryCompared, EnvironmentCompared } from "./repository"
+import { PlatformMembers, MembersKept, MembersInMemory, MembersCompared, type MemberRight } from "./repository"
 import { TheCaller, CallerInMemory } from "./access"
 import type { EnvironmentSettings, EnvironmentState, RepositorySettings, RepositoryState } from "./repository"
 import { PullRequests } from "./repository"
@@ -103,6 +104,9 @@ export const ScenarioChecks = catalog({
   language: ScenarioLanguage,
   messages: () => ({
     sameSeedSameDraws: () => "The same seed draws the same numbers, a text the same seed",
+    membersToGive: () => "Of the rights decided, a place gives what a person lacks or holds less of, and says who holds a right nobody decided; a greater right holds",
+    membersGiven: () => "The rights given are read back as held, nothing taken away, the right nobody decided still said",
+    membersUnread: () => "A place never set cannot be read",
     lineReadByName: () => "A command's line is read by what it declares: its arguments in their order, its options by name, std's apart",
     lineRefused: () => "A line that lacks an argument the command needs, or names an option nobody declares, is refused in the library's words",
     answerWritten: () => "Documents a command answers are written in the format the line names, the first chosen when it names none; a word nobody chose is refused",
@@ -944,6 +948,71 @@ export const RunningInMemory = scenario({
     check(checks.waitedFor(), JSON.stringify(calls) === JSON.stringify([served.text]) && kept !== undefined)
     for (const line of data.weighted) printing.line(line.item)
     check(checks.linesKept(), JSON.stringify(printed.lines()) === JSON.stringify(data.weighted.map((w) => w.item)))
+  },
+})
+
+/**
+ * The members of the scenarios
+ * In the library's scenarios, who holds which right on a platform is kept in memory, the platform's rights GitHub's.
+ */
+export const MembersOfTheScenarios = binding({
+  owner: "trame",
+  chooses: [MembersInMemory],
+  environments: [Test],
+  follows: [Plugin],
+  serves: [RealizedOnce],
+  context: "A platform's members are changed only by an administrator, with a token: the library's scenarios keep them in memory.",
+})
+
+/**
+ * Members kept in memory, in the scenarios
+ * The library's scenarios play the members of a platform kept in memory, an add-on of PlatformMembers (std 0.57.0).
+ */
+export const MembersPlayedInMemory = adr({
+  owner: "trame",
+  context: "Who holds which right on GitHub changes only with an administrator's token, and the library offers no realization of a platform's members: the providers' libraries do.",
+  consequences: "The library's scenarios choose MembersInMemory as the add-on of PlatformMembers in Test, and prove MembersCompared and it on the data they decide.",
+  rejected: { "A platform's members in the scenarios": "each build would need an administrator's token, and would change who may act" },
+  serves: [RealizedOnce],
+  appliedBy: [MembersOfTheScenarios],
+})
+
+/**
+ * What the members' scenario decides
+ * A place, who holds what there (an owner, a person with a lesser right than decided, one nobody decided), and what the
+ * roles give (std 0.57.0).
+ */
+export const MembersScenarioData = decision<{ readonly place: string; readonly elsewhere: string; readonly held: readonly MemberRight[]; readonly decided: readonly MemberRight[] }>({
+  owner: "trame",
+  value: {
+    place: "acme/trame", elsewhere: "acme/other",
+    held: [{ login: "Ada", right: "admin" }, { login: "bea", right: "read" }, { login: "cy", right: "write" }],
+    decided: [{ login: "ada", right: "write" }, { login: "bea", right: "write" }, { login: "dan", right: "read" }],
+  },
+})
+
+/**
+ * Members given as decided
+ * Who holds what on a place, compared with what the roles give: the rights to give and the right nobody decided; the
+ * rights given, read back as held, nothing taken away (std 0.57.0).
+ */
+export const MembersGivenAsDecided = scenario({
+  owner: "trame",
+  verifies: [MembersCompared, MembersInMemory],
+  env: Test,
+  deps: { members: PlatformMembers, kept: MembersKept, compared: MembersCompared, data: MembersScenarioData, checks: ScenarioChecks, counts: Counts },
+  body: ({ members, kept, compared, data, checks, counts }) => async (check) => {
+    const [platform] = members
+    const order = platform?.rights ?? []
+    kept.hold(data.place, data.held)
+    const before = compared(order, data.decided, (await platform?.read(data.place)) ?? [])
+    const [, bea, dan] = data.decided
+    const [, , cy] = data.held
+    check(checks.membersToGive(), JSON.stringify(before.give) === JSON.stringify([bea, dan]) && JSON.stringify(before.beyond) === JSON.stringify([cy]))
+    await platform?.grant(data.place, before.give)
+    const after = compared(order, data.decided, (await platform?.read(data.place)) ?? [])
+    check(checks.membersGiven(), counts.isEmpty(after.give) && JSON.stringify(after.beyond) === JSON.stringify([cy]) && counts.single(kept.given()))
+    check(checks.membersUnread(), (await platform?.read(data.elsewhere)) === undefined)
   },
 })
 

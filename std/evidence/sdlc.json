@@ -3368,5 +3368,39 @@
     "by": "claude",
     "signature": "ssh",
     "seal": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg+0iF9eZOvgoRB51NSWy/wuDUuY\nGmL8+cpw6OJwMvppIAAAAOdHJhbWUtZXZpZGVuY2UAAAAAAAAABnNoYTUxMgAAAFMAAAAL\nc3NoLWVkMjU1MTkAAABAOufgBEIZ9B+8XqD2b2Fhx3rmUMm8S9ZgW1lGiFGluLWV0BbxhS\n++hkjbDa8zml7pmO1Lr1rWCdojC7vJgKVpBg==\n-----END SSH SIGNATURE-----"
+  },
+  {
+    "node": "sdlc.NextVersion",
+    "at": "2026-12-26",
+    "source": "shipped",
+    "value": 1,
+    "fingerprint": "911e6efa",
+    "url": "evidence/shipments/NextVersion-2026-12-26-911e6efa.json",
+    "by": "claude",
+    "signature": "ssh",
+    "seal": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg+0iF9eZOvgoRB51NSWy/wuDUuY\nGmL8+cpw6OJwMvppIAAAAOdHJhbWUtZXZpZGVuY2UAAAAAAAAABnNoYTUxMgAAAFMAAAAL\nc3NoLWVkMjU1MTkAAABAlmsT4VXD2qxgiPxcXvefDIp9rLVFDk6dvAf36/mgVMGCwUVFOS\nlHQ8p4T+XZqXVoPa+Nv3PwLmE0UDoE5x7HCA==\n-----END SSH SIGNATURE-----"
+  },
+  {
+    "node": "sdlc.TheLibrary",
+    "at": "2026-12-26",
+    "source": "built",
+    "value": 1,
+    "fingerprint": "33caa6918b43204a1054ede735e857ce3f800ef3fe30841d1712343f2286b272",
+    "code": "a8bf2510",
+    "by": "claude",
+    "engine": "891dad7d9b93f568",
+    "signature": "ssh",
+    "seal": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg+0iF9eZOvgoRB51NSWy/wuDUuY\nGmL8+cpw6OJwMvppIAAAAOdHJhbWUtZXZpZGVuY2UAAAAAAAAABnNoYTUxMgAAAFMAAAAL\nc3NoLWVkMjU1MTkAAABA4hZUdizL/HNMjUUoQPsRt2dzy4w+GPhHxxXhvB+SLr9P+7h5e4\nQhplWncMCjApSYNOJG2lFx4rxhv6Fjew+tAA==\n-----END SSH SIGNATURE-----"
+  },
+  {
+    "node": "sdlc.TheLibrary",
+    "at": "2026-12-26",
+    "source": "shipped",
+    "value": 1,
+    "fingerprint": "33caa6918b43204a1054ede735e857ce3f800ef3fe30841d1712343f2286b272",
+    "subject": "sdlc.NextVersion",
+    "by": "claude",
+    "signature": "ssh",
+    "seal": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg+0iF9eZOvgoRB51NSWy/wuDUuY\nGmL8+cpw6OJwMvppIAAAAOdHJhbWUtZXZpZGVuY2UAAAAAAAAABnNoYTUxMgAAAFMAAAAL\nc3NoLWVkMjU1MTkAAABAc8uhMQdFdkUUlACyUHnio9DgdfwYdLfwrP8eRwQUAHSLRoTxIR\nhCq7NZEHL2brBFZ+60771VYCoh2HFYkIL2DA==\n-----END SSH SIGNATURE-----"
   }
 ]

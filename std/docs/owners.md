@@ -1,10 +1,10 @@
 # Owners
 
-*What each person must decide, settle or watch on 25 December 2026, and what they own.*
+*What each person must decide, settle or watch on 26 December 2026, and what they own.*
 
 | Owner | To decide or settle | Errors | To watch | Owns |
 |---|---|---|---|---|
-| trame | 0 | 0 | 2 | 398 |
+| trame | 0 | 0 | 2 | 408 |
 
 <a id="trame"></a>
 
@@ -12,7 +12,7 @@
 
 | Severity | Code | What | Where | Owner | Consequence |
 |---|---|---|---|---|---|
-| warning | `coverage-awaited` | 4 nodes of code a scenario or a rule's cases check, with branches they must run each way, and no measure of what they run that speaks of the code as it is: trame coverage measures it | evidence | trame |  |
+| warning | `coverage-awaited` | 21 nodes of code a scenario or a rule's cases check, with branches they must run each way, and no measure of what they run that speaks of the code as it is: trame coverage measures it | evidence | trame |  |
 | warning | `port-unrealized` | No realization, in any environment | [Where a package comes from](tooling.md#PackageSources) | trame |  |
 
 ### Owns
@@ -191,6 +191,7 @@
 | [Version 0.54.0](releases.md#R0_54_0) | Release |  |
 | [Version 0.55.0](releases.md#R0_55_0) | Release |  |
 | [Version 0.56.0](releases.md#R0_56_0) | Release |  |
+| [Version 0.57.0](releases.md#R0_57_0) | Release |  |
 | [Version 0.6.0](releases.md#R0_6_0) | Release |  |
 | [Version 0.7.0](releases.md#R0_7_0) | Release |  |
 | [Version 0.8.0](releases.md#R0_8_0) | Release |  |
@@ -219,6 +220,9 @@
 | [A project's history on GitHub](repository.md#HistoryOnGitHub) | Function | **held** |
 | [A page carries its day; its history is where the repository keeps it](repository.md#HistoryWhereTheRepositoryKeepsIt) | Architecture decision | **held** |
 | [Where an identity is kept](repository.md#IdentityPlaces) | Vocabulary |  |
+| [Members compared with what the roles give](repository.md#MembersCompared) | Function | **held** |
+| [Members kept in memory](repository.md#MembersInMemory) | Function | **held** |
+| [The members a scenario keeps](repository.md#MembersKept) | Port |  |
 | [Merged by a person](repository.md#MergedByAPerson) | Function | **held** |
 | [Merged once it holds, unless people decided](repository.md#MergedUnlessDecided) | Function | **held** |
 | [Merged when it holds](repository.md#MergedWhenItHolds) | Function | **held** |
@@ -226,6 +230,8 @@
 | [How a pull request is merged](repository.md#Merging) | Port |  |
 | [How a pull request merges is a strategy](repository.md#MergingAsStrategies) | Architecture decision | **held** |
 | [Where a project is on GitHub](repository.md#PlaceOnGitHubSettings) | Port |  |
+| [The platform of the members kept in memory](repository.md#PlatformInMemory) | Decision |  |
+| [The members of a platform](repository.md#PlatformMembers) | Port |  |
 | [Pull requests](repository.md#PullRequests) | Port |  |
 | [Pull requests kept in memory](repository.md#PullRequestsInMemory) | Function | **held** |
 | [The pull requests a scenario keeps](repository.md#PullRequestsKept) | Port |  |
@@ -269,6 +275,10 @@
 | [In memory](scenarios.md#InMemory) | Technical choice | **held** |
 | [The languages read by the engine](scenarios.md#LanguagesRead) | Scenario | **held** |
 | [A command's line read, its answer written](scenarios.md#LinesReadAnswersWritten) | Scenario | **held** |
+| [Members given as decided](scenarios.md#MembersGivenAsDecided) | Scenario | **held** |
+| [The members of the scenarios](scenarios.md#MembersOfTheScenarios) | Technical choice | **held** |
+| [Members kept in memory, in the scenarios](scenarios.md#MembersPlayedInMemory) | Architecture decision | **held** |
+| [What the members' scenario decides](scenarios.md#MembersScenarioData) | Decision |  |
 | [Merged by a person, played](scenarios.md#MergedByAPersonPlayed) | Scenario | **held** |
 | [A pull request merged once it holds](scenarios.md#MergedOnceItHolds) | Scenario | **held** |
 | [Merged unless people decided, played](scenarios.md#MergedUnlessDecidedPlayed) | Scenario | **held** |

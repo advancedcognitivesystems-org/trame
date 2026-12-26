@@ -29,7 +29,8 @@ classed") says how, and section 5e how to write code that keeps it.
 | `trame.json` | The project: its libraries (`"libraries"`), the generation it pins (`"engine"`), the kinds and views it carries besides the language's | you |
 | `package.json` | The project as a package: the import map of the language (`#trame/*`) and of its libraries (`#std/*`), the packages of the graph | `trame manifest` |
 | `libs/` | Libraries of a domain (`libs/geometry`: vectors, angles; `libs/data`: the data a product keeps, and its kind `entity`; `libs/team`: the repository's people; `libs/machine`: the questions a project asks of its machine; `libs/access`: who
-calls a product and what each may do, C7; `libs/commands`: the commands every project runs, on std's ports of the engine; `libs/documents`: what renders a graph's documents, in the language the views speak, and the page that shows them; `libs/judgment`: what judges a graph beside the language, P4; `libs/signatures`: how evidence is sealed, a project's choice, and whether the keys its actors declare are those their people publish, C4; `libs/npm`: how Trame's packages reach npm and come back from it, "Trame in public"), each a project of its own | you |
+calls a product and what each may do, C7; `libs/commands`: the commands every project runs, on std's ports of the engine; `libs/documents`: what renders a graph's documents, in the language the views speak, and the page that shows them; `libs/judgment`: what judges a graph beside the language, P4; `libs/signatures`: how evidence is sealed, a project's choice, and whether the keys its actors declare are those their people publish, C4; `libs/npm`: how Trame's packages reach npm and come back from it, "Trame in public"; `libs/github`: GitHub as a provider,
+who holds which role on a repository, std's adapters of GitHub to come), each a project of its own | you |
 | `std/` | The standard library: a Trame project of its own (structures, standards, patterns) that Trame and the example import | you |
 | `ci/` | The library of writers that run a shipment elsewhere (GitHub Actions, Bash), from the plan the engine computes | you |
 | `docs/`, `graph.json`, `snapshot.json` | What a build writes: documents for people, the graph and its snapshot for tools and agents | the build only |
@@ -259,7 +260,12 @@ the checks, up to date or not, the approvals, the merge method, the automatic me
 pages), applied by a shipment of Trame (`RepositorySet`): the check `RepositoryRead` reads the repository through std's
 port `RepositoryApi` (GitHub's command line on the machine), then the program `apply-repository-settings` sets it and
 reads it back, failing on each part that still differs (GitHub may answer with the old settings for a few seconds: its
-command line reads back until it agrees, as patient as std 0.55.0's `ReadBackPatience` decides). An administrator of the repository ships it, with their own
+command line reads back until it agrees, as patient as std 0.55.0's `ReadBackPatience` decides). Who holds which role
+on the repository is the graph's too (onboarding, 26 December): `PeopleSet` gives on GitHub the rights Trame's roles give
+(`RightsOnGitHub`: maintainers write; administering stays the organization's owner's), through std 0.57.0's extension
+point `PlatformMembers`, which libs/github's `MembersOnGitHub` answers on the machine; its check `PeopleRead` reads them
+first, and it takes nothing away: who holds a role no role gives is named, and the shipment fails, for an administrator
+to take it away or a role to give it. An administrator ships it: `./trame.sh ship PeopleSet --by <name>`. An administrator of the repository ships it, with their own
 token: `./trame.sh ship RepositorySet --by <name>`; `--dry-run` only reads it and says what differs. The repository
 lives in the organization advancedcognitivesystems-org since 19 December (`TheRepositoryMoved`): a personal account's
 repository has no administrator but its owner, and its history was written again there without the exported pages
@@ -1252,6 +1258,11 @@ elements), a port answered differently in several environments is answered as in
   October 2026), keeps it listed, and its CLI does not say it expired: the publishers `npm-publish-all --first` attached
   on 21 December had expired when g179 was merged, and its workflow failed (`ENEEDAUTH`). Attach a workflow only when a
   version waits for it: `npm-trust-all` (libs/npm 0.5.0).
+- A propagation's upgrade of a project that reads std at a frozen version loads the language's home graph (where
+  `RepositoryProjects` lies) with that project's names: once Trame imports a library that needs a newer std (libs/github
+  on std 0.57.0, 26 December), examples/staged's upgrade failed on an import (`does not provide an export named
+  'PlatformMembers'`). Move that project's std by hand (`src/packages.ts`, `trame.json`, the link `.trame/std`), run
+  `trame manifest` there, then propagate again.
 - Trame's scenarios compiled Poselia, whose code imports three: until g175 `trame install` left Poselia's packages out
   (Trame's workflows listed `apps/poselia` by hand), and a build of Trame on a repository just cloned failed six
   scenarios ("Cannot find module 'three'"). A project's build that reads another project says so in `RepositoryProjects`.

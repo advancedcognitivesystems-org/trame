@@ -863,3 +863,16 @@ export const R0_56_0 = release({
   language: "shared",
   serves: [CallersNamed, ChosenCommands, CitedNotCopied, KnownDesigns, RealizedOnce, SharedOperations, SharedRules, VersionsThatHold],
 })
+
+/**
+ * Version 0.57.0
+ */
+export const R0_57_0 = release({
+  owner: "trame",
+  version: "0.57.0",
+  date: "2026-12-26",
+  what: "The members of a platform (PlatformMembers, an extension point: each add-on answers for one platform, its rights in order, reads who holds which on a place and gives a right, never taking one away), MembersCompared, MembersInMemory, for Trame's PeopleSet",
+  fingerprint: "ec0f91710a09809e",
+  language: "shared",
+  serves: [CallersNamed, ChosenCommands, CitedNotCopied, KnownDesigns, RealizedOnce, SharedOperations, SharedRules, VersionsThatHold],
+})

@@ -4,7 +4,7 @@ import { code } from "#trame/kernel"
 import type { ProvidedBy } from "#trame/kernel"
 import { standard } from "#trame/kinds/standard"
 import { vocabulary } from "#trame/kinds/vocabulary"
-import { port } from "#trame/kinds/port"
+import { port, extensionPoint } from "#trame/kinds/port"
 import { implementation } from "#trame/kinds/implementation"
 import { fn } from "#trame/kinds/function"
 import { adr } from "#trame/kinds/adr"
@@ -260,6 +260,113 @@ export const IdentityPlaces = vocabulary({
   owner: "trame",
   serves: [RealizedOnce],
   words: { github: "Its login on GitHub" },
+})
+
+// Who holds a right where a role gives one (std 0.57.0) ------------------------------------------------------------------
+
+/** A person's right on a place of a platform (a repository, say), by their login there: a word of the platform's rights. */
+export interface MemberRight {
+  readonly login: string
+  readonly right: string
+}
+
+/** What a platform where a role of the graph gives a right is asked (std 0.57.0). */
+export interface MembersOfAPlatform {
+  /** The place of the identities it answers for, a word of IdentityPlaces: the platform whose logins it reads. */
+  readonly platform: string
+  /** Its rights, the least first: a right holds each right before it. */
+  readonly rights: readonly string[]
+  /** Who holds which right on a place of the platform, as it says; nothing when it cannot be read. */
+  read(place: string): Promise<readonly MemberRight[] | undefined>
+  /**
+   * Gives each person the right said on the place, never taking one away: the call that failed, by its path; nothing
+   * when every call was made.
+   */
+  grant(place: string, rights: readonly MemberRight[]): Promise<string | undefined>
+}
+
+/**
+ * The members of a platform
+ * Who holds which right where a role of the graph gives one (std 0.57.0): each add-on answers for one platform, named by
+ * the place of the identities it reads (IdentityPlaces), with its rights in order; it reads who holds which, and gives a
+ * right, never taking one away, which stays an act of its own.
+ */
+export const PlatformMembers = extensionPoint<MembersOfAPlatform>({
+  owner: "trame",
+  declaredEffects: { platform: [], rights: [], read: ["process", "network", "asynchronous"], grant: ["process", "network", "asynchronous"] },
+})
+
+/** The rights a place holds against those decided (std 0.57.0). */
+export interface MembersDifference {
+  /** The rights to give: to a person who holds none, or a lesser one than decided. */
+  readonly give: readonly MemberRight[]
+  /** Who holds a right no role gives: said, never taken away. */
+  readonly beyond: readonly MemberRight[]
+}
+
+/**
+ * Members compared with what the roles give
+ * Of the rights decided, those a place does not hold: a person without a right, or with a lesser one in the platform's
+ * order; of those it holds, the ones no role gives. A greater right than decided holds it, so that an owner of the
+ * platform keeps theirs; logins are compared as the platforms compare them, whatever their case (std 0.57.0).
+ */
+export const MembersCompared = fn({
+  owner: "trame",
+  serves: [RealizedOnce],
+  body: () => (order: readonly string[], decided: readonly MemberRight[], found: readonly MemberRight[]): MembersDifference => {
+    const same = (a: string, b: string) => a.toLowerCase() === b.toLowerCase()
+    const held = (wanted: MemberRight) => found.some((f) => same(f.login, wanted.login) && order.indexOf(f.right) >= order.indexOf(wanted.right))
+    return { give: decided.filter((d) => !held(d)), beyond: found.filter((f) => !decided.some((d) => same(d.login, f.login))) }
+  },
+})
+
+/** What a scenario does with the members kept in memory: who holds what on a place, and what was given (std 0.57.0). */
+export interface MembersScript {
+  hold(place: string, rights: readonly MemberRight[]): void
+  given(): readonly { readonly place: string; readonly rights: readonly MemberRight[] }[]
+}
+
+/**
+ * The members a scenario keeps
+ * What a scenario sets of the members kept in memory, and what it reads back (std 0.57.0).
+ */
+export const MembersKept = port<MembersScript>({ owner: "trame", declaredEffects: [] })
+
+/**
+ * The platform of the members kept in memory
+ * The platform the members kept in memory answer for, and its rights in order: GitHub's, which a scenario may decide
+ * otherwise (std 0.57.0).
+ */
+export const PlatformInMemory = decision<{ readonly platform: string; readonly rights: readonly string[] }>({
+  owner: "trame",
+  value: { platform: "github", rights: ["read", "triage", "write", "maintain", "admin"] },
+})
+
+/**
+ * Members kept in memory
+ * In a scenario, a place holds the rights the scenario says, and nothing can be read of a place it never set; a right
+ * given replaces the one the person held, and is read back (std 0.57.0).
+ */
+export const MembersInMemory = fn({
+  owner: "trame", implements: [PlatformMembers, MembersKept], serves: [RealizedOnce],
+  deps: { platform: PlatformInMemory },
+  body: ({ platform }) => {
+    const places = new Map<string, readonly MemberRight[]>()
+    const given: { place: string; rights: readonly MemberRight[] }[] = []
+    return {
+      platform: platform.platform,
+      rights: platform.rights,
+      read: async (place: string) => places.get(place),
+      grant: async (place: string, rights: readonly MemberRight[]) => {
+        given.push({ place, rights })
+        const others = (places.get(place) ?? []).filter((m) => !rights.some((r) => r.login === m.login))
+        places.set(place, [...others, ...rights])
+        return undefined
+      },
+      hold: (place: string, rights: readonly MemberRight[]) => void places.set(place, rights),
+      given: () => given,
+    }
+  },
 })
 
 /** What a repository on GitHub is asked: to take the settings a project decides, and what its settings are. */

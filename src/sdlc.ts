@@ -62,6 +62,8 @@ import { TheOperators } from "#std/access"
 import { GitHubWorkflow, type WorkflowSettings } from "#ci/github"
 import { RepositoryApi, RepositoryKept, RepositoryCompared, GitHubCliRepository, RepositoryInMemory } from "#std/repository"
 import type { RepositorySettings, RepositoryState } from "#std/repository"
+import { PlatformMembers, MembersCompared, MembersInMemory, MembersKept, IdentityPlaces, type MemberRight } from "#std/repository"
+import { MembersOnGitHub } from "#github/members"
 import { amend } from "../kinds/amendment"
 import { removal } from "../kinds/removal"
 import { repeal } from "../kinds/repeal"
@@ -352,6 +354,13 @@ export const SdlcWords = catalog({
     set: (repository: string) => `${repository} is set as the graph decides, and read back so`,
     callRefused: (call: string) => `GitHub did not take the call ${call}: only an administrator of the repository may set it`,
     unreadable: (repository: string) => `${repository} cannot be read: GitHub's command line, signed in, reads it`,
+    noPlatform: (platform: string) => `No add-on of PlatformMembers answers for ${platform} here: a binding chooses one`,
+    peopleUnreadable: (repository: string) => `Who holds which role on ${repository} cannot be read: GitHub's command line, signed in, reads it`,
+    peopleAsDecided: (repository: string) => `Every role the graph gives on ${repository} is held, and nobody holds one it does not give`,
+    peopleNotAsDecided: (repository: string) => `${repository} does not hold the roles the graph gives:`,
+    toGive: (login: string, right: string) => `  ${login}: ${right} to give`,
+    beyondRoles: (login: string, right: string) => `  ${login} holds ${right}, which no role of the graph gives: an administrator takes it away, or a role gives it`,
+    peopleSet: (repository: string) => `Every role the graph gives on ${repository} is given, and read back so`,
   }),
 })
 
@@ -656,6 +665,166 @@ export const RepositorySet = shipment({
   policy: SettingsMode,
   deploys: [ApplyTheRepositorySettings],
   environment: Local,
+})
+
+// Who holds which role on Trame's repository (onboarding, decided by ghalaax on 26 December) -------------------------
+
+/**
+ * The rights Trame's roles give on GitHub
+ * Decided by ghalaax on 26 December: Trame's maintainers write to its repository; administering it stays the
+ * organization's owner's, outside the graph.
+ */
+export const RightsOnGitHub = decision<{ maintainers: string }>({
+  owner: "trame",
+  value: { maintainers: "write" },
+  rejected: {
+    "A right written on each role": "the role would speak of GitHub, one provider among those where a role gives a right",
+    "Maintainers administer the repository": "an administrator changes who may act and the repository's settings, which stay the organization's owner's",
+  },
+})
+
+/**
+ * The roles, as the graph gives them on GitHub
+ * Each of Trame's maintainers, by their login on GitHub (their actor's identity there), with the right decided.
+ */
+export const PeopleDecided = fn({
+  owner: "trame",
+  serves: [ExecutableSpecification],
+  deps: { maintainers: Maintainers, rights: RightsOnGitHub, places: IdentityPlaces },
+  body: ({ maintainers, rights, places }) => (): readonly MemberRight[] => {
+    const [github] = places
+    return maintainers.people.flatMap((p) => (github !== undefined && p.identities[github] !== undefined ? [{ login: p.identities[github]!, right: rights.maintainers }] : []))
+  },
+})
+
+/**
+ * Read who holds which role
+ * Reads who holds which role on Trame's repository on GitHub, and compares it with what the graph's roles give: it says
+ * whether every role given is held, each right still to give, and each person who holds a role no role of the graph
+ * gives. It fails only when nothing answers for GitHub, or the repository cannot be read.
+ */
+export const ReadThePeople = entryPoint({
+  owner: "trame",
+  in: TrameSdlc, for: TheOperators,
+  serves: [ExecutableSpecification],
+  trigger: command("read-people"),
+  deps: {
+    members: PlatformMembers, places: IdentityPlaces, name: TheRepository, decided: PeopleDecided, compared: MembersCompared, say: SdlcWords, exit: ExitStatus,
+    counts: Counts,
+  },
+  body: code.file("./code/sdlc/read-the-people.ts"),
+})
+
+/**
+ * Give the roles the graph gives
+ * Gives on Trame's repository on GitHub each right the graph's roles give and the repository does not hold, with the
+ * rights of whoever runs it (an administrator), then reads it back: it succeeds when every right is held and nobody
+ * holds a role the graph does not give; it takes nothing away, and fails naming who holds such a role.
+ */
+export const GiveThePeople = entryPoint({
+  owner: "trame",
+  in: TrameSdlc, for: TheOperators,
+  serves: [ExecutableSpecification],
+  trigger: command("apply-people"),
+  deps: {
+    members: PlatformMembers, places: IdentityPlaces, name: TheRepository, decided: PeopleDecided, compared: MembersCompared, say: SdlcWords, exit: ExitStatus,
+    counts: Counts,
+  },
+  body: code.file("./code/sdlc/give-the-people.ts"),
+})
+
+/**
+ * Who holds which role, read from GitHub
+ * A program of the SDLC reads who holds which role on Trame's repository through GitHub's command line, with the
+ * token of whoever ships: what its run proves is libs/github's realization, which no scenario in memory runs.
+ */
+export const PeopleRead = check({ owner: "trame", on: [], runs: ReadThePeople, by: Maintainers, verifies: [MembersOnGitHub] })
+
+/**
+ * The people left by hand, in the scenario
+ * Who holds which role on the repository as someone left it: its owner alone; then a stranger beside the maintainers.
+ */
+export const PeopleScenarioData = decision<{ left: readonly MemberRight[]; stranger: MemberRight }>({
+  owner: "trame",
+  value: { left: [{ login: "ghalaax", right: "admin" }], stranger: { login: "someone-else", right: "read" } },
+})
+
+/**
+ * The roles are given as the graph gives them
+ * In memory, the repository its owner left alone is read: a maintainer holds no role, which is said; giving the roles
+ * gives it once, read back as held. With a stranger beside them, giving takes nothing away and fails naming the
+ * stranger.
+ */
+export const GivingThePeople = scenario({
+  owner: "trame",
+  verifies: [ReadThePeople, GiveThePeople, PeopleDecided],
+  env: Test,
+  deps: {
+    read: ReadThePeople, give: GiveThePeople, kept: MembersKept, decided: PeopleDecided, name: TheRepository, data: PeopleScenarioData, say: SdlcWords,
+    exit: ExitStatus, counts: Counts, messages: ScenarioMessages,
+  },
+  body: ({ read, give, kept, decided, name, data, say, exit, counts, messages }) => async (check) => {
+    kept.hold(name.name, data.left)
+    const left = await read({ params: {} })
+    const [first, ...parts] = left.body as string[]
+    check(messages.peopleReadAsLeft(), left.status === exit.success && first === say.peopleNotAsDecided(name.name) && counts.any(parts))
+    const given = await give({ params: {} })
+    const [once] = kept.given()
+    check(messages.peopleGiven(), given.status === exit.success && JSON.stringify(given.body) === JSON.stringify([say.peopleSet(name.name)])
+      && counts.single(kept.given()) && once?.place === name.name && counts.any(once.rights))
+    kept.hold(name.name, [...decided(), data.stranger])
+    const beyond = await give({ params: {} })
+    const [, nothing] = kept.given()
+    check(messages.peopleBeyondSaid(), beyond.status === exit.failure && (beyond.body as string[]).includes(say.beyondRoles(data.stranger.login, data.stranger.right))
+      && counts.isEmpty(nothing?.rights ?? []))
+  },
+})
+
+/**
+ * Who holds which role, as the graph gives it
+ * Trame's repository on GitHub gives each role the graph gives (RightsOnGitHub): who holds which read from GitHub first,
+ * then the rights missing given by a program of the SDLC and read back, nothing taken away. An administrator of the
+ * repository ships it, with their own token: ./trame.sh ship PeopleSet --by <name>.
+ */
+export const PeopleSet = shipment({
+  owner: "trame",
+  target: "github",
+  ships: [],
+  requires: [PeopleRead],
+  policy: SettingsMode,
+  deploys: [GiveThePeople],
+  environment: Local,
+})
+
+/**
+ * GitHub's members, on the machine
+ * Where Trame's commands run, who holds which role on GitHub is libs/github's MembersOnGitHub, the add-on of
+ * PlatformMembers for GitHub.
+ */
+export const PeopleOnTheMachine = binding({ owner: "trame", chooses: [MembersOnGitHub], environments: [Local], follows: [Plugin] })
+
+/**
+ * Members kept in memory, in Trame's scenarios
+ * Trame's scenarios keep who holds which role in memory, with GitHub's roles.
+ */
+export const PeopleInMemory = binding({ owner: "trame", chooses: [MembersInMemory], environments: [Test], follows: [Plugin] })
+
+/**
+ * Who may act, as the roles give it
+ * Decided by ghalaax on 26 December, with the onboarding: Trame's roles give their rights on GitHub through a
+ * shipment, rather than by hand.
+ */
+export const PeopleAsTheRolesGive = adr({
+  owner: "trame",
+  context: "Who may act on Trame's repository was set by hand on GitHub, and changes with each contributor who joins; the graph already says who holds each role, and each actor's login there.",
+  consequences: "PeopleSet gives on GitHub the rights Trame's roles give (RightsOnGitHub), through std's PlatformMembers: libs/github's MembersOnGitHub on the machine, MembersInMemory in the scenarios. It says who holds a role no role of the graph gives, and takes nothing away.",
+  rejected: {
+    "Rights given by hand on GitHub": "each contributor who joins, or leaves a role, would be one more act nobody records",
+    "Rights taken away when no role gives them": "decided by ghalaax on 26 December: said, and taken away by an administrator, apart",
+    "The organization's npm members in the same shipment": "decided by ghalaax on 26 December: GitHub first; npm's add-on of PlatformMembers comes after",
+  },
+  serves: [ExecutableSpecification],
+  appliedBy: [PeopleOnTheMachine, PeopleInMemory, PeopleDecided],
 })
 
 
@@ -1371,6 +1540,12 @@ export const MainBranchAmendment4 = amend(MainBranch, { value: { checks: ["trame
 export const MainBranchAmendment5 = amend(MainBranch, { value: { checks: ["trame", "std", "ci", "data", "team", "machine", "commands", "documents", "judgment", "npm", "access", "signatures", "reservations"] } }, { owner: "trame", why: "libs/npm joined Trame's projects on 16 December without its check joining those MainBranch requires", from: "2026-12-19", replaces: [MainBranchAmendment4] })
 
 /**
+ * libs/github's check, required
+ * libs/github joined Trame's projects on 26 December: its check joins those a pull request into main must pass.
+ */
+export const MainBranchAmendment6 = amend(MainBranch, { value: { checks: ["trame", "std", "ci", "data", "team", "machine", "commands", "documents", "judgment", "npm", "github", "access", "signatures", "reservations"] } }, { owner: "trame", why: "libs/github joined Trame's projects on 26 December: its check joins those MainBranch requires", from: "2026-12-26", replaces: [MainBranchAmendment5] })
+
+/**
  * Trame moved to an organization
  * Decided by ghalaax on 19 December: the repository moved from the account advancedcognitivesystems-ai, a personal
  * account, whose repositories have one owner and collaborators who only write, to the organization
@@ -1412,6 +1587,12 @@ export const RepositoryProjectsAmendment4 = amend(RepositoryProjects, { value: [
  * read by nothing of Trame's any more.
  */
 export const RepositoryProjectsAmendment5 = amend(RepositoryProjects, { value: [{ name: "trame", dir: ".", runners: "RunnersWritten", reads: ["reservations", "staged"] }, { name: "std", dir: "std", runners: "RunnersWritten" }, { name: "ci", dir: "ci", runners: "RunnersWritten" }, { name: "team", dir: "libs/team", runners: "RunnersWritten" }, { name: "data", dir: "libs/data", runners: "RunnersWritten" }, { name: "machine", dir: "libs/machine", runners: "RunnersWritten" }, { name: "judgment", dir: "libs/judgment", runners: "RunnersWritten" }, { name: "commands", dir: "libs/commands", runners: "RunnersWritten" }, { name: "documents", dir: "libs/documents", runners: "RunnersWritten" }, { name: "npm", dir: "libs/npm", runners: "RunnersWritten" }, { name: "access", dir: "libs/access", runners: "RunnersWritten" }, { name: "signatures", dir: "libs/signatures", runners: "RunnersWritten" }, { name: "geometry", dir: "libs/geometry" }, { name: "reservations", dir: "examples/reservations", runners: "RunnersWritten", scenarios: true }, { name: "staged", dir: "examples/staged" }, { name: "poselia", dir: "apps/poselia", runners: "RunnersWritten" }] }, { owner: "claude", why: "Trame's scenarios run an application's commands on examples/staged, Trame's own, instead of Poselia, which uses Trame", from: "2026-12-18", replaces: [RepositoryProjectsAmendment4] })
+
+/**
+ * libs/github joins the repository's projects
+ * Onboarding, 26 December: GitHub's strategies are a library of their own, carried after the libraries it imports.
+ */
+export const RepositoryProjectsAmendment6 = amend(RepositoryProjects, { value: [{ name: "trame", dir: ".", runners: "RunnersWritten", reads: ["reservations", "staged"] }, { name: "std", dir: "std", runners: "RunnersWritten" }, { name: "ci", dir: "ci", runners: "RunnersWritten" }, { name: "team", dir: "libs/team", runners: "RunnersWritten" }, { name: "data", dir: "libs/data", runners: "RunnersWritten" }, { name: "machine", dir: "libs/machine", runners: "RunnersWritten" }, { name: "judgment", dir: "libs/judgment", runners: "RunnersWritten" }, { name: "commands", dir: "libs/commands", runners: "RunnersWritten" }, { name: "documents", dir: "libs/documents", runners: "RunnersWritten" }, { name: "npm", dir: "libs/npm", runners: "RunnersWritten" }, { name: "github", dir: "libs/github", runners: "RunnersWritten" }, { name: "access", dir: "libs/access", runners: "RunnersWritten" }, { name: "signatures", dir: "libs/signatures", runners: "RunnersWritten" }, { name: "geometry", dir: "libs/geometry" }, { name: "reservations", dir: "examples/reservations", runners: "RunnersWritten", scenarios: true }, { name: "staged", dir: "examples/staged" }, { name: "poselia", dir: "apps/poselia", runners: "RunnersWritten" }] }, { owner: "claude", why: "Onboarding: libs/github, GitHub's strategies, is a project of the repository, carried after the libraries it imports", from: "2026-12-26", replaces: [RepositoryProjectsAmendment5] })
 
 /**
  * The pull requests' workflow installs nothing besides

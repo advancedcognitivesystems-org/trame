@@ -20,7 +20,7 @@ export const Language = pkg({
  * by its path in the repository.
  */
 export const StandardLibrary = pkg({
-  owner: "trame", packageName: "std", version: "0.56.0", joins: "library", from: "path", at: "../../std/releases/0.56.0",
+  owner: "trame", packageName: "std", version: "0.57.0", joins: "library", from: "path", at: "../../std/releases/0.57.0",
   serves: [GeometryWrittenOnce],
 })
 

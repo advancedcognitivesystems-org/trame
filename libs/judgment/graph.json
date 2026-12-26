@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-25",
+  "generated": "2026-12-26",
   "nodes": [
     {
       "id": "effects.Commands",
@@ -1115,9 +1115,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "std",
-        "version": "0.56.0",
+        "version": "0.57.0",
         "joins": "library",
-        "at": "../../std/releases/0.56.0"
+        "at": "../../std/releases/0.57.0"
       },
       "diagnostics": []
     },

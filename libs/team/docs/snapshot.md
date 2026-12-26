@@ -1,6 +1,6 @@
 # Snapshot
 
-*The exact state expected on 25 December 2026, without history: the values in force, without the amendments that produced them.*
+*The exact state expected on 26 December 2026, without history: the values in force, without the amendments that produced them.*
 
 ## Team · Packages
 
@@ -333,9 +333,9 @@ Package · `stdLibrary`
 
 - Owner: trame
 - Name: std
-- Version: 0.56.0
+- Version: 0.57.0
 - How it joins the graph: library
-- Its path: ../../std/releases/0.56.0
+- Its path: ../../std/releases/0.57.0
 - Serves: Who acts is declared once
 
 ### What the libraries offer, taken: CommandsOnAMachine

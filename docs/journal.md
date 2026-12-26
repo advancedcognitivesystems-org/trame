@@ -1,6 +1,6 @@
 # Journal
 
-*What happened to the project, day by day, the latest first, up to the date of the graph (25 December 2026): the versions released, and the evidence given, each with the node it is about and who gave it.*
+*What happened to the project, day by day, the latest first, up to the date of the graph (26 December 2026): the versions released, and the evidence given, each with the node it is about and who gave it.*
 
 > **52 days · 179 versions released · 1528 pieces of evidence**
 

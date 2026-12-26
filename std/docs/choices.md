@@ -1,8 +1,8 @@
 # Technical choices
 
-*What answers each port in each environment on 25 December 2026: a technical choice says what it chooses, where, the patterns it follows, why, and what it rejected. The code that uses a port never names what answers it.*
+*What answers each port in each environment on 26 December 2026: a technical choice says what it chooses, where, the patterns it follows, why, and what it rejected. The code that uses a port never names what answers it.*
 
-> **13 technical choices for 62 ports, in 6 environments**
+> **14 technical choices for 64 ports, in 6 environments**
 
 | Port | Test | Without formats | Merged by a person | Merged when it holds | Local | Browser |
 |---|---|---|---|---|---|---|
@@ -24,6 +24,8 @@
 | [Animation frames](platform.md#AnimationFrames) | [Frames turned by hand](platform.md#FramesByHand) | — | — | — | — | — |
 | [Time turned by hand](platform.md#TimeTurned) | [Frames turned by hand](platform.md#FramesByHand) | — | — | — | — | — |
 | [How a pull request is merged](repository.md#Merging) | [Merged once it holds, unless people decided](repository.md#MergedUnlessDecided) | — | [Merged by a person](repository.md#MergedByAPerson) | [Merged when it holds](repository.md#MergedWhenItHolds) | [Merged once it holds, unless people decided](repository.md#MergedUnlessDecided) | — |
+| [The members of a platform](repository.md#PlatformMembers) | [Members kept in memory](repository.md#MembersInMemory) | — | — | — | — | — |
+| [The members a scenario keeps](repository.md#MembersKept) | [Members kept in memory](repository.md#MembersInMemory) | — | — | — | — | — |
 | [A repository on GitHub](repository.md#RepositoryApi) | [A repository kept in memory](repository.md#RepositoryInMemory) | — | — | — | — | — |
 | [The repositories a scenario keeps](repository.md#RepositoryKept) | [A repository kept in memory](repository.md#RepositoryInMemory) | — | — | — | — | — |
 | [The branches](repository.md#Branches) | [Branches kept in memory](repository.md#BranchesInMemory) | — | — | — | — | — |
@@ -77,7 +79,7 @@
 | [Abstract Factory](patterns.md#AbstractFactory) | unknown | — |
 | [Repository](patterns.md#Repository) | unknown | — |
 | [Command](patterns.md#Command) | **held** | [The commands on a machine](../.trame/commands/docs/compositions.md#CommandsOnAMachine), [Published on npm, from a machine](../.trame/npm/docs/publication.md#PublishedFromAMachine) |
-| [Plugin](patterns.md#Plugin) | **held** | [The formats of the scenarios](scenarios.md#FormatsOfTheScenarios), [The scenarios' history, on GitHub](scenarios.md#HistoryOfTheScenarios), [The small project's history, on GitHub](../.trame/commands/docs/scenarios.md#HistoryOfTheSmallProject), [Answers in every format](../.trame/documents/docs/compositions.md#AnswersInEveryFormat), [The formats of the answers](../.trame/documents/docs/scenarios.md#FormatsOfTheAnswers), [npm's source, the one origin of the scenarios](../.trame/npm/docs/scenarios.md#NpmSourceOfTheScenarios) |
+| [Plugin](patterns.md#Plugin) | **held** | [The members of the scenarios](scenarios.md#MembersOfTheScenarios), [The formats of the scenarios](scenarios.md#FormatsOfTheScenarios), [The scenarios' history, on GitHub](scenarios.md#HistoryOfTheScenarios), [The small project's history, on GitHub](../.trame/commands/docs/scenarios.md#HistoryOfTheSmallProject), [Answers in every format](../.trame/documents/docs/compositions.md#AnswersInEveryFormat), [The formats of the answers](../.trame/documents/docs/scenarios.md#FormatsOfTheAnswers), [npm's source, the one origin of the scenarios](../.trame/npm/docs/scenarios.md#NpmSourceOfTheScenarios) |
 
 ## Standard library · Scenarios
 
@@ -85,7 +87,7 @@
 
 ### In memory
 
-`InMemory` · `src/scenarios.ts:54` · status: **held**
+`InMemory` · `src/scenarios.ts:55` · status: **held**
 
 In the library's scenarios, each port of a device or of the tooling is answered by its realization kept in memory.
 
@@ -124,7 +126,7 @@ Context: A realization kept in memory is what a project's scenarios run in place
 
 ### Waiting on the machine
 
-`WaitingAsAPersonWould` · `src/scenarios.ts:70` · status: **held**
+`WaitingAsAPersonWould` · `src/scenarios.ts:71` · status: **held**
 
 In the library's scenarios, a function waited for is called by Node.js's timers: a scenario waits as a person would.
 
@@ -147,7 +149,7 @@ Context: A wait kept in memory would call at once what a person waits for: the s
 
 ### Read by the engine that builds
 
-`ReadInTheEngine` · `src/scenarios.ts:84` · status: **held**
+`ReadInTheEngine` · `src/scenarios.ts:85` · status: **held**
 
 Where the library's build evaluates, its languages (HTML, CSS) are read by the engine that compiles it: their examples, and what the syntax elements of a library write in them.
 
@@ -170,7 +172,7 @@ Context: Reading a language is the engine's: the grammar and its reader are the 
 
 ### The scenarios' settings
 
-`ScenarioSettings` · `src/scenarios.ts:364` · status: **held**
+`ScenarioSettings` · `src/scenarios.ts:368` · status: **held**
 
 Where the library's scenarios run, its commands read the settings the scenarios give.
 
@@ -193,11 +195,34 @@ Context: A command of the library reads its settings through its ports: a scenar
 - Serves: [Ports of the platform, realized once](product.md#RealizedOnce)
 - Applies: [How the library's scenarios run](scenarios.md#HowTheScenariosRun)
 
+<a id="MembersOfTheScenarios"></a>
+
+### The members of the scenarios
+
+`MembersOfTheScenarios` · `src/scenarios.ts:958` · status: **held**
+
+In the library's scenarios, who holds which right on a platform is kept in memory, the platform's rights GitHub's.
+
+In [Test](scenarios.md#Test):
+
+| Port | Answered by | Which is |
+|---|---|---|
+| [The members a scenario keeps](repository.md#MembersKept), [The members of a platform](repository.md#PlatformMembers) | [Members kept in memory](repository.md#MembersInMemory) | a function |
+
+Context: A platform's members are changed only by an administrator, with a token: the library's scenarios keep them in memory.
+
+- Decided by: trame
+- Chooses: [Members kept in memory](repository.md#MembersInMemory)
+- In: [Test](scenarios.md#Test)
+- Follows: [Plugin](patterns.md#Plugin)
+- Serves: [Ports of the platform, realized once](product.md#RealizedOnce)
+- Applies: [Members kept in memory, in the scenarios](scenarios.md#MembersPlayedInMemory)
+
 <a id="FormatsOfTheScenarios"></a>
 
 ### The formats of the scenarios
 
-`FormatsOfTheScenarios` · `src/scenarios.ts:954` · status: **held**
+`FormatsOfTheScenarios` · `src/scenarios.ts:1023` · status: **held**
 
 In the library's scenarios, a command's documents are written in JSON, the format the library offers.
 
@@ -220,7 +245,7 @@ Context: The library offers one format of its own; Markdown and text are libs/do
 
 ### The scenarios' history, on GitHub
 
-`HistoryOfTheScenarios` · `src/scenarios.ts:967` · status: **held**
+`HistoryOfTheScenarios` · `src/scenarios.ts:1036` · status: **held**
 
 In the library's scenarios, a project's earlier versions are read on GitHub, where the scenarios say it is.
 
@@ -243,7 +268,7 @@ Context: The library offers one place a project's history is read at, GitHub: it
 
 ### Each way of merging where it is played
 
-`ByAPersonPlayed` · `src/scenarios.ts:1174` · status: **held**
+`ByAPersonPlayed` · `src/scenarios.ts:1243` · status: **held**
 
 The ways of merging by a person and once it holds, each chosen in an environment of its own; the way unless people decided is chosen where the other scenarios run.
 
@@ -266,7 +291,7 @@ Context:
 
 ### Merged when it holds, where it is played
 
-`WhenItHoldsPlayed` · `src/scenarios.ts:1176` · status: **held**
+`WhenItHoldsPlayed` · `src/scenarios.ts:1245` · status: **held**
 
 In [Merged when it holds](scenarios.md#WhenItHolds):
 

@@ -940,6 +940,15 @@
       "patch": "86e2429c",
       "amends": "e7e25ece"
     },
+    "sdlc.MainBranchAmendment6": {
+      "statement": "6fc98b8a",
+      "owner": "6ee01ae8",
+      "why": "6fc8cd3a",
+      "from": "a87a8876",
+      "until": "6a09e667",
+      "patch": "e2e25265",
+      "amends": "e7e25ece"
+    },
     "sdlc.Maintainers": {
       "people": "b01eaf6d",
       "notAuthor": "6a09e667",
@@ -970,6 +979,16 @@
       "context": "cb11da1f",
       "consequences": "b756de82",
       "rejected": "f219c13a"
+    },
+    "sdlc.PeopleAsTheRolesGive": {
+      "statement": "d6315a32",
+      "context": "87284069",
+      "consequences": "db09448a",
+      "rejected": "affcadef"
+    },
+    "sdlc.PeopleScenarioData": {
+      "statement": "a3339d3e",
+      "rejected": "6a09e667"
     },
     "sdlc.PublishedFromTheRoot": {
       "statement": "4c28668a",
@@ -1036,9 +1055,22 @@
       "patch": "01346c2d",
       "amends": "af207705"
     },
+    "sdlc.RepositoryProjectsAmendment6": {
+      "statement": "acc5d02b",
+      "owner": "0d9f0cbd",
+      "why": "31af8709",
+      "from": "a87a8876",
+      "until": "6a09e667",
+      "patch": "d99e2839",
+      "amends": "af207705"
+    },
     "sdlc.RepositoryScenarioData": {
       "statement": "b60d7022",
       "rejected": "6a09e667"
+    },
+    "sdlc.RightsOnGitHub": {
+      "statement": "b9f8538c",
+      "rejected": "b82044d6"
     },
     "sdlc.SiteOnGitHub": {
       "statement": "459fe02f",
