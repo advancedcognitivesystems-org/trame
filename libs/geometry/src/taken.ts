@@ -19,7 +19,7 @@ export const commandsLibrary = pkg({ owner: "trame", packageName: "commands", ve
  * documents
  * A library the project builds on, at the version the language's home uses, by its path in the repository.
  */
-export const documentsLibrary = pkg({ owner: "trame", packageName: "documents", version: "0.9.0", joins: "library", from: "path", at: "../documents/releases/0.9.0", serves: [GeometryWrittenOnce] })
+export const documentsLibrary = pkg({ owner: "trame", packageName: "documents", version: "0.9.1", joins: "library", from: "path", at: "../documents/releases/0.9.1", serves: [GeometryWrittenOnce] })
 
 /**
  * npm

@@ -3,7 +3,7 @@
 import { decision } from "../kinds/decision"
 import { amend } from "../kinds/amendment"
 import { standard } from "../kinds/standard"
-import { ViewGroup, refines } from "../trame/kernel"
+import { ViewGroup, refines, foreign } from "../trame/kernel"
 import type { Layout as LayoutType } from "./architecture"
 import { Texts } from "#std/algebra"
 
@@ -52,7 +52,7 @@ export const ProjectStart = decision<{
   value: {
     module: "product", goal: "Purpose", goalKind: "kinds/goal", owner: "owner",
     actor: "Owner", actorKind: "kinds/actor", kernel: "kernel", actorSorts: "ActorSort",
-    references: "packages", packageKind: "kinds/package", packageFacade: "pkg", language: "Language", library: "Library",
+    references: "packages", packageKind: "kinds/package", packageFacade: "pkg", language: foreign("Language"), library: "Library",
     guides: ["AGENTS.md", ".claude/skills/trame/SKILL.md"], pointer: "CLAUDE.md", pointerText: "@AGENTS.md",
   },
   rejected: {
@@ -84,8 +84,8 @@ export const WhatAProjectTakes = decision<{
     module: "taken",
     libraries: ["std", "documents", "commands"],
     places: [
-      { environment: "Local", realizes: "std/tooling.ProgramCommands", choice: "CommandsTaken", takes: ["commands/compositions.CommandsOnAMachine"] },
-      { environment: "Browser", realizes: "std/platform.PageLoading", choice: "PageTaken", takes: ["documents/compositions.ThePageInABrowser"] },
+      { environment: foreign("Local"), realizes: "std/tooling.ProgramCommands", choice: "CommandsTaken", takes: ["commands/compositions.CommandsOnAMachine"] },
+      { environment: foreign("Browser"), realizes: "std/platform.PageLoading", choice: "PageTaken", takes: ["documents/compositions.ThePageInABrowser"] },
     ],
     decision: "TakenFromTheLibraries",
     adopts: ["commands/compositions.CommandsTakenWhole", "documents/compositions.DocumentsTakenWhole"],

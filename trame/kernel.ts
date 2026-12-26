@@ -5,7 +5,7 @@
 
 import {
   HOLE, REMOVE as REMOVE_SYMBOL, isHole as isHoleImpl, isNode, isPlain, refOf, Hole, kinds, views,
-  instantiate, patchLeaves, getPath, fileBody, isFileBody, meta, type FileBody,
+  instantiate, patchLeaves, getPath, fileBody, isFileBody, meta, linkMark, foreignMark, type FileBody,
 } from "./internal"
 import type {
   Block, Card, Document, FigureEdge, FigureNode, Figure, Inline, IssueItem, Json, NodeRef, ResolutionBlock, ViewScope,
@@ -112,6 +112,23 @@ export type BrandKey = typeof BRAND
 /** A node of the graph, branded with the name of its kind. */
 export type Node<N extends string = string> = { readonly [BRAND]: N }
 export type AnyNode = Node<string>
+
+declare const REF: unique symbol
+/**
+ * A node of the graph named in a value, of the kind K (since g180): written link(node), it is read as the node's
+ * reference (module.Name), and the graph holds that the value names it; TypeScript refuses a text in its place.
+ */
+export type Ref<K extends string = string> = string & { readonly [REF]: K }
+/** A node named in a value: read as its reference once the engine named it (since g180). */
+export const link = <K extends string>(node: Node<K>): Ref<K> => linkMark(node) as Ref<K>
+/** The name of a node another project holds, which no link reaches: read as the text, and said to be another's (since g180). */
+export const foreign = (name: string): string => foreignMark(name) as string
+/** The references a node's values link, those of the claims applied to it included (since g180). */
+export const linkedBy = (n: AnyNode): readonly string[] =>
+  [n, ...(meta(n).amendedBy ?? []).map((a) => a.by)].flatMap((x) => (meta(x).links ?? []).map((t) => refOf(t)))
+/** The names a node's values give as another project's nodes, those of the claims applied to it included (since g180). */
+export const foreignIn = (n: AnyNode): readonly string[] =>
+  [n, ...(meta(n).amendedBy ?? []).map((a) => a.by)].flatMap((x) => meta(x).foreign ?? [])
 
 // Fields ---------------------------------------------------------------------
 

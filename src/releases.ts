@@ -2678,3 +2678,33 @@ export const G179 = release({
   archive: "65b7699c17b5b8d9",
   assembledBy: G178,
 })
+
+/**
+ * Generation 180
+ */
+export const G180 = release({
+  owner: "trame",
+  component: TrameCli,
+  version: "g180",
+  date: "2026-12-26",
+  what: "A node named in a value: link(node) writes it, typed Ref<K>, read as its reference, the graph holding that the value names it; foreign(name) names another project's node; a decision whose text names a node of its project, neither linked nor foreign, is warned (named-by-text)",
+  fingerprint: "05a164a98eb383cb",
+  language: "shared",
+  archive: "8e52cd40c7c9a60c",
+  assembledBy: G179,
+})
+
+/**
+ * Generation 181
+ */
+export const G181 = release({
+  owner: "trame",
+  component: TrameCli,
+  version: "g181",
+  date: "2026-12-26",
+  what: "A node named in a value is an error unless linked or said to be another project's (named-by-text); the advance reads its component and environment by their references; the port Bundler is Bundling",
+  fingerprint: "7ce8e8cb629ab2fd",
+  language: "shared",
+  archive: "050b02bb55031297",
+  assembledBy: G180,
+})

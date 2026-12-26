@@ -7,7 +7,7 @@ import { entryPoint, command } from "../kinds/entry-point"
 import { ExecutableSpecification, SingleSource, SeverityOrder, StrategiesOfTheirDomain } from "./product"
 import { decision } from "../kinds/decision"
 import { adr } from "../kinds/adr"
-import { TrameCli, Terminal, Process, Clock, FileReading, FileWriting, Paths, Hashing, Programs, FileTrees, PackageReports, PackageInstalls, Bundler, KeptRuns, AmendmentPlace, Prelude, TypeScriptCompiler, CodeCoverage } from "./architecture"
+import { TrameCli, Terminal, Process, Clock, FileReading, FileWriting, Paths, Hashing, Programs, FileTrees, PackageReports, PackageInstalls, Bundling, KeptRuns, AmendmentPlace, Prelude, TypeScriptCompiler, CodeCoverage } from "./architecture"
 import { Signatures, SealChecks } from "#signatures/seals"
 import { PackagesWhereTheyLie, Compiler, CompilationApi, Laws, Views, Lock, MachineOutputs, PayloadBuilder, DateBundle, FreshMeasure, Watching, Assembly, Fingerprint, References, Project, EngineFingerprint, Wiring, ShipmentPipeline, JudgedHarder, Fingerprints, TypeScriptOptions } from "./engine"
 import { SyntaxReader } from "./syntax"
@@ -133,7 +133,7 @@ export const ProjectPage = fn({
   owner: "trame",
   serves: [ExecutableSpecification],
   deps: {
-    program: PageProgram, assembler: Assembler, assembly: Assembly, bundler: Bundler, led: NamesLed, pageBundle: PageBundle, paths: Paths, messages: CommandMessages,
+    program: PageProgram, assembler: Assembler, assembly: Assembly, bundler: Bundling, led: NamesLed, pageBundle: PageBundle, paths: Paths, messages: CommandMessages,
     specifiers: NodeModuleSpecifiers, references: ReferenceSyntax,
   },
   body: code.file<typeof import("./code/page/project-page").default>("./code/page/project-page.ts"),
@@ -236,7 +236,7 @@ export const Deliver = entryPoint({
   owner: "trame", in: TrameCli, for: Anyone, serves: [ExecutableSpecification],
   trigger: command(commandNames.deliver),
   deps: {
-    exitStatus: ExitStatus, preparation: Preparation, assembly: Assembly, assembler: Assembler, bundler: Bundler, led: NamesLed, bundle: PageBundle, document: PageDocument,
+    exitStatus: ExitStatus, preparation: Preparation, assembly: Assembly, assembler: Assembler, bundler: Bundling, led: NamesLed, bundle: PageBundle, document: PageDocument,
     html: Html, script: ScriptElement, style: DeliveredStyle, reading: FileReading, writing: FileWriting, paths: Paths, encodings: NodeEncodings,
     terminal: Terminal, sequences: Sequences, texts: Texts, values: ValueTypes, messages: CommandMessages,
   },
@@ -554,7 +554,7 @@ export const Ship = entryPoint({
   deps: {
     exitStatus: ExitStatus, line: TrameCommands, preparation: Preparation, deliver: Deliver, assembly: Assembly, assembler: Assembler, sdlc: SdlcEvidence, sealing: EvidenceSealing,
     runPlan: ShipmentRunPlan, actors: ActorNamed,
-    holds: ShipOnlyWhatHolds, bundler: Bundler, led: NamesLed, programBundle: ProgramBundle,
+    holds: ShipOnlyWhatHolds, bundler: Bundling, led: NamesLed, programBundle: ProgramBundle,
     currentProcess: Process, projectCommands: ProjectCommands, events: NodeEvents, reading: FileReading, writing: FileWriting, paths: Paths, encodings: NodeEncodings, terminal: Terminal,
     sequences: Sequences, counts: Counts, values: ValueTypes, engines: EngineFingerprint, messages: CommandMessages, page: ProjectPage,
     reader: SyntaxReader, gnu: GnuPositions, person: ProgramPerson, acts: ProjectActs, place: AmendmentPlace,

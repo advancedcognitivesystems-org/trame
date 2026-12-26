@@ -830,6 +830,26 @@ language left it. The static analysis gives each declaration its type, structure
 `TypeShape`), and the kinds read it instead of a type's text; a project declares the language of its documents since
 documents 0.6.0.
 
+## A node named in a value
+
+A value that names a node by a text is a link nobody holds. The onboarding's steps named the shipments they ship
+(`"RepositorySet"`), the advance the component it assembles (`"TrameCli"`), the repository's projects the shipment that
+writes their workflows (`"RunnersWritten"`): rename the node and the text names nothing, which only a command finds,
+the day it runs. A text that names another project's node (the example's environment `"Local"`) looked the same.
+
+Since g180 (ADR "A node named in a value is linked") a value writes the node itself: `link(RunnersWritten)`, typed
+`Ref<"shipment">`, which TypeScript tells apart from a text. The compiler reads each link once, when it loads the
+graph, as the node's reference (`sdlc.RunnersWritten`), and keeps that the value names it (`linkedBy`, with the claims
+that amend the node: an amendment can link what a declaration wrote). A name of another project's node says so:
+`foreign("Local")` (`foreignIn`). The decision kind's law `named-by-text` reads every text of a value and says each one
+that is the name or the reference of a node of its project, neither linked nor foreign; a link to a node no module
+exports is an error (`link-to-unnamed`). The commands that receive a name receive the reference as well (`trame ship
+sdlc.RunnersWritten`, `trame assemble architecture.TrameCli --env architecture.Local`).
+
+The law came as a warning (g180), found 21 texts in Trame's graph, one in std's, one in libs/documents' and one in
+Poselia's, and became an error once each was linked, said to be another project's, or, when the coincidence was the
+only link, renamed: TypeScript's `moduleResolution: "Bundler"` named Trame's port `Bundler`, now `Bundling`.
+
 ## The laws are requirements
 
 Every kind and every view keeps laws, whoever wrote it, the project or an LLM: a kind declares itself completely,

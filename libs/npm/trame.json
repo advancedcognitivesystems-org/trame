@@ -15,7 +15,7 @@
     },
     "std": {
       "at": ".trame/std",
-      "version": "0.58.0"
+      "version": "0.59.0"
     },
     "commands": {
       "at": ".trame/commands",
@@ -23,7 +23,7 @@
     },
     "documents": {
       "at": ".trame/documents",
-      "version": "0.9.0"
+      "version": "0.9.1"
     }
   },
   "engine": ".trame/trame"

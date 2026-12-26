@@ -142,9 +142,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "trame",
-        "version": "179",
+        "version": "181",
         "joins": "language",
-        "at": "../../generations/g179"
+        "at": "../../generations/g181"
       }
     },
     {
@@ -167,9 +167,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "std",
-        "version": "0.58.0",
+        "version": "0.59.0",
         "joins": "library",
-        "at": "../../std/releases/0.58.0"
+        "at": "../../std/releases/0.59.0"
       }
     },
     {
@@ -212,7 +212,7 @@
       "id": "sdlc.NextVersion",
       "kind": "shipment",
       "title": "The next version",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "target": "version"
@@ -322,7 +322,7 @@
       "id": "sdlc.TheLibrary",
       "kind": "artifact",
       "title": "The strategies of GitHub",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "path": "src",
@@ -380,9 +380,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "documents",
-        "version": "0.9.0",
+        "version": "0.9.1",
         "joins": "library",
-        "at": "../documents/releases/0.9.0"
+        "at": "../documents/releases/0.9.1"
       }
     },
     {

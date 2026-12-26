@@ -15,7 +15,7 @@ import {
 import type { GnuPositions } from "#std/text"
 import type { Api as ProjectPageApi } from "../page/project-page"
 import type { Handler, Trigger } from "../../../kinds/entry-point"
-import type { AmendmentPlace, Bundler, FileReading, FileWriting, Paths, Process, Terminal } from "../../architecture"
+import type { AmendmentPlace, Bundling, FileReading, FileWriting, Paths, Process, Terminal } from "../../architecture"
 import type { CommandMessages } from "../../messages"
 import type { TrameCommands } from "../../conventions"
 import type { NodeEvents, NodeEncodings } from "#std/system"
@@ -61,7 +61,7 @@ export interface Deps {
   runPlan: RunPlanApi
   /** The actor a name speaks for: a login on GitHub stands for the actor that declares it (since g178). */
   actors: ActorNamedApi
-  bundler: Bundler
+  bundler: Bundling
   /** What leads the bundler by the names of packages, as the engine leads Node.js (since g95). */
   led: import("esbuild").Plugin
   /** How a program assembled is bundled to be fingerprinted. */

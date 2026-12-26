@@ -3,7 +3,7 @@
 import { AnswerFormats, LongOptions, StandardOptions } from "#std/tooling"
 import { MediaTypes } from "#std/web"
 import type { Bundle, Evidence, Measure as MeasureGiven, Payload, Pipeline } from "../trame/kernel"
-import { ActorField, AmendmentField, DeclarationPart, DecisionField, BundleMode, EvidenceSource, HoleCode, KindName, PipelineStage, Severity, ShipmentEdge, Status, TriggerType, ViewName } from "../trame/kernel"
+import { foreign, ActorField, AmendmentField, DeclarationPart, DecisionField, BundleMode, EvidenceSource, HoleCode, KindName, PipelineStage, Severity, ShipmentEdge, Status, TriggerType, ViewName } from "../trame/kernel"
 import { scenario } from "../kinds/scenario"
 import { decision } from "../kinds/decision"
 import { amend } from "../kinds/amendment"
@@ -180,7 +180,7 @@ export const AssemblySamples = decision<{
 }>({
   owner: "trame",
   value: {
-    component: "ReservationsApi", machine: "Local", provisioned: "Production", program: ".ts", launcher: ".node.ts", provision: ".tf",
+    component: "ReservationsApi", machine: foreign("Local"), provisioned: "Production", program: ".ts", launcher: ".node.ts", provision: ".tf",
     switches: ["2026-11-01", "2027-01-01"], dated: "cancelReservation",
   },
 })
@@ -401,7 +401,7 @@ export const ProjectSamples = decision<{
     release: { version: "99.0.0", what: "A version released in memory, by a scenario", by: "claude" },
     imported: { library: "std", specifier: "#std/*", module: "src/algebra.ts" },
     delivery: "PoseliaPage",
-    shipments: { runners: "RunnersWritten", preview: "Preview", publicVersion: "PublicVersion" },
+    shipments: { runners: foreign("RunnersWritten"), preview: "Preview", publicVersion: "PublicVersion" },
     carried: "Note",
     kept: {
       decided: { fields: { heading: { type: "text" }, written: { type: "date" }, tags: { type: "list", of: { type: "text" } }, mood: { type: "text" } }, key: "heading" },
@@ -412,7 +412,7 @@ export const ProjectSamples = decision<{
     },
     handCheck: { check: "OnAPhone", tester: "ghalaax", stranger: "someone-else" },
     delegated: { check: "OnALaptop", agent: "lea", person: "karim", login: "karim-on-github", within: "2026-12-01", after: "2027-01-05" },
-    command: { name: "prepare-storage", argument: "--dry-run", environment: "Local", component: "The service's SDLC" },
+    command: { name: "prepare-storage", argument: "--dry-run", environment: foreign("Local"), component: "The service's SDLC" },
     libraryCommand: { name: "pull-request", argument: "A change", component: "The library's commands" },
     started: { title: "Started in memory", owner: "ghalaax" },
     registry: { home: ".", generation: "g93" },

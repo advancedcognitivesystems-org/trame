@@ -1,6 +1,6 @@
 /** Trame · Scenarios */
 
-import { ActorField, EntryField, HoleCode, Identity, KindName, Severity, Status, BranchClass, BranchForm, BranchRun, BranchTest, DependencyGives, ParameterRead, type Admitted } from "../trame/kernel"
+import { foreign, linkedBy, foreignIn, DecisionField, ActorField, EntryField, HoleCode, Identity, KindName, Severity, Status, BranchClass, BranchForm, BranchRun, BranchTest, DependencyGives, ParameterRead, type Admitted } from "../trame/kernel"
 import type { BranchFound } from "./code/engine/static-analysis"
 import { BranchClassing, TwoWays, TwoWaysPlaces } from "./branches"
 import { V8Coverage } from "./platform"
@@ -111,6 +111,43 @@ export const SealByAnAmendedKey = scenario({
 })
 
 /**
+ * What examples/staged names in a value
+ * Its decision that names two of its shipments and another project's: the value as the compiler reads it, each link its
+ * node's reference; what it links and names elsewhere. Every text is staged's, another project's to Trame.
+ */
+export const NamedSamples = decision<{ decision: string; value: Record<string, string>; linked: string[]; elsewhere: string[] }>({
+  owner: "trame",
+  value: {
+    decision: foreign("sdlc.ShipmentsNamed"),
+    value: { follows: foreign("sdlc.Preview"), runners: foreign("sdlc.RunnersWritten"), elsewhere: foreign("NextVersion") },
+    linked: [foreign("sdlc.Preview"), foreign("sdlc.RunnersWritten")],
+    elsewhere: [foreign("NextVersion")],
+  },
+})
+
+/**
+ * A node named in a value
+ * examples/staged compiled: a value that links its shipments holds their references, and the graph holds that it names
+ * them; the name of another project's shipment stays its text, said to be another project's; nothing of the project is
+ * named by a text, and no link leads to a node no module exports (since g180).
+ */
+export const NodesNamedInValues = scenario({
+  owner: "trame",
+  verifies: [Compiler],
+  env: Test,
+  deps: { compiler: Compiler, currentProcess: Process, paths: Paths, days: KeptApart, given: NamedSamples, messages: ScenarioMessages },
+  body: ({ compiler, currentProcess, paths, days, given, messages }) => async (check) => {
+    const root = paths.resolve(currentProcess.cwd(), days.project)
+    const c = await compiler.compileAt(await compiler.load(root), days.after)
+    const named = c.graph.all(KindName.decision).nodes().find((v) => v.ref === given.decision)
+    const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b)
+    check(messages.nodesNamedInAValue(given.decision), named !== undefined && same(named.field(DecisionField.value), given.value) &&
+      same(linkedBy(named.node), given.linked) && same(foreignIn(named.node), given.elsewhere) &&
+      !c.diags.some((d) => d.code === HoleCode.namedByText || d.code === HoleCode.linkToUnnamed))
+  },
+})
+
+/**
  * A compilation given back
  * examples/staged compiled after Ada's key was declared, then the same nodes compiled again at a day before it, as a
  * scenario compiles another project in the process of a build: they hold what the other compilation left, until what
@@ -181,7 +218,7 @@ export const AmendedDay = decision<{
   owner: "trame",
   value: {
     day: "2026-11-15", rule: "cancellation.Refund", criteria: "cancellation.RefundCriteria", amendment: "committee.UltraLaunch",
-    reservation: { charger: "ultra", price: 40 }, lead: 0, component: "ReservationsApi", environment: "Local",
+    reservation: { charger: "ultra", price: 40 }, lead: 0, component: "ReservationsApi", environment: foreign("Local"),
   },
 })
 
@@ -192,7 +229,7 @@ export const AmendedDay = decision<{
  */
 export const AdmittedEntry = decision<{ component: string; environment: string; entry: string }>({
   owner: "trame",
-  value: { component: "ReservationsApi", environment: "Local", entry: "api.ReadReservation" },
+  value: { component: "ReservationsApi", environment: foreign("Local"), entry: "api.ReadReservation" },
 })
 
 /**
@@ -227,7 +264,7 @@ export const AdmissionWrittenBeforeTheBody = scenario({
 export const GuardedEntry = decision<{ component: string; environment: string; entry: string; guards: { effect: string; rule: string }[] }>({
   owner: "trame",
   value: {
-    component: "ReservationsApi", environment: "Local", entry: "api.CancelForADriver",
+    component: "ReservationsApi", environment: foreign("Local"), entry: "api.CancelForADriver",
     guards: [{ effect: "permit", rule: "rules.NotStartedYet" }, { effect: "deny", rule: "rules.OnAnUltraCharger" }],
   },
 })
@@ -442,7 +479,7 @@ export const ReckoningData = decision<{
     seeds: ["kind laws", "view laws"],
     draws: 20,
     bounds: { lo: 1, hi: 6 },
-    reference: { ref: "engine.Compiler", module: "engine", identifier: "Compiler" },
+    reference: { ref: "sample.Thing", module: "sample", identifier: "Thing" },
     library: { module: "std/algebra", name: "std", own: "algebra" },
     fingerprinted: { value: { a: 1, b: 2 }, reordered: { b: 2, a: 1 }, changed: { a: 1, b: 3 } },
     without: {

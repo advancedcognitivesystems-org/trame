@@ -47,6 +47,8 @@ export const HoleCode = {
   edgeMissing: "edge-missing",
   edgeWrongTarget: "edge-wrong-target",
   edgeToUnnamed: "edge-to-unnamed",
+  linkToUnnamed: "link-to-unnamed",
+  namedByText: "named-by-text",
   edgeCycle: "edge-cycle",
   dependencyNotANode: "dependency-not-a-node",
   dependencyUnnamed: "dependency-unnamed",

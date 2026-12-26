@@ -9,14 +9,14 @@ import { ReachedFromNpm } from "./product"
  * Trame
  * The language the library is written in, at the generation the repository runs, by its path.
  */
-export const Language = pkg({ owner: "trame", packageName: "trame", version: "179", joins: "language", at: "../../generations/g179", serves: [ReachedFromNpm] })
+export const Language = pkg({ owner: "trame", packageName: "trame", version: "181", joins: "language", at: "../../generations/g181", serves: [ReachedFromNpm] })
 
 /**
  * std
  * The library the source of npm is written with: its extension point OriginSources, which it answers, the ports of the
  * engine the command reads, and what it says of Node and npm.
  */
-export const StandardLibrary = pkg({ owner: "trame", packageName: "std", version: "0.58.0", joins: "library", at: "../../std/releases/0.58.0", serves: [ReachedFromNpm] })
+export const StandardLibrary = pkg({ owner: "trame", packageName: "std", version: "0.59.0", joins: "library", at: "../../std/releases/0.59.0", serves: [ReachedFromNpm] })
 
 /**
  * The library of continuous integration

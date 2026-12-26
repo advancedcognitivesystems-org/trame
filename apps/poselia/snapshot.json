@@ -3838,10 +3838,10 @@
       "fields": {
         "owner": "ghalaax",
         "packageName": "trame",
-        "version": "179",
+        "version": "181",
         "joins": "language",
         "from": "path",
-        "at": "../../generations/g179"
+        "at": "../../generations/g181"
       }
     },
     {
@@ -3877,10 +3877,10 @@
       "fields": {
         "owner": "ghalaax",
         "packageName": "std",
-        "version": "0.58.0",
+        "version": "0.59.0",
         "joins": "library",
         "from": "path",
-        "at": "../../std/releases/0.58.0"
+        "at": "../../std/releases/0.59.0"
       }
     },
     {
@@ -5373,7 +5373,7 @@
           "runner": "github-actions",
           "stages": {
             "PublicVersion": {
-              "approval": "ApprovedForThePublic",
+              "approval": "sdlc.ApprovedForThePublic",
               "environment": "poselia-public",
               "job": "public"
             }
@@ -6398,9 +6398,9 @@
       "fields": {
         "owner": "ghalaax",
         "packageName": "documents",
-        "version": "0.9.0",
+        "version": "0.9.1",
         "joins": "library",
-        "at": "../../libs/documents/releases/0.9.0"
+        "at": "../../libs/documents/releases/0.9.1"
       }
     },
     {

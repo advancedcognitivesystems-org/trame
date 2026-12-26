@@ -55,14 +55,14 @@ A library the project builds on, at the version the language's home uses, by its
 A library the project builds on, at the version the language's home uses, by its path in the repository.
 
 - Name: `documents`
-- Version: `0.9.0`
+- Version: `0.9.1`
 - Installed: Not installed in the project: its lockfile lists no documents
 - Vulnerabilities: No report yet: trame audit asks the registry
 - Latest version: No report yet: trame audit asks the registry
 - What it may do: not said: an implementation that imports it cannot promise anything
 - How it joins the graph: `library`
 - Where it comes from: `path`
-- Its path: `../documents/releases/0.9.0`
+- Its path: `../documents/releases/0.9.1`
 
 - Owner: trame
 - Serves: [Geometry written once](product.md#GeometryWrittenOnce)

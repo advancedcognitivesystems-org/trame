@@ -1,6 +1,6 @@
 /** Staged · SDLC */
 
-import { EngineCommand, Severity } from "#trame/kernel"
+import { EngineCommand, Severity, link, foreign, type Ref } from "#trame/kernel"
 import { decision } from "#trame/kinds/decision"
 import { catalog } from "#trame/kinds/catalog"
 import { component } from "#trame/kinds/component"
@@ -306,6 +306,17 @@ export const OurWayOfMerging = binding({ owner: "trame", chooses: [MergedByAPers
  * The workflow that runs the preview elsewhere, written by trame ship from the graph.
  */
 export const RunnersWritten = shipment({ owner: "trame", target: "repository", ships: [PreviewWorkflow] })
+
+/**
+ * The shipments a value names
+ * Which shipment a public version follows and which writes the files that run elsewhere, linked; the shipment a
+ * library's version ships by, another project's, said to be one: what Trame's scenarios read of a node named in a value
+ * (since g180).
+ */
+export const ShipmentsNamed = decision<{ follows: Ref<"shipment">; runners: Ref<"shipment">; elsewhere: string }>({
+  owner: "trame",
+  value: { follows: link(Preview), runners: link(RunnersWritten), elsewhere: foreign("NextVersion") },
+})
 
 /**
  * The SDLC in the graph, on a machine

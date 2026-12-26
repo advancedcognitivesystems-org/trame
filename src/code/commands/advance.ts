@@ -103,7 +103,12 @@ const body = (deps: Deps): Handler => async (req) => {
   const stop = () => ({ status: deps.exitStatus.failure, body: undefined })
 
   // The program of the engine under a directory: the component assembled for its environment, as the assembly names it.
-  const kebab = (name: string) => lowerWords(name, layout.wordJoint)
+  // Both are given by their references (since g180): a program is named by their names.
+  const nameOf = (ref: string) => {
+    const [name] = ref.split(deps.references.separator).reverse()
+    return name
+  }
+  const kebab = (ref: string) => lowerWords(nameOf(ref), layout.wordJoint)
   const programIn = (base: string) =>
     join(base, layout.output, kebab(advancement.environment), kebab(advancement.component) + optional(head(deps.language.extensions)))
   /** The engine's program, as an assembly writes it (the page's is each project's since g142, assembled when its page is asked). */
@@ -420,7 +425,6 @@ const body = (deps: Deps): Handler => async (req) => {
       differences: shown.length ? layout.differences : undefined, assembledBy: inPlaceRelease?.id,
     }
     const graph = JSON.parse(readFileSync(join(root, layout.graph), deps.encodings.utf8)) as GraphRecords
-    const component = graph.nodes.find((x) => x.kind === KindName.component && x.id.endsWith(deps.references.separator + advancement.component))
     const sources = join(root, layout.sources)
     const specifier = (to: string) => {
       const path = relative(sources, to)
@@ -429,7 +433,7 @@ const body = (deps: Deps): Handler => async (req) => {
     const moduleOf = (ref: string) => optional(head(ref.split(deps.references.separator)))
     const written = deps.records.module(
       [...known.map((r) => (switched.has(r.id) ? { ...r, language: LanguageUse.own } : r)), record],
-      { name: advancement.component, from: specifier(join(sources, moduleOf(component?.id ?? advancement.component))) },
+      { name: nameOf(advancement.component), from: specifier(join(sources, moduleOf(advancement.component))) },
       specifier(join(root, layout.kinds, deps.releases.kind)),
       { title: messages.releasesTitle(), header: messages.releasesHeader() },
     )

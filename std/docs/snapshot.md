@@ -918,10 +918,10 @@ Package · `Language`
 
 - Owner: trame
 - Name: trame
-- Version: 179
+- Version: 181
 - How it joins the graph: language
 - Where it comes from: path
-- Its path: ../generations/g179
+- Its path: ../generations/g181
 - Serves: Ports of the platform, realized once
 
 ### The people of the repository
@@ -1988,6 +1988,18 @@ Release · `R0_58_0`
 - Released on: 2026-12-26
 - What changes: trame onboard --by <handle>: each step of the project's onboarding a role of the person takes, in the order the project decides (OnboardingSettings), idempotent, at the repository's root; then each step left to others, with the line they type
 - Fingerprint: fe1a9568417e60db
+- Language: shared
+- Serves: Who calls, named once, Commands chosen, not written again, A published value is cited, not copied, Known designs, named, Ports of the platform, realized once, Shared operations instead of literals, Rules applied, not written again, Versions that hold
+
+### Version 0.59.0
+
+Release · `R0_59_0`
+
+- Released by: trame
+- Version: 0.59.0
+- Released on: 2026-12-26
+- What changes: g180: the shipments of the sample projects the propagation is played on are named as another project's nodes (foreign), which the law named-by-text asks of a decision's value
+- Fingerprint: 8532fbe78be94247
 - Language: shared
 - Serves: Who calls, named once, Commands chosen, not written again, A published value is cited, not copied, Known designs, named, Ports of the platform, realized once, Shared operations instead of literals, Rules applied, not written again, Versions that hold
 
@@ -3139,7 +3151,7 @@ Artefact · `PullRequestWorkflow` · **held**
 
 ### The standard library
 
-Artefact · `TheLibrary` · **held**
+Artefact · `TheLibrary` · **unknown**
 
 - Owner: trame
 - Path: src
@@ -3148,7 +3160,7 @@ Artefact · `TheLibrary` · **held**
 
 ### The next version
 
-Shipment · `NextVersion` · **held**
+Shipment · `NextVersion` · **unknown**
 
 - Owner: trame
 - Target: version
@@ -3157,7 +3169,7 @@ Shipment · `NextVersion` · **held**
 
 ### On npm
 
-Shipment · `OnNpm` · **held**
+Shipment · `OnNpm` · **unknown**
 
 - Owner: trame
 - Target: npm
@@ -3381,9 +3393,9 @@ Package · `documentsLibrary`
 
 - Owner: trame
 - Name: documents
-- Version: 0.9.0
+- Version: 0.9.1
 - How it joins the graph: library
-- Its path: ../libs/documents/releases/0.9.0
+- Its path: ../libs/documents/releases/0.9.1
 - Serves: Ports of the platform, realized once
 
 ### npm

@@ -78,7 +78,7 @@ What a command gives Page to make a page: a program, bundled; the name of the pr
 |---|---|
 | script | start() |
 | program | trame |
-| project | Small |
+| project | A small project |
 | packed | H4sIAAAA |
 | earlier | { url: https://github.com/owner/project/commits/main/docs, name: GitHub } |
 

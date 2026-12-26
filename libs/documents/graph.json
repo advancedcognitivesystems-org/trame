@@ -4795,9 +4795,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "trame",
-        "version": "179",
+        "version": "181",
         "joins": "language",
-        "at": "../../generations/g179"
+        "at": "../../generations/g181"
       },
       "diagnostics": []
     },
@@ -4824,9 +4824,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "std",
-        "version": "0.58.0",
+        "version": "0.59.0",
         "joins": "library",
-        "at": "../../std/releases/0.58.0"
+        "at": "../../std/releases/0.59.0"
       },
       "diagnostics": []
     },
@@ -7078,6 +7078,21 @@
         "date": "2026-12-16",
         "what": "Its version leaves how it is made out: where its packages come from, its releases, its shipment, the commands it takes",
         "fingerprint": "f3aa0c2c0f7e2ed7",
+        "language": "shared"
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "releases.R0_9_1",
+      "kind": "release",
+      "title": "Version 0.9.1",
+      "source": "src/releases.ts:194",
+      "fields": {
+        "owner": "trame",
+        "version": "0.9.1",
+        "date": "2026-12-26",
+        "what": "g180: the page asked for in the scenarios shows a project whose title no node of the library has, which the law named-by-text asks of a decision's value",
+        "fingerprint": "8d98519f5e6fa367",
         "language": "shared"
       },
       "diagnostics": []
@@ -9354,7 +9369,7 @@
         "value": {
           "script": "start()",
           "program": "trame",
-          "project": "Small",
+          "project": "A small project",
           "packed": "H4sIAAAA",
           "earlier": [
             {
@@ -10330,7 +10345,7 @@
       },
       "result": {
         "path": "src",
-        "code": "b97cfb26"
+        "code": "012e65fb"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
@@ -13842,6 +13857,16 @@
     },
     {
       "from": "releases.R0_9_0",
+      "to": "product.ShownInAPage",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_9_1",
+      "to": "product.RenderedOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_9_1",
       "to": "product.ShownInAPage",
       "kind": "serves"
     },

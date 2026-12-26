@@ -4,7 +4,7 @@
 
 import { DeliveryField, DeliveryTarget, KindName, EdgeName, FieldType, Severity, isFileBody, type ProvidedBy, type View } from "../../../trame/kernel"
 import type { Handler } from "../../../kinds/entry-point"
-import type { Bundler, FileReading, FileWriting, Paths, Terminal } from "../../architecture"
+import type { Bundling, FileReading, FileWriting, Paths, Terminal } from "../../architecture"
 import type { CommandMessages } from "../../messages"
 import type { PageBundle } from "../../page"
 import type { PageDocument } from "#documents/page"
@@ -24,7 +24,7 @@ export interface Deps {
   assembly: AssemblyApi
   /** A component prepared with the periods of its program (since g106). */
   assembler: AssemblerApi
-  bundler: Bundler
+  bundler: Bundling
   /** What leads the bundler by the names of packages, as the engine leads Node.js (since g95). */
   led: import("esbuild").Plugin
   bundle: ProvidedBy<typeof PageBundle>

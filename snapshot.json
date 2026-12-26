@@ -24,9 +24,9 @@
       }
     },
     {
-      "id": "architecture.Bundler",
+      "id": "architecture.Bundling",
       "kind": "port",
-      "title": "Bundler",
+      "title": "Bundling",
       "fields": {
         "owner": "trame",
         "declaredEffects": [
@@ -699,7 +699,7 @@
       "id": "browser.OurPageAssembled",
       "kind": "adr",
       "title": "Trame's page, assembled",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "context": "The page's program is libs/documents' component, which names no environment: a project assembles it where it chooses the browser's realizations.",
@@ -713,7 +713,7 @@
       "id": "browser.TheBrowserRunsThePage",
       "kind": "binding",
       "title": "The browser runs the page",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "context": "The page's script took what it needed from the browser itself, here and there: the graph could not say what the page asks of the browser, nor try it elsewhere."
@@ -2243,7 +2243,7 @@
           "preparation": "commands.Preparation",
           "assembly": "engine.Assembly",
           "assembler": "commands.Assembler",
-          "bundler": "architecture.Bundler",
+          "bundler": "architecture.Bundling",
           "led": "delivery.NamesLed",
           "bundle": "page.PageBundle",
           "document": "documents/page.PageDocument",
@@ -2686,7 +2686,7 @@
           "program": "page.PageProgram",
           "assembler": "commands.Assembler",
           "assembly": "engine.Assembly",
-          "bundler": "architecture.Bundler",
+          "bundler": "architecture.Bundling",
           "led": "delivery.NamesLed",
           "pageBundle": "page.PageBundle",
           "paths": "architecture.Paths",
@@ -2934,7 +2934,7 @@
           "runPlan": "shipping.ShipmentRunPlan",
           "actors": "commands.ActorNamed",
           "holds": "(function)",
-          "bundler": "architecture.Bundler",
+          "bundler": "architecture.Bundling",
           "led": "delivery.NamesLed",
           "programBundle": "shipping.ProgramBundle",
           "currentProcess": "architecture.Process",
@@ -4255,7 +4255,8 @@
           "json": "std/text.JsonFormatting",
           "sequences": "std/algebra.Sequences",
           "texts": "std/algebra.Texts",
-          "values": "std/algebra.ValueTypes"
+          "values": "std/algebra.ValueTypes",
+          "references": "std/engine.ReferenceSyntax"
         },
         "body": {
           "file": "./code/engine/engine-fingerprint.ts",
@@ -4894,8 +4895,8 @@
       "fields": {
         "owner": "trame",
         "value": {
-          "component": "TrameCli",
-          "environment": "Local",
+          "component": "architecture.TrameCli",
+          "environment": "architecture.Local",
           "terminal": "terminal.txt",
           "saves": {
             "reference": "reference",
@@ -5521,10 +5522,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "documents",
-        "version": "0.9.0",
+        "version": "0.9.1",
         "joins": "library",
         "from": "path",
-        "at": "libs/documents/releases/0.9.0"
+        "at": "libs/documents/releases/0.9.1"
       }
     },
     {
@@ -5739,10 +5740,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "std",
-        "version": "0.58.0",
+        "version": "0.59.0",
         "joins": "library",
         "from": "path",
-        "at": "std/releases/0.58.0"
+        "at": "std/releases/0.59.0"
       }
     },
     {
@@ -5986,7 +5987,7 @@
       "id": "platform.DiskReading",
       "kind": "implementation",
       "title": "System files, for reading",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "body": {
@@ -5999,7 +6000,7 @@
       "id": "platform.DiskTrees",
       "kind": "implementation",
       "title": "Trees on disk",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -6017,7 +6018,7 @@
       "id": "platform.DiskWriting",
       "kind": "implementation",
       "title": "System files, for writing",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "body": {
@@ -6363,7 +6364,7 @@
       "id": "platform.NodeMachine",
       "kind": "binding",
       "title": "On a machine, Node.js reads, writes and runs",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "context": "What changes the world (files written, processes, the terminal, the clock) is real only on a machine; the scenarios keep it in memory.",
@@ -6404,7 +6405,7 @@
       "id": "platform.NodeProcess",
       "kind": "implementation",
       "title": "Node process",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -6425,7 +6426,7 @@
       "id": "platform.NodePrograms",
       "kind": "implementation",
       "title": "Node programs",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -6443,7 +6444,7 @@
       "id": "platform.NodeTerminal",
       "kind": "implementation",
       "title": "Node terminal",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -6491,7 +6492,7 @@
       "id": "platform.NpmInstall",
       "kind": "implementation",
       "title": "npm installs",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -6520,7 +6521,7 @@
       "id": "platform.NpmReports",
       "kind": "implementation",
       "title": "npm's reports",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -6711,7 +6712,7 @@
       "id": "platform.RunsKeptOnDisk",
       "kind": "binding",
       "title": "On a machine, runs are kept on disk",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "context": "The commands of a shipment and of an advance run as separate processes, each compiling the same graph: what one played, the next can find only on disk.",
@@ -6725,7 +6726,7 @@
       "id": "platform.RunsOnDisk",
       "kind": "implementation",
       "title": "Runs kept on disk",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -6763,7 +6764,7 @@
       "id": "platform.SystemClock",
       "kind": "implementation",
       "title": "System clock",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -7197,6 +7198,22 @@
       }
     },
     {
+      "id": "principles.NamedNodesLinked",
+      "kind": "adr",
+      "title": "A node named in a value is linked",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "context": "Values named nodes by texts nothing checked: the onboarding's steps the shipments they ship, the advance the components it assembles, the repository's projects the shipment that writes their workflows. A node renamed left such a text naming nothing, unseen until a command found nothing; and a text that names another project's node looked the same.",
+        "consequences": "link(node), from the kernel, writes the node in a value, typed Ref<K>: the compiler reads it once as the node's reference and keeps that the value names it (linkedBy, with the claims that amend the node); foreign(name) says a name is another project's node (foreignIn). The decision kind's law named-by-text says each text of a value that is the name or the reference of a node of its project, neither linked nor foreign; a link to a node no module exports is an error (link-to-unnamed). Decided by ghalaax on 26 December: a warning first (g180), each case fixed in every project of the repository, then an error.",
+        "rejected": {
+          "A rule each project writes": "decided by ghalaax on 26 December: a law of the language, so that no project lets a node be named by a text",
+          "Every text that looks like a node's name refused, with no mark": "decided by ghalaax on 26 December: a text that names another project's node is right, and says so (foreign)",
+          "A reference typed only, never resolved": "a type alone says nothing once the value is a text: the graph would not hold that the value names the node"
+        }
+      }
+    },
+    {
       "id": "principles.NoHiddenDecision",
       "kind": "adr",
       "title": "Code holds no hidden decision",
@@ -7376,7 +7393,7 @@
       "id": "principles.RunsKept",
       "kind": "adr",
       "title": "A run is kept while what it reads is as it was",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "context": "A build of Trame played its scenarios 2,030 times, a hundred of its hundred and forty seconds; a shipment compiled the same graph a dozen times with the same code (g74).",
@@ -7421,7 +7438,7 @@
       "id": "principles.ShippedThroughTheGraph",
       "kind": "adr",
       "title": "A version ships through the graph",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "context": "Two products ship differently (a page placed where it is served, an engine frozen into a generation) and their pipelines lived in scripts and in their authors' heads: nothing said what had been checked, by whom, on which version, nor why a version could go.",
@@ -8995,6 +9012,34 @@
         "fingerprint": "3fbfb03eed17669a",
         "language": "own",
         "differences": "differences.diff"
+      }
+    },
+    {
+      "id": "releases.G180",
+      "kind": "release",
+      "title": "Generation 180",
+      "fields": {
+        "owner": "trame",
+        "version": "g180",
+        "date": "2026-12-26",
+        "what": "A node named in a value: link(node) writes it, typed Ref<K>, read as its reference, the graph holding that the value names it; foreign(name) names another project's node; a decision whose text names a node of its project, neither linked nor foreign, is warned (named-by-text)",
+        "fingerprint": "05a164a98eb383cb",
+        "language": "shared",
+        "archive": "8e52cd40c7c9a60c"
+      }
+    },
+    {
+      "id": "releases.G181",
+      "kind": "release",
+      "title": "Generation 181",
+      "fields": {
+        "owner": "trame",
+        "version": "g181",
+        "date": "2026-12-26",
+        "what": "A node named in a value is an error unless linked or said to be another project's (named-by-text); the advance reads its component and environment by their references; the port Bundler is Bundling",
+        "fingerprint": "7ce8e8cb629ab2fd",
+        "language": "shared",
+        "archive": "050b02bb55031297"
       }
     },
     {
@@ -10928,6 +10973,29 @@
       }
     },
     {
+      "id": "scenarios.NamedSamples",
+      "kind": "decision",
+      "title": "What examples/staged names in a value",
+      "fields": {
+        "owner": "trame",
+        "value": {
+          "decision": "sdlc.ShipmentsNamed",
+          "value": {
+            "follows": "sdlc.Preview",
+            "runners": "sdlc.RunnersWritten",
+            "elsewhere": "NextVersion"
+          },
+          "linked": [
+            "sdlc.Preview",
+            "sdlc.RunnersWritten"
+          ],
+          "elsewhere": [
+            "NextVersion"
+          ]
+        }
+      }
+    },
+    {
       "id": "scenarios.NameReadApart",
       "kind": "decision",
       "title": "A name read apart",
@@ -10937,6 +11005,24 @@
           "specifier": "#std/algebra",
           "elsewhere": "../staged"
         }
+      }
+    },
+    {
+      "id": "scenarios.NodesNamedInValues",
+      "kind": "scenario",
+      "title": "A node named in a value",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "compiler": "engine.Compiler",
+          "currentProcess": "architecture.Process",
+          "paths": "architecture.Paths",
+          "days": "scenarios.KeptApart",
+          "given": "scenarios.NamedSamples",
+          "messages": "messages.ScenarioMessages"
+        },
+        "body": "(function)"
       }
     },
     {
@@ -10991,9 +11077,9 @@
             "hi": 6
           },
           "reference": {
-            "ref": "engine.Compiler",
-            "module": "engine",
-            "identifier": "Compiler"
+            "ref": "sample.Thing",
+            "module": "sample",
+            "identifier": "Thing"
           },
           "library": {
             "module": "std/algebra",
@@ -11335,7 +11421,7 @@
       "id": "sdlc.CandidateKeepsTheLaws",
       "kind": "check",
       "title": "The candidate plays the laws",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame"
       }
@@ -11344,7 +11430,7 @@
       "id": "sdlc.CandidateRunsOnTheMachine",
       "kind": "check",
       "title": "The candidate runs on the machine",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame"
       }
@@ -11395,7 +11481,7 @@
       "id": "sdlc.EngineCandidate",
       "kind": "artifact",
       "title": "The candidate engine",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "path": "out/local/trame-cli.ts"
@@ -11541,7 +11627,7 @@
       "id": "sdlc.GraphPageOpens",
       "kind": "check",
       "title": "The graph page opens",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame"
       }
@@ -11583,11 +11669,11 @@
         "owner": "trame",
         "value": {
           "assembled": [
-            "TrameCli",
-            "TrameSdlc"
+            "architecture.TrameCli",
+            "sdlc.TrameSdlc"
           ],
-          "environment": "Local",
-          "shipment": "NextGeneration"
+          "environment": "architecture.Local",
+          "shipment": "sdlc.NextGeneration"
         },
         "rejected": {
           "Each step typed by hand": "three commands and the candidate called by its path, in an order nothing checked (until g118)",
@@ -11723,7 +11809,7 @@
       "id": "sdlc.NextGeneration",
       "kind": "shipment",
       "title": "The next generation",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "target": "generation"
@@ -11760,7 +11846,7 @@
       "id": "sdlc.NpmWorkflow",
       "kind": "artifact",
       "title": "The npm workflow",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "path": ".github/workflows/trame-npm.yml",
@@ -11957,7 +12043,7 @@
             "role": "administrators",
             "line": [
               "ship",
-              "RepositorySet"
+              "sdlc.RepositorySet"
             ],
             "by": true
           },
@@ -11965,7 +12051,7 @@
             "role": "administrators",
             "line": [
               "ship",
-              "PeopleSet"
+              "sdlc.PeopleSet"
             ],
             "by": true
           },
@@ -12108,7 +12194,7 @@
       "id": "sdlc.PeopleAsTheRolesGive",
       "kind": "adr",
       "title": "Who may act, as the roles give it",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "context": "Who may act on Trame's repository was set by hand on GitHub, and changes with each contributor who joins; the graph already says who holds each role, and each actor's login there.",
@@ -12148,7 +12234,7 @@
       "id": "sdlc.PeopleOnTheMachine",
       "kind": "binding",
       "title": "GitHub's members, on the machine",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame"
       }
@@ -12157,7 +12243,7 @@
       "id": "sdlc.PeopleRead",
       "kind": "check",
       "title": "Who holds which role, read from GitHub",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame"
       }
@@ -12186,7 +12272,7 @@
       "id": "sdlc.PeopleSet",
       "kind": "shipment",
       "title": "Who holds which role, as the graph gives it",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "target": "github"
@@ -12251,7 +12337,7 @@
       "id": "sdlc.PullRequestWorkflow",
       "kind": "artifact",
       "title": "The pull requests' workflow",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "path": ".github/workflows/trame-pull-request.yml",
@@ -12360,7 +12446,7 @@
           {
             "name": "trame",
             "dir": ".",
-            "runners": "RunnersWritten",
+            "runners": "sdlc.RunnersWritten",
             "reads": [
               "reservations",
               "staged"
@@ -12524,7 +12610,7 @@
       "id": "sdlc.RunnersWritten",
       "kind": "shipment",
       "title": "The files that run it elsewhere",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "target": "repository"
@@ -12674,7 +12760,7 @@
       "id": "sdlc.SiteWorkflow",
       "kind": "artifact",
       "title": "The site's workflow",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "path": ".github/workflows/trame-site.yml",
@@ -17267,7 +17353,7 @@
     },
     {
       "from": "commands.Deliver",
-      "to": "architecture.Bundler",
+      "to": "architecture.Bundling",
       "kind": "deps"
     },
     {
@@ -17922,7 +18008,7 @@
     },
     {
       "from": "commands.ProjectPage",
-      "to": "architecture.Bundler",
+      "to": "architecture.Bundling",
       "kind": "deps"
     },
     {
@@ -18312,7 +18398,7 @@
     },
     {
       "from": "commands.Ship",
-      "to": "architecture.Bundler",
+      "to": "architecture.Bundling",
       "kind": "deps"
     },
     {
@@ -20602,7 +20688,7 @@
     },
     {
       "from": "platform.Esbuild",
-      "to": "architecture.Bundler",
+      "to": "architecture.Bundling",
       "kind": "implements"
     },
     {
@@ -21838,6 +21924,16 @@
     {
       "from": "principles.MachineQuestionsAsAddOns",
       "to": "sdlc.WhatTheMachineMustHave",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "principles.NamedNodesLinked",
+      "to": "product.SingleSource",
+      "kind": "serves"
+    },
+    {
+      "from": "principles.NamedNodesLinked",
+      "to": "engine.Compiler",
       "kind": "appliedBy"
     },
     {
@@ -23343,6 +23439,26 @@
     {
       "from": "releases.G18",
       "to": "releases.G17",
+      "kind": "assembledBy"
+    },
+    {
+      "from": "releases.G180",
+      "to": "architecture.TrameCli",
+      "kind": "component"
+    },
+    {
+      "from": "releases.G180",
+      "to": "releases.G179",
+      "kind": "assembledBy"
+    },
+    {
+      "from": "releases.G181",
+      "to": "architecture.TrameCli",
+      "kind": "component"
+    },
+    {
+      "from": "releases.G181",
+      "to": "releases.G180",
       "kind": "assembledBy"
     },
     {
@@ -25031,6 +25147,46 @@
       "kind": "deps"
     },
     {
+      "from": "scenarios.NodesNamedInValues",
+      "to": "engine.Compiler",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.NodesNamedInValues",
+      "to": "architecture.Test",
+      "kind": "env"
+    },
+    {
+      "from": "scenarios.NodesNamedInValues",
+      "to": "engine.Compiler",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.NodesNamedInValues",
+      "to": "architecture.Process",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.NodesNamedInValues",
+      "to": "architecture.Paths",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.NodesNamedInValues",
+      "to": "scenarios.KeptApart",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.NodesNamedInValues",
+      "to": "scenarios.NamedSamples",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.NodesNamedInValues",
+      "to": "messages.ScenarioMessages",
+      "kind": "deps"
+    },
+    {
       "from": "scenarios.ReadApart",
       "to": "engine.Compiler",
       "kind": "verifies"
@@ -25778,6 +25934,11 @@
     {
       "from": "sdlc.NextGeneration",
       "to": "sdlc.CoverageMeasured",
+      "kind": "requires"
+    },
+    {
+      "from": "sdlc.NextGeneration",
+      "to": "sdlc.PeopleRead",
       "kind": "requires"
     },
     {
@@ -27278,6 +27439,46 @@
     {
       "from": "architecture.RenderingWithoutGraph",
       "to": "architecture.Prelude",
+      "kind": "uses"
+    },
+    {
+      "from": "generations.Advancement",
+      "to": "architecture.TrameCli",
+      "kind": "uses"
+    },
+    {
+      "from": "generations.Advancement",
+      "to": "architecture.Local",
+      "kind": "uses"
+    },
+    {
+      "from": "sdlc.HowAGenerationAdvances",
+      "to": "architecture.TrameCli",
+      "kind": "uses"
+    },
+    {
+      "from": "sdlc.HowAGenerationAdvances",
+      "to": "sdlc.TrameSdlc",
+      "kind": "uses"
+    },
+    {
+      "from": "sdlc.HowAGenerationAdvances",
+      "to": "architecture.Local",
+      "kind": "uses"
+    },
+    {
+      "from": "sdlc.HowAGenerationAdvances",
+      "to": "sdlc.NextGeneration",
+      "kind": "uses"
+    },
+    {
+      "from": "sdlc.OurOnboardingSteps",
+      "to": "sdlc.RepositorySet",
+      "kind": "uses"
+    },
+    {
+      "from": "sdlc.OurOnboardingSteps",
+      "to": "sdlc.PeopleSet",
       "kind": "uses"
     },
     {

@@ -5,7 +5,7 @@
 // In the library that offers it (libs/documents), the component is named as its own graph names it (since g151).
 
 import { EnvironmentField, KindName, type ProvidedBy } from "../../../trame/kernel"
-import type { Bundler, Paths } from "../../architecture"
+import type { Bundling, Paths } from "../../architecture"
 import type { PageBundle, PageProgram } from "../../page"
 import type { CommandMessages } from "../../messages"
 import type { Api as AssemblerApi } from "../commands/assembler"
@@ -18,7 +18,7 @@ export interface Deps {
   program: ProvidedBy<typeof PageProgram>
   assembler: Pick<AssemblerApi, "prepared">
   assembly: Pick<AssemblyApi, "emitAssembly">
-  bundler: Bundler
+  bundler: Bundling
   /** What leads the bundler by the names of packages, as the engine leads Node.js (since g95). */
   led: import("esbuild").Plugin
   pageBundle: ProvidedBy<typeof PageBundle>

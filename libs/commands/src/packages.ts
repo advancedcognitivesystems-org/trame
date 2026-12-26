@@ -10,14 +10,14 @@ import { WrittenOnce } from "./product"
  * The language the library is written in, at the generation the repository runs, by its path: the one whose engine
  * gives the API std's ports of the engine read (g124).
  */
-export const Language = pkg({ owner: "trame", packageName: "trame", version: "179", joins: "language", at: "../../generations/g179", serves: [WrittenOnce] })
+export const Language = pkg({ owner: "trame", packageName: "trame", version: "181", joins: "language", at: "../../generations/g181", serves: [WrittenOnce] })
 
 /**
  * std
  * The library the commands are written with: the ports of the engine (the project at hand), of the files and of the
  * program's command line, its structures and standards.
  */
-export const StandardLibrary = pkg({ owner: "trame", packageName: "std", version: "0.58.0", joins: "library", at: "../../std/releases/0.58.0", serves: [WrittenOnce] })
+export const StandardLibrary = pkg({ owner: "trame", packageName: "std", version: "0.59.0", joins: "library", at: "../../std/releases/0.59.0", serves: [WrittenOnce] })
 
 /**
  * The library of continuous integration
@@ -44,7 +44,7 @@ export const People = pkg({
  * documents a command renders; at the version the library uses, by its path in Trame's repository.
  */
 export const Documents = pkg({
-  owner: "trame", packageName: "documents", version: "0.9.0", joins: "library", from: "path", at: "../documents/releases/0.9.0",
+  owner: "trame", packageName: "documents", version: "0.9.1", joins: "library", from: "path", at: "../documents/releases/0.9.1",
   serves: [WrittenOnce],
 })
 

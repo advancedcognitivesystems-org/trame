@@ -48,36 +48,44 @@ flowchart TB
   n4["Trame reads Poselia: its scenarios compile it<br/><small>Amendment</small>"]:::neutral
   n5["Trame reads the application of its scenarios, its own<br/><small>Amendment</small>"]:::neutral
   n6["libs/github joins the repository's projects<br/><small>Amendment</small>"]:::neutral
+  n7["The workflows' shipments, named as nodes<br/><small>Amendment</small>"]:::neutral
   n1 -->|Claims| n0
   n2 -->|Claims| n0
   n3 -->|Claims| n0
   n4 -->|Claims| n0
   n5 -->|Claims| n0
-  n6 ==>|Claims| n0
+  n6 -->|Claims| n0
+  n7 ==>|Claims| n0
   n1 -.-|Overlaps| n2
   n1 -.-|Overlaps| n3
   n1 -.-|Overlaps| n4
   n1 -.-|Overlaps| n5
   n1 -.-|Overlaps| n6
+  n1 -.-|Overlaps| n7
   n2 -.-|Overlaps| n3
   n2 -.-|Overlaps| n4
   n2 -.-|Overlaps| n5
   n2 -.-|Overlaps| n6
+  n2 -.-|Overlaps| n7
   n3 -.-|Overlaps| n4
   n3 -.-|Overlaps| n5
   n3 -.-|Overlaps| n6
+  n3 -.-|Overlaps| n7
   n4 -.-|Overlaps| n5
   n4 -.-|Overlaps| n6
+  n4 -.-|Overlaps| n7
   n5 -.-|Overlaps| n6
+  n5 -.-|Overlaps| n7
+  n6 -.-|Overlaps| n7
   classDef held fill:#e1f1e7,stroke:#26734a,color:#17202a
   classDef blocked fill:#fbf0d9,stroke:#9a6200,color:#17202a
   classDef violated fill:#f9e3e1,stroke:#ad2a22,color:#17202a
   classDef unknown fill:#e9edf0,stroke:#65707c,color:#17202a
   classDef neutral fill:#ffffff,stroke:#5a6672,color:#17202a
-  style n1,n2,n3,n4,n5,n6 stroke-dasharray:4 3
+  style n1,n2,n3,n4,n5,n6,n7 stroke-dasharray:4 3
 ```
 
-> Overlap on `value` of [The repository's projects](sdlc.md#RepositoryProjects), between [C7: libs/access is a project of the repository, carried after the libraries it imports](sdlc.md#RepositoryProjectsAmendment), [C4: libs/signatures is a project of the repository, carried after the libraries it imports](sdlc.md#RepositoryProjectsAmendment2), [Trame in public: libs/npm is a project of the repository, carried after the libraries it imports](sdlc.md#RepositoryProjectsAmendment3), [Trame reads Poselia: its scenarios compile it](sdlc.md#RepositoryProjectsAmendment4), [Trame reads the application of its scenarios, its own](sdlc.md#RepositoryProjectsAmendment5) and [libs/github joins the repository's projects](sdlc.md#RepositoryProjectsAmendment6): [libs/github joins the repository's projects](sdlc.md#RepositoryProjectsAmendment6) prevails ("C4: libs/signatures is a project of the repository, carried after the libraries it imports" replaces "C7: libs/access is a project of the repository, carried after the libraries it imports"; "Trame in public: libs/npm is a project of the repository, carried after the libraries it imports" replaces "C4: libs/signatures is a project of the repository, carried after the libraries it imports"; "Trame reads Poselia: its scenarios compile it" replaces "Trame in public: libs/npm is a project of the repository, carried after the libraries it imports"; "Trame reads the application of its scenarios, its own" replaces "Trame reads Poselia: its scenarios compile it"; "libs/github joins the repository's projects" replaces "Trame reads the application of its scenarios, its own").
+> Overlap on `value` of [The repository's projects](sdlc.md#RepositoryProjects), between [C7: libs/access is a project of the repository, carried after the libraries it imports](sdlc.md#RepositoryProjectsAmendment), [C4: libs/signatures is a project of the repository, carried after the libraries it imports](sdlc.md#RepositoryProjectsAmendment2), [Trame in public: libs/npm is a project of the repository, carried after the libraries it imports](sdlc.md#RepositoryProjectsAmendment3), [Trame reads Poselia: its scenarios compile it](sdlc.md#RepositoryProjectsAmendment4), [Trame reads the application of its scenarios, its own](sdlc.md#RepositoryProjectsAmendment5), [libs/github joins the repository's projects](sdlc.md#RepositoryProjectsAmendment6) and [The workflows' shipments, named as nodes](sdlc.md#RepositoryProjectsAmendment7): [The workflows' shipments, named as nodes](sdlc.md#RepositoryProjectsAmendment7) prevails ("C4: libs/signatures is a project of the repository, carried after the libraries it imports" replaces "C7: libs/access is a project of the repository, carried after the libraries it imports"; "Trame in public: libs/npm is a project of the repository, carried after the libraries it imports" replaces "C4: libs/signatures is a project of the repository, carried after the libraries it imports"; "Trame reads Poselia: its scenarios compile it" replaces "Trame in public: libs/npm is a project of the repository, carried after the libraries it imports"; "Trame reads the application of its scenarios, its own" replaces "Trame reads Poselia: its scenarios compile it"; "libs/github joins the repository's projects" replaces "Trame reads the application of its scenarios, its own"; "The workflows' shipments, named as nodes" replaces "libs/github joins the repository's projects").
 
 ## When the site is made on GitHub · value.alsoInstalls
 

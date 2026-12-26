@@ -15,6 +15,8 @@ gantt
     In force : 2026-12-12, 2027-03-31
   section Poselia moved with Trame
     In force : 2026-12-19, 2027-03-31
+  section The approval of the public version, named as a node
+    In force : 2026-12-26, 2027-03-31
   section The phone stays on the mat
     Check before : milestone, 2027-03-01, 0d
   section Date of the graph

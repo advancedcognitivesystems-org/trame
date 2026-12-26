@@ -229,3 +229,19 @@ Its version leaves how it is made out: where its packages come from, its release
 
 - Released by: trame
 - Serves: [Documents rendered once, for every project](product.md#RenderedOnce), [A graph shown in a page, for every project](product.md#ShownInAPage)
+
+<a id="R0_9_1"></a>
+
+### Version 0.9.1
+
+`R0_9_1` · `src/releases.ts:194`
+
+g180: the page asked for in the scenarios shows a project whose title no node of the library has, which the law named-by-text asks of a decision's value
+
+- Version: `0.9.1`
+- Released on: 26 December 2026
+- Fingerprint: `8d98519f5e6fa367`
+- Language: the repository's, shared
+
+- Released by: trame
+- Serves: [Documents rendered once, for every project](product.md#RenderedOnce), [A graph shown in a page, for every project](product.md#ShownInAPage)

@@ -34,10 +34,10 @@ Package · `Language`
 
 - Owner: trame
 - Name: trame
-- Version: 179
+- Version: 181
 - How it joins the graph: language
 - Where it comes from: path
-- Its path: ../../generations/g179
+- Its path: ../../generations/g181
 - Serves: Who acts is declared once
 
 ## Team · People
@@ -254,7 +254,7 @@ Artefact · `PullRequestWorkflow` · **held**
 
 ### The people of the repository
 
-Artefact · `TheLibrary` · **held**
+Artefact · `TheLibrary` · **unknown**
 
 - Owner: trame
 - Path: src
@@ -263,7 +263,7 @@ Artefact · `TheLibrary` · **held**
 
 ### The next version
 
-Shipment · `NextVersion` · **held**
+Shipment · `NextVersion` · **unknown**
 
 - Owner: trame
 - Target: version
@@ -322,9 +322,9 @@ Package · `documentsLibrary`
 
 - Owner: trame
 - Name: documents
-- Version: 0.9.0
+- Version: 0.9.1
 - How it joins the graph: library
-- Its path: ../documents/releases/0.9.0
+- Its path: ../documents/releases/0.9.1
 - Serves: Who acts is declared once
 
 ### std
@@ -333,9 +333,9 @@ Package · `stdLibrary`
 
 - Owner: trame
 - Name: std
-- Version: 0.58.0
+- Version: 0.59.0
 - How it joins the graph: library
-- Its path: ../../std/releases/0.58.0
+- Its path: ../../std/releases/0.59.0
 - Serves: Who acts is declared once
 
 ### What the libraries offer, taken: CommandsOnAMachine

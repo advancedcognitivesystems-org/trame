@@ -1,8 +1,9 @@
 import {
-  defineKind, field, optional, edge, optionalEdge, hole, doc, isHole, recordKeyOf, keysOf, DateRole, KindName,
+  defineKind, field, optional, edge, optionalEdge, hole, doc, isHole, recordKeyOf, keysOf, edgesOf, DateRole, KindName, linkedBy, foreignIn,
   type Node, type HoleSpec, type Block, type Inline, type View, type Provides, ChangeWay, HoleCode
 } from "../trame/kernel"
 import { decidingShown } from "./scenario"
+import { amendment } from "./amendment"
 import words from "./words"
 
 const say = words()
@@ -45,6 +46,21 @@ const kind = defineKind({
       if (values.isNumber(x) && (x < lo || x > hi)) {
         out.push(hole.error(HoleCode.decisionOutsideRange, say.decisionIsOutsideTheRange(formatUnit(x), key, formatUnit(lo), formatUnit(hi))))
       }
+    }
+    // A text of its value that is the name or the reference of a node of its project, which neither it nor a claim on it
+    // links, nor gives as another project's (a warning in g180, an error once every project of the repository had none):
+    // a node named by a text, which nothing checks and a renaming breaks unseen. link(node) makes it a reference the
+    // graph holds; foreign(name) says it is another project's node.
+    const textsOf = (x: unknown): string[] => (values.isText(x) ? [x] : Array.isArray(x) ? x.flatMap(textsOf) : values.isObject(x) ? Object.values(x).flatMap(textsOf) : [])
+    // Every claim on it counts, whatever its day: what an amendment links from a day, the earlier values named too (a
+    // build at an earlier day reads them, and cannot change them once published).
+    const claims = [self, ...g.from(self).in(edgesOf(amendment).amends).nodes()]
+    const linked = new Set(claims.flatMap((c) => linkedBy(c.node)))
+    const elsewhere = new Set(claims.flatMap((c) => foreignIn(c.node)))
+    const own = new Map(g.all().nodes().filter((n) => n.library === undefined && n.ref !== self.ref).flatMap((n) => [[n.ref, n], [n.id, n]] as const))
+    for (const text of new Set(isHole(v) ? [] : textsOf(v))) {
+      const named = own.get(text)
+      if (named !== undefined && !linked.has(named.ref) && !elsewhere.has(text)) out.push(hole.error(HoleCode.namedByText, say.decisionNamesANodeByText(text, named.ref), self.owner))
     }
     for (const b of self.bounded) {
       const bv = b.field(F.value)

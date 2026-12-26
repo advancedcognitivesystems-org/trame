@@ -1,7 +1,7 @@
 /** Poselia · Approvals */
 
 import { approval } from "#trame/kinds/approval"
-import { MergeNoLongerSaid, PreviewOnGitHubAmendment, PullRequestsOnGitHubAmendment } from "./sdlc"
+import { MergeNoLongerSaid, PreviewOnGitHubAmendment, PreviewOnGitHubAmendment2, PullRequestsOnGitHubAmendment } from "./sdlc"
 import { AxesOfTheMat } from "./space"
 
 // What was approved on 19 December 2026, by ghalaax's word in a session of claude's: each amendment by who answers for
@@ -14,6 +14,11 @@ export const MergeNoLongerSaidApproval = approval({ approves: MergeNoLongerSaid,
 
 /** Approval of the preview's runner, attestation and public stage */
 export const PreviewOnGitHubAmendmentApproval = approval({ approves: PreviewOnGitHubAmendment, owner: "ghalaax", why })
+
+/** Approval of the public stage's approval, named as a node */
+export const PreviewOnGitHubAmendment2Approval = approval({
+  approves: PreviewOnGitHubAmendment2, owner: "ghalaax", why: "approved by ghalaax on 26 December 2026, written at his word by claude",
+})
 
 /** Approval of the pull requests' runner */
 export const PullRequestsOnGitHubAmendmentApproval = approval({ approves: PullRequestsOnGitHubAmendment, owner: "ghalaax", why })

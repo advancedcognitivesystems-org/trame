@@ -187,3 +187,16 @@ export const R0_9_0 = release({
   language: "shared",
   serves: [RenderedOnce, ShownInAPage],
 })
+
+/**
+ * Version 0.9.1
+ */
+export const R0_9_1 = release({
+  owner: "trame",
+  version: "0.9.1",
+  date: "2026-12-26",
+  what: "g180: the page asked for in the scenarios shows a project whose title no node of the library has, which the law named-by-text asks of a decision's value",
+  fingerprint: "8d98519f5e6fa367",
+  language: "shared",
+  serves: [RenderedOnce, ShownInAPage],
+})

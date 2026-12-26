@@ -401,9 +401,9 @@ Package · `Language`
 
 - Owner: trame
 - Name: trame
-- Version: 179
+- Version: 181
 - How it joins the graph: language
-- Its path: ../../generations/g179
+- Its path: ../../generations/g181
 - Serves: Callers known
 
 ### The people of the repository
@@ -424,10 +424,10 @@ Package · `StandardLibrary`
 
 - Owner: trame
 - Name: std
-- Version: 0.58.0
+- Version: 0.59.0
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: ../../std/releases/0.58.0
+- Its path: ../../std/releases/0.59.0
 - Serves: Callers known
 
 ## Access · Product
@@ -1232,9 +1232,9 @@ Package · `documentsLibrary`
 
 - Owner: trame
 - Name: documents
-- Version: 0.9.0
+- Version: 0.9.1
 - How it joins the graph: library
-- Its path: ../documents/releases/0.9.0
+- Its path: ../documents/releases/0.9.1
 - Serves: Callers known
 
 ### npm

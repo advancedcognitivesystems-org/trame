@@ -927,10 +927,10 @@ Package · `Language`
 
 - Owner: ghalaax
 - Name: trame
-- Version: 179
+- Version: 181
 - How it joins the graph: language
 - Where it comes from: path
-- Its path: ../../generations/g179
+- Its path: ../../generations/g181
 - Serves: Practise yoga on one's own, guided
 
 ### The questions of the machine
@@ -963,10 +963,10 @@ Package · `StandardLibrary`
 
 - Owner: ghalaax
 - Name: std
-- Version: 0.58.0
+- Version: 0.59.0
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: ../../std/releases/0.58.0
+- Its path: ../../std/releases/0.59.0
 - Serves: Practise yoga on one's own, guided
 
 ## Poselia · Practice
@@ -1476,7 +1476,7 @@ Decision · `PoseliaRepository`
 Decision · `PreviewOnGitHub`
 
 - Decided by: ghalaax
-- Value: { on: { manual: true, branches: main }, runsOn: ubuntu-24.04, node: 22, artefacts: { days: 30, evidence: { days: 90 } }, attest: true, runner: github-actions, stages: { PublicVersion: { approval: ApprovedForThePublic, environment: poselia-public, job: public } } }
+- Value: { on: { manual: true, branches: main }, runsOn: ubuntu-24.04, node: 22, artefacts: { days: 30, evidence: { days: 90 } }, attest: true, runner: github-actions, stages: { PublicVersion: { approval: sdlc.ApprovedForThePublic, environment: poselia-public, job: public } } }
 - Rejected: At each pull request, a preview is placed where it is served: a pull request would place a page nobody merged; On a schedule, nothing changes the page between two pushes; The evidence not kept, what was checked, by whom and on which page would stay on a machine GitHub throws away; GitHub's ninety days for the page too, a preview replaced every push need not stay three months
 
 ### Where the public version is shipped from on GitHub
@@ -2348,9 +2348,9 @@ Package · `documentsLibrary`
 
 - Owner: ghalaax
 - Name: documents
-- Version: 0.9.0
+- Version: 0.9.1
 - How it joins the graph: library
-- Its path: ../../libs/documents/releases/0.9.0
+- Its path: ../../libs/documents/releases/0.9.1
 - Serves: Practise yoga on one's own, guided
 
 ### What the libraries offer, taken: CommandsOnAMachine

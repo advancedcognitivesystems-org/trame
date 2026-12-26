@@ -36,14 +36,14 @@ The writers of the files that run a shipment elsewhere (GitHub Actions), at the 
 What writes for people what a command computes (E3): the terminal's text, its lines and their indentation, then the documents a command renders; at the version the library uses, by its path in Trame's repository.
 
 - Name: `documents`
-- Version: `0.9.0`
+- Version: `0.9.1`
 - Installed: Not installed in the project: its lockfile lists no documents
 - Vulnerabilities: none known (2026-12-01)
 - Latest version: this one (2026-12-01)
 - What it may do: not said: an implementation that imports it cannot promise anything
 - How it joins the graph: `library`
 - Where it comes from: `path`
-- Its path: `../documents/releases/0.9.0`
+- Its path: `../documents/releases/0.9.1`
 
 - Owner: trame
 - Serves: [Commands every project runs, written once](product.md#WrittenOnce)
@@ -78,13 +78,13 @@ The families of obligations the project's versions are judged by, its rules and 
 The language the library is written in, at the generation the repository runs, by its path: the one whose engine gives the API std's ports of the engine read (g124).
 
 - Name: `trame`
-- Version: `179`
+- Version: `181`
 - Installed: Not installed in the project: its lockfile lists no trame
 - Vulnerabilities: none known (2026-12-01)
 - Latest version: this one (2026-12-01)
 - What it may do: not said: an implementation that imports it cannot promise anything
 - How it joins the graph: `language`
-- Its path: `../../generations/g179`
+- Its path: `../../generations/g181`
 
 - Owner: trame
 - Serves: [Commands every project runs, written once](product.md#WrittenOnce)
@@ -119,13 +119,13 @@ Who works on Trame's repository, declared once as actors (C4): every owner of th
 The library the commands are written with: the ports of the engine (the project at hand), of the files and of the program's command line, its structures and standards.
 
 - Name: `std`
-- Version: `0.58.0`
+- Version: `0.59.0`
 - Installed: Not installed in the project: its lockfile lists no std
 - Vulnerabilities: none known (2026-12-01)
 - Latest version: this one (2026-12-01)
 - What it may do: not said: an implementation that imports it cannot promise anything
 - How it joins the graph: `library`
-- Its path: `../../std/releases/0.58.0`
+- Its path: `../../std/releases/0.59.0`
 
 - Owner: trame
 - Serves: [Commands every project runs, written once](product.md#WrittenOnce)

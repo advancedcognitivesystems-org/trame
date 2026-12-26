@@ -9,14 +9,14 @@ import { VersionsThatHold } from "./product"
  * Trame
  * The language the library is written in, at the generation the repository runs, by its path.
  */
-export const Language = pkg({ owner: "trame", packageName: "trame", version: "179", joins: "language", at: "../../generations/g179", serves: [VersionsThatHold] })
+export const Language = pkg({ owner: "trame", packageName: "trame", version: "181", joins: "language", at: "../../generations/g181", serves: [VersionsThatHold] })
 
 /**
  * std
  * The library the signatures are written with: the operations their bodies share, the patterns their choices follow,
  * the standards they cite.
  */
-export const StandardLibrary = pkg({ owner: "trame", packageName: "std", version: "0.58.0", joins: "library", at: "../../std/releases/0.58.0", serves: [VersionsThatHold] })
+export const StandardLibrary = pkg({ owner: "trame", packageName: "std", version: "0.59.0", joins: "library", at: "../../std/releases/0.59.0", serves: [VersionsThatHold] })
 
 /**
  * The judgment
@@ -53,4 +53,4 @@ export const commandsLibrary = pkg({ owner: "trame", packageName: "commands", ve
  * documents
  * The documents' renderers and page, which the library takes.
  */
-export const documentsLibrary = pkg({ owner: "trame", packageName: "documents", version: "0.9.0", joins: "library", at: "../documents/releases/0.9.0", serves: [VersionsThatHold] })
+export const documentsLibrary = pkg({ owner: "trame", packageName: "documents", version: "0.9.1", joins: "library", at: "../documents/releases/0.9.1", serves: [VersionsThatHold] })

@@ -221,7 +221,7 @@ export interface Clock {
   /** Today's date, or the one TRAME_TODAY sets. */
   today(): string
 }
-export type Bundler = Pick<typeof import("esbuild"), "build">
+export type Bundling = Pick<typeof import("esbuild"), "build">
 /** A vulnerability the registry knows in a package installed: how many advisories, the worst severity, the first one's title. */
 export interface AuditFinding {
   name: string
@@ -455,10 +455,10 @@ export const Terminal = port<Terminal>({
 export const Clock = port<Clock>({ owner: "trame", declaredEffects: effects("time", "read") })
 
 /**
- * Bundler
+ * Bundling
  * Gathers the page's program and what it imports into a single module for the browser.
  */
-export const Bundler = port<Bundler>({ owner: "trame", declaredEffects: effects("read") })
+export const Bundling = port<Bundling>({ owner: "trame", declaredEffects: effects("read") })
 
 /**
  * Reports on packages

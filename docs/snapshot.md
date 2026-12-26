@@ -21,9 +21,9 @@ Port · `AmendmentPlace`
 - Owner: trame
 - Declared effects: { record: read, write }
 
-### Bundler
+### Bundling
 
-Port · `Bundler`
+Port · `Bundling`
 
 - Owner: trame
 - Declared effects: read
@@ -347,7 +347,7 @@ Function · `TwoWays` · **held**
 
 ### Trame's page, assembled
 
-Architecture decision · `OurPageAssembled` · **unknown**
+Architecture decision · `OurPageAssembled` · **held**
 
 - Decided by: trame
 - Context: The page's program is libs/documents' component, which names no environment: a project assembles it where it chooses the browser's realizations.
@@ -358,7 +358,7 @@ Architecture decision · `OurPageAssembled` · **unknown**
 
 ### The browser runs the page
 
-Technical choice · `TheBrowserRunsThePage` · **unknown**
+Technical choice · `TheBrowserRunsThePage` · **held**
 
 - Decided by: trame
 - Context: The page's script took what it needed from the browser itself, here and there: the graph could not say what the page asks of the browser, nor try it elsewhere.
@@ -1004,9 +1004,9 @@ Function · `ProjectCommands` · **held**
 Function · `ProjectPage` · **held**
 
 - Owner: trame
-- Parameters: { program: page.PageProgram, assembler: commands.Assembler, assembly: engine.Assembly, bundler: architecture.Bundler, led: delivery.NamesLed, pageBundle: page.PageBundle, paths: architecture.Paths, messages: messages.CommandMessages, specifiers: std/system.NodeModuleSpecifiers, references: std/engine.ReferenceSyntax }
+- Parameters: { program: page.PageProgram, assembler: commands.Assembler, assembly: engine.Assembly, bundler: architecture.Bundling, led: delivery.NamesLed, pageBundle: page.PageBundle, paths: architecture.Paths, messages: messages.CommandMessages, specifiers: std/system.NodeModuleSpecifiers, references: std/engine.ReferenceSyntax }
 - Serves: A specification that runs
-- Depends on: The page's program, Assembler, Assembly, Bundler, The names a bundle is led by, Bundle of the page, Paths, Messages of the commands
+- Depends on: The page's program, Assembler, Assembly, Bundling, The names a bundle is led by, Bundle of the page, Paths, Messages of the commands
 
 ### A module of references
 
@@ -1095,10 +1095,10 @@ Entry point · `Deliver` · **held**
 
 - Owner: trame
 - Trigger: { type: command, name: deliver }
-- Parameters: { exitStatus: std/system.ExitStatus, preparation: commands.Preparation, assembly: engine.Assembly, assembler: commands.Assembler, bundler: architecture.Bundler, led: delivery.NamesLed, bundle: page.PageBundle, document: documents/page.PageDocument, html: std/html.Html, script: documents/html.ScriptElement, style: delivery.DeliveredStyle, reading: architecture.FileReading, writing: architecture.FileWriting, paths: architecture.Paths, encodings: std/system.NodeEncodings, terminal: architecture.Terminal, sequences: std/algebra.Sequences, texts: std/algebra.Texts, values: std/algebra.ValueTypes, messages: messages.CommandMessages }
+- Parameters: { exitStatus: std/system.ExitStatus, preparation: commands.Preparation, assembly: engine.Assembly, assembler: commands.Assembler, bundler: architecture.Bundling, led: delivery.NamesLed, bundle: page.PageBundle, document: documents/page.PageDocument, html: std/html.Html, script: documents/html.ScriptElement, style: delivery.DeliveredStyle, reading: architecture.FileReading, writing: architecture.FileWriting, paths: architecture.Paths, encodings: std/system.NodeEncodings, terminal: architecture.Terminal, sequences: std/algebra.Sequences, texts: std/algebra.Texts, values: std/algebra.ValueTypes, messages: messages.CommandMessages }
 - Serves: A specification that runs
 - Part of: Trame on the command line
-- Depends on: Preparation, Assembly, Assembler, Bundler, The names a bundle is led by, Bundle of the page, Style of a delivered page, File reading, File writing, Paths, Terminal, Messages of the commands
+- Depends on: Preparation, Assembly, Assembler, Bundling, The names a bundle is led by, Bundle of the page, Style of a delivered page, File reading, File writing, Paths, Terminal, Messages of the commands
 
 ### Ask the machine
 
@@ -1227,10 +1227,10 @@ Entry point · `Ship` · **held**
 
 - Owner: trame
 - Trigger: { type: command, name: ship }
-- Parameters: { exitStatus: std/system.ExitStatus, line: conventions.TrameCommands, preparation: commands.Preparation, deliver: commands.Deliver, assembly: engine.Assembly, assembler: commands.Assembler, sdlc: shipping.SdlcEvidence, sealing: commands.EvidenceSealing, runPlan: shipping.ShipmentRunPlan, actors: commands.ActorNamed, holds: (rule), bundler: architecture.Bundler, led: delivery.NamesLed, programBundle: shipping.ProgramBundle, currentProcess: architecture.Process, projectCommands: commands.ProjectCommands, events: std/system.NodeEvents, reading: architecture.FileReading, writing: architecture.FileWriting, paths: architecture.Paths, encodings: std/system.NodeEncodings, terminal: architecture.Terminal, sequences: std/algebra.Sequences, counts: std/algebra.Counts, values: std/algebra.ValueTypes, engines: engine.EngineFingerprint, messages: messages.CommandMessages, page: commands.ProjectPage, reader: syntax.SyntaxReader, gnu: std/text.GnuPositions, person: shipping.ProgramPerson, acts: commands.ProjectActs, place: architecture.AmendmentPlace }
+- Parameters: { exitStatus: std/system.ExitStatus, line: conventions.TrameCommands, preparation: commands.Preparation, deliver: commands.Deliver, assembly: engine.Assembly, assembler: commands.Assembler, sdlc: shipping.SdlcEvidence, sealing: commands.EvidenceSealing, runPlan: shipping.ShipmentRunPlan, actors: commands.ActorNamed, holds: (rule), bundler: architecture.Bundling, led: delivery.NamesLed, programBundle: shipping.ProgramBundle, currentProcess: architecture.Process, projectCommands: commands.ProjectCommands, events: std/system.NodeEvents, reading: architecture.FileReading, writing: architecture.FileWriting, paths: architecture.Paths, encodings: std/system.NodeEncodings, terminal: architecture.Terminal, sequences: std/algebra.Sequences, counts: std/algebra.Counts, values: std/algebra.ValueTypes, engines: engine.EngineFingerprint, messages: messages.CommandMessages, page: commands.ProjectPage, reader: syntax.SyntaxReader, gnu: std/text.GnuPositions, person: shipping.ProgramPerson, acts: commands.ProjectActs, place: architecture.AmendmentPlace }
 - Serves: Ship only what holds
 - Part of: Trame on the command line
-- Depends on: Trame's commands, Preparation, Deliver, Assembly, Assembler, Evidence of the SDLC, How the evidence a command writes is sealed, The plan of a run elsewhere, The actor a name speaks for, Ship only what holds, Bundler, The names a bundle is led by, The fingerprint of a program, Process, The project's commands, File reading, File writing, Paths, Terminal, The fingerprint of an engine, Messages of the commands, The project's page, Syntax reader, Who a program is given, What a person may do to a project, through the API, Where an amendment goes
+- Depends on: Trame's commands, Preparation, Deliver, Assembly, Assembler, Evidence of the SDLC, How the evidence a command writes is sealed, The plan of a run elsewhere, The actor a name speaks for, Ship only what holds, Bundling, The names a bundle is led by, The fingerprint of a program, Process, The project's commands, File reading, File writing, Paths, Terminal, The fingerprint of an engine, Messages of the commands, The project's page, Syntax reader, Who a program is given, What a person may do to a project, through the API, Where an amendment goes
 
 ### Test the laws
 
@@ -1674,7 +1674,7 @@ Function · `DateBundle` · **held**
 Function · `EngineFingerprint` · **held**
 
 - Owner: trame
-- Parameters: { layout: conventions.Layout, advancement: generations.Advancement, language: std/languages.TypeScript, project: engine.Project, reading: architecture.FileReading, paths: architecture.Paths, hashing: architecture.Hashing, sha256: std/algorithms.Sha256, encodings: std/system.NodeEncodings, fingerprint: engine.Fingerprint, json: std/text.JsonFormatting, sequences: std/algebra.Sequences, texts: std/algebra.Texts, values: std/algebra.ValueTypes }
+- Parameters: { layout: conventions.Layout, advancement: generations.Advancement, language: std/languages.TypeScript, project: engine.Project, reading: architecture.FileReading, paths: architecture.Paths, hashing: architecture.Hashing, sha256: std/algorithms.Sha256, encodings: std/system.NodeEncodings, fingerprint: engine.Fingerprint, json: std/text.JsonFormatting, sequences: std/algebra.Sequences, texts: std/algebra.Texts, values: std/algebra.ValueTypes, references: std/engine.ReferenceSyntax }
 - Serves: A specification that runs
 - Depends on: Project layout, What an advance assembles, Project, File reading, Paths, Hashing, Length of a fingerprint
 
@@ -1873,7 +1873,8 @@ Requirement · `AcceptCandidate` · **held**
 Decision · `Advancement`
 
 - Decided by: trame
-- Value: { component: TrameCli, environment: Local, terminal: terminal.txt, saves: { reference: reference, candidate: candidate, second: second }, shown: 12 }
+- Value: { component: architecture.TrameCli, environment: architecture.Local, terminal: terminal.txt, saves: { reference: reference, candidate: candidate, second: second }, shown: 12 }
+- Depends on: Trame on the command line, Local
 
 ### The engine a project runs
 
@@ -2320,10 +2321,10 @@ Package · `DocumentRenderers`
 
 - Owner: trame
 - Name: documents
-- Version: 0.9.0
+- Version: 0.9.1
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: libs/documents/releases/0.9.0
+- Its path: libs/documents/releases/0.9.1
 - Serves: A single source of truth
 
 ### esbuild
@@ -2458,10 +2459,10 @@ Package · `StandardLibrary`
 
 - Owner: trame
 - Name: std
-- Version: 0.58.0
+- Version: 0.59.0
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: std/releases/0.58.0
+- Its path: std/releases/0.59.0
 - Serves: A single source of truth
 
 ### tsx
@@ -2718,14 +2719,14 @@ Implementation · `CheckedByTypeScriptSix`
 
 ### System files, for reading
 
-Implementation · `DiskReading` · **unknown**
+Implementation · `DiskReading` · **held**
 
 - Owner: trame
 - Implements: File reading
 
 ### Trees on disk
 
-Implementation · `DiskTrees` · **unknown**
+Implementation · `DiskTrees` · **held**
 
 - Owner: trame
 - Parameters: { diff: std/text.UnifiedDiff, node: std/system.NodeCli, events: std/system.NodeEvents }
@@ -2733,7 +2734,7 @@ Implementation · `DiskTrees` · **unknown**
 
 ### System files, for writing
 
-Implementation · `DiskWriting` · **unknown**
+Implementation · `DiskWriting` · **held**
 
 - Owner: trame
 - Implements: File writing
@@ -2743,7 +2744,7 @@ Implementation · `DiskWriting` · **unknown**
 Implementation · `Esbuild` · **unknown**
 
 - Owner: trame
-- Implements: Bundler
+- Implements: Bundling
 - Uses: esbuild
 
 ### Amendments in place
@@ -2805,7 +2806,7 @@ Implementation · `NodePaths` · **held**
 
 ### Node process
 
-Implementation · `NodeProcess` · **unknown**
+Implementation · `NodeProcess` · **held**
 
 - Owner: trame
 - Parameters: { argv: std/system.NodeArguments, node: std/system.NodeCli, runner: platform.TypeScriptRunner, variables: conventions.TrameEnvironment, exit: std/system.ExitStatus, values: std/algebra.ValueTypes }
@@ -2814,7 +2815,7 @@ Implementation · `NodeProcess` · **unknown**
 
 ### Node programs
 
-Implementation · `NodePrograms` · **unknown**
+Implementation · `NodePrograms` · **held**
 
 - Owner: trame
 - Parameters: { node: std/system.NodeCli, runner: platform.TypeScriptRunner, events: std/system.NodeEvents }
@@ -2823,7 +2824,7 @@ Implementation · `NodePrograms` · **unknown**
 
 ### Node terminal
 
-Implementation · `NodeTerminal` · **unknown**
+Implementation · `NodeTerminal` · **held**
 
 - Owner: trame
 - Parameters: { argv: std/system.NodeArguments, exitStatus: std/system.ExitStatus, events: std/system.NodeEvents, posix: std/system.Posix, messages: messages.PlatformMessages }
@@ -2841,7 +2842,7 @@ Implementation · `NoInstallsInTest` · **held**
 
 ### npm installs
 
-Implementation · `NpmInstall` · **unknown**
+Implementation · `NpmInstall` · **held**
 
 - Owner: trame
 - Parameters: { npm: std/system.NpmCli, clean: packages.NpmCleanInstall, node: std/system.NodeCli, events: std/system.NodeEvents, exitStatus: std/system.ExitStatus }
@@ -2850,7 +2851,7 @@ Implementation · `NpmInstall` · **unknown**
 
 ### npm's reports
 
-Implementation · `NpmReports` · **unknown**
+Implementation · `NpmReports` · **held**
 
 - Owner: trame
 - Parameters: { npm: std/system.NpmCli, values: std/algebra.ValueTypes, counts: std/algebra.Counts, punctuation: documents/language.Punctuation }
@@ -2896,7 +2897,7 @@ Implementation · `RunsInTheProcess` · **held**
 
 ### Runs kept on disk
 
-Implementation · `RunsOnDisk` · **unknown**
+Implementation · `RunsOnDisk` · **held**
 
 - Owner: trame
 - Parameters: { layout: conventions.Layout, files: platform.EngineFiles, partition: engine.EngineFingerprint, scope: engine.KeptRunsScope, encodings: std/system.NodeEncodings }
@@ -2905,7 +2906,7 @@ Implementation · `RunsOnDisk` · **unknown**
 
 ### System clock
 
-Implementation · `SystemClock` · **unknown**
+Implementation · `SystemClock` · **held**
 
 - Owner: trame
 - Parameters: { iso: std/measures.Iso8601, environment: conventions.TrameEnvironment, sequences: std/algebra.Sequences }
@@ -3037,7 +3038,7 @@ Technical choice · `MeasuredByV8` · **held**
 
 ### On a machine, Node.js reads, writes and runs
 
-Technical choice · `NodeMachine` · **unknown**
+Technical choice · `NodeMachine` · **held**
 
 - Decided by: trame
 - Context: What changes the world (files written, processes, the terminal, the clock) is real only on a machine; the scenarios keep it in memory.
@@ -3124,7 +3125,7 @@ Technical choice · `RunsKeptInTheProcess` · **held**
 
 ### On a machine, runs are kept on disk
 
-Technical choice · `RunsKeptOnDisk` · **unknown**
+Technical choice · `RunsKeptOnDisk` · **held**
 
 - Decided by: trame
 - Context: The commands of a shipment and of an advance run as separate processes, each compiling the same graph: what one played, the next can find only on disk.
@@ -3380,6 +3381,17 @@ Architecture decision · `MachineQuestionsAsAddOns` · **unknown**
 - Serves: A specification that runs
 - Applied by: What the engine asks the machine, What the machine must also have
 
+### A node named in a value is linked
+
+Architecture decision · `NamedNodesLinked` · **held**
+
+- Decided by: trame
+- Context: Values named nodes by texts nothing checked: the onboarding's steps the shipments they ship, the advance the components it assembles, the repository's projects the shipment that writes their workflows. A node renamed left such a text naming nothing, unseen until a command found nothing; and a text that names another project's node looked the same.
+- Consequences: link(node), from the kernel, writes the node in a value, typed Ref<K>: the compiler reads it once as the node's reference and keeps that the value names it (linkedBy, with the claims that amend the node); foreign(name) says a name is another project's node (foreignIn). The decision kind's law named-by-text says each text of a value that is the name or the reference of a node of its project, neither linked nor foreign; a link to a node no module exports is an error (link-to-unnamed). Decided by ghalaax on 26 December: a warning first (g180), each case fixed in every project of the repository, then an error.
+- Rejected: A rule each project writes, decided by ghalaax on 26 December: a law of the language, so that no project lets a node be named by a text; Every text that looks like a node's name refused, with no mark, decided by ghalaax on 26 December: a text that names another project's node is right, and says so (foreign); A reference typed only, never resolved, a type alone says nothing once the value is a text: the graph would not hold that the value names the node
+- Serves: A single source of truth
+- Applied by: Compiler
+
 ### Code holds no hidden decision
 
 Architecture decision · `NoHiddenDecision` · **held**
@@ -3513,7 +3525,7 @@ Architecture decision · `RulesCasesMeasured` · **held**
 
 ### A run is kept while what it reads is as it was
 
-Architecture decision · `RunsKept` · **unknown**
+Architecture decision · `RunsKept` · **held**
 
 - Decided by: trame
 - Context: A build of Trame played its scenarios 2,030 times, a hundred of its hundred and forty seconds; a shipment compiled the same graph a dozen times with the same code (g74).
@@ -3546,7 +3558,7 @@ Architecture decision · `SdlcWithStdTooling` · **unknown**
 
 ### A version ships through the graph
 
-Architecture decision · `ShippedThroughTheGraph` · **unknown**
+Architecture decision · `ShippedThroughTheGraph` · **held**
 
 - Decided by: trame
 - Context: Two products ship differently (a page placed where it is served, an engine frozen into a generation) and their pipelines lived in scripts and in their authors' heads: nothing said what had been checked, by whom, on which version, nor why a version could go.
@@ -4984,6 +4996,34 @@ Release · `G18`
 - Releases: Trame on the command line
 - Assembled by: Generation 17
 
+### Generation 180
+
+Release · `G180`
+
+- Released by: trame
+- Version: g180
+- Released on: 2026-12-26
+- What changes: A node named in a value: link(node) writes it, typed Ref<K>, read as its reference, the graph holding that the value names it; foreign(name) names another project's node; a decision whose text names a node of its project, neither linked nor foreign, is warned (named-by-text)
+- Fingerprint: 05a164a98eb383cb
+- Language: shared
+- Language archived: 8e52cd40c7c9a60c
+- Releases: Trame on the command line
+- Assembled by: Generation 179
+
+### Generation 181
+
+Release · `G181`
+
+- Released by: trame
+- Version: g181
+- Released on: 2026-12-26
+- What changes: A node named in a value is an error unless linked or said to be another project's (named-by-text); the advance reads its component and environment by their references; the port Bundler is Bundling
+- Fingerprint: 7ce8e8cb629ab2fd
+- Language: shared
+- Language archived: 050b02bb55031297
+- Releases: Trame on the command line
+- Assembled by: Generation 180
+
 ### Generation 19
 
 Release · `G19`
@@ -6387,6 +6427,13 @@ Decision · `KeptApart`
 - Decided by: trame
 - Value: { project: ../staged, before: 2026-11-01, after: 2026-12-15 }
 
+### What examples/staged names in a value
+
+Decision · `NamedSamples`
+
+- Decided by: trame
+- Value: { decision: sdlc.ShipmentsNamed, value: { follows: sdlc.Preview, runners: sdlc.RunnersWritten, elsewhere: NextVersion }, linked: sdlc.Preview, sdlc.RunnersWritten, elsewhere: NextVersion }
+
 ### A name read apart
 
 Decision · `NameReadApart`
@@ -6399,7 +6446,7 @@ Decision · `NameReadApart`
 Decision · `ReckoningData`
 
 - Decided by: trame
-- Value: { relation: { a: b, b: c, c: a, d: a }, cycleStarts: a, seeds: kind laws, view laws, draws: 20, bounds: { lo: 1, hi: 6 }, reference: { ref: engine.Compiler, module: engine, identifier: Compiler }, library: { module: std/algebra, name: std, own: algebra }, fingerprinted: { value: { a: 1, b: 2 }, reordered: { b: 2, a: 1 }, changed: { a: 1, b: 3 } }, without: { value: { name: Mountain, marks: { title: Feet, label: 1, 2 }, { title: Crown, label: 3, 4 }, shape: { at: 0, 0, rests: feet } }, paths: marks.label, shape.at, left: { name: Mountain, marks: { title: Feet }, { title: Crown }, shape: { rests: feet } } }, place: { file: src/engine.ts, tsLine: 9, line: 10, written: src/engine.ts:10 } }
+- Value: { relation: { a: b, b: c, c: a, d: a }, cycleStarts: a, seeds: kind laws, view laws, draws: 20, bounds: { lo: 1, hi: 6 }, reference: { ref: sample.Thing, module: sample, identifier: Thing }, library: { module: std/algebra, name: std, own: algebra }, fingerprinted: { value: { a: 1, b: 2 }, reordered: { b: 2, a: 1 }, changed: { a: 1, b: 3 } }, without: { value: { name: Mountain, marks: { title: Feet, label: 1, 2 }, { title: Crown, label: 3, 4 }, shape: { at: 0, 0, rests: feet } }, paths: marks.label, shape.at, left: { name: Mountain, marks: { title: Feet }, { title: Crown }, shape: { rests: feet } } }, place: { file: src/engine.ts, tsLine: 9, line: 10, written: src/engine.ts:10 } }
 
 ### A file with a type error
 
@@ -6573,6 +6620,16 @@ Scenario · `KindLaws` · **held**
 - In: Test
 - Depends on: Laws, Compiler, Process, Clock, Messages of the scenarios
 
+### A node named in a value
+
+Scenario · `NodesNamedInValues` · **held**
+
+- Owner: trame
+- Parameters: { compiler: engine.Compiler, currentProcess: architecture.Process, paths: architecture.Paths, days: scenarios.KeptApart, given: scenarios.NamedSamples, messages: messages.ScenarioMessages }
+- Verifies: Compiler
+- In: Test
+- Depends on: Compiler, Process, Paths, Seals and days of the compilations kept apart, What examples/staged names in a value, Messages of the scenarios
+
 ### Another project read apart
 
 Scenario · `ReadApart` · **held**
@@ -6631,8 +6688,9 @@ Decision · `GraphPageScenarioData`
 Decision · `HowAGenerationAdvances`
 
 - Decided by: trame
-- Value: { assembled: TrameCli, TrameSdlc, environment: Local, shipment: NextGeneration }
+- Value: { assembled: architecture.TrameCli, sdlc.TrameSdlc, environment: architecture.Local, shipment: sdlc.NextGeneration }
 - Rejected: Each step typed by hand, three commands and the candidate called by its path, in an order nothing checked (until g118); Shipped by the generation in place, what it built would be judged by the engine that is leaving: evidence of another engine than the one pinned once it is deployed
+- Depends on: Trame on the command line, Trame's SDLC, Local, The next generation
 
 ### How the repository merges into main
 
@@ -6663,8 +6721,9 @@ Decision · `OurMachines`
 Decision · `OurOnboardingSteps`
 
 - Decided by: trame
-- Value: { role: maintainers, line: doctor }, { role: administrators, line: ship, RepositorySet, by: true }, { role: administrators, line: ship, PeopleSet, by: true }, { role: administrators, line: npm-trust-all }, { role: administrators, line: npm-publish-all, --first }
+- Value: { role: maintainers, line: doctor }, { role: administrators, line: ship, sdlc.RepositorySet, by: true }, { role: administrators, line: ship, sdlc.PeopleSet, by: true }, { role: administrators, line: npm-trust-all }, { role: administrators, line: npm-publish-all, --first }
 - Rejected: Every step for whoever runs it, a step one person takes for another would act in that person's name; A command for each person, decided by ghalaax on 26 December: one command, which each person runs, taking their roles' steps; The steps typed by hand, from the guide, each newcomer would miss one, and nothing would say which, nor whose it is
+- Depends on: The repository as decided, Who holds which role, as the graph gives it
 
 ### The people left by hand, in the scenario
 
@@ -6686,7 +6745,7 @@ Decision · `PullRequestsOnGitHub`
 Decision · `RepositoryProjects`
 
 - Decided by: trame
-- Value: { name: trame, dir: ., runners: RunnersWritten, reads: reservations, staged }, { name: std, dir: std, runners: RunnersWritten }, { name: ci, dir: ci, runners: RunnersWritten }, { name: team, dir: libs/team, runners: RunnersWritten }, { name: data, dir: libs/data, runners: RunnersWritten }, { name: machine, dir: libs/machine, runners: RunnersWritten }, { name: judgment, dir: libs/judgment, runners: RunnersWritten }, { name: commands, dir: libs/commands, runners: RunnersWritten }, { name: documents, dir: libs/documents, runners: RunnersWritten }, { name: npm, dir: libs/npm, runners: RunnersWritten }, { name: github, dir: libs/github, runners: RunnersWritten }, { name: access, dir: libs/access, runners: RunnersWritten }, { name: signatures, dir: libs/signatures, runners: RunnersWritten }, { name: geometry, dir: libs/geometry }, { name: reservations, dir: examples/reservations, runners: RunnersWritten, scenarios: true }, { name: staged, dir: examples/staged }, { name: poselia, dir: apps/poselia, runners: RunnersWritten }
+- Value: { name: trame, dir: ., runners: sdlc.RunnersWritten, reads: reservations, staged }, { name: std, dir: std, runners: RunnersWritten }, { name: ci, dir: ci, runners: RunnersWritten }, { name: team, dir: libs/team, runners: RunnersWritten }, { name: data, dir: libs/data, runners: RunnersWritten }, { name: machine, dir: libs/machine, runners: RunnersWritten }, { name: judgment, dir: libs/judgment, runners: RunnersWritten }, { name: commands, dir: libs/commands, runners: RunnersWritten }, { name: documents, dir: libs/documents, runners: RunnersWritten }, { name: npm, dir: libs/npm, runners: RunnersWritten }, { name: github, dir: libs/github, runners: RunnersWritten }, { name: access, dir: libs/access, runners: RunnersWritten }, { name: signatures, dir: libs/signatures, runners: RunnersWritten }, { name: geometry, dir: libs/geometry }, { name: reservations, dir: examples/reservations, runners: RunnersWritten, scenarios: true }, { name: staged, dir: examples/staged }, { name: poselia, dir: apps/poselia, runners: RunnersWritten }
 - Rejected: Found on the disk, by their trame.json, a generation keeps a copy of the example, which is not a project of the repository; In the order they are carried, the order follows from the libraries each one imports; what one reads besides is said
 
 ### The repository left by hand, in the scenario
@@ -6773,7 +6832,7 @@ Architecture decision · `OurPageLinksItsHistory` · **held**
 
 ### Who may act, as the roles give it
 
-Architecture decision · `PeopleAsTheRolesGive` · **unknown**
+Architecture decision · `PeopleAsTheRolesGive` · **held**
 
 - Decided by: trame
 - Context: Who may act on Trame's repository was set by hand on GitHub, and changes with each contributor who joins; the graph already says who holds each role, and each actor's login there.
@@ -7073,7 +7132,7 @@ Technical choice · `PeopleInMemory` · **held**
 
 ### GitHub's members, on the machine
 
-Technical choice · `PeopleOnTheMachine` · **unknown**
+Technical choice · `PeopleOnTheMachine` · **held**
 
 - Decided by: trame
 - In: Local
@@ -7218,7 +7277,7 @@ Role · `Maintainers`
 
 ### The candidate engine
 
-Artefact · `EngineCandidate` · **unknown**
+Artefact · `EngineCandidate` · **held**
 
 - Owner: trame
 - Path: out/local/trame-cli.ts
@@ -7234,7 +7293,7 @@ Artefact · `GraphPage` · **held**
 
 ### The npm workflow
 
-Artefact · `NpmWorkflow` · **held**
+Artefact · `NpmWorkflow` · **unknown**
 
 - Owner: trame
 - Path: .github/workflows/trame-npm.yml
@@ -7244,7 +7303,7 @@ Artefact · `NpmWorkflow` · **held**
 
 ### The pull requests' workflow
 
-Artefact · `PullRequestWorkflow` · **held**
+Artefact · `PullRequestWorkflow` · **unknown**
 
 - Owner: trame
 - Path: .github/workflows/trame-pull-request.yml
@@ -7261,7 +7320,7 @@ Artefact · `SiteFiles` · **unknown**
 
 ### The site's workflow
 
-Artefact · `SiteWorkflow` · **held**
+Artefact · `SiteWorkflow` · **unknown**
 
 - Owner: trame
 - Path: .github/workflows/trame-site.yml
@@ -7280,7 +7339,7 @@ Artefact · `TheEngine` · **unknown**
 
 ### The candidate plays the laws
 
-Check · `CandidateKeepsTheLaws` · **unknown**
+Check · `CandidateKeepsTheLaws` · **held**
 
 - Owner: trame
 - Checks: The candidate engine
@@ -7289,7 +7348,7 @@ Check · `CandidateKeepsTheLaws` · **unknown**
 
 ### The candidate runs on the machine
 
-Check · `CandidateRunsOnTheMachine` · **unknown**
+Check · `CandidateRunsOnTheMachine` · **held**
 
 - Owner: trame
 - Checks: The candidate engine
@@ -7306,7 +7365,7 @@ Check · `CoverageMeasured` · **held**
 
 ### The graph page opens
 
-Check · `GraphPageOpens` · **unknown**
+Check · `GraphPageOpens` · **held**
 
 - Owner: trame
 - Checks: The graph page
@@ -7331,7 +7390,7 @@ Check · `MachineAsked` · **unknown**
 
 ### Who holds which role, read from GitHub
 
-Check · `PeopleRead` · **unknown**
+Check · `PeopleRead` · **held**
 
 - Owner: trame
 - Run by: Read who holds which role
@@ -7365,12 +7424,12 @@ Shipment · `IntoMain` · **unknown**
 
 ### The next generation
 
-Shipment · `NextGeneration` · **unknown**
+Shipment · `NextGeneration` · **held**
 
 - Owner: trame
 - Target: generation
 - Ships: The candidate engine, The graph page
-- Requires: What the scenarios run is measured
+- Requires: What the scenarios run is measured, Who holds which role, read from GitHub
 - Deployed by: Advance
 - Programs assembled for: Local
 - Follows the policy: How a generation is made
@@ -7386,7 +7445,7 @@ Shipment · `OnNpm` · **unknown**
 
 ### Who holds which role, as the graph gives it
 
-Shipment · `PeopleSet` · **unknown**
+Shipment · `PeopleSet` · **held**
 
 - Owner: trame
 - Target: github
@@ -7408,7 +7467,7 @@ Shipment · `RepositorySet` · **unknown**
 
 ### The files that run it elsewhere
 
-Shipment · `RunnersWritten` · **held**
+Shipment · `RunnersWritten` · **unknown**
 
 - Owner: trame
 - Target: repository
