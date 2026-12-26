@@ -869,6 +869,11 @@
       "statement": "4cb39f3d",
       "rejected": "6a09e667"
     },
+    "sdlc.Administrators": {
+      "people": "b05317bb",
+      "notAuthor": "6a09e667",
+      "delegations": "6a09e667"
+    },
     "sdlc.AdvanceSample": {
       "statement": "cac8cdf3",
       "rejected": "6a09e667"
@@ -973,6 +978,10 @@
     "sdlc.OurMachines": {
       "statement": "7a5fb3bc",
       "rejected": "2657ae9b"
+    },
+    "sdlc.OurOnboardingSteps": {
+      "statement": "9e8a6154",
+      "rejected": "cea8ec14"
     },
     "sdlc.OurPageLinksItsHistory": {
       "statement": "56f4a790",

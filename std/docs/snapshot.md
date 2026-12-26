@@ -180,6 +180,13 @@ Port · `BringingBackSettings`
 - Owner: trame
 - Declared effects: 
 
+### How a project onboards its people
+
+Port · `OnboardingSettings`
+
+- Owner: trame
+- Declared effects: 
+
 ### How a version is carried
 
 Port · `PropagationSettings`
@@ -236,6 +243,18 @@ Entry point · `MergePullRequest` · **held**
 - Part of: The library's commands
 - For: The operators
 - Depends on: How pull requests are opened, The branches, Pull requests, What the library's commands say, Exit status, Counts, POSIX signals and errors, Texts, Types of values
+
+### Onboard
+
+Entry point · `Onboard` · **held**
+
+- Owner: trame
+- Trigger: { type: command, name: onboard, help: Every step of the project's onboarding the person's roles take, idempotent; then what is left to others, options: { name: by, meaning: Who onboards: the person whose roles say which steps are theirs, takes: a handle } }
+- Parameters: { settings: commands.OnboardingSettings, propagation: commands.PropagationSettings, programs: tooling.ProgramRuns, say: commands.CommandWords, exit: system.ExitStatus, posix: system.Posix, texts: algebra.Texts, values: algebra.ValueTypes }
+- Serves: Commands chosen, not written again
+- Part of: The library's commands
+- For: The operators
+- Depends on: How a project onboards its people, How a version is carried, Programs run, What the library's commands say, Exit status, POSIX signals and errors, Texts, Types of values
 
 ### Open a pull request
 
@@ -1960,6 +1979,18 @@ Release · `R0_57_0`
 - Language: shared
 - Serves: Who calls, named once, Commands chosen, not written again, A published value is cited, not copied, Known designs, named, Ports of the platform, realized once, Shared operations instead of literals, Rules applied, not written again, Versions that hold
 
+### Version 0.58.0
+
+Release · `R0_58_0`
+
+- Released by: trame
+- Version: 0.58.0
+- Released on: 2026-12-26
+- What changes: trame onboard --by <handle>: each step of the project's onboarding a role of the person takes, in the order the project decides (OnboardingSettings), idempotent, at the repository's root; then each step left to others, with the line they type
+- Fingerprint: fe1a9568417e60db
+- Language: shared
+- Serves: Who calls, named once, Commands chosen, not written again, A published value is cited, not copied, Known designs, named, Ports of the platform, realized once, Shared operations instead of literals, Rules applied, not written again, Versions that hold
+
 ### Version 0.6.0
 
 Release · `R0_6_0`
@@ -2581,6 +2612,13 @@ Decision · `MergingSamples`
 - Decided by: trame
 - Value: { decided: , apps/app/trame.lock, offered: { always: keep it, whenDecided: keep it when a lock changed }, answers: { byAPerson: { byAPerson: true, true, keeping: keep it }, onceItHolds: { byAPerson: false, false, keeping:  }, unlessDecided: { byAPerson: false, true, keeping: keep it when a lock changed } } }
 
+### What the onboarding's scenario decides
+
+Decision · `OnboardingScenarioData`
+
+- Decided by: trame
+- Value: { steps: { role: Maintainers, people: ada, bea, line: doctor }, { role: Administrators, people: ada, line: ship, PeopleSet, by: true }, { role: Administrators, people: ada, line: npm-trust-all }, { role: Owners, people: bea, line: approve }, me: ada, other: bea }
+
 ### A command's line, in the scenarios
 
 Decision · `ScenarioCommand`
@@ -2644,6 +2682,16 @@ Function · `ScenarioBringingBack` · **held**
 - Serves: Ports of the platform, realized once
 - Implements: How runs are brought back
 - Depends on: What the library's scenarios are given
+
+### The onboarding of the scenarios
+
+Function · `ScenarioOnboarding` · **held**
+
+- Owner: trame
+- Parameters: { data: scenarios.OnboardingScenarioData }
+- Serves: Ports of the platform, realized once
+- Implements: How a project onboards its people
+- Depends on: What the onboarding's scenario decides
 
 ### Where the scenarios' project is on GitHub
 
@@ -2770,7 +2818,7 @@ Technical choice · `ScenarioSettings` · **held**
 
 - Decided by: trame
 - Context: A command of the library reads its settings through its ports: a scenario answers them with its own.
-- Chooses: How the scenarios' pull requests are opened, How the scenarios' versions are carried, Where the scenarios' runs are brought back from, How the scenarios' site is made, Where the scenarios' project is on GitHub
+- Chooses: How the scenarios' pull requests are opened, How the scenarios' versions are carried, Where the scenarios' runs are brought back from, How the scenarios' site is made, Where the scenarios' project is on GitHub, The onboarding of the scenarios
 - In: Test
 - Follows: Strategy
 - Serves: Ports of the platform, realized once
@@ -2950,6 +2998,16 @@ Scenario · `NoFormatChosen` · **held**
 - Verifies: Commands, their lines read and their answers written, A command's line, read
 - In: Without formats
 - Depends on: Commands, their lines read and their answers written, A command's line, in the scenarios, Exit status, What std's exposures say of a line, What the library's scenarios check
+
+### Onboarded by role
+
+Scenario · `OnboardedByRole` · **held**
+
+- Owner: trame
+- Parameters: { onboard: commands.Onboard, runs: tooling.ProgramRunsKept, data: scenarios.OnboardingScenarioData, propagation: scenarios.ScenarioData, say: commands.CommandWords, checks: scenarios.ScenarioChecks, exit: system.ExitStatus, posix: system.Posix, counts: algebra.Counts }
+- Verifies: Onboard, The onboarding of the scenarios, Programs run in memory
+- In: Test
+- Depends on: Onboard, The programs a scenario keeps: the file it says a program writes is written when that program runs., What the onboarding's scenario decides, What the library's scenarios are given, What the library's commands say, What the library's scenarios check, Exit status, POSIX signals and errors, Counts
 
 ### A version carried across the projects
 

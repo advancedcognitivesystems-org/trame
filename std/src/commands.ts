@@ -147,6 +147,11 @@ export const CommandWords = catalog({
     building: (name: string, day?: string) => (day ? `${name}: built at ${day}` : `${name}: built`),
     propagationStopped: (name: string, step: string) => `Propagation stopped in ${name}, when ${step}`,
     propagated: (names: readonly string[]) => `Propagated: ${names.join(", ")}`,
+    onboardUsage: () => "Say who onboards, by their handle: trame onboard --by <handle>",
+    onboarding: (role: string, line: string) => `${role}: ${line}`,
+    onboardingStopped: (step: string) => `Onboarding stopped at ${step}: the steps after it wait for it`,
+    onboarded: (handle: string) => `Every step ${handle}'s roles take is done`,
+    leftTo: (handle: string, role: string, line: string) => `  left to ${handle} (${role}): ${line}`,
     siteUsage: (by: string) => `Say who makes the site: trame make-site ${by} <name>`,
     exportingGraph: (dir: string, page: string) => `${dir}: its graph's page, into ${page}`,
     deliveringApp: (dir: string) => `${dir}: the app delivered again from its code`,
@@ -258,6 +263,50 @@ export interface SiteWay {
  * The settings of the command make-site: a project answers it with its own decisions.
  */
 export const SiteSettings = port<SiteWay>({ owner: "trame", declaredEffects: [] })
+
+/** A step of a project's onboarding (std 0.58.0): the role that takes it, its people, and the line it runs. */
+export interface OnboardingStep {
+  /** The role whose people take it, as people read it. */
+  readonly role: string
+  /** Its people, by their handles. */
+  readonly people: readonly string[]
+  /** The line it runs at the repository's root, after the launcher: a shipment's (ship, and its name) or any command's. */
+  readonly line: readonly string[]
+  /** Whether the line is given who runs it, as a shipment needs it (--by). */
+  readonly by?: boolean
+}
+
+/** A project's onboarding: its steps, in the order they are taken (std 0.58.0). */
+export interface Onboarding {
+  readonly steps: readonly OnboardingStep[]
+}
+
+/**
+ * How a project onboards its people
+ * The steps a person takes to work on the project, each the act of a role's people, in the order the project decides
+ * (std 0.58.0): what onboard runs for whoever runs it, and says of the others.
+ */
+export const OnboardingSettings = port<Onboarding>({ owner: "trame", declaredEffects: [] })
+
+/**
+ * Onboard
+ * trame onboard --by <handle>: each step of the project's onboarding a role of the person takes, in the order the
+ * project decides, at the repository's root; each is idempotent (a shipment reads, applies what differs only and reads
+ * back; a command does what is left), so that it runs again as often as wanted. It stops at the first step that fails;
+ * then it says each step left to others, whose and the line they type. What a person does for another is never one of
+ * their steps (std 0.58.0).
+ */
+export const Onboard = entryPoint({
+  owner: "trame",
+  in: LibraryCommands, for: TheOperators,
+  serves: [ChosenCommands],
+  trigger: command("onboard", {
+    help: "Every step of the project's onboarding the person's roles take, idempotent; then what is left to others",
+    options: [{ name: "by", meaning: "Who onboards: the person whose roles say which steps are theirs", takes: "a handle" }],
+  }),
+  deps: { settings: OnboardingSettings, propagation: PropagationSettings, programs: ProgramRuns, say: CommandWords, exit: ExitStatus, posix: Posix, texts: Texts, values: ValueTypes },
+  body: code.file("./code/commands/onboard.ts"),
+})
 
 /**
  * Make the repository's site

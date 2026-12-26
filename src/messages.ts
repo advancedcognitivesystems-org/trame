@@ -778,6 +778,7 @@ export const ScenarioMessages = catalog({
     repositoryReadAsLeft: () => "A repository left by hand is read: it does not hold the settings, and the parts that differ are said",
     repositorySet: () => "Setting the repository applies the settings once, and it holds them, read back",
     repositoryReadAsSet: () => "Read again, the repository set holds the settings, and says so",
+    trameOnboarding: () => "Trame's onboarding takes its steps in the order decided: the machine its maintainers ask first, then its administrators' steps, each given its role's people",
     peopleReadAsLeft: () => "A repository its owner left alone is read: a maintainer holds no role, which is said",
     peopleGiven: () => "Giving the roles gives what is missing once, and the repository holds every role given, read back",
     peopleBeyondSaid: () => "Beside a stranger who holds a role the graph does not give, giving takes nothing away and fails naming them",

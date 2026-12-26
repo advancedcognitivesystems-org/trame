@@ -53,7 +53,7 @@ Consequences: The admission runs the body within the caller's scope; what keeps 
 
 ### A library offers commands, a project chooses them
 
-`CommandsOfALibrary` · `src/commands.ts:293` · status: **held** · published
+`CommandsOfALibrary` · `src/commands.ts:342` · status: **held** · published
 
 The commands any project of a repository needs (open a pull request, carry a version across) are written once, in the library; a project runs one when a technical choice of its own chooses it, with its decisions as settings.
 
@@ -250,7 +250,7 @@ Consequences: A library's command that keeps running is played in memory like an
 
 ### Members kept in memory, in the scenarios
 
-`MembersPlayedInMemory` · `src/scenarios.ts:971` · status: **held** · published
+`MembersPlayedInMemory` · `src/scenarios.ts:1033` · status: **held** · published
 
 The library's scenarios play the members of a platform kept in memory, an add-on of PlatformMembers (std 0.57.0).
 
@@ -270,7 +270,7 @@ Consequences: The library's scenarios choose MembersInMemory as the add-on of Pl
 
 ### How the library's scenarios run
 
-`HowTheScenariosRun` · `src/scenarios.ts:1180` · status: **held** · published
+`HowTheScenariosRun` · `src/scenarios.ts:1242` · status: **held** · published
 
 Every port the library's code touches is played in memory, by the realizations the library offers for that (they keep their port's promise, as a project's scenarios need); a command's settings are the scenario's own; the library judges as the language says (a way the judgment library offers, since 1 December); its languages are read by the engine that builds it, whose grammars no library carries.
 
@@ -291,7 +291,7 @@ Consequences: A project that judges harder chooses EveryWarning or one of its ow
 
 ### Every way of merging is played
 
-`EachWayOfMergingPlayed` · `src/scenarios.ts:1290` · status: **held** · published
+`EachWayOfMergingPlayed` · `src/scenarios.ts:1352` · status: **held** · published
 
 One environment chooses one way: the others are played in environments of the library's own.
 

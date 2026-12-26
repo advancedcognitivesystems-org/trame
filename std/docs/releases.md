@@ -1014,6 +1014,22 @@ The members of a platform (PlatformMembers, an extension point: each add-on answ
 - Released by: trame
 - Serves: [Who calls, named once](product.md#CallersNamed), [Commands chosen, not written again](product.md#ChosenCommands), [A published value is cited, not copied](product.md#CitedNotCopied), [Known designs, named](product.md#KnownDesigns), [Ports of the platform, realized once](product.md#RealizedOnce), [Shared operations instead of literals](product.md#SharedOperations), [Rules applied, not written again](product.md#SharedRules), [Versions that hold](product.md#VersionsThatHold)
 
+<a id="R0_58_0"></a>
+
+### Version 0.58.0
+
+`R0_58_0` · `src/releases.ts:883`
+
+trame onboard --by <handle>: each step of the project's onboarding a role of the person takes, in the order the project decides (OnboardingSettings), idempotent, at the repository's root; then each step left to others, with the line they type
+
+- Version: `0.58.0`
+- Released on: 26 December 2026
+- Fingerprint: `fe1a9568417e60db`
+- Language: the repository's, shared
+
+- Released by: trame
+- Serves: [Who calls, named once](product.md#CallersNamed), [Commands chosen, not written again](product.md#ChosenCommands), [A published value is cited, not copied](product.md#CitedNotCopied), [Known designs, named](product.md#KnownDesigns), [Ports of the platform, realized once](product.md#RealizedOnce), [Shared operations instead of literals](product.md#SharedOperations), [Rules applied, not written again](product.md#SharedRules), [Versions that hold](product.md#VersionsThatHold)
+
 <a id="R0_6_0"></a>
 
 ### Version 0.6.0

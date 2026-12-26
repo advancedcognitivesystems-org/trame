@@ -329,6 +329,10 @@
       "statement": "d9dfa32d",
       "rejected": "6a09e667"
     },
+    "scenarios.OnboardingScenarioData": {
+      "statement": "888460cc",
+      "rejected": "6a09e667"
+    },
     "scenarios.ScenarioCommand": {
       "statement": "7a4be0da",
       "rejected": "6a09e667"

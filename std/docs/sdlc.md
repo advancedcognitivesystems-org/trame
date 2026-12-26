@@ -268,7 +268,7 @@ The library as its people write it: what a version freezes, and what projects im
 - Path: `src`
 - Leaves out the modules: `packages`, `releases`, `sdlc`, `taken`
 
-Built 26 December 2026 by claude, fingerprint `33caa6918b43204a1054ede735e857ce3f800ef3fe30841d1712343f2286b272`.
+Built 26 December 2026 by claude, fingerprint `2346ee69360a95530bb50c8f6950f0778293977ba04b9b1c2f6b5029281f6b74`.
 
 Shipped by [The next version](#NextVersion) 10 November 2026, fingerprint `899a945c8e6cedd8f5b631d42814486280ce02f0b93c4e2b7dac85775c2c8c9d`.
 
@@ -376,6 +376,8 @@ Shipped by [The next version](#NextVersion) 25 December 2026, fingerprint `7710f
 
 Shipped by [The next version](#NextVersion) 26 December 2026, fingerprint `33caa6918b43204a1054ede735e857ce3f800ef3fe30841d1712343f2286b272`.
 
+Shipped by [The next version](#NextVersion) 26 December 2026, fingerprint `2346ee69360a95530bb50c8f6950f0778293977ba04b9b1c2f6b5029281f6b74`.
+
 - Owner: trame
 - A version of the project: true
 - Leaves out the modules: packages, releases, sdlc, taken
@@ -414,6 +416,7 @@ A version of the standard library, for the projects that import it: shipped by t
 | [A run brought back only when GitHub attests it](scenarios.md#RunsBroughtBackWhenAttested) | **held** | [Its functions verified](#FunctionsVerified), for [Bring a run back](commands.md#BringBack) |
 | [A site made from its projects](scenarios.md#SiteMadeFromItsProjects) | **held** | [Its functions verified](#FunctionsVerified), for [Make the repository's site](commands.md#MakeSite) |
 | [A pull request merged once it holds](scenarios.md#MergedOnceItHolds) | **held** | [Its functions verified](#FunctionsVerified), for [Merge a pull request](commands.md#MergePullRequest) |
+| [Onboarded by role](scenarios.md#OnboardedByRole) | **held** | [Its functions verified](#FunctionsVerified), for [Onboard](commands.md#Onboard) |
 | [A pull request opened](scenarios.md#PullRequestOpened) | **held** | [Its functions verified](#FunctionsVerified), for [Open a pull request](commands.md#OpenPullRequest) |
 | [A version carried across the projects](scenarios.md#PropagatedInOrder) | **held** | [Its functions verified](#FunctionsVerified), for [Propagate](commands.md#Propagate) |
 | [A build writes the documents and the graph](../.trame/commands/docs/scenarios.md#BuildWritesTheDocuments) | **held** | [Its functions verified](#FunctionsVerified), for [A project compiled by the engine that plays the scenario](engine.md#ProjectCompiledHere) |
@@ -444,7 +447,7 @@ A version of the standard library, for the projects that import it: shipped by t
 | [The repository's workflows, trusted again](../.trame/npm/docs/scenarios.md#RepositoryTrusted) | **held** | [Its functions verified](#FunctionsVerified), for [Programs run in memory](tooling.md#ProgramRunsInMemory) |
 | [Playwright](tooling.md#PlaywrightPackage) | **held** | [Its packages safe](#PackagesSafe), for [Chromium, driven by Playwright](tooling.md#PlaywrightBrowser) |
 
-Shipped 26 December 2026 by claude; its dossier: `evidence/shipments/NextVersion-2026-12-26-911e6efa.json`.
+Shipped 26 December 2026 by claude; its dossier: `evidence/shipments/NextVersion-2026-12-26-585311f8.json`.
 
 - Owner: trame
 - Ships: [The standard library](#TheLibrary)

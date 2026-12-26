@@ -554,6 +554,50 @@
       }
     },
     {
+      "id": "commands.Onboard",
+      "kind": "entry",
+      "title": "Onboard",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "trigger": {
+          "type": "command",
+          "name": "onboard",
+          "help": "Every step of the project's onboarding the person's roles take, idempotent; then what is left to others",
+          "options": [
+            {
+              "name": "by",
+              "meaning": "Who onboards: the person whose roles say which steps are theirs",
+              "takes": "a handle"
+            }
+          ]
+        },
+        "deps": {
+          "settings": "commands.OnboardingSettings",
+          "propagation": "commands.PropagationSettings",
+          "programs": "tooling.ProgramRuns",
+          "say": "commands.CommandWords",
+          "exit": "system.ExitStatus",
+          "posix": "system.Posix",
+          "texts": "algebra.Texts",
+          "values": "algebra.ValueTypes"
+        },
+        "body": {
+          "file": "./code/commands/onboard.ts",
+          "language": "typescript"
+        }
+      }
+    },
+    {
+      "id": "commands.OnboardingSettings",
+      "kind": "port",
+      "title": "How a project onboards its people",
+      "fields": {
+        "owner": "trame",
+        "declaredEffects": []
+      }
+    },
+    {
       "id": "commands.OpenPullRequest",
       "kind": "entry",
       "title": "Open a pull request",
@@ -3998,6 +4042,19 @@
       }
     },
     {
+      "id": "releases.R0_58_0",
+      "kind": "release",
+      "title": "Version 0.58.0",
+      "fields": {
+        "owner": "trame",
+        "version": "0.58.0",
+        "date": "2026-12-26",
+        "what": "trame onboard --by <handle>: each step of the project's onboarding a role of the person takes, in the order the project decides (OnboardingSettings), idempotent, at the repository's root; then each step left to others, with the line they type",
+        "fingerprint": "fe1a9568417e60db",
+        "language": "shared"
+      }
+    },
+    {
       "id": "releases.R0_6_0",
       "kind": "release",
       "title": "Version 0.6.0",
@@ -5999,6 +6056,80 @@
       }
     },
     {
+      "id": "scenarios.OnboardedByRole",
+      "kind": "scenario",
+      "title": "Onboarded by role",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "onboard": "commands.Onboard",
+          "runs": "tooling.ProgramRunsKept",
+          "data": "scenarios.OnboardingScenarioData",
+          "propagation": "scenarios.ScenarioData",
+          "say": "commands.CommandWords",
+          "checks": "scenarios.ScenarioChecks",
+          "exit": "system.ExitStatus",
+          "posix": "system.Posix",
+          "counts": "algebra.Counts"
+        },
+        "body": "(function)"
+      }
+    },
+    {
+      "id": "scenarios.OnboardingScenarioData",
+      "kind": "decision",
+      "title": "What the onboarding's scenario decides",
+      "fields": {
+        "owner": "trame",
+        "value": {
+          "steps": [
+            {
+              "role": "Maintainers",
+              "people": [
+                "ada",
+                "bea"
+              ],
+              "line": [
+                "doctor"
+              ]
+            },
+            {
+              "role": "Administrators",
+              "people": [
+                "ada"
+              ],
+              "line": [
+                "ship",
+                "PeopleSet"
+              ],
+              "by": true
+            },
+            {
+              "role": "Administrators",
+              "people": [
+                "ada"
+              ],
+              "line": [
+                "npm-trust-all"
+              ]
+            },
+            {
+              "role": "Owners",
+              "people": [
+                "bea"
+              ],
+              "line": [
+                "approve"
+              ]
+            }
+          ],
+          "me": "ada",
+          "other": "bea"
+        }
+      }
+    },
+    {
       "id": "scenarios.PropagatedInOrder",
       "kind": "scenario",
       "title": "A version carried across the projects",
@@ -6597,6 +6728,19 @@
         "value": {
           "tag": "en-GB"
         }
+      }
+    },
+    {
+      "id": "scenarios.ScenarioOnboarding",
+      "kind": "function",
+      "title": "The onboarding of the scenarios",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "data": "scenarios.OnboardingScenarioData"
+        },
+        "body": "(function)"
       }
     },
     {
@@ -9826,6 +9970,61 @@
       "kind": "deps"
     },
     {
+      "from": "commands.Onboard",
+      "to": "product.ChosenCommands",
+      "kind": "serves"
+    },
+    {
+      "from": "commands.Onboard",
+      "to": "commands.LibraryCommands",
+      "kind": "in"
+    },
+    {
+      "from": "commands.Onboard",
+      "to": "access.TheOperators",
+      "kind": "for"
+    },
+    {
+      "from": "commands.Onboard",
+      "to": "commands.OnboardingSettings",
+      "kind": "deps"
+    },
+    {
+      "from": "commands.Onboard",
+      "to": "commands.PropagationSettings",
+      "kind": "deps"
+    },
+    {
+      "from": "commands.Onboard",
+      "to": "tooling.ProgramRuns",
+      "kind": "deps"
+    },
+    {
+      "from": "commands.Onboard",
+      "to": "commands.CommandWords",
+      "kind": "deps"
+    },
+    {
+      "from": "commands.Onboard",
+      "to": "system.ExitStatus",
+      "kind": "deps"
+    },
+    {
+      "from": "commands.Onboard",
+      "to": "system.Posix",
+      "kind": "deps"
+    },
+    {
+      "from": "commands.Onboard",
+      "to": "algebra.Texts",
+      "kind": "deps"
+    },
+    {
+      "from": "commands.Onboard",
+      "to": "algebra.ValueTypes",
+      "kind": "deps"
+    },
+    {
       "from": "commands.OpenPullRequest",
       "to": "product.ChosenCommands",
       "kind": "serves"
@@ -12676,6 +12875,46 @@
       "kind": "serves"
     },
     {
+      "from": "releases.R0_58_0",
+      "to": "product.CallersNamed",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_58_0",
+      "to": "product.ChosenCommands",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_58_0",
+      "to": "product.CitedNotCopied",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_58_0",
+      "to": "product.KnownDesigns",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_58_0",
+      "to": "product.RealizedOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_58_0",
+      "to": "product.SharedOperations",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_58_0",
+      "to": "product.SharedRules",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_58_0",
+      "to": "product.VersionsThatHold",
+      "kind": "serves"
+    },
+    {
       "from": "releases.R0_6_0",
       "to": "product.CitedNotCopied",
       "kind": "serves"
@@ -14351,6 +14590,71 @@
       "kind": "deps"
     },
     {
+      "from": "scenarios.OnboardedByRole",
+      "to": "commands.Onboard",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.OnboardedByRole",
+      "to": "scenarios.ScenarioOnboarding",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.OnboardedByRole",
+      "to": "tooling.ProgramRunsInMemory",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.OnboardedByRole",
+      "to": "scenarios.Test",
+      "kind": "env"
+    },
+    {
+      "from": "scenarios.OnboardedByRole",
+      "to": "commands.Onboard",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.OnboardedByRole",
+      "to": "tooling.ProgramRunsKept",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.OnboardedByRole",
+      "to": "scenarios.OnboardingScenarioData",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.OnboardedByRole",
+      "to": "scenarios.ScenarioData",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.OnboardedByRole",
+      "to": "commands.CommandWords",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.OnboardedByRole",
+      "to": "scenarios.ScenarioChecks",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.OnboardedByRole",
+      "to": "system.ExitStatus",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.OnboardedByRole",
+      "to": "system.Posix",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.OnboardedByRole",
+      "to": "algebra.Counts",
+      "kind": "deps"
+    },
+    {
       "from": "scenarios.PropagatedInOrder",
       "to": "commands.Propagate",
       "kind": "verifies"
@@ -14721,6 +15025,21 @@
       "kind": "language"
     },
     {
+      "from": "scenarios.ScenarioOnboarding",
+      "to": "product.RealizedOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "scenarios.ScenarioOnboarding",
+      "to": "commands.OnboardingSettings",
+      "kind": "implements"
+    },
+    {
+      "from": "scenarios.ScenarioOnboarding",
+      "to": "scenarios.OnboardingScenarioData",
+      "kind": "deps"
+    },
+    {
       "from": "scenarios.ScenarioPlaceOnGitHub",
       "to": "product.RealizedOnce",
       "kind": "serves"
@@ -14788,6 +15107,11 @@
     {
       "from": "scenarios.ScenarioSettings",
       "to": "scenarios.ScenarioPlaceOnGitHub",
+      "kind": "chooses"
+    },
+    {
+      "from": "scenarios.ScenarioSettings",
+      "to": "scenarios.ScenarioOnboarding",
       "kind": "chooses"
     },
     {

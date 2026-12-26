@@ -2458,10 +2458,10 @@ Package · `StandardLibrary`
 
 - Owner: trame
 - Name: std
-- Version: 0.57.0
+- Version: 0.58.0
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: std/releases/0.57.0
+- Its path: std/releases/0.58.0
 - Serves: A single source of truth
 
 ### tsx
@@ -6658,6 +6658,14 @@ Decision · `OurMachines`
 - Value: { systems: linux, darwin, node: 22 }
 - Rejected: Windows too, trame.sh is a POSIX shell script, and the links under .trame are symbolic ones; Node 20, the engine's loader registers its hooks with module.registerHooks, which Node 22 brings
 
+### How Trame onboards its people
+
+Decision · `OurOnboardingSteps`
+
+- Decided by: trame
+- Value: { role: maintainers, line: doctor }, { role: administrators, line: ship, RepositorySet, by: true }, { role: administrators, line: ship, PeopleSet, by: true }, { role: administrators, line: npm-trust-all }, { role: administrators, line: npm-publish-all, --first }
+- Rejected: Every step for whoever runs it, a step one person takes for another would act in that person's name; A command for each person, decided by ghalaax on 26 December: one command, which each person runs, taking their roles' steps; The steps typed by hand, from the guide, each newcomer would miss one, and nothing would say which, nor whose it is
+
 ### The people left by hand, in the scenario
 
 Decision · `PeopleScenarioData`
@@ -6832,6 +6840,15 @@ Function · `OurMachineSettings` · **unknown**
 - Parameters: { machines: sdlc.OurMachines }
 - Depends on: The machines Trame runs on
 
+### Trame's onboarding
+
+Function · `OurOnboarding` · **held**
+
+- Owner: trame
+- Parameters: { steps: sdlc.OurOnboardingSteps, maintainers: sdlc.Maintainers, administrators: sdlc.Administrators, say: sdlc.SdlcWords }
+- Serves: A specification that runs
+- Depends on: How Trame onboards its people, Trame's maintainers, Trame's administrators, What the programs of Trame's SDLC say
+
 ### Where Trame is on GitHub
 
 Function · `OurPlaceOnGitHub` · **held**
@@ -6991,7 +7008,7 @@ Technical choice · `CommandsOfStd` · **held**
 - Decided by: trame
 - Context: Opening a pull request and carrying a version across the repository were done by hand, with gh and a loop of trame.sh, differently each time.
 - Rejected: Commands of Trame's own, any project of a repository opens pull requests: std writes them once, Trame chooses them
-- Chooses: How Trame's pull requests are opened, How a version is carried across Trame's repository
+- Chooses: How Trame's pull requests are opened, How a version is carried across Trame's repository, Trame's onboarding
 - In: Local, A session of Claude Code
 - Serves: A specification that runs
 
@@ -7037,7 +7054,7 @@ Technical choice · `OurSettingsInTheScenarios` · **held**
 
 - Decided by: trame
 - Context: What the settings give is played before a command of std reads them on the machine.
-- Chooses: How Trame's pull requests are opened, How a version is carried across Trame's repository, How Trame's site is made, Where Trame is on GitHub
+- Chooses: How Trame's pull requests are opened, How a version is carried across Trame's repository, How Trame's site is made, Where Trame is on GitHub, Trame's onboarding
 - In: Test
 
 ### Merged once it holds, unless people decided
@@ -7173,6 +7190,23 @@ Scenario · `SettingTheRepository` · **held**
 - Verifies: Read the repository's settings, Set the repository's settings
 - In: Test
 - Depends on: Read the repository's settings, Set the repository's settings, Trame's repository, How the repository merges into main, The repository left by hand, in the scenario, What the programs of Trame's SDLC say, Messages of the scenarios
+
+### Trame's onboarding, as its roles give it
+
+Scenario · `TrameOnboarding` · **held**
+
+- Owner: trame
+- Parameters: { onboarding: std/commands.OnboardingSettings, steps: sdlc.OurOnboardingSteps, maintainers: sdlc.Maintainers, administrators: sdlc.Administrators, say: sdlc.SdlcWords, messages: messages.ScenarioMessages }
+- Verifies: Trame's onboarding
+- In: Test
+- Depends on: How Trame onboards its people, Trame's maintainers, Trame's administrators, What the programs of Trame's SDLC say, Messages of the scenarios
+
+### Trame's administrators
+
+Role · `Administrators`
+
+- Owner: trame
+- People: ghalaax
 
 ### Trame's maintainers
 

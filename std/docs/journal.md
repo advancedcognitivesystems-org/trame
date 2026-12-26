@@ -2,14 +2,18 @@
 
 *What happened to the project, day by day, the latest first, up to the date of the graph (26 December 2026): the versions released, and the evidence given, each with the node it is about and who gave it.*
 
-> **38 days · 67 versions released · 317 pieces of evidence**
+> **38 days · 68 versions released · 320 pieces of evidence**
 
 ## 26 December 2026
 
 | What | Node | By |
 |---|---|---|
 | Released as 0.57.0 | [Version 0.57.0](releases.md#R0_57_0) | trame |
+| Released as 0.58.0 | [Version 0.58.0](releases.md#R0_58_0) | trame |
 | Shipped | [The next version](sdlc.md#NextVersion) | claude |
+| Shipped | [The next version](sdlc.md#NextVersion) | claude |
+| Built | [The standard library](sdlc.md#TheLibrary) | claude |
+| Shipped | [The standard library](sdlc.md#TheLibrary) | claude |
 | Built | [The standard library](sdlc.md#TheLibrary) | claude |
 | Shipped | [The standard library](sdlc.md#TheLibrary) | claude |
 

@@ -19,6 +19,7 @@ import type { Trigger } from "#trame/kinds/entry-point"
 import { fn } from "#trame/kinds/function"
 import {
   OpenPullRequest, MergePullRequest, Propagate, PullRequestSettings, PropagationSettings, CommandWords, BringBack, BringingBackSettings, MakeSite, SiteSettings,
+  Onboard, OnboardingSettings, type OnboardingStep,
   type PullRequestWay, type Propagation, type BringingBackWay, type SiteWay,
 } from "./commands"
 import { BranchesInMemory, BranchesKept, PullRequestsInMemory, PullRequestsKept, RunsInMemory, RunsKept, type PullRequestOpen, type RunKept } from "./repository"
@@ -104,6 +105,9 @@ export const ScenarioChecks = catalog({
   language: ScenarioLanguage,
   messages: () => ({
     sameSeedSameDraws: () => "The same seed draws the same numbers, a text the same seed",
+    onboardUsage: () => "Onboarding without a handle is refused, saying how to give it",
+    onboardedByRole: () => "Each step a role of the person takes runs in order at the repository's root, a shipment given who runs it; each step of others is said with the line its people type",
+    onboardingStops: () => "A step that fails stops the onboarding there, saying which",
     membersToGive: () => "Of the rights decided, a place gives what a person lacks or holds less of, and says who holds a right nobody decided; a greater right holds",
     membersGiven: () => "The rights given are read back as held, nothing taken away, the right nobody decided still said",
     membersUnread: () => "A place never set cannot be read",
@@ -332,6 +336,34 @@ export const ScenarioPropagation = fn({
 })
 
 /**
+ * What the onboarding's scenario decides
+ * The steps of an onboarding (std 0.58.0): a machine every maintainer asks, a shipment an administrator ships, a command
+ * an administrator runs; who onboards, and who is left.
+ */
+export const OnboardingScenarioData = decision<{ readonly steps: readonly OnboardingStep[]; readonly me: string; readonly other: string }>({
+  owner: "trame",
+  value: {
+    steps: [
+      { role: "Maintainers", people: ["ada", "bea"], line: ["doctor"] },
+      { role: "Administrators", people: ["ada"], line: ["ship", "PeopleSet"], by: true },
+      { role: "Administrators", people: ["ada"], line: ["npm-trust-all"] },
+      { role: "Owners", people: ["bea"], line: ["approve"] },
+    ],
+    me: "ada", other: "bea",
+  },
+})
+
+/**
+ * The onboarding of the scenarios
+ * The steps the scenario decides.
+ */
+export const ScenarioOnboarding = fn({
+  owner: "trame", implements: [OnboardingSettings], serves: [RealizedOnce],
+  deps: { data: OnboardingScenarioData },
+  body: ({ data }) => ({ steps: data.steps }),
+})
+
+/**
  * Where the scenarios' runs are brought back from
  * The settings of bring-back in the library's scenarios: a repository, and the artefacts that hold evidence.
  */
@@ -367,7 +399,7 @@ export const ScenarioPlaceOnGitHub = fn({
  */
 export const ScenarioSettings = binding({
   owner: "trame",
-  chooses: [ScenarioPullRequests, ScenarioPropagation, ScenarioBringingBack, ScenarioSite, ScenarioPlaceOnGitHub],
+  chooses: [ScenarioPullRequests, ScenarioPropagation, ScenarioBringingBack, ScenarioSite, ScenarioPlaceOnGitHub, ScenarioOnboarding],
   environments: [Test],
   follows: [Strategy],
   serves: [RealizedOnce],
@@ -644,6 +676,36 @@ export const SiteMadeFromItsProjects = scenario({
     const exporting = runs.runs().length
     const unexported = await make(asked({ by }))
     check(checks.siteExportStops(), unexported.status === exit.failure && !runs.runs().slice(exporting).some((r) => r.args.includes(engine.deliver)))
+  },
+})
+
+/**
+ * Onboarded by role
+ * trame onboard runs, in order, each step a role of the person takes, a shipment given who runs it; it says each step
+ * left to others with the line they type; a step that fails stops it there (std 0.58.0).
+ */
+export const OnboardedByRole = scenario({
+  owner: "trame",
+  verifies: [Onboard, ScenarioOnboarding, ProgramRunsInMemory],
+  env: Test,
+  deps: {
+    onboard: Onboard, runs: ProgramRunsKept, data: OnboardingScenarioData, propagation: ScenarioData, say: CommandWords, checks: ScenarioChecks,
+    exit: ExitStatus, posix: Posix, counts: Counts,
+  },
+  body: ({ onboard, runs, data, propagation, say, checks, exit, posix, counts }) => async (check) => {
+    const { engine } = propagation.propagation.settings
+    const nameless = await onboard({ params: {}, body: { args: [] } })
+    check(checks.onboardUsage(), nameless.status === exit.failure && JSON.stringify(nameless.body) === JSON.stringify([say.onboardUsage()]))
+    const done = await onboard({ params: {}, body: { args: [], options: { by: data.me } } })
+    const mine = data.steps.filter((s) => s.people.includes(data.me)).map((s) => (s.by === true ? [...s.line, engine.by, data.me] : s.line))
+    const [, ...left] = done.body as string[]
+    check(checks.onboardedByRole(), done.status === exit.success && JSON.stringify(runs.runs().map((r) => r.args)) === JSON.stringify(mine)
+      && runs.runs().every((r) => r.dir === posix.currentDirectory) && left.length === data.steps.filter((s) => !s.people.includes(data.me)).length
+      && left.every((l) => l.includes(data.other)))
+    runs.failIn(posix.currentDirectory)
+    const before = runs.runs().length
+    const stopped = await onboard({ params: {}, body: { args: [], options: { by: data.me } } })
+    check(checks.onboardingStops(), stopped.status === exit.failure && runs.runs().length === counts.next(before))
   },
 })
 

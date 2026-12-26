@@ -64,7 +64,7 @@ A text shown so that every character can be seen: in quotes as JSON writes it, t
 - Data: 2
 
 - Owner: trame
-- Parameters: `escape` ← [Unicode escape of a text](../std/releases/0.57.0/docs/ecmascript.md#UnicodeEscape) · `invisible` ← [Characters that do not show](../std/releases/0.57.0/docs/text.md#InvisibleCharacters) · `ecma` ← [ECMAScript](../std/releases/0.57.0/docs/ecmascript.md#EcmaScript) · `texts` ← [Texts](../std/releases/0.57.0/docs/algebra.md#Texts)
+- Parameters: `escape` ← [Unicode escape of a text](../std/releases/0.58.0/docs/ecmascript.md#UnicodeEscape) · `invisible` ← [Characters that do not show](../std/releases/0.58.0/docs/text.md#InvisibleCharacters) · `ecma` ← [ECMAScript](../std/releases/0.58.0/docs/ecmascript.md#EcmaScript) · `texts` ← [Texts](../std/releases/0.58.0/docs/algebra.md#Texts)
 - Body: inline, in the declaration
 - Serves: [A single source of truth](product.md#SingleSource)
 - Used by: [Graph](engine.md#GraphApi), [The documents write in the decided language](scenarios.md#DocumentWords)
