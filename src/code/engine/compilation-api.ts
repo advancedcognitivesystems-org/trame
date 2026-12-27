@@ -3,7 +3,7 @@
 // and the standard composition of a node's card from what its kind renders.
 
 import { BlockType, ChangeWay, ClaimOutcome, ClaimSide, DateRole, Direction, FieldType, JsonMark, Nature, OPEN_KEY, Origin, ResolutionOutcome, RuleState, Severity, Stage, Validity, ValueType, ViewName, ViewScope, doc,
-  KindName, AdrEdge, CheckEdge, CheckField, ReviewEdge, RoleField, ActorField, ActorEdge, ClaimEdge, isOwnCode,
+  KindName, AdrEdge, CheckEdge, CheckField, ReviewEdge, RoleField, ClaimEdge, isOwnCode, answeringFor,
 } from "../../../trame/kernel"
 import type {
   ProvidedBy, AnyKind, AnyNode, Json, Block, Card, ClaimInfo, Compilation, DateInfo, Fact, FigureEdge, FigureNode, Inline, Issue,
@@ -159,6 +159,8 @@ const body = (deps: Deps) => {
     const comp: Compilation = Object.assign(Object.create(g) as Compilation, {
       // What a view reads as the graph is the project's own: a library's nodes are reached through the edges.
       all: (kind?: string) => g.all(kind).where((v) => v.library === undefined),
+      // Who answers for an owner, on the whole graph: a library's team too (since g184).
+      answering: (owner: string | undefined) => answeringFor(g, owner),
       modules: () => c.modules.map((id) => ({ id, title: c.moduleTitle.get(id) ?? id })),
       libraries: (): LibraryInfo[] => c.libraries.map((lib) => ({
         name: lib.name,
@@ -291,19 +293,13 @@ const body = (deps: Deps) => {
             const people = role?.field(RoleField.people)
             return Array.isArray(people) ? people.filter(values.isText) : []
           }
-          // The owner, and the people of the team that is.
-          const answering = (owner: string | undefined) => {
-            const team = g.all(KindName.actor).nodes().find((a) => a.field(ActorField.handle) === owner)
-            const members = team === undefined ? [] : g.from(team).out(ActorEdge.members).nodes().map((m) => m.field(ActorField.handle))
-            return [owner, ...members].filter(values.isText)
-          }
           if (v.kind === KindName.adr && any(out(AdrEdge.adopts))) {
-            return { verdicts: [{ verdict: line.adopted, label: messages.giveAdopts() }], signers: answering(v.owner) }
+            return { verdicts: [{ verdict: line.adopted, label: messages.giveAdopts() }], signers: [...answeringFor(g, v.owner)] }
           }
           // An amendment or a removal (since g183): whoever answers for what it changes approves it, never its author.
           const changed = head([...out(ClaimEdge.amends), ...out(ClaimEdge.removes)])
           if (changed !== undefined) {
-            return { verdicts: [{ verdict: acts.approved, label: messages.giveApprovesTheChange() }], signers: answering(changed.owner).filter((s) => s !== v.owner) }
+            return { verdicts: [{ verdict: acts.approved, label: messages.giveApprovesTheChange() }], signers: answeringFor(g, changed.owner).filter((s) => s !== v.owner) }
           }
           if (v.kind === KindName.check && !any(out(CheckEdge.runs)) && v.field(CheckField.command) === undefined) {
             return {

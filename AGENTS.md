@@ -429,7 +429,10 @@ std's (`ReferenceSyntax` in `#std/engine`, std 0.30.0). libs/commands writes its
   an approval again; refused to its author, to anyone who neither owns what it changes nor is of the team that does, and
   for someone else; the page offers it on the amendment's card. The approvals written as nodes before (`approval(…)`)
   stay records. `trame onboard` asks each owner, one question each, what awaits their act (approvals and adoptions) and
-  gives it on a yes (std 0.61.0). Never write an approval for someone, nor give one in their name.
+  gives it on a yes (std 0.61.0). Who answers for an owner is one rule of the prelude (`answeringFor(g, owner)`: the
+  owner and each member of the team it is, libs/team's too), which the compilation a command receives gives as
+  `answering(owner)` (g184): its own nodes leave a library's actors out, so never look a team up by `all(actor)`
+  there. Never write an approval for someone, nor give one in their name.
 - **A publication freezes what people decide** (D1, g108). `trame publish` freezes in `trame.lock`, part by part, what
   each declaration's kind says people decide: its fields chosen or cited, and what is *stated* (the title and
   description of a goal, an ADR, an assumption, a decision, a requirement; an ADR's reasons; an amendment, a repeal, an
@@ -1329,6 +1332,9 @@ elements), a port answered differently in several environments is answered as in
   at each generation until 18 December, 110 versions of 7 MB, 540 of the 570 MB a clone downloads (a page packs its
   graph compressed, so git cannot store one version against the one before). The advance still exports and checks it;
   the page people read is the site's, and its earlier days are the commits of `docs/`.
+- The compilation a command receives (`TheProject.compiled().graph`) gives only the project's own nodes by `all(kind)`:
+  std 0.61.0's onboard looked Trame's team up so, found none (it is libs/team's) and asked nobody what awaited their
+  act. A library's nodes are reached through the edges, or by what the compilation says of them (`answering`, g184).
 
 ## 10. Reading further
 

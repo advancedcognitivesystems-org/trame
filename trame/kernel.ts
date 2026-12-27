@@ -14,6 +14,7 @@ import {
   OPEN_KEY, DateRole, FieldType, JsonMark, Openness, RuleState, Severity, Stage, Status, Outcome, Validity, ViewGroup,
   Moment, Origin, ClaimOutcome, ClaimSide, ResolutionOutcome, WireMode, LiteralKind, PipelineStage, ChangeWay,
   PublicationState, type BranchClass, type BranchForm, type BranchTest, type BranchRun, type BranchRan, TypeShapeKind,
+  ActorField, ActorEdge,
 } from "./ir"
 
 export { Hole, patchLeaves, getPath, isFileBody, isNode, isPlain }
@@ -769,6 +770,17 @@ export interface Graph {
   readonly lib: Lib
 }
 
+/**
+ * Who answers for an owner (since g184): the owner, and each member of the team it is, a team a library declares too
+ * (libs/team's). One rule for what approves an amendment, adopts a library's decision, signs from the page, and what
+ * trame onboard asks a person; a compilation's own nodes leave a library's actors out, so it is read on the whole graph.
+ */
+export const answeringFor = (g: Graph, owner: string | undefined): readonly string[] => {
+  const team = g.all(KindName.actor).nodes().find((a) => a.field(ActorField.handle) === owner)
+  const members = team === undefined ? [] : g.from(team).out(ActorEdge.members).nodes().map((m) => m.field(ActorField.handle))
+  return [owner, ...members].filter(g.lib.values.isText)
+}
+
 /** A node as a rule of a library reads it: what it is, where it is, its effects, its fields. */
 export interface SketchNode {
   readonly ref: string
@@ -1352,6 +1364,11 @@ export interface Compilation extends Graph {
   libraries?(): LibraryInfo[]
   /** A shipment's pipeline, the one trame ship runs (an engine before g63 has none). */
   pipeline?(shipment: View): Pipeline
+  /**
+   * Who answers for an owner, read on the whole graph (since g184): the owner, and each member of the team it is, a
+   * library's team too, which the project's own nodes leave out (the prelude's answeringFor).
+   */
+  answering(owner: string | undefined): readonly string[]
 }
 
 /**

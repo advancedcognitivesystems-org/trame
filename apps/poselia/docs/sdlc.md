@@ -1823,7 +1823,7 @@ The workflow and the script that run the preview elsewhere, and the workflow tha
 | [The preview's workflow](#PreviewWorkflow) | **held** | shipped |
 | [The pull requests' workflow](#PullRequestWorkflow) | **held** | shipped |
 
-Shipped 27 December 2026 by claude; its dossier: `evidence/shipments/RunnersWritten-2026-12-27-c7b43f14.json`.
+Shipped 27 December 2026 by claude; its dossier: `evidence/shipments/RunnersWritten-2026-12-27-75029caa.json`.
 
 - Owner: ghalaax
 - Ships: [The preview's workflow](#PreviewWorkflow), [The preview's script](#PreviewScript), [The pull requests' workflow](#PullRequestWorkflow)

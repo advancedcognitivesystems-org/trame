@@ -6,7 +6,7 @@
 // the dry run fails. What a person does for another is never one of their steps. Then what awaits the person's act
 // (since 0.61.0): each approval and adoption theirs, asked one by one, given as their evidence only on a yes.
 
-import { ActorEdge, ActorField, AmendmentField, HoleCode, KindName, RoleField, ShipmentEdge, ShipmentField } from "#trame/kernel"
+import { AmendmentField, HoleCode, KindName, RoleField, ShipmentEdge, ShipmentField } from "#trame/kernel"
 import type { BodyOf } from "#trame/kernel"
 import type { CommandRequest } from "#trame/kinds/entry-point"
 import type { Onboard } from "../../commands"
@@ -58,10 +58,8 @@ const body: BodyOf<typeof Onboard> = ({ settings, propagation, project, programs
 
   // What awaits the person's act (since 0.61.0): an approval of what they answer for and did not write, an adoption of
   // what their decision adopts; each asked by its own question, given as their evidence only on a yes.
-  const answering = (owner: string | undefined) => {
-    const team = graph.all(KindName.actor).nodes().find((a) => a.field(ActorField.handle) === owner)
-    return owner === by || (team !== undefined && graph.from(team).out(ActorEdge.members).nodes().some((m) => m.field(ActorField.handle) === by))
-  }
+  // Whoever answers for it: its owner, or one of the team that is, a library's team too (std 0.62.0, g184's answering).
+  const answering = (owner: string | undefined) => graph.answering(owner).includes(by)
   const acts = [
     { code: HoleCode.amendmentAwaitsApproval, verdict: settings.approved },
     { code: HoleCode.adoptionAwaited, verdict: settings.adopted },

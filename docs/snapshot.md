@@ -347,7 +347,7 @@ Function · `TwoWays` · **held**
 
 ### Trame's page, assembled
 
-Architecture decision · `OurPageAssembled` · **unknown**
+Architecture decision · `OurPageAssembled` · **held**
 
 - Decided by: trame
 - Context: The page's program is libs/documents' component, which names no environment: a project assembles it where it chooses the browser's realizations.
@@ -358,7 +358,7 @@ Architecture decision · `OurPageAssembled` · **unknown**
 
 ### The browser runs the page
 
-Technical choice · `TheBrowserRunsThePage` · **unknown**
+Technical choice · `TheBrowserRunsThePage` · **held**
 
 - Decided by: trame
 - Context: The page's script took what it needed from the browser itself, here and there: the graph could not say what the page asks of the browser, nor try it elsewhere.
@@ -416,6 +416,13 @@ Decision · `ChosenSamples`
 
 - Decided by: trame
 - Value: { goal: product.NotesKept, decision: product.KeptFor, actor: product.Tester, removed: { decision: product.Keeping, gone: archive, kept: days } }
+
+### A team a library declares
+
+Decision · `LibraryTeam`
+
+- Decided by: trame
+- Value: { team: trame, member: claude }
 
 ### Who a measure is recorded for
 
@@ -873,6 +880,16 @@ Scenario · `StagesShipped` · **held**
 - Verifies: Ship, A shipment's pipeline
 - In: Test
 - Depends on: Ship, Process log, Terminal log, Process, Paths, File trees, File writing, Compiler, Clock, A shipment's pipeline, Messages of the commands, Project layout, Where the SDLC's evidence is kept, The projects of the repository the scenarios enter, What the scenarios ask of those projects, Trame's commands, Messages of the scenarios
+
+### A library's team answers through the compilation
+
+Scenario · `TeamsAnswerTogether` · **held**
+
+- Owner: trame
+- Parameters: { preparation: commands.Preparation, processLog: architecture.ProcessLog, projects: command-scenarios.ScenarioProjects, sample: command-scenarios.LibraryTeam, line: conventions.TrameCommands, messages: messages.ScenarioMessages }
+- Verifies: Preparation, Compilation API
+- In: Test
+- Depends on: Preparation, Process log, The projects of the repository the scenarios enter, A team a library declares, Trame's commands, Messages of the scenarios
 
 ### A Terraform module is checked
 
@@ -2484,10 +2501,10 @@ Package · `StandardLibrary`
 
 - Owner: trame
 - Name: std
-- Version: 0.61.0
+- Version: 0.62.0
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: std/releases/0.61.0
+- Its path: std/releases/0.62.0
 - Serves: A single source of truth
 
 ### tsx
@@ -3594,7 +3611,7 @@ Architecture decision · `SdlcWithStdTooling` · **unknown**
 
 ### A version ships through the graph
 
-Architecture decision · `ShippedThroughTheGraph` · **unknown**
+Architecture decision · `ShippedThroughTheGraph` · **held**
 
 - Decided by: trame
 - Context: Two products ship differently (a page placed where it is served, an engine frozen into a generation) and their pipelines lived in scripts and in their authors' heads: nothing said what had been checked, by whom, on which version, nor why a version could go.
@@ -5087,6 +5104,20 @@ Release · `G183`
 - Language archived: 60ac14f76e65084a
 - Releases: Trame on the command line
 - Assembled by: Generation 182
+
+### Generation 184
+
+Release · `G184`
+
+- Released by: trame
+- Version: g184
+- Released on: 2026-12-27
+- What changes: Who answers for an owner, a team a library declares too, is one rule of the prelude (answeringFor), which the compilation gives the commands (answering): what trame onboard asks a person by
+- Fingerprint: a4d431f286b7d173
+- Language: shared
+- Language archived: 27bda903c4786fb8
+- Releases: Trame on the command line
+- Assembled by: Generation 183
 
 ### Generation 19
 
@@ -7349,7 +7380,7 @@ Artefact · `EngineCandidate` · **held**
 
 ### The graph page
 
-Artefact · `GraphPage` · **unknown**
+Artefact · `GraphPage` · **held**
 
 - Owner: trame
 - Path: trame-page.html
@@ -7357,7 +7388,7 @@ Artefact · `GraphPage` · **unknown**
 
 ### The npm workflow
 
-Artefact · `NpmWorkflow` · **unknown**
+Artefact · `NpmWorkflow` · **held**
 
 - Owner: trame
 - Path: .github/workflows/trame-npm.yml
@@ -7367,7 +7398,7 @@ Artefact · `NpmWorkflow` · **unknown**
 
 ### The pull requests' workflow
 
-Artefact · `PullRequestWorkflow` · **unknown**
+Artefact · `PullRequestWorkflow` · **held**
 
 - Owner: trame
 - Path: .github/workflows/trame-pull-request.yml
@@ -7384,7 +7415,7 @@ Artefact · `SiteFiles` · **unknown**
 
 ### The site's workflow
 
-Artefact · `SiteWorkflow` · **unknown**
+Artefact · `SiteWorkflow` · **held**
 
 - Owner: trame
 - Path: .github/workflows/trame-site.yml
@@ -7422,14 +7453,14 @@ Check · `CandidateRunsOnTheMachine` · **held**
 
 ### What the scenarios run is measured
 
-Check · `CoverageMeasured` · **unknown**
+Check · `CoverageMeasured` · **held**
 
 - Owner: trame
 - Signed by: Trame's maintainers
 
 ### The graph page opens
 
-Check · `GraphPageOpens` · **unknown**
+Check · `GraphPageOpens` · **held**
 
 - Owner: trame
 - Checks: The graph page
@@ -7488,7 +7519,7 @@ Shipment · `IntoMain` · **unknown**
 
 ### The next generation
 
-Shipment · `NextGeneration` · **unknown**
+Shipment · `NextGeneration` · **held**
 
 - Owner: trame
 - Target: generation
@@ -7546,7 +7577,7 @@ Shipment · `RepositorySet` · **unknown**
 
 ### The files that run it elsewhere
 
-Shipment · `RunnersWritten` · **unknown**
+Shipment · `RunnersWritten` · **held**
 
 - Owner: trame
 - Target: repository

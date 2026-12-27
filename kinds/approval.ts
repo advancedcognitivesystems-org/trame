@@ -1,5 +1,5 @@
 import {
-  defineKind, field, optional, edge, doc, keysOf, KindName, ChangeWay, EvidenceSource, ActorField, ActorEdge, type Graph, type View,
+  defineKind, field, optional, edge, doc, keysOf, KindName, ChangeWay, EvidenceSource, answeringFor, type Graph, type View,
 } from "../trame/kernel"
 import words from "./words"
 
@@ -28,9 +28,8 @@ export const approvedBy = (self: View, owner: string | undefined, g: Graph): boo
   const now = g.lib.fingerprint?.(self.decl?.sourceText)
   const given = self.evidence.filter((e) => e.source === EvidenceSource.approved && now !== undefined && e.fingerprint === now && e.by !== self.owner)
   if (g.lib.counts.isEmpty(given)) return false
-  const team = g.all(KindName.actor).nodes().find((a) => a.field(ActorField.handle) === owner)
-  const members = team === undefined ? [] : g.from(team).out(ActorEdge.members).nodes().map((m) => m.field(ActorField.handle))
-  return given.some((e) => e.by === owner || members.includes(e.by))
+  const answering = answeringFor(g, owner)
+  return given.some((e) => answering.some((h) => h === e.by))
 }
 
 /** An approval: someone approves an amendment or a removal (since g166). Shown inside what it approves. */

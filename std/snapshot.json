@@ -2832,10 +2832,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "trame",
-        "version": "183",
+        "version": "184",
         "joins": "language",
         "from": "path",
-        "at": "../generations/g183"
+        "at": "../generations/g184"
       }
     },
     {
@@ -4144,6 +4144,19 @@
         "date": "2026-12-27",
         "what": "trame onboard asks each person what awaits their act, approvals and adoptions, one question each (Questions, at the terminal on a machine), and gives it as their evidence on a yes (ProjectEvidence.give, through the engine); Onboarding gives the verdicts' words",
         "fingerprint": "17f92d3915075885",
+        "language": "shared"
+      }
+    },
+    {
+      "id": "releases.R0_62_0",
+      "kind": "release",
+      "title": "Version 0.62.0",
+      "fields": {
+        "owner": "trame",
+        "version": "0.62.0",
+        "date": "2026-12-27",
+        "what": "trame onboard finds a person among the members of the team that owns what awaits their act, a team a library declares too (libs/team's), by the compilation's answering (g184): std 0.61.0 looked teams up among the project's own nodes and asked Trame's people nothing",
+        "fingerprint": "73f04f35636ba3dc",
         "language": "shared"
       }
     },
@@ -7063,7 +7076,7 @@
       "id": "sdlc.NextVersion",
       "kind": "shipment",
       "title": "The next version",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "target": "version"
@@ -7100,7 +7113,7 @@
       "id": "sdlc.NpmWorkflow",
       "kind": "artifact",
       "title": "The npm workflow",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "path": "../.github/workflows/std-npm.yml",
@@ -7111,7 +7124,7 @@
       "id": "sdlc.OnNpm",
       "kind": "shipment",
       "title": "On npm",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "target": "npm"
@@ -7167,7 +7180,7 @@
       "id": "sdlc.PullRequestWorkflow",
       "kind": "artifact",
       "title": "The pull requests' workflow",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "path": "../.github/workflows/std-pull-request.yml",
@@ -7194,7 +7207,7 @@
       "id": "sdlc.RunnersWritten",
       "kind": "shipment",
       "title": "The files that run it elsewhere",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "target": "repository"
@@ -7237,7 +7250,7 @@
       "id": "sdlc.TheLibrary",
       "kind": "artifact",
       "title": "The standard library",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "path": "src",
@@ -13311,6 +13324,46 @@
     },
     {
       "from": "releases.R0_61_0",
+      "to": "product.VersionsThatHold",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_62_0",
+      "to": "product.CallersNamed",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_62_0",
+      "to": "product.ChosenCommands",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_62_0",
+      "to": "product.CitedNotCopied",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_62_0",
+      "to": "product.KnownDesigns",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_62_0",
+      "to": "product.RealizedOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_62_0",
+      "to": "product.SharedOperations",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_62_0",
+      "to": "product.SharedRules",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_62_0",
       "to": "product.VersionsThatHold",
       "kind": "serves"
     },

@@ -9,7 +9,7 @@
 // command that asks records what it gives.
 
 import {
-  KindName, CheckEdge, ReviewEdge, RoleField, EvidenceSource, AdrEdge, ActorField, ActorEdge, ClaimEdge, daysBetween, type Delegation, type ProvidedBy, type View,
+  KindName, CheckEdge, ReviewEdge, RoleField, EvidenceSource, AdrEdge, ClaimEdge, daysBetween, answeringFor, type Delegation, type ProvidedBy, type View,
   type Compilation, type EvidenceAsked,
 } from "../../../trame/kernel"
 import type { CommandMessages } from "../../messages"
@@ -115,12 +115,8 @@ const body = (deps: Deps) => {
       }
 
       /** Is this person the owner, or one of the team that owns it (since g141)? */
-      const owns = (v: View): boolean => {
-        if (principal === v.owner) return true
-        // The actors a library declares too (libs/team's, since g142): a compilation's own nodes leave them out.
-        const team = c.graph.all(KindName.actor).nodes().find((a) => a.field(ActorField.handle) === v.owner)
-        return team !== undefined && c.graph.from(team).out(ActorEdge.members).nodes().some((m) => m.field(ActorField.handle) === principal)
-      }
+      // The actors a library declares too (libs/team's, since g142): read on the whole graph (the prelude's, since g184).
+      const owns = (v: View): boolean => answeringFor(c.graph, v.owner).includes(principal)
 
       // An adoption (since g141): the owner takes a library's decisions as they say now.
       if (verdict === line.adopted) {

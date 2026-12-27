@@ -9,14 +9,14 @@ import { VersionsThatHold } from "./product"
  * Trame
  * The language the library is written in, at the generation the repository runs, by its path.
  */
-export const Language = pkg({ owner: "trame", packageName: "trame", version: "183", joins: "language", at: "../../generations/g183", serves: [VersionsThatHold] })
+export const Language = pkg({ owner: "trame", packageName: "trame", version: "184", joins: "language", at: "../../generations/g184", serves: [VersionsThatHold] })
 
 /**
  * std
  * The library the signatures are written with: the operations their bodies share, the patterns their choices follow,
  * the standards they cite.
  */
-export const StandardLibrary = pkg({ owner: "trame", packageName: "std", version: "0.61.0", joins: "library", at: "../../std/releases/0.61.0", serves: [VersionsThatHold] })
+export const StandardLibrary = pkg({ owner: "trame", packageName: "std", version: "0.62.0", joins: "library", at: "../../std/releases/0.62.0", serves: [VersionsThatHold] })
 
 /**
  * The judgment

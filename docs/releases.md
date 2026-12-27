@@ -1980,6 +1980,27 @@ Releases [Trame on the command line](architecture.md#TrameCli), assembled by [Ge
 - Released by: trame
 - Releases: [Trame on the command line](architecture.md#TrameCli)
 - Assembled by: [Generation 182](#G182)
+- Assembled: [Generation 184](#G184)
+
+<a id="G184"></a>
+
+### Generation 184
+
+`G184` · `src/releases.ts:2745`
+
+Who answers for an owner, a team a library declares too, is one rule of the prelude (answeringFor), which the compilation gives the commands (answering): what trame onboard asks a person by
+
+Releases [Trame on the command line](architecture.md#TrameCli), assembled by [Generation 183](#G183).
+
+- Version: `g184`
+- Released on: 27 December 2026
+- Fingerprint: `a4d431f286b7d173`
+- Language: the repository's, shared
+- Language archived: `27bda903c4786fb8`
+
+- Released by: trame
+- Releases: [Trame on the command line](architecture.md#TrameCli)
+- Assembled by: [Generation 183](#G183)
 
 <a id="G19"></a>
 

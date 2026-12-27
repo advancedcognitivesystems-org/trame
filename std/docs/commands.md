@@ -152,10 +152,10 @@ Decides 7 branches of the code:
 - [Onboard](#Onboard), `src/code/commands/onboard.ts:33`, Rule, `(await run(settings.machine, machine)) !== exit.success`
 - [Onboard](#Onboard), `src/code/commands/onboard.ts:54`, Rule, `status === exit.success`
 - [Onboard](#Onboard), `src/code/commands/onboard.ts:55`, Rule, `status === detailed.changes`
-- [Onboard](#Onboard), `src/code/commands/onboard.ts:71`, Rule, `issue.node !== undefined && answering(issue.owner) && (a.verdict !== settings.approved || issue.node.owner !== by)`
-- [Onboard](#Onboard), `src/code/commands/onboard.ts:75`, Rule, `verdict === settings.approved`
-- [Onboard](#Onboard), `src/code/commands/onboard.ts:76`, Rule, `answer === undefined`
-- [Onboard](#Onboard), `src/code/commands/onboard.ts:77`, Rule, `!answer`
+- [Onboard](#Onboard), `src/code/commands/onboard.ts:69`, Rule, `issue.node !== undefined && answering(issue.owner) && (a.verdict !== settings.approved || issue.node.owner !== by)`
+- [Onboard](#Onboard), `src/code/commands/onboard.ts:73`, Rule, `verdict === settings.approved`
+- [Onboard](#Onboard), `src/code/commands/onboard.ts:74`, Rule, `answer === undefined`
+- [Onboard](#Onboard), `src/code/commands/onboard.ts:75`, Rule, `!answer`
 
 - Owner: trame
 - Used by: [Onboard](#Onboard)
@@ -382,10 +382,10 @@ Triggered by `command onboard`
 |---|---|
 | `by` | Who onboards: the person whose roles say which steps are theirs; followed by a handle |
 
-14 branches:
+13 branches:
 
 - Rule: 7
-- Data: 5
+- Data: 4
 - Answer: 2
 
 - Owner: trame
