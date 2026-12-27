@@ -1,16 +1,16 @@
 # Switches
 
-*Every branch of the product's code (each if, conditional expression, switch, logical operator outside a condition and catch), classed by what decides it, as of 26 December 2026. A word of a decision compared is a way of doing chosen inside a body: a strategy hidden there, refused until it is a strategy of a port that a binding chooses. The others are catalogued, the classes the product's scenarios must run both ways first.*
+*Every branch of the product's code (each if, conditional expression, switch, logical operator outside a condition and catch), classed by what decides it, as of 27 December 2026. A word of a decision compared is a way of doing chosen inside a body: a strategy hidden there, refused until it is a strategy of a port that a binding chooses. The others are catalogued, the classes the product's scenarios must run both ways first.*
 
-> **228 branches in 45 bodies; 0 strategies hidden**
+> **233 branches in 45 bodies; 0 strategies hidden**
 
 | Class | What decides it | Branches |
 |---|---|---|
 | Word of a decision | A decided value compared with a word: a way of doing chosen inside the body, refused | 0 |
-| Rule | A decided value against what the body receives or is answered: a rule of the product | 39 |
-| Data | What the body receives, or what a port answers with it: the product's data | 142 |
+| Rule | A decided value against what the body receives or is answered: a rule of the product | 41 |
+| Data | What the body receives, or what a port answers with it: the product's data | 144 |
 | Decided | A decided value alone: a flag, a threshold | 0 |
-| Answer | What a port answers alone, or a failure caught | 15 |
+| Answer | What a port answers alone, or a failure caught | 16 |
 | Own workings | Nothing the graph passes: the body's constants and its own values | 32 |
 
 <a id="rule"></a>
@@ -36,7 +36,9 @@ A decided value against what the body receives or is answered: a rule of the pro
 | [Merge a pull request](commands.md#MergePullRequest) | `src/code/commands/merge-pull-request.ts:36` | a truth | `!(await pulls.merge(repository, number, method))` | [The branches](repository.md#Branches), [Pull requests](repository.md#PullRequests), [How pull requests are opened](commands.md#PullRequestSettings) | not measured |
 | [Merge a pull request](commands.md#MergePullRequest) | `src/code/commands/merge-pull-request.ts:38` | an equality | `branch === read.head` | [The branches](repository.md#Branches), [Pull requests](repository.md#PullRequests), [How pull requests are opened](commands.md#PullRequestSettings) | not measured |
 | [Merge a pull request](commands.md#MergePullRequest) | `src/code/commands/merge-pull-request.ts:38` | a truth | `(await branches.update(read.base))` | [The branches](repository.md#Branches), [Pull requests](repository.md#PullRequests), [How pull requests are opened](commands.md#PullRequestSettings) | not measured |
-| [Onboard](commands.md#Onboard) | `src/code/commands/onboard.ts:22` | an equality | `(await programs.run({ program: launcher, args: line, dir: posix.currentDirectory, said })) !== exit.success` | [Programs run](tooling.md#ProgramRuns), [How a version is carried](commands.md#PropagationSettings), [How a project onboards its people](commands.md#OnboardingSettings) | not measured |
+| [Onboard](commands.md#Onboard) | `src/code/commands/onboard.ts:32` | an equality | `(await run(settings.machine, machine)) !== exit.success` | [Programs run](tooling.md#ProgramRuns), [How a version is carried](commands.md#PropagationSettings), [How a project onboards](commands.md#OnboardingSettings) | not measured |
+| [Onboard](commands.md#Onboard) | `src/code/commands/onboard.ts:53` | an equality | `status === exit.success` | [Programs run](tooling.md#ProgramRuns), [The project at hand](engine.md#TheProject), [How a version is carried](commands.md#PropagationSettings), [How a project onboards](commands.md#OnboardingSettings) | not measured |
+| [Onboard](commands.md#Onboard) | `src/code/commands/onboard.ts:54` | an equality | `status === detailed.changes` | [Programs run](tooling.md#ProgramRuns), [The project at hand](engine.md#TheProject), [How a version is carried](commands.md#PropagationSettings), [How a project onboards](commands.md#OnboardingSettings) | not measured |
 | [Open a pull request](commands.md#OpenPullRequest) | `src/code/commands/open-pull-request.ts:15` | an equality | `branch === base` | [The branches](repository.md#Branches), [How pull requests are opened](commands.md#PullRequestSettings) | not measured |
 | [Open a pull request](commands.md#OpenPullRequest) | `src/code/commands/open-pull-request.ts:18` | a presence | `changed === undefined` | [The branches](repository.md#Branches), [How pull requests are opened](commands.md#PullRequestSettings) | not measured |
 | [Open a pull request](commands.md#OpenPullRequest) | `src/code/commands/open-pull-request.ts:32` | a presence | `found` | [The branches](repository.md#Branches), [Pull requests](repository.md#PullRequests), [How pull requests are opened](commands.md#PullRequestSettings) | not measured |
@@ -99,7 +101,7 @@ What the body receives, or what a port answers with it: the product's data
 | [Files kept in memory](tooling.md#FilesInMemory) | 3 | 0 |
 | [Node's command line](tooling.md#NodeProgramCommands) | 4 | 0 |
 | [Programs run by Node](tooling.md#NodeProgramRuns) | 2 | 0 |
-| [Programs run in memory](tooling.md#ProgramRunsInMemory) | 2 | 0 |
+| [Programs run in memory](tooling.md#ProgramRunsInMemory) | 4 | 0 |
 | [Object](typescript.md#ObjectLiteral) | 1 | 1 |
 | [Property](typescript.md#Property) | 2 | 2 |
 
@@ -112,6 +114,7 @@ What a port answers alone, or a failure caught
 | Node | Branches | Run both ways |
 |---|---|---|
 | [Merge a pull request](commands.md#MergePullRequest) | 3 | 0 |
+| [Onboard](commands.md#Onboard) | 1 | 0 |
 | [Open a pull request](commands.md#OpenPullRequest) | 5 | 0 |
 | [Propagate](commands.md#Propagate) | 4 | 0 |
 | [The browser keeps the preferences](platform.md#BrowserPreferences) | 2 | 0 |

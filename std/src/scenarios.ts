@@ -19,20 +19,20 @@ import type { Trigger } from "#trame/kinds/entry-point"
 import { fn } from "#trame/kinds/function"
 import {
   OpenPullRequest, MergePullRequest, Propagate, PullRequestSettings, PropagationSettings, CommandWords, BringBack, BringingBackSettings, MakeSite, SiteSettings,
-  Onboard, OnboardingSettings, type OnboardingStep,
+  Onboard, OnboardingSettings, type Onboarding,
   type PullRequestWay, type Propagation, type BringingBackWay, type SiteWay,
 } from "./commands"
 import { BranchesInMemory, BranchesKept, PullRequestsInMemory, PullRequestsKept, RunsInMemory, RunsKept, type PullRequestOpen, type RunKept } from "./repository"
 import { Merging, MergedByAPerson, MergedWhenItHolds, MergedUnlessDecided, PlaceOnGitHubSettings, HistoryOnGitHub, type PlaceOnGitHub } from "./repository"
 import { Strategy, Adapter, Plugin } from "./patterns"
-import { ReadByTheEngine, LanguageReading, EvidenceInMemory, EvidenceKept } from "./engine"
+import { ReadByTheEngine, LanguageReading, EvidenceInMemory, EvidenceKept, ProjectCompiledHere, ProjectOfTheScenario, type ProjectChosen } from "./engine"
 import type { BroughtAnswer } from "#trame/kernel"
 import { TheClock, Waiting, HttpServing, LinesPrinted, ServerKept, LinesKept, ClockStopped, ServerInMemory, LinesInMemory, MachineTimers, ScenarioInstant } from "./running"
 import { NodeEvents } from "./system"
 import { Texts } from "./algebra"
 import { HtmlMarkup, CssStyleSheets, TypeScript } from "./languages"
 import { Counts, Sequences } from "./algebra"
-import { ExitStatus, Posix } from "./system"
+import { ExitStatus, DetailedExitCodes, Posix } from "./system"
 import { RepositoryApi, RepositoryKept, RepositoryInMemory, RepositoryCompared, EnvironmentCompared } from "./repository"
 import { PlatformMembers, MembersKept, MembersInMemory, MembersCompared, type MemberRight } from "./repository"
 import { TheCaller, CallerInMemory } from "./access"
@@ -63,6 +63,20 @@ export const InMemory = binding({
   follows: [Strategy],
   serves: [RealizedOnce],
   context: "A realization kept in memory is what a project's scenarios run in place of the device: it must keep its port's promise.",
+})
+
+/**
+ * The project of the onboarding's scenario, compiled by the engine that plays it
+ * In the library's scenarios, the project at hand is compiled by the engine that plays them, as on a machine it is
+ * compiled by the engine that runs the command: trame onboard reads its shipments there (std 0.60.0).
+ */
+export const CompiledByTheEngine = binding({
+  owner: "trame",
+  chooses: [ProjectCompiledHere],
+  environments: [Test],
+  follows: [Adapter],
+  serves: [RealizedOnce],
+  context: "A command computes from a graph the engine compiled: a graph a scenario wrote by hand would check the command against what its author thought the engine gives.",
 })
 
 /**
@@ -106,8 +120,9 @@ export const ScenarioChecks = catalog({
   messages: () => ({
     sameSeedSameDraws: () => "The same seed draws the same numbers, a text the same seed",
     onboardUsage: () => "Onboarding without a handle is refused, saying how to give it",
-    onboardedByRole: () => "Each step a role of the person takes runs in order at the repository's root, a shipment given who runs it; each step of others is said with the line its people type",
-    onboardingStops: () => "A step that fails stops the onboarding there, saying which",
+    onboardedByRole: () => "The machine is asked first; each shipment of the onboarding the person's role ships is shipped by them, at the repository's root; each of others is shipped as a dry run, and said by what it answers",
+    onboardingStops: () => "The machine that fails, or a step that fails, stops the onboarding there, saying which",
+    onboardingAll: () => "Someone who holds every role ships every step, and nothing is left",
     membersToGive: () => "Of the rights decided, a place gives what a person lacks or holds less of, and says who holds a right nobody decided; a greater right holds",
     membersGiven: () => "The rights given are read back as held, nothing taken away, the right nobody decided still said",
     membersUnread: () => "A place never set cannot be read",
@@ -335,32 +350,54 @@ export const ScenarioPropagation = fn({
   body: ({ data }) => data.propagation.settings,
 })
 
+/** A step of the sample's onboarding, as the scenario expects it said: its shipment, its title, its role. */
+interface StepExpected {
+  readonly ref: string
+  readonly title: string
+  readonly role: string
+}
+
 /**
  * What the onboarding's scenario decides
- * The steps of an onboarding (std 0.58.0): a machine every maintainer asks, a shipment an administrator ships, a command
- * an administrator runs; who onboards, and who is left.
+ * The project it compiles (#std/samples/onboarded) and its day; the words of the line; who onboards (bea, who maintains
+ * it) and who is left (ada, who administers it): the shipment of bea's role, and those of ada's, in the graph's order,
+ * another project's nodes (std 0.60.0).
  */
-export const OnboardingScenarioData = decision<{ readonly steps: readonly OnboardingStep[]; readonly me: string; readonly other: string }>({
+export const OnboardingScenarioData = decision<{
+  readonly project: ProjectChosen; readonly settings: Onboarding; readonly me: string; readonly other: string
+  readonly mine: readonly string[]; readonly theirs: readonly StepExpected[]
+}>({
   owner: "trame",
   value: {
-    steps: [
-      { role: "Maintainers", people: ["ada", "bea"], line: ["doctor"] },
-      { role: "Administrators", people: ["ada"], line: ["ship", "PeopleSet"], by: true },
-      { role: "Administrators", people: ["ada"], line: ["npm-trust-all"] },
-      { role: "Owners", people: ["bea"], line: ["approve"] },
+    project: { root: "#std/samples/onboarded", today: "2026-12-26" },
+    settings: { machine: ["doctor"], dryRun: "--dry-run" },
+    me: "bea", other: "ada",
+    mine: [foreign("product.MachinesSet")],
+    theirs: [
+      { ref: foreign("product.OnTheForge"), title: "The repository on its forge", role: "Administrators" },
+      { ref: foreign("product.OnTheRegistry"), title: "The packages on their registry", role: "Administrators" },
     ],
-    me: "ada", other: "bea",
   },
 })
 
 /**
  * The onboarding of the scenarios
- * The steps the scenario decides.
+ * The words of the line the scenario decides.
  */
 export const ScenarioOnboarding = fn({
   owner: "trame", implements: [OnboardingSettings], serves: [RealizedOnce],
   deps: { data: OnboardingScenarioData },
-  body: ({ data }) => ({ steps: data.steps }),
+  body: ({ data }) => data.settings,
+})
+
+/**
+ * The project the onboarding's scenario compiles
+ * The sample the scenario decides, at its day.
+ */
+export const TheOnboardedProject = fn({
+  owner: "trame", implements: [ProjectOfTheScenario], serves: [RealizedOnce],
+  deps: { data: OnboardingScenarioData },
+  body: ({ data }) => data.project,
 })
 
 /**
@@ -399,7 +436,7 @@ export const ScenarioPlaceOnGitHub = fn({
  */
 export const ScenarioSettings = binding({
   owner: "trame",
-  chooses: [ScenarioPullRequests, ScenarioPropagation, ScenarioBringingBack, ScenarioSite, ScenarioPlaceOnGitHub, ScenarioOnboarding],
+  chooses: [ScenarioPullRequests, ScenarioPropagation, ScenarioBringingBack, ScenarioSite, ScenarioPlaceOnGitHub, ScenarioOnboarding, TheOnboardedProject],
   environments: [Test],
   follows: [Strategy],
   serves: [RealizedOnce],
@@ -681,31 +718,62 @@ export const SiteMadeFromItsProjects = scenario({
 
 /**
  * Onboarded by role
- * trame onboard runs, in order, each step a role of the person takes, a shipment given who runs it; it says each step
- * left to others with the line they type; a step that fails stops it there (std 0.58.0).
+ * trame onboard on the sample project: the machine asked first; the shipment of bea's role shipped by her; ada's two
+ * shipped as dry runs, one that would change something, said left to ada with her line, and one already as the graph
+ * decides; then a dry run that fails, said left to ada unread. The machine that fails, or a step that fails, stops it
+ * there; ada, who holds both roles, ships every step and leaves none (std 0.58.0; the steps the graph's since 0.60.0).
  */
 export const OnboardedByRole = scenario({
   owner: "trame",
-  verifies: [Onboard, ScenarioOnboarding, ProgramRunsInMemory],
+  verifies: [Onboard, ScenarioOnboarding, TheOnboardedProject, ProjectCompiledHere, ProgramRunsInMemory],
   env: Test,
   deps: {
     onboard: Onboard, runs: ProgramRunsKept, data: OnboardingScenarioData, propagation: ScenarioData, say: CommandWords, checks: ScenarioChecks,
-    exit: ExitStatus, posix: Posix, counts: Counts,
+    exit: ExitStatus, detailed: DetailedExitCodes, posix: Posix, texts: Texts, counts: Counts,
   },
-  body: ({ onboard, runs, data, propagation, say, checks, exit, posix, counts }) => async (check) => {
+  body: ({ onboard, runs, data, propagation, say, checks, exit, detailed, posix, texts, counts }) => async (check) => {
     const { engine } = propagation.propagation.settings
+    const { machine, dryRun } = data.settings
+    const asked = (by: string) => onboard({ params: {}, body: { args: [], options: { by } } })
+    const launcher = texts.concat([posix.currentDirectory, posix.slash, engine.launcher])
+    const line = (ref: string, by: string) => [engine.ship, ref, engine.by, by]
+    const typed = (args: readonly string[]) => [launcher, ...args].join(texts.space)
+    const argsSince = (before: number) => JSON.stringify(runs.runs().slice(before).map((r) => r.args))
     const nameless = await onboard({ params: {}, body: { args: [] } })
     check(checks.onboardUsage(), nameless.status === exit.failure && JSON.stringify(nameless.body) === JSON.stringify([say.onboardUsage()]))
-    const done = await onboard({ params: {}, body: { args: [], options: { by: data.me } } })
-    const mine = data.steps.filter((s) => s.people.includes(data.me)).map((s) => (s.by === true ? [...s.line, engine.by, data.me] : s.line))
-    const [, ...left] = done.body as string[]
-    check(checks.onboardedByRole(), done.status === exit.success && JSON.stringify(runs.runs().map((r) => r.args)) === JSON.stringify(mine)
-      && runs.runs().every((r) => r.dir === posix.currentDirectory) && left.length === data.steps.filter((s) => !s.people.includes(data.me)).length
-      && left.every((l) => l.includes(data.other)))
-    runs.failIn(posix.currentDirectory)
+
+    const [forge, registry] = data.theirs
+    const [mine] = data.mine
+    const [asks] = machine
+    if (!forge || !registry || !mine || !asks) return
+    runs.answerIn(posix.currentDirectory, forge.ref, detailed.changes)
+    const done = await asked(data.me)
+    const expected = [machine, ...data.mine.map((ref) => line(ref, data.me)), ...data.theirs.map((s) => [...line(s.ref, data.me), dryRun])]
+    check(checks.onboardedByRole(), done.status === exit.success && argsSince(counts.zero) === JSON.stringify(expected)
+      && runs.runs().every((r) => r.dir === posix.currentDirectory)
+      && JSON.stringify(done.body) === JSON.stringify([
+        say.onboarded(data.me), say.leftTo(data.other, forge.role, typed(line(forge.ref, data.other))), say.alreadyAsDecided(registry.title),
+      ]))
+
+    runs.failIn(posix.currentDirectory, registry.ref)
+    const unread = await asked(data.me)
+    runs.succeedIn(posix.currentDirectory)
+    runs.failIn(posix.currentDirectory, asks)
     const before = runs.runs().length
-    const stopped = await onboard({ params: {}, body: { args: [], options: { by: data.me } } })
-    check(checks.onboardingStops(), stopped.status === exit.failure && runs.runs().length === counts.next(before))
+    const noMachine = await asked(data.me)
+    const asking = runs.runs().length
+    runs.succeedIn(posix.currentDirectory)
+    runs.failIn(posix.currentDirectory, mine)
+    const stopped = await asked(data.me)
+    check(checks.onboardingStops(), (unread.body as string[]).includes(say.leftUnchecked(data.other, registry.role, typed(line(registry.ref, data.other))))
+      && noMachine.status === exit.failure && asking === counts.next(before)
+      && stopped.status === exit.failure && !argsSince(asking).includes(forge.ref))
+    runs.succeedIn(posix.currentDirectory)
+
+    const all = runs.runs().length
+    const everything = await asked(data.other)
+    check(checks.onboardingAll(), everything.status === exit.success && JSON.stringify(everything.body) === JSON.stringify([say.onboarded(data.other)])
+      && argsSince(all) === JSON.stringify([machine, ...[...data.mine, ...data.theirs.map((s) => s.ref)].sort().map((ref) => line(ref, data.other))]))
   },
 })
 
@@ -1248,7 +1316,7 @@ export const HowTheScenariosRun = adr({
     "Strict judgment for the library itself": "a library's warnings are often what its projects decide (a port nobody realizes here)",
   },
   serves: [RealizedOnce],
-  appliedBy: [InMemory, WaitingAsAPersonWould, ScenarioSettings, ReadInTheEngine, FormatsOfTheScenarios, HistoryOfTheScenarios],
+  appliedBy: [InMemory, WaitingAsAPersonWould, ScenarioSettings, ReadInTheEngine, FormatsOfTheScenarios, HistoryOfTheScenarios, CompiledByTheEngine],
 })
 
 /**

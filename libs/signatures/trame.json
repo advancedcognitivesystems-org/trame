@@ -23,11 +23,11 @@
     },
     "std": {
       "at": ".trame/std",
-      "version": "0.59.0"
+      "version": "0.60.0"
     },
     "npm": {
       "at": ".trame/npm",
-      "version": "0.5.3"
+      "version": "0.6.0"
     }
   },
   "engine": ".trame/trame"

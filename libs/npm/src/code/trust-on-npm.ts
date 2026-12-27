@@ -9,9 +9,11 @@
 
 import { ArtifactEdge, ArtifactField, KindName, ShipmentField } from "#trame/kernel"
 import type { BodyOf } from "#trame/kernel"
+import type { CommandRequest } from "#trame/kinds/entry-point"
 import type { TrustOnNpm } from "../publication"
 
-const body: BodyOf<typeof TrustOnNpm> = ({ project, sources, origins: [, , npm], names, frozen, newest, cli, runs, say, exit, posix, counts, sequences, texts }) => async () => {
+const body: BodyOf<typeof TrustOnNpm> = ({ project, sources, origins: [, , npm], names, frozen, newest, cli, runs, say, exit, detailed, line, posix, counts, sequences, texts }) => async (req) => {
+  const { [line.dryRun]: dryRun } = (req as CommandRequest).body?.options ?? {}
   const { root, graph } = await project.compiled()
   const name = sequences.last(root.split(posix.slash)) ?? root
   const source = sources.find((s) => s.origin === npm)
@@ -35,6 +37,8 @@ const body: BodyOf<typeof TrustOnNpm> = ({ project, sources, origins: [, , npm],
   if (!found.read) return { status: exit.failure, body: [say.runsUnread(onNpm, file)] }
   const last = found.newest
   if (last?.failed !== true) return { status: exit.success, body: [say.notFailed(onNpm, file)] }
+  // As a dry run (since 0.6.0): what it would attach again and run, nothing done; the change waiting said by its status.
+  if (dryRun === true) return { status: detailed.changes, body: [say.wouldTrustAgain(onNpm, file, last.run)] }
   for (const id of cli.trusts(onNpm)) {
     if (!cli.revoke(onNpm, id)) return { status: exit.failure, body: [say.revokeRefused(onNpm, id)] }
   }

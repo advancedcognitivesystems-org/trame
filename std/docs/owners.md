@@ -1,10 +1,10 @@
 # Owners
 
-*What each person must decide, settle or watch on 26 December 2026, and what they own.*
+*What each person must decide, settle or watch on 27 December 2026, and what they own.*
 
 | Owner | To decide or settle | Errors | To watch | Owns |
 |---|---|---|---|---|
-| trame | 0 | 0 | 5 | 415 |
+| trame | 0 | 0 | 5 | 420 |
 
 <a id="trame"></a>
 
@@ -47,7 +47,8 @@
 | [Make the repository's site](commands.md#MakeSite) | Entry point | **held** |
 | [Merge a pull request](commands.md#MergePullRequest) | Entry point | **held** |
 | [Onboard](commands.md#Onboard) | Entry point | **held** |
-| [How a project onboards its people](commands.md#OnboardingSettings) | Port |  |
+| [The onboarding is the graph's](commands.md#OnboardingOfTheGraph) | Architecture decision | **held** |
+| [How a project onboards](commands.md#OnboardingSettings) | Port |  |
 | [Open a pull request](commands.md#OpenPullRequest) | Entry point | **held** |
 | [Propagate](commands.md#Propagate) | Entry point | **held** |
 | [How a version is carried](commands.md#PropagationSettings) | Port |  |
@@ -200,6 +201,7 @@
 | [Version 0.58.0](releases.md#R0_58_0) | Release |  |
 | [Version 0.59.0](releases.md#R0_59_0) | Release |  |
 | [Version 0.6.0](releases.md#R0_6_0) | Release |  |
+| [Version 0.60.0](releases.md#R0_60_0) | Release |  |
 | [Version 0.7.0](releases.md#R0_7_0) | Release |  |
 | [Version 0.8.0](releases.md#R0_8_0) | Release |  |
 | [Version 0.9.0](releases.md#R0_9_0) | Release |  |
@@ -271,6 +273,7 @@
 | [Timers](running.md#Waiting) | Port |  |
 | [Each way of merging where it is played](scenarios.md#ByAPersonPlayed) | Technical choice | **held** |
 | [Who calls, kept in memory](scenarios.md#CallerKeptInMemory) | Scenario | **held** |
+| [The project of the onboarding's scenario, compiled by the engine that plays it](scenarios.md#CompiledByTheEngine) | Technical choice | **held** |
 | [The device, in memory](scenarios.md#DeviceInMemory) | Scenario | **held** |
 | [Seeded draws keep their promise](scenarios.md#DrawsKeepTheirPromise) | Scenario | **held** |
 | [Every way of merging is played](scenarios.md#EachWayOfMergingPlayed) | Architecture decision | **held** |
@@ -315,6 +318,7 @@
 | [How the scenarios' site is made](scenarios.md#ScenarioSite) | Function | **held** |
 | [A site made from its projects](scenarios.md#SiteMadeFromItsProjects) | Scenario | **held** |
 | [Test](scenarios.md#Test) | Environment |  |
+| [The project the onboarding's scenario compiles](scenarios.md#TheOnboardedProject) | Function | **held** |
 | [The tooling, in memory](scenarios.md#ToolingInMemory) | Scenario | **held** |
 | [Waiting on the machine](scenarios.md#WaitingAsAPersonWould) | Technical choice | **held** |
 | [Merged when it holds](scenarios.md#WhenItHolds) | Environment |  |
@@ -339,6 +343,7 @@
 | [What it states, published](sdlc.md#StatementsPublished) | Obligation |  |
 | [The standard library](sdlc.md#TheLibrary) | Artefact | **unknown** |
 | [How a version is made](sdlc.md#VersionMode) | Policy |  |
+| [Exit statuses that say a change waits](system.md#DetailedExitCodes) | Standard |  |
 | [Exit status](system.md#ExitStatus) | Standard |  |
 | [Node.js process arguments](system.md#NodeArguments) | Standard |  |
 | [Node.js command line and child processes](system.md#NodeCli) | Standard |  |

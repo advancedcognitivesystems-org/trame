@@ -1,5 +1,5 @@
 import {
-  defineKind, field, edge, optionalEdge, hole, doc, keysOf, fieldsOf, Status, Severity, KindName, EdgeName, AnyTarget, ShipmentField, ShipmentEdge,
+  defineKind, field, optional, edge, optionalEdge, hole, doc, keysOf, fieldsOf, Status, Severity, KindName, EdgeName, AnyTarget, ShipmentField, ShipmentEdge,
   ArtifactEdge, CheckEdge, PolicyEdge, ObligationField, EvidenceSource,
   type Node, type View, type Graph, type GraphSketch, type ObligationReach, type ObligationFinding, type DerivedObligation, type Preceding, HoleCode,
 } from "../trame/kernel"
@@ -13,6 +13,9 @@ const say = words()
 const fields = {
   owner: field.owner(),
   [ShipmentField.target]: field.value<string>(say.shipmentTarget()),
+  // A step of the onboarding (since g182): what the people of its role ship to bring the project and themselves onto a
+  // platform, as trame onboard finds it.
+  [ShipmentField.onboarding]: optional(field.value<boolean>(say.shipmentOnboarding())),
 }
 const F = keysOf(fields)
 const edges = {
@@ -21,6 +24,8 @@ const edges = {
   [ShipmentEdge.deploys]: optionalEdge(edge.many([KindName.entry], { label: say.shipmentDeploys(), inverse: say.shipmentDeploysFor() })),
   [ShipmentEdge.environment]: optionalEdge(edge.one([KindName.environment], { label: say.shipmentEnvironment(), inverse: say.shipmentRunsFor() })),
   [ShipmentEdge.policy]: optionalEdge(edge.one([KindName.policy], { label: say.shipmentPolicy(), inverse: say.shipmentFollowedBy() })),
+  // Whose people ship it (since g182): trame ship refuses anyone else, but for a dry run.
+  [ShipmentEdge.by]: optionalEdge(edge.one([KindName.role], { label: say.shipmentBy(), inverse: say.shipmentShipsAsRole() })),
 }
 const E = keysOf(edges)
 
@@ -152,6 +157,9 @@ const kind = defineKind({
   },
 
   holes: (self, g) => [
+    // A step of the onboarding no role ships (since g182): onboard would give it to nobody.
+    ...(self.field(F.onboarding) === true && !g.from(self).out(E.by).exists()
+      ? [hole.error(HoleCode.onboardingWithoutRole, say.shipmentOnboardingWithoutRole(), self.owner)] : []),
     ...obligations(self, g)
       .filter((v) => standing(self, v) !== Status.held)
       .flatMap((v) => {
@@ -186,7 +194,11 @@ const kind = defineKind({
       return obligation ? [doc.ref(obligation), ...(via && via.ref !== v.ref ? [say.shipmentVia(), doc.ref(via)] : [])] : [say.shipmentDeclared(shipped)]
     }
     return [
-      doc.facts([{ label: say.shipmentTarget(), value: [doc.ident(String(self.field(F.target)))] }]),
+      doc.facts([
+        { label: say.shipmentTarget(), value: [doc.ident(String(self.field(F.target)))] },
+        ...g.from(self).out(E.by).nodes().map((r) => ({ label: say.shipmentBy(), value: [doc.ref(r)] })),
+        ...(self.field(F.onboarding) === true ? [{ label: say.shipmentOnboarding(), value: [say.shipmentOnboardingStep()] }] : []),
+      ]),
       doc.table([say.shipmentObligation(), say.shipmentStatus(), say.shipmentOrigin()],
         obligations(self, g).map((v) => [[doc.ref(v)], [doc.status(standing(self, v) ?? Status.unknown)], originOf(v)])),
       last ? doc.para(...say.shipmentLast(doc.date(last.at), last.by ?? texts.empty, last.url ? doc.ident(last.url) : undefined)) : doc.para(say.shipmentNever()),
@@ -208,6 +220,10 @@ interface ShipmentInput {
   deploys?: readonly Node<typeof KindName.entry>[]
   /** The environment the programs of the SDLC (what produces an artefact, runs a check, deploys) are assembled for. */
   environment?: Node<typeof KindName.environment>
+  /** The role whose people ship it: trame ship refuses anyone else, but for a dry run (since g182). */
+  by?: Node<typeof KindName.role>
+  /** A step of the onboarding, which trame onboard takes for the people of its role (since g182). */
+  onboarding?: boolean
 }
 
 /** `shipment({ owner, target: "preview", ships: [Page], policy: PreviewMode, deploys: [PublishPage], environment: Machine })` */

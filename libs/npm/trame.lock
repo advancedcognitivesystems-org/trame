@@ -3,6 +3,12 @@
     "product.ReachedFromNpm": {
       "statement": "124ccc0b"
     },
+    "publication.OnboardingLine": {
+      "statement": "7482f813",
+      "constants": "e6e6cee0",
+      "source": "eb7cdfa3",
+      "url": "6a09e667"
+    },
     "publication.PublicationLine": {
       "statement": "f7e9523f",
       "constants": "0aca6b95",

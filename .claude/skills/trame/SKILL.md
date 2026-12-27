@@ -80,6 +80,10 @@ on a decision's word in a body.
   `decision`, a shared operation in a `structure`, a closed set of words in a `vocabulary`, words for people in a
   `catalog` (a scenario's check labels too), a name shared by engine and language in a prelude vocabulary, a private
   value in the function's constants, what a number measures in a `quantity`.
+- A shipment may say whose people ship it (`by: Role`, g182): `trame ship` refuses anyone else, but for a dry run,
+  which passes `--dry-run` to the deploying entry points that declare it and exits 2 when one says a change waits (std's
+  `DetailedExitCodes`). `onboarding: true` (with `by`) makes it a step of the onboarding, which `trame onboard --by
+  <handle>` (std 0.60.0) derives from the graph: the machine first, the person's steps shipped, the others' as dry runs.
 - A decided value that names a node of its project links it (g180): `link(Node)`, typed `Ref<K>`, read as the node's
   reference, the graph holding that the value names it; another project's node is `foreign("Name")`. A text that is the
   name or reference of a node of the project, neither linked nor foreign, is an error (`named-by-text`); commands take a

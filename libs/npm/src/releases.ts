@@ -135,3 +135,16 @@ export const R0_5_3 = release({
   language: "shared",
   serves: [ReachedFromNpm],
 })
+
+/**
+ * Version 0.6.0
+ */
+export const R0_6_0 = release({
+  owner: "trame",
+  version: "0.6.0",
+  date: "2026-12-26",
+  what: "trame npm-onboard, at the repository's root: in each project npm names, npm-publish --first then npm-trust, each doing only what is left; --dry-run on all three says what they would do and does nothing, a change waiting said by std's DetailedExitCodes",
+  fingerprint: "355b6dfbd739264f",
+  language: "shared",
+  serves: [ReachedFromNpm],
+})

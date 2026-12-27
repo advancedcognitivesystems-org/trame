@@ -28,7 +28,7 @@ import { SampleAddOnsInOrder } from "./scenarios"
 import { OurWaysOfSealing, SealedInTheScenarios, EveryWayChecked, GitsKeyAtHand, NoKeyInTheScenarios, OurKeysOnGitHub } from "./shipping"
 import {
   SdlcInMemory, OurSettingsInTheScenarios, SdlcOnTheMachine, RepositoryWorkOnAMachine, AutoMergeOnTheMachine, AutoMergeInASession,
-  CommandsOfStd, CommandsWrittenOnce, WhatTheMachineMustHave,
+  CommandsOfStd, OnboardingOfStd, CommandsWrittenOnce, WhatTheMachineMustHave,
 } from "./sdlc"
 import { SealedByTheWaysChosen } from "#signatures/seals"
 import { KeysCheckedWherePublished } from "#signatures/published"
@@ -711,7 +711,7 @@ export const CommandsFromLibraries = adr({
   rejected: { "Commands of Trame's own": "any project of a repository opens pull requests and plans a build: written once, chosen by each" },
   serves: [WrittenOnce],
   adopts: [CommandsOfALibrary, CommandsTakenWhole],
-  appliedBy: [CommandsOfStd, CommandsWrittenOnce],
+  appliedBy: [CommandsOfStd, OnboardingOfStd, CommandsWrittenOnce],
 })
 
 /**

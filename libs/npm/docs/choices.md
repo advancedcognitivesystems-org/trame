@@ -1,6 +1,6 @@
 # Technical choices
 
-*What answers each port in each environment on 26 December 2026: a technical choice says what it chooses, where, the patterns it follows, why, and what it rejected. The code that uses a port never names what answers it.*
+*What answers each port in each environment on 27 December 2026: a technical choice says what it chooses, where, the patterns it follows, why, and what it rejected. The code that uses a port never names what answers it.*
 
 > **11 technical choices for 39 ports, in 3 environments**
 
@@ -49,7 +49,7 @@
 | Pattern | Status | Followed by |
 |---|---|---|
 | [Strategy](../.trame/std/docs/patterns.md#Strategy) | **held** | [npm, in memory](scenarios.md#NpmOfTheScenarios), [Played on the small project](scenarios.md#PlayedOnTheReleasedProject), [The repository's projects, run in memory](scenarios.md#RepositoryInMemory), [Merged once it holds, unless people decided](sdlc.md#OurWayOfMerging), [Judged as the language says](taken.md#LanguageJudgment), [Played on a small project](../.trame/commands/docs/scenarios.md#PlayedOnASmallProject), [Files in Markdown, the terminal in text](../.trame/commands/docs/scenarios.md#DocumentsAsFiles), [Figures in Mermaid and in text](../.trame/commands/docs/scenarios.md#FiguresOfTheDocuments), [In the language libs/documents decided](../.trame/commands/docs/scenarios.md#DocumentsLanguage), [The page, as a project makes it](../.trame/commands/docs/scenarios.md#PageAsAProjectMakesIt), [Where the small project is, on GitHub](../.trame/commands/docs/scenarios.md#TheSmallProjectPlaced), [In the language decided](../.trame/documents/docs/compositions.md#DocumentsInTheirLanguage), [Documents in their syntaxes](../.trame/documents/docs/compositions.md#DocumentsInTheirSyntaxes), [The scenarios' language](../.trame/documents/docs/scenarios.md#InTheScenariosLanguage), [Files in Markdown](../.trame/documents/docs/scenarios.md#FilesInMarkdown), [Figures in Mermaid](../.trame/documents/docs/scenarios.md#FiguresInMermaid), [The terminal in text](../.trame/documents/docs/scenarios.md#TerminalInText), [Figures at a terminal, as text](../.trame/documents/docs/scenarios.md#TerminalFiguresAsText), [The page in HTML](../.trame/documents/docs/scenarios.md#PageInHtml), [The page's figures in SVG](../.trame/documents/docs/scenarios.md#PageFiguresDrawn), [Judged as the language says](../.trame/judgment/docs/scenarios.md#LanguageJudgment), [Judged strictly](../.trame/judgment/docs/scenarios.md#StrictJudgment), [In memory](../.trame/std/docs/scenarios.md#InMemory), [The scenarios' settings](../.trame/std/docs/scenarios.md#ScenarioSettings), [Each way of merging where it is played](../.trame/std/docs/scenarios.md#ByAPersonPlayed), [Merged when it holds, where it is played](../.trame/std/docs/scenarios.md#WhenItHoldsPlayed) |
-| [Adapter](../.trame/std/docs/patterns.md#Adapter) | **held** | [The command, on a real graph](scenarios.md#CompiledByTheEngine), [Compiled by the engine that plays them](../.trame/commands/docs/scenarios.md#CompiledByTheEngine), [The page's files and its reading, as on a machine](../.trame/commands/docs/scenarios.md#PageFilesAsOnAMachine), [Waiting as a person would](../.trame/commands/docs/scenarios.md#WaitingOnTheMachine), [The small project, served](../.trame/commands/docs/scenarios.md#ServedFromTheSmallProject), [The page made on a machine](../.trame/documents/docs/compositions.md#ThePageOnAMachine), [The page in a browser](../.trame/documents/docs/compositions.md#ThePageInABrowser), [Read by the engine](../.trame/documents/docs/scenarios.md#LanguagesRead), [Style sheets read beside the library](../.trame/documents/docs/scenarios.md#SheetsRead), [Waiting on the machine](../.trame/std/docs/scenarios.md#WaitingAsAPersonWould), [Read by the engine that builds](../.trame/std/docs/scenarios.md#ReadInTheEngine) |
+| [Adapter](../.trame/std/docs/patterns.md#Adapter) | **held** | [The command, on a real graph](scenarios.md#CompiledByTheEngine), [Compiled by the engine that plays them](../.trame/commands/docs/scenarios.md#CompiledByTheEngine), [The page's files and its reading, as on a machine](../.trame/commands/docs/scenarios.md#PageFilesAsOnAMachine), [Waiting as a person would](../.trame/commands/docs/scenarios.md#WaitingOnTheMachine), [The small project, served](../.trame/commands/docs/scenarios.md#ServedFromTheSmallProject), [The page made on a machine](../.trame/documents/docs/compositions.md#ThePageOnAMachine), [The page in a browser](../.trame/documents/docs/compositions.md#ThePageInABrowser), [Read by the engine](../.trame/documents/docs/scenarios.md#LanguagesRead), [Style sheets read beside the library](../.trame/documents/docs/scenarios.md#SheetsRead), [The project of the onboarding's scenario, compiled by the engine that plays it](../.trame/std/docs/scenarios.md#CompiledByTheEngine), [Waiting on the machine](../.trame/std/docs/scenarios.md#WaitingAsAPersonWould), [Read by the engine that builds](../.trame/std/docs/scenarios.md#ReadInTheEngine) |
 | [Command](../.trame/std/docs/patterns.md#Command) | **held** | [Published on npm, from a machine](publication.md#PublishedFromAMachine), [The commands on a machine](../.trame/commands/docs/compositions.md#CommandsOnAMachine) |
 | [Plugin](../.trame/std/docs/patterns.md#Plugin) | **held** | [npm's source, the one origin of the scenarios](scenarios.md#NpmSourceOfTheScenarios), [The small project's history, on GitHub](../.trame/commands/docs/scenarios.md#HistoryOfTheSmallProject), [Answers in every format](../.trame/documents/docs/compositions.md#AnswersInEveryFormat), [The formats of the answers](../.trame/documents/docs/scenarios.md#FormatsOfTheAnswers), [The members of the scenarios](../.trame/std/docs/scenarios.md#MembersOfTheScenarios), [The formats of the scenarios](../.trame/std/docs/scenarios.md#FormatsOfTheScenarios), [The scenarios' history, on GitHub](../.trame/std/docs/scenarios.md#HistoryOfTheScenarios) |
 
@@ -59,7 +59,7 @@
 
 ### Published on npm, from a machine
 
-`PublishedFromAMachine` · `src/publication.ts:297`
+`PublishedFromAMachine` · `src/publication.ts:372`
 
 The command, with npm's source of the packages: a project takes it where its commands run, with npm's command line there (NpmOnTheMachine), Trame's names on npm and a library's releases (since 0.2.0); the command that attaches its workflow again, with GitHub's command line for its runs (since 0.5.0).
 
@@ -96,7 +96,7 @@ Consequences: A project takes it where its commands run, beside libs/commands' C
 
 ### npm, in memory
 
-`NpmOfTheScenarios` · `src/scenarios.ts:180` · status: **unknown**
+`NpmOfTheScenarios` · `src/scenarios.ts:181` · status: **unknown**
 
 npm answers only on the network, with an identity: the scenarios say what it holds and read what was published.
 
@@ -121,7 +121,7 @@ Context: npm answers only on the network, with a person's or a workflow's identi
 
 ### npm's source, the one origin of the scenarios
 
-`NpmSourceOfTheScenarios` · `src/scenarios.ts:188` · status: **held**
+`NpmSourceOfTheScenarios` · `src/scenarios.ts:189` · status: **held**
 
 In [Test](scenarios.md#Test):
 
@@ -142,7 +142,7 @@ Context: The scenarios play the source the library offers; the path and the regi
 
 ### The command, on a real graph
 
-`CompiledByTheEngine` · `src/scenarios.ts:198` · status: **held**
+`CompiledByTheEngine` · `src/scenarios.ts:199` · status: **held**
 
 The command reads the project the engine compiled: a graph a scenario wrote by hand would check it against what its author thought the engine gives.
 
@@ -165,7 +165,7 @@ Context: The command reads the project the engine compiled: a graph a scenario w
 
 ### Played on the small project
 
-`PlayedOnTheReleasedProject` · `src/scenarios.ts:206` · status: **unknown**
+`PlayedOnTheReleasedProject` · `src/scenarios.ts:207` · status: **unknown**
 
 In [Test](scenarios.md#Test):
 
@@ -186,7 +186,7 @@ Context: The library's own project is the one being compiled when its scenarios 
 
 ### The repository's projects, run in memory
 
-`RepositoryInMemory` · `src/scenarios.ts:269` · status: **held**
+`RepositoryInMemory` · `src/scenarios.ts:270` · status: **held**
 
 Each project's command runs as a program the scenario keeps, in a repository whose files are in memory; the runs of its workflows are kept in memory too (since 0.5.0).
 

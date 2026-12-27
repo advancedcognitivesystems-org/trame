@@ -22,7 +22,7 @@ import { PageRendering } from "#documents/rendering"
 import { Counts, Sequences, Texts, ValueTypes } from "#std/algebra"
 import { Layout, TrameCommands, TrameEnvironment, commandNames, AmendmentNaming, LanguageNames, ProjectStart, KeptCommands, WhatAProjectTakes } from "./conventions"
 import { PackageSources, AnswerFormats, LineWords, LongOptions, StandardOptions } from "#std/tooling"
-import { ExitStatus, NodeEvents, Posix, NodeEncodings, NodeModuleSpecifiers, NpmManifest } from "#std/system"
+import { ExitStatus, DetailedExitCodes, NodeEvents, Posix, NodeEncodings, NodeModuleSpecifiers, NpmManifest } from "#std/system"
 import { Sha256 } from "#std/algorithms"
 import { SemanticVersioning, Iso8601 } from "#std/measures"
 import { ReleaseIsSettled, LibraryReleaseNames } from "./libraries"
@@ -545,8 +545,10 @@ export const ProjectActs = fn({
  * pipelines shows): builds its artefacts (and those its checks read), runs the checks a program of the SDLC makes,
  * records what they found as evidence attributed to the person who ships; compiles again, and refuses while an
  * obligation does not hold, saying which and whose (requirement "Ship only what holds"); then runs the programs that
- * deploy it, in order, and writes its dossier. --dry-run stops before deploying. The programs of the SDLC are assembled
- * for the shipment's environment.
+ * deploy it, in order, and writes its dossier. --dry-run stops before deploying: each program that deploys and takes a
+ * dry run says what it would change, and the shipment's status says whether a change waits (since g182). A shipment
+ * its role's people ship is refused to anyone else, but as a dry run (since g182). The programs of the SDLC are
+ * assembled for the shipment's environment.
  */
 export const Ship = entryPoint({
   owner: "trame", in: TrameCli, for: Anyone, serves: [ShipOnlyWhatHolds],
@@ -558,6 +560,7 @@ export const Ship = entryPoint({
     currentProcess: Process, projectCommands: ProjectCommands, events: NodeEvents, reading: FileReading, writing: FileWriting, paths: Paths, encodings: NodeEncodings, terminal: Terminal,
     sequences: Sequences, counts: Counts, values: ValueTypes, engines: EngineFingerprint, messages: CommandMessages, page: ProjectPage,
     reader: SyntaxReader, gnu: GnuPositions, person: ProgramPerson, acts: ProjectActs, place: AmendmentPlace,
+    detailed: DetailedExitCodes, long: LongOptions, texts: Texts,
   },
   body: code.file<typeof import("./code/commands/ship").default>("./code/commands/ship.ts"),
 })

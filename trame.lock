@@ -993,6 +993,13 @@
       "statement": "9e8a6154",
       "rejected": "cea8ec14"
     },
+    "sdlc.OurOnboardingStepsRepealed": {
+      "statement": "d07445bf",
+      "owner": "6ee01ae8",
+      "why": "41edffc3",
+      "from": "6a09e667",
+      "repeals": "5a36eb43"
+    },
     "sdlc.OurPageLinksItsHistory": {
       "statement": "56f4a790",
       "context": "cb11da1f",

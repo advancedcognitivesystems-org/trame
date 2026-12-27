@@ -35,7 +35,7 @@ import { WebTreeSitter, Esbuild, StoppedClock, NoReportsInTest, NoInstallsInTest
 import { ReleaseRecords, EnginePin } from "./generations"
 import { PackageAudit } from "./packages"
 import { SdlcEvidence, ShipmentRunPlan, ShippingRecords, ProgramPerson, MeasureRecording, MeasureRecords } from "./shipping"
-import { ExitStatus, NodeEncodings, NodeModuleSpecifiers } from "#std/system"
+import { ExitStatus, DetailedExitCodes, NodeEncodings, NodeModuleSpecifiers } from "#std/system"
 import { Counts, Sequences, Texts, ValueTypes } from "#std/algebra"
 import { ServerSentEvents, Http } from "#std/web"
 import { TrameCommands, Layout, LanguageNames, ProjectStart, FrozenApi, WhatAProjectTakes, KeptCommands, InstallCommand } from "./conventions"
@@ -823,8 +823,10 @@ export const PageDelivered = scenario({
  * that run its preview elsewhere (each by its writer, from the plan the engine computes), records that they were built
  * and from which code, each record sealed, compiles again with that evidence, ships, and writes the dossier; a record
  * changed by hand afterwards is not counted, an error;
- * the preview, in a dry run, is delivered, the machine asked by trame doctor and its page checked by its program (each
- * answers it passed), and would ship, with nothing deployed and no dossier. trame evidence records a check made by hand by someone of its role, attributed to
+ * someone not of the role that ships the files is refused, but for a dry run (since g182); the preview, in a dry run, is
+ * delivered, the machine asked by trame doctor and its page checked by its program (each answers it passed), and its
+ * program that places the page says, as a dry run, that the page would change (since g182), with nothing deployed and
+ * no dossier. trame evidence records a check made by hand by someone of its role, attributed to
  * them; someone who is not of it is refused.
  */
 export const ShipmentsRun = scenario({
@@ -835,7 +837,7 @@ export const ShipmentsRun = scenario({
     ship: Ship, evidence: RecordEvidence, processLog: ProcessLog, writeLog: WriteLog, terminalLog: TerminalLog, currentProcess: Process, paths: Paths, trees: FileTrees,
     checks: SealChecks, writing: FileWriting, compiler: Compiler, clock: Clock, compilerMessages: CompilerMessages,
     layout: Layout, records: ShippingRecords, projects: ScenarioProjects, samples: ProjectSamples, line: TrameCommands, exitStatus: ExitStatus,
-    texts: Texts, counts: Counts, values: ValueTypes, messages: ScenarioMessages,
+    detailed: DetailedExitCodes, texts: Texts, counts: Counts, sequences: Sequences, values: ValueTypes, messages: ScenarioMessages,
   },
   body: (d) => async (check) => {
     const { processLog, writeLog, terminalLog, paths, layout, records, samples, line, exitStatus, messages } = d
@@ -851,6 +853,16 @@ export const ShipmentsRun = scenario({
     const runners = await d.ship({ params: { command: line.ship }, body: { args: [samples.shipments.runners, ...by] } })
     const dossiersOf = () => [...writeLog.written().keys()].filter((p) => p.startsWith(dossiers + paths.sep))
     check(messages.runnersShipped(samples.shipments.runners), runners.status === exitStatus.success && dossiersOf().length === d.counts.one)
+    // Shipped by its role's people only (since g182): someone else is refused, but for a dry run, which deploys nothing.
+    const stranger = [line.by, samples.handCheck.stranger]
+    let refusedToAStranger = false
+    try {
+      await d.ship({ params: { command: line.ship }, body: { args: [samples.shipments.runners, ...stranger] } })
+    } catch {
+      refusedToAStranger = terminalLog.lines().some((l) => l.startsWith(samples.handCheck.stranger))
+    }
+    const strangerDry = await d.ship({ params: { command: line.ship }, body: { args: [samples.shipments.runners, ...stranger, line.dryRun] } })
+    check(messages.shippedByItsRole(samples.shipments.runners), refusedToAStranger && strangerDry.status === exitStatus.success && dossiersOf().length === d.counts.one)
     const built = recorded().filter((e) => e.source === EvidenceSource.built)
     check(messages.builtWithItsCode(), d.counts.any(built) && built.every((e) => d.values.isText(e.code)))
     const sealed = recorded()
@@ -866,9 +878,14 @@ export const ShipmentsRun = scenario({
     // The preview starts the engine again for trame doctor, which asks the machine, then the program that checks its page.
     processLog.answer(d.texts.empty, exitStatus.success)
     processLog.answer(d.texts.empty, exitStatus.success)
+    // Its program that places the page takes a dry run (since g182), given the option: it answers that a change waits.
+    processLog.answer(d.texts.empty, d.detailed.changes)
+    const startedBefore = processLog.started().length
     const preview = await d.ship({ params: { command: line.ship }, body: { args: [samples.shipments.preview, ...by, line.dryRun] } })
+    const placing = d.sequences.last(processLog.started().slice(startedBefore))
     check(messages.previewWouldShip(samples.shipments.preview),
-      preview.status === exitStatus.success && d.counts.any(processLog.started()) && dossiersOf().length === d.counts.one)
+      preview.status === d.detailed.changes && d.counts.any(processLog.started()) && dossiersOf().length === d.counts.one
+      && placing !== undefined && placing.args.includes(line.dryRun))
     await d.evidence({ params: { command: line.evidence }, body: { args: [samples.handCheck.check, line.passed, ...by] } })
     const given = recorded().filter((e) => e.node.endsWith(samples.handCheck.check) && e.by === samples.handCheck.tester)
     check(messages.handEvidenceRecorded(samples.handCheck.check), d.counts.any(given))

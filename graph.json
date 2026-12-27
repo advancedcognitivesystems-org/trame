@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-26",
+  "generated": "2026-12-27",
   "nodes": [
     {
       "id": "approvals.ExampleShapeAmendmentApproval",
@@ -1003,7 +1003,7 @@
       "id": "command-scenarios.AdoptionRecorded",
       "kind": "scenario",
       "title": "An adoption recorded",
-      "source": "src/command-scenarios.ts:931",
+      "source": "src/command-scenarios.ts:948",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1039,7 +1039,7 @@
       "id": "command-scenarios.AdoptionSamples",
       "kind": "decision",
       "title": "What an adoption is checked with",
-      "source": "src/command-scenarios.ts:921",
+      "source": "src/command-scenarios.ts:938",
       "fields": {
         "owner": "trame",
         "value": {
@@ -1054,7 +1054,7 @@
       "id": "command-scenarios.AdvanceInMemory",
       "kind": "scenario",
       "title": "An advance, in memory",
-      "source": "src/command-scenarios.ts:1518",
+      "source": "src/command-scenarios.ts:1535",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1091,7 +1091,7 @@
           "status": "passed"
         },
         {
-          "name": "The candidate is accepted (  ✓ trame runs g182 |   ✓ reservations runs g182 | Advance succeeded.)",
+          "name": "The candidate is accepted (  ✓ trame runs g183 |   ✓ reservations runs g183 | Advance succeeded.)",
           "status": "passed"
         },
         {
@@ -1109,7 +1109,7 @@
       "id": "command-scenarios.AdvanceSamples",
       "kind": "decision",
       "title": "What the engines an advance starts answer in a scenario",
-      "source": "src/command-scenarios.ts:1496",
+      "source": "src/command-scenarios.ts:1513",
       "fields": {
         "owner": "trame",
         "value": {
@@ -1134,7 +1134,7 @@
       "id": "command-scenarios.AdvanceStopsOrRefuses",
       "kind": "scenario",
       "title": "An advance that stops, or refuses its candidate",
-      "source": "src/command-scenarios.ts:1559",
+      "source": "src/command-scenarios.ts:1576",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1173,7 +1173,7 @@
           "status": "passed"
         },
         {
-          "name": "A candidate that builds differently and breaks a law is refused, the differences written (  ✗ the generation in place, g181, archived no language that could be given to it | Differences with g181: differences.diff | Not accepted (requirement \"Accept a candidate\"): read the differences, then run again with --accept if they are wanted.)",
+          "name": "A candidate that builds differently and breaks a law is refused, the differences written (  ✗ the generation in place, g182, archived no language that could be given to it | Differences with g182: differences.diff | Not accepted (requirement \"Accept a candidate\"): read the differences, then run again with --accept if they are wanted.)",
           "status": "passed"
         },
         {
@@ -1491,7 +1491,7 @@
       "id": "command-scenarios.DoctorAsks",
       "kind": "scenario",
       "title": "The doctor",
-      "source": "src/command-scenarios.ts:1435",
+      "source": "src/command-scenarios.ts:1452",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1526,7 +1526,7 @@
       "id": "command-scenarios.EngineApiGiven",
       "kind": "scenario",
       "title": "The engine's API",
-      "source": "src/command-scenarios.ts:1164",
+      "source": "src/command-scenarios.ts:1181",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1572,7 +1572,7 @@
       "id": "command-scenarios.EvidenceBroughtBack",
       "kind": "scenario",
       "title": "Evidence brought back",
-      "source": "src/command-scenarios.ts:1028",
+      "source": "src/command-scenarios.ts:1045",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1617,7 +1617,7 @@
       "id": "command-scenarios.EvidenceForSomeone",
       "kind": "scenario",
       "title": "Evidence given for someone",
-      "source": "src/command-scenarios.ts:1072",
+      "source": "src/command-scenarios.ts:1089",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1661,7 +1661,7 @@
       "id": "command-scenarios.ExampleOutputRewritten",
       "kind": "scenario",
       "title": "An example's output written again",
-      "source": "src/command-scenarios.ts:1270",
+      "source": "src/command-scenarios.ts:1287",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1693,7 +1693,7 @@
       "id": "command-scenarios.ExamplesMet",
       "kind": "scenario",
       "title": "The examples of a project, met",
-      "source": "src/command-scenarios.ts:1287",
+      "source": "src/command-scenarios.ts:1304",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1718,7 +1718,7 @@
       "id": "command-scenarios.KindsCarried",
       "kind": "scenario",
       "title": "A library carries kinds",
-      "source": "src/command-scenarios.ts:1336",
+      "source": "src/command-scenarios.ts:1353",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1785,7 +1785,7 @@
       "id": "command-scenarios.LibraryCommandRun",
       "kind": "scenario",
       "title": "A command of a library the project chooses",
-      "source": "src/command-scenarios.ts:1306",
+      "source": "src/command-scenarios.ts:1323",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1916,7 +1916,7 @@
       "id": "command-scenarios.MeasuredOnDemand",
       "kind": "scenario",
       "title": "Measured on demand",
-      "source": "src/command-scenarios.ts:971",
+      "source": "src/command-scenarios.ts:988",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1972,7 +1972,7 @@
       "id": "command-scenarios.MeasureSamples",
       "kind": "decision",
       "title": "Who a measure is recorded for",
-      "source": "src/command-scenarios.ts:958",
+      "source": "src/command-scenarios.ts:975",
       "fields": {
         "owner": "trame",
         "value": {
@@ -2016,7 +2016,7 @@
       "id": "command-scenarios.PackagesInstalledWhereTheyLie",
       "kind": "scenario",
       "title": "A project's packages installed where they lie",
-      "source": "src/command-scenarios.ts:1464",
+      "source": "src/command-scenarios.ts:1481",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -2089,7 +2089,7 @@
       "id": "command-scenarios.PageAsTheProjectAssemblesIt",
       "kind": "scenario",
       "title": "The example's page, as it assembles it",
-      "source": "src/command-scenarios.ts:1201",
+      "source": "src/command-scenarios.ts:1218",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -2202,7 +2202,7 @@
       "id": "command-scenarios.PersonSamples",
       "kind": "decision",
       "title": "Who a program is given, in the scenarios",
-      "source": "src/command-scenarios.ts:890",
+      "source": "src/command-scenarios.ts:907",
       "fields": {
         "owner": "trame",
         "value": {
@@ -2221,7 +2221,7 @@
       "id": "command-scenarios.ProgramsGivenThePerson",
       "kind": "scenario",
       "title": "A program given the person who ships",
-      "source": "src/command-scenarios.ts:900",
+      "source": "src/command-scenarios.ts:917",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -2246,7 +2246,7 @@
       "id": "command-scenarios.ProjectCommandRun",
       "kind": "scenario",
       "title": "A command of the project",
-      "source": "src/command-scenarios.ts:1118",
+      "source": "src/command-scenarios.ts:1135",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -2588,7 +2588,7 @@
       "id": "command-scenarios.RewritingSamples",
       "kind": "decision",
       "title": "Declarations rewritten",
-      "source": "src/command-scenarios.ts:1231",
+      "source": "src/command-scenarios.ts:1248",
       "fields": {
         "owner": "trame",
         "value": {
@@ -2620,7 +2620,7 @@
       "id": "command-scenarios.ScenarioApplicationOwned",
       "kind": "amendment",
       "title": "The application of the scenarios is Trame's own",
-      "source": "src/command-scenarios.ts:1630",
+      "source": "src/command-scenarios.ts:1647",
       "fields": {
         "owner": "claude",
         "why": "Trame's verification no longer depends on one of its users: Poselia keeps its own versions and its own pace",
@@ -2637,7 +2637,7 @@
       "id": "command-scenarios.ScenarioPageOwned",
       "kind": "amendment",
       "title": "The page the scenarios deliver",
-      "source": "src/command-scenarios.ts:1639",
+      "source": "src/command-scenarios.ts:1656",
       "fields": {
         "owner": "claude",
         "why": "The application of the scenarios is examples/staged, whose page is StagedPage",
@@ -2679,7 +2679,7 @@
       "id": "command-scenarios.ShipmentsRun",
       "kind": "scenario",
       "title": "Shipments run, evidence given",
-      "source": "src/command-scenarios.ts:830",
+      "source": "src/command-scenarios.ts:832",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -2703,8 +2703,10 @@
           "samples": "command-scenarios.ProjectSamples",
           "line": "conventions.TrameCommands",
           "exitStatus": "std/system.ExitStatus",
+          "detailed": "std/system.DetailedExitCodes",
           "texts": "std/algebra.Texts",
           "counts": "std/algebra.Counts",
+          "sequences": "std/algebra.Sequences",
           "values": "std/algebra.ValueTypes",
           "messages": "messages.ScenarioMessages"
         },
@@ -2713,6 +2715,10 @@
       "result": [
         {
           "name": "RunnersWritten: its files written by their writers, shipped, with a dossier",
+          "status": "passed"
+        },
+        {
+          "name": "RunnersWritten is refused to someone not of the role that ships it, and shipped by them as a dry run, which deploys nothing",
           "status": "passed"
         },
         {
@@ -2746,7 +2752,7 @@
       "id": "command-scenarios.StagesShipped",
       "kind": "scenario",
       "title": "Stages shipped in order",
-      "source": "src/command-scenarios.ts:1386",
+      "source": "src/command-scenarios.ts:1403",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -3194,7 +3200,7 @@
       "id": "commands.CommandOrView",
       "kind": "entry",
       "title": "A command of the project, or a view",
-      "source": "src/commands.ts:592",
+      "source": "src/commands.ts:595",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -3377,14 +3383,14 @@
         }
       },
       "diagnostics": [
-        "warning: 4 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: values.isText(handle) (src/code/commands/sealing.ts:34, never the way at line 34), e.seal !== undefined (src/code/commands/sealing.ts:49, never the way at line 49), keys.get(by) (src/code/commands/sealing.ts:51, never the way at line 51), sealed (src/code/commands/sealing.ts:55, never the way not written)"
+        "warning: 3 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: values.isText(handle) (src/code/commands/sealing.ts:34, never the way at line 34), e.seal !== undefined (src/code/commands/sealing.ts:49, never the way at line 49), sealed (src/code/commands/sealing.ts:55, never the way not written)"
       ]
     },
     {
       "id": "commands.ExampleRewriting",
       "kind": "function",
       "title": "Rewriting an example",
-      "source": "src/commands.ts:608",
+      "source": "src/commands.ts:611",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -3409,7 +3415,7 @@
       "id": "commands.Examples",
       "kind": "entry",
       "title": "Examples",
-      "source": "src/commands.ts:620",
+      "source": "src/commands.ts:623",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -3443,7 +3449,7 @@
       "id": "commands.Help",
       "kind": "entry",
       "title": "Help",
-      "source": "src/commands.ts:635",
+      "source": "src/commands.ts:638",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -3903,7 +3909,7 @@
       "id": "commands.Release",
       "kind": "entry",
       "title": "Release a version",
-      "source": "src/commands.ts:571",
+      "source": "src/commands.ts:574",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -4011,7 +4017,7 @@
       "id": "commands.Ship",
       "kind": "entry",
       "title": "Ship",
-      "source": "src/commands.ts:551",
+      "source": "src/commands.ts:553",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -4052,7 +4058,10 @@
           "gnu": "std/text.GnuPositions",
           "person": "shipping.ProgramPerson",
           "acts": "commands.ProjectActs",
-          "place": "architecture.AmendmentPlace"
+          "place": "architecture.AmendmentPlace",
+          "detailed": "std/system.DetailedExitCodes",
+          "long": "std/tooling.LongOptions",
+          "texts": "std/algebra.Texts"
         },
         "body": {
           "file": "./code/commands/ship.ts",
@@ -4060,7 +4069,7 @@
         }
       },
       "diagnostics": [
-        "warning: 54 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: o.by === undefined (src/code/commands/ship.ts:96, never the way at line 96), o.for === undefined (src/code/commands/ship.ts:101, never the way at line 101), !found (src/code/commands/ship.ts:104, never the way at line 104), forWhom === undefined (src/code/commands/ship.ts:108, never the way at line 108), pipeline.errors.length (src/code/commands/ship.ts:125, never the way at line 125), forWhom !== undefined (src/code/commands/ship.ts:130, never the way at line 131), !role (src/code/commands/ship.ts:133, never run), Array.isArray(people) (src/code/commands/ship.ts:135, never run), !listed.includes(forWhom) (src/code/commands/ship.ts:136, never run), Array.isArray(declared) (src/code/commands/ship.ts:138, never run), d.agent === by && d.for === forWhom && deps.values.isText(d.until) (src/code/commands/ship.ts:139, never run), !inForce.length (src/code/commands/ship.ts:140, never run), stepsOf(p, PipelineStage.prove).find((s) => s.origin?.foundations)?.origin?.foundations?.problems (src/code/commands/ship.ts:146, never the way at line 146), foundations(pipeline) > zero (src/code/commands/ship.ts:147, never the way at line 147), !where (src/code/commands/ship.ts:157, never the way at line 157), !assembly (src/code/commands/ship.ts:162, never the way at line 162), emitErrors.length (src/code/commands/ship.ts:164, never the way at line 164), files.find((f) => f.launches) (src/code/commands/ship.ts:170, never the way at line 170), files.find((f) => !f.launches) (src/code/commands/ship.ts:171, never the way at line 171), !component (src/code/commands/ship.ts:188, never the way at line 188), trigger?.type === TriggerType.command (src/code/commands/ship.ts:190, never the way at line 190), made.inTheEngine (src/code/commands/ship.ts:194, never the way not written), code (src/code/commands/ship.ts:203, never run), deps.values.isText(code) (src/code/commands/ship.ts:209, never the way at line 209), fingerprint === undefined || fingerprint !== deps.sequences.last(last) (src/code/commands/ship.ts:222, never the way not written), producer?.kind === KindName.component (src/code/commands/ship.ts:229, never the way at line 229), head(out(step.node, EdgeName.environment)) (src/code/commands/ship.ts:229, never run), producer?.kind === KindName.entry (src/code/commands/ship.ts:230, never the way at line 231), code !== exitStatus.success (src/code/commands/ship.ts:232, never run), !runs (src/code/commands/ship.ts:237, never the way at line 237), settings (src/code/commands/ship.ts:239, never the way at line 239), then.length (src/code/commands/ship.ts:245, never the way at line 245), settings (src/code/commands/ship.ts:245, never the way at line 245), language (src/code/commands/ship.ts:249, never the way not written), errors.length (src/code/commands/ship.ts:253, never the way at line 253), producer?.kind === KindName.component && sdlc.built(path) !== undefined (src/code/commands/ship.ts:259, never the way at line 260), fingerprint === undefined (src/code/commands/ship.ts:262, never the way at line 262), command === line.init && o.by !== undefined (src/code/commands/ship.ts:277, never the way at line 277), environment (src/code/commands/ship.ts:277, never the way at line 277), code (src/code/commands/ship.ts:281, never the way at line 281), step.on (src/code/commands/ship.ts:286, never the way at line 286), passed (src/code/commands/ship.ts:288, never the way at line 288), s.standing ?? s.node.status (src/code/commands/ship.ts:301, never the way at line 301), shipment.result<{ gaps?: readonly { node: string; obligation: string; weight?: string }[] }>()?.gaps (src/code/commands/ship.ts:303, never the way at line 303), foundations(proven) > zero (src/code/commands/ship.ts:305, never the way at line 305), !deps.holds(obligations.map(statusOf)) || blocking.length (src/code/commands/ship.ts:306, never the way at line 307), comp.node(ref).first()?.title (src/code/commands/ship.ts:308, never run), o.promote === undefined (src/code/commands/ship.ts:326, never the way at line 326), o.accept (src/code/commands/ship.ts:326, never the way at line 326), code !== exitStatus.success (src/code/commands/ship.ts:331, never the way at line 332), v.kind === KindName.review (src/code/commands/ship.ts:341, never the way at line 341), v.kind === KindName.scenario (src/code/commands/ship.ts:350, never the way at line 350), shipment.result<{ reached?: readonly string[] }>()?.reached (src/code/commands/ship.ts:364, never the way at line 364), deployedAs === undefined (src/code/commands/ship.ts:367, never the way at line 367)"
+        "warning: 59 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: o.by === undefined (src/code/commands/ship.ts:101, never the way at line 101), o.for === undefined (src/code/commands/ship.ts:106, never the way at line 106), !found (src/code/commands/ship.ts:109, never the way at line 109), forWhom === undefined (src/code/commands/ship.ts:113, never the way at line 113), pipeline.errors.length (src/code/commands/ship.ts:130, never the way at line 130), forWhom (src/code/commands/ship.ts:135, never the way not written), Array.isArray(people) (src/code/commands/ship.ts:138, never the way at line 138), forWhom === undefined (src/code/commands/ship.ts:140, never the way not written), Array.isArray(declared) (src/code/commands/ship.ts:142, never run), d.agent === by && d.for === forWhom && deps.values.isText(d.until) (src/code/commands/ship.ts:143, never run), inForce.length (src/code/commands/ship.ts:144, never the way at line 144, 144), forWhom !== undefined (src/code/commands/ship.ts:153, never the way at line 154), role === undefined (src/code/commands/ship.ts:156, never run), refused !== undefined (src/code/commands/ship.ts:157, never run), stepsOf(p, PipelineStage.prove).find((s) => s.origin?.foundations)?.origin?.foundations?.problems (src/code/commands/ship.ts:163, never the way at line 163), foundations(pipeline) > zero (src/code/commands/ship.ts:164, never the way at line 164), !where (src/code/commands/ship.ts:174, never the way at line 174), !assembly (src/code/commands/ship.ts:179, never the way at line 179), emitErrors.length (src/code/commands/ship.ts:181, never the way at line 181), files.find((f) => f.launches) (src/code/commands/ship.ts:187, never the way at line 187), files.find((f) => !f.launches) (src/code/commands/ship.ts:188, never the way at line 188), !component (src/code/commands/ship.ts:205, never the way at line 205), trigger?.type === TriggerType.command (src/code/commands/ship.ts:207, never the way at line 207), made.inTheEngine (src/code/commands/ship.ts:211, never the way not written), code (src/code/commands/ship.ts:220, never run), deps.values.isText(code) (src/code/commands/ship.ts:226, never the way at line 226), fingerprint === undefined || fingerprint !== deps.sequences.last(last) (src/code/commands/ship.ts:239, never the way not written), producer?.kind === KindName.component (src/code/commands/ship.ts:246, never the way at line 246), head(out(step.node, EdgeName.environment)) (src/code/commands/ship.ts:246, never run), producer?.kind === KindName.entry (src/code/commands/ship.ts:247, never the way at line 248), code !== exitStatus.success (src/code/commands/ship.ts:249, never run), !runs (src/code/commands/ship.ts:254, never the way at line 254), settings (src/code/commands/ship.ts:256, never the way at line 256), then.length (src/code/commands/ship.ts:262, never the way at line 262), settings (src/code/commands/ship.ts:262, never the way at line 262), language (src/code/commands/ship.ts:266, never the way not written), errors.length (src/code/commands/ship.ts:270, never the way at line 270), producer?.kind === KindName.component && sdlc.built(path) !== undefined (src/code/commands/ship.ts:276, never the way at line 277), fingerprint === undefined (src/code/commands/ship.ts:279, never the way at line 279), command === line.init && o.by !== undefined (src/code/commands/ship.ts:294, never the way at line 294), environment (src/code/commands/ship.ts:294, never the way at line 294), code (src/code/commands/ship.ts:298, never the way at line 298), step.on (src/code/commands/ship.ts:303, never the way at line 303), passed (src/code/commands/ship.ts:305, never the way at line 305), s.standing ?? s.node.status (src/code/commands/ship.ts:318, never the way at line 318), shipment.result<{ gaps?: readonly { node: string; obligation: string; weight?: string }[] }>()?.gaps (src/code/commands/ship.ts:320, never the way at line 320), foundations(proven) > zero (src/code/commands/ship.ts:322, never the way at line 322), !deps.holds(obligations.map(statusOf)) || blocking.length (src/code/commands/ship.ts:323, never the way at line 324), comp.node(ref).first()?.title (src/code/commands/ship.ts:325, never run), trigger?.type === TriggerType.command (src/code/commands/ship.ts:340, never the way not written), trigger.options (src/code/commands/ship.ts:340, never the way at line 340), code !== exitStatus.success && code !== detailed.changes (src/code/commands/ship.ts:345, never the way at line 345), o.promote === undefined (src/code/commands/ship.ts:355, never the way at line 355), o.accept (src/code/commands/ship.ts:355, never the way at line 355), code !== exitStatus.success (src/code/commands/ship.ts:360, never the way at line 361), v.kind === KindName.review (src/code/commands/ship.ts:370, never the way at line 370), v.kind === KindName.scenario (src/code/commands/ship.ts:379, never the way at line 379), shipment.result<{ reached?: readonly string[] }>()?.reached (src/code/commands/ship.ts:393, never the way at line 393), deployedAs === undefined (src/code/commands/ship.ts:396, never the way at line 396)"
       ]
     },
     {
@@ -6971,7 +6980,7 @@
       "id": "messages.AdvanceMessages",
       "kind": "catalog",
       "title": "Messages of an advance",
-      "source": "src/messages.ts:895",
+      "source": "src/messages.ts:900",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -7014,7 +7023,7 @@
       "id": "messages.CountsInTheLanguage",
       "kind": "adr",
       "title": "A catalog counts in its language",
-      "source": "src/messages.ts:984",
+      "source": "src/messages.ts:989",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -7042,7 +7051,7 @@
       "id": "messages.EngineViewWords",
       "kind": "catalog",
       "title": "Words of Trame's views",
-      "source": "src/messages.ts:660",
+      "source": "src/messages.ts:662",
       "fields": {
         "owner": "trame",
         "messages": {
@@ -7056,7 +7065,7 @@
       "id": "messages.KindWords",
       "kind": "catalog",
       "title": "Words of the kinds",
-      "source": "src/messages.ts:640",
+      "source": "src/messages.ts:642",
       "fields": {
         "owner": "trame",
         "messages": {
@@ -7109,7 +7118,7 @@
       "id": "messages.PlatformMessages",
       "kind": "catalog",
       "title": "Messages of the platform",
-      "source": "src/messages.ts:670",
+      "source": "src/messages.ts:672",
       "fields": {
         "owner": "trame",
         "messages": "(function)"
@@ -7120,7 +7129,7 @@
       "id": "messages.ScenarioMessages",
       "kind": "catalog",
       "title": "Messages of the scenarios",
-      "source": "src/messages.ts:696",
+      "source": "src/messages.ts:698",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -7148,7 +7157,7 @@
       "id": "messages.ViewWords",
       "kind": "catalog",
       "title": "Words of the views",
-      "source": "src/messages.ts:650",
+      "source": "src/messages.ts:652",
       "fields": {
         "owner": "trame",
         "messages": {
@@ -7370,10 +7379,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "npm",
-        "version": "0.5.3",
+        "version": "0.6.0",
         "joins": "library",
         "from": "path",
-        "at": "libs/npm/releases/0.5.3"
+        "at": "libs/npm/releases/0.6.0"
       },
       "diagnostics": []
     },
@@ -7459,10 +7468,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "std",
-        "version": "0.59.0",
+        "version": "0.60.0",
         "joins": "library",
         "from": "path",
-        "at": "std/releases/0.59.0"
+        "at": "std/releases/0.60.0"
       },
       "diagnostics": []
     },
@@ -11267,6 +11276,22 @@
       "diagnostics": []
     },
     {
+      "id": "releases.G182",
+      "kind": "release",
+      "title": "Generation 182",
+      "source": "src/releases.ts:2715",
+      "fields": {
+        "owner": "trame",
+        "version": "g182",
+        "date": "2026-12-27",
+        "what": "A shipment says the role whose people ship it (by), which trame ship holds to but for a dry run; a dry run passes --dry-run to the deploying programs that declare it, and says by its status whether a change waits; a shipment marked onboarding is a step trame onboard derives from the graph",
+        "fingerprint": "e492516ba45295a3",
+        "language": "shared",
+        "archive": "c27febae47a32d0d"
+      },
+      "diagnostics": []
+    },
+    {
       "id": "releases.G19",
       "kind": "release",
       "title": "Generation 19",
@@ -14037,7 +14062,7 @@
       "id": "sdlc.AdvanceAGeneration",
       "kind": "entry",
       "title": "Advance",
-      "source": "src/sdlc.ts:1526",
+      "source": "src/sdlc.ts:1587",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -14074,7 +14099,7 @@
       "id": "sdlc.AdvancedInOneCommand",
       "kind": "scenario",
       "title": "A generation advanced in one command",
-      "source": "src/sdlc.ts:1553",
+      "source": "src/sdlc.ts:1614",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -14108,7 +14133,7 @@
       "id": "sdlc.AdvanceSample",
       "kind": "decision",
       "title": "Who advances, and what changes",
-      "source": "src/sdlc.ts:1542",
+      "source": "src/sdlc.ts:1603",
       "fields": {
         "owner": "trame",
         "value": {
@@ -14122,7 +14147,7 @@
       "id": "sdlc.ApartFromTrame",
       "kind": "adr",
       "title": "A project that uses Trame keeps its own workflows",
-      "source": "src/sdlc.ts:1075",
+      "source": "src/sdlc.ts:1122",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -14146,7 +14171,14 @@
         "owner": "trame",
         "trigger": {
           "type": "command",
-          "name": "apply-repository-settings"
+          "name": "apply-repository-settings",
+          "help": "Sets Trame's repository on GitHub as the graph decides, then reads it back",
+          "options": [
+            {
+              "name": "dry-run",
+              "meaning": "reads the repository and says what it would set, setting nothing: a change waiting is said by its status (since g182)"
+            }
+          ]
         },
         "deps": {
           "repository": "std/repository.RepositoryApi",
@@ -14155,6 +14187,8 @@
           "compared": "std/repository.RepositoryCompared",
           "say": "sdlc.SdlcWords",
           "exit": "std/system.ExitStatus",
+          "detailed": "std/system.DetailedExitCodes",
+          "line": "conventions.TrameCommands",
           "counts": "std/algebra.Counts"
         },
         "body": {
@@ -14163,7 +14197,7 @@
         }
       },
       "diagnostics": [
-        "warning: 5 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: refused !== undefined (src/code/sdlc/apply-the-repository-settings.ts:10, never the way at line 10), state === undefined (src/code/sdlc/apply-the-repository-settings.ts:12, never the way at line 12), counts.isEmpty(differences) (src/code/sdlc/apply-the-repository-settings.ts:14, never the way at line 16), JSON.stringify(d.decided) (src/code/sdlc/apply-the-repository-settings.ts:18, never run), JSON.stringify(d.found) (src/code/sdlc/apply-the-repository-settings.ts:18, never run)"
+        "warning: 7 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: found === undefined (src/code/sdlc/apply-the-repository-settings.ts:13, never the way at line 13), JSON.stringify(d.decided) (src/code/sdlc/apply-the-repository-settings.ts:17, never the way at line 17), refused !== undefined (src/code/sdlc/apply-the-repository-settings.ts:20, never the way at line 20), state === undefined (src/code/sdlc/apply-the-repository-settings.ts:22, never the way at line 22), counts.isEmpty(differences) (src/code/sdlc/apply-the-repository-settings.ts:24, never the way at line 26), JSON.stringify(d.decided) (src/code/sdlc/apply-the-repository-settings.ts:28, never run), JSON.stringify(d.found) (src/code/sdlc/apply-the-repository-settings.ts:28, never run)"
       ]
     },
     {
@@ -14190,7 +14224,7 @@
       "id": "sdlc.AutoMergeInASession",
       "kind": "binding",
       "title": "GitHub merges once it holds, asked in a session",
-      "source": "src/sdlc.ts:1386",
+      "source": "src/sdlc.ts:1447",
       "status": "unknown",
       "fields": {
         "owner": "trame",
@@ -14202,7 +14236,7 @@
       "id": "sdlc.AutoMergeOnTheMachine",
       "kind": "binding",
       "title": "GitHub merges once it holds, asked by its command line",
-      "source": "src/sdlc.ts:1374",
+      "source": "src/sdlc.ts:1435",
       "status": "unknown",
       "fields": {
         "owner": "trame",
@@ -14233,7 +14267,7 @@
         "owner": "trame"
       },
       "result": {
-        "code": "aafaf6cb"
+        "code": "67616f68"
       },
       "diagnostics": []
     },
@@ -14247,7 +14281,7 @@
         "owner": "trame"
       },
       "result": {
-        "code": "4ae76860"
+        "code": "46e9bb13"
       },
       "diagnostics": []
     },
@@ -14255,7 +14289,7 @@
       "id": "sdlc.CommandsOfStd",
       "kind": "binding",
       "title": "The commands Trame takes from std",
-      "source": "src/sdlc.ts:1332",
+      "source": "src/sdlc.ts:1379",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -14270,7 +14304,7 @@
       "id": "sdlc.CommandsWrittenOnce",
       "kind": "binding",
       "title": "The commands Trame takes from libs/commands",
-      "source": "src/sdlc.ts:1348",
+      "source": "src/sdlc.ts:1409",
       "status": "unknown",
       "fields": {
         "owner": "trame",
@@ -14289,7 +14323,7 @@
         "owner": "trame"
       },
       "result": {
-        "code": "03cb233b"
+        "code": "80c53bd9"
       },
       "diagnostics": []
     },
@@ -14316,7 +14350,7 @@
       },
       "result": {
         "path": "out/local/trame-cli.ts",
-        "code": "5f3012d3"
+        "code": "5f88e991"
       },
       "diagnostics": []
     },
@@ -14361,7 +14395,7 @@
       "id": "sdlc.GenerationsOfTheLanguage",
       "kind": "implementation",
       "title": "The language's generations, on npm",
-      "source": "src/sdlc.ts:1111",
+      "source": "src/sdlc.ts:1158",
       "status": "unknown",
       "fields": {
         "owner": "trame",
@@ -14388,7 +14422,7 @@
       "id": "sdlc.GenerationsPublished",
       "kind": "binding",
       "title": "Trame's generations published from a machine",
-      "source": "src/sdlc.ts:1129",
+      "source": "src/sdlc.ts:1177",
       "status": "unknown",
       "fields": {
         "owner": "trame"
@@ -14399,13 +14433,20 @@
       "id": "sdlc.GiveThePeople",
       "kind": "entry",
       "title": "Give the roles the graph gives",
-      "source": "src/sdlc.ts:715",
+      "source": "src/sdlc.ts:730",
       "status": "held",
       "fields": {
         "owner": "trame",
         "trigger": {
           "type": "command",
-          "name": "apply-people"
+          "name": "apply-people",
+          "help": "Gives on Trame's repository on GitHub each right the graph's roles give, then reads it back",
+          "options": [
+            {
+              "name": "dry-run",
+              "meaning": "reads who holds which role and says each right it would give, giving nothing: a change waiting is said by its status (since g182)"
+            }
+          ]
         },
         "deps": {
           "members": "std/repository.PlatformMembers",
@@ -14415,6 +14456,8 @@
           "compared": "std/repository.MembersCompared",
           "say": "sdlc.SdlcWords",
           "exit": "std/system.ExitStatus",
+          "detailed": "std/system.DetailedExitCodes",
+          "line": "conventions.TrameCommands",
           "counts": "std/algebra.Counts"
         },
         "body": {
@@ -14423,14 +14466,14 @@
         }
       },
       "diagnostics": [
-        "warning: 3 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: found === undefined (src/code/sdlc/give-the-people.ts:14, never the way at line 14), refused !== undefined (src/code/sdlc/give-the-people.ts:16, never the way at line 16), after === undefined (src/code/sdlc/give-the-people.ts:18, never the way at line 18)"
+        "warning: 3 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: found === undefined (src/code/sdlc/give-the-people.ts:15, never the way at line 15), refused !== undefined (src/code/sdlc/give-the-people.ts:26, never the way at line 26), after === undefined (src/code/sdlc/give-the-people.ts:28, never the way at line 28)"
       ]
     },
     {
       "id": "sdlc.GivingThePeople",
       "kind": "scenario",
       "title": "The roles are given as the graph gives them",
-      "source": "src/sdlc.ts:749",
+      "source": "src/sdlc.ts:767",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -14443,6 +14486,8 @@
           "data": "sdlc.PeopleScenarioData",
           "say": "sdlc.SdlcWords",
           "exit": "std/system.ExitStatus",
+          "detailed": "std/system.DetailedExitCodes",
+          "line": "conventions.TrameCommands",
           "counts": "std/algebra.Counts",
           "messages": "messages.ScenarioMessages"
         },
@@ -14459,6 +14504,10 @@
         },
         {
           "name": "Beside a stranger who holds a role the graph does not give, giving takes nothing away and fails naming them",
+          "status": "passed"
+        },
+        {
+          "name": "As a dry run, each right missing is said and nothing given; once given, nothing would change, and who holds a role no role gives is said still",
           "status": "passed"
         }
       ],
@@ -14504,7 +14553,7 @@
         "owner": "trame"
       },
       "result": {
-        "code": "29f724cd"
+        "code": "3ffbacb2"
       },
       "diagnostics": []
     },
@@ -14545,7 +14594,7 @@
       "id": "sdlc.HowAGenerationAdvances",
       "kind": "decision",
       "title": "How a generation advances",
-      "source": "src/sdlc.ts:1511",
+      "source": "src/sdlc.ts:1572",
       "fields": {
         "owner": "trame",
         "value": {
@@ -15428,8 +15477,10 @@
           "sdlc.MergedByPeopleWhenTheyDecided",
           "sdlc.MergeMode",
           "sdlc.NextGeneration",
+          "sdlc.NpmSet",
           "sdlc.NpmSettings",
           "sdlc.NpmWorkflow",
+          "sdlc.OnboardingOfStd",
           "sdlc.OneSiteFromTheGraphs",
           "sdlc.OnNpm",
           "sdlc.OpeningTheGraphPage",
@@ -15441,6 +15492,7 @@
           "sdlc.OurMachineSettings",
           "sdlc.OurOnboarding",
           "sdlc.OurOnboardingSteps",
+          "sdlc.OurOnboardingStepsRepealed",
           "sdlc.OurPageLinksItsHistory",
           "sdlc.OurPlaceChosen",
           "sdlc.OurPlaceOnGitHub",
@@ -15568,7 +15620,7 @@
         "owner": "trame"
       },
       "result": {
-        "code": "de987df5"
+        "code": "df78eb77"
       },
       "diagnostics": [
         "warning: To run: trame ship runs it on the artefacts it checks"
@@ -15661,7 +15713,7 @@
       "id": "sdlc.MainBranchAmendment",
       "kind": "amendment",
       "title": "D2, decided on 4 and 5 December: the repository's site is published on GitHub Pages by its workflow (SiteWorkflow)",
-      "source": "src/sdlc.ts:1578",
+      "source": "src/sdlc.ts:1639",
       "fields": {
         "owner": "claude",
         "why": "D2, decided on 4 and 5 December: the repository's site is published on GitHub Pages by its workflow (SiteWorkflow)",
@@ -15679,7 +15731,7 @@
       "id": "sdlc.MainBranchAmendment2",
       "kind": "amendment",
       "title": "C7: libs/access is a project of the repository; its check is required on each pull request",
-      "source": "src/sdlc.ts:1583",
+      "source": "src/sdlc.ts:1644",
       "fields": {
         "owner": "claude",
         "why": "C7: libs/access is a project of the repository; its check is required on each pull request",
@@ -15710,7 +15762,7 @@
       "id": "sdlc.MainBranchAmendment3",
       "kind": "amendment",
       "title": "C4: libs/signatures is a project of the repository; its check is required on each pull request",
-      "source": "src/sdlc.ts:1598",
+      "source": "src/sdlc.ts:1659",
       "fields": {
         "owner": "claude",
         "why": "C4: libs/signatures is a project of the repository; its check is required on each pull request",
@@ -15742,7 +15794,7 @@
       "id": "sdlc.MainBranchAmendment4",
       "kind": "amendment",
       "title": "Poselia's check no longer required",
-      "source": "src/sdlc.ts:1605",
+      "source": "src/sdlc.ts:1666",
       "fields": {
         "owner": "trame",
         "why": "Poselia uses Trame and is not part of it: its check, failing, would keep any pull request of Trame's from merging",
@@ -15773,7 +15825,7 @@
       "id": "sdlc.MainBranchAmendment5",
       "kind": "amendment",
       "title": "libs/npm's check required",
-      "source": "src/sdlc.ts:1612",
+      "source": "src/sdlc.ts:1673",
       "fields": {
         "owner": "trame",
         "why": "libs/npm joined Trame's projects on 16 December without its check joining those MainBranch requires",
@@ -15805,7 +15857,7 @@
       "id": "sdlc.MainBranchAmendment6",
       "kind": "amendment",
       "title": "libs/github's check, required",
-      "source": "src/sdlc.ts:1618",
+      "source": "src/sdlc.ts:1679",
       "fields": {
         "owner": "trame",
         "why": "libs/github joined Trame's projects on 26 December: its check joins those MainBranch requires",
@@ -15891,7 +15943,7 @@
       "id": "sdlc.NextGeneration",
       "kind": "shipment",
       "title": "The next generation",
-      "source": "src/sdlc.ts:831",
+      "source": "src/sdlc.ts:878",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -16823,10 +16875,99 @@
       "diagnostics": []
     },
     {
+      "id": "sdlc.NpmSet",
+      "kind": "shipment",
+      "title": "The repository on npm",
+      "source": "src/sdlc.ts:826",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "target": "npm",
+        "onboarding": true
+      },
+      "result": {
+        "derived": [
+          {
+            "node": "architecture.KnownEffects",
+            "via": "architecture.KnownEffects",
+            "obligation": "sdlc.ArchitectureRuled"
+          },
+          {
+            "node": "architecture.OnlyCommandsWrite",
+            "via": "architecture.OnlyCommandsWrite",
+            "obligation": "sdlc.ArchitectureRuled"
+          },
+          {
+            "node": "architecture.RenderingWithoutGraph",
+            "via": "architecture.RenderingWithoutGraph",
+            "obligation": "sdlc.ArchitectureRuled"
+          },
+          {
+            "node": "sdlc.OurCommandsSettled",
+            "via": "sdlc.OurPropagation",
+            "obligation": "sdlc.EngineVerified"
+          },
+          {
+            "node": "sdlc.CandidateRunsOnTheMachine",
+            "via": "platform.DiskTrees",
+            "obligation": "sdlc.EngineVerified"
+          },
+          {
+            "node": "scenarios.CompileExample",
+            "via": "platform.NodePaths",
+            "obligation": "sdlc.EngineVerified"
+          },
+          {
+            "node": "command-scenarios.ManifestWritten",
+            "via": "platform.LocalPaths",
+            "obligation": "sdlc.EngineVerified"
+          },
+          {
+            "node": "command-scenarios.PackagesUpgraded",
+            "via": "platform.LocalPaths",
+            "obligation": "sdlc.EngineVerified"
+          },
+          {
+            "node": "command-scenarios.LibraryReleased",
+            "via": "platform.LocalRegistry",
+            "obligation": "sdlc.EngineVerified"
+          },
+          {
+            "node": "command-scenarios.RegistryFilled",
+            "via": "platform.LocalRegistry",
+            "obligation": "sdlc.EngineVerified"
+          }
+        ],
+        "gaps": [],
+        "preceded": [],
+        "reached": [
+          "conventions.Layout",
+          "conventions.ProjectStart",
+          "conventions.TrameCommands",
+          "conventions.TrameEnvironment",
+          "platform.TestDay",
+          "sdlc.RepositoryProjects",
+          "sdlc.OurPropagation",
+          "platform.DiskTrees",
+          "platform.DiskWriting",
+          "platform.DiskReading",
+          "platform.NodePaths",
+          "platform.LocalPaths",
+          "platform.LocalRegistryPlace",
+          "platform.LocalRegistry",
+          "generations.Releases",
+          "generations.ReleaseRecords",
+          "conventions.LanguageNames",
+          "sdlc.GenerationsOfTheLanguage"
+        ]
+      },
+      "diagnostics": []
+    },
+    {
       "id": "sdlc.NpmSettings",
       "kind": "decision",
       "title": "How a generation is published on npm",
-      "source": "src/sdlc.ts:1151",
+      "source": "src/sdlc.ts:1199",
       "fields": {
         "owner": "trame",
         "value": {
@@ -16863,7 +17004,7 @@
       "id": "sdlc.NpmWorkflow",
       "kind": "artifact",
       "title": "The npm workflow",
-      "source": "src/sdlc.ts:1164",
+      "source": "src/sdlc.ts:1212",
       "status": "unknown",
       "fields": {
         "owner": "trame",
@@ -16879,10 +17020,21 @@
       ]
     },
     {
+      "id": "sdlc.OnboardingOfStd",
+      "kind": "binding",
+      "title": "The onboarding Trame takes from std",
+      "source": "src/sdlc.ts:1395",
+      "status": "held",
+      "fields": {
+        "owner": "trame"
+      },
+      "diagnostics": []
+    },
+    {
       "id": "sdlc.OneSiteFromTheGraphs",
       "kind": "adr",
       "title": "One site, made from the graphs",
-      "source": "src/sdlc.ts:1092",
+      "source": "src/sdlc.ts:1139",
       "status": "unknown",
       "fields": {
         "owner": "trame",
@@ -16899,7 +17051,7 @@
       "id": "sdlc.OnNpm",
       "kind": "shipment",
       "title": "On npm",
-      "source": "src/sdlc.ts:1143",
+      "source": "src/sdlc.ts:1191",
       "status": "unknown",
       "fields": {
         "owner": "trame",
@@ -17429,8 +17581,10 @@
           "sdlc.MergedByPeopleWhenTheyDecided",
           "sdlc.MergeMode",
           "sdlc.NextGeneration",
+          "sdlc.NpmSet",
           "sdlc.NpmSettings",
           "sdlc.NpmWorkflow",
+          "sdlc.OnboardingOfStd",
           "sdlc.OneSiteFromTheGraphs",
           "sdlc.OnNpm",
           "sdlc.OpeningTheGraphPage",
@@ -17442,6 +17596,7 @@
           "sdlc.OurMachineSettings",
           "sdlc.OurOnboarding",
           "sdlc.OurOnboardingSteps",
+          "sdlc.OurOnboardingStepsRepealed",
           "sdlc.OurPageLinksItsHistory",
           "sdlc.OurPlaceChosen",
           "sdlc.OurPlaceOnGitHub",
@@ -17626,7 +17781,7 @@
       "id": "sdlc.OurCommandsSettled",
       "kind": "scenario",
       "title": "Trame's settings, as std's commands read them",
-      "source": "src/sdlc.ts:1472",
+      "source": "src/sdlc.ts:1533",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -17667,7 +17822,7 @@
       "id": "sdlc.OurHistoryLinked",
       "kind": "scenario",
       "title": "Trame's history is read on GitHub",
-      "source": "src/sdlc.ts:1453",
+      "source": "src/sdlc.ts:1514",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -17693,7 +17848,7 @@
       "id": "sdlc.OurHistoryOnGitHub",
       "kind": "binding",
       "title": "Trame's history, on GitHub",
-      "source": "src/sdlc.ts:1411",
+      "source": "src/sdlc.ts:1472",
       "status": "held",
       "fields": {
         "owner": "trame"
@@ -17740,15 +17895,12 @@
       "id": "sdlc.OurOnboarding",
       "kind": "function",
       "title": "Trame's onboarding",
-      "source": "src/sdlc.ts:1294",
+      "source": "src/sdlc.ts:1353",
       "status": "held",
       "fields": {
         "owner": "trame",
         "deps": {
-          "steps": "sdlc.OurOnboardingSteps",
-          "maintainers": "sdlc.Maintainers",
-          "administrators": "sdlc.Administrators",
-          "say": "sdlc.SdlcWords"
+          "line": "conventions.TrameCommands"
         },
         "body": "(function)"
       },
@@ -17758,7 +17910,7 @@
       "id": "sdlc.OurOnboardingSteps",
       "kind": "decision",
       "title": "How Trame onboards its people",
-      "source": "src/sdlc.ts:1274",
+      "source": "src/sdlc.ts:1322",
       "fields": {
         "owner": "trame",
         "value": [
@@ -17804,13 +17956,26 @@
           "The steps typed by hand, from the guide": "each newcomer would miss one, and nothing would say which, nor whose it is"
         }
       },
+      "repealedBy": "sdlc.OurOnboardingStepsRepealed",
+      "diagnostics": []
+    },
+    {
+      "id": "sdlc.OurOnboardingStepsRepealed",
+      "kind": "repeal",
+      "title": "The onboarding's steps, the graph's",
+      "source": "src/sdlc.ts:1344",
+      "fields": {
+        "owner": "trame",
+        "why": "Decided by ghalaax on 26 December: the steps are the shipments the graph marks as the onboarding's, by the role that ships them (std 0.60.0); a list beside them said twice who ships what, and named shipments by texts"
+      },
+      "active": true,
       "diagnostics": []
     },
     {
       "id": "sdlc.OurPageLinksItsHistory",
       "kind": "adr",
       "title": "Trame's page carries its day, and links to its history",
-      "source": "src/sdlc.ts:1436",
+      "source": "src/sdlc.ts:1497",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -17830,7 +17995,7 @@
       "id": "sdlc.OurPlaceChosen",
       "kind": "binding",
       "title": "Where Trame is, on the machine",
-      "source": "src/sdlc.ts:1423",
+      "source": "src/sdlc.ts:1484",
       "status": "held",
       "fields": {
         "owner": "trame"
@@ -17841,7 +18006,7 @@
       "id": "sdlc.OurPlaceOnGitHub",
       "kind": "function",
       "title": "Where Trame is on GitHub",
-      "source": "src/sdlc.ts:1237",
+      "source": "src/sdlc.ts:1285",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -17858,7 +18023,7 @@
       "id": "sdlc.OurPropagation",
       "kind": "function",
       "title": "How a version is carried across Trame's repository",
-      "source": "src/sdlc.ts:1248",
+      "source": "src/sdlc.ts:1296",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -17881,7 +18046,7 @@
       "id": "sdlc.OurPullRequests",
       "kind": "function",
       "title": "How Trame's pull requests are opened",
-      "source": "src/sdlc.ts:1224",
+      "source": "src/sdlc.ts:1272",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -17899,7 +18064,7 @@
       "id": "sdlc.OurSettingsInTheScenarios",
       "kind": "binding",
       "title": "Trame's settings in the scenarios",
-      "source": "src/sdlc.ts:1398",
+      "source": "src/sdlc.ts:1459",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -17911,7 +18076,7 @@
       "id": "sdlc.OurSite",
       "kind": "function",
       "title": "How Trame's site is made",
-      "source": "src/sdlc.ts:997",
+      "source": "src/sdlc.ts:1044",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -17927,7 +18092,7 @@
         "body": "(function)"
       },
       "diagnostics": [
-        "warning: 1 branch the scenarios and the rules' cases do not run each way: play the case that takes the way left: projects.find((p) => p.name === a.project)?.dir (src/sdlc.ts:1006, never run)"
+        "warning: 1 branch the scenarios and the rules' cases do not run each way: play the case that takes the way left: projects.find((p) => p.name === a.project)?.dir (src/sdlc.ts:1053, never run)"
       ]
     },
     {
@@ -17945,7 +18110,7 @@
       "id": "sdlc.PeopleAsTheRolesGive",
       "kind": "adr",
       "title": "Who may act, as the roles give it",
-      "source": "src/sdlc.ts:808",
+      "source": "src/sdlc.ts:855",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -17963,7 +18128,7 @@
       "id": "sdlc.PeopleDecided",
       "kind": "function",
       "title": "The roles, as the graph gives them on GitHub",
-      "source": "src/sdlc.ts:681",
+      "source": "src/sdlc.ts:696",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -17980,7 +18145,7 @@
       "id": "sdlc.PeopleInMemory",
       "kind": "binding",
       "title": "Members kept in memory, in Trame's scenarios",
-      "source": "src/sdlc.ts:801",
+      "source": "src/sdlc.ts:848",
       "status": "held",
       "fields": {
         "owner": "trame"
@@ -17991,7 +18156,7 @@
       "id": "sdlc.PeopleOnTheMachine",
       "kind": "binding",
       "title": "GitHub's members, on the machine",
-      "source": "src/sdlc.ts:795",
+      "source": "src/sdlc.ts:842",
       "status": "held",
       "fields": {
         "owner": "trame"
@@ -18002,13 +18167,13 @@
       "id": "sdlc.PeopleRead",
       "kind": "check",
       "title": "Who holds which role, read from GitHub",
-      "source": "src/sdlc.ts:732",
+      "source": "src/sdlc.ts:750",
       "status": "held",
       "fields": {
         "owner": "trame"
       },
       "result": {
-        "code": "c2392879"
+        "code": "06736456"
       },
       "diagnostics": []
     },
@@ -18016,7 +18181,7 @@
       "id": "sdlc.PeopleScenarioData",
       "kind": "decision",
       "title": "The people left by hand, in the scenario",
-      "source": "src/sdlc.ts:738",
+      "source": "src/sdlc.ts:756",
       "fields": {
         "owner": "trame",
         "value": {
@@ -18038,11 +18203,12 @@
       "id": "sdlc.PeopleSet",
       "kind": "shipment",
       "title": "Who holds which role, as the graph gives it",
-      "source": "src/sdlc.ts:780",
+      "source": "src/sdlc.ts:806",
       "status": "held",
       "fields": {
         "owner": "trame",
-        "target": "github"
+        "target": "github",
+        "onboarding": true
       },
       "result": {
         "derived": [
@@ -18132,7 +18298,7 @@
         "owner": "trame"
       },
       "result": {
-        "code": "de98f3c3"
+        "code": "bdd79a81"
       },
       "diagnostics": [
         "warning: Checked on another build of its artefacts, by another version of its program or another engine: to check again"
@@ -18142,7 +18308,7 @@
       "id": "sdlc.PoseliaNoLongerListedForNpm",
       "kind": "removal",
       "title": "The workflow that publishes on npm installs nothing besides",
-      "source": "src/sdlc.ts:1715",
+      "source": "src/sdlc.ts:1776",
       "fields": {
         "owner": "claude",
         "why": "Trame reads Poselia, as the repository's projects say: the engine installs its packages (g175), and nothing reads this list for it any more",
@@ -18156,7 +18322,7 @@
       "id": "sdlc.PoseliaNoLongerListedForPullRequests",
       "kind": "removal",
       "title": "The pull requests' workflow installs nothing besides",
-      "source": "src/sdlc.ts:1705",
+      "source": "src/sdlc.ts:1766",
       "fields": {
         "owner": "claude",
         "why": "Trame reads Poselia, as the repository's projects say: the engine installs its packages (g175), and nothing reads this list for it any more",
@@ -18170,7 +18336,7 @@
       "id": "sdlc.PublishedFromTheRoot",
       "kind": "adr",
       "title": "The repository brought onto npm by one command",
-      "source": "src/sdlc.ts:1195",
+      "source": "src/sdlc.ts:1243",
       "status": "unknown",
       "fields": {
         "owner": "trame",
@@ -18247,7 +18413,7 @@
       "id": "sdlc.ReadAsTheRepositorySays",
       "kind": "function",
       "title": "What a project of Trame's repository reads",
-      "source": "src/sdlc.ts:895",
+      "source": "src/sdlc.ts:942",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -18263,7 +18429,7 @@
       "id": "sdlc.ReadsOfTheRepository",
       "kind": "binding",
       "title": "What a project reads, as the repository says",
-      "source": "src/sdlc.ts:912",
+      "source": "src/sdlc.ts:959",
       "status": "held",
       "fields": {
         "owner": "trame"
@@ -18274,7 +18440,7 @@
       "id": "sdlc.ReadsSaidOnce",
       "kind": "adr",
       "title": "What a project reads is said once",
-      "source": "src/sdlc.ts:925",
+      "source": "src/sdlc.ts:972",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -18292,7 +18458,7 @@
       "id": "sdlc.ReadThePeople",
       "kind": "entry",
       "title": "Read who holds which role",
-      "source": "src/sdlc.ts:697",
+      "source": "src/sdlc.ts:712",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -18353,7 +18519,7 @@
       "id": "sdlc.RepositoryProjects",
       "kind": "decision",
       "title": "The repository's projects",
-      "source": "src/sdlc.ts:865",
+      "source": "src/sdlc.ts:912",
       "fields": {
         "owner": "trame",
         "value": [
@@ -18465,7 +18631,7 @@
       "id": "sdlc.RepositoryProjectsAmendment",
       "kind": "amendment",
       "title": "C7: libs/access is a project of the repository, carried after the libraries it imports",
-      "source": "src/sdlc.ts:1593",
+      "source": "src/sdlc.ts:1654",
       "fields": {
         "owner": "claude",
         "why": "C7: libs/access is a project of the repository, carried after the libraries it imports",
@@ -18550,7 +18716,7 @@
       "id": "sdlc.RepositoryProjectsAmendment2",
       "kind": "amendment",
       "title": "C4: libs/signatures is a project of the repository, carried after the libraries it imports",
-      "source": "src/sdlc.ts:1644",
+      "source": "src/sdlc.ts:1705",
       "fields": {
         "owner": "claude",
         "why": "C4: libs/signatures is a project of the repository, carried after the libraries it imports",
@@ -18640,7 +18806,7 @@
       "id": "sdlc.RepositoryProjectsAmendment3",
       "kind": "amendment",
       "title": "Trame in public: libs/npm is a project of the repository, carried after the libraries it imports",
-      "source": "src/sdlc.ts:1649",
+      "source": "src/sdlc.ts:1710",
       "fields": {
         "owner": "claude",
         "why": "Trame in public: libs/npm is a project of the repository, carried after the libraries it imports",
@@ -18735,7 +18901,7 @@
       "id": "sdlc.RepositoryProjectsAmendment4",
       "kind": "amendment",
       "title": "Trame reads Poselia: its scenarios compile it",
-      "source": "src/sdlc.ts:1654",
+      "source": "src/sdlc.ts:1715",
       "fields": {
         "owner": "claude",
         "why": "Trame's scenarios compile Poselia: what Trame reads is installed with it (g175), and carried before it",
@@ -18831,7 +18997,7 @@
       "id": "sdlc.RepositoryProjectsAmendment5",
       "kind": "amendment",
       "title": "Trame reads the application of its scenarios, its own",
-      "source": "src/sdlc.ts:1661",
+      "source": "src/sdlc.ts:1722",
       "fields": {
         "owner": "claude",
         "why": "Trame's scenarios run an application's commands on examples/staged, Trame's own, instead of Poselia, which uses Trame",
@@ -18931,7 +19097,7 @@
       "id": "sdlc.RepositoryProjectsAmendment6",
       "kind": "amendment",
       "title": "libs/github joins the repository's projects",
-      "source": "src/sdlc.ts:1667",
+      "source": "src/sdlc.ts:1728",
       "fields": {
         "owner": "claude",
         "why": "Onboarding: libs/github, GitHub's strategies, is a project of the repository, carried after the libraries it imports",
@@ -19038,7 +19204,7 @@
       "id": "sdlc.RepositoryProjectsAmendment7",
       "kind": "amendment",
       "title": "The workflows' shipments, named as nodes",
-      "source": "src/sdlc.ts:1674",
+      "source": "src/sdlc.ts:1735",
       "fields": {
         "owner": "claude",
         "why": "g180: a node named in a value is linked, or said to be another project's; Trame's shipment of its workflows is linked, each other project's said to be its own",
@@ -19145,13 +19311,13 @@
       "id": "sdlc.RepositoryRead",
       "kind": "check",
       "title": "The repository is read from GitHub",
-      "source": "src/sdlc.ts:600",
+      "source": "src/sdlc.ts:606",
       "status": "unknown",
       "fields": {
         "owner": "trame"
       },
       "result": {
-        "code": "f296029d"
+        "code": "b09836a2"
       },
       "diagnostics": [
         "warning: Checked on another build of its artefacts, by another version of its program or another engine: to check again"
@@ -19161,7 +19327,7 @@
       "id": "sdlc.RepositoryScenarioData",
       "kind": "decision",
       "title": "The repository left by hand, in the scenario",
-      "source": "src/sdlc.ts:606",
+      "source": "src/sdlc.ts:612",
       "fields": {
         "owner": "trame",
         "value": {
@@ -19187,11 +19353,12 @@
       "id": "sdlc.RepositorySet",
       "kind": "shipment",
       "title": "The repository as decided",
-      "source": "src/sdlc.ts:651",
+      "source": "src/sdlc.ts:664",
       "status": "unknown",
       "fields": {
         "owner": "trame",
-        "target": "github"
+        "target": "github",
+        "onboarding": true
       },
       "result": {
         "derived": [
@@ -19277,7 +19444,7 @@
       "id": "sdlc.RepositoryWorkOnAMachine",
       "kind": "binding",
       "title": "The repository's work on a machine",
-      "source": "src/sdlc.ts:1362",
+      "source": "src/sdlc.ts:1423",
       "status": "unknown",
       "fields": {
         "owner": "trame",
@@ -19289,7 +19456,7 @@
       "id": "sdlc.RightsOnGitHub",
       "kind": "decision",
       "title": "The rights Trame's roles give on GitHub",
-      "source": "src/sdlc.ts:668",
+      "source": "src/sdlc.ts:683",
       "fields": {
         "owner": "trame",
         "value": {
@@ -19306,7 +19473,7 @@
       "id": "sdlc.RunnersWritten",
       "kind": "shipment",
       "title": "The files that run it elsewhere",
-      "source": "src/sdlc.ts:1213",
+      "source": "src/sdlc.ts:1261",
       "status": "unknown",
       "fields": {
         "owner": "trame",
@@ -19367,7 +19534,7 @@
       "id": "sdlc.SettingsMode",
       "kind": "policy",
       "title": "How the repository is set",
-      "source": "src/sdlc.ts:643",
+      "source": "src/sdlc.ts:656",
       "fields": {
         "owner": "trame"
       },
@@ -19377,7 +19544,7 @@
       "id": "sdlc.SettingTheRepository",
       "kind": "scenario",
       "title": "The repository is set as the graph decides",
-      "source": "src/sdlc.ts:616",
+      "source": "src/sdlc.ts:622",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -19390,6 +19557,8 @@
           "data": "sdlc.RepositoryScenarioData",
           "say": "sdlc.SdlcWords",
           "exit": "std/system.ExitStatus",
+          "detailed": "std/system.DetailedExitCodes",
+          "line": "conventions.TrameCommands",
           "counts": "std/algebra.Counts",
           "messages": "messages.ScenarioMessages"
         },
@@ -19407,6 +19576,10 @@
         {
           "name": "Read again, the repository set holds the settings, and says so",
           "status": "passed"
+        },
+        {
+          "name": "As a dry run, the repository left by hand says each part it would set, and nothing is set; once set, nothing would change",
+          "status": "passed"
         }
       ],
       "diagnostics": []
@@ -19415,7 +19588,7 @@
       "id": "sdlc.SiteFiles",
       "kind": "artifact",
       "title": "The repository's site",
-      "source": "src/sdlc.ts:945",
+      "source": "src/sdlc.ts:992",
       "status": "unknown",
       "fields": {
         "owner": "trame",
@@ -19423,7 +19596,7 @@
       },
       "result": {
         "path": "site",
-        "code": "8d6c9c1c"
+        "code": "42dcdfff"
       },
       "diagnostics": [
         "warning: Not built yet: trame ship builds it"
@@ -19433,7 +19606,7 @@
       "id": "sdlc.SiteMode",
       "kind": "policy",
       "title": "The way of the site",
-      "source": "src/sdlc.ts:1029",
+      "source": "src/sdlc.ts:1076",
       "fields": {
         "owner": "trame"
       },
@@ -19443,7 +19616,7 @@
       "id": "sdlc.SiteOfStd",
       "kind": "binding",
       "title": "The site Trame takes from std",
-      "source": "src/sdlc.ts:1014",
+      "source": "src/sdlc.ts:1061",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -19458,7 +19631,7 @@
       "id": "sdlc.SiteOnGitHub",
       "kind": "decision",
       "title": "When the site is made on GitHub",
-      "source": "src/sdlc.ts:1044",
+      "source": "src/sdlc.ts:1091",
       "fields": {
         "owner": "trame",
         "value": {
@@ -19508,7 +19681,7 @@
       "id": "sdlc.SiteOnGitHubAmendment",
       "kind": "amendment",
       "title": "C7: libs/access is a project of the repository, whose graph the site exports",
-      "source": "src/sdlc.ts:1588",
+      "source": "src/sdlc.ts:1649",
       "fields": {
         "owner": "claude",
         "why": "C7: libs/access is a project of the repository, whose graph the site exports",
@@ -19538,7 +19711,7 @@
       "id": "sdlc.SiteOnGitHubAmendment2",
       "kind": "amendment",
       "title": "C4: libs/signatures is a project of the repository, whose graph the site exports",
-      "source": "src/sdlc.ts:1632",
+      "source": "src/sdlc.ts:1693",
       "fields": {
         "owner": "claude",
         "why": "C4: libs/signatures is a project of the repository, whose graph the site exports",
@@ -19569,7 +19742,7 @@
       "id": "sdlc.SiteOnGitHubAmendment3",
       "kind": "amendment",
       "title": "The site's workflow installs nothing of Poselia's",
-      "source": "src/sdlc.ts:1639",
+      "source": "src/sdlc.ts:1700",
       "fields": {
         "owner": "trame",
         "why": "Poselia apart from Trame's site: the site exports neither its graph nor its page, and installs nothing of Poselia's",
@@ -19599,7 +19772,7 @@
       "id": "sdlc.SiteOnPages",
       "kind": "shipment",
       "title": "The site on GitHub Pages",
-      "source": "src/sdlc.ts:1036",
+      "source": "src/sdlc.ts:1083",
       "status": "unknown",
       "fields": {
         "owner": "trame",
@@ -19635,17 +19808,11 @@
           "sdlc.TheRepository",
           "sdlc.MainBranch",
           "sdlc.OurPullRequests",
-          "sdlc.OurOnboardingSteps",
-          "sdlc.Maintainers",
-          "sdlc.Administrators",
-          "sdlc.SdlcWords",
           "sdlc.OurOnboarding",
           "conventions.ProjectStart",
           "conventions.TrameEnvironment",
           "platform.TestDay",
-          "sdlc.OurPropagation",
-          "sdlc.PeopleSet",
-          "sdlc.RepositorySet"
+          "sdlc.OurPropagation"
         ]
       },
       "diagnostics": [
@@ -19656,7 +19823,7 @@
       "id": "sdlc.SiteParts",
       "kind": "decision",
       "title": "What the repository's site holds",
-      "source": "src/sdlc.ts:954",
+      "source": "src/sdlc.ts:1001",
       "fields": {
         "owner": "trame",
         "value": {
@@ -19684,7 +19851,7 @@
       "id": "sdlc.SitePartsRepealed",
       "kind": "repeal",
       "title": "Poselia apart from the site",
-      "source": "src/sdlc.ts:987",
+      "source": "src/sdlc.ts:1034",
       "fields": {
         "owner": "trame",
         "why": "Decided on 19 December: Poselia uses Trame and is not part of it; Trame's site shows Trame's graphs alone (TrameSiteParts)"
@@ -19698,7 +19865,7 @@
       "id": "sdlc.SiteWorkflow",
       "kind": "artifact",
       "title": "The site's workflow",
-      "source": "src/sdlc.ts:1060",
+      "source": "src/sdlc.ts:1107",
       "status": "unknown",
       "fields": {
         "owner": "trame",
@@ -19761,7 +19928,7 @@
       },
       "result": {
         "path": "src",
-        "code": "92cad305"
+        "code": "d3971112"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
@@ -19771,7 +19938,7 @@
       "id": "sdlc.TheEngineOnNpm",
       "kind": "adr",
       "title": "The engine on npm",
-      "source": "src/sdlc.ts:1178",
+      "source": "src/sdlc.ts:1226",
       "status": "unknown",
       "fields": {
         "owner": "trame",
@@ -19809,7 +19976,7 @@
       "id": "sdlc.TheRepositoryMoved",
       "kind": "amendment",
       "title": "Trame moved to an organization",
-      "source": "src/sdlc.ts:1627",
+      "source": "src/sdlc.ts:1688",
       "fields": {
         "owner": "trame",
         "why": "a repository of a personal account has no administrator but its owner: in the organization, ghalaax applies its settings",
@@ -19826,24 +19993,21 @@
     {
       "id": "sdlc.TrameOnboarding",
       "kind": "scenario",
-      "title": "Trame's onboarding, as its roles give it",
-      "source": "src/sdlc.ts:1313",
+      "title": "Trame's onboarding, as its line says it",
+      "source": "src/sdlc.ts:1365",
       "status": "held",
       "fields": {
         "owner": "trame",
         "deps": {
           "onboarding": "std/commands.OnboardingSettings",
-          "steps": "sdlc.OurOnboardingSteps",
-          "maintainers": "sdlc.Maintainers",
-          "administrators": "sdlc.Administrators",
-          "say": "sdlc.SdlcWords",
+          "line": "conventions.TrameCommands",
           "messages": "messages.ScenarioMessages"
         },
         "body": "(function)"
       },
       "result": [
         {
-          "name": "Trame's onboarding takes its steps in the order decided: the machine its maintainers ask first, then its administrators' steps, each given its role's people",
+          "name": "Trame's onboarding asks the machine by the engine's command doctor, and has a shipment say what it would change by the option of Trame's dry run",
           "status": "passed"
         }
       ],
@@ -19867,7 +20031,7 @@
       "id": "sdlc.TrameSiteParts",
       "kind": "decision",
       "title": "What Trame's site holds",
-      "source": "src/sdlc.ts:972",
+      "source": "src/sdlc.ts:1019",
       "fields": {
         "owner": "trame",
         "value": {
@@ -24704,12 +24868,22 @@
     },
     {
       "from": "command-scenarios.ShipmentsRun",
+      "to": "std/system.DetailedExitCodes",
+      "kind": "deps"
+    },
+    {
+      "from": "command-scenarios.ShipmentsRun",
       "to": "std/algebra.Texts",
       "kind": "deps"
     },
     {
       "from": "command-scenarios.ShipmentsRun",
       "to": "std/algebra.Counts",
+      "kind": "deps"
+    },
+    {
+      "from": "command-scenarios.ShipmentsRun",
+      "to": "std/algebra.Sequences",
       "kind": "deps"
     },
     {
@@ -27450,6 +27624,21 @@
     {
       "from": "commands.Ship",
       "to": "architecture.AmendmentPlace",
+      "kind": "deps"
+    },
+    {
+      "from": "commands.Ship",
+      "to": "std/system.DetailedExitCodes",
+      "kind": "deps"
+    },
+    {
+      "from": "commands.Ship",
+      "to": "std/tooling.LongOptions",
+      "kind": "deps"
+    },
+    {
+      "from": "commands.Ship",
+      "to": "std/algebra.Texts",
       "kind": "deps"
     },
     {
@@ -32144,6 +32333,11 @@
     },
     {
       "from": "principles.CommandsFromLibraries",
+      "to": "sdlc.OnboardingOfStd",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "principles.CommandsFromLibraries",
       "to": "sdlc.CommandsWrittenOnce",
       "kind": "appliedBy"
     },
@@ -34090,6 +34284,16 @@
     {
       "from": "releases.G181",
       "to": "releases.G180",
+      "kind": "assembledBy"
+    },
+    {
+      "from": "releases.G182",
+      "to": "architecture.TrameCli",
+      "kind": "component"
+    },
+    {
+      "from": "releases.G182",
+      "to": "releases.G181",
       "kind": "assembledBy"
     },
     {
@@ -36449,6 +36653,16 @@
     },
     {
       "from": "sdlc.ApplyTheRepositorySettings",
+      "to": "std/system.DetailedExitCodes",
+      "kind": "deps"
+    },
+    {
+      "from": "sdlc.ApplyTheRepositorySettings",
+      "to": "conventions.TrameCommands",
+      "kind": "deps"
+    },
+    {
+      "from": "sdlc.ApplyTheRepositorySettings",
       "to": "std/algebra.Counts",
       "kind": "deps"
     },
@@ -36614,22 +36828,12 @@
     },
     {
       "from": "sdlc.CommandsOfStd",
-      "to": "std/commands.Onboard",
-      "kind": "chooses"
-    },
-    {
-      "from": "sdlc.CommandsOfStd",
       "to": "sdlc.OurPullRequests",
       "kind": "chooses"
     },
     {
       "from": "sdlc.CommandsOfStd",
       "to": "sdlc.OurPropagation",
-      "kind": "chooses"
-    },
-    {
-      "from": "sdlc.CommandsOfStd",
-      "to": "sdlc.OurOnboarding",
       "kind": "chooses"
     },
     {
@@ -36969,6 +37173,11 @@
     },
     {
       "from": "sdlc.GenerationsPublished",
+      "to": "npm/publication.OntoNpm",
+      "kind": "chooses"
+    },
+    {
+      "from": "sdlc.GenerationsPublished",
       "to": "sdlc.GenerationsOfTheLanguage",
       "kind": "chooses"
     },
@@ -37044,6 +37253,16 @@
     },
     {
       "from": "sdlc.GiveThePeople",
+      "to": "std/system.DetailedExitCodes",
+      "kind": "deps"
+    },
+    {
+      "from": "sdlc.GiveThePeople",
+      "to": "conventions.TrameCommands",
+      "kind": "deps"
+    },
+    {
+      "from": "sdlc.GiveThePeople",
       "to": "std/algebra.Counts",
       "kind": "deps"
     },
@@ -37105,6 +37324,16 @@
     {
       "from": "sdlc.GivingThePeople",
       "to": "std/system.ExitStatus",
+      "kind": "deps"
+    },
+    {
+      "from": "sdlc.GivingThePeople",
+      "to": "std/system.DetailedExitCodes",
+      "kind": "deps"
+    },
+    {
+      "from": "sdlc.GivingThePeople",
+      "to": "conventions.TrameCommands",
       "kind": "deps"
     },
     {
@@ -37428,6 +37657,26 @@
       "kind": "policy"
     },
     {
+      "from": "sdlc.NpmSet",
+      "to": "npm/publication.OntoNpm",
+      "kind": "deploys"
+    },
+    {
+      "from": "sdlc.NpmSet",
+      "to": "architecture.Local",
+      "kind": "environment"
+    },
+    {
+      "from": "sdlc.NpmSet",
+      "to": "sdlc.SettingsMode",
+      "kind": "policy"
+    },
+    {
+      "from": "sdlc.NpmSet",
+      "to": "sdlc.Administrators",
+      "kind": "by"
+    },
+    {
       "from": "sdlc.NpmWorkflow",
       "to": "ci/github.GitHubWorkflow",
       "kind": "producedBy"
@@ -37441,6 +37690,31 @@
       "from": "sdlc.NpmWorkflow",
       "to": "sdlc.NpmSettings",
       "kind": "settings"
+    },
+    {
+      "from": "sdlc.OnboardingOfStd",
+      "to": "std/commands.Onboard",
+      "kind": "chooses"
+    },
+    {
+      "from": "sdlc.OnboardingOfStd",
+      "to": "sdlc.OurOnboarding",
+      "kind": "chooses"
+    },
+    {
+      "from": "sdlc.OnboardingOfStd",
+      "to": "architecture.Local",
+      "kind": "environments"
+    },
+    {
+      "from": "sdlc.OnboardingOfStd",
+      "to": "std/patterns.Command",
+      "kind": "follows"
+    },
+    {
+      "from": "sdlc.OnboardingOfStd",
+      "to": "product.ExecutableSpecification",
+      "kind": "serves"
     },
     {
       "from": "sdlc.OneSiteFromTheGraphs",
@@ -37779,23 +38053,13 @@
     },
     {
       "from": "sdlc.OurOnboarding",
+      "to": "conventions.TrameCommands",
+      "kind": "deps"
+    },
+    {
+      "from": "sdlc.OurOnboardingStepsRepealed",
       "to": "sdlc.OurOnboardingSteps",
-      "kind": "deps"
-    },
-    {
-      "from": "sdlc.OurOnboarding",
-      "to": "sdlc.Maintainers",
-      "kind": "deps"
-    },
-    {
-      "from": "sdlc.OurOnboarding",
-      "to": "sdlc.Administrators",
-      "kind": "deps"
-    },
-    {
-      "from": "sdlc.OurOnboarding",
-      "to": "sdlc.SdlcWords",
-      "kind": "deps"
+      "kind": "repeals"
     },
     {
       "from": "sdlc.OurPageLinksItsHistory",
@@ -38153,6 +38417,11 @@
       "kind": "policy"
     },
     {
+      "from": "sdlc.PeopleSet",
+      "to": "sdlc.Administrators",
+      "kind": "by"
+    },
+    {
       "from": "sdlc.PlanRunsInTheEngine",
       "to": "commands/commands.Plan",
       "kind": "runs"
@@ -38463,6 +38732,11 @@
       "kind": "policy"
     },
     {
+      "from": "sdlc.RepositorySet",
+      "to": "sdlc.Administrators",
+      "kind": "by"
+    },
+    {
       "from": "sdlc.RepositoryWorkOnAMachine",
       "to": "std/repository.GitCliBranches",
       "kind": "chooses"
@@ -38649,6 +38923,16 @@
     },
     {
       "from": "sdlc.SettingTheRepository",
+      "to": "std/system.DetailedExitCodes",
+      "kind": "deps"
+    },
+    {
+      "from": "sdlc.SettingTheRepository",
+      "to": "conventions.TrameCommands",
+      "kind": "deps"
+    },
+    {
+      "from": "sdlc.SettingTheRepository",
       "to": "std/algebra.Counts",
       "kind": "deps"
     },
@@ -38809,22 +39093,7 @@
     },
     {
       "from": "sdlc.TrameOnboarding",
-      "to": "sdlc.OurOnboardingSteps",
-      "kind": "deps"
-    },
-    {
-      "from": "sdlc.TrameOnboarding",
-      "to": "sdlc.Maintainers",
-      "kind": "deps"
-    },
-    {
-      "from": "sdlc.TrameOnboarding",
-      "to": "sdlc.Administrators",
-      "kind": "deps"
-    },
-    {
-      "from": "sdlc.TrameOnboarding",
-      "to": "sdlc.SdlcWords",
+      "to": "conventions.TrameCommands",
       "kind": "deps"
     },
     {

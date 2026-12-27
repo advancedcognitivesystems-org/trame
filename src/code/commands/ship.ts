@@ -9,7 +9,7 @@
 // is given the person who ships, and whom for, when its line declares them (since g150).
 
 import {
-  KindName, EdgeName, Severity, Status, ShipmentField, ReviewEdge, ArtifactEdge, EntryField, EvidenceSource, TriggerType, PipelineStage,
+  KindName, EdgeName, Severity, Status, ShipmentField, ShipmentEdge, ReviewEdge, ArtifactEdge, EntryField, EvidenceSource, TriggerType, PipelineStage,
   CheckEdge, RoleField, daysBetween, type Delegation, type ProvidedBy, type View, type Compilation, type Pipeline, type RunPlan, type DeployedResult, type LanguageDescription,
 } from "../../../trame/kernel"
 import type { GnuPositions } from "#std/text"
@@ -18,8 +18,9 @@ import type { Handler, Trigger } from "../../../kinds/entry-point"
 import type { AmendmentPlace, Bundling, FileReading, FileWriting, Paths, Process, Terminal } from "../../architecture"
 import type { CommandMessages } from "../../messages"
 import type { TrameCommands } from "../../conventions"
-import type { NodeEvents, NodeEncodings } from "#std/system"
-import type { Counts, Sequences, ValueTypes } from "#std/algebra"
+import type { NodeEvents, NodeEncodings, DetailedExitCodes } from "#std/system"
+import type { LongOptions } from "#std/tooling"
+import type { Counts, Sequences, Texts, ValueTypes } from "#std/algebra"
 import type { Api as PreparationApi } from "./preparation"
 import type { Api as AssemblyApi } from "../engine/assembly"
 import type { Api as AssemblerApi } from "./assembler"
@@ -80,6 +81,10 @@ export interface Deps {
   sequences: ProvidedBy<typeof Sequences>
   counts: ProvidedBy<typeof Counts>
   values: ProvidedBy<typeof ValueTypes>
+  /** The status a dry run gives when a change waits (since g182). */
+  detailed: ProvidedBy<typeof DetailedExitCodes>
+  long: ProvidedBy<typeof LongOptions>
+  texts: ProvidedBy<typeof Texts>
   /** The fingerprint of the engine that runs: what it builds and checks carries it. */
   engines: EnginesApi
   messages: ProvidedBy<typeof CommandMessages>
@@ -87,7 +92,7 @@ export interface Deps {
 
 const body = (deps: Deps): Handler => async (req) => {
   const { options, prepare, reread, refuse } = deps.preparation
-  const { messages, sdlc, terminal, line, exitStatus, gnu } = deps
+  const { messages, sdlc, terminal, line, exitStatus, gnu, detailed, long, texts } = deps
   const { join, dirname, basename, relative } = deps.paths
   const { head } = deps.sequences
   const { one, zero } = deps.counts
@@ -125,19 +130,31 @@ const body = (deps: Deps): Handler => async (req) => {
   if (pipeline.errors.length) return refuse(o, [...pipeline.errors])
   const { environment } = pipeline
 
-  // Given for someone (--for, C4): a check a role signs is theirs only if they hold the role, and the agent who runs it
-  // acts for them under a delegation of the role still in force (since g148: a runner of GitHub, D2), as trame evidence asks.
+  // Whoever it is given for holds the role, and the agent who runs it for them (--for, C4) acts under a delegation of the
+  // role still in force (since g148: a runner of GitHub, D2), as trame evidence asks; what is wrong, said.
+  const shipper = forWhom ?? by
+  const refusedBy = (role: View): string | undefined => {
+    const people = role.field(RoleField.people)
+    const listed = Array.isArray(people) ? people.filter(deps.values.isText) : []
+    if (!listed.includes(shipper)) return messages.notOfTheRole(shipper, role.title, listed)
+    if (forWhom === undefined) return undefined
+    const declared = role.field(RoleField.delegations)
+    const delegations = (Array.isArray(declared) ? declared : []) as Delegation[]
+    const inForce = delegations.filter((d) => d.agent === by && d.for === forWhom && deps.values.isText(d.until) && daysBetween(o.today, d.until) >= zero)
+    return inForce.length ? undefined : messages.notDelegated(by, forWhom, role.title)
+  }
+  // Shipped by its role's people only (since g182): anyone else ships it as a dry run, which changes nothing.
+  const shippedBy = head(out(found, ShipmentEdge.by))
+  if (shippedBy !== undefined && !o.dryRun) {
+    const refused = refusedBy(shippedBy)
+    if (refused !== undefined) return refuse(o, [messages.shippedByItsRole(found.title, shippedBy.title, line.dryRun), refused])
+  }
+  // Given for someone (--for, C4): a check a role signs is theirs only if they hold the role.
   if (forWhom !== undefined) {
     for (const step of stepsOf(pipeline, PipelineStage.check)) {
       const role = head(out(step.node, CheckEdge.by))
-      if (!role) continue
-      const people = role.field(RoleField.people)
-      const listed = Array.isArray(people) ? people.filter(deps.values.isText) : []
-      if (!listed.includes(forWhom)) return refuse(o, [messages.notOfTheRole(forWhom, role.title, listed)])
-      const declared = role.field(RoleField.delegations)
-      const delegations = (Array.isArray(declared) ? declared : []) as Delegation[]
-      const inForce = delegations.filter((d) => d.agent === by && d.for === forWhom && deps.values.isText(d.until) && daysBetween(o.today, d.until) >= zero)
-      if (!inForce.length) return refuse(o, [messages.notDelegated(by, forWhom, role.title)])
+      const refused = role === undefined ? undefined : refusedBy(role)
+      if (refused !== undefined) return refuse(o, [refused])
     }
   }
 
@@ -316,8 +333,20 @@ const body = (deps: Deps): Handler => async (req) => {
     ])
   }
   if (o.dryRun) {
-    terminal.write(messages.shipmentWouldShip(shipment.title))
-    return { status: exitStatus.success, body: undefined }
+    // Each program that deploys and takes a dry run (since g182) says what it would change, and changes nothing; whether
+    // a change waits is the shipment's status, as a plan's (DetailedExitCodes).
+    const takesADryRun = (entry: View) => {
+      const trigger = entry.field(EntryField.trigger) as Trigger | undefined
+      return trigger?.type === TriggerType.command && (trigger.options ?? []).some((x) => texts.concat([long.prefix, x.name]) === line.dryRun)
+    }
+    let waits = false
+    for (const step of stepsOf(proven, PipelineStage.deploy).filter((s) => takesADryRun(s.node))) {
+      const code = await run(step.node, [line.dryRun])
+      if (code !== exitStatus.success && code !== detailed.changes) return refuse(o, [messages.deploymentFailed(step.node.title, code)])
+      waits ||= code === detailed.changes
+    }
+    terminal.write(waits ? messages.shipmentWouldChange(shipment.title) : messages.shipmentWouldShip(shipment.title))
+    return { status: waits ? detailed.changes : exitStatus.success, body: undefined }
   }
 
   // Deployed, in order: a program that fails stops it. What the person said of the deployment goes on to the programs

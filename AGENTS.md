@@ -61,7 +61,7 @@ the repository, `npx trame` runs the same launcher, installed from npm):
 ./trame.sh bring-back <run>            # std's command Poselia takes (std 0.39.0): the evidence a run on GitHub kept, attested, added to the project's
 ./trame.sh make-site --by <name>       # std's command Trame takes (std 0.40.0): the repository's site in site/, each graph exported, each app shipped to it
 ./trame.sh propagate --by <name> --env Local|Session   # std's command Trame takes (g117): each project of the repository upgraded, its workflow written again, built
-./trame.sh onboard --by <handle> --env Local   # std's command Trame takes (std 0.58.0): each step of Trame's onboarding the person's roles take, idempotent; then what is left to others
+./trame.sh onboard --by <handle>       # std's command Trame takes in Local (std 0.60.0, g182): the machine asked, then each shipment of the onboarding the person's role ships; the others shipped as a dry run, said as done or left to their role
 ./trame.sh examples [--accept]         # the examples of the syntax elements not met; written again in their declarations with --accept (g118)
 ./trame.sh dev [--port <port>]         # the page, recompiled at each change (libs/commands' since g140)
 ./trame.sh export [page.html] [--fragment]   # the page, standalone: the day of the line, linked to where its earlier days are read (libs/commands' 0.9.0)
@@ -76,6 +76,7 @@ the repository, `npx trame` runs the same launcher, installed from npm):
 ./trame.sh npm-publish [--first]       # libs/npm's, in each library and in Trame: the newest version (or generation) it froze, on npm unless npm holds it
 ./trame.sh npm-publish-all [--first]   # libs/npm's (0.3.0), at the repository's root: npm-publish in each project npm names, the language last; --first, a person's, from a machine: each package's first version, and npm's placeholder deprecated (0.5.1)
 ./trame.sh npm-trust-all               # libs/npm's (0.5.0), at the repository's root, a person's, logged in to npm: in each project whose newest version waits for its workflow and whose run failed, the workflow attached again as its publisher of trust, its run run again
+./trame.sh npm-onboard [--dry-run]     # libs/npm's (0.6.0), at the repository's root, a person's, logged in to npm: in each project npm names, npm-publish --first then npm-trust; what Trame's shipment NpmSet deploys
 npx @acsai/trame init "Title" --by <owner>   # outside the repository: starts a project from npm (g172); then npx trame <command>
 ./trame.sh publish [--migrate "why"]   # freezes, part by part, what people decided in trame.lock (--migrate: a form changed, never a value; g108)
 ./trame.sh deliver [delivery]          # writes the deliveries: a page a browser opens as it is
@@ -161,7 +162,7 @@ A project declares how a version of it ships (ADR "A version ships through the g
 | `artifact` | what is produced (`path`, or where its delivery writes it), its media type, what produces it (`producedBy`: a delivery, an entry point, a component, a release), or a version of the project itself (`version: true`, its sources: all its code, which the shipment that ships it reaches whole, g101, but the modules it `leaves`: how the project makes its versions, `["packages", "releases", "sdlc", "taken"]` in every library, which a release does not freeze and a project that imports the version never reads, g171; what it carries depends on none of them, `artifact-carries-left`), the programs it `carries` when its producer does not say (a page exported carries its component, for the browser), the `environment` a component it is is assembled for when not its shipment's (the page's program, for the browser); wired, it gives `{ path, media }`, so a program names the artefact, never its path | `built`: the SHA-256 of the file (of its files, for a directory), with the code it was made from (g70) and the engine that made it (g72): it holds while that code is the code as it is and the project pins that engine |
 | `check` | what a scenario in memory cannot check: run by a program of the SDLC (`runs`), by a command the engine keeps (`command: EngineCommand.doctor`, g122: it proves the project's add-ons to that command) or made by hand (`steps`), signed by a role (`by`), on artefacts (`on`); the code it proves (`verifies`): what its program runs on a machine, or what its artefacts carry | `check`: passed or failed, for the artefacts as last built from the code as it is, by its program as it is (g70) |
 | `review` | what must be reviewed (`of`: the rows of a dataset in each language, or a node as written), by which role, by how many of its people (`approvals`, one) | `review` on the subject: each row and language, tied to the fingerprint of what was seen; each person's latest counts, a change asked holds it back |
-| `shipment` | a target, what it `ships`, the `policy` it follows, what it also `requires` that derivation cannot see, the entry points that `deploys` it, the `environment` its programs are assembled for | `shipped`, with the dossier |
+| `shipment` | a target, what it `ships`, the `policy` it follows, what it also `requires` that derivation cannot see, the entry points that `deploys` it, the `environment` its programs are assembled for; the role whose people ship it (`by`, g182: `trame ship` refuses anyone else, but for a dry run) and whether it is a step of the onboarding (`onboarding: true`, which needs `by`) | `shipped`, with the dossier |
 | `obligation` | one family of `#judgment/obligations` it `applies` (Verified, Served, Applied, Reviewed, Checked, Ruled, Safe, Preceded, Identified, Published; `#data/obligations`: Migrated), its `params` (typed by the family's rule; a node of the graph where it reads one: `by: [Preview]`), what a gap weighs (`gaps`: `Severity.error` keeps the shipment, `Severity.warning` says it), why (`serves`) | — |
 | `policy` | a way of working: its `obligations`, one per family | — |
 
@@ -211,7 +212,10 @@ person. A new family is a requirement of
 assembled), runs the checks a program makes, records the evidence in `evidence/sdlc.json`, compiles again, and refuses
 while an obligation does not hold (requirement "Ship only what holds"), naming each one and its owner; then it runs the
 deploying entry points in order (passing on `--promote`, `--accept`) and writes the dossier under `evidence/shipments/`
-(named by the shipment, the day and its fingerprint). `--dry-run` stops before deploying. The engine computes each
+(named by the shipment, the day and its fingerprint). `--dry-run` stops before deploying: each deploying entry point
+that declares the option `dry-run` (g182) is run with `--dry-run`, says what it would change and changes nothing, and
+the shipment exits with std's `DetailedExitCodes.changes` (2, as `terraform plan -detailed-exitcode`) when one says a
+change waits, a success when none does; one that declares none is not run. The engine computes each
 shipment's pipeline once (`Compilation.pipeline`): the command runs it, `docs/pipelines.md` shows it step by step, with
 what runs each step, its status and its latest evidence: read it to see what a shipment still lacks. `trame evidence`
 records what a person gives, refused to someone not of the role (or the author, when the role says `notAuthor`); in
@@ -266,11 +270,17 @@ on the repository is the graph's too (onboarding, 26 December): `PeopleSet` give
 (`RightsOnGitHub`: maintainers write; administering stays the organization's owner's), through std 0.57.0's extension
 point `PlatformMembers`, which libs/github's `MembersOnGitHub` answers on the machine; its check `PeopleRead` reads them
 first, and it takes nothing away: who holds a role no role gives is named, and the shipment fails, for an administrator
-to take it away or a role to give it. An administrator ships it: `./trame.sh ship PeopleSet --by <name>`. Each person
-onboards with one command, run as often as wanted: `./trame.sh onboard --by <handle> --env Local` (std 0.58.0's
-`Onboard`, with Trame's `OurOnboardingSteps`) takes, in order, each step a role of theirs takes (`trame doctor` for the
-maintainers; `RepositorySet`, `PeopleSet`, `npm-trust-all` and `npm-publish-all --first` for the `Administrators`),
-stops at the first that fails, then says each step left to others, with the line they type; never another's step. An administrator of the repository ships it, with their own
+to take it away or a role to give it. An administrator ships it: `./trame.sh ship PeopleSet --by <name>`. The
+onboarding brings the project and its people onto every platform it lives on (decided by ghalaax on 26 December: git,
+Trame, npm, more to come), and it is the graph's (std 0.60.0, g182, std's ADR `OnboardingOfTheGraph`): each step is a
+shipment marked `onboarding: true` with the role that ships it (`by`): Trame's `RepositorySet`, `PeopleSet` and
+`NpmSet` (libs/npm 0.6.0's `npm-onboard`: each package's first version, npm's placeholder deprecated, its workflow
+trusted again), all by the `Administrators`. Each person onboards with one command, run as often as wanted:
+`./trame.sh onboard --by <handle>` (std's `Onboard`, chosen in Local only, `OnboardingOfStd`) asks the machine first
+(`trame doctor`, whoever runs it), ships each step whose role holds them, in the graph's order, and stops at the first
+that fails; then it ships each other step as a dry run, which changes nothing, and says it already as the graph decides,
+left to its role's people with the line they type, or left to them unread when the dry run fails. The project answers
+only the words of its line (`OnboardingSettings`: Trame's `OurOnboarding`); never another's step. An administrator of the repository ships it, with their own
 token: `./trame.sh ship RepositorySet --by <name>`; `--dry-run` only reads it and says what differs. The repository
 lives in the organization advancedcognitivesystems-org since 19 December (`TheRepositoryMoved`): a personal account's
 repository has no administrator but its owner, and its history was written again there without the exported pages
@@ -702,8 +712,10 @@ takes off each publisher npm lists for the package, attaches the workflow its gr
 command line (std 0.54.0's `Runs.rerun`, the person's login), which publish it within the two days; a project with
 nothing waiting, or whose run did not fail, is left. A project that declares no workflow (geometry) is published by
 hand, from a machine, each time. Run again, either command does what is left and stops at the first project that
-fails. Never run `npm-publish`, `npm-publish-all` or `npm-trust-all` for someone: they act in the name of whoever is
-logged in to npm.
+fails. `./trame.sh npm-onboard` (libs/npm 0.6.0) runs, in each project npm names, `npm-publish --first` then
+`npm-trust`, each doing only what is left; with `--dry-run`, each says what it would do (the status 2 when something
+would). Never run `npm-publish`, `npm-publish-all`, `npm-trust-all`, `npm-onboard`, or `ship NpmSet`, for someone:
+they act in the name of whoever is logged in to npm.
 Outside the repository, `npx @acsai/trame init "Title" --by <owner>` in an empty directory starts a project from npm (init
 asks the origins which one placed the engine that runs, std's `holds`, and references the language and the libraries
 the engine was made with from there, those the origin holds, placed before the manifest), then `npx trame build`.

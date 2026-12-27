@@ -1,11 +1,11 @@
 # Owners
 
-*What each person must decide, settle or watch on 26 December 2026, and what they own.*
+*What each person must decide, settle or watch on 27 December 2026, and what they own.*
 
 | Owner | To decide or settle | Errors | To watch | Owns |
 |---|---|---|---|---|
 | ghalaax | 0 | 0 | 0 | 3 |
-| trame | 0 | 0 | 4 | 98 |
+| trame | 0 | 0 | 4 | 104 |
 
 <a id="ghalaax"></a>
 
@@ -27,7 +27,7 @@ Nothing to decide or watch.
 
 | Severity | Code | What | Where | Owner | Consequence |
 |---|---|---|---|---|---|
-| warning | `coverage-awaited` | 5 nodes of code a scenario or a rule's cases check, with branches they must run each way, and no measure of what they run that speaks of the code as it is: trame coverage measures it | evidence | trame |  |
+| warning | `coverage-awaited` | 6 nodes of code a scenario or a rule's cases check, with branches they must run each way, and no measure of what they run that speaks of the code as it is: trame coverage measures it | evidence | trame |  |
 | warning | `shipment-awaits` | To ship: The library of npm is unknown | [The next version](sdlc.md#NextVersion) | trame |  |
 | warning | `shipment-awaits` | To ship: The library of npm is unknown | [On npm](sdlc.md#OnNpm) | trame |  |
 | warning | `artifact-stale` | Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again | [The library of npm](sdlc.md#TheLibrary) | trame |  |
@@ -45,6 +45,9 @@ Nothing to decide or watch.
 | [The versions a project froze](publication.md#FrozenVersions) | Port |  |
 | [The newest version frozen](publication.md#NewestFrozen) | Function | **held** |
 | [The library's commands](publication.md#NpmPublication) | Component |  |
+| [The line of the onboarding onto npm](publication.md#OnboardingLine) | Standard |  |
+| [What the onboarding onto npm says](publication.md#OnboardingWords) | Message catalog |  |
+| [The repository, brought onto npm](publication.md#OntoNpm) | Entry point | **held** |
 | [The repository's projects on npm](publication.md#ProjectsOnNpm) | Function | **held** |
 | [The line of the library's commands](publication.md#PublicationLine) | Standard |  |
 | [What the publication says](publication.md#PublicationWords) | Message catalog |  |
@@ -82,8 +85,10 @@ Nothing to decide or watch.
 | [Version 0.5.1](releases.md#R0_5_1) | Release |  |
 | [Version 0.5.2](releases.md#R0_5_2) | Release |  |
 | [Version 0.5.3](releases.md#R0_5_3) | Release |  |
+| [Version 0.6.0](releases.md#R0_6_0) | Release |  |
 | [A project published by hand](scenarios.md#ByHandLeftUntrusted) | Scenario | **held** |
 | [The command, on a real graph](scenarios.md#CompiledByTheEngine) | Technical choice | **held** |
+| [What a dry run says it would do](scenarios.md#DryRunsSayWhatTheyWould) | Scenario | **held** |
 | [How the scenarios run](scenarios.md#HowTheScenariosRun) | Architecture decision | **unknown** |
 | [Names, as the scenarios decide them](scenarios.md#NamesOfTheScenarios) | Function | **unknown** |
 | [The newest version, published once](scenarios.md#NewestPublishedOnce) | Scenario | **held** |
@@ -98,6 +103,7 @@ Nothing to decide or watch.
 | [The small project](scenarios.md#ReleasedProject) | Decision |  |
 | [The repository's projects, run in memory](scenarios.md#RepositoryInMemory) | Technical choice | **held** |
 | [The scenarios' repository](scenarios.md#RepositoryOfTheScenarios) | Function | **held** |
+| [The repository, brought onto npm](scenarios.md#RepositoryOntoNpm) | Scenario | **held** |
 | [The repository, published](scenarios.md#RepositoryPublished) | Scenario | **held** |
 | [The repository's programs, in memory](scenarios.md#RepositoryRunInMemory) | Architecture decision | **held** |
 | [The repository's workflows, trusted again](scenarios.md#RepositoryTrusted) | Scenario | **held** |

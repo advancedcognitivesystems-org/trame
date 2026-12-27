@@ -1,6 +1,6 @@
 # Snapshot
 
-*The exact state expected on 26 December 2026, without history: the values in force, without the amendments that produced them.*
+*The exact state expected on 27 December 2026, without history: the values in force, without the amendments that produced them.*
 
 ## Trame · Architecture
 
@@ -842,7 +842,7 @@ Scenario · `RegistryFilled` · **held**
 Scenario · `ShipmentsRun` · **held**
 
 - Owner: trame
-- Parameters: { ship: commands.Ship, evidence: commands.RecordEvidence, processLog: architecture.ProcessLog, writeLog: architecture.WriteLog, terminalLog: architecture.TerminalLog, currentProcess: architecture.Process, paths: architecture.Paths, trees: architecture.FileTrees, checks: signatures/seals.SealChecks, writing: architecture.FileWriting, compiler: engine.Compiler, clock: architecture.Clock, compilerMessages: messages.CompilerMessages, layout: conventions.Layout, records: shipping.ShippingRecords, projects: command-scenarios.ScenarioProjects, samples: command-scenarios.ProjectSamples, line: conventions.TrameCommands, exitStatus: std/system.ExitStatus, texts: std/algebra.Texts, counts: std/algebra.Counts, values: std/algebra.ValueTypes, messages: messages.ScenarioMessages }
+- Parameters: { ship: commands.Ship, evidence: commands.RecordEvidence, processLog: architecture.ProcessLog, writeLog: architecture.WriteLog, terminalLog: architecture.TerminalLog, currentProcess: architecture.Process, paths: architecture.Paths, trees: architecture.FileTrees, checks: signatures/seals.SealChecks, writing: architecture.FileWriting, compiler: engine.Compiler, clock: architecture.Clock, compilerMessages: messages.CompilerMessages, layout: conventions.Layout, records: shipping.ShippingRecords, projects: command-scenarios.ScenarioProjects, samples: command-scenarios.ProjectSamples, line: conventions.TrameCommands, exitStatus: std/system.ExitStatus, detailed: std/system.DetailedExitCodes, texts: std/algebra.Texts, counts: std/algebra.Counts, sequences: std/algebra.Sequences, values: std/algebra.ValueTypes, messages: messages.ScenarioMessages }
 - Verifies: Ship, Record evidence, Evidence given, Evidence of the SDLC, How the evidence a command writes is sealed, A shipment's pipeline, The plan of a run elsewhere, SHA-256 hashes, The fingerprint of an engine
 - In: Test
 - Depends on: Ship, Record evidence, Process log, Write log, Terminal log, Process, Paths, File trees, File writing, Compiler, Clock, Messages of the compiler, Project layout, Where the SDLC's evidence is kept, The projects of the repository the scenarios enter, What the scenarios ask of those projects, Trame's commands, Messages of the scenarios
@@ -1227,7 +1227,7 @@ Entry point · `Ship` · **held**
 
 - Owner: trame
 - Trigger: { type: command, name: ship }
-- Parameters: { exitStatus: std/system.ExitStatus, line: conventions.TrameCommands, preparation: commands.Preparation, deliver: commands.Deliver, assembly: engine.Assembly, assembler: commands.Assembler, sdlc: shipping.SdlcEvidence, sealing: commands.EvidenceSealing, runPlan: shipping.ShipmentRunPlan, actors: commands.ActorNamed, holds: (rule), bundler: architecture.Bundling, led: delivery.NamesLed, programBundle: shipping.ProgramBundle, currentProcess: architecture.Process, projectCommands: commands.ProjectCommands, events: std/system.NodeEvents, reading: architecture.FileReading, writing: architecture.FileWriting, paths: architecture.Paths, encodings: std/system.NodeEncodings, terminal: architecture.Terminal, sequences: std/algebra.Sequences, counts: std/algebra.Counts, values: std/algebra.ValueTypes, engines: engine.EngineFingerprint, messages: messages.CommandMessages, page: commands.ProjectPage, reader: syntax.SyntaxReader, gnu: std/text.GnuPositions, person: shipping.ProgramPerson, acts: commands.ProjectActs, place: architecture.AmendmentPlace }
+- Parameters: { exitStatus: std/system.ExitStatus, line: conventions.TrameCommands, preparation: commands.Preparation, deliver: commands.Deliver, assembly: engine.Assembly, assembler: commands.Assembler, sdlc: shipping.SdlcEvidence, sealing: commands.EvidenceSealing, runPlan: shipping.ShipmentRunPlan, actors: commands.ActorNamed, holds: (rule), bundler: architecture.Bundling, led: delivery.NamesLed, programBundle: shipping.ProgramBundle, currentProcess: architecture.Process, projectCommands: commands.ProjectCommands, events: std/system.NodeEvents, reading: architecture.FileReading, writing: architecture.FileWriting, paths: architecture.Paths, encodings: std/system.NodeEncodings, terminal: architecture.Terminal, sequences: std/algebra.Sequences, counts: std/algebra.Counts, values: std/algebra.ValueTypes, engines: engine.EngineFingerprint, messages: messages.CommandMessages, page: commands.ProjectPage, reader: syntax.SyntaxReader, gnu: std/text.GnuPositions, person: shipping.ProgramPerson, acts: commands.ProjectActs, place: architecture.AmendmentPlace, detailed: std/system.DetailedExitCodes, long: std/tooling.LongOptions, texts: std/algebra.Texts }
 - Serves: Ship only what holds
 - Part of: Trame on the command line
 - Depends on: Trame's commands, Preparation, Deliver, Assembly, Assembler, Evidence of the SDLC, How the evidence a command writes is sealed, The plan of a run elsewhere, The actor a name speaks for, Ship only what holds, Bundling, The names a bundle is led by, The fingerprint of a program, Process, The project's commands, File reading, File writing, Paths, Terminal, The fingerprint of an engine, Messages of the commands, The project's page, Syntax reader, Who a program is given, What a person may do to a project, through the API, Where an amendment goes
@@ -2423,10 +2423,10 @@ Package · `NpmLibrary`
 
 - Owner: trame
 - Name: npm
-- Version: 0.5.3
+- Version: 0.6.0
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: libs/npm/releases/0.5.3
+- Its path: libs/npm/releases/0.6.0
 - Serves: A single source of truth
 
 ### The people of the repository
@@ -2459,10 +2459,10 @@ Package · `StandardLibrary`
 
 - Owner: trame
 - Name: std
-- Version: 0.59.0
+- Version: 0.60.0
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: std/releases/0.59.0
+- Its path: std/releases/0.60.0
 - Serves: A single source of truth
 
 ### tsx
@@ -3218,7 +3218,7 @@ Architecture decision · `CommandsFromLibraries` · **unknown**
 - Consequences: A command a library offers changes with a release of the library; Trame's settings stay Trame's decisions. Chosen in Local, plan asks for no environment.
 - Rejected: Commands of Trame's own, any project of a repository opens pull requests and plans a build: written once, chosen by each
 - Serves: What is generic is written once
-- Applied by: The commands Trame takes from std, The commands Trame takes from libs/commands
+- Applied by: The commands Trame takes from std, The onboarding Trame takes from std, The commands Trame takes from libs/commands
 
 ### The data a product carries is a dataset
 
@@ -5024,6 +5024,20 @@ Release · `G181`
 - Releases: Trame on the command line
 - Assembled by: Generation 180
 
+### Generation 182
+
+Release · `G182`
+
+- Released by: trame
+- Version: g182
+- Released on: 2026-12-27
+- What changes: A shipment says the role whose people ship it (by), which trame ship holds to but for a dry run; a dry run passes --dry-run to the deploying programs that declare it, and says by its status whether a change waits; a shipment marked onboarding is a step trame onboard derives from the graph
+- Fingerprint: e492516ba45295a3
+- Language: shared
+- Language archived: c27febae47a32d0d
+- Releases: Trame on the command line
+- Assembled by: Generation 181
+
 ### Generation 19
 
 Release · `G19`
@@ -6716,15 +6730,6 @@ Decision · `OurMachines`
 - Value: { systems: linux, darwin, node: 22 }
 - Rejected: Windows too, trame.sh is a POSIX shell script, and the links under .trame are symbolic ones; Node 20, the engine's loader registers its hooks with module.registerHooks, which Node 22 brings
 
-### How Trame onboards its people
-
-Decision · `OurOnboardingSteps`
-
-- Decided by: trame
-- Value: { role: maintainers, line: doctor }, { role: administrators, line: ship, sdlc.RepositorySet, by: true }, { role: administrators, line: ship, sdlc.PeopleSet, by: true }, { role: administrators, line: npm-trust-all }, { role: administrators, line: npm-publish-all, --first }
-- Rejected: Every step for whoever runs it, a step one person takes for another would act in that person's name; A command for each person, decided by ghalaax on 26 December: one command, which each person runs, taking their roles' steps; The steps typed by hand, from the guide, each newcomer would miss one, and nothing would say which, nor whose it is
-- Depends on: The repository as decided, Who holds which role, as the graph gives it
-
 ### The people left by hand, in the scenario
 
 Decision · `PeopleScenarioData`
@@ -6904,9 +6909,9 @@ Function · `OurMachineSettings` · **unknown**
 Function · `OurOnboarding` · **held**
 
 - Owner: trame
-- Parameters: { steps: sdlc.OurOnboardingSteps, maintainers: sdlc.Maintainers, administrators: sdlc.Administrators, say: sdlc.SdlcWords }
+- Parameters: { line: conventions.TrameCommands }
 - Serves: A specification that runs
-- Depends on: How Trame onboards its people, Trame's maintainers, Trame's administrators, What the programs of Trame's SDLC say
+- Depends on: Trame's commands
 
 ### Where Trame is on GitHub
 
@@ -6979,22 +6984,22 @@ Entry point · `AdvanceAGeneration` · **held**
 Entry point · `ApplyTheRepositorySettings` · **held**
 
 - Owner: trame
-- Trigger: { type: command, name: apply-repository-settings }
-- Parameters: { repository: std/repository.RepositoryApi, name: sdlc.TheRepository, settings: sdlc.MainBranch, compared: std/repository.RepositoryCompared, say: sdlc.SdlcWords, exit: std/system.ExitStatus, counts: std/algebra.Counts }
+- Trigger: { type: command, name: apply-repository-settings, help: Sets Trame's repository on GitHub as the graph decides, then reads it back, options: { name: dry-run, meaning: reads the repository and says what it would set, setting nothing: a change waiting is said by its status (since g182) } }
+- Parameters: { repository: std/repository.RepositoryApi, name: sdlc.TheRepository, settings: sdlc.MainBranch, compared: std/repository.RepositoryCompared, say: sdlc.SdlcWords, exit: std/system.ExitStatus, detailed: std/system.DetailedExitCodes, line: conventions.TrameCommands, counts: std/algebra.Counts }
 - Serves: A specification that runs
 - Part of: Trame's SDLC
-- Depends on: Trame's repository, How the repository merges into main, What the programs of Trame's SDLC say
+- Depends on: Trame's repository, How the repository merges into main, What the programs of Trame's SDLC say, Trame's commands
 
 ### Give the roles the graph gives
 
 Entry point · `GiveThePeople` · **held**
 
 - Owner: trame
-- Trigger: { type: command, name: apply-people }
-- Parameters: { members: std/repository.PlatformMembers, places: std/repository.IdentityPlaces, name: sdlc.TheRepository, decided: sdlc.PeopleDecided, compared: std/repository.MembersCompared, say: sdlc.SdlcWords, exit: std/system.ExitStatus, counts: std/algebra.Counts }
+- Trigger: { type: command, name: apply-people, help: Gives on Trame's repository on GitHub each right the graph's roles give, then reads it back, options: { name: dry-run, meaning: reads who holds which role and says each right it would give, giving nothing: a change waiting is said by its status (since g182) } }
+- Parameters: { members: std/repository.PlatformMembers, places: std/repository.IdentityPlaces, name: sdlc.TheRepository, decided: sdlc.PeopleDecided, compared: std/repository.MembersCompared, say: sdlc.SdlcWords, exit: std/system.ExitStatus, detailed: std/system.DetailedExitCodes, line: conventions.TrameCommands, counts: std/algebra.Counts }
 - Serves: A specification that runs
 - Part of: Trame's SDLC
-- Depends on: Trame's repository, The roles, as the graph gives them on GitHub, What the programs of Trame's SDLC say
+- Depends on: Trame's repository, The roles, as the graph gives them on GitHub, What the programs of Trame's SDLC say, Trame's commands
 
 ### Open the graph page
 
@@ -7067,7 +7072,7 @@ Technical choice · `CommandsOfStd` · **held**
 - Decided by: trame
 - Context: Opening a pull request and carrying a version across the repository were done by hand, with gh and a loop of trame.sh, differently each time.
 - Rejected: Commands of Trame's own, any project of a repository opens pull requests: std writes them once, Trame chooses them
-- Chooses: How Trame's pull requests are opened, How a version is carried across Trame's repository, Trame's onboarding
+- Chooses: How Trame's pull requests are opened, How a version is carried across Trame's repository
 - In: Local, A session of Claude Code
 - Serves: A specification that runs
 
@@ -7087,6 +7092,15 @@ Technical choice · `GenerationsPublished` · **unknown**
 
 - Decided by: trame
 - Chooses: The language's generations, on npm
+- In: Local
+- Serves: A specification that runs
+
+### The onboarding Trame takes from std
+
+Technical choice · `OnboardingOfStd` · **held**
+
+- Decided by: trame
+- Chooses: Trame's onboarding
 - In: Local
 - Serves: A specification that runs
 
@@ -7205,10 +7219,10 @@ Scenario · `AdvancedInOneCommand` · **held**
 Scenario · `GivingThePeople` · **held**
 
 - Owner: trame
-- Parameters: { read: sdlc.ReadThePeople, give: sdlc.GiveThePeople, kept: std/repository.MembersKept, decided: sdlc.PeopleDecided, name: sdlc.TheRepository, data: sdlc.PeopleScenarioData, say: sdlc.SdlcWords, exit: std/system.ExitStatus, counts: std/algebra.Counts, messages: messages.ScenarioMessages }
+- Parameters: { read: sdlc.ReadThePeople, give: sdlc.GiveThePeople, kept: std/repository.MembersKept, decided: sdlc.PeopleDecided, name: sdlc.TheRepository, data: sdlc.PeopleScenarioData, say: sdlc.SdlcWords, exit: std/system.ExitStatus, detailed: std/system.DetailedExitCodes, line: conventions.TrameCommands, counts: std/algebra.Counts, messages: messages.ScenarioMessages }
 - Verifies: Read who holds which role, Give the roles the graph gives, The roles, as the graph gives them on GitHub
 - In: Test
-- Depends on: Read who holds which role, Give the roles the graph gives, The roles, as the graph gives them on GitHub, Trame's repository, The people left by hand, in the scenario, What the programs of Trame's SDLC say, Messages of the scenarios
+- Depends on: Read who holds which role, Give the roles the graph gives, The roles, as the graph gives them on GitHub, Trame's repository, The people left by hand, in the scenario, What the programs of Trame's SDLC say, Trame's commands, Messages of the scenarios
 
 ### The graph page is opened as a person would
 
@@ -7245,20 +7259,20 @@ Scenario · `OurHistoryLinked` · **held**
 Scenario · `SettingTheRepository` · **held**
 
 - Owner: trame
-- Parameters: { read: sdlc.ReadTheRepositorySettings, apply: sdlc.ApplyTheRepositorySettings, kept: std/repository.RepositoryKept, name: sdlc.TheRepository, settings: sdlc.MainBranch, data: sdlc.RepositoryScenarioData, say: sdlc.SdlcWords, exit: std/system.ExitStatus, counts: std/algebra.Counts, messages: messages.ScenarioMessages }
+- Parameters: { read: sdlc.ReadTheRepositorySettings, apply: sdlc.ApplyTheRepositorySettings, kept: std/repository.RepositoryKept, name: sdlc.TheRepository, settings: sdlc.MainBranch, data: sdlc.RepositoryScenarioData, say: sdlc.SdlcWords, exit: std/system.ExitStatus, detailed: std/system.DetailedExitCodes, line: conventions.TrameCommands, counts: std/algebra.Counts, messages: messages.ScenarioMessages }
 - Verifies: Read the repository's settings, Set the repository's settings
 - In: Test
-- Depends on: Read the repository's settings, Set the repository's settings, Trame's repository, How the repository merges into main, The repository left by hand, in the scenario, What the programs of Trame's SDLC say, Messages of the scenarios
+- Depends on: Read the repository's settings, Set the repository's settings, Trame's repository, How the repository merges into main, The repository left by hand, in the scenario, What the programs of Trame's SDLC say, Trame's commands, Messages of the scenarios
 
-### Trame's onboarding, as its roles give it
+### Trame's onboarding, as its line says it
 
 Scenario · `TrameOnboarding` · **held**
 
 - Owner: trame
-- Parameters: { onboarding: std/commands.OnboardingSettings, steps: sdlc.OurOnboardingSteps, maintainers: sdlc.Maintainers, administrators: sdlc.Administrators, say: sdlc.SdlcWords, messages: messages.ScenarioMessages }
+- Parameters: { onboarding: std/commands.OnboardingSettings, line: conventions.TrameCommands, messages: messages.ScenarioMessages }
 - Verifies: Trame's onboarding
 - In: Test
-- Depends on: How Trame onboards its people, Trame's maintainers, Trame's administrators, What the programs of Trame's SDLC say, Messages of the scenarios
+- Depends on: Trame's commands, Messages of the scenarios
 
 ### Trame's administrators
 
@@ -7434,6 +7448,17 @@ Shipment · `NextGeneration` · **held**
 - Programs assembled for: Local
 - Follows the policy: How a generation is made
 
+### The repository on npm
+
+Shipment · `NpmSet` · **held**
+
+- Owner: trame
+- Target: npm
+- Onboarding: true
+- Programs assembled for: Local
+- Follows the policy: How the repository is set
+- Shipped by the role: Trame's administrators
+
 ### On npm
 
 Shipment · `OnNpm` · **unknown**
@@ -7449,10 +7474,12 @@ Shipment · `PeopleSet` · **held**
 
 - Owner: trame
 - Target: github
+- Onboarding: true
 - Requires: Who holds which role, read from GitHub
 - Deployed by: Give the roles the graph gives
 - Programs assembled for: Local
 - Follows the policy: How the repository is set
+- Shipped by the role: Trame's administrators
 
 ### The repository as decided
 
@@ -7460,10 +7487,12 @@ Shipment · `RepositorySet` · **unknown**
 
 - Owner: trame
 - Target: github
+- Onboarding: true
 - Requires: The repository is read from GitHub
 - Deployed by: Set the repository's settings
 - Programs assembled for: Local
 - Follows the policy: How the repository is set
+- Shipped by the role: Trame's administrators
 
 ### The files that run it elsewhere
 

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-26",
+  "generated": "2026-12-27",
   "nodes": [
     {
       "id": "members.GitHubCollaborators",
@@ -155,9 +155,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "trame",
-        "version": "181",
+        "version": "182",
         "joins": "language",
-        "at": "../../generations/g181"
+        "at": "../../generations/g182"
       },
       "diagnostics": []
     },
@@ -184,9 +184,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "std",
-        "version": "0.59.0",
+        "version": "0.60.0",
         "joins": "library",
-        "at": "../../std/releases/0.59.0"
+        "at": "../../std/releases/0.60.0"
       },
       "diagnostics": []
     },
@@ -486,9 +486,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "npm",
-        "version": "0.5.3",
+        "version": "0.6.0",
         "joins": "library",
-        "at": "../npm/releases/0.5.3"
+        "at": "../npm/releases/0.6.0"
       },
       "diagnostics": []
     },
