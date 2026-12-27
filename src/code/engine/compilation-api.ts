@@ -3,7 +3,7 @@
 // and the standard composition of a node's card from what its kind renders.
 
 import { BlockType, ChangeWay, ClaimOutcome, ClaimSide, DateRole, Direction, FieldType, JsonMark, Nature, OPEN_KEY, Origin, ResolutionOutcome, RuleState, Severity, Stage, Validity, ValueType, ViewName, ViewScope, doc,
-  KindName, AdrEdge, CheckEdge, CheckField, ReviewEdge, RoleField, ActorField, ActorEdge, isOwnCode,
+  KindName, AdrEdge, CheckEdge, CheckField, ReviewEdge, RoleField, ActorField, ActorEdge, ClaimEdge, isOwnCode,
 } from "../../../trame/kernel"
 import type {
   ProvidedBy, AnyKind, AnyNode, Json, Block, Card, ClaimInfo, Compilation, DateInfo, Fact, FigureEdge, FigureNode, Inline, Issue,
@@ -17,7 +17,7 @@ import type { DocumentIds } from "#documents/rendering"
 import type { Counts, Sequences, Texts, ValueTypes } from "#std/algebra"
 import type { ClaimRecord, Compiled, Diag, ResolutionRecord } from "./compiler"
 import type { Api as PipelineApi } from "./pipeline"
-import type { TrameCommands } from "../../conventions"
+import type { TrameCommands, OwnersActs } from "../../conventions"
 
 export interface CompilationOptions {
   published?: Set<string>
@@ -45,6 +45,8 @@ export interface Deps {
   pipeline: PipelineApi
   /** The words of the command line, whose verdicts the page sends back as trame evidence takes them (since g146). */
   line: ProvidedBy<typeof TrameCommands>
+  /** The word of an approval, which the page sends back as trame evidence takes it (since g183). */
+  acts: ProvidedBy<typeof OwnersActs>
   /** How a number is written in the units of its quantity (since g80). */
   units: ProvidedBy<typeof Units>
 }
@@ -283,16 +285,25 @@ const body = (deps: Deps) => {
         // library's decisions; on its own project's nodes only, where the evidence is kept.
         const givable = ((): GivableEvidence | undefined => {
           if (v.library !== undefined) return undefined
-          const { line } = deps
+          const { line, acts } = deps
           const out = (edge: string) => g.from(v).out(edge).nodes()
           const peopleOf = (role: View | undefined) => {
             const people = role?.field(RoleField.people)
             return Array.isArray(people) ? people.filter(values.isText) : []
           }
+          // The owner, and the people of the team that is.
+          const answering = (owner: string | undefined) => {
+            const team = g.all(KindName.actor).nodes().find((a) => a.field(ActorField.handle) === owner)
+            const members = team === undefined ? [] : g.from(team).out(ActorEdge.members).nodes().map((m) => m.field(ActorField.handle))
+            return [owner, ...members].filter(values.isText)
+          }
           if (v.kind === KindName.adr && any(out(AdrEdge.adopts))) {
-            const team = g.all(KindName.actor).nodes().find((a) => a.field(ActorField.handle) === v.owner)
-            const members = team === undefined ? [] : g.from(team).out(ActorEdge.members).nodes().map((m) => m.field(ActorField.handle)).filter(values.isText)
-            return { verdicts: [{ verdict: line.adopted, label: messages.giveAdopts() }], signers: [v.owner, ...members].filter(values.isText) }
+            return { verdicts: [{ verdict: line.adopted, label: messages.giveAdopts() }], signers: answering(v.owner) }
+          }
+          // An amendment or a removal (since g183): whoever answers for what it changes approves it, never its author.
+          const changed = head([...out(ClaimEdge.amends), ...out(ClaimEdge.removes)])
+          if (changed !== undefined) {
+            return { verdicts: [{ verdict: acts.approved, label: messages.giveApprovesTheChange() }], signers: answering(changed.owner).filter((s) => s !== v.owner) }
           }
           if (v.kind === KindName.check && !any(out(CheckEdge.runs)) && v.field(CheckField.command) === undefined) {
             return {

@@ -2723,3 +2723,18 @@ export const G182 = release({
   archive: "c27febae47a32d0d",
   assembledBy: G181,
 })
+
+/**
+ * Generation 183
+ */
+export const G183 = release({
+  owner: "trame",
+  component: TrameCli,
+  version: "g183",
+  date: "2026-12-27",
+  what: "An approval of an amendment or a removal is evidence its owner gives, sealed, tied to it as written, never by its author (trame evidence <node> approved); the page offers it on the card",
+  fingerprint: "5abe3e7476c71a0f",
+  language: "shared",
+  archive: "60ac14f76e65084a",
+  assembledBy: G182,
+})

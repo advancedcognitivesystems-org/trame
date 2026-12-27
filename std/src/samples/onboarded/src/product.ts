@@ -2,13 +2,16 @@
 
 // The project std's scenario of trame onboard compiles (ProjectCompiledHere), as #std/samples/onboarded: its people,
 // the roles they hold, the shipments that bring it onto its platforms, each by its role, and one more shipment that is
-// no step of the onboarding. It is never built: its graph is what the engine compiles of it.
+// no step of the onboarding; a decision Ada answers for, which Bea amends (std 0.61.0). It is never built: its graph is
+// what the engine compiles of it.
 
 import { ActorSort } from "#trame/kernel"
 import { actor } from "#trame/kinds/actor"
 import { goal } from "#trame/kinds/goal"
 import { role } from "#trame/kinds/role"
 import { shipment } from "#trame/kinds/shipment"
+import { decision } from "#trame/kinds/decision"
+import { amend } from "#trame/kinds/amendment"
 
 /**
  * The project is where its people work
@@ -63,3 +66,15 @@ export const MachinesSet = shipment({ owner: "ada", target: "machines", ships: [
  * What the maintainers ship, which is no step of the onboarding.
  */
 export const Released = shipment({ owner: "ada", target: "release", ships: [], by: Maintainers })
+
+/**
+ * How many people read a change
+ * What Ada decides for the project.
+ */
+export const Readers = decision<{ count: number }>({ owner: "ada", value: { count: 1 } })
+
+/**
+ * Two readers
+ * Bea asks for a second reader, which Ada, who answers for it, approves or not.
+ */
+export const TwoReaders = amend(Readers, { value: { count: 2 } }, { owner: "bea", why: "Each change read by two people" })

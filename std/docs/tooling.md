@@ -34,7 +34,7 @@ Source: The GNU C Library, Program Arguments, Argument Syntax (long options); PO
 
 ### Playwright's API
 
-`PlaywrightApi` · `src/tooling.ts:411` · published
+`PlaywrightApi` · `src/tooling.ts:486` · published
 
 The names Playwright gives to what a page tells: the event of an error the page raised.
 
@@ -54,7 +54,7 @@ Source: Playwright documentation, class Page, event "pageerror" · `https://play
 
 ### Where a package comes from
 
-`PackageOrigins` · `src/tooling.ts:633`
+`PackageOrigins` · `src/tooling.ts:708`
 
 The origins a reference to a package names: by its path (a directory on the machine, the package as it is or a version it froze), from the registry of the machine (a version published there), from npm's (a version the shipment that releases it published there, since std 0.50.0).
 
@@ -81,13 +81,13 @@ The origins a reference to a package names: by its path (a directory on the mach
 | tag | en-GB |
 
 - Decided by: trame
-- Language of: [What the library's commands say](commands.md#CommandWords), [What the engine's adapters say](engine.md#EngineWords), [What a realization of this module says](running.md#RunningWords), [What std's exposures say of a line](#LineWords), [What the library's tools say](#ToolWords)
+- Language of: [What the library's commands say](commands.md#CommandWords), [What the engine's adapters say](engine.md#EngineWords), [What a realization of this module says](running.md#RunningWords), [What std's exposures say of a line](#LineWords), [What a question says](#QuestionWords), [What the library's tools say](#ToolWords)
 
 <a id="HeadlessChromium"></a>
 
 ### Chromium without a screen
 
-`HeadlessChromium` · `src/tooling.ts:426` · published
+`HeadlessChromium` · `src/tooling.ts:501` · published
 
 How Chromium starts without a screen: WebGL drawn by software (ANGLE on SwiftShader), so that a page drawing in three dimensions runs on a machine without a graphics card; the window's size, in pixels.
 
@@ -133,13 +133,30 @@ Decides 8 branches of the code:
 - Rejected: Each command its own format option, the same option declared again by every command that answers documents, written differently by each
 - Used by: [A command's line read, its answer written](scenarios.md#LinesReadAnswersWritten), [A command's line, read](#CommandLineRead), [Commands, their lines read and their answers written](#CommandLines)
 
+<a id="YesAnswers"></a>
+
+### The answers that say yes
+
+`YesAnswers` · `src/tooling.ts:384` · published
+
+What a person types at the terminal to answer yes, in the language of the commands' words; anything else is a no.
+
+| Case | Value |
+|---|---|
+| 0 | y |
+| 1 | yes |
+
+- Decided by: trame
+- Rejected: Yes by default, on an empty line, an act given for someone must be their yes, never their silence
+- Used by: [Questions at the terminal](#QuestionsAtTheTerminal)
+
 ## Architecture decision
 
 <a id="ToolingAsPorts"></a>
 
 ### The SDLC's tooling is realized once
 
-`ToolingAsPorts` · `src/tooling.ts:649` · status: **held** · published
+`ToolingAsPorts` · `src/tooling.ts:724` · status: **held** · published
 
 The files of a project and a headless browser are ports of the library, each realized for a machine and in memory: every project's checks and deployments use them, and play them in scenarios, rather than calling the machine itself.
 
@@ -192,7 +209,7 @@ Decides 1 branch of the code:
 
 ### Browser script
 
-`BrowserScripted` · `src/tooling.ts:490`
+`BrowserScripted` · `src/tooling.ts:565`
 
 The pages the browser kept in memory shows, as a scenario writes them, and what was clicked on them.
 
@@ -325,7 +342,7 @@ The files a check or a deployment wrote, for a scenario to read: realized togeth
 
 ### Headless browser
 
-`HeadlessBrowser` · `src/tooling.ts:394`
+`HeadlessBrowser` · `src/tooling.ts:469`
 
 Opens a page the project delivered, without a screen, and answers what it shows.
 
@@ -389,7 +406,7 @@ An extension point: every realization chosen in an environment answers it, in th
 
 ### The sources of each origin
 
-`OriginSources` · `src/tooling.ts:622`
+`OriginSources` · `src/tooling.ts:697`
 
 Where a package comes from, origin by origin: each strategy answers for one word of PackageOrigins (by its path, from a registry), and every one a choice makes is asked by the origin a reference names. Declared in Trame's graph until std 0.50.0, beside the port it answers for since, so that a library offers the source of an origin (npm's): a source may run a program for it (npm's command line, since std 0.52.0).
 
@@ -432,7 +449,7 @@ Decides 1 branch of the code:
 
 ### Where a package comes from
 
-`PackageSources` · `src/tooling.ts:603`
+`PackageSources` · `src/tooling.ts:678`
 
 A project uses packages (the language of the generation it pins, its libraries) by their name only, each at its version; where the package's files come from is a choice with its strategies: a local path (a directory on the machine, reached through a link under the project), a registry (a package fetched at its version). The project's import map leads to where the strategy placed the package; moving a package elsewhere changes only its source.
 
@@ -523,9 +540,9 @@ Decides 9 branches of the code:
 - [Make the repository's site](commands.md#MakeSite), `src/code/commands/make-site.ts:25`, Rule, `(await run(g.dir, exporting, [engine.export, path(back(g.dir), page(g.at))])) !== exit.success`
 - [Make the repository's site](commands.md#MakeSite), `src/code/commands/make-site.ts:31`, Rule, `(await run(a.dir, delivering, [engine.deliver])) !== exit.success`
 - [Make the repository's site](commands.md#MakeSite), `src/code/commands/make-site.ts:33`, Rule, `(await run(a.dir, shipping, [engine.ship, a.shipment, ...person])) !== exit.success`
-- [Onboard](commands.md#Onboard), `src/code/commands/onboard.ts:32`, Rule, `(await run(settings.machine, machine)) !== exit.success`
-- [Onboard](commands.md#Onboard), `src/code/commands/onboard.ts:53`, Rule, `status === exit.success`
-- [Onboard](commands.md#Onboard), `src/code/commands/onboard.ts:54`, Rule, `status === detailed.changes`
+- [Onboard](commands.md#Onboard), `src/code/commands/onboard.ts:33`, Rule, `(await run(settings.machine, machine)) !== exit.success`
+- [Onboard](commands.md#Onboard), `src/code/commands/onboard.ts:54`, Rule, `status === exit.success`
+- [Onboard](commands.md#Onboard), `src/code/commands/onboard.ts:55`, Rule, `status === detailed.changes`
 - [Propagate](commands.md#Propagate), `src/code/commands/propagate.ts:50`, Rule, `(await run(p, upgrading, [engine.upgrade])) !== exit.success`
 - [Propagate](commands.md#Propagate), `src/code/commands/propagate.ts:54`, Rule, `(await run(p, writing, [engine.ship, p.runners, engine.by, person])) !== exit.success`
 - [Propagate](commands.md#Propagate), `src/code/commands/propagate.ts:57`, Rule, `(await run(p, building, [engine.build], p.day ? { [engine.today]: p.day } : undefined)) !== exit.success`
@@ -603,6 +620,69 @@ An extension point: every realization chosen in an environment answers it, in th
 - Effects: read, write
 - Applies: [The SDLC's tooling is realized once](#ToolingAsPorts)
 
+<a id="Questions"></a>
+
+### Questions asked
+
+`Questions` · `src/tooling.ts:378`
+
+What a command asks the person who runs it, to answer by yes or no, before it acts for them (std 0.61.0): nothing is done without a yes; where nobody can answer, it is only said.
+
+| Method | What it may do |
+|---|---|
+| `ask` | terminal, asynchronous |
+
+| Environment | Answered by | Chosen by |
+|---|---|---|
+| [Served](../.trame/commands/docs/scenarios.md#Served) | none | — |
+| [Test](../.trame/commands/docs/scenarios.md#Test) | none | — |
+| [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
+| [Strict](../.trame/judgment/docs/scenarios.md#Strict) | none | — |
+| [Test](../.trame/judgment/docs/scenarios.md#Test) | none | — |
+| [Test](../.trame/npm/docs/scenarios.md#Test) | none | — |
+| [Merged by a person](scenarios.md#MergingByAPerson) | none | — |
+| [Test](scenarios.md#Test) | [Questions asked in memory](#QuestionsInMemory) | [In memory](scenarios.md#InMemory) |
+| [Merged when it holds](scenarios.md#WhenItHolds) | none | — |
+| [Without formats](scenarios.md#WithoutFormats) | none | — |
+| [Browser](taken.md#Browser) | none | — |
+| [Local](taken.md#Local) | none | — |
+
+Decides 2 branches of the code:
+
+- [Onboard](commands.md#Onboard), `src/code/commands/onboard.ts:76`, Rule, `answer === undefined`
+- [Onboard](commands.md#Onboard), `src/code/commands/onboard.ts:77`, Rule, `!answer`
+
+- Owner: trame
+- Effects: asynchronous, terminal
+- Applies: [What awaits the owner's act, asked one by one](commands.md#ActsAskedOneByOne)
+- Used by: [Onboard](commands.md#Onboard)
+- Implemented by: [Questions at the terminal](#QuestionsAtTheTerminal), [Questions asked in memory](#QuestionsInMemory)
+
+<a id="QuestionsKept"></a>
+
+### The questions a scenario keeps.
+
+`QuestionsKept` · `src/tooling.ts:422`
+
+| Environment | Answered by | Chosen by |
+|---|---|---|
+| [Served](../.trame/commands/docs/scenarios.md#Served) | none | — |
+| [Test](../.trame/commands/docs/scenarios.md#Test) | none | — |
+| [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
+| [Strict](../.trame/judgment/docs/scenarios.md#Strict) | none | — |
+| [Test](../.trame/judgment/docs/scenarios.md#Test) | none | — |
+| [Test](../.trame/npm/docs/scenarios.md#Test) | none | — |
+| [Merged by a person](scenarios.md#MergingByAPerson) | none | — |
+| [Test](scenarios.md#Test) | [Questions asked in memory](#QuestionsInMemory) | [In memory](scenarios.md#InMemory) |
+| [Merged when it holds](scenarios.md#WhenItHolds) | none | — |
+| [Without formats](scenarios.md#WithoutFormats) | none | — |
+| [Browser](taken.md#Browser) | none | — |
+| [Local](taken.md#Local) | none | — |
+
+- Owner: trame
+- Used by: [What awaits the owner's act, asked](scenarios.md#OwnersActsAsked)
+- Implemented by: [Questions asked in memory](#QuestionsInMemory)
+
 ## Functions
 
 <a id="AnswersInJson"></a>
@@ -633,7 +713,7 @@ A format of an answer: the documents as the intermediate format gives them, in J
 
 ### A browser kept in memory
 
-`BrowserInMemory` · `src/tooling.ts:497` · status: **held**
+`BrowserInMemory` · `src/tooling.ts:572` · status: **held**
 
 In a scenario, a page opened shows what the scenario wrote for its file (nothing found, no error, when it wrote nothing); clicks are recorded; waiting takes no time.
 
@@ -732,6 +812,21 @@ In a scenario, a program run is kept, writes the file the scenario said it would
 - Chosen by: [The repository's projects, run in memory](../.trame/npm/docs/scenarios.md#RepositoryInMemory), [In memory](scenarios.md#InMemory)
 - Verified by: [The repository, brought onto npm](../.trame/npm/docs/scenarios.md#RepositoryOntoNpm), [The repository, published](../.trame/npm/docs/scenarios.md#RepositoryPublished), [The repository's workflows, trusted again](../.trame/npm/docs/scenarios.md#RepositoryTrusted), [Onboarded by role](scenarios.md#OnboardedByRole), [A version carried across the projects](scenarios.md#PropagatedInOrder), [A site made from its projects](scenarios.md#SiteMadeFromItsProjects)
 
+<a id="QuestionsInMemory"></a>
+
+### Questions asked in memory
+
+`QuestionsInMemory` · `src/tooling.ts:429` · status: **held**
+
+In a scenario, a question is kept, and answered as the scenario says, in its order; once its answers are spent, nobody answers.
+
+- Owner: trame
+- Body: inline, in the declaration
+- Serves: [Ports of the platform, realized once](product.md#RealizedOnce)
+- Implements: [Questions asked](#Questions), [The questions a scenario keeps.](#QuestionsKept)
+- Chosen by: [In memory](scenarios.md#InMemory)
+- Verified by: [What awaits the owner's act, asked](scenarios.md#OwnersActsAsked)
+
 ## Message catalogs
 
 <a id="LineWords"></a>
@@ -757,11 +852,32 @@ In a scenario, a program run is kept, writes the file the scenario said it would
 - Written in: [The language the library's commands and tools speak in.](#CommandLanguage)
 - Used by: [A command's line read, its answer written](scenarios.md#LinesReadAnswersWritten), [Documents without a format](scenarios.md#NoFormatChosen), [Commands, their lines read and their answers written](#CommandLines)
 
+<a id="QuestionWords"></a>
+
+### What a question says
+
+`QuestionWords` · `src/tooling.ts:393`
+
+<details><summary>The messages, in code</summary>
+
+```typescript
+() => ({
+    /** What follows a question at the terminal: how to answer, no by default. */
+    howToAnswer: () => " [y/N] ",
+  })
+```
+
+</details>
+
+- Owner: trame
+- Written in: [The language the library's commands and tools speak in.](#CommandLanguage)
+- Used by: [Questions at the terminal](#QuestionsAtTheTerminal)
+
 <a id="ToolWords"></a>
 
 ### What the library's tools say
 
-`ToolWords` · `src/tooling.ts:450`
+`ToolWords` · `src/tooling.ts:525`
 
 <details><summary>The messages, in code</summary>
 
@@ -855,7 +971,7 @@ Starts the program in its directory (a path found from where the command runs), 
 
 ### Chromium, driven by Playwright
 
-`PlaywrightBrowser` · `src/tooling.ts:440`
+`PlaywrightBrowser` · `src/tooling.ts:515`
 
 The headless browser of a machine: Chromium started by Playwright as decided, a page opened from the file's address, its errors kept as they come.
 
@@ -875,7 +991,7 @@ The headless browser of a machine: Chromium started by Playwright as decided, a 
 
 ### Playwright's browser, installed
 
-`PlaywrightBrowserInstalled` · `src/tooling.ts:465`
+`PlaywrightBrowserInstalled` · `src/tooling.ts:540`
 
 An add-on of trame doctor (since g120): the Chromium the version of Playwright the project uses drives is where Playwright looks for it. A machine whose browsers moved refuses a check run by another version, which the engine's own questions do not see.
 
@@ -890,13 +1006,30 @@ An add-on of trame doctor (since g120): the Chromium the version of Playwright t
 - Uses: [Playwright](#PlaywrightPackage)
 - Applies: [The SDLC's tooling is realized once](#ToolingAsPorts)
 
+<a id="QuestionsAtTheTerminal"></a>
+
+### Questions at the terminal
+
+`QuestionsAtTheTerminal` · `src/tooling.ts:407`
+
+On a machine, a question is asked at the terminal the command runs in, and read from it: yes as the answers that say so, anything else no; without a terminal (a runner, a pipe), nobody answers, and nothing is asked.
+
+1 branch:
+
+- Own workings: 1
+
+- Owner: trame
+- Parameters: `yes` ← [The answers that say yes](#YesAnswers) · `say` ← [What a question says](#QuestionWords)
+- Body: `./code/tooling/questions-at-the-terminal.ts` (typescript)
+- Implements: [Questions asked](#Questions)
+
 ## Package
 
 <a id="PlaywrightPackage"></a>
 
 ### Playwright
 
-`PlaywrightPackage` · `src/tooling.ts:401` · status: **held**
+`PlaywrightPackage` · `src/tooling.ts:476` · status: **held**
 
 Drives Chromium without a screen: the version whose browser the machine has. Once installed, it installs the Chromium it drives, with what the system needs to run it: a machine that runs a check of the page does it first.
 

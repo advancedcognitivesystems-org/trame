@@ -10,7 +10,7 @@ import { BodyChecks, SyntaxReader } from "./syntax"
 import { Drivers } from "./languages"
 import { TypeScript } from "#std/languages"
 import { Page } from "#documents/page"
-import { Publish, Advance, WriteManifest, Release, Deliver, Ship, RecordEvidence, Init } from "./commands"
+import { Publish, Advance, WriteManifest, Release, Deliver, Ship, RecordEvidence, EvidenceGiving, Init } from "./commands"
 import { ShipOnlyWhatHolds, SdlcEvidence, ShippingRecords } from "./shipping"
 import { NextGeneration, CandidateKeepsTheLaws } from "./sdlc"
 import { DeliveredStyle } from "./delivery"
@@ -166,6 +166,23 @@ export const RemovedByARemoval = adr({
   },
   serves: [SingleSource],
   appliedBy: [Compiler],
+})
+
+/**
+ * An approval is its owner's signed act
+ * Whoever answers for what an amendment or a removal changes approves it by evidence of their own, sealed, tied to it as
+ * it is written (since g183, decided by ghalaax on 27 December).
+ */
+export const ApprovalsSigned = adr({
+  owner: "trame",
+  context: "An approval was a node written in the code, approval({ approves, owner }): whoever wrote it, nothing proved it was the owner's act, and ghalaax's were written at his word by claude.",
+  consequences: "trame evidence <amendment> approved --by <name> records it (OwnersActs), sealed by the ways of the project (the person's key where their actor declares one), tied to the amendment's declaration as written: changed, it awaits an approval again. Refused to its author, to anyone who neither owns what it changes nor is of the team that does, and for someone else (--for). The page offers it on the amendment's card. The approvals written before stay records; trame onboard asks each owner what awaits their act (std 0.61.0).",
+  rejected: {
+    "Approvals written in the code, at the owner's word": "decided by ghalaax on 27 December: nothing proves the act is theirs",
+    "Approved by its author when they are of the team": "an approval says someone else agrees: the author's word is the amendment itself",
+  },
+  serves: [SingleSource],
+  appliedBy: [EvidenceGiving, RecordEvidence],
 })
 
 /**

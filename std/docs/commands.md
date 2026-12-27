@@ -6,11 +6,33 @@
 
 ## Architecture decisions
 
+<a id="ActsAskedOneByOne"></a>
+
+### What awaits the owner's act, asked one by one
+
+`ActsAskedOneByOne` · `src/commands.ts:345` · status: **held** · published
+
+onboard asks each person what awaits their act, approvals and adoptions, by a question each, and gives it as their evidence only on a yes (std 0.61.0, decided by ghalaax on 27 December).
+
+Context: An owner's acts, approving an amendment or adopting a library's decisions, waited until someone remembered them: written in the code at the owner's word, or typed by hand with trame evidence.
+
+Consequences: After the steps, onboard reads the graph's issues that await the person's act (an approval of what they answer for and did not write, an adoption of what their decision adopts) and asks each by its own question (Questions: the terminal on a machine, nobody where there is none); on a yes it gives it as their evidence through the engine (ProjectEvidence), which seals it and refuses what is not theirs to give; on a no it leaves it; where nobody can answer, it only says it.
+
+| Rejected | Why |
+|---|---|
+| Approve everything listed at once (--approve) | decided by ghalaax on 27 December: each act its own question, nothing given without a yes |
+| Approvals written in the code by onboard | decided by ghalaax on 27 December: an approval is the owner's evidence, sealed, given by the engine |
+| Only approvals | decided by ghalaax on 27 December: an adoption awaits its owner's act the same way |
+
+- Decided by: trame
+- Serves: [Commands chosen, not written again](product.md#ChosenCommands)
+- Applied by: [Onboard](#Onboard), [Questions asked](tooling.md#Questions), [The project's evidence](engine.md#ProjectEvidence)
+
 <a id="CommandsOfALibrary"></a>
 
 ### A library offers commands, a project chooses them
 
-`CommandsOfALibrary` · `src/commands.ts:358` · status: **held** · published
+`CommandsOfALibrary` · `src/commands.ts:389` · status: **held** · published
 
 The commands any project of a repository needs (open a pull request, carry a version across) are written once, in the library; a project runs one when a technical choice of its own chooses it, with its decisions as settings.
 
@@ -31,7 +53,7 @@ Consequences: The library's component LibraryCommands holds the commands; a proj
 
 ### The onboarding is the graph's
 
-`OnboardingOfTheGraph` · `src/commands.ts:314` · status: **held** · published
+`OnboardingOfTheGraph` · `src/commands.ts:327` · status: **held** · published
 
 What brings a project and its people onto a platform is a shipment its role ships, marked as a step of the onboarding; onboard reads them (std 0.60.0, decided by ghalaax on 26 December).
 
@@ -106,7 +128,7 @@ Decides 2 branches of the code:
 
 ### How a project onboards
 
-`OnboardingSettings` · `src/commands.ts:283`
+`OnboardingSettings` · `src/commands.ts:293`
 
 What onboard types to ask the machine, and to have a shipment say what it would change (std 0.60.0); the steps are the graph's: each shipment of the onboarding, by the role whose people ship it.
 
@@ -125,11 +147,15 @@ What onboard types to ask the machine, and to have a shipment say what it would 
 | [Browser](taken.md#Browser) | none | — |
 | [Local](taken.md#Local) | none | — |
 
-Decides 3 branches of the code:
+Decides 7 branches of the code:
 
-- [Onboard](#Onboard), `src/code/commands/onboard.ts:32`, Rule, `(await run(settings.machine, machine)) !== exit.success`
-- [Onboard](#Onboard), `src/code/commands/onboard.ts:53`, Rule, `status === exit.success`
-- [Onboard](#Onboard), `src/code/commands/onboard.ts:54`, Rule, `status === detailed.changes`
+- [Onboard](#Onboard), `src/code/commands/onboard.ts:33`, Rule, `(await run(settings.machine, machine)) !== exit.success`
+- [Onboard](#Onboard), `src/code/commands/onboard.ts:54`, Rule, `status === exit.success`
+- [Onboard](#Onboard), `src/code/commands/onboard.ts:55`, Rule, `status === detailed.changes`
+- [Onboard](#Onboard), `src/code/commands/onboard.ts:71`, Rule, `issue.node !== undefined && answering(issue.owner) && (a.verdict !== settings.approved || issue.node.owner !== by)`
+- [Onboard](#Onboard), `src/code/commands/onboard.ts:75`, Rule, `verdict === settings.approved`
+- [Onboard](#Onboard), `src/code/commands/onboard.ts:76`, Rule, `answer === undefined`
+- [Onboard](#Onboard), `src/code/commands/onboard.ts:77`, Rule, `!answer`
 
 - Owner: trame
 - Used by: [Onboard](#Onboard)
@@ -161,9 +187,9 @@ The settings of the command propagate: the project at the repository's root answ
 
 Decides 9 branches of the code:
 
-- [Onboard](#Onboard), `src/code/commands/onboard.ts:32`, Rule, `(await run(settings.machine, machine)) !== exit.success`
-- [Onboard](#Onboard), `src/code/commands/onboard.ts:53`, Rule, `status === exit.success`
-- [Onboard](#Onboard), `src/code/commands/onboard.ts:54`, Rule, `status === detailed.changes`
+- [Onboard](#Onboard), `src/code/commands/onboard.ts:33`, Rule, `(await run(settings.machine, machine)) !== exit.success`
+- [Onboard](#Onboard), `src/code/commands/onboard.ts:54`, Rule, `status === exit.success`
+- [Onboard](#Onboard), `src/code/commands/onboard.ts:55`, Rule, `status === detailed.changes`
 - [Propagate](#Propagate), `src/code/commands/propagate.ts:14`, Rule, `at === undefined`
 - [Propagate](#Propagate), `src/code/commands/propagate.ts:15`, Rule, `!person`
 - [Propagate](#Propagate), `src/code/commands/propagate.ts:45`, Rule, `files.exists(path)`
@@ -224,7 +250,7 @@ Decides 15 branches of the code:
 
 ### How a site is made
 
-`SiteSettings` · `src/commands.ts:268`
+`SiteSettings` · `src/commands.ts:274`
 
 The settings of the command make-site: a project answers it with its own decisions.
 
@@ -260,7 +286,7 @@ Decides 4 branches of the code:
 
 ### Bring a run back
 
-`BringBack` · `src/commands.ts:235` · status: **held**
+`BringBack` · `src/commands.ts:241` · status: **held**
 
 trame bring-back <run>: the evidence a run of the project's workflows kept on GitHub (D2), artefact by artefact. It is each artefact whose files GitHub all attests for the repository goes to the engine (std 0.41.0: one that is not is left, and said; nothing attested, nothing is brought back), which adds the records the project does not hold, sealed as they were, and the dossiers not there yet. A pull request then brings them into main, as any change.
 
@@ -289,7 +315,7 @@ Triggered by `command bring-back`
 
 ### Make the repository's site
 
-`MakeSite` · `src/commands.ts:335` · status: **held**
+`MakeSite` · `src/commands.ts:366` · status: **held**
 
 trame make-site --by <name> [--for <name>]: the site of a repository of Trame projects, made in its directory: the page of each project's graph (trame export), then each app, delivered again from its code as it is and given to the site by its project's shipment for the same person, which proves it is the file the shipment it follows made public; its file copied there. It stops at the first step that fails. A shipment that publishes the site runs it to produce it (since g150, trame ship gives it who ships).
 
@@ -319,7 +345,7 @@ Triggered by `command make-site`
 
 ### Merge a pull request
 
-`MergePullRequest` · `src/commands.ts:202` · status: **held**
+`MergePullRequest` · `src/commands.ts:208` · status: **held**
 
 trame merge [number]: the pull request of the branch checked out, or the one named by its number. Refused while no check ran on its last commit, or one failed or still runs; says whose decisions it changes (a project's lock); merges it now by the method decided; then, when its branch was the one checked out, checks the base out as the repository has it.
 
@@ -346,9 +372,9 @@ Triggered by `command merge`
 
 ### Onboard
 
-`Onboard` · `src/commands.ts:294` · status: **held**
+`Onboard` · `src/commands.ts:307` · status: **held**
 
-trame onboard --by <handle>, at the repository's root: the machine asked first, whoever onboards; then each shipment of the project's onboarding whose role the person holds, shipped by them in the graph's order, each idempotent (it reads, applies what differs only, and reads back), so that it runs again as often as wanted; it stops at the first that fails. Each other step is shipped as a dry run, which changes nothing: already as the graph decides, or left to the people of its role with the line they type, or left to them unread when the dry run fails. What a person does for another is never one of their steps (std 0.58.0; the steps the graph's shipments since 0.60.0).
+trame onboard --by <handle>, at the repository's root: the machine asked first, whoever onboards; then each shipment of the project's onboarding whose role the person holds, shipped by them in the graph's order, each idempotent (it reads, applies what differs only, and reads back), so that it runs again as often as wanted; it stops at the first that fails. Each other step is shipped as a dry run, which changes nothing: already as the graph decides, or left to the people of its role with the line they type, or left to them unread when the dry run fails. What a person does for another is never one of their steps (std 0.58.0; the steps the graph's shipments since 0.60.0). Then what awaits the person's act (since 0.61.0): each amendment or removal whose approval waits on them (they answer for what it changes, and did not write it), each decision of a library their decision adopts; each asked by its own question, and given as their evidence only on a yes; where nobody can answer, only said.
 
 Triggered by `command onboard`
 
@@ -356,28 +382,28 @@ Triggered by `command onboard`
 |---|---|
 | `by` | Who onboards: the person whose roles say which steps are theirs; followed by a handle |
 
-7 branches:
+14 branches:
 
-- Rule: 3
-- Data: 3
-- Answer: 1
+- Rule: 7
+- Data: 5
+- Answer: 2
 
 - Owner: trame
-- Parameters: `settings` ← [How a project onboards](#OnboardingSettings) · `propagation` ← [How a version is carried](#PropagationSettings) · `project` ← [The project at hand](engine.md#TheProject) · `programs` ← [Programs run](tooling.md#ProgramRuns) · `say` ← [What the library's commands say](#CommandWords) · `exit` ← [Exit status](system.md#ExitStatus) · `detailed` ← [Exit statuses that say a change waits](system.md#DetailedExitCodes) · `posix` ← [POSIX signals and errors](system.md#Posix) · `texts` ← [Texts](algebra.md#Texts) · `values` ← [Types of values](algebra.md#ValueTypes)
+- Parameters: `settings` ← [How a project onboards](#OnboardingSettings) · `propagation` ← [How a version is carried](#PropagationSettings) · `project` ← [The project at hand](engine.md#TheProject) · `programs` ← [Programs run](tooling.md#ProgramRuns) · `evidence` ← [The project's evidence](engine.md#ProjectEvidence) · `questions` ← [Questions asked](tooling.md#Questions) · `say` ← [What the library's commands say](#CommandWords) · `exit` ← [Exit status](system.md#ExitStatus) · `detailed` ← [Exit statuses that say a change waits](system.md#DetailedExitCodes) · `posix` ← [POSIX signals and errors](system.md#Posix) · `texts` ← [Texts](algebra.md#Texts) · `values` ← [Types of values](algebra.md#ValueTypes)
 - Body: `./code/commands/onboard.ts` (typescript)
 - Effects: asynchronous, process, read, terminal, write
 - Serves: [Commands chosen, not written again](product.md#ChosenCommands)
 - Part of: [The library's commands](#LibraryCommands)
 - For: [The operators](access.md#TheOperators)
-- Applies: [The onboarding is the graph's](#OnboardingOfTheGraph)
-- Verified by: [Onboarded by role](scenarios.md#OnboardedByRole)
-- Used by: [Onboarded by role](scenarios.md#OnboardedByRole)
+- Applies: [What awaits the owner's act, asked one by one](#ActsAskedOneByOne), [The onboarding is the graph's](#OnboardingOfTheGraph)
+- Verified by: [Onboarded by role](scenarios.md#OnboardedByRole), [What awaits the owner's act, asked](scenarios.md#OwnersActsAsked)
+- Used by: [Onboarded by role](scenarios.md#OnboardedByRole), [What awaits the owner's act, asked](scenarios.md#OwnersActsAsked)
 
 <a id="OpenPullRequest"></a>
 
 ### Open a pull request
 
-`OpenPullRequest` · `src/commands.ts:183` · status: **held**
+`OpenPullRequest` · `src/commands.ts:189` · status: **held**
 
 trame pull-request "Title" ["What it changes"]: pushes the branch checked out, opens its pull request into the base (or finds the one open), saying which projects it changes and whether it changes what people decided (a project's lock); then asks GitHub to merge it once it holds, unless it changes what people decided and the project's way says a person merges it then. Refused on the base itself.
 
@@ -404,7 +430,7 @@ Triggered by `command pull-request`
 
 ### Propagate
 
-`Propagate` · `src/commands.ts:218` · status: **held**
+`Propagate` · `src/commands.ts:224` · status: **held**
 
 trame propagate --by <name>: carries the versions published across the projects of the repository, each after the libraries it imports and the projects it reads (two that import each other: the one decided first): its packages at their newest versions, its files that run elsewhere written again when a reference moved, its documents built again (at its day, when it has one). It stops at the first step that fails, saying where.
 
@@ -486,6 +512,12 @@ Triggered by `command propagate`
     leftTo: (handle: string, role: string, line: string) => `  left to ${handle} (${role}): ${line}`,
     leftUnchecked: (handle: string, role: string, line: string) => `  left to ${handle} (${role}), what it would change unread: ${line}`,
     alreadyAsDecided: (step: string) => `  already as the graph decides: ${step}`,
+    approveQuestion: (title: string, why: string) => `Approve "${title}"? ${why}`,
+    adoptQuestion: (title: string) => `Adopt what "${title}" adopts, as it says now?`,
+    actGiven: (title: string) => `  given: ${title}, sealed as yours`,
+    actRefused: (title: string, why: string) => `  refused: ${title}: ${why}`,
+    actLeft: (title: string) => `  left as it is, awaiting your act: ${title}`,
+    awaitsYourAct: (title: string) => `  awaits your act (nobody to ask here: a terminal asks it): ${title}`,
     siteUsage: (by: string) => `Say who makes the site: trame make-site ${by} <name>`,
     exportingGraph: (dir: string, page: string) => `${dir}: its graph's page, into ${page}`,
     deliveringApp: (dir: string) => `${dir}: the app delivered again from its code`,
@@ -508,4 +540,4 @@ Triggered by `command propagate`
 
 - Owner: trame
 - Written in: [The language the library's commands and tools speak in.](tooling.md#CommandLanguage)
-- Used by: [Bring a run back](#BringBack), [Make the repository's site](#MakeSite), [Merge a pull request](#MergePullRequest), [Onboard](#Onboard), [Open a pull request](#OpenPullRequest), [Propagate](#Propagate), [A pull request merged once it holds](scenarios.md#MergedOnceItHolds), [Onboarded by role](scenarios.md#OnboardedByRole), [A version carried across the projects](scenarios.md#PropagatedInOrder), [A pull request opened](scenarios.md#PullRequestOpened), [A run brought back only when GitHub attests it](scenarios.md#RunsBroughtBackWhenAttested), [A site made from its projects](scenarios.md#SiteMadeFromItsProjects)
+- Used by: [Bring a run back](#BringBack), [Make the repository's site](#MakeSite), [Merge a pull request](#MergePullRequest), [Onboard](#Onboard), [Open a pull request](#OpenPullRequest), [Propagate](#Propagate), [A pull request merged once it holds](scenarios.md#MergedOnceItHolds), [Onboarded by role](scenarios.md#OnboardedByRole), [What awaits the owner's act, asked](scenarios.md#OwnersActsAsked), [A version carried across the projects](scenarios.md#PropagatedInOrder), [A pull request opened](scenarios.md#PullRequestOpened), [A run brought back only when GitHub attests it](scenarios.md#RunsBroughtBackWhenAttested), [A site made from its projects](scenarios.md#SiteMadeFromItsProjects)

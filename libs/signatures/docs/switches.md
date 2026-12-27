@@ -44,7 +44,7 @@ What a port answers alone, or a failure caught
 
 | Node | Branches | Run both ways |
 |---|---|---|
-| [Keys](published.md#KeysOfTheActors) | 6 | 5 |
+| [Keys](published.md#KeysOfTheActors) | 6 | 0 |
 | [Signing keys on GitHub](published.md#SigningKeysOnGitHub) | 1 | 0 |
 | [Git's key for signing](seals.md#GitSigningKey) | 1 | 0 |
 | [SSH signatures, checked](seals.md#SshSignatureCheck) | 1 | 0 |

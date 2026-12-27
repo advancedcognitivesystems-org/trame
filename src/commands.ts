@@ -20,7 +20,7 @@ import { DeliveredStyle, NamesLed } from "./delivery"
 import { Common, FileRendering, TerminalRendering } from "#documents/rendering"
 import { PageRendering } from "#documents/rendering"
 import { Counts, Sequences, Texts, ValueTypes } from "#std/algebra"
-import { Layout, TrameCommands, TrameEnvironment, commandNames, AmendmentNaming, LanguageNames, ProjectStart, KeptCommands, WhatAProjectTakes } from "./conventions"
+import { Layout, TrameCommands, OwnersActs, TrameEnvironment, commandNames, AmendmentNaming, LanguageNames, ProjectStart, KeptCommands, WhatAProjectTakes } from "./conventions"
 import { PackageSources, AnswerFormats, LineWords, LongOptions, StandardOptions } from "#std/tooling"
 import { ExitStatus, DetailedExitCodes, NodeEvents, Posix, NodeEncodings, NodeModuleSpecifiers, NpmManifest } from "#std/system"
 import { Sha256 } from "#std/algorithms"
@@ -260,14 +260,17 @@ export const ActorNamed = fn({
  * Evidence given
  * What a person gives, attributed to them, on what is there now: a check made by hand (for the artefacts as last built),
  * a review (each row of a dataset in each language, or a node as it is written), where an artefact was deployed, an
- * adoption of a library's decisions by their owner. Refused to someone not of the role that signs it, or who reviews
+ * adoption of a library's decisions by their owner, an approval of an amendment or a removal by whoever answers for
+ * what it changes (since g183), never its author. Refused to someone not of the role that signs it, or who reviews
  * their own work when the role forbids it. It writes nothing: trame evidence and the page, through trame dev, record
  * what it gives (since g146).
  */
 export const EvidenceGiving = fn({
   owner: "trame",
   serves: [ShipOnlyWhatHolds],
-  deps: { line: TrameCommands, sdlc: SdlcEvidence, actors: ActorNamed, sequences: Sequences, counts: Counts, values: ValueTypes, messages: CommandMessages },
+  deps: {
+    line: TrameCommands, acts: OwnersActs, sdlc: SdlcEvidence, actors: ActorNamed, sequences: Sequences, counts: Counts, values: ValueTypes, messages: CommandMessages,
+  },
   body: code.file<typeof import("./code/commands/giving").default>("./code/commands/giving.ts"),
 })
 
@@ -287,14 +290,14 @@ export const EvidenceBringing = fn({
 
 /**
  * Record evidence
- * trame evidence <node> passed|failed|adopted --by <name>: records what a person gives, as the function that gives
- * evidence says it.
+ * trame evidence <node> passed|failed|adopted|approved --by <name>: records what a person gives, as the function that
+ * gives evidence says it.
  */
 export const RecordEvidence = entryPoint({
   owner: "trame", in: TrameCli, for: Anyone, serves: [ShipOnlyWhatHolds],
   trigger: command(commandNames.evidence),
   deps: {
-    exitStatus: ExitStatus, line: TrameCommands, preparation: Preparation, giving: EvidenceGiving, sdlc: SdlcEvidence, sealing: EvidenceSealing, writing: FileWriting,
+    exitStatus: ExitStatus, preparation: Preparation, giving: EvidenceGiving, sdlc: SdlcEvidence, sealing: EvidenceSealing, writing: FileWriting,
     paths: Paths, terminal: Terminal, messages: CommandMessages,
   },
   body: code.file<typeof import("./code/commands/evidence").default>("./code/commands/evidence.ts"),

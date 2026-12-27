@@ -9,18 +9,18 @@
 | Severity | Code | What | Where | Owner | Consequence |
 |---|---|---|---|---|---|
 | warning | `not-connected-to-root` | Connected to no root (goal, architecture rule) | [Poselia apart from the site](#SitePartsRepealed) | to be assigned |  |
-| warning | `branch-untested` | 1 branch the scenarios and the rules' cases do not run each way: play the case that takes the way left: code (src/code/sdlc/advance-a-generation.ts:28, never the way at line 28) | [Advance](#AdvanceAGeneration) | to be assigned |  |
-| warning | `branch-untested` | 7 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: found === undefined (src/code/sdlc/apply-the-repository-settings.ts:13, never the way at line 13), JSON.stringify(d.decided) (src/code/sdlc/apply-the-repository-settings.ts:17, never the way at line 17), refused !== undefined (src/code/sdlc/apply-the-repository-settings.ts:20, never the way at line 20), state === undefined (src/code/sdlc/apply-the-repository-settings.ts:22, never the way at line 22), counts.isEmpty(differences) (src/code/sdlc/apply-the-repository-settings.ts:24, never the way at line 26), JSON.stringify(d.decided) (src/code/sdlc/apply-the-repository-settings.ts:28, never run), JSON.stringify(d.found) (src/code/sdlc/apply-the-repository-settings.ts:28, never run) | [Set the repository's settings](#ApplyTheRepositorySettings) | to be assigned |  |
-| warning | `branch-untested` | 3 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: found === undefined (src/code/sdlc/give-the-people.ts:15, never the way at line 15), refused !== undefined (src/code/sdlc/give-the-people.ts:26, never the way at line 26), after === undefined (src/code/sdlc/give-the-people.ts:28, never the way at line 28) | [Give the roles the graph gives](#GiveThePeople) | to be assigned |  |
-| warning | `branch-untested` | 1 branch the scenarios and the rules' cases do not run each way: play the case that takes the way left: projects.find((p) => p.name === a.project)?.dir (src/sdlc.ts:1053, never run) | [How Trame's site is made](#OurSite) | to be assigned |  |
-| warning | `branch-untested` | 2 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: found === undefined (src/code/sdlc/read-the-people.ts:13, never the way at line 13), counts.isEmpty(give) && counts.isEmpty(beyond) (src/code/sdlc/read-the-people.ts:15, never the way at line 16) | [Read who holds which role](#ReadThePeople) | to be assigned |  |
-| warning | `branch-untested` | 2 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: state === undefined (src/code/sdlc/read-the-repository-settings.ts:10, never the way at line 10), JSON.stringify(d.decided) (src/code/sdlc/read-the-repository-settings.ts:16, never the way at line 16) | [Read the repository's settings](#ReadTheRepositorySettings) | to be assigned |  |
+| warning | `check-stale` | Checked on another build of its artefacts, by another version of its program or another engine: to check again | [What the scenarios run is measured](#CoverageMeasured) | Trame's maintainers |  |
+| warning | `artifact-stale` | Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again | [The graph page](#GraphPage) | trame |  |
+| warning | `check-stale` | Checked on another build of its artefacts, by another version of its program or another engine: to check again | [The graph page opens](#GraphPageOpens) | Trame's maintainers |  |
 | warning | `shipment-awaits` | To ship: The engine is unknown | [Into the main branch](#IntoMain) | trame |  |
 | warning | `shipment-awaits` | To ship: The keys our people declare are those GitHub publishes is unknown | [Into the main branch](#IntoMain) | trame |  |
 | warning | `shipment-awaits` | To ship: The machine has what Trame needs is unknown | [Into the main branch](#IntoMain) | trame |  |
 | warning | `shipment-awaits` | To ship: trame plan runs in the engine is unknown | [Into the main branch](#IntoMain) | trame |  |
 | warning | `check-awaited` | To run: trame ship runs it on the artefacts it checks | [The keys our people declare are those GitHub publishes](#KeysAsPublished) | Trame's maintainers |  |
 | warning | `check-stale` | Checked on another build of its artefacts, by another version of its program or another engine: to check again | [The machine has what Trame needs](#MachineAsked) | Trame's maintainers |  |
+| warning | `shipment-awaits` | To ship: The graph page is unknown | [The next generation](#NextGeneration) | trame |  |
+| warning | `shipment-awaits` | To ship: What the scenarios run is measured is unknown | [The next generation](#NextGeneration) | trame |  |
+| warning | `shipment-awaits` | To ship: The graph page opens is unknown | [The next generation](#NextGeneration) | trame |  |
 | warning | `artifact-stale` | Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again | [The npm workflow](#NpmWorkflow) | trame |  |
 | warning | `shipment-awaits` | To ship: The engine is unknown | [On npm](#OnNpm) | trame |  |
 | warning | `check-stale` | Checked on another build of its artefacts, by another version of its program or another engine: to check again | [trame plan runs in the engine](#PlanRunsInTheEngine) | Trame's maintainers |  |
@@ -43,7 +43,7 @@
 
 ### Who advances, and what changes
 
-`AdvanceSample` · `src/sdlc.ts:1603` · published
+`AdvanceSample` · `src/sdlc.ts:1606` · published
 
 What the scenario of the advance types after its name.
 
@@ -89,7 +89,7 @@ The error a page raises in it.
 
 ### How a generation advances
 
-`HowAGenerationAdvances` · `src/sdlc.ts:1572` · published
+`HowAGenerationAdvances` · `src/sdlc.ts:1575` · published
 
 The generation in place assembles the engine's command line (the candidate) and Trame's SDLC (the programs of its checks), for the machine; then the candidate ships the next generation, judging what it builds as the generation it will be.
 
@@ -576,7 +576,7 @@ Consequences: Trame's graph says what the site holds; std's make-site exports ea
 
 ### Trame's page carries its day, and links to its history
 
-`OurPageLinksItsHistory` · `src/sdlc.ts:1497` · status: **held** · published
+`OurPageLinksItsHistory` · `src/sdlc.ts:1500` · status: **held** · published
 
 Trame's exported page (its artifact, the root of its site) carries the day it is exported; its days and versions before are the commits of its repository on GitHub, which the page links to.
 
@@ -592,7 +592,7 @@ Consequences: The page weighs what one day weighs. Each commit of main keeps Tra
 - Decided by: trame
 - Serves: [A specification that runs](product.md#ExecutableSpecification)
 - Applied by: [Trame's history, on GitHub](#OurHistoryOnGitHub), [Where Trame is, on the machine](#OurPlaceChosen)
-- Adopts: [A page carries its day; its history is where the repository keeps it](../std/releases/0.60.0/docs/repository.md#HistoryWhereTheRepositoryKeepsIt)
+- Adopts: [A page carries its day; its history is where the repository keeps it](../std/releases/0.61.0/docs/repository.md#HistoryWhereTheRepositoryKeepsIt)
 
 <a id="PeopleAsTheRolesGive"></a>
 
@@ -687,7 +687,7 @@ Consequences: A generation records what its program reaches (engine.json, since 
 
 ### D2, decided on 4 and 5 December: the repository's site is published on GitHub Pages by its workflow (SiteWorkflow)
 
-`MainBranchAmendment` · `src/sdlc.ts:1639` · published
+`MainBranchAmendment` · `src/sdlc.ts:1642` · published
 
 **In force** since 5 December 2026
 
@@ -716,7 +716,7 @@ Approved by trame: approved by ghalaax on 19 December 2026, written at his word 
 
 ### C7: libs/access is a project of the repository; its check is required on each pull request
 
-`MainBranchAmendment2` · `src/sdlc.ts:1644` · published
+`MainBranchAmendment2` · `src/sdlc.ts:1647` · published
 
 **In force** since 7 December 2026
 
@@ -749,7 +749,7 @@ Approved by trame: approved by ghalaax on 19 December 2026, written at his word 
 
 ### C4: libs/signatures is a project of the repository; its check is required on each pull request
 
-`MainBranchAmendment3` · `src/sdlc.ts:1659` · published
+`MainBranchAmendment3` · `src/sdlc.ts:1662` · published
 
 **In force** since 10 December 2026
 
@@ -784,7 +784,7 @@ Approved by trame: approved by ghalaax on 19 December 2026, written at his word 
 
 ### Poselia's check no longer required
 
-`MainBranchAmendment4` · `src/sdlc.ts:1666` · published
+`MainBranchAmendment4` · `src/sdlc.ts:1669` · published
 
 Decided on 19 December (ADR ApartFromTrame): a pull request into main passes the checks of Trame's projects; Poselia's own still runs, and keeps from merging nothing of Trame's.
 
@@ -817,7 +817,7 @@ Decided on 19 December (ADR ApartFromTrame): a pull request into main passes the
 
 ### libs/npm's check required
 
-`MainBranchAmendment5` · `src/sdlc.ts:1673` · published
+`MainBranchAmendment5` · `src/sdlc.ts:1676` · published
 
 Decided on 19 December: libs/npm is a project of Trame's since 16 December (RepositoryProjects), and its check runs on every pull request; a pull request into main passes it as it passes the checks of Trame's other projects.
 
@@ -850,7 +850,7 @@ Decided on 19 December: libs/npm is a project of Trame's since 16 December (Repo
 
 ### libs/github's check, required
 
-`MainBranchAmendment6` · `src/sdlc.ts:1679` · published
+`MainBranchAmendment6` · `src/sdlc.ts:1682` · published
 
 libs/github joined Trame's projects on 26 December: its check joins those a pull request into main must pass.
 
@@ -881,7 +881,7 @@ libs/github joined Trame's projects on 26 December: its check joins those a pull
 
 ### C7: libs/access is a project of the repository, carried after the libraries it imports
 
-`RepositoryProjectsAmendment` · `src/sdlc.ts:1654` · published
+`RepositoryProjectsAmendment` · `src/sdlc.ts:1657` · published
 
 **In force** since 7 December 2026
 
@@ -914,7 +914,7 @@ Approved by trame: approved by ghalaax on 19 December 2026, written at his word 
 
 ### C4: libs/signatures is a project of the repository, carried after the libraries it imports
 
-`RepositoryProjectsAmendment2` · `src/sdlc.ts:1705` · published
+`RepositoryProjectsAmendment2` · `src/sdlc.ts:1708` · published
 
 **In force** since 10 December 2026
 
@@ -949,7 +949,7 @@ Approved by trame: approved by ghalaax on 19 December 2026, written at his word 
 
 ### Trame in public: libs/npm is a project of the repository, carried after the libraries it imports
 
-`RepositoryProjectsAmendment3` · `src/sdlc.ts:1710` · published
+`RepositoryProjectsAmendment3` · `src/sdlc.ts:1713` · published
 
 **In force** since 16 December 2026
 
@@ -984,7 +984,7 @@ Approved by trame: approved by ghalaax on 19 December 2026, written at his word 
 
 ### Trame reads Poselia: its scenarios compile it
 
-`RepositoryProjectsAmendment4` · `src/sdlc.ts:1715` · published
+`RepositoryProjectsAmendment4` · `src/sdlc.ts:1718` · published
 
 **In force** since 18 December 2026
 
@@ -1019,7 +1019,7 @@ Approved by trame: approved by ghalaax on 19 December 2026, written at his word 
 
 ### Trame reads the application of its scenarios, its own
 
-`RepositoryProjectsAmendment5` · `src/sdlc.ts:1722` · published
+`RepositoryProjectsAmendment5` · `src/sdlc.ts:1725` · published
 
 Trame's scenarios run an application's commands on examples/staged, which Trame keeps: Poselia, which uses Trame, is read by nothing of Trame's any more.
 
@@ -1056,7 +1056,7 @@ Approved by trame: approved by ghalaax on 19 December 2026, written at his word 
 
 ### libs/github joins the repository's projects
 
-`RepositoryProjectsAmendment6` · `src/sdlc.ts:1728` · published
+`RepositoryProjectsAmendment6` · `src/sdlc.ts:1731` · published
 
 Onboarding, 26 December: GitHub's strategies are a library of their own, carried after the libraries it imports.
 
@@ -1089,7 +1089,7 @@ Onboarding, 26 December: GitHub's strategies are a library of their own, carried
 
 ### The workflows' shipments, named as nodes
 
-`RepositoryProjectsAmendment7` · `src/sdlc.ts:1735` · published
+`RepositoryProjectsAmendment7` · `src/sdlc.ts:1738` · published
 
 26 December, with g180: Trame's shipment that writes its workflows is linked, the graph holding that the value names it; every other project's, of the same name, is another project's node, said so.
 
@@ -1141,7 +1141,7 @@ Onboarding, 26 December: GitHub's strategies are a library of their own, carried
 
 ### C7: libs/access is a project of the repository, whose graph the site exports
 
-`SiteOnGitHubAmendment` · `src/sdlc.ts:1649` · published
+`SiteOnGitHubAmendment` · `src/sdlc.ts:1652` · published
 
 **In force** since 7 December 2026
 
@@ -1174,7 +1174,7 @@ Approved by trame: approved by ghalaax on 19 December 2026, written at his word 
 
 ### C4: libs/signatures is a project of the repository, whose graph the site exports
 
-`SiteOnGitHubAmendment2` · `src/sdlc.ts:1693` · published
+`SiteOnGitHubAmendment2` · `src/sdlc.ts:1696` · published
 
 **In force** since 10 December 2026
 
@@ -1209,7 +1209,7 @@ Approved by trame: approved by ghalaax on 19 December 2026, written at his word 
 
 ### The site's workflow installs nothing of Poselia's
 
-`SiteOnGitHubAmendment3` · `src/sdlc.ts:1700` · published
+`SiteOnGitHubAmendment3` · `src/sdlc.ts:1703` · published
 
 Decided on 19 December (ADR ApartFromTrame): the site exports neither Poselia's graph nor its page. The description of when the site is made, published, still says it delivers Poselia's page again: it no longer does.
 
@@ -1240,7 +1240,7 @@ Decided on 19 December (ADR ApartFromTrame): the site exports neither Poselia's 
 
 ### Trame moved to an organization
 
-`TheRepositoryMoved` · `src/sdlc.ts:1688` · published
+`TheRepositoryMoved` · `src/sdlc.ts:1691` · published
 
 Decided by ghalaax on 19 December: the repository moved from the account advancedcognitivesystems-ai, a personal account, whose repositories have one owner and collaborators who only write, to the organization advancedcognitivesystems-org, where ghalaax administers it. Its history was written again there, without the pages exported before 18 December; the repository it left keeps its history and its pull requests.
 
@@ -1269,7 +1269,7 @@ Decided by ghalaax on 19 December: the repository moved from the account advance
 
 ### The workflow that publishes on npm installs nothing besides
 
-`PoseliaNoLongerListedForNpm` · `src/sdlc.ts:1776`
+`PoseliaNoLongerListedForNpm` · `src/sdlc.ts:1779`
 
 What Trame reads is installed by the rule of the engine (g175): the directory listed by hand leaves the settings.
 
@@ -1293,7 +1293,7 @@ Approved by trame: approved by ghalaax on 19 December 2026, written at his word 
 
 ### The pull requests' workflow installs nothing besides
 
-`PoseliaNoLongerListedForPullRequests` · `src/sdlc.ts:1766`
+`PoseliaNoLongerListedForPullRequests` · `src/sdlc.ts:1769`
 
 What Trame reads is installed by the rule of the engine (g175): the directory listed by hand leaves the settings.
 
@@ -1357,7 +1357,7 @@ The programs that check what a generation ships and that the engine does not run
 
 - Owner: trame
 - Language: typescript
-- Startup: `exposure` ← [Commands of a program](../std/releases/0.60.0/docs/tooling.md#ProgramCommands)
+- Startup: `exposure` ← [Commands of a program](../std/releases/0.61.0/docs/tooling.md#ProgramCommands)
 - Effects: asynchronous, terminal
 - Deployed in: [Local](architecture.md#Local)
 - Exposes: [Advance](#AdvanceAGeneration), [Set the repository's settings](#ApplyTheRepositorySettings), [Give the roles the graph gives](#GiveThePeople), [Open the graph page](#OpenTheGraphPage), [Read who holds which role](#ReadThePeople), [Read the repository's settings](#ReadTheRepositorySettings)
@@ -1374,7 +1374,7 @@ The programs that check what a generation ships and that the engine does not run
 The selectors of what a person sees, from the regions the page declares: the documents of its navigation, the links of the document shown, the nodes of its picker, the entry of the figure of the layers, the picker of documents (what a phone shows in place of the navigation) and the figure's document, and a figure drawn.
 
 - Owner: trame
-- Parameters: `regions` ← [Regions of the page](../libs/documents/releases/0.9.1/docs/page.md#PageRegions) · `markup` ← [Documents in the page](../libs/documents/releases/0.9.1/docs/markup.md#DocumentMarkup) · `attribute` ← [Attribute selector](../libs/documents/releases/0.9.1/docs/html.md#AttributeSelector) · `html` ← [HTML](../std/releases/0.60.0/docs/html.md#Html) · `css` ← [CSS](../std/releases/0.60.0/docs/html.md#Css) · `svg` ← [SVG](../std/releases/0.60.0/docs/html.md#Svg)
+- Parameters: `regions` ← [Regions of the page](../libs/documents/releases/0.9.1/docs/page.md#PageRegions) · `markup` ← [Documents in the page](../libs/documents/releases/0.9.1/docs/markup.md#DocumentMarkup) · `attribute` ← [Attribute selector](../libs/documents/releases/0.9.1/docs/html.md#AttributeSelector) · `html` ← [HTML](../std/releases/0.61.0/docs/html.md#Html) · `css` ← [CSS](../std/releases/0.61.0/docs/html.md#Css) · `svg` ← [SVG](../std/releases/0.61.0/docs/html.md#Svg)
 - Body: inline, in the declaration
 - Serves: [A specification that runs](product.md#ExecutableSpecification)
 - Verified by: [The graph page is opened as a person would](#OpeningTheGraphPage)
@@ -1399,15 +1399,15 @@ The settings of the questions of the machine: Trame's decision about its machine
 
 ### Trame's onboarding
 
-`OurOnboarding` · `src/sdlc.ts:1353` · status: **held**
+`OurOnboarding` · `src/sdlc.ts:1354` · status: **held**
 
-The words of Trame's line onboard types: the engine's command that asks the machine, and the option of a dry run.
+The words of Trame's line onboard types: the engine's command that asks the machine, the option of a dry run, and the verdicts of an owner's acts, an approval and an adoption (std 0.61.0).
 
 - Owner: trame
-- Parameters: `line` ← [Trame's commands](conventions.md#TrameCommands)
+- Parameters: `line` ← [Trame's commands](conventions.md#TrameCommands) · `acts` ← [The owners' acts on the command line](conventions.md#OwnersActs)
 - Body: inline, in the declaration
 - Serves: [A specification that runs](product.md#ExecutableSpecification)
-- Implements: [How a project onboards](../std/releases/0.60.0/docs/commands.md#OnboardingSettings)
+- Implements: [How a project onboards](../std/releases/0.61.0/docs/commands.md#OnboardingSettings)
 - Chosen by: [The onboarding Trame takes from std](#OnboardingOfStd), [Trame's settings in the scenarios](#OurSettingsInTheScenarios)
 - Verified by: [Trame's onboarding, as its line says it](#TrameOnboarding)
 
@@ -1423,7 +1423,7 @@ Its repository, the branch its versions merge into, its documents at the reposit
 - Parameters: `repository` ← [Trame's repository](#TheRepository) · `main` ← [How the repository merges into main](#MainBranch) · `layout` ← [Project layout](conventions.md#Layout)
 - Body: inline, in the declaration
 - Serves: [A specification that runs](product.md#ExecutableSpecification)
-- Implements: [Where a project is on GitHub](../std/releases/0.60.0/docs/repository.md#PlaceOnGitHubSettings)
+- Implements: [Where a project is on GitHub](../std/releases/0.61.0/docs/repository.md#PlaceOnGitHubSettings)
 - Verified by: [Trame's history is read on GitHub](#OurHistoryLinked)
 - Chosen by: [Where Trame is, on the machine](#OurPlaceChosen), [Trame's settings in the scenarios](#OurSettingsInTheScenarios)
 
@@ -1440,13 +1440,11 @@ By trame.sh at its root, with the words of Trame's command line, across the repo
 - Decided: 1
 - Own workings: 1
 
-The scenarios run 1 of the 2 branches they measure each way.
-
 - Owner: trame
-- Parameters: `layout` ← [Project layout](conventions.md#Layout) · `start` ← [How a project starts](conventions.md#ProjectStart) · `typescript` ← [TypeScript](../std/releases/0.60.0/docs/languages.md#TypeScript) · `posix` ← [POSIX signals and errors](../std/releases/0.60.0/docs/system.md#Posix) · `texts` ← [Texts](../std/releases/0.60.0/docs/algebra.md#Texts) · `line` ← [Trame's commands](conventions.md#TrameCommands) · `variables` ← [Trame's environment](conventions.md#TrameEnvironment) · `day` ← [Day of the scenarios](platform.md#TestDay) · `projects` ← [The repository's projects](#RepositoryProjects)
+- Parameters: `layout` ← [Project layout](conventions.md#Layout) · `start` ← [How a project starts](conventions.md#ProjectStart) · `typescript` ← [TypeScript](../std/releases/0.61.0/docs/languages.md#TypeScript) · `posix` ← [POSIX signals and errors](../std/releases/0.61.0/docs/system.md#Posix) · `texts` ← [Texts](../std/releases/0.61.0/docs/algebra.md#Texts) · `line` ← [Trame's commands](conventions.md#TrameCommands) · `variables` ← [Trame's environment](conventions.md#TrameEnvironment) · `day` ← [Day of the scenarios](platform.md#TestDay) · `projects` ← [The repository's projects](#RepositoryProjects)
 - Body: inline, in the declaration
 - Serves: [A specification that runs](product.md#ExecutableSpecification)
-- Implements: [How a version is carried](../std/releases/0.60.0/docs/commands.md#PropagationSettings)
+- Implements: [How a version is carried](../std/releases/0.61.0/docs/commands.md#PropagationSettings)
 - Chosen by: [The commands Trame takes from std](#CommandsOfStd), [Trame's settings in the scenarios](#OurSettingsInTheScenarios)
 - Verified by: [Trame's settings, as std's commands read them](#OurCommandsSettled)
 
@@ -1462,7 +1460,7 @@ Into main, merged by the method the repository merges them by; whether a person 
 - Parameters: `repository` ← [Trame's repository](#TheRepository) · `main` ← [How the repository merges into main](#MainBranch) · `layout` ← [Project layout](conventions.md#Layout) · `projects` ← [The repository's projects](#RepositoryProjects)
 - Body: inline, in the declaration
 - Serves: [A specification that runs](product.md#ExecutableSpecification)
-- Implements: [How pull requests are opened](../std/releases/0.60.0/docs/commands.md#PullRequestSettings)
+- Implements: [How pull requests are opened](../std/releases/0.61.0/docs/commands.md#PullRequestSettings)
 - Chosen by: [The commands Trame takes from std](#CommandsOfStd), [Trame's settings in the scenarios](#OurSettingsInTheScenarios)
 - Verified by: [Trame's settings, as std's commands read them](#OurCommandsSettled)
 
@@ -1478,13 +1476,11 @@ By trame.sh at the repository's root, with the words of Trame's command line: th
 
 - Decided: 3
 
-The scenarios run 2 of the 3 branches they measure each way.
-
 - Owner: trame
-- Parameters: `site` ← [The repository's site](#SiteFiles) · `parts` ← [What Trame's site holds](#TrameSiteParts) · `projects` ← [The repository's projects](#RepositoryProjects) · `layout` ← [Project layout](conventions.md#Layout) · `line` ← [Trame's commands](conventions.md#TrameCommands) · `posix` ← [POSIX signals and errors](../std/releases/0.60.0/docs/system.md#Posix) · `texts` ← [Texts](../std/releases/0.60.0/docs/algebra.md#Texts)
+- Parameters: `site` ← [The repository's site](#SiteFiles) · `parts` ← [What Trame's site holds](#TrameSiteParts) · `projects` ← [The repository's projects](#RepositoryProjects) · `layout` ← [Project layout](conventions.md#Layout) · `line` ← [Trame's commands](conventions.md#TrameCommands) · `posix` ← [POSIX signals and errors](../std/releases/0.61.0/docs/system.md#Posix) · `texts` ← [Texts](../std/releases/0.61.0/docs/algebra.md#Texts)
 - Body: inline, in the declaration
 - Serves: [A specification that runs](product.md#ExecutableSpecification)
-- Implements: [How a site is made](../std/releases/0.60.0/docs/commands.md#SiteSettings)
+- Implements: [How a site is made](../std/releases/0.61.0/docs/commands.md#SiteSettings)
 - Applies: [A project that uses Trame keeps its own workflows](#ApartFromTrame), [One site, made from the graphs](#OneSiteFromTheGraphs)
 - Verified by: [Trame's settings, as std's commands read them](#OurCommandsSettled)
 - Chosen by: [Trame's settings in the scenarios](#OurSettingsInTheScenarios), [The site Trame takes from std](#SiteOfStd)
@@ -1501,10 +1497,8 @@ Each of Trame's maintainers, by their login on GitHub (their actor's identity th
 
 - Own workings: 1
 
-The scenarios run 0 of the 1 branch they measure each way.
-
 - Owner: trame
-- Parameters: `maintainers` ← [Trame's maintainers](#Maintainers) · `rights` ← [The rights Trame's roles give on GitHub](#RightsOnGitHub) · `places` ← [Where an identity is kept](../std/releases/0.60.0/docs/repository.md#IdentityPlaces)
+- Parameters: `maintainers` ← [Trame's maintainers](#Maintainers) · `rights` ← [The rights Trame's roles give on GitHub](#RightsOnGitHub) · `places` ← [Where an identity is kept](../std/releases/0.61.0/docs/repository.md#IdentityPlaces)
 - Body: inline, in the declaration
 - Serves: [A specification that runs](product.md#ExecutableSpecification)
 - Used by: [Give the roles the graph gives](#GiveThePeople), [The roles are given as the graph gives them](#GivingThePeople), [Read who holds which role](#ReadThePeople)
@@ -1523,8 +1517,6 @@ The projects the repository's projects say it reads besides its libraries, by th
 
 - Decided: 1
 
-The scenarios run 1 of the 1 branch they measure each way.
-
 - Owner: trame
 - Parameters: `projects` ← [The repository's projects](#RepositoryProjects) · `paths` ← [Paths](architecture.md#Paths)
 - Body: inline, in the declaration
@@ -1539,7 +1531,7 @@ The scenarios run 1 of the 1 branch they measure each way.
 
 ### Advance
 
-`AdvanceAGeneration` · `src/sdlc.ts:1587` · status: **held**
+`AdvanceAGeneration` · `src/sdlc.ts:1590` · status: **held**
 
 trame advance --by <name> [--accept] [--promote "what changes"]: the generation in place assembles the candidate and Trame's SDLC, then the candidate ships the next generation with the rest of the line (it builds, compares, checks, and with --promote freezes itself and moves the pins). It stops where an assembly fails.
 
@@ -1550,15 +1542,13 @@ Triggered by `command advance`
 - Data: 3
 - Own workings: 3
 
-The scenarios run 2 of the 6 branches they measure each way.
-
 - Owner: trame
-- Parameters: `runs` ← [Programs run](../std/releases/0.60.0/docs/tooling.md#ProgramRuns) · `currentProcess` ← [Process](architecture.md#Process) · `events` ← [Node.js events](../std/releases/0.60.0/docs/system.md#NodeEvents) · `exit` ← [Exit status](../std/releases/0.60.0/docs/system.md#ExitStatus) · `layout` ← [Project layout](conventions.md#Layout) · `line` ← [Trame's commands](conventions.md#TrameCommands) · `advancing` ← [How a generation advances](#HowAGenerationAdvances) · `candidate` ← [The candidate engine](#EngineCandidate) · `typescript` ← [TypeScript](../std/releases/0.60.0/docs/languages.md#TypeScript) · `names` ← [Names of a program](typescript.md#ProgramNames) · `say` ← [What the programs of Trame's SDLC say](#SdlcWords) · `posix` ← [POSIX signals and errors](../std/releases/0.60.0/docs/system.md#Posix) · `texts` ← [Texts](../std/releases/0.60.0/docs/algebra.md#Texts) · `sequences` ← [Sequences](../std/releases/0.60.0/docs/algebra.md#Sequences)
+- Parameters: `runs` ← [Programs run](../std/releases/0.61.0/docs/tooling.md#ProgramRuns) · `currentProcess` ← [Process](architecture.md#Process) · `events` ← [Node.js events](../std/releases/0.61.0/docs/system.md#NodeEvents) · `exit` ← [Exit status](../std/releases/0.61.0/docs/system.md#ExitStatus) · `layout` ← [Project layout](conventions.md#Layout) · `line` ← [Trame's commands](conventions.md#TrameCommands) · `advancing` ← [How a generation advances](#HowAGenerationAdvances) · `candidate` ← [The candidate engine](#EngineCandidate) · `typescript` ← [TypeScript](../std/releases/0.61.0/docs/languages.md#TypeScript) · `names` ← [Names of a program](typescript.md#ProgramNames) · `say` ← [What the programs of Trame's SDLC say](#SdlcWords) · `posix` ← [POSIX signals and errors](../std/releases/0.61.0/docs/system.md#Posix) · `texts` ← [Texts](../std/releases/0.61.0/docs/algebra.md#Texts) · `sequences` ← [Sequences](../std/releases/0.61.0/docs/algebra.md#Sequences)
 - Body: `./code/sdlc/advance-a-generation.ts` (typescript)
 - Effects: asynchronous, process, read, terminal, write
 - Serves: [A specification that runs](product.md#ExecutableSpecification)
 - Part of: [Trame's SDLC](#TrameSdlc)
-- For: [The operators](../std/releases/0.60.0/docs/access.md#TheOperators)
+- For: [The operators](../std/releases/0.61.0/docs/access.md#TheOperators)
 - Verified by: [A generation advanced in one command](#AdvancedInOneCommand)
 - Used by: [A generation advanced in one command](#AdvancedInOneCommand)
 
@@ -1581,15 +1571,13 @@ Triggered by `command apply-repository-settings`
 - Rule: 9
 - Data: 2
 
-The scenarios run 4 of the 11 branches they measure each way.
-
 - Owner: trame
-- Parameters: `repository` ← [A repository on GitHub](../std/releases/0.60.0/docs/repository.md#RepositoryApi) · `name` ← [Trame's repository](#TheRepository) · `settings` ← [How the repository merges into main](#MainBranch) · `compared` ← [A repository compared with its settings](../std/releases/0.60.0/docs/repository.md#RepositoryCompared) · `say` ← [What the programs of Trame's SDLC say](#SdlcWords) · `exit` ← [Exit status](../std/releases/0.60.0/docs/system.md#ExitStatus) · `detailed` ← [Exit statuses that say a change waits](../std/releases/0.60.0/docs/system.md#DetailedExitCodes) · `line` ← [Trame's commands](conventions.md#TrameCommands) · `counts` ← [Counts](../std/releases/0.60.0/docs/algebra.md#Counts)
+- Parameters: `repository` ← [A repository on GitHub](../std/releases/0.61.0/docs/repository.md#RepositoryApi) · `name` ← [Trame's repository](#TheRepository) · `settings` ← [How the repository merges into main](#MainBranch) · `compared` ← [A repository compared with its settings](../std/releases/0.61.0/docs/repository.md#RepositoryCompared) · `say` ← [What the programs of Trame's SDLC say](#SdlcWords) · `exit` ← [Exit status](../std/releases/0.61.0/docs/system.md#ExitStatus) · `detailed` ← [Exit statuses that say a change waits](../std/releases/0.61.0/docs/system.md#DetailedExitCodes) · `line` ← [Trame's commands](conventions.md#TrameCommands) · `counts` ← [Counts](../std/releases/0.61.0/docs/algebra.md#Counts)
 - Body: `./code/sdlc/apply-the-repository-settings.ts` (typescript)
 - Effects: asynchronous, network, process, time
 - Serves: [A specification that runs](product.md#ExecutableSpecification)
 - Part of: [Trame's SDLC](#TrameSdlc)
-- For: [The operators](../std/releases/0.60.0/docs/access.md#TheOperators)
+- For: [The operators](../std/releases/0.61.0/docs/access.md#TheOperators)
 - Deploys: [The repository as decided](#RepositorySet)
 - Verified by: [The repository is set as the graph decides](#SettingTheRepository)
 - Used by: [The repository is set as the graph decides](#SettingTheRepository)
@@ -1614,15 +1602,13 @@ Triggered by `command apply-people`
 - Data: 2
 - Answer: 1
 
-The scenarios run 4 of the 8 branches they measure each way.
-
 - Owner: trame
-- Parameters: `members` ← [The members of a platform](../std/releases/0.60.0/docs/repository.md#PlatformMembers) · `places` ← [Where an identity is kept](../std/releases/0.60.0/docs/repository.md#IdentityPlaces) · `name` ← [Trame's repository](#TheRepository) · `decided` ← [The roles, as the graph gives them on GitHub](#PeopleDecided) · `compared` ← [Members compared with what the roles give](../std/releases/0.60.0/docs/repository.md#MembersCompared) · `say` ← [What the programs of Trame's SDLC say](#SdlcWords) · `exit` ← [Exit status](../std/releases/0.60.0/docs/system.md#ExitStatus) · `detailed` ← [Exit statuses that say a change waits](../std/releases/0.60.0/docs/system.md#DetailedExitCodes) · `line` ← [Trame's commands](conventions.md#TrameCommands) · `counts` ← [Counts](../std/releases/0.60.0/docs/algebra.md#Counts)
+- Parameters: `members` ← [The members of a platform](../std/releases/0.61.0/docs/repository.md#PlatformMembers) · `places` ← [Where an identity is kept](../std/releases/0.61.0/docs/repository.md#IdentityPlaces) · `name` ← [Trame's repository](#TheRepository) · `decided` ← [The roles, as the graph gives them on GitHub](#PeopleDecided) · `compared` ← [Members compared with what the roles give](../std/releases/0.61.0/docs/repository.md#MembersCompared) · `say` ← [What the programs of Trame's SDLC say](#SdlcWords) · `exit` ← [Exit status](../std/releases/0.61.0/docs/system.md#ExitStatus) · `detailed` ← [Exit statuses that say a change waits](../std/releases/0.61.0/docs/system.md#DetailedExitCodes) · `line` ← [Trame's commands](conventions.md#TrameCommands) · `counts` ← [Counts](../std/releases/0.61.0/docs/algebra.md#Counts)
 - Body: `./code/sdlc/give-the-people.ts` (typescript)
 - Effects: asynchronous, network, process
 - Serves: [A specification that runs](product.md#ExecutableSpecification)
 - Part of: [Trame's SDLC](#TrameSdlc)
-- For: [The operators](../std/releases/0.60.0/docs/access.md#TheOperators)
+- For: [The operators](../std/releases/0.61.0/docs/access.md#TheOperators)
 - Verified by: [The roles are given as the graph gives them](#GivingThePeople)
 - Used by: [The roles are given as the graph gives them](#GivingThePeople)
 - Deploys: [Who holds which role, as the graph gives it](#PeopleSet)
@@ -1642,15 +1628,13 @@ Triggered by `command open-graph-page`
 - Rule: 5
 - Own workings: 1
 
-The scenarios run 6 of the 6 branches they measure each way.
-
 - Owner: trame
-- Parameters: `browser` ← [Headless browser](../std/releases/0.60.0/docs/tooling.md#HeadlessBrowser) · `page` ← [The graph page](#GraphPage) · `language` ← [Language](messages.md#Language) · `selectors` ← [What the graph page is asked](#GraphPageSelectors) · `opening` ← [How the graph page is opened](#GraphPageOpening) · `say` ← [What the programs of Trame's SDLC say](#SdlcWords) · `exit` ← [Exit status](../std/releases/0.60.0/docs/system.md#ExitStatus) · `counts` ← [Counts](../std/releases/0.60.0/docs/algebra.md#Counts)
+- Parameters: `browser` ← [Headless browser](../std/releases/0.61.0/docs/tooling.md#HeadlessBrowser) · `page` ← [The graph page](#GraphPage) · `language` ← [Language](messages.md#Language) · `selectors` ← [What the graph page is asked](#GraphPageSelectors) · `opening` ← [How the graph page is opened](#GraphPageOpening) · `say` ← [What the programs of Trame's SDLC say](#SdlcWords) · `exit` ← [Exit status](../std/releases/0.61.0/docs/system.md#ExitStatus) · `counts` ← [Counts](../std/releases/0.61.0/docs/algebra.md#Counts)
 - Body: `./code/sdlc/open-the-graph-page.ts` (typescript)
 - Effects: asynchronous, display, network, process, time
 - Serves: [A specification that runs](product.md#ExecutableSpecification)
 - Part of: [Trame's SDLC](#TrameSdlc)
-- For: [The operators](../std/releases/0.60.0/docs/access.md#TheOperators)
+- For: [The operators](../std/releases/0.61.0/docs/access.md#TheOperators)
 - Runs: [The graph page opens](#GraphPageOpens)
 - Verified by: [The graph page is opened as a person would](#OpeningTheGraphPage)
 - Used by: [The graph page is opened as a person would](#OpeningTheGraphPage)
@@ -1670,15 +1654,13 @@ Triggered by `command read-people`
 - Rule: 2
 - Answer: 1
 
-The scenarios run 0 of the 3 branches they measure each way.
-
 - Owner: trame
-- Parameters: `members` ← [The members of a platform](../std/releases/0.60.0/docs/repository.md#PlatformMembers) · `places` ← [Where an identity is kept](../std/releases/0.60.0/docs/repository.md#IdentityPlaces) · `name` ← [Trame's repository](#TheRepository) · `decided` ← [The roles, as the graph gives them on GitHub](#PeopleDecided) · `compared` ← [Members compared with what the roles give](../std/releases/0.60.0/docs/repository.md#MembersCompared) · `say` ← [What the programs of Trame's SDLC say](#SdlcWords) · `exit` ← [Exit status](../std/releases/0.60.0/docs/system.md#ExitStatus) · `counts` ← [Counts](../std/releases/0.60.0/docs/algebra.md#Counts)
+- Parameters: `members` ← [The members of a platform](../std/releases/0.61.0/docs/repository.md#PlatformMembers) · `places` ← [Where an identity is kept](../std/releases/0.61.0/docs/repository.md#IdentityPlaces) · `name` ← [Trame's repository](#TheRepository) · `decided` ← [The roles, as the graph gives them on GitHub](#PeopleDecided) · `compared` ← [Members compared with what the roles give](../std/releases/0.61.0/docs/repository.md#MembersCompared) · `say` ← [What the programs of Trame's SDLC say](#SdlcWords) · `exit` ← [Exit status](../std/releases/0.61.0/docs/system.md#ExitStatus) · `counts` ← [Counts](../std/releases/0.61.0/docs/algebra.md#Counts)
 - Body: `./code/sdlc/read-the-people.ts` (typescript)
 - Effects: asynchronous, network, process
 - Serves: [A specification that runs](product.md#ExecutableSpecification)
 - Part of: [Trame's SDLC](#TrameSdlc)
-- For: [The operators](../std/releases/0.60.0/docs/access.md#TheOperators)
+- For: [The operators](../std/releases/0.61.0/docs/access.md#TheOperators)
 - Verified by: [The roles are given as the graph gives them](#GivingThePeople)
 - Used by: [The roles are given as the graph gives them](#GivingThePeople)
 - Runs: [Who holds which role, read from GitHub](#PeopleRead)
@@ -1697,15 +1679,13 @@ Triggered by `command read-repository-settings`
 
 - Rule: 4
 
-The scenarios run 2 of the 4 branches they measure each way.
-
 - Owner: trame
-- Parameters: `repository` ← [A repository on GitHub](../std/releases/0.60.0/docs/repository.md#RepositoryApi) · `name` ← [Trame's repository](#TheRepository) · `settings` ← [How the repository merges into main](#MainBranch) · `compared` ← [A repository compared with its settings](../std/releases/0.60.0/docs/repository.md#RepositoryCompared) · `say` ← [What the programs of Trame's SDLC say](#SdlcWords) · `exit` ← [Exit status](../std/releases/0.60.0/docs/system.md#ExitStatus) · `counts` ← [Counts](../std/releases/0.60.0/docs/algebra.md#Counts)
+- Parameters: `repository` ← [A repository on GitHub](../std/releases/0.61.0/docs/repository.md#RepositoryApi) · `name` ← [Trame's repository](#TheRepository) · `settings` ← [How the repository merges into main](#MainBranch) · `compared` ← [A repository compared with its settings](../std/releases/0.61.0/docs/repository.md#RepositoryCompared) · `say` ← [What the programs of Trame's SDLC say](#SdlcWords) · `exit` ← [Exit status](../std/releases/0.61.0/docs/system.md#ExitStatus) · `counts` ← [Counts](../std/releases/0.61.0/docs/algebra.md#Counts)
 - Body: `./code/sdlc/read-the-repository-settings.ts` (typescript)
 - Effects: asynchronous, network, process
 - Serves: [A specification that runs](product.md#ExecutableSpecification)
 - Part of: [Trame's SDLC](#TrameSdlc)
-- For: [The operators](../std/releases/0.60.0/docs/access.md#TheOperators)
+- For: [The operators](../std/releases/0.61.0/docs/access.md#TheOperators)
 - Runs: [The repository is read from GitHub](#RepositoryRead)
 - Verified by: [The repository is set as the graph decides](#SettingTheRepository)
 - Used by: [The repository is set as the graph decides](#SettingTheRepository)
@@ -1772,7 +1752,7 @@ The versions the language's home froze are its generations, by their number; one
 - Rule: 6
 
 - Owner: trame
-- Parameters: `project` ← [The project at hand](../std/releases/0.60.0/docs/engine.md#TheProject) · `records` ← [Records of the releases](generations.md#ReleaseRecords) · `reading` ← [File reading](architecture.md#FileReading) · `trees` ← [File trees](architecture.md#FileTrees) · `paths` ← [Paths](architecture.md#Paths) · `layout` ← [Project layout](conventions.md#Layout) · `names` ← [The language's names](conventions.md#LanguageNames) · `start` ← [How a project starts](conventions.md#ProjectStart) · `specifiers` ← [Node.js module specifiers](../std/releases/0.60.0/docs/system.md#NodeModuleSpecifiers) · `encodings` ← [Node.js character encodings](../std/releases/0.60.0/docs/system.md#NodeEncodings)
+- Parameters: `project` ← [The project at hand](../std/releases/0.61.0/docs/engine.md#TheProject) · `records` ← [Records of the releases](generations.md#ReleaseRecords) · `reading` ← [File reading](architecture.md#FileReading) · `trees` ← [File trees](architecture.md#FileTrees) · `paths` ← [Paths](architecture.md#Paths) · `layout` ← [Project layout](conventions.md#Layout) · `names` ← [The language's names](conventions.md#LanguageNames) · `start` ← [How a project starts](conventions.md#ProjectStart) · `specifiers` ← [Node.js module specifiers](../std/releases/0.61.0/docs/system.md#NodeModuleSpecifiers) · `encodings` ← [Node.js character encodings](../std/releases/0.61.0/docs/system.md#NodeEncodings)
 - Body: `./code/sdlc/generations-on-npm.ts` (typescript)
 - Effects: asynchronous, read, write
 - Implements: [The versions a project froze](../libs/npm/releases/0.6.0/docs/publication.md#FrozenVersions)
@@ -1785,7 +1765,7 @@ The versions the language's home froze are its generations, by their number; one
 
 ### GitHub merges once it holds, asked in a session
 
-`AutoMergeInASession` · `src/sdlc.ts:1447` · status: **unknown**
+`AutoMergeInASession` · `src/sdlc.ts:1450` · status: **unknown**
 
 In a session of Claude Code, the route of its proxy: GraphQL is refused there.
 
@@ -1793,21 +1773,21 @@ In [A session of Claude Code](architecture.md#Session):
 
 | Port | Answered by | Which is |
 |---|---|---|
-| [The automatic merge](../std/releases/0.60.0/docs/repository.md#AutoMerge) | [The automatic merge, in a session of Claude Code](../std/releases/0.60.0/docs/repository.md#AutoMergeInAClaudeSession) | an implementation |
+| [The automatic merge](../std/releases/0.61.0/docs/repository.md#AutoMerge) | [The automatic merge, in a session of Claude Code](../std/releases/0.61.0/docs/repository.md#AutoMergeInAClaudeSession) | an implementation |
 
 Context: A session's proxy refuses GitHub's GraphQL, and offers PUT on the pull request's ccr/auto_merge instead.
 
 - Decided by: trame
-- Chooses: [The automatic merge, in a session of Claude Code](../std/releases/0.60.0/docs/repository.md#AutoMergeInAClaudeSession)
+- Chooses: [The automatic merge, in a session of Claude Code](../std/releases/0.61.0/docs/repository.md#AutoMergeInAClaudeSession)
 - In: [A session of Claude Code](architecture.md#Session)
-- Follows: [Adapter](../std/releases/0.60.0/docs/patterns.md#Adapter)
+- Follows: [Adapter](../std/releases/0.61.0/docs/patterns.md#Adapter)
 - Applies: [Trame's SDLC runs with std's tooling](principles.md#SdlcWithStdTooling)
 
 <a id="AutoMergeOnTheMachine"></a>
 
 ### GitHub merges once it holds, asked by its command line
 
-`AutoMergeOnTheMachine` · `src/sdlc.ts:1435` · status: **unknown**
+`AutoMergeOnTheMachine` · `src/sdlc.ts:1438` · status: **unknown**
 
 On a person's machine, gh pr merge --auto: GitHub's GraphQL.
 
@@ -1815,21 +1795,21 @@ In [Local](architecture.md#Local):
 
 | Port | Answered by | Which is |
 |---|---|---|
-| [The automatic merge](../std/releases/0.60.0/docs/repository.md#AutoMerge) | [The automatic merge, by GitHub's command line](../std/releases/0.60.0/docs/repository.md#AutoMergeByGitHubCli) | an implementation |
+| [The automatic merge](../std/releases/0.61.0/docs/repository.md#AutoMerge) | [The automatic merge, by GitHub's command line](../std/releases/0.61.0/docs/repository.md#AutoMergeByGitHubCli) | an implementation |
 
 Context: GitHub asks the automatic merge by GraphQL, which GitHub's command line calls with the token of the person.
 
 - Decided by: trame
-- Chooses: [The automatic merge, by GitHub's command line](../std/releases/0.60.0/docs/repository.md#AutoMergeByGitHubCli)
+- Chooses: [The automatic merge, by GitHub's command line](../std/releases/0.61.0/docs/repository.md#AutoMergeByGitHubCli)
 - In: [Local](architecture.md#Local)
-- Follows: [Adapter](../std/releases/0.60.0/docs/patterns.md#Adapter)
+- Follows: [Adapter](../std/releases/0.61.0/docs/patterns.md#Adapter)
 - Applies: [Trame's SDLC runs with std's tooling](principles.md#SdlcWithStdTooling)
 
 <a id="CommandsOfStd"></a>
 
 ### The commands Trame takes from std
 
-`CommandsOfStd` · `src/sdlc.ts:1379` · status: **held**
+`CommandsOfStd` · `src/sdlc.ts:1381` · status: **held**
 
 pull-request, merge and propagate, on the machine and in a session of Claude Code, with Trame's settings.
 
@@ -1837,11 +1817,11 @@ In [Local](architecture.md#Local), [A session of Claude Code](architecture.md#Se
 
 | Port | Answered by | Which is |
 |---|---|---|
-| [How a version is carried](../std/releases/0.60.0/docs/commands.md#PropagationSettings) | [How a version is carried across Trame's repository](#OurPropagation) | a function |
-| [How pull requests are opened](../std/releases/0.60.0/docs/commands.md#PullRequestSettings) | [How Trame's pull requests are opened](#OurPullRequests) | a function |
-| the command merge | [Merge a pull request](../std/releases/0.60.0/docs/commands.md#MergePullRequest) | a command of a library |
-| the command pull-request | [Open a pull request](../std/releases/0.60.0/docs/commands.md#OpenPullRequest) | a command of a library |
-| the command propagate | [Propagate](../std/releases/0.60.0/docs/commands.md#Propagate) | a command of a library |
+| [How a version is carried](../std/releases/0.61.0/docs/commands.md#PropagationSettings) | [How a version is carried across Trame's repository](#OurPropagation) | a function |
+| [How pull requests are opened](../std/releases/0.61.0/docs/commands.md#PullRequestSettings) | [How Trame's pull requests are opened](#OurPullRequests) | a function |
+| the command merge | [Merge a pull request](../std/releases/0.61.0/docs/commands.md#MergePullRequest) | a command of a library |
+| the command pull-request | [Open a pull request](../std/releases/0.61.0/docs/commands.md#OpenPullRequest) | a command of a library |
+| the command propagate | [Propagate](../std/releases/0.61.0/docs/commands.md#Propagate) | a command of a library |
 
 Context: Opening a pull request and carrying a version across the repository were done by hand, with gh and a loop of trame.sh, differently each time.
 
@@ -1850,9 +1830,9 @@ Context: Opening a pull request and carrying a version across the repository wer
 | Commands of Trame's own | any project of a repository opens pull requests: std writes them once, Trame chooses them |
 
 - Decided by: trame
-- Chooses: [Open a pull request](../std/releases/0.60.0/docs/commands.md#OpenPullRequest), [Merge a pull request](../std/releases/0.60.0/docs/commands.md#MergePullRequest), [Propagate](../std/releases/0.60.0/docs/commands.md#Propagate), [How Trame's pull requests are opened](#OurPullRequests), [How a version is carried across Trame's repository](#OurPropagation)
+- Chooses: [Open a pull request](../std/releases/0.61.0/docs/commands.md#OpenPullRequest), [Merge a pull request](../std/releases/0.61.0/docs/commands.md#MergePullRequest), [Propagate](../std/releases/0.61.0/docs/commands.md#Propagate), [How Trame's pull requests are opened](#OurPullRequests), [How a version is carried across Trame's repository](#OurPropagation)
 - In: [Local](architecture.md#Local), [A session of Claude Code](architecture.md#Session)
-- Follows: [Command](../std/releases/0.60.0/docs/patterns.md#Command)
+- Follows: [Command](../std/releases/0.61.0/docs/patterns.md#Command)
 - Serves: [A specification that runs](product.md#ExecutableSpecification)
 - Applies: [Trame runs the commands libraries offer](principles.md#CommandsFromLibraries)
 
@@ -1860,7 +1840,7 @@ Context: Opening a pull request and carrying a version across the repository wer
 
 ### The commands Trame takes from libs/commands
 
-`CommandsWrittenOnce` · `src/sdlc.ts:1409` · status: **unknown**
+`CommandsWrittenOnce` · `src/sdlc.ts:1412` · status: **unknown**
 
 The commands every project runs (plan, build, snapshot, view, payload, export, dev), with what they need on a machine: libs/commands' composition, taken whole (since commands 0.6.0), in the engine's process on the project the engine prepared for it.
 
@@ -1881,30 +1861,30 @@ Takes [The commands on a machine](../libs/commands/releases/0.10.0/docs/composit
 | [The language of the documents](../libs/documents/releases/0.9.1/docs/language.md#DocumentLanguage) | [In the language decided](../libs/documents/releases/0.9.1/docs/language.md#InTheDecidedLanguage) | a function |
 | [Packing the graph](../libs/documents/releases/0.9.1/docs/page.md#GraphPacking) | [gzip, in base64](../libs/documents/releases/0.9.1/docs/page.md#GzipInBase64) | an implementation |
 | [The page's style sheets](../libs/documents/releases/0.9.1/docs/page.md#PageSheets) | [Style sheets beside the library](../libs/documents/releases/0.9.1/docs/page.md#SheetsBesideTheLibrary) | an implementation |
-| [Formats of an answer](../std/releases/0.60.0/docs/tooling.md#AnswerFormats) | [Documents at a terminal](../libs/documents/releases/0.9.1/docs/rendering.md#AnswersAtATerminal) | a function |
-| [Formats of an answer](../std/releases/0.60.0/docs/tooling.md#AnswerFormats) | [Documents in Markdown](../libs/documents/releases/0.9.1/docs/rendering.md#AnswersInMarkdown) | a function |
+| [Formats of an answer](../std/releases/0.61.0/docs/tooling.md#AnswerFormats) | [Documents at a terminal](../libs/documents/releases/0.9.1/docs/rendering.md#AnswersAtATerminal) | a function |
+| [Formats of an answer](../std/releases/0.61.0/docs/tooling.md#AnswerFormats) | [Documents in Markdown](../libs/documents/releases/0.9.1/docs/rendering.md#AnswersInMarkdown) | a function |
 | [Syntax of the page](../libs/documents/releases/0.9.1/docs/rendering.md#PageSyntax) | [HTML writer](../libs/documents/releases/0.9.1/docs/rendering.md#HtmlSyntax) | a function |
 | [Syntax of the documents written as files](../libs/documents/releases/0.9.1/docs/rendering.md#FileSyntax) | [Markdown writer](../libs/documents/releases/0.9.1/docs/rendering.md#MarkdownSyntax) | a function |
 | [Figures of the documents written as files](../libs/documents/releases/0.9.1/docs/rendering.md#FileFigures) | [Mermaid diagrams](../libs/documents/releases/0.9.1/docs/rendering.md#MermaidDiagrams) | a function |
 | [Syntax of the terminal](../libs/documents/releases/0.9.1/docs/rendering.md#TerminalSyntax) | [Plain text writer](../libs/documents/releases/0.9.1/docs/rendering.md#PlainTextSyntax) | a function |
 | [Figures of the page](../libs/documents/releases/0.9.1/docs/rendering.md#PageFigures) | [Figures in SVG](../libs/documents/releases/0.9.1/docs/rendering.md#SvgFigures) | a function |
 | [Figures of the terminal](../libs/documents/releases/0.9.1/docs/rendering.md#TerminalFigures) | [Figures as text](../libs/documents/releases/0.9.1/docs/rendering.md#TextFigures) | a function |
-| [The project at hand](../std/releases/0.60.0/docs/engine.md#TheProject) | [The project the engine prepared](../std/releases/0.60.0/docs/engine.md#ProjectInTheEngine) | an implementation |
-| [Reading a language](../std/releases/0.60.0/docs/engine.md#LanguageReading) | [Read by the engine](../std/releases/0.60.0/docs/engine.md#ReadByTheEngine) | an implementation |
-| [The clock](../std/releases/0.60.0/docs/running.md#TheClock) | [The machine's clock](../std/releases/0.60.0/docs/running.md#MachineClock) | an implementation |
-| [Timers](../std/releases/0.60.0/docs/running.md#Waiting) | [The machine's timers](../std/releases/0.60.0/docs/running.md#MachineTimers) | an implementation |
-| [Serving HTTP](../std/releases/0.60.0/docs/running.md#HttpServing) | [A server of Node.js](../std/releases/0.60.0/docs/running.md#NodeHttpServing) | an implementation |
-| [Printing as it goes](../std/releases/0.60.0/docs/running.md#LinesPrinted) | [The standard output](../std/releases/0.60.0/docs/running.md#StandardOutput) | an implementation |
-| [Formats of an answer](../std/releases/0.60.0/docs/tooling.md#AnswerFormats) | [Documents in JSON](../std/releases/0.60.0/docs/tooling.md#AnswersInJson) | a function |
-| [Commands of a program](../std/releases/0.60.0/docs/tooling.md#ProgramCommands) | [Commands run in the engine](../std/releases/0.60.0/docs/tooling.md#CommandsInTheEngine) | an implementation |
-| [Project files](../std/releases/0.60.0/docs/tooling.md#Files) | [The machine's files](../std/releases/0.60.0/docs/tooling.md#MachineFiles) | an implementation |
+| [The project at hand](../std/releases/0.61.0/docs/engine.md#TheProject) | [The project the engine prepared](../std/releases/0.61.0/docs/engine.md#ProjectInTheEngine) | an implementation |
+| [Reading a language](../std/releases/0.61.0/docs/engine.md#LanguageReading) | [Read by the engine](../std/releases/0.61.0/docs/engine.md#ReadByTheEngine) | an implementation |
+| [The clock](../std/releases/0.61.0/docs/running.md#TheClock) | [The machine's clock](../std/releases/0.61.0/docs/running.md#MachineClock) | an implementation |
+| [Timers](../std/releases/0.61.0/docs/running.md#Waiting) | [The machine's timers](../std/releases/0.61.0/docs/running.md#MachineTimers) | an implementation |
+| [Serving HTTP](../std/releases/0.61.0/docs/running.md#HttpServing) | [A server of Node.js](../std/releases/0.61.0/docs/running.md#NodeHttpServing) | an implementation |
+| [Printing as it goes](../std/releases/0.61.0/docs/running.md#LinesPrinted) | [The standard output](../std/releases/0.61.0/docs/running.md#StandardOutput) | an implementation |
+| [Formats of an answer](../std/releases/0.61.0/docs/tooling.md#AnswerFormats) | [Documents in JSON](../std/releases/0.61.0/docs/tooling.md#AnswersInJson) | a function |
+| [Commands of a program](../std/releases/0.61.0/docs/tooling.md#ProgramCommands) | [Commands run in the engine](../std/releases/0.61.0/docs/tooling.md#CommandsInTheEngine) | an implementation |
+| [Project files](../std/releases/0.61.0/docs/tooling.md#Files) | [The machine's files](../std/releases/0.61.0/docs/tooling.md#MachineFiles) | an implementation |
 
 Context: The engine's commands reached its modules directly: a project could neither choose them nor specialize them, and a command of its own could not compute what they computed.
 
 Consequences: Chosen for Local only: the dispatch asks for no environment. The engine's own commands stay until the generation that removes them.
 
 - Decided by: trame
-- Chooses: [In the language decided](../libs/documents/releases/0.9.1/docs/language.md#InTheDecidedLanguage), [Markdown writer](../libs/documents/releases/0.9.1/docs/rendering.md#MarkdownSyntax), [Mermaid diagrams](../libs/documents/releases/0.9.1/docs/rendering.md#MermaidDiagrams), [Plain text writer](../libs/documents/releases/0.9.1/docs/rendering.md#PlainTextSyntax), [Figures as text](../libs/documents/releases/0.9.1/docs/rendering.md#TextFigures), [HTML writer](../libs/documents/releases/0.9.1/docs/rendering.md#HtmlSyntax), [Figures in SVG](../libs/documents/releases/0.9.1/docs/rendering.md#SvgFigures), [Documents at a terminal](../libs/documents/releases/0.9.1/docs/rendering.md#AnswersAtATerminal), [Documents in Markdown](../libs/documents/releases/0.9.1/docs/rendering.md#AnswersInMarkdown), [Documents in JSON](../std/releases/0.60.0/docs/tooling.md#AnswersInJson), [Style sheets beside the library](../libs/documents/releases/0.9.1/docs/page.md#SheetsBesideTheLibrary), [gzip, in base64](../libs/documents/releases/0.9.1/docs/page.md#GzipInBase64), [Plan](../libs/commands/releases/0.10.0/docs/commands.md#Plan), [Build](../libs/commands/releases/0.10.0/docs/commands.md#Build), [Snapshot](../libs/commands/releases/0.10.0/docs/commands.md#Snapshot), [View](../libs/commands/releases/0.10.0/docs/commands.md#View), [Payload](../libs/commands/releases/0.10.0/docs/commands.md#Payload), [Export](../libs/commands/releases/0.10.0/docs/commands.md#Export), [Dev](../libs/commands/releases/0.10.0/docs/commands.md#Dev), [Coverage](../libs/commands/releases/0.10.0/docs/commands.md#Coverage), [Commands run in the engine](../std/releases/0.60.0/docs/tooling.md#CommandsInTheEngine), [The project the engine prepared](../std/releases/0.60.0/docs/engine.md#ProjectInTheEngine), [The machine's files](../std/releases/0.60.0/docs/tooling.md#MachineFiles), [The machine's clock](../std/releases/0.60.0/docs/running.md#MachineClock), [The machine's timers](../std/releases/0.60.0/docs/running.md#MachineTimers), [A server of Node.js](../std/releases/0.60.0/docs/running.md#NodeHttpServing), [The standard output](../std/releases/0.60.0/docs/running.md#StandardOutput), [Read by the engine](../std/releases/0.60.0/docs/engine.md#ReadByTheEngine)
+- Chooses: [In the language decided](../libs/documents/releases/0.9.1/docs/language.md#InTheDecidedLanguage), [Markdown writer](../libs/documents/releases/0.9.1/docs/rendering.md#MarkdownSyntax), [Mermaid diagrams](../libs/documents/releases/0.9.1/docs/rendering.md#MermaidDiagrams), [Plain text writer](../libs/documents/releases/0.9.1/docs/rendering.md#PlainTextSyntax), [Figures as text](../libs/documents/releases/0.9.1/docs/rendering.md#TextFigures), [HTML writer](../libs/documents/releases/0.9.1/docs/rendering.md#HtmlSyntax), [Figures in SVG](../libs/documents/releases/0.9.1/docs/rendering.md#SvgFigures), [Documents at a terminal](../libs/documents/releases/0.9.1/docs/rendering.md#AnswersAtATerminal), [Documents in Markdown](../libs/documents/releases/0.9.1/docs/rendering.md#AnswersInMarkdown), [Documents in JSON](../std/releases/0.61.0/docs/tooling.md#AnswersInJson), [Style sheets beside the library](../libs/documents/releases/0.9.1/docs/page.md#SheetsBesideTheLibrary), [gzip, in base64](../libs/documents/releases/0.9.1/docs/page.md#GzipInBase64), [Plan](../libs/commands/releases/0.10.0/docs/commands.md#Plan), [Build](../libs/commands/releases/0.10.0/docs/commands.md#Build), [Snapshot](../libs/commands/releases/0.10.0/docs/commands.md#Snapshot), [View](../libs/commands/releases/0.10.0/docs/commands.md#View), [Payload](../libs/commands/releases/0.10.0/docs/commands.md#Payload), [Export](../libs/commands/releases/0.10.0/docs/commands.md#Export), [Dev](../libs/commands/releases/0.10.0/docs/commands.md#Dev), [Coverage](../libs/commands/releases/0.10.0/docs/commands.md#Coverage), [Commands run in the engine](../std/releases/0.61.0/docs/tooling.md#CommandsInTheEngine), [The project the engine prepared](../std/releases/0.61.0/docs/engine.md#ProjectInTheEngine), [The machine's files](../std/releases/0.61.0/docs/tooling.md#MachineFiles), [The machine's clock](../std/releases/0.61.0/docs/running.md#MachineClock), [The machine's timers](../std/releases/0.61.0/docs/running.md#MachineTimers), [A server of Node.js](../std/releases/0.61.0/docs/running.md#NodeHttpServing), [The standard output](../std/releases/0.61.0/docs/running.md#StandardOutput), [Read by the engine](../std/releases/0.61.0/docs/engine.md#ReadByTheEngine)
 - Takes: [The commands on a machine](../libs/commands/releases/0.10.0/docs/compositions.md#CommandsOnAMachine)
 - In: [Local](architecture.md#Local)
 - Serves: [A specification that runs](product.md#ExecutableSpecification)
@@ -1928,14 +1908,14 @@ In [Local](architecture.md#Local):
 | the command npm-trust-all | [Every project's workflow, trusted again](../libs/npm/releases/0.6.0/docs/publication.md#TrustAllOnNpm) | a command of a library |
 | the command npm-trust | [A package's workflow, trusted again](../libs/npm/releases/0.6.0/docs/publication.md#TrustOnNpm) | a command of a library |
 | [The versions a project froze](../libs/npm/releases/0.6.0/docs/publication.md#FrozenVersions) | [The language's generations, on npm](#GenerationsOfTheLanguage) | an implementation |
-| [The runs of a repository](../std/releases/0.60.0/docs/repository.md#Runs) | [GitHub's command line, for runs](../std/releases/0.60.0/docs/repository.md#GitHubCliRuns) | an implementation |
+| [The runs of a repository](../std/releases/0.61.0/docs/repository.md#Runs) | [GitHub's command line, for runs](../std/releases/0.61.0/docs/repository.md#GitHubCliRuns) | an implementation |
 
 Context: 
 
 - Decided by: trame
-- Chooses: [Published on npm](../libs/npm/releases/0.6.0/docs/publication.md#PublishOnNpm), [Every project of the repository, published on npm](../libs/npm/releases/0.6.0/docs/publication.md#PublishAllOnNpm), [A package's workflow, trusted again](../libs/npm/releases/0.6.0/docs/publication.md#TrustOnNpm), [Every project's workflow, trusted again](../libs/npm/releases/0.6.0/docs/publication.md#TrustAllOnNpm), [The repository, brought onto npm](../libs/npm/releases/0.6.0/docs/publication.md#OntoNpm), [The language's generations, on npm](#GenerationsOfTheLanguage), [GitHub's command line, for runs](../std/releases/0.60.0/docs/repository.md#GitHubCliRuns)
+- Chooses: [Published on npm](../libs/npm/releases/0.6.0/docs/publication.md#PublishOnNpm), [Every project of the repository, published on npm](../libs/npm/releases/0.6.0/docs/publication.md#PublishAllOnNpm), [A package's workflow, trusted again](../libs/npm/releases/0.6.0/docs/publication.md#TrustOnNpm), [Every project's workflow, trusted again](../libs/npm/releases/0.6.0/docs/publication.md#TrustAllOnNpm), [The repository, brought onto npm](../libs/npm/releases/0.6.0/docs/publication.md#OntoNpm), [The language's generations, on npm](#GenerationsOfTheLanguage), [GitHub's command line, for runs](../std/releases/0.61.0/docs/repository.md#GitHubCliRuns)
 - In: [Local](architecture.md#Local)
-- Follows: [Command](../std/releases/0.60.0/docs/patterns.md#Command)
+- Follows: [Command](../std/releases/0.61.0/docs/patterns.md#Command)
 - Serves: [A specification that runs](product.md#ExecutableSpecification)
 - Applies: [The repository brought onto npm by one command](#PublishedFromTheRoot), [The engine on npm](#TheEngineOnNpm)
 
@@ -1943,23 +1923,25 @@ Context:
 
 ### The onboarding Trame takes from std
 
-`OnboardingOfStd` · `src/sdlc.ts:1395` · status: **held**
+`OnboardingOfStd` · `src/sdlc.ts:1398` · status: **unknown**
 
-onboard (std 0.58.0, its steps the graph's since 0.60.0), where Trame's commands run on a person's machine: it is typed without naming an environment (since g182). A session of Claude Code onboards nobody: it holds no person's credentials on GitHub or npm.
+onboard (std 0.58.0, its steps the graph's since 0.60.0), where Trame's commands run on a person's machine: it is typed without naming an environment (since g182). A session of Claude Code onboards nobody: it holds no person's credentials on GitHub or npm. What awaits a person's act is asked at their terminal and given through the engine (std 0.61.0).
 
 In [Local](architecture.md#Local):
 
 | Port | Answered by | Which is |
 |---|---|---|
-| [How a project onboards](../std/releases/0.60.0/docs/commands.md#OnboardingSettings) | [Trame's onboarding](#OurOnboarding) | a function |
-| the command onboard | [Onboard](../std/releases/0.60.0/docs/commands.md#Onboard) | a command of a library |
+| [How a project onboards](../std/releases/0.61.0/docs/commands.md#OnboardingSettings) | [Trame's onboarding](#OurOnboarding) | a function |
+| the command onboard | [Onboard](../std/releases/0.61.0/docs/commands.md#Onboard) | a command of a library |
+| [The project's evidence](../std/releases/0.61.0/docs/engine.md#ProjectEvidence) | [Recorded by the engine](../std/releases/0.61.0/docs/engine.md#EvidenceInTheEngine) | an implementation |
+| [Questions asked](../std/releases/0.61.0/docs/tooling.md#Questions) | [Questions at the terminal](../std/releases/0.61.0/docs/tooling.md#QuestionsAtTheTerminal) | an implementation |
 
 Context: 
 
 - Decided by: trame
-- Chooses: [Onboard](../std/releases/0.60.0/docs/commands.md#Onboard), [Trame's onboarding](#OurOnboarding)
+- Chooses: [Onboard](../std/releases/0.61.0/docs/commands.md#Onboard), [Trame's onboarding](#OurOnboarding), [Questions at the terminal](../std/releases/0.61.0/docs/tooling.md#QuestionsAtTheTerminal), [Recorded by the engine](../std/releases/0.61.0/docs/engine.md#EvidenceInTheEngine)
 - In: [Local](architecture.md#Local)
-- Follows: [Command](../std/releases/0.60.0/docs/patterns.md#Command)
+- Follows: [Command](../std/releases/0.61.0/docs/patterns.md#Command)
 - Serves: [A specification that runs](product.md#ExecutableSpecification)
 - Applies: [Trame runs the commands libraries offer](principles.md#CommandsFromLibraries)
 
@@ -1967,7 +1949,7 @@ Context:
 
 ### Trame's history, on GitHub
 
-`OurHistoryOnGitHub` · `src/sdlc.ts:1472` · status: **held**
+`OurHistoryOnGitHub` · `src/sdlc.ts:1475` · status: **held**
 
 Trame's page links to the commits of its main branch that changed its documents: each day and each version before, as GitHub keeps them.
 
@@ -1975,14 +1957,14 @@ In [Local](architecture.md#Local), [Test](architecture.md#Test):
 
 | Port | Answered by | Which is |
 |---|---|---|
-| [Where the earlier versions are read](../std/releases/0.60.0/docs/tooling.md#EarlierVersions) | [A project's history on GitHub](../std/releases/0.60.0/docs/repository.md#HistoryOnGitHub) | a function |
+| [Where the earlier versions are read](../std/releases/0.61.0/docs/tooling.md#EarlierVersions) | [A project's history on GitHub](../std/releases/0.61.0/docs/repository.md#HistoryOnGitHub) | a function |
 
 Context: 
 
 - Decided by: trame
-- Chooses: [A project's history on GitHub](../std/releases/0.60.0/docs/repository.md#HistoryOnGitHub)
+- Chooses: [A project's history on GitHub](../std/releases/0.61.0/docs/repository.md#HistoryOnGitHub)
 - In: [Local](architecture.md#Local), [Test](architecture.md#Test)
-- Follows: [Plugin](../std/releases/0.60.0/docs/patterns.md#Plugin)
+- Follows: [Plugin](../std/releases/0.61.0/docs/patterns.md#Plugin)
 - Serves: [A specification that runs](product.md#ExecutableSpecification)
 - Applies: [Trame's page carries its day, and links to its history](#OurPageLinksItsHistory)
 
@@ -1990,7 +1972,7 @@ Context:
 
 ### Where Trame is, on the machine
 
-`OurPlaceChosen` · `src/sdlc.ts:1484` · status: **held**
+`OurPlaceChosen` · `src/sdlc.ts:1487` · status: **held**
 
 Where its commands run, Trame's place on GitHub is the one its graph decides.
 
@@ -1998,14 +1980,14 @@ In [Local](architecture.md#Local):
 
 | Port | Answered by | Which is |
 |---|---|---|
-| [Where a project is on GitHub](../std/releases/0.60.0/docs/repository.md#PlaceOnGitHubSettings) | [Where Trame is on GitHub](#OurPlaceOnGitHub) | a function |
+| [Where a project is on GitHub](../std/releases/0.61.0/docs/repository.md#PlaceOnGitHubSettings) | [Where Trame is on GitHub](#OurPlaceOnGitHub) | a function |
 
 Context: 
 
 - Decided by: trame
 - Chooses: [Where Trame is on GitHub](#OurPlaceOnGitHub)
 - In: [Local](architecture.md#Local)
-- Follows: [Strategy](../std/releases/0.60.0/docs/patterns.md#Strategy)
+- Follows: [Strategy](../std/releases/0.61.0/docs/patterns.md#Strategy)
 - Serves: [A specification that runs](product.md#ExecutableSpecification)
 - Applies: [Trame's page carries its day, and links to its history](#OurPageLinksItsHistory)
 
@@ -2013,7 +1995,7 @@ Context:
 
 ### Trame's settings in the scenarios
 
-`OurSettingsInTheScenarios` · `src/sdlc.ts:1459` · status: **held**
+`OurSettingsInTheScenarios` · `src/sdlc.ts:1462` · status: **held**
 
 In the scenarios, std's commands read Trame's settings as on the machine.
 
@@ -2021,18 +2003,18 @@ In [Test](architecture.md#Test):
 
 | Port | Answered by | Which is |
 |---|---|---|
-| [How a project onboards](../std/releases/0.60.0/docs/commands.md#OnboardingSettings) | [Trame's onboarding](#OurOnboarding) | a function |
-| [Where a project is on GitHub](../std/releases/0.60.0/docs/repository.md#PlaceOnGitHubSettings) | [Where Trame is on GitHub](#OurPlaceOnGitHub) | a function |
-| [How a version is carried](../std/releases/0.60.0/docs/commands.md#PropagationSettings) | [How a version is carried across Trame's repository](#OurPropagation) | a function |
-| [How pull requests are opened](../std/releases/0.60.0/docs/commands.md#PullRequestSettings) | [How Trame's pull requests are opened](#OurPullRequests) | a function |
-| [How a site is made](../std/releases/0.60.0/docs/commands.md#SiteSettings) | [How Trame's site is made](#OurSite) | a function |
+| [How a project onboards](../std/releases/0.61.0/docs/commands.md#OnboardingSettings) | [Trame's onboarding](#OurOnboarding) | a function |
+| [Where a project is on GitHub](../std/releases/0.61.0/docs/repository.md#PlaceOnGitHubSettings) | [Where Trame is on GitHub](#OurPlaceOnGitHub) | a function |
+| [How a version is carried](../std/releases/0.61.0/docs/commands.md#PropagationSettings) | [How a version is carried across Trame's repository](#OurPropagation) | a function |
+| [How pull requests are opened](../std/releases/0.61.0/docs/commands.md#PullRequestSettings) | [How Trame's pull requests are opened](#OurPullRequests) | a function |
+| [How a site is made](../std/releases/0.61.0/docs/commands.md#SiteSettings) | [How Trame's site is made](#OurSite) | a function |
 
 Context: What the settings give is played before a command of std reads them on the machine.
 
 - Decided by: trame
 - Chooses: [How Trame's pull requests are opened](#OurPullRequests), [How a version is carried across Trame's repository](#OurPropagation), [How Trame's site is made](#OurSite), [Where Trame is on GitHub](#OurPlaceOnGitHub), [Trame's onboarding](#OurOnboarding)
 - In: [Test](architecture.md#Test)
-- Follows: [Strategy](../std/releases/0.60.0/docs/patterns.md#Strategy)
+- Follows: [Strategy](../std/releases/0.61.0/docs/patterns.md#Strategy)
 - Applies: [What a command does is played in memory first](principles.md#PlayedInMemoryFirst)
 
 <a id="OurWayOfMerging"></a>
@@ -2047,14 +2029,14 @@ In [Local](architecture.md#Local), [A session of Claude Code](architecture.md#Se
 
 | Port | Answered by | Which is |
 |---|---|---|
-| [How a pull request is merged](../std/releases/0.60.0/docs/repository.md#Merging) | [Merged once it holds, unless people decided](../std/releases/0.60.0/docs/repository.md#MergedUnlessDecided) | a function |
+| [How a pull request is merged](../std/releases/0.61.0/docs/repository.md#Merging) | [Merged once it holds, unless people decided](../std/releases/0.61.0/docs/repository.md#MergedUnlessDecided) | a function |
 
 Context: 
 
 - Decided by: trame
-- Chooses: [Merged once it holds, unless people decided](../std/releases/0.60.0/docs/repository.md#MergedUnlessDecided)
+- Chooses: [Merged once it holds, unless people decided](../std/releases/0.61.0/docs/repository.md#MergedUnlessDecided)
 - In: [Local](architecture.md#Local), [A session of Claude Code](architecture.md#Session)
-- Follows: [Strategy](../std/releases/0.60.0/docs/patterns.md#Strategy)
+- Follows: [Strategy](../std/releases/0.61.0/docs/patterns.md#Strategy)
 - Applies: [What people decided is merged by a person](#MergedByPeopleWhenTheyDecided)
 
 <a id="PeopleInMemory"></a>
@@ -2069,14 +2051,14 @@ In [Test](architecture.md#Test):
 
 | Port | Answered by | Which is |
 |---|---|---|
-| [The members a scenario keeps](../std/releases/0.60.0/docs/repository.md#MembersKept), [The members of a platform](../std/releases/0.60.0/docs/repository.md#PlatformMembers) | [Members kept in memory](../std/releases/0.60.0/docs/repository.md#MembersInMemory) | a function |
+| [The members a scenario keeps](../std/releases/0.61.0/docs/repository.md#MembersKept), [The members of a platform](../std/releases/0.61.0/docs/repository.md#PlatformMembers) | [Members kept in memory](../std/releases/0.61.0/docs/repository.md#MembersInMemory) | a function |
 
 Context: 
 
 - Decided by: trame
-- Chooses: [Members kept in memory](../std/releases/0.60.0/docs/repository.md#MembersInMemory)
+- Chooses: [Members kept in memory](../std/releases/0.61.0/docs/repository.md#MembersInMemory)
 - In: [Test](architecture.md#Test)
-- Follows: [Plugin](../std/releases/0.60.0/docs/patterns.md#Plugin)
+- Follows: [Plugin](../std/releases/0.61.0/docs/patterns.md#Plugin)
 - Applies: [Who may act, as the roles give it](#PeopleAsTheRolesGive)
 
 <a id="PeopleOnTheMachine"></a>
@@ -2091,14 +2073,14 @@ In [Local](architecture.md#Local):
 
 | Port | Answered by | Which is |
 |---|---|---|
-| [The members of a platform](../std/releases/0.60.0/docs/repository.md#PlatformMembers) | [Members on GitHub, by its command line](../libs/github/releases/0.1.0/docs/members.md#MembersOnGitHub) | an implementation |
+| [The members of a platform](../std/releases/0.61.0/docs/repository.md#PlatformMembers) | [Members on GitHub, by its command line](../libs/github/releases/0.1.0/docs/members.md#MembersOnGitHub) | an implementation |
 
 Context: 
 
 - Decided by: trame
 - Chooses: [Members on GitHub, by its command line](../libs/github/releases/0.1.0/docs/members.md#MembersOnGitHub)
 - In: [Local](architecture.md#Local)
-- Follows: [Plugin](../std/releases/0.60.0/docs/patterns.md#Plugin)
+- Follows: [Plugin](../std/releases/0.61.0/docs/patterns.md#Plugin)
 - Applies: [Who may act, as the roles give it](#PeopleAsTheRolesGive)
 
 <a id="ReadsOfTheRepository"></a>
@@ -2120,7 +2102,7 @@ Context:
 - Decided by: trame
 - Chooses: [What a project of Trame's repository reads](#ReadAsTheRepositorySays)
 - In: [Local](architecture.md#Local), [Test](architecture.md#Test)
-- Follows: [Strategy](../std/releases/0.60.0/docs/patterns.md#Strategy)
+- Follows: [Strategy](../std/releases/0.61.0/docs/patterns.md#Strategy)
 - Serves: [A single source of truth](product.md#SingleSource)
 - Applies: [What a project reads is said once](#ReadsSaidOnce)
 
@@ -2128,7 +2110,7 @@ Context:
 
 ### The repository's work on a machine
 
-`RepositoryWorkOnAMachine` · `src/sdlc.ts:1423` · status: **unknown**
+`RepositoryWorkOnAMachine` · `src/sdlc.ts:1426` · status: **unknown**
 
 Git's command line for the branches, GitHub's for the pull requests, Node to run trame.sh in each project, and the machine's files; on the machine and in a session.
 
@@ -2136,17 +2118,17 @@ In [Local](architecture.md#Local), [A session of Claude Code](architecture.md#Se
 
 | Port | Answered by | Which is |
 |---|---|---|
-| [The branches](../std/releases/0.60.0/docs/repository.md#Branches) | [Git's branches](../std/releases/0.60.0/docs/repository.md#GitCliBranches) | an implementation |
-| [Pull requests](../std/releases/0.60.0/docs/repository.md#PullRequests) | [GitHub's pull requests, by its command line](../std/releases/0.60.0/docs/repository.md#GitHubCliPullRequests) | an implementation |
-| [Project files](../std/releases/0.60.0/docs/tooling.md#Files) | [The machine's files](../std/releases/0.60.0/docs/tooling.md#MachineFiles) | an implementation |
-| [Programs run](../std/releases/0.60.0/docs/tooling.md#ProgramRuns) | [Programs run by Node](../std/releases/0.60.0/docs/tooling.md#NodeProgramRuns) | an implementation |
+| [The branches](../std/releases/0.61.0/docs/repository.md#Branches) | [Git's branches](../std/releases/0.61.0/docs/repository.md#GitCliBranches) | an implementation |
+| [Pull requests](../std/releases/0.61.0/docs/repository.md#PullRequests) | [GitHub's pull requests, by its command line](../std/releases/0.61.0/docs/repository.md#GitHubCliPullRequests) | an implementation |
+| [Project files](../std/releases/0.61.0/docs/tooling.md#Files) | [The machine's files](../std/releases/0.61.0/docs/tooling.md#MachineFiles) | an implementation |
+| [Programs run](../std/releases/0.61.0/docs/tooling.md#ProgramRuns) | [Programs run by Node](../std/releases/0.61.0/docs/tooling.md#NodeProgramRuns) | an implementation |
 
 Context: A pull request is opened, and a version carried, from the repository checked out, with the rights of whoever runs it.
 
 - Decided by: trame
-- Chooses: [Git's branches](../std/releases/0.60.0/docs/repository.md#GitCliBranches), [GitHub's pull requests, by its command line](../std/releases/0.60.0/docs/repository.md#GitHubCliPullRequests), [Programs run by Node](../std/releases/0.60.0/docs/tooling.md#NodeProgramRuns), [The machine's files](../std/releases/0.60.0/docs/tooling.md#MachineFiles)
+- Chooses: [Git's branches](../std/releases/0.61.0/docs/repository.md#GitCliBranches), [GitHub's pull requests, by its command line](../std/releases/0.61.0/docs/repository.md#GitHubCliPullRequests), [Programs run by Node](../std/releases/0.61.0/docs/tooling.md#NodeProgramRuns), [The machine's files](../std/releases/0.61.0/docs/tooling.md#MachineFiles)
 - In: [Local](architecture.md#Local), [A session of Claude Code](architecture.md#Session)
-- Follows: [Adapter](../std/releases/0.60.0/docs/patterns.md#Adapter)
+- Follows: [Adapter](../std/releases/0.61.0/docs/patterns.md#Adapter)
 - Applies: [Trame's SDLC runs with std's tooling](principles.md#SdlcWithStdTooling)
 
 <a id="SdlcInMemory"></a>
@@ -2161,17 +2143,17 @@ In [Test](architecture.md#Test):
 
 | Port | Answered by | Which is |
 |---|---|---|
-| [A repository on GitHub](../std/releases/0.60.0/docs/repository.md#RepositoryApi), [The repositories a scenario keeps](../std/releases/0.60.0/docs/repository.md#RepositoryKept) | [A repository kept in memory](../std/releases/0.60.0/docs/repository.md#RepositoryInMemory) | a function |
-| [Browser script](../std/releases/0.60.0/docs/tooling.md#BrowserScripted), [Headless browser](../std/releases/0.60.0/docs/tooling.md#HeadlessBrowser) | [A browser kept in memory](../std/releases/0.60.0/docs/tooling.md#BrowserInMemory) | a function |
-| [Project files](../std/releases/0.60.0/docs/tooling.md#Files), [Files written](../std/releases/0.60.0/docs/tooling.md#FilesKept) | [Files kept in memory](../std/releases/0.60.0/docs/tooling.md#FilesInMemory) | a function |
-| [Programs run](../std/releases/0.60.0/docs/tooling.md#ProgramRuns), [The programs a scenario keeps: the file it says a program writes is written when that program runs.](../std/releases/0.60.0/docs/tooling.md#ProgramRunsKept) | [Programs run in memory](../std/releases/0.60.0/docs/tooling.md#ProgramRunsInMemory) | a function |
+| [A repository on GitHub](../std/releases/0.61.0/docs/repository.md#RepositoryApi), [The repositories a scenario keeps](../std/releases/0.61.0/docs/repository.md#RepositoryKept) | [A repository kept in memory](../std/releases/0.61.0/docs/repository.md#RepositoryInMemory) | a function |
+| [Browser script](../std/releases/0.61.0/docs/tooling.md#BrowserScripted), [Headless browser](../std/releases/0.61.0/docs/tooling.md#HeadlessBrowser) | [A browser kept in memory](../std/releases/0.61.0/docs/tooling.md#BrowserInMemory) | a function |
+| [Project files](../std/releases/0.61.0/docs/tooling.md#Files), [Files written](../std/releases/0.61.0/docs/tooling.md#FilesKept) | [Files kept in memory](../std/releases/0.61.0/docs/tooling.md#FilesInMemory) | a function |
+| [Programs run](../std/releases/0.61.0/docs/tooling.md#ProgramRuns), [The programs a scenario keeps: the file it says a program writes is written when that program runs.](../std/releases/0.61.0/docs/tooling.md#ProgramRunsKept) | [Programs run in memory](../std/releases/0.61.0/docs/tooling.md#ProgramRunsInMemory) | a function |
 
 Context: A program of the SDLC is code like the engine's: its scenarios play it before it runs on a machine.
 
 - Decided by: trame
-- Chooses: [A browser kept in memory](../std/releases/0.60.0/docs/tooling.md#BrowserInMemory), [A repository kept in memory](../std/releases/0.60.0/docs/repository.md#RepositoryInMemory), [Programs run in memory](../std/releases/0.60.0/docs/tooling.md#ProgramRunsInMemory), [Files kept in memory](../std/releases/0.60.0/docs/tooling.md#FilesInMemory)
+- Chooses: [A browser kept in memory](../std/releases/0.61.0/docs/tooling.md#BrowserInMemory), [A repository kept in memory](../std/releases/0.61.0/docs/repository.md#RepositoryInMemory), [Programs run in memory](../std/releases/0.61.0/docs/tooling.md#ProgramRunsInMemory), [Files kept in memory](../std/releases/0.61.0/docs/tooling.md#FilesInMemory)
 - In: [Test](architecture.md#Test)
-- Follows: [Strategy](../std/releases/0.60.0/docs/patterns.md#Strategy)
+- Follows: [Strategy](../std/releases/0.61.0/docs/patterns.md#Strategy)
 - Applies: [What a command does is played in memory first](principles.md#PlayedInMemoryFirst)
 
 <a id="SdlcOnTheMachine"></a>
@@ -2186,16 +2168,16 @@ In [Local](architecture.md#Local), [A session of Claude Code](architecture.md#Se
 
 | Port | Answered by | Which is |
 |---|---|---|
-| [A repository on GitHub](../std/releases/0.60.0/docs/repository.md#RepositoryApi) | [GitHub's command line](../std/releases/0.60.0/docs/repository.md#GitHubCliRepository) | an implementation |
-| [Commands of a program](../std/releases/0.60.0/docs/tooling.md#ProgramCommands) | [Commands run in the engine](../std/releases/0.60.0/docs/tooling.md#CommandsInTheEngine) | an implementation |
-| [Headless browser](../std/releases/0.60.0/docs/tooling.md#HeadlessBrowser) | [Chromium, driven by Playwright](../std/releases/0.60.0/docs/tooling.md#PlaywrightBrowser) | an implementation |
+| [A repository on GitHub](../std/releases/0.61.0/docs/repository.md#RepositoryApi) | [GitHub's command line](../std/releases/0.61.0/docs/repository.md#GitHubCliRepository) | an implementation |
+| [Commands of a program](../std/releases/0.61.0/docs/tooling.md#ProgramCommands) | [Commands run in the engine](../std/releases/0.61.0/docs/tooling.md#CommandsInTheEngine) | an implementation |
+| [Headless browser](../std/releases/0.61.0/docs/tooling.md#HeadlessBrowser) | [Chromium, driven by Playwright](../std/releases/0.61.0/docs/tooling.md#PlaywrightBrowser) | an implementation |
 
 Context: The graph page must be opened as a person opens it: the file exported, in a real browser; the repository is set and read by GitHub's command line, with the token of whoever runs it.
 
 - Decided by: trame
-- Chooses: [Commands run in the engine](../std/releases/0.60.0/docs/tooling.md#CommandsInTheEngine), [Chromium, driven by Playwright](../std/releases/0.60.0/docs/tooling.md#PlaywrightBrowser), [GitHub's command line](../std/releases/0.60.0/docs/repository.md#GitHubCliRepository)
+- Chooses: [Commands run in the engine](../std/releases/0.61.0/docs/tooling.md#CommandsInTheEngine), [Chromium, driven by Playwright](../std/releases/0.61.0/docs/tooling.md#PlaywrightBrowser), [GitHub's command line](../std/releases/0.61.0/docs/repository.md#GitHubCliRepository)
 - In: [Local](architecture.md#Local), [A session of Claude Code](architecture.md#Session)
-- Follows: [Adapter](../std/releases/0.60.0/docs/patterns.md#Adapter)
+- Follows: [Adapter](../std/releases/0.61.0/docs/patterns.md#Adapter)
 - Applies: [Trame's SDLC runs with std's tooling](principles.md#SdlcWithStdTooling)
 
 <a id="SiteOfStd"></a>
@@ -2210,8 +2192,8 @@ In [Local](architecture.md#Local):
 
 | Port | Answered by | Which is |
 |---|---|---|
-| [How a site is made](../std/releases/0.60.0/docs/commands.md#SiteSettings) | [How Trame's site is made](#OurSite) | a function |
-| the command make-site | [Make the repository's site](../std/releases/0.60.0/docs/commands.md#MakeSite) | a command of a library |
+| [How a site is made](../std/releases/0.61.0/docs/commands.md#SiteSettings) | [How Trame's site is made](#OurSite) | a function |
+| the command make-site | [Make the repository's site](../std/releases/0.61.0/docs/commands.md#MakeSite) | a command of a library |
 
 Context: The pages of the graphs were exported by hand, one project at a time, and nothing served them.
 
@@ -2220,9 +2202,9 @@ Context: The pages of the graphs were exported by hand, one project at a time, a
 | A program of Trame's SDLC | any repository of Trame projects has a site: std writes it once, Trame chooses it |
 
 - Decided by: trame
-- Chooses: [Make the repository's site](../std/releases/0.60.0/docs/commands.md#MakeSite), [How Trame's site is made](#OurSite)
+- Chooses: [Make the repository's site](../std/releases/0.61.0/docs/commands.md#MakeSite), [How Trame's site is made](#OurSite)
 - In: [Local](architecture.md#Local)
-- Follows: [Command](../std/releases/0.60.0/docs/patterns.md#Command)
+- Follows: [Command](../std/releases/0.61.0/docs/patterns.md#Command)
 - Serves: [A specification that runs](product.md#ExecutableSpecification)
 - Applies: [One site, made from the graphs](#OneSiteFromTheGraphs)
 
@@ -2238,18 +2220,18 @@ In [Local](architecture.md#Local), [A session of Claude Code](architecture.md#Se
 
 | Port | Answered by | Which is |
 |---|---|---|
-| [What the machine must also have](../std/releases/0.60.0/docs/tooling.md#MachineNeeds) | [Git, installed](../libs/machine/releases/0.2.0/docs/machine.md#GitInstalled) | an implementation |
-| [What the machine must also have](../std/releases/0.60.0/docs/tooling.md#MachineNeeds) | [Node, recent enough](../libs/machine/releases/0.2.0/docs/machine.md#NodeRecentEnough) | an implementation |
-| [What the machine must also have](../std/releases/0.60.0/docs/tooling.md#MachineNeeds) | [The system, one the project runs on](../libs/machine/releases/0.2.0/docs/machine.md#SystemSupported) | an implementation |
+| [What the machine must also have](../std/releases/0.61.0/docs/tooling.md#MachineNeeds) | [Git, installed](../libs/machine/releases/0.2.0/docs/machine.md#GitInstalled) | an implementation |
+| [What the machine must also have](../std/releases/0.61.0/docs/tooling.md#MachineNeeds) | [Node, recent enough](../libs/machine/releases/0.2.0/docs/machine.md#NodeRecentEnough) | an implementation |
+| [What the machine must also have](../std/releases/0.61.0/docs/tooling.md#MachineNeeds) | [The system, one the project runs on](../libs/machine/releases/0.2.0/docs/machine.md#SystemSupported) | an implementation |
 | [What the machine runs](../libs/machine/releases/0.2.0/docs/machine.md#WhatTheMachineRuns) | [What the machine runs, for Trame](#OurMachineSettings) | a function |
-| [What the machine must also have](../std/releases/0.60.0/docs/tooling.md#MachineNeeds) | [Playwright's browser, installed](../std/releases/0.60.0/docs/tooling.md#PlaywrightBrowserInstalled) | an implementation |
+| [What the machine must also have](../std/releases/0.61.0/docs/tooling.md#MachineNeeds) | [Playwright's browser, installed](../std/releases/0.61.0/docs/tooling.md#PlaywrightBrowserInstalled) | an implementation |
 
 Context: On 17 November a machine whose browsers had moved refused the check of the page, and trame doctor said nothing of it; the pull requests and the propagation need Git, and the engine's loader Node 22.
 
 - Decided by: trame
-- Chooses: [Playwright's browser, installed](../std/releases/0.60.0/docs/tooling.md#PlaywrightBrowserInstalled), [The system, one the project runs on](../libs/machine/releases/0.2.0/docs/machine.md#SystemSupported), [Node, recent enough](../libs/machine/releases/0.2.0/docs/machine.md#NodeRecentEnough), [Git, installed](../libs/machine/releases/0.2.0/docs/machine.md#GitInstalled), [What the machine runs, for Trame](#OurMachineSettings)
+- Chooses: [Playwright's browser, installed](../std/releases/0.61.0/docs/tooling.md#PlaywrightBrowserInstalled), [The system, one the project runs on](../libs/machine/releases/0.2.0/docs/machine.md#SystemSupported), [Node, recent enough](../libs/machine/releases/0.2.0/docs/machine.md#NodeRecentEnough), [Git, installed](../libs/machine/releases/0.2.0/docs/machine.md#GitInstalled), [What the machine runs, for Trame](#OurMachineSettings)
 - In: [Local](architecture.md#Local), [A session of Claude Code](architecture.md#Session)
-- Follows: [Plugin](../std/releases/0.60.0/docs/patterns.md#Plugin)
+- Follows: [Plugin](../std/releases/0.61.0/docs/patterns.md#Plugin)
 - Applies: [Every question of the machine is an add-on](principles.md#MachineQuestionsAsAddOns)
 
 ## Scenarios
@@ -2258,7 +2240,7 @@ Context: On 17 November a machine whose browsers had moved refused the check of 
 
 ### A generation advanced in one command
 
-`AdvancedInOneCommand` · `src/sdlc.ts:1614` · status: **held**
+`AdvancedInOneCommand` · `src/sdlc.ts:1617` · status: **held**
 
 Without a name, nothing is assembled; with one, the generation in place assembles the candidate and Trame's SDLC for the machine, in that order, then the candidate is started on the next generation's shipment with the rest of the line, its launcher leading the names of the packages; its status is the command's.
 
@@ -2271,12 +2253,12 @@ Without a name, nothing is assembled; with one, the generation in place assemble
 
 <details><summary>The code it runs: 6 nodes</summary>
 
-[Seeded draws](../std/releases/0.60.0/docs/algorithms.md#SeededDraws), [Files kept in memory](../std/releases/0.60.0/docs/tooling.md#FilesInMemory), [Programs run in memory](../std/releases/0.60.0/docs/tooling.md#ProgramRunsInMemory), [Node paths](platform.md#NodePaths), [Example process](platform.md#ExampleProcess), [Advance](#AdvanceAGeneration)
+[Seeded draws](../std/releases/0.61.0/docs/algorithms.md#SeededDraws), [Files kept in memory](../std/releases/0.61.0/docs/tooling.md#FilesInMemory), [Programs run in memory](../std/releases/0.61.0/docs/tooling.md#ProgramRunsInMemory), [Node paths](platform.md#NodePaths), [Example process](platform.md#ExampleProcess), [Advance](#AdvanceAGeneration)
 
 </details>
 
 - Owner: trame
-- Parameters: `advance` ← [Advance](#AdvanceAGeneration) · `runs` ← [The programs a scenario keeps: the file it says a program writes is written when that program runs.](../std/releases/0.60.0/docs/tooling.md#ProgramRunsKept) · `processLog` ← [Process log](architecture.md#ProcessLog) · `line` ← [Trame's commands](conventions.md#TrameCommands) · `advancing` ← [How a generation advances](#HowAGenerationAdvances) · `sample` ← [Who advances, and what changes](#AdvanceSample) · `names` ← [Names of a program](typescript.md#ProgramNames) · `exit` ← [Exit status](../std/releases/0.60.0/docs/system.md#ExitStatus) · `texts` ← [Texts](../std/releases/0.60.0/docs/algebra.md#Texts) · `messages` ← [Messages of the scenarios](messages.md#ScenarioMessages)
+- Parameters: `advance` ← [Advance](#AdvanceAGeneration) · `runs` ← [The programs a scenario keeps: the file it says a program writes is written when that program runs.](../std/releases/0.61.0/docs/tooling.md#ProgramRunsKept) · `processLog` ← [Process log](architecture.md#ProcessLog) · `line` ← [Trame's commands](conventions.md#TrameCommands) · `advancing` ← [How a generation advances](#HowAGenerationAdvances) · `sample` ← [Who advances, and what changes](#AdvanceSample) · `names` ← [Names of a program](typescript.md#ProgramNames) · `exit` ← [Exit status](../std/releases/0.61.0/docs/system.md#ExitStatus) · `texts` ← [Texts](../std/releases/0.61.0/docs/algebra.md#Texts) · `messages` ← [Messages of the scenarios](messages.md#ScenarioMessages)
 - Body: inline, in the declaration
 - Effects: asynchronous, process, read, terminal, write
 - Verifies: [Advance](#AdvanceAGeneration)
@@ -2301,12 +2283,12 @@ In memory, the repository its owner left alone is read: a maintainer holds no ro
 
 <details><summary>The code it runs: 5 nodes</summary>
 
-[Members kept in memory](../std/releases/0.60.0/docs/repository.md#MembersInMemory), [The roles, as the graph gives them on GitHub](#PeopleDecided), [Members compared with what the roles give](../std/releases/0.60.0/docs/repository.md#MembersCompared), [Read who holds which role](#ReadThePeople), [Give the roles the graph gives](#GiveThePeople)
+[Members kept in memory](../std/releases/0.61.0/docs/repository.md#MembersInMemory), [The roles, as the graph gives them on GitHub](#PeopleDecided), [Members compared with what the roles give](../std/releases/0.61.0/docs/repository.md#MembersCompared), [Read who holds which role](#ReadThePeople), [Give the roles the graph gives](#GiveThePeople)
 
 </details>
 
 - Owner: trame
-- Parameters: `read` ← [Read who holds which role](#ReadThePeople) · `give` ← [Give the roles the graph gives](#GiveThePeople) · `kept` ← [The members a scenario keeps](../std/releases/0.60.0/docs/repository.md#MembersKept) · `decided` ← [The roles, as the graph gives them on GitHub](#PeopleDecided) · `name` ← [Trame's repository](#TheRepository) · `data` ← [The people left by hand, in the scenario](#PeopleScenarioData) · `say` ← [What the programs of Trame's SDLC say](#SdlcWords) · `exit` ← [Exit status](../std/releases/0.60.0/docs/system.md#ExitStatus) · `detailed` ← [Exit statuses that say a change waits](../std/releases/0.60.0/docs/system.md#DetailedExitCodes) · `line` ← [Trame's commands](conventions.md#TrameCommands) · `counts` ← [Counts](../std/releases/0.60.0/docs/algebra.md#Counts) · `messages` ← [Messages of the scenarios](messages.md#ScenarioMessages)
+- Parameters: `read` ← [Read who holds which role](#ReadThePeople) · `give` ← [Give the roles the graph gives](#GiveThePeople) · `kept` ← [The members a scenario keeps](../std/releases/0.61.0/docs/repository.md#MembersKept) · `decided` ← [The roles, as the graph gives them on GitHub](#PeopleDecided) · `name` ← [Trame's repository](#TheRepository) · `data` ← [The people left by hand, in the scenario](#PeopleScenarioData) · `say` ← [What the programs of Trame's SDLC say](#SdlcWords) · `exit` ← [Exit status](../std/releases/0.61.0/docs/system.md#ExitStatus) · `detailed` ← [Exit statuses that say a change waits](../std/releases/0.61.0/docs/system.md#DetailedExitCodes) · `line` ← [Trame's commands](conventions.md#TrameCommands) · `counts` ← [Counts](../std/releases/0.61.0/docs/algebra.md#Counts) · `messages` ← [Messages of the scenarios](messages.md#ScenarioMessages)
 - Body: inline, in the declaration
 - Effects: asynchronous, network, process
 - Verifies: [Read who holds which role](#ReadThePeople), [Give the roles the graph gives](#GiveThePeople), [The roles, as the graph gives them on GitHub](#PeopleDecided)
@@ -2330,22 +2312,22 @@ In memory, the browser shows a page with its documents, a document, its nodes an
 
 <details><summary>The code it runs: 3 nodes</summary>
 
-[A browser kept in memory](../std/releases/0.60.0/docs/tooling.md#BrowserInMemory), [What the graph page is asked](#GraphPageSelectors), [Open the graph page](#OpenTheGraphPage)
+[A browser kept in memory](../std/releases/0.61.0/docs/tooling.md#BrowserInMemory), [What the graph page is asked](#GraphPageSelectors), [Open the graph page](#OpenTheGraphPage)
 
 </details>
 
 - Owner: trame
-- Parameters: `open` ← [Open the graph page](#OpenTheGraphPage) · `script` ← [Browser script](../std/releases/0.60.0/docs/tooling.md#BrowserScripted) · `page` ← [The graph page](#GraphPage) · `selectors` ← [What the graph page is asked](#GraphPageSelectors) · `exit` ← [Exit status](../std/releases/0.60.0/docs/system.md#ExitStatus) · `say` ← [What the programs of Trame's SDLC say](#SdlcWords) · `data` ← [What the scenario of the graph page shows](#GraphPageScenarioData) · `counts` ← [Counts](../std/releases/0.60.0/docs/algebra.md#Counts) · `messages` ← [Messages of the scenarios](messages.md#ScenarioMessages)
+- Parameters: `open` ← [Open the graph page](#OpenTheGraphPage) · `script` ← [Browser script](../std/releases/0.61.0/docs/tooling.md#BrowserScripted) · `page` ← [The graph page](#GraphPage) · `selectors` ← [What the graph page is asked](#GraphPageSelectors) · `exit` ← [Exit status](../std/releases/0.61.0/docs/system.md#ExitStatus) · `say` ← [What the programs of Trame's SDLC say](#SdlcWords) · `data` ← [What the scenario of the graph page shows](#GraphPageScenarioData) · `counts` ← [Counts](../std/releases/0.61.0/docs/algebra.md#Counts) · `messages` ← [Messages of the scenarios](messages.md#ScenarioMessages)
 - Body: inline, in the declaration
 - Effects: asynchronous, display, network, process, time
-- Verifies: [Open the graph page](#OpenTheGraphPage), [What the graph page is asked](#GraphPageSelectors), [A browser kept in memory](../std/releases/0.60.0/docs/tooling.md#BrowserInMemory)
+- Verifies: [Open the graph page](#OpenTheGraphPage), [What the graph page is asked](#GraphPageSelectors), [A browser kept in memory](../std/releases/0.61.0/docs/tooling.md#BrowserInMemory)
 - In: [Test](architecture.md#Test)
 
 <a id="OurCommandsSettled"></a>
 
 ### Trame's settings, as std's commands read them
 
-`OurCommandsSettled` · `src/sdlc.ts:1533` · status: **held**
+`OurCommandsSettled` · `src/sdlc.ts:1536` · status: **held**
 
 A pull request goes into main, merged as the repository merges, by GitHub once it holds unless it changes a lock of one of the repository's projects; a version is carried by trame.sh with Trame's words, across each project, the example at the day of the scenarios and it alone; the site is made in its directory from the graph of each project GitHub's runners build, Trame's alone at its root, and from each app as its project gives it.
 
@@ -2364,7 +2346,7 @@ A pull request goes into main, merged as the repository merges, by GitHub once i
 </details>
 
 - Owner: trame
-- Parameters: `pulls` ← [How pull requests are opened](../std/releases/0.60.0/docs/commands.md#PullRequestSettings) · `carried` ← [How a version is carried](../std/releases/0.60.0/docs/commands.md#PropagationSettings) · `site` ← [How a site is made](../std/releases/0.60.0/docs/commands.md#SiteSettings) · `files` ← [The repository's site](#SiteFiles) · `parts` ← [What Trame's site holds](#TrameSiteParts) · `repository` ← [Trame's repository](#TheRepository) · `main` ← [How the repository merges into main](#MainBranch) · `projects` ← [The repository's projects](#RepositoryProjects) · `layout` ← [Project layout](conventions.md#Layout) · `line` ← [Trame's commands](conventions.md#TrameCommands) · `day` ← [Day of the scenarios](platform.md#TestDay) · `texts` ← [Texts](../std/releases/0.60.0/docs/algebra.md#Texts) · `messages` ← [Messages of the scenarios](messages.md#ScenarioMessages)
+- Parameters: `pulls` ← [How pull requests are opened](../std/releases/0.61.0/docs/commands.md#PullRequestSettings) · `carried` ← [How a version is carried](../std/releases/0.61.0/docs/commands.md#PropagationSettings) · `site` ← [How a site is made](../std/releases/0.61.0/docs/commands.md#SiteSettings) · `files` ← [The repository's site](#SiteFiles) · `parts` ← [What Trame's site holds](#TrameSiteParts) · `repository` ← [Trame's repository](#TheRepository) · `main` ← [How the repository merges into main](#MainBranch) · `projects` ← [The repository's projects](#RepositoryProjects) · `layout` ← [Project layout](conventions.md#Layout) · `line` ← [Trame's commands](conventions.md#TrameCommands) · `day` ← [Day of the scenarios](platform.md#TestDay) · `texts` ← [Texts](../std/releases/0.61.0/docs/algebra.md#Texts) · `messages` ← [Messages of the scenarios](messages.md#ScenarioMessages)
 - Body: inline, in the declaration
 - Verifies: [How Trame's pull requests are opened](#OurPullRequests), [How a version is carried across Trame's repository](#OurPropagation), [How Trame's site is made](#OurSite)
 - In: [Test](architecture.md#Test)
@@ -2373,7 +2355,7 @@ A pull request goes into main, merged as the repository merges, by GitHub once i
 
 ### Trame's history is read on GitHub
 
-`OurHistoryLinked` · `src/sdlc.ts:1514` · status: **held**
+`OurHistoryLinked` · `src/sdlc.ts:1517` · status: **held**
 
 Trame's page links to one place: the commits of its repository's main branch that changed its documents.
 
@@ -2385,14 +2367,14 @@ Trame's page links to one place: the commits of its repository's main branch tha
 
 <details><summary>The code it runs: 2 nodes</summary>
 
-[Where Trame is on GitHub](#OurPlaceOnGitHub), [A project's history on GitHub](../std/releases/0.60.0/docs/repository.md#HistoryOnGitHub)
+[Where Trame is on GitHub](#OurPlaceOnGitHub), [A project's history on GitHub](../std/releases/0.61.0/docs/repository.md#HistoryOnGitHub)
 
 </details>
 
 - Owner: trame
-- Parameters: `earlier` ← [Where the earlier versions are read](../std/releases/0.60.0/docs/tooling.md#EarlierVersions) · `repository` ← [Trame's repository](#TheRepository) · `main` ← [How the repository merges into main](#MainBranch) · `layout` ← [Project layout](conventions.md#Layout) · `posix` ← [POSIX signals and errors](../std/releases/0.60.0/docs/system.md#Posix) · `messages` ← [Messages of the scenarios](messages.md#ScenarioMessages)
+- Parameters: `earlier` ← [Where the earlier versions are read](../std/releases/0.61.0/docs/tooling.md#EarlierVersions) · `repository` ← [Trame's repository](#TheRepository) · `main` ← [How the repository merges into main](#MainBranch) · `layout` ← [Project layout](conventions.md#Layout) · `posix` ← [POSIX signals and errors](../std/releases/0.61.0/docs/system.md#Posix) · `messages` ← [Messages of the scenarios](messages.md#ScenarioMessages)
 - Body: inline, in the declaration
-- Verifies: [Where Trame is on GitHub](#OurPlaceOnGitHub), [A project's history on GitHub](../std/releases/0.60.0/docs/repository.md#HistoryOnGitHub)
+- Verifies: [Where Trame is on GitHub](#OurPlaceOnGitHub), [A project's history on GitHub](../std/releases/0.61.0/docs/repository.md#HistoryOnGitHub)
 - In: [Test](architecture.md#Test)
 
 <a id="SettingTheRepository"></a>
@@ -2414,12 +2396,12 @@ In memory, a repository left by hand is read: it does not hold the settings, and
 
 <details><summary>The code it runs: 4 nodes</summary>
 
-[A repository kept in memory](../std/releases/0.60.0/docs/repository.md#RepositoryInMemory), [A repository compared with its settings](../std/releases/0.60.0/docs/repository.md#RepositoryCompared), [Read the repository's settings](#ReadTheRepositorySettings), [Set the repository's settings](#ApplyTheRepositorySettings)
+[A repository kept in memory](../std/releases/0.61.0/docs/repository.md#RepositoryInMemory), [A repository compared with its settings](../std/releases/0.61.0/docs/repository.md#RepositoryCompared), [Read the repository's settings](#ReadTheRepositorySettings), [Set the repository's settings](#ApplyTheRepositorySettings)
 
 </details>
 
 - Owner: trame
-- Parameters: `read` ← [Read the repository's settings](#ReadTheRepositorySettings) · `apply` ← [Set the repository's settings](#ApplyTheRepositorySettings) · `kept` ← [The repositories a scenario keeps](../std/releases/0.60.0/docs/repository.md#RepositoryKept) · `name` ← [Trame's repository](#TheRepository) · `settings` ← [How the repository merges into main](#MainBranch) · `data` ← [The repository left by hand, in the scenario](#RepositoryScenarioData) · `say` ← [What the programs of Trame's SDLC say](#SdlcWords) · `exit` ← [Exit status](../std/releases/0.60.0/docs/system.md#ExitStatus) · `detailed` ← [Exit statuses that say a change waits](../std/releases/0.60.0/docs/system.md#DetailedExitCodes) · `line` ← [Trame's commands](conventions.md#TrameCommands) · `counts` ← [Counts](../std/releases/0.60.0/docs/algebra.md#Counts) · `messages` ← [Messages of the scenarios](messages.md#ScenarioMessages)
+- Parameters: `read` ← [Read the repository's settings](#ReadTheRepositorySettings) · `apply` ← [Set the repository's settings](#ApplyTheRepositorySettings) · `kept` ← [The repositories a scenario keeps](../std/releases/0.61.0/docs/repository.md#RepositoryKept) · `name` ← [Trame's repository](#TheRepository) · `settings` ← [How the repository merges into main](#MainBranch) · `data` ← [The repository left by hand, in the scenario](#RepositoryScenarioData) · `say` ← [What the programs of Trame's SDLC say](#SdlcWords) · `exit` ← [Exit status](../std/releases/0.61.0/docs/system.md#ExitStatus) · `detailed` ← [Exit statuses that say a change waits](../std/releases/0.61.0/docs/system.md#DetailedExitCodes) · `line` ← [Trame's commands](conventions.md#TrameCommands) · `counts` ← [Counts](../std/releases/0.61.0/docs/algebra.md#Counts) · `messages` ← [Messages of the scenarios](messages.md#ScenarioMessages)
 - Body: inline, in the declaration
 - Effects: asynchronous, network, process, time
 - Verifies: [Read the repository's settings](#ReadTheRepositorySettings), [Set the repository's settings](#ApplyTheRepositorySettings)
@@ -2429,7 +2411,7 @@ In memory, a repository left by hand is read: it does not hold the settings, and
 
 ### Trame's onboarding, as its line says it
 
-`TrameOnboarding` · `src/sdlc.ts:1365` · status: **held**
+`TrameOnboarding` · `src/sdlc.ts:1366` · status: **held**
 
 The machine asked by the engine's command doctor, and a dry run by the option Trame's line takes.
 
@@ -2437,7 +2419,7 @@ The machine asked by the engine's command doctor, and a dry run by the option Tr
 
 | Criterion | Result |
 |---|---|
-| Trame's onboarding asks the machine by the engine's command doctor, and has a shipment say what it would change by the option of Trame's dry run | passed |
+| Trame's onboarding asks the machine by the engine's command doctor, has a shipment say what it would change by the option of Trame's dry run, and gives an owner's acts by the verdicts trame evidence takes | passed |
 
 <details><summary>The code it runs: 1 node</summary>
 
@@ -2446,7 +2428,7 @@ The machine asked by the engine's command doctor, and a dry run by the option Tr
 </details>
 
 - Owner: trame
-- Parameters: `onboarding` ← [How a project onboards](../std/releases/0.60.0/docs/commands.md#OnboardingSettings) · `line` ← [Trame's commands](conventions.md#TrameCommands) · `messages` ← [Messages of the scenarios](messages.md#ScenarioMessages)
+- Parameters: `onboarding` ← [How a project onboards](../std/releases/0.61.0/docs/commands.md#OnboardingSettings) · `line` ← [Trame's commands](conventions.md#TrameCommands) · `acts` ← [The owners' acts on the command line](conventions.md#OwnersActs) · `messages` ← [Messages of the scenarios](messages.md#ScenarioMessages)
 - Body: inline, in the declaration
 - Verifies: [Trame's onboarding](#OurOnboarding)
 - In: [Test](architecture.md#Test)
@@ -2497,7 +2479,7 @@ The program of Trame's command line, assembled from the graph for a machine: wha
 
 - Path: `out/local/trame-cli.ts`
 
-Built 27 December 2026 by claude, fingerprint `ebdb31d5098d6e2adf97d5b56ae77f692f06f96c27ceb9c0ba18ca88c5e7cc94`.
+Built 27 December 2026 by claude, fingerprint `2a19f5af71c0a8bb7a95133ed23102a41d128cd4c478cd06b95151c1de7bfb60`.
 
 Shipped by [The next generation](#NextGeneration) 8 November 2026, fingerprint `7b37d575242fcf8f0998170f818ac1b266c2f3408a5dc31f62eedaf3cbf0f2f4`.
 
@@ -2663,6 +2645,8 @@ Shipped by [The next generation](#NextGeneration) 26 December 2026, fingerprint 
 
 Shipped by [The next generation](#NextGeneration) 27 December 2026, fingerprint `ebdb31d5098d6e2adf97d5b56ae77f692f06f96c27ceb9c0ba18ca88c5e7cc94`.
 
+Shipped by [The next generation](#NextGeneration) 27 December 2026, fingerprint `2a19f5af71c0a8bb7a95133ed23102a41d128cd4c478cd06b95151c1de7bfb60`.
+
 - Owner: trame
 - Produced by: [Trame on the command line](architecture.md#TrameCli)
 - Used by: [Advance](#AdvanceAGeneration)
@@ -2673,14 +2657,14 @@ Shipped by [The next generation](#NextGeneration) 27 December 2026, fingerprint 
 
 ### The graph page
 
-`GraphPage` · `src/sdlc.ts:307` · status: **held**
+`GraphPage` · `src/sdlc.ts:307` · status: **unknown**
 
 The page trame export writes of Trame's graph, which a browser opens as it is: it carries the program of the page, assembled for the browser. A generation ships it with its engine.
 
 - Path: `trame-page.html`
 - Media type: `text/html; charset=utf-8`
 
-Built 27 December 2026 by claude, fingerprint `4d2dcd3e20cef250715301b6f7f0cdd7c70b00919c35d2660fbbec6d8348f9cb`.
+Built 27 December 2026 by claude, fingerprint `003fe01da1668629a6c9ee902da0a2ee981ba51fb2a42415242f75bee841c028`.
 
 Shipped by [The next generation](#NextGeneration) 8 November 2026, fingerprint `99d138159c0e7fce465ffd74ec828b3cfa1bb501acf7d08ed97f495b21eca67a`.
 
@@ -2902,6 +2886,8 @@ Shipped by [The next generation](#NextGeneration) 26 December 2026, fingerprint 
 
 Shipped by [The next generation](#NextGeneration) 27 December 2026, fingerprint `4d2dcd3e20cef250715301b6f7f0cdd7c70b00919c35d2660fbbec6d8348f9cb`.
 
+Shipped by [The next generation](#NextGeneration) 27 December 2026, fingerprint `003fe01da1668629a6c9ee902da0a2ee981ba51fb2a42415242f75bee841c028`.
+
 - Owner: trame
 - Produced by: [Export](../libs/commands/releases/0.10.0/docs/commands.md#Export)
 - Carries: [The page in a browser](../libs/documents/releases/0.9.1/docs/browser.md#PageApp)
@@ -2920,7 +2906,7 @@ The workflow that publishes the newest generation on npm, written from the pipel
 - Path: `.github/workflows/trame-npm.yml`
 - Media type: `application/yaml`
 
-Built 26 December 2026 by claude, fingerprint `949f0ec5e485ae134e328875c92f0f150b02bc9c1897ecf6a785ca9be29b8c45`.
+Built 27 December 2026 by claude, fingerprint `949f0ec5e485ae134e328875c92f0f150b02bc9c1897ecf6a785ca9be29b8c45`.
 
 Shipped by [The files that run it elsewhere](#RunnersWritten) 16 December 2026, fingerprint `1d854f75c756f4247c469d70903b95e54fd886df23b3c5e7e9422a0c25c9ecae`.
 
@@ -2940,6 +2926,8 @@ Shipped by [The files that run it elsewhere](#RunnersWritten) 25 December 2026, 
 
 Shipped by [The files that run it elsewhere](#RunnersWritten) 26 December 2026, fingerprint `949f0ec5e485ae134e328875c92f0f150b02bc9c1897ecf6a785ca9be29b8c45`.
 
+Shipped by [The files that run it elsewhere](#RunnersWritten) 27 December 2026, fingerprint `949f0ec5e485ae134e328875c92f0f150b02bc9c1897ecf6a785ca9be29b8c45`.
+
 - Owner: trame
 - Produced by: [A workflow of GitHub Actions](../ci/releases/0.16.0/docs/github.md#GitHubWorkflow)
 - Runs elsewhere: [On npm](#OnNpm)
@@ -2957,7 +2945,7 @@ The workflow that checks a pull request on GitHub, written from the pipeline of 
 - Path: `.github/workflows/trame-pull-request.yml`
 - Media type: `application/yaml`
 
-Built 26 December 2026 by claude, fingerprint `ed1720c122ddafc2a87f89db710246320eae14da69503e416e31c2777a651756`.
+Built 27 December 2026 by claude, fingerprint `ed1720c122ddafc2a87f89db710246320eae14da69503e416e31c2777a651756`.
 
 Shipped by [The files that run it elsewhere](#RunnersWritten) 19 November 2026, fingerprint `e6e30c9f9b9d3a2ecd0c2d6520dad0607ee54b255baf830b53781f6d74fb8ac6`.
 
@@ -3011,6 +2999,8 @@ Shipped by [The files that run it elsewhere](#RunnersWritten) 25 December 2026, 
 
 Shipped by [The files that run it elsewhere](#RunnersWritten) 26 December 2026, fingerprint `ed1720c122ddafc2a87f89db710246320eae14da69503e416e31c2777a651756`.
 
+Shipped by [The files that run it elsewhere](#RunnersWritten) 27 December 2026, fingerprint `ed1720c122ddafc2a87f89db710246320eae14da69503e416e31c2777a651756`.
+
 - Owner: trame
 - Produced by: [A workflow of GitHub Actions](../ci/releases/0.16.0/docs/github.md#GitHubWorkflow)
 - Runs elsewhere: [Into the main branch](#IntoMain)
@@ -3028,7 +3018,7 @@ The directory std's make-site makes the site in, from the repository's root: wha
 - Path: `site`
 
 - Owner: trame
-- Produced by: [Make the repository's site](../std/releases/0.60.0/docs/commands.md#MakeSite)
+- Produced by: [Make the repository's site](../std/releases/0.61.0/docs/commands.md#MakeSite)
 - Used by: [Trame's settings, as std's commands read them](#OurCommandsSettled), [How Trame's site is made](#OurSite)
 - Shipped by: [The site on GitHub Pages](#SiteOnPages)
 - Made available by: [The site's workflow](#SiteWorkflow)
@@ -3044,7 +3034,7 @@ The workflow that makes the site on GitHub and publishes it on Pages, written fr
 - Path: `.github/workflows/trame-site.yml`
 - Media type: `application/yaml`
 
-Built 26 December 2026 by claude, fingerprint `c9c17bedfeccd9aa9a43fb72d7691de0b6e50ea85f885c87c610a09782008dcc`.
+Built 27 December 2026 by claude, fingerprint `c9c17bedfeccd9aa9a43fb72d7691de0b6e50ea85f885c87c610a09782008dcc`.
 
 Shipped by [The files that run it elsewhere](#RunnersWritten) 5 December 2026, fingerprint `805f72f7531e8ff9a92833d4e7f22ecc55f5cfacb4ba41779b35560a1b3d3ce8`.
 
@@ -3079,6 +3069,8 @@ Shipped by [The files that run it elsewhere](#RunnersWritten) 24 December 2026, 
 Shipped by [The files that run it elsewhere](#RunnersWritten) 25 December 2026, fingerprint `c9c17bedfeccd9aa9a43fb72d7691de0b6e50ea85f885c87c610a09782008dcc`.
 
 Shipped by [The files that run it elsewhere](#RunnersWritten) 26 December 2026, fingerprint `c9c17bedfeccd9aa9a43fb72d7691de0b6e50ea85f885c87c610a09782008dcc`.
+
+Shipped by [The files that run it elsewhere](#RunnersWritten) 27 December 2026, fingerprint `c9c17bedfeccd9aa9a43fb72d7691de0b6e50ea85f885c87c610a09782008dcc`.
 
 - Owner: trame
 - Produced by: [A workflow of GitHub Actions](../ci/releases/0.16.0/docs/github.md#GitHubWorkflow)
@@ -3138,13 +3130,13 @@ Passed 27 December 2026 by claude.
 - Checks: [The candidate engine](#EngineCandidate)
 - Run by: [Ask the machine](commands.md#Doctor)
 - Signed by: [Trame's maintainers](#Maintainers)
-- Verifies: [System files, for reading](platform.md#DiskReading), [System files, for writing](platform.md#DiskWriting), [Trees on disk](platform.md#DiskTrees), [Node process](platform.md#NodeProcess), [Node programs](platform.md#NodePrograms), [Node terminal](platform.md#NodeTerminal), [System clock](platform.md#SystemClock), [npm's reports](platform.md#NpmReports), [npm installs](platform.md#NpmInstall), [A server of Node.js](../std/releases/0.60.0/docs/running.md#NodeHttpServing), [Runs kept on disk](platform.md#RunsOnDisk)
+- Verifies: [System files, for reading](platform.md#DiskReading), [System files, for writing](platform.md#DiskWriting), [Trees on disk](platform.md#DiskTrees), [Node process](platform.md#NodeProcess), [Node programs](platform.md#NodePrograms), [Node terminal](platform.md#NodeTerminal), [System clock](platform.md#SystemClock), [npm's reports](platform.md#NpmReports), [npm installs](platform.md#NpmInstall), [A server of Node.js](../std/releases/0.61.0/docs/running.md#NodeHttpServing), [Runs kept on disk](platform.md#RunsOnDisk)
 
 <a id="CoverageMeasured"></a>
 
 ### What the scenarios run is measured
 
-`CoverageMeasured` · `src/sdlc.ts:285` · status: **held**
+`CoverageMeasured` · `src/sdlc.ts:285` · status: **unknown**
 
 The library's coverage, run by the engine that ships, on the project it prepared: the engine measures Trame in a process of its own and records what the scenarios ran as evidence (since g158). A generation ships with a measure that speaks of its code: its branches the scenarios run one way only are said, and none awaits a measure.
 
@@ -3160,7 +3152,7 @@ Passed 27 December 2026 by claude.
 
 ### The graph page opens
 
-`GraphPageOpens` · `src/sdlc.ts:400` · status: **held**
+`GraphPageOpens` · `src/sdlc.ts:400` · status: **unknown**
 
 The graph page exported, opened in a browser without a screen by a program of the SDLC: the program of the page runs there, with what realizes it in a browser.
 
@@ -3170,7 +3162,7 @@ Passed 27 December 2026 by claude.
 - Checks: [The graph page](#GraphPage)
 - Run by: [Open the graph page](#OpenTheGraphPage)
 - Signed by: [Trame's maintainers](#Maintainers)
-- Verifies: [Show the graph](../libs/documents/releases/0.9.1/docs/browser.md#ShowGraph), [Explorer of a graph](../libs/documents/releases/0.9.1/docs/browser.md#ExplorerFigures), [The browser loads the page](../std/releases/0.60.0/docs/platform.md#BrowserLoading), [The browser's window](../libs/documents/releases/0.9.1/docs/browser.md#BrowserWindow), [Local storage](../libs/documents/releases/0.9.1/docs/browser.md#BrowserMemory), [The globals of the page, and trame dev](../libs/documents/releases/0.9.1/docs/browser.md#BrowserFeed), [Amendments sent to trame dev](../libs/documents/releases/0.9.1/docs/browser.md#BrowserAmendments), [Evidence sent to trame dev](../libs/documents/releases/0.9.1/docs/browser.md#BrowserEvidence), [The browser's gzip](../libs/documents/releases/0.9.1/docs/browser.md#BrowserDecompression), [Commands run in the engine](../std/releases/0.60.0/docs/tooling.md#CommandsInTheEngine), [Chromium, driven by Playwright](../std/releases/0.60.0/docs/tooling.md#PlaywrightBrowser)
+- Verifies: [Show the graph](../libs/documents/releases/0.9.1/docs/browser.md#ShowGraph), [Explorer of a graph](../libs/documents/releases/0.9.1/docs/browser.md#ExplorerFigures), [The browser loads the page](../std/releases/0.61.0/docs/platform.md#BrowserLoading), [The browser's window](../libs/documents/releases/0.9.1/docs/browser.md#BrowserWindow), [Local storage](../libs/documents/releases/0.9.1/docs/browser.md#BrowserMemory), [The globals of the page, and trame dev](../libs/documents/releases/0.9.1/docs/browser.md#BrowserFeed), [Amendments sent to trame dev](../libs/documents/releases/0.9.1/docs/browser.md#BrowserAmendments), [Evidence sent to trame dev](../libs/documents/releases/0.9.1/docs/browser.md#BrowserEvidence), [The browser's gzip](../libs/documents/releases/0.9.1/docs/browser.md#BrowserDecompression), [Commands run in the engine](../std/releases/0.61.0/docs/tooling.md#CommandsInTheEngine), [Chromium, driven by Playwright](../std/releases/0.61.0/docs/tooling.md#PlaywrightBrowser)
 
 <a id="KeysAsPublished"></a>
 
@@ -3201,7 +3193,7 @@ Passed 10 December 2026 by claude.
 - Owner: trame
 - Run by the engine's command: doctor
 - Signed by: [Trame's maintainers](#Maintainers)
-- Verifies: [Playwright's browser, installed](../std/releases/0.60.0/docs/tooling.md#PlaywrightBrowserInstalled), [The system, one the project runs on](../libs/machine/releases/0.2.0/docs/machine.md#SystemSupported), [Node, recent enough](../libs/machine/releases/0.2.0/docs/machine.md#NodeRecentEnough), [Git, installed](../libs/machine/releases/0.2.0/docs/machine.md#GitInstalled), [What the machine runs, for Trame](#OurMachineSettings)
+- Verifies: [Playwright's browser, installed](../std/releases/0.61.0/docs/tooling.md#PlaywrightBrowserInstalled), [The system, one the project runs on](../libs/machine/releases/0.2.0/docs/machine.md#SystemSupported), [Node, recent enough](../libs/machine/releases/0.2.0/docs/machine.md#NodeRecentEnough), [Git, installed](../libs/machine/releases/0.2.0/docs/machine.md#GitInstalled), [What the machine runs, for Trame](#OurMachineSettings)
 - Required by: [Into the main branch](#IntoMain)
 
 <a id="PeopleRead"></a>
@@ -3233,7 +3225,7 @@ Passed 10 December 2026 by claude.
 - Owner: trame
 - Run by: [Plan](../libs/commands/releases/0.10.0/docs/commands.md#Plan)
 - Signed by: [Trame's maintainers](#Maintainers)
-- Verifies: [The project the engine prepared](../std/releases/0.60.0/docs/engine.md#ProjectInTheEngine)
+- Verifies: [The project the engine prepared](../std/releases/0.61.0/docs/engine.md#ProjectInTheEngine)
 - Required by: [Into the main branch](#IntoMain)
 
 <a id="RepositoryRead"></a>
@@ -3244,12 +3236,12 @@ Passed 10 December 2026 by claude.
 
 A program of the SDLC reads Trame's repository through GitHub's command line, with the token of whoever ships: what its run proves is the realization of the machine, which no scenario in memory runs. It passes whether or not the repository holds the settings, which it says.
 
-Passed 19 December 2026 by claude.
+Passed 27 December 2026 by claude.
 
 - Owner: trame
 - Run by: [Read the repository's settings](#ReadTheRepositorySettings)
 - Signed by: [Trame's maintainers](#Maintainers)
-- Verifies: [GitHub's command line](../std/releases/0.60.0/docs/repository.md#GitHubCliRepository)
+- Verifies: [GitHub's command line](../std/releases/0.61.0/docs/repository.md#GitHubCliRepository)
 - Required by: [The repository as decided](#RepositorySet)
 
 ## Shipments
@@ -3288,6 +3280,7 @@ A pull request into main: it merges once it holds, as the repository's settings 
 | [The doctor](command-scenarios.md#DoctorAsks) | **held** | [The engine is verified](#EngineVerified), for [Ask the machine](commands.md#Doctor) |
 | [Evidence brought back](command-scenarios.md#EvidenceBroughtBack) | **held** | [The engine is verified](#EngineVerified), for [Evidence brought back](commands.md#EvidenceBringing) |
 | [An adoption recorded](command-scenarios.md#AdoptionRecorded) | **held** | [The engine is verified](#EngineVerified), for [Evidence given](commands.md#EvidenceGiving) |
+| [An approval recorded](command-scenarios.md#ApprovalRecorded) | **held** | [The engine is verified](#EngineVerified), for [Evidence given](commands.md#EvidenceGiving) |
 | [Shipments run, evidence given](command-scenarios.md#ShipmentsRun) | **held** | [The engine is verified](#EngineVerified), for [Evidence given](commands.md#EvidenceGiving) |
 | [An example's output written again](command-scenarios.md#ExampleOutputRewritten) | **held** | [The engine is verified](#EngineVerified), for [Rewriting an example](commands.md#ExampleRewriting) |
 | [The examples of a project, met](command-scenarios.md#ExamplesMet) | **held** | [The engine is verified](#EngineVerified), for [Examples](commands.md#Examples) |
@@ -3349,7 +3342,7 @@ Shipped 19 November 2026 by claude; its dossier: `evidence/shipments/IntoMain-20
 
 ### The next generation
 
-`NextGeneration` · `src/sdlc.ts:878` · status: **held**
+`NextGeneration` · `src/sdlc.ts:878` · status: **unknown**
 
 The engine as the graph describes it now, frozen into the next generation and pinned by Trame and the example, the way a generation is made: what it must prove is derived from what the candidate reaches (the laws it plays, the scenarios of its code, the requirements of the goals it serves, the rules, the packages), nothing listed by hand; and what the scenarios run, measured (since g158), and who holds which role, read from GitHub by the candidate's own programs (since g180: the SDLC it ships gives the roles there, and a check holds for the engine that ran it), which no derivation sees. The advance deploys it, and refuses a candidate the requirement "Accept a candidate" does not accept.
 
@@ -3358,8 +3351,8 @@ The engine as the graph describes it now, frozen into the next generation and pi
 | Obligation | Status | Why |
 |---|---|---|
 | [The candidate engine](#EngineCandidate) | **held** | shipped |
-| [The graph page](#GraphPage) | **held** | shipped |
-| [What the scenarios run is measured](#CoverageMeasured) | **held** | required |
+| [The graph page](#GraphPage) | **unknown** | shipped |
+| [What the scenarios run is measured](#CoverageMeasured) | **unknown** | required |
 | [Who holds which role, read from GitHub](#PeopleRead) | **held** | required |
 | [The engine: a graph like any product's](principles.md#EngineLayer) | **held** | [The decisions of the architecture hold](#ArchitectureApplied), for [Trame on the command line](architecture.md#TrameCli) |
 | [The words are in catalogs](principles.md#WordsInCatalogs) | **held** | [The decisions of the architecture hold](#ArchitectureApplied), for [Messages of the platform](messages.md#PlatformMessages) |
@@ -3403,6 +3396,7 @@ The engine as the graph describes it now, frozen into the next generation and pi
 | [What the scenarios run is measured on demand, and kept as evidence](commands.md#MeasureAsEvidence) | **held** | [The decisions of the architecture hold](#ArchitectureApplied), for [A measure in a fresh process](engine.md#FreshMeasure) |
 | [Generations: frozen engines](principles.md#GenerationLayer) | **held** | [The decisions of the architecture hold](#ArchitectureApplied), for [Accept a candidate](generations.md#AcceptCandidate) |
 | [Trame builds Trame](principles.md#TrameBuildsTrame) | **held** | [The decisions of the architecture hold](#ArchitectureApplied), for [Accept a candidate](generations.md#AcceptCandidate) |
+| [An approval is its owner's signed act](principles.md#ApprovalsSigned) | **held** | [The decisions of the architecture hold](#ArchitectureApplied), for [Evidence given](commands.md#EvidenceGiving) |
 | [A product is delivered by a node of the graph](principles.md#DeliveredByTheGraph) | **held** | [The decisions of the architecture hold](#ArchitectureApplied), for [Style of a delivered page](delivery.md#DeliveredStyle) |
 | [A project's packages installed by the engine, from the graph](commands.md#InstalledByTheEngine) | **held** | [The decisions of the architecture hold](#ArchitectureApplied), for [Where the packages a project reads lie](engine.md#PackagesWhereTheyLie) |
 | [Who may act, as the roles give it](#PeopleAsTheRolesGive) | **held** | [The decisions of the architecture hold](#ArchitectureApplied), for [The roles, as the graph gives them on GitHub](#PeopleDecided) |
@@ -3411,7 +3405,7 @@ The engine as the graph describes it now, frozen into the next generation and pi
 | [Rendering does not read the graph](architecture.md#RenderingWithoutGraph) | **held** | [The rules of the architecture hold](#ArchitectureRuled) |
 | [The candidate plays the laws](#CandidateKeepsTheLaws) | **held** | [The candidate is checked by programs](#CandidateChecked), for [The candidate engine](#EngineCandidate) |
 | [The candidate runs on the machine](#CandidateRunsOnTheMachine) | **held** | [The candidate is checked by programs](#CandidateChecked), for [The candidate engine](#EngineCandidate) |
-| [The graph page opens](#GraphPageOpens) | **held** | [The candidate is checked by programs](#CandidateChecked), for [The graph page](#GraphPage) |
+| [The graph page opens](#GraphPageOpens) | **unknown** | [The candidate is checked by programs](#CandidateChecked), for [The graph page](#GraphPage) |
 | [tsx](packages.md#TsxPackage) | **held** | [The packages are safe](#EnginePackagesSafe), for [tsx loader](platform.md#TsxLoader) |
 | [TypeScript](packages.md#TypeScriptPackage) | **held** | [The packages are safe](#EnginePackagesSafe), for [TypeScript compiler](platform.md#RealTypeScript) |
 | [Types of Node.js](packages.md#NodeTypes) | **held** | [The packages are safe](#EnginePackagesSafe), for [TypeScript compiler](platform.md#RealTypeScript) |
@@ -3468,6 +3462,7 @@ The engine as the graph describes it now, frozen into the next generation and pi
 | [Evidence brought back](command-scenarios.md#EvidenceBroughtBack) | **held** | [The engine is verified](#EngineVerified), for [Evidence of the SDLC](shipping.md#SdlcEvidence) |
 | [Evidence given for someone](command-scenarios.md#EvidenceForSomeone) | **held** | [The engine is verified](#EngineVerified), for [The actor a name speaks for](commands.md#ActorNamed) |
 | [An adoption recorded](command-scenarios.md#AdoptionRecorded) | **held** | [The engine is verified](#EngineVerified), for [Evidence given](commands.md#EvidenceGiving) |
+| [An approval recorded](command-scenarios.md#ApprovalRecorded) | **held** | [The engine is verified](#EngineVerified), for [Evidence given](commands.md#EvidenceGiving) |
 | [A project repaired](command-scenarios.md#ProjectRepaired) | **held** | [The engine is verified](#EngineVerified), for [The add-ons of a command the engine keeps](commands.md#AddOns) |
 | [An example's output written again](command-scenarios.md#ExampleOutputRewritten) | **held** | [The engine is verified](#EngineVerified), for [Rewriting an example](commands.md#ExampleRewriting) |
 | [The examples of a project, met](command-scenarios.md#ExamplesMet) | **held** | [The engine is verified](#EngineVerified), for [Examples](commands.md#Examples) |
@@ -3498,7 +3493,7 @@ The engine as the graph describes it now, frozen into the next generation and pi
 | [The resolution does not depend on the order](laws.md#OrderFree) | **held** | [The language serves what it says](#LanguageServed), for [Complete declaration](laws.md#CompleteDeclaration) |
 | [Without evidence, the status is unknown](laws.md#UnknownWithoutEvidence) | **held** | [The language serves what it says](#LanguageServed), for [Complete declaration](laws.md#CompleteDeclaration) |
 
-Shipped 27 December 2026 by claude; its dossier: `evidence/shipments/NextGeneration-2026-12-27-111ec4bf.json`.
+Shipped 27 December 2026 by claude; its dossier: `evidence/shipments/NextGeneration-2026-12-27-89b90a77.json`.
 
 - Owner: trame
 - Ships: [The candidate engine](#EngineCandidate), [The graph page](#GraphPage)
@@ -3651,7 +3646,7 @@ The workflows that check each pull request, make the site and publish the newest
 | [The pull requests' workflow](#PullRequestWorkflow) | **unknown** | shipped |
 | [The site's workflow](#SiteWorkflow) | **unknown** | shipped |
 
-Shipped 26 December 2026 by claude; its dossier: `evidence/shipments/RunnersWritten-2026-12-26-db9fa092.json`.
+Shipped 27 December 2026 by claude; its dossier: `evidence/shipments/RunnersWritten-2026-12-27-add692d7.json`.
 
 - Owner: trame
 - Ships: [The pull requests' workflow](#PullRequestWorkflow), [The site's workflow](#SiteWorkflow), [The npm workflow](#NpmWorkflow)

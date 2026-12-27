@@ -57,13 +57,13 @@ The families of obligations the project's versions are judged by, its rules and 
 The language the library is written in, at the generation the repository runs, by its path.
 
 - Name: `trame`
-- Version: `182`
+- Version: `183`
 - Installed: Not installed in the project: its lockfile lists no trame
 - Vulnerabilities: No report yet: trame audit asks the registry
 - Latest version: No report yet: trame audit asks the registry
 - What it may do: not said: an implementation that imports it cannot promise anything
 - How it joins the graph: `language`
-- Its path: `../../generations/g182`
+- Its path: `../../generations/g183`
 
 - Owner: trame
 - Serves: [GitHub, a provider](product.md#GitHubAProvider)
@@ -98,13 +98,13 @@ Who works on Trame's repository, declared once as actors (C4): every owner of th
 The library whose ports the strategies answer: its extension point PlatformMembers, and what it says of GitHub's command line and API.
 
 - Name: `std`
-- Version: `0.60.0`
+- Version: `0.61.0`
 - Installed: Not installed in the project: its lockfile lists no std
 - Vulnerabilities: No report yet: trame audit asks the registry
 - Latest version: No report yet: trame audit asks the registry
 - What it may do: not said: an implementation that imports it cannot promise anything
 - How it joins the graph: `library`
-- Its path: `../../std/releases/0.60.0`
+- Its path: `../../std/releases/0.61.0`
 
 - Owner: trame
 - Serves: [GitHub, a provider](product.md#GitHubAProvider)

@@ -7,7 +7,7 @@
 // commands: what it reaches of the engine is what the ports say. They grow as the engine's commands move out of it.
 
 import { code, refines } from "#trame/kernel"
-import type { BroughtAnswer, BroughtBack, CompiledProject, LanguageReader, ProjectLayout, TextReader } from "#trame/kernel"
+import type { BroughtAnswer, BroughtBack, CompiledProject, EvidenceAnswer, EvidenceAsked, LanguageReader, ProjectLayout, TextReader } from "#trame/kernel"
 import { port } from "#trame/kinds/port"
 import { standard } from "#trame/kinds/standard"
 import { implementation } from "#trame/kinds/implementation"
@@ -77,6 +77,7 @@ export const EngineWords = catalog({
     noEngine: () => "no engine runs this program: its commands are typed through trame, which runs them in its own process",
     nothingPrepared: () => "the engine prepared no project for this command: it runs it from a project's directory",
     noWayBack: () => "the engine that runs this command brings no evidence back: it takes a generation since g149",
+    noEvidenceGiven: () => "the engine that runs this command records no evidence a person gives: it takes a generation since g146",
   }),
 })
 
@@ -110,13 +111,19 @@ export interface EvidenceOfTheProject {
    * does not hold, sealed as they were, and the dossiers not there yet; refused whole when a seal is broken.
    */
   bringBack(brought: BroughtBack): Promise<BroughtAnswer>
+  /**
+   * What a person gives, as trame evidence records it: refused as the engine says (who may give it, on what), else
+   * recorded and sealed for them (std 0.61.0).
+   */
+  give(asked: EvidenceAsked): Promise<EvidenceAnswer>
 }
 
 /**
  * The project's evidence
- * What the engine records of the project a command runs for: so far, what a run elsewhere kept, brought back (D2).
+ * What the engine records of the project a command runs for: what a run elsewhere kept, brought back (D2); what a person
+ * gives, as trame evidence records it (std 0.61.0).
  */
-export const ProjectEvidence = port<EvidenceOfTheProject>({ owner: "trame", declaredEffects: { bringBack: ["read", "write", "asynchronous"] } })
+export const ProjectEvidence = port<EvidenceOfTheProject>({ owner: "trame", declaredEffects: { bringBack: ["read", "write", "asynchronous"], give: ["read", "write", "asynchronous"] } })
 
 /**
  * Recorded by the engine
@@ -133,6 +140,10 @@ export const EvidenceInTheEngine = implementation({
 export interface EvidenceScript {
   answer(answer: BroughtAnswer): void
   handed(): readonly BroughtBack[]
+  /** What a person gave, in its order (std 0.61.0). */
+  given(): readonly EvidenceAsked[]
+  /** What is given on this node is refused so from now on (std 0.61.0). */
+  refuse(node: string, why: string): void
 }
 
 /**
@@ -152,10 +163,20 @@ export const EvidenceInMemory = fn({
   body: ({ counts }) => {
     const handed: BroughtBack[] = []
     const answers: BroughtAnswer[] = []
+    const given: EvidenceAsked[] = []
+    const refusals = new Map<string, string>()
     return {
       bringBack: async (brought: BroughtBack) => (handed.push(brought), answers.shift() ?? { records: counts.zero, dossiers: counts.zero }),
       answer: (answer: BroughtAnswer) => void answers.push(answer),
       handed: () => [...handed],
+      give: async (asked: EvidenceAsked) => {
+        const refused = refusals.get(asked.node)
+        if (refused !== undefined) return { refused }
+        given.push(asked)
+        return { recorded: counts.one }
+      },
+      given: () => [...given],
+      refuse: (node: string, why: string) => void refusals.set(node, why),
     }
   },
 })

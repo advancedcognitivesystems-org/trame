@@ -1,9 +1,9 @@
 import {
-  defineKind, field, optional, edge, optionalEdge, hole, doc, patchLeaves, keysOf, edgesOf, addDays, daysBetween, isHole, DateRole, RuleState,
-  Validity, KindName, ResolutionKind, ChangeWay, type AnyNode, type Graph, type HoleSpec, type Lib, type Node, type PatchOf, type View,
+  defineKind, field, optional, edge, optionalEdge, hole, doc, patchLeaves, keysOf, addDays, daysBetween, isHole, DateRole, RuleState,
+  Validity, KindName, ClaimEdge, ResolutionKind, ChangeWay, type AnyNode, type Graph, type HoleSpec, type Lib, type Node, type PatchOf, type View,
   type Resolution, HoleCode,
 } from "../trame/kernel"
-import { approval } from "./approval"
+import { approvedBy } from "./approval"
 import { sourceFields } from "./standard"
 import words from "./words"
 
@@ -19,7 +19,7 @@ const fields = {
 const F = keysOf(fields)
 
 const edges = {
-  amends: edge.amends({ label: say.amendmentAmends(), inverse: say.amendmentAmendedBy() }),
+  [ClaimEdge.amends]: edge.amends({ label: say.amendmentAmends(), inverse: say.amendmentAmendedBy() }),
   replaces: optionalEdge(edge.many([KindName.amendment], { label: say.amendmentReplaces(), inverse: say.amendmentReplacedBy(), acyclic: true })),
 }
 const E = keysOf(edges)
@@ -79,7 +79,7 @@ const kind = defineKind({
     }
 
     const arbiter = target.owner
-    const approved = remaining.filter((a) => g.from(a).in(edgesOf(approval).approves).where((v) => !!arbiter && v.owner === arbiter).exists())
+    const approved = remaining.filter((a) => approvedBy(a, arbiter, g))
     if (counts.single(approved)) {
       return { kind: ResolutionKind.apply, order: approved, reason: why(say.amendmentApprovedByOwnerOf(arbiter, target.title)), replaced }
     }
@@ -104,7 +104,7 @@ const kind = defineKind({
     const cited = [...new Set(fields.filter((f) => target.fieldInfo(f)?.changes === ChangeWay.cited))]
     // Who answers for what it amends approves it, unless they wrote it.
     const owner = target.owner
-    const approved = owner === undefined || owner === self.owner || g.from(self).in(edgesOf(approval).approves).nodes().some((a) => a.owner === owner)
+    const approved = owner === undefined || owner === self.owner || approvedBy(self, owner, g)
     return [
       ...leaves
         .filter(([p, v]) => !g.lib.values.isFunction(v) && JSON.stringify(target.base(p)) === JSON.stringify(v))

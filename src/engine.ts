@@ -22,7 +22,7 @@ import { TextFile, GnuPositions, JsonFormatting } from "#std/text"
 import { TypeScriptApi } from "./standards"
 import { ExitStatus, NodeEncodings, NodeEvents, NodeModuleSpecifiers } from "#std/system"
 import { Iso8601 } from "#std/measures"
-import { Layout, DefaultRank, DocComment, ViewGroupOrder, TrameCommands, StepNames, PreludeApi, LanguageNames } from "./conventions"
+import { Layout, DefaultRank, DocComment, ViewGroupOrder, TrameCommands, OwnersActs, StepNames, PreludeApi, LanguageNames } from "./conventions"
 import { Counts, Sequences, Texts, ValueTypes } from "#std/algebra"
 import { Prelude, FileReading, Paths, ModuleLoader, TypeScriptCompiler, TypeChecking, type CompilerOptions, Hashing, KeptResults, Process, Terminal, Clock, KeptRuns, RunStore, ReadingStore, CodeCoverage, ProjectsRead } from "./architecture"
 import { Language, CompilerMessages, LawMessages, ViewMessages, OutputMessages, CommandMessages } from "./messages"
@@ -433,7 +433,7 @@ export const CompilationApi = fn({
   deps: {
     values: ValueTypes, rank: DefaultRank, positions: Positions, references: References, prelude: Prelude,
     counts: Counts, sequences: Sequences, texts: Texts, punctuation: Punctuation, ids: DocumentIds, layout: Layout, uri: Uri, messages: ViewMessages,
-    pipeline: ShipmentPipeline, units: Units, line: TrameCommands,
+    pipeline: ShipmentPipeline, units: Units, line: TrameCommands, acts: OwnersActs,
   },
   body: code.file<typeof import("./code/engine/compilation-api").default>("./code/engine/compilation-api.ts"),
 })

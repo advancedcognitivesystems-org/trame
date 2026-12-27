@@ -157,9 +157,9 @@ Package · `Language`
 
 - Owner: trame
 - Name: trame
-- Version: 182
+- Version: 183
 - How it joins the graph: language
-- Its path: ../../generations/g182
+- Its path: ../../generations/g183
 - Serves: Versions that hold
 
 ### The people of the repository
@@ -180,9 +180,9 @@ Package · `StandardLibrary`
 
 - Owner: trame
 - Name: std
-- Version: 0.60.0
+- Version: 0.61.0
 - How it joins the graph: library
-- Its path: ../../std/releases/0.60.0
+- Its path: ../../std/releases/0.61.0
 - Serves: Versions that hold
 
 ## Signatures · Product

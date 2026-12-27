@@ -44,7 +44,7 @@ Source: Trame, the prelude (trame/internal.ts: frozen)
 
 ### trame install, on the command line
 
-`InstallCommand` · `src/conventions.ts:229` · published
+`InstallCommand` · `src/conventions.ts:242` · published
 
 The command that installs the packages a project reads where they lie, which the engine keeps (since g174), beside the command line published before it.
 
@@ -56,6 +56,23 @@ Source: Trame, its command line: trame install (since g174)
 
 - Maintained by: trame
 - Used by: [A project's packages installed where they lie](command-scenarios.md#PackagesInstalledWhereTheyLie)
+
+<a id="OwnersActs"></a>
+
+### The owners' acts on the command line
+
+`OwnersActs` · `src/conventions.ts:229` · published
+
+What trame evidence records of an owner's act besides an adoption (since g183, decided by ghalaax on 27 December): an approval of an amendment or a removal, given by whoever answers for what it changes.
+
+Source: Trame, its command line: trame evidence <amendment> approved --by <name>
+
+| Constant | Value | Meaning |
+|---|---|---|
+| `approved` | `approved` | The evidence says whoever answers for what an amendment or a removal changes approves it, as it is written |
+
+- Maintained by: trame
+- Used by: [An approval recorded](command-scenarios.md#ApprovalRecorded), [Evidence given](commands.md#EvidenceGiving), [Compilation API](engine.md#CompilationApi), [Trame's onboarding](sdlc.md#OurOnboarding), [Trame's onboarding, as its line says it](sdlc.md#TrameOnboarding)
 
 <a id="TrameCommands"></a>
 
@@ -125,13 +142,13 @@ Source: Trame, its command line (the entry points of commands, in the module com
 | `separator` | `" "` | Separates the words of a command, and the names of a list given as one parameter |
 
 - Maintained by: trame
-- Used by: [An adoption recorded](command-scenarios.md#AdoptionRecorded), [An advance, in memory](command-scenarios.md#AdvanceInMemory), [An advance that stops, or refuses its candidate](command-scenarios.md#AdvanceStopsOrRefuses), [The command line](command-scenarios.md#CommandLineChooses), [A component assembled](command-scenarios.md#ComponentAssembled), [A component run](command-scenarios.md#ComponentRun), [Declarations published](command-scenarios.md#DeclarationsPublished), [The doctor](command-scenarios.md#DoctorAsks), [The engine's API](command-scenarios.md#EngineApiGiven), [Evidence given for someone](command-scenarios.md#EvidenceForSomeone), [The examples of a project, met](command-scenarios.md#ExamplesMet), [The laws, tested by their command](command-scenarios.md#LawsTested), [A command of a library the project chooses](command-scenarios.md#LibraryCommandRun), [A library released](command-scenarios.md#LibraryReleased), [The manifest written](command-scenarios.md#ManifestWritten), [Measured on demand](command-scenarios.md#MeasuredOnDemand), [The packages audited](command-scenarios.md#PackagesAudited), [The packages upgraded](command-scenarios.md#PackagesUpgraded), [The example's page, as it assembles it](command-scenarios.md#PageAsTheProjectAssemblesIt), [The page delivered](command-scenarios.md#PageDelivered), [Only the parts a project chooses are published](command-scenarios.md#PartsChosenPublished), [A program given the person who ships](command-scenarios.md#ProgramsGivenThePerson), [A command of the project](command-scenarios.md#ProjectCommandRun), [A project repaired](command-scenarios.md#ProjectRepaired), [A project started](command-scenarios.md#ProjectStarted), [A published value changed](command-scenarios.md#PublishedValueChanged), [The registry filled](command-scenarios.md#RegistryFilled), [Shipments run, evidence given](command-scenarios.md#ShipmentsRun), [Stages shipped in order](command-scenarios.md#StagesShipped), [A value amended](command-scenarios.md#ValueAmended), [Advance](commands.md#Advance), [A command of the project, or a view](commands.md#CommandOrView), [Evidence given](commands.md#EvidenceGiving), [Examples](commands.md#Examples), [Start a project](commands.md#Init), [Preparation](commands.md#Preparation), [Record evidence](commands.md#RecordEvidence), [Release a version](commands.md#Release), [Ship](commands.md#Ship), [Upgrade](commands.md#Upgrade), [Write the manifest](commands.md#WriteManifest), [Assembly](engine.md#Assembly), [Compilation API](engine.md#CompilationApi), [Date bundle](engine.md#DateBundle), [A measure in a fresh process](engine.md#FreshMeasure), [Example process](platform.md#ExampleProcess), [Command line](platform.md#NodeCommandLine), [The graph as before](scenarios.md#GraphLikeBefore), [Advance](sdlc.md#AdvanceAGeneration), [A generation advanced in one command](sdlc.md#AdvancedInOneCommand), [Set the repository's settings](sdlc.md#ApplyTheRepositorySettings), [Give the roles the graph gives](sdlc.md#GiveThePeople), [The roles are given as the graph gives them](sdlc.md#GivingThePeople), [Trame's settings, as std's commands read them](sdlc.md#OurCommandsSettled), [Trame's onboarding](sdlc.md#OurOnboarding), [How a version is carried across Trame's repository](sdlc.md#OurPropagation), [How Trame's site is made](sdlc.md#OurSite), [The repository is set as the graph decides](sdlc.md#SettingTheRepository), [Trame's onboarding, as its line says it](sdlc.md#TrameOnboarding), [Who a program is given](shipping.md#ProgramPerson), [The plan of a run elsewhere](shipping.md#ShipmentRunPlan)
+- Used by: [An adoption recorded](command-scenarios.md#AdoptionRecorded), [An advance, in memory](command-scenarios.md#AdvanceInMemory), [An advance that stops, or refuses its candidate](command-scenarios.md#AdvanceStopsOrRefuses), [An approval recorded](command-scenarios.md#ApprovalRecorded), [The command line](command-scenarios.md#CommandLineChooses), [A component assembled](command-scenarios.md#ComponentAssembled), [A component run](command-scenarios.md#ComponentRun), [Declarations published](command-scenarios.md#DeclarationsPublished), [The doctor](command-scenarios.md#DoctorAsks), [The engine's API](command-scenarios.md#EngineApiGiven), [Evidence given for someone](command-scenarios.md#EvidenceForSomeone), [The examples of a project, met](command-scenarios.md#ExamplesMet), [The laws, tested by their command](command-scenarios.md#LawsTested), [A command of a library the project chooses](command-scenarios.md#LibraryCommandRun), [A library released](command-scenarios.md#LibraryReleased), [The manifest written](command-scenarios.md#ManifestWritten), [Measured on demand](command-scenarios.md#MeasuredOnDemand), [The packages audited](command-scenarios.md#PackagesAudited), [The packages upgraded](command-scenarios.md#PackagesUpgraded), [The example's page, as it assembles it](command-scenarios.md#PageAsTheProjectAssemblesIt), [The page delivered](command-scenarios.md#PageDelivered), [Only the parts a project chooses are published](command-scenarios.md#PartsChosenPublished), [A program given the person who ships](command-scenarios.md#ProgramsGivenThePerson), [A command of the project](command-scenarios.md#ProjectCommandRun), [A project repaired](command-scenarios.md#ProjectRepaired), [A project started](command-scenarios.md#ProjectStarted), [A published value changed](command-scenarios.md#PublishedValueChanged), [The registry filled](command-scenarios.md#RegistryFilled), [Shipments run, evidence given](command-scenarios.md#ShipmentsRun), [Stages shipped in order](command-scenarios.md#StagesShipped), [A value amended](command-scenarios.md#ValueAmended), [Advance](commands.md#Advance), [A command of the project, or a view](commands.md#CommandOrView), [Evidence given](commands.md#EvidenceGiving), [Examples](commands.md#Examples), [Start a project](commands.md#Init), [Preparation](commands.md#Preparation), [Release a version](commands.md#Release), [Ship](commands.md#Ship), [Upgrade](commands.md#Upgrade), [Write the manifest](commands.md#WriteManifest), [Assembly](engine.md#Assembly), [Compilation API](engine.md#CompilationApi), [Date bundle](engine.md#DateBundle), [A measure in a fresh process](engine.md#FreshMeasure), [Example process](platform.md#ExampleProcess), [Command line](platform.md#NodeCommandLine), [The graph as before](scenarios.md#GraphLikeBefore), [Advance](sdlc.md#AdvanceAGeneration), [A generation advanced in one command](sdlc.md#AdvancedInOneCommand), [Set the repository's settings](sdlc.md#ApplyTheRepositorySettings), [Give the roles the graph gives](sdlc.md#GiveThePeople), [The roles are given as the graph gives them](sdlc.md#GivingThePeople), [Trame's settings, as std's commands read them](sdlc.md#OurCommandsSettled), [Trame's onboarding](sdlc.md#OurOnboarding), [How a version is carried across Trame's repository](sdlc.md#OurPropagation), [How Trame's site is made](sdlc.md#OurSite), [The repository is set as the graph decides](sdlc.md#SettingTheRepository), [Trame's onboarding, as its line says it](sdlc.md#TrameOnboarding), [Who a program is given](shipping.md#ProgramPerson), [The plan of a run elsewhere](shipping.md#ShipmentRunPlan)
 
 <a id="TrameEnvironment"></a>
 
 ### Trame's environment
 
-`TrameEnvironment` · `src/conventions.ts:271` · published
+`TrameEnvironment` · `src/conventions.ts:284` · published
 
 The variables of the environment Trame reads.
 
@@ -167,7 +184,7 @@ The name of the node it amends, then this word, then a number from the second on
 
 ### Default rank
 
-`DefaultRank` · `src/conventions.ts:291` · published
+`DefaultRank` · `src/conventions.ts:304` · published
 
 The place of a kind or a view that does not declare one, in documents and lists.
 
@@ -175,9 +192,9 @@ The place of a kind or a view that does not declare one, in documents and lists.
 
 Decides 4 branches of the code:
 
-- [Compilation API](engine.md#CompilationApi), `src/code/engine/compilation-api.ts:371`, Rule, `v.kind === k.name`
-- [Compilation API](engine.md#CompilationApi), `src/code/engine/compilation-api.ts:372`, Rule, `!k.summary || !mine.length`
-- [Compilation API](engine.md#CompilationApi), `src/code/engine/compilation-api.ts:374`, Rule, `s`
+- [Compilation API](engine.md#CompilationApi), `src/code/engine/compilation-api.ts:382`, Rule, `v.kind === k.name`
+- [Compilation API](engine.md#CompilationApi), `src/code/engine/compilation-api.ts:383`, Rule, `!k.summary || !mine.length`
+- [Compilation API](engine.md#CompilationApi), `src/code/engine/compilation-api.ts:385`, Rule, `s`
 - [Views](engine.md#Views), `src/code/engine/views.ts:81`, Decided, `groupRank(a.group) - groupRank(b.group) || (a.order ?? deps.rank) - (b.order ?? deps.rank)`
 
 - Decided by: trame
@@ -187,7 +204,7 @@ Decides 4 branches of the code:
 
 ### Documentation comment
 
-`DocComment` · `src/conventions.ts:298` · published
+`DocComment` · `src/conventions.ts:311` · published
 
 What the comment before a declaration says: its first lines are the node's title, the following ones its description. The lines of each are joined into one text, by a space.
 
@@ -208,7 +225,7 @@ Decides 1 branch of the code:
 
 ### The commands the engine keeps
 
-`KeptCommands` · `src/conventions.ts:245` · published
+`KeptCommands` · `src/conventions.ts:258` · published
 
 The commands that run before a graph exists or can be read, which the engine answers itself whatever the project says (E3, since g119): starting or repairing a project, asking the machine, saying what may be typed, writing the manifest that lets a graph load; and the measure, which begins counting before the project's code is read (since g158). Every other command is the project's to compose: one it has, chosen from a library or its own, replaces the engine's of the same name; a command named like one of these never runs.
 
@@ -390,7 +407,7 @@ Decides 81 branches of the code:
 - [Syntax reader](syntax.md#SyntaxReader), `src/code/syntax/reader.ts:346`, Rule, `known`
 
 - Decided by: trame
-- Used by: [An adoption recorded](command-scenarios.md#AdoptionRecorded), [An advance, in memory](command-scenarios.md#AdvanceInMemory), [An advance that stops, or refuses its candidate](command-scenarios.md#AdvanceStopsOrRefuses), [A component assembled](command-scenarios.md#ComponentAssembled), [Declarations published](command-scenarios.md#DeclarationsPublished), [The engine's API](command-scenarios.md#EngineApiGiven), [Evidence brought back](command-scenarios.md#EvidenceBroughtBack), [Evidence given for someone](command-scenarios.md#EvidenceForSomeone), [A library released](command-scenarios.md#LibraryReleased), [The manifest written](command-scenarios.md#ManifestWritten), [Measured on demand](command-scenarios.md#MeasuredOnDemand), [The packages upgraded](command-scenarios.md#PackagesUpgraded), [Only the parts a project chooses are published](command-scenarios.md#PartsChosenPublished), [A project repaired](command-scenarios.md#ProjectRepaired), [A project started](command-scenarios.md#ProjectStarted), [A published value changed](command-scenarios.md#PublishedValueChanged), [Shipments run, evidence given](command-scenarios.md#ShipmentsRun), [Stages shipped in order](command-scenarios.md#StagesShipped), [Advance](commands.md#Advance), [An amendment prepared](commands.md#Amending), [Audit the packages](commands.md#Audit), [Start a project](commands.md#Init), [Preparation](commands.md#Preparation), [Fill the registry](commands.md#Registry), [Release a version](commands.md#Release), [What a project takes, written](commands.md#Taking), [Write the manifest](commands.md#WriteManifest), [The installer installs what a manifest names and writes its lockfile](doctor.md#InstallerAnswers), [Assembly](engine.md#Assembly), [Compilation API](engine.md#CompilationApi), [Compiler](engine.md#Compiler), [The fingerprint of an engine](engine.md#EngineFingerprint), [Graph](engine.md#GraphApi), [Laws](engine.md#Laws), [Lock](engine.md#Lock), [Where the packages a project reads lie](engine.md#PackagesWhereTheyLie), [Payload](engine.md#PayloadBuilder), [Project](engine.md#Project), [Views](engine.md#Views), [Watching a project](engine.md#Watching), [Wiring](engine.md#Wiring), [One place for every engine](platform.md#AcrossEngines), [Packages from the local registry](platform.md#LocalRegistry), [No installer in test](platform.md#NoInstallsInTest), [Readings kept on disk](platform.md#ReadingsOnDisk), [Runs kept on disk](platform.md#RunsOnDisk), [The graph as before](scenarios.md#GraphLikeBefore), [A seal by a key an amendment declares](scenarios.md#SealByAnAmendedKey), [Advance](sdlc.md#AdvanceAGeneration), [The language's generations, on npm](sdlc.md#GenerationsOfTheLanguage), [Trame's settings, as std's commands read them](sdlc.md#OurCommandsSettled), [Trame's history is read on GitHub](sdlc.md#OurHistoryLinked), [Where Trame is on GitHub](sdlc.md#OurPlaceOnGitHub), [How a version is carried across Trame's repository](sdlc.md#OurPropagation), [How Trame's pull requests are opened](sdlc.md#OurPullRequests), [How Trame's site is made](sdlc.md#OurSite), [A measure recorded](shipping.md#MeasureRecording), [Evidence of the SDLC](shipping.md#SdlcEvidence), [The plan of a run elsewhere](shipping.md#ShipmentRunPlan), [Syntax reader](syntax.md#SyntaxReader), [Terraform writer](terraform.md#TerraformWriter)
+- Used by: [An adoption recorded](command-scenarios.md#AdoptionRecorded), [An advance, in memory](command-scenarios.md#AdvanceInMemory), [An advance that stops, or refuses its candidate](command-scenarios.md#AdvanceStopsOrRefuses), [An approval recorded](command-scenarios.md#ApprovalRecorded), [A component assembled](command-scenarios.md#ComponentAssembled), [Declarations published](command-scenarios.md#DeclarationsPublished), [The engine's API](command-scenarios.md#EngineApiGiven), [Evidence brought back](command-scenarios.md#EvidenceBroughtBack), [Evidence given for someone](command-scenarios.md#EvidenceForSomeone), [A library released](command-scenarios.md#LibraryReleased), [The manifest written](command-scenarios.md#ManifestWritten), [Measured on demand](command-scenarios.md#MeasuredOnDemand), [The packages upgraded](command-scenarios.md#PackagesUpgraded), [Only the parts a project chooses are published](command-scenarios.md#PartsChosenPublished), [A project repaired](command-scenarios.md#ProjectRepaired), [A project started](command-scenarios.md#ProjectStarted), [A published value changed](command-scenarios.md#PublishedValueChanged), [Shipments run, evidence given](command-scenarios.md#ShipmentsRun), [Stages shipped in order](command-scenarios.md#StagesShipped), [Advance](commands.md#Advance), [An amendment prepared](commands.md#Amending), [Audit the packages](commands.md#Audit), [Start a project](commands.md#Init), [Preparation](commands.md#Preparation), [Fill the registry](commands.md#Registry), [Release a version](commands.md#Release), [What a project takes, written](commands.md#Taking), [Write the manifest](commands.md#WriteManifest), [The installer installs what a manifest names and writes its lockfile](doctor.md#InstallerAnswers), [Assembly](engine.md#Assembly), [Compilation API](engine.md#CompilationApi), [Compiler](engine.md#Compiler), [The fingerprint of an engine](engine.md#EngineFingerprint), [Graph](engine.md#GraphApi), [Laws](engine.md#Laws), [Lock](engine.md#Lock), [Where the packages a project reads lie](engine.md#PackagesWhereTheyLie), [Payload](engine.md#PayloadBuilder), [Project](engine.md#Project), [Views](engine.md#Views), [Watching a project](engine.md#Watching), [Wiring](engine.md#Wiring), [One place for every engine](platform.md#AcrossEngines), [Packages from the local registry](platform.md#LocalRegistry), [No installer in test](platform.md#NoInstallsInTest), [Readings kept on disk](platform.md#ReadingsOnDisk), [Runs kept on disk](platform.md#RunsOnDisk), [The graph as before](scenarios.md#GraphLikeBefore), [A seal by a key an amendment declares](scenarios.md#SealByAnAmendedKey), [Advance](sdlc.md#AdvanceAGeneration), [The language's generations, on npm](sdlc.md#GenerationsOfTheLanguage), [Trame's settings, as std's commands read them](sdlc.md#OurCommandsSettled), [Trame's history is read on GitHub](sdlc.md#OurHistoryLinked), [Where Trame is on GitHub](sdlc.md#OurPlaceOnGitHub), [How a version is carried across Trame's repository](sdlc.md#OurPropagation), [How Trame's pull requests are opened](sdlc.md#OurPullRequests), [How Trame's site is made](sdlc.md#OurSite), [A measure recorded](shipping.md#MeasureRecording), [Evidence of the SDLC](shipping.md#SdlcEvidence), [The plan of a run elsewhere](shipping.md#ShipmentRunPlan), [Syntax reader](syntax.md#SyntaxReader), [Terraform writer](terraform.md#TerraformWriter)
 
 <a id="PreludeApi"></a>
 
@@ -454,7 +471,7 @@ Decides 2 branches of the code:
 
 ### Names of steps
 
-`StepNames` · `src/conventions.ts:285` · published
+`StepNames` · `src/conventions.ts:298` · published
 
 When two steps of a wiring plan would take the same name, or a step a name that is taken, the second takes its module as a prefix, with this joint.
 
@@ -469,7 +486,7 @@ When two steps of a wiring plan would take the same name, or a step a name that 
 
 ### Order of the view groups
 
-`ViewGroupOrder` · `src/conventions.ts:305` · published
+`ViewGroupOrder` · `src/conventions.ts:318` · published
 
 Where the views of each group come in the list of documents: the documents of the modules first, then the other documents, the figures, the summary, and last the views of a node.
 
@@ -515,7 +532,7 @@ The compositions every project takes from the libraries (since g139), which tram
 
 ### Installing a project's packages, kept
 
-`InstallKept` · `src/conventions.ts:260` · published
+`InstallKept` · `src/conventions.ts:273` · published
 
 trame install installs the packages a project reads before its graph can load (a repository just cloned): the engine answers it whatever the project says (since g174).
 

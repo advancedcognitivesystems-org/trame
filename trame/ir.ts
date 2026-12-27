@@ -702,6 +702,8 @@ export const OwnedField = { ownedBy: "ownedBy" } as const
  */
 export const ActorField = { handle: "handle", sort: "sort", identities: "identities", keys: "keys" } as const
 export const ActorEdge = { members: "members" } as const
+/** The edge of a claim on another node, by which an approval of it finds what it changes (since g183). */
+export const ClaimEdge = { amends: "amends", removes: "removes" } as const
 /** What an actor is: a person, a team of actors, an agent acting for people, a machine. */
 export const ActorSort = { person: "person", team: "team", agent: "agent", machine: "machine" } as const
 export type ActorSort = (typeof ActorSort)[keyof typeof ActorSort]
@@ -711,7 +713,10 @@ export type ActorSort = (typeof ActorSort)[keyof typeof ActorSort]
  * deployment made, a shipment finished, a library's decision adopted, what the scenarios ran of a node's code measured
  * (since g158).
  */
-export const EvidenceSource = { built: "built", check: "check", review: "review", deployed: "deployed", shipped: "shipped", adopted: "adopted", measured: "measured" } as const
+/** Where a piece of evidence comes from; approved: an owner approves an amendment or a removal (since g183). */
+export const EvidenceSource = {
+  built: "built", check: "check", review: "review", deployed: "deployed", shipped: "shipped", adopted: "adopted", measured: "measured", approved: "approved",
+} as const
 export type EvidenceSource = ValueOf<typeof EvidenceSource>
 
 /**

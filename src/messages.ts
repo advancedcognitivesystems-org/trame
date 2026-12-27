@@ -325,6 +325,7 @@ export const ViewMessages = catalog({
     giveApproves: () => "Approves",
     giveAsksChanges: () => "Asks for changes",
     giveAdopts: () => "Adopts the library's decisions as they say now",
+    giveApprovesTheChange: () => "Approves it, as it is written",
     bodyLabel: () => "Body",
     provisioningLabel: () => "Provisioning",
     parametersLabel: () => "Parameters",
@@ -596,8 +597,15 @@ export const CommandMessages = catalog({
     shipped: (title: string, target: string, dossier: string) => `shipped ${title} (${target}) · dossier: ${dossier}`,
     /** A measure asked by someone the graph does not declare (since g158). */
     measureByUndeclared: (by: string) => `${by} is no actor the graph declares: a measure is recorded as the evidence of whoever asks it`,
-    evidenceUsage: (passed: string, failed: string, adopted: string) =>
-      `trame evidence <node> ${passed}|${failed}|${adopted} --by <name> [--subject <row>] [--language <tag>] [--note "…"] [--url <where>]`,
+    evidenceUsage: (passed: string, failed: string, adopted: string, approved: string) =>
+      `trame evidence <node> ${passed}|${failed}|${adopted}|${approved} --by <name> [--subject <row>] [--language <tag>] [--note "…"] [--url <where>]`,
+    /** An approval given on what changes nothing of another node (since g183). */
+    approvesNothing: (title: string) => `${title} is no amendment nor removal: there is nothing to approve`,
+    /** An approval given by someone who does not answer for what it changes (since g183). */
+    notTheChangedsOwner: (by: string, title: string, changed: string, owner: string | undefined) =>
+      `${by} does not answer for ${changed}: ${title} is approved by its owner${owner === undefined ? "" : ` (${owner})`} or one of the team that is, for themselves`,
+    /** An approval of one's own amendment or removal (since g183). */
+    ownChange: (by: string, title: string) => `${by} wrote ${title}: whoever answers for what it changes approves it, never its author`,
     /** An adoption given on what adopts nothing (since g141). */
     adoptsNothing: (title: string) => `${title} adopts no decision of a library: there is nothing to adopt`,
     /** An adoption given by someone who does not own the decision that adopts (since g141). */
@@ -757,6 +765,8 @@ export const ScenarioMessages = catalog({
     measureByUndeclaredRefused: (by: string) => `A measure recorded as the evidence of ${by}, whom the example does not declare, is refused`,
     measureRecordedAndRead: (by: string) => `A measure recorded is ${by}'s evidence, sealed; the next build reads from it how the scenarios ran each branch, and awaits none`,
     measureInAFreshProcess: () => "The API's measure starts the engine again with its command measure and gives what it prints; a process that fails gives why",
+    approvalByOthersRefused: (author: string, stranger: string) => `${author}, who wrote the amendment, and ${stranger}, of no team that answers for what it changes, are refused its approval`,
+    approvalRecorded: (who: string) => `${who}, of the team that answers for what the amendment changes, approves it: the evidence is his, tied to the amendment as written, sealed, and it awaits no approval`,
     adoptionRecorded: (who: string) => `${who} adopts what his decision adopts: the evidence is his, tied to what it adopts as it is, sealed`,
     viewByItsName: (view: string) => `trame ${view}, named like no command of the project, prints the view`,
     versionShippedFirst: () => "The library's version is shipped through its graph before it is frozen: its dossier is written",
@@ -784,7 +794,7 @@ export const ScenarioMessages = catalog({
     shippedByItsRole: (shipment: string) => `${shipment} is refused to someone not of the role that ships it, and shipped by them as a dry run, which deploys nothing`,
     repositoryDryRun: () => "As a dry run, the repository left by hand says each part it would set, and nothing is set; once set, nothing would change",
     peopleDryRun: () => "As a dry run, each right missing is said and nothing given; once given, nothing would change, and who holds a role no role gives is said still",
-    trameOnboarding: () => "Trame's onboarding asks the machine by the engine's command doctor, and has a shipment say what it would change by the option of Trame's dry run",
+    trameOnboarding: () => "Trame's onboarding asks the machine by the engine's command doctor, has a shipment say what it would change by the option of Trame's dry run, and gives an owner's acts by the verdicts trame evidence takes",
     peopleReadAsLeft: () => "A repository its owner left alone is read: a maintainer holds no role, which is said",
     peopleGiven: () => "Giving the roles gives what is missing once, and the repository holds every role given, read back",
     peopleBeyondSaid: () => "Beside a stranger who holds a role the graph does not give, giving takes nothing away and fails naming them",

@@ -4,7 +4,7 @@
 
 | Owner | To decide or settle | Errors | To watch | Owns |
 |---|---|---|---|---|
-| trame | 0 | 0 | 5 | 420 |
+| trame | 0 | 0 | 5 | 429 |
 
 <a id="trame"></a>
 
@@ -12,7 +12,7 @@
 
 | Severity | Code | What | Where | Owner | Consequence |
 |---|---|---|---|---|---|
-| warning | `coverage-awaited` | 22 nodes of code a scenario or a rule's cases check, with branches they must run each way, and no measure of what they run that speaks of the code as it is: trame coverage measures it | evidence | trame |  |
+| warning | `coverage-awaited` | 23 nodes of code a scenario or a rule's cases check, with branches they must run each way, and no measure of what they run that speaks of the code as it is: trame coverage measures it | evidence | trame |  |
 | warning | `shipment-awaits` | To ship: The standard library is unknown | [The next version](sdlc.md#NextVersion) | trame |  |
 | warning | `shipment-awaits` | To ship: The standard library is unknown | [On npm](sdlc.md#OnNpm) | trame |  |
 | warning | `artifact-stale` | Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again | [The standard library](sdlc.md#TheLibrary) | trame |  |
@@ -39,6 +39,7 @@
 | [Multiplicative hashing](algorithms.md#MultiplicativeHash) | Standard |  |
 | [Seeded draws](algorithms.md#SeededDraws) | Function | **held** |
 | [SHA-256](algorithms.md#Sha256) | Standard |  |
+| [What awaits the owner's act, asked one by one](commands.md#ActsAskedOneByOne) | Architecture decision | **held** |
 | [Bring a run back](commands.md#BringBack) | Entry point | **held** |
 | [How runs are brought back](commands.md#BringingBackSettings) | Port |  |
 | [A library offers commands, a project chooses them](commands.md#CommandsOfALibrary) | Architecture decision | **held** |
@@ -202,6 +203,7 @@
 | [Version 0.59.0](releases.md#R0_59_0) | Release |  |
 | [Version 0.6.0](releases.md#R0_6_0) | Release |  |
 | [Version 0.60.0](releases.md#R0_60_0) | Release |  |
+| [Version 0.61.0](releases.md#R0_61_0) | Release |  |
 | [Version 0.7.0](releases.md#R0_7_0) | Release |  |
 | [Version 0.8.0](releases.md#R0_8_0) | Release |  |
 | [Version 0.9.0](releases.md#R0_9_0) | Release |  |
@@ -299,6 +301,7 @@
 | [Documents without a format](scenarios.md#NoFormatChosen) | Scenario | **held** |
 | [Onboarded by role](scenarios.md#OnboardedByRole) | Scenario | **held** |
 | [What the onboarding's scenario decides](scenarios.md#OnboardingScenarioData) | Decision |  |
+| [What awaits the owner's act, asked](scenarios.md#OwnersActsAsked) | Scenario | **held** |
 | [A version carried across the projects](scenarios.md#PropagatedInOrder) | Scenario | **held** |
 | [A pull request opened](scenarios.md#PullRequestOpened) | Scenario | **held** |
 | [Read by the engine that builds](scenarios.md#ReadInTheEngine) | Technical choice | **held** |
@@ -402,9 +405,15 @@
 | [Programs run in memory](tooling.md#ProgramRunsInMemory) | Function | **held** |
 | [The programs a scenario keeps: the file it says a program writes is written when that program runs.](tooling.md#ProgramRunsKept) | Port |  |
 | [What repairs a project](tooling.md#ProjectRepairs) | Port |  |
+| [Questions asked](tooling.md#Questions) | Port |  |
+| [Questions at the terminal](tooling.md#QuestionsAtTheTerminal) | Implementation |  |
+| [Questions asked in memory](tooling.md#QuestionsInMemory) | Function | **held** |
+| [The questions a scenario keeps.](tooling.md#QuestionsKept) | Port |  |
+| [What a question says](tooling.md#QuestionWords) | Message catalog |  |
 | [The options of every command](tooling.md#StandardOptions) | Decision |  |
 | [The SDLC's tooling is realized once](tooling.md#ToolingAsPorts) | Architecture decision | **held** |
 | [What the library's tools say](tooling.md#ToolWords) | Message catalog |  |
+| [The answers that say yes](tooling.md#YesAnswers) | Decision |  |
 | [List on several lines](typescript.md#ArrayLiteral) | Syntax element | **held** |
 | [Type assertion](typescript.md#AsExpression) | Syntax element | **held** |
 | [Assignment](typescript.md#Assignment) | Syntax element | **held** |

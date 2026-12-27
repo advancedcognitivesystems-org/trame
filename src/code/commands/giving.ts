@@ -3,15 +3,17 @@
 // they say now, tied to their fingerprint; refused to someone who is not its owner nor one of the team that owns it. On
 // a check: its verdict, for the artefacts as they were last built. On a review (or the dataset or node it reviews): an
 // approval, or changes asked, of each row in each language (or those named), or of the node's declaration as it is
-// written. On an artefact: where it was deployed. Someone who is not of the role that signs it, or who reviews their
-// own work when the role forbids it, is refused. It writes nothing: the command that asks records what it gives.
+// written. On an artefact: where it was deployed. On an amendment or a removal, `approved` (since g183): whoever answers
+// for what it changes approves it as it is written, tied to its fingerprint; never its author. Someone who is not of the
+// role that signs it, or who reviews their own work when the role forbids it, is refused. It writes nothing: the
+// command that asks records what it gives.
 
 import {
-  KindName, CheckEdge, ReviewEdge, RoleField, EvidenceSource, AdrEdge, ActorField, ActorEdge, daysBetween, type Delegation, type ProvidedBy, type View,
+  KindName, CheckEdge, ReviewEdge, RoleField, EvidenceSource, AdrEdge, ActorField, ActorEdge, ClaimEdge, daysBetween, type Delegation, type ProvidedBy, type View,
   type Compilation, type EvidenceAsked,
 } from "../../../trame/kernel"
 import type { CommandMessages } from "../../messages"
-import type { TrameCommands } from "../../conventions"
+import type { TrameCommands, OwnersActs } from "../../conventions"
 import type { Counts, Sequences, ValueTypes } from "#std/algebra"
 import type { Ctx } from "./preparation"
 import type { Api as ActorNamedApi } from "./actor-named"
@@ -19,6 +21,8 @@ import type { Api as SdlcApi, Entry } from "./sdlc-evidence"
 
 export interface Deps {
   line: ProvidedBy<typeof TrameCommands>
+  /** The word of an approval (since g183). */
+  acts: ProvidedBy<typeof OwnersActs>
   sdlc: SdlcApi
   /** The actor a name speaks for: a login on GitHub stands for the actor that declares it (since g178). */
   actors: ActorNamedApi
@@ -46,7 +50,7 @@ class Refused {
 }
 
 const body = (deps: Deps) => {
-  const { messages, sdlc, line, values } = deps
+  const { messages, sdlc, line, acts, values } = deps
   const { head, last } = deps.sequences
   const { one, zero } = deps.counts
 
@@ -57,7 +61,8 @@ const body = (deps: Deps) => {
     }
     try {
       const { verdict } = asked
-      if (verdict !== line.passed && verdict !== line.failed && verdict !== line.adopted) refuse([messages.evidenceUsage(line.passed, line.failed, line.adopted)])
+      const verdicts: readonly string[] = [line.passed, line.failed, line.adopted, acts.approved]
+      if (!verdicts.includes(verdict)) refuse([messages.evidenceUsage(line.passed, line.failed, line.adopted, acts.approved)])
       const target = comp.all().nodes().find((v) => v.id === asked.node || v.ref === asked.node)
       if (!target) return refuse([messages.noNodeNamed(asked.node)])
       const out = (g: Compilation, v: View, edge: string) => g.from(v).out(edge).nodes()
@@ -123,6 +128,15 @@ const body = (deps: Deps) => {
         if (forWhom !== undefined || !owns(target)) refuse([messages.notTheOwner(principal, target.title, target.owner)])
         const fingerprint = target.result<{ adopted?: string }>()?.adopted
         return { entries: [{ node: target.ref, source: EvidenceSource.adopted, fingerprint, ...given }] }
+      }
+      // An approval (since g183): whoever answers for what an amendment or a removal changes approves it, as it is written;
+      // never its author, nor for someone else.
+      if (verdict === acts.approved) {
+        const changed = head([...out(comp, target, ClaimEdge.amends), ...out(comp, target, ClaimEdge.removes)])
+        if (!changed) return refuse([messages.approvesNothing(target.title)])
+        if (forWhom !== undefined || !owns(changed)) refuse([messages.notTheChangedsOwner(principal, target.title, changed.title, changed.owner)])
+        if (principal === target.owner) refuse([messages.ownChange(principal, target.title)])
+        return { entries: [{ node: target.ref, source: EvidenceSource.approved, fingerprint: sdlc.of(target.decl?.sourceText), ...given }] }
       }
       if (target.kind === KindName.check) {
         signs(head(out(comp, target, CheckEdge.by)))

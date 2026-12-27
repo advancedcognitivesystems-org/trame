@@ -21,13 +21,13 @@ What the body receives, or what a port answers with it: the product's data
 
 | Node | Branches | Run both ways |
 |---|---|---|
-| [Two builds compared](commands.md#BuildComparison) | 13 | 13 |
-| [Coverage](commands.md#Coverage) | 4 | 3 |
-| [Dev](commands.md#Dev) | 7 | 7 |
-| [Export](commands.md#Export) | 2 | 2 |
-| [Payload](commands.md#Payload) | 4 | 2 |
-| [What the last change changed](commands.md#PayloadDifferences) | 12 | 12 |
-| [View](commands.md#View) | 3 | 3 |
+| [Two builds compared](commands.md#BuildComparison) | 13 | 0 |
+| [Coverage](commands.md#Coverage) | 4 | 0 |
+| [Dev](commands.md#Dev) | 7 | 0 |
+| [Export](commands.md#Export) | 2 | 0 |
+| [Payload](commands.md#Payload) | 4 | 0 |
+| [What the last change changed](commands.md#PayloadDifferences) | 12 | 0 |
+| [View](commands.md#View) | 3 | 0 |
 | [Why a view gives no document, said](commands.md#ViewRefused) | 2 | 2 |
 
 <a id="answer"></a>
@@ -38,11 +38,11 @@ What a port answers alone, or a failure caught
 
 | Node | Branches | Run both ways |
 |---|---|---|
-| [Build](commands.md#Build) | 1 | 1 |
+| [Build](commands.md#Build) | 1 | 0 |
 | [Coverage](commands.md#Coverage) | 3 | 0 |
 | [Payload](commands.md#Payload) | 1 | 0 |
-| [Plan](commands.md#Plan) | 2 | 2 |
-| [Snapshot](commands.md#Snapshot) | 1 | 1 |
+| [Plan](commands.md#Plan) | 2 | 0 |
+| [Snapshot](commands.md#Snapshot) | 1 | 0 |
 
 <a id="internal"></a>
 
@@ -53,5 +53,5 @@ Nothing the graph passes: the body's constants and its own values
 | Node | Branches | Run both ways |
 |---|---|---|
 | [Dev](commands.md#Dev) | 10 | 0 |
-| [What the last change changed](commands.md#PayloadDifferences) | 1 | 1 |
+| [What the last change changed](commands.md#PayloadDifferences) | 1 | 0 |
 | [The small project, served](scenarios.md#TheSmallProjectServed) | 2 | 0 |

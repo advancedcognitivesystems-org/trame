@@ -38,7 +38,7 @@ import { SdlcEvidence, ShipmentRunPlan, ShippingRecords, ProgramPerson, MeasureR
 import { ExitStatus, DetailedExitCodes, NodeEncodings, NodeModuleSpecifiers } from "#std/system"
 import { Counts, Sequences, Texts, ValueTypes } from "#std/algebra"
 import { ServerSentEvents, Http } from "#std/web"
-import { TrameCommands, Layout, LanguageNames, ProjectStart, FrozenApi, WhatAProjectTakes, KeptCommands, InstallCommand } from "./conventions"
+import { TrameCommands, OwnersActs, Layout, LanguageNames, ProjectStart, FrozenApi, WhatAProjectTakes, KeptCommands, InstallCommand } from "./conventions"
 import { LocalPaths, PackagesByOrigin, LocalRegistry } from "./platform"
 import { ScenarioMessages, DriverMessages, OutputMessages, CommandMessages, PlatformMessages, AdvanceMessages, CompilerMessages } from "./messages"
 import { GnuPositions, TextFile } from "#std/text"
@@ -965,6 +965,54 @@ export const AdoptionRecorded = scenario({
     const [entry] = recorded()
     check(messages.adoptionRecorded(samples.owner), given.status === d.exitStatus.success && entry?.by === samples.owner &&
       entry.fingerprint !== undefined && sealHolds(d.checks, entry))
+  },
+})
+
+/**
+ * Who approves an amendment, in the scenarios
+ * In examples/staged, Ada's amendment of a decision Trame's team answers for: its author, one of the team, and someone
+ * who is neither, by their handles; the amendment, another project's node.
+ */
+export const ApprovalSamples = decision<{ amendment: string; author: string; answering: string; stranger: string }>({
+  owner: "trame",
+  value: { amendment: foreign("product.GreetingDelayLonger"), author: "ada", answering: "claude", stranger: "someone-else" },
+})
+
+/**
+ * An approval recorded
+ * In examples/staged (since g183): Ada's amendment awaits whoever answers for what it changes; Ada, its author, and
+ * someone of no team that answers for it are refused; Claude, of Trame's team, approves it: the evidence is his, tied to
+ * the amendment as it is written, sealed, and compiled again the amendment awaits no approval.
+ */
+export const ApprovalRecorded = scenario({
+  owner: "trame",
+  verifies: [RecordEvidence, EvidenceGiving],
+  env: Test,
+  deps: {
+    evidence: RecordEvidence, compiler: Compiler, clock: Clock, processLog: ProcessLog, writeLog: WriteLog, currentProcess: Process, paths: Paths, layout: Layout,
+    records: ShippingRecords, projects: ScenarioProjects, samples: ApprovalSamples, acts: OwnersActs, line: TrameCommands, exitStatus: ExitStatus, checks: SealChecks,
+    counts: Counts, messages: ScenarioMessages,
+  },
+  body: (d) => async (check) => {
+    const { writeLog, paths, layout, records, line, acts, messages, counts, samples } = d
+    d.processLog.enter(d.projects.application)
+    const home = d.currentProcess.cwd()
+    const file = paths.join(home, layout.evidence, records.evidence + layout.evidenceExtension)
+    const recorded = () => (JSON.parse(writeLog.written().get(file) ?? JSON.stringify([])) as { node: string; source?: string; by?: string; fingerprint?: string; seal?: string }[])
+      .filter((e) => e.node === samples.amendment && e.source === EvidenceSource.approved)
+    const awaits = async () => {
+      const c = await d.compiler.compileAt(await d.compiler.load(home), d.clock.today())
+      return c.diags.some((x) => x.code === HoleCode.amendmentAwaitsApproval && x.node !== undefined && c.graph.view(x.node).ref === samples.amendment)
+    }
+    const before = await awaits()
+    const asked = (by: string) => d.evidence({ params: { command: line.evidence }, body: { args: [samples.amendment, acts.approved, line.by, by] } })
+    const byAuthor = await asked(samples.author).then(() => false, () => counts.isEmpty(recorded()))
+    const byStranger = await asked(samples.stranger).then(() => false, () => counts.isEmpty(recorded()))
+    check(messages.approvalByOthersRefused(samples.author, samples.stranger), byAuthor && byStranger)
+    const given = await asked(samples.answering)
+    const [entry] = recorded()
+    check(messages.approvalRecorded(samples.answering), given.status === d.exitStatus.success && entry?.by === samples.answering && entry.fingerprint !== undefined
+      && sealHolds(d.checks, entry) && before && !(await awaits()))
   },
 })
 

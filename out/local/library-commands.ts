@@ -14,7 +14,7 @@ import { OurOnboarding, OurPropagation, OurPullRequests, OurSite } from "../../s
 import { CommandWords, LibraryCommands } from "#std/commands"
 import { EngineWords } from "#std/engine"
 import { MergedUnlessDecided } from "#std/repository"
-import { LineWords } from "#std/tooling"
+import { LineWords, QuestionWords } from "#std/tooling"
 import body_counts from "#std/code/algebra/counts"
 import body_sequences from "#std/code/algebra/sequences"
 import body_commandLineRead from "#std/code/tooling/command-line"
@@ -40,6 +40,8 @@ import body_autoMergeByGitHubCli from "#std/code/tooling/auto-merge-by-github-cl
 import body_gitHubCliPullRequests from "#std/code/tooling/github-cli-pull-requests"
 import body_mergePullRequest from "#std/code/commands/merge-pull-request"
 import body_projectInTheEngine from "#std/code/engine/project-in-the-engine"
+import body_evidenceInTheEngine from "#std/code/engine/evidence-in-the-engine"
+import body_questionsAtTheTerminal from "#std/code/tooling/questions-at-the-terminal"
 import body_onboard from "#std/code/commands/onboard"
 import body_openPullRequest from "#std/code/commands/open-pull-request"
 import body_propagate from "#std/code/commands/propagate"
@@ -284,8 +286,10 @@ const autoMergeByGitHubCli = await body_autoMergeByGitHubCli({ auto: gitHubAutoM
 const gitHubCliPullRequests = await body_gitHubCliPullRequests({ repos: gitHubRepositoryApi, api: gitHubPullRequestsApi, cli: nodeCli, events: nodeEvents, exit: exitStatus, texts, values: valueTypes, merging: frozen.limited(autoMergeByGitHubCli, ["ask"]) })
 // "Merge a pull request" · entry point
 const mergePullRequest = await body_mergePullRequest({ settings: frozen.limited(ourPullRequests, ["lock","method","projects","repository"]), branches: frozen.limited(gitCliBranches, ["current","update"]), pulls: frozen.limited(gitHubCliPullRequests, ["checks","files","find","merge","read"]), say: commandWords, exit: exitStatus, counts, posix, texts, values: valueTypes })
+// "The owners' acts on the command line" · standard
+const ownersActs = {"approved":"approved"}
 // "Trame's onboarding" · function, for "How a project onboards"
-const ourOnboarding = await frozen.body(OurOnboarding)({ line: trameCommands })
+const ourOnboarding = await frozen.body(OurOnboarding)({ line: trameCommands, acts: ownersActs })
 // "How a project starts" · decision
 const projectStart = {"module":"product","goal":"Purpose","goalKind":"kinds/goal","owner":"owner","actor":"Owner","actorKind":"kinds/actor","kernel":"kernel","actorSorts":"ActorSort","references":"packages","packageKind":"kinds/package","packageFacade":"pkg","language":"Language","library":"Library","guides":["AGENTS.md",".claude/skills/trame/SKILL.md"],"pointer":"CLAUDE.md","pointerText":"@AGENTS.md"}
 // "TypeScript" · language
@@ -300,10 +304,18 @@ const ourPropagation = await frozen.body(OurPropagation)({ layout, start: projec
 const engineWords = await frozen.body(EngineWords)({})
 // "The project the engine prepared" · implementation, for "The project at hand"
 const projectInTheEngine = await body_projectInTheEngine({ say: engineWords })
+// "Recorded by the engine" · implementation, for "The project's evidence"
+const evidenceInTheEngine = await body_evidenceInTheEngine({ say: engineWords })
+// "The answers that say yes" · decision
+const yesAnswers = ["y","yes"]
+// "What a question says" · message catalog
+const questionWords = await frozen.body(QuestionWords)({})
+// "Questions at the terminal" · implementation, for "Questions asked"
+const questionsAtTheTerminal = await body_questionsAtTheTerminal({ yes: yesAnswers, say: questionWords })
 // "Exit statuses that say a change waits" · standard
 const detailedExitCodes = {"changes":2}
 // "Onboard" · entry point
-const onboard = await body_onboard({ settings: frozen.limited(ourOnboarding, ["dryRun","machine"]), propagation: frozen.limited(ourPropagation, ["engine"]), project: frozen.limited(projectInTheEngine, ["compiled"]), programs: frozen.limited(nodeProgramRuns, ["run"]), say: commandWords, exit: exitStatus, detailed: detailedExitCodes, posix, texts, values: valueTypes })
+const onboard = await body_onboard({ settings: frozen.limited(ourOnboarding, ["adopted","approved","dryRun","machine"]), propagation: frozen.limited(ourPropagation, ["engine"]), project: frozen.limited(projectInTheEngine, ["compiled"]), programs: frozen.limited(nodeProgramRuns, ["run"]), evidence: frozen.limited(evidenceInTheEngine, ["give"]), questions: frozen.limited(questionsAtTheTerminal, ["ask"]), say: commandWords, exit: exitStatus, detailed: detailedExitCodes, posix, texts, values: valueTypes })
 // "Merged once it holds, unless people decided" · function, for "How a pull request is merged"
 const mergedUnlessDecided = await frozen.body(MergedUnlessDecided)({ counts })
 // "Open a pull request" · entry point

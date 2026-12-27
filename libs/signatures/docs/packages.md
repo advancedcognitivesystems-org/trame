@@ -97,13 +97,13 @@ The families of obligations a version of the library proves.
 The language the library is written in, at the generation the repository runs, by its path.
 
 - Name: `trame`
-- Version: `182`
+- Version: `183`
 - Installed: Not installed in the project: its lockfile lists no trame
 - Vulnerabilities: No report yet: trame audit asks the registry
 - Latest version: No report yet: trame audit asks the registry
 - What it may do: not said: an implementation that imports it cannot promise anything
 - How it joins the graph: `language`
-- Its path: `../../generations/g182`
+- Its path: `../../generations/g183`
 
 - Owner: trame
 - Serves: [Versions that hold](product.md#VersionsThatHold)
@@ -138,13 +138,13 @@ Who works on Trame's repository, declared once as actors (C4): every owner of th
 The library the signatures are written with: the operations their bodies share, the patterns their choices follow, the standards they cite.
 
 - Name: `std`
-- Version: `0.60.0`
+- Version: `0.61.0`
 - Installed: Not installed in the project: its lockfile lists no std
 - Vulnerabilities: No report yet: trame audit asks the registry
 - Latest version: No report yet: trame audit asks the registry
 - What it may do: not said: an implementation that imports it cannot promise anything
 - How it joins the graph: `library`
-- Its path: `../../std/releases/0.60.0`
+- Its path: `../../std/releases/0.61.0`
 
 - Owner: trame
 - Serves: [Versions that hold](product.md#VersionsThatHold)

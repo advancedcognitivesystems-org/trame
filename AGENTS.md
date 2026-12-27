@@ -81,7 +81,7 @@ npx @acsai/trame init "Title" --by <owner>   # outside the repository: starts a 
 ./trame.sh publish [--migrate "why"]   # freezes, part by part, what people decided in trame.lock (--migrate: a form changed, never a value; g108)
 ./trame.sh deliver [delivery]          # writes the deliveries: a page a browser opens as it is
 ./trame.sh ship <shipment> --by <name> [--dry-run] [--promote "what"]   # builds, checks, refuses or deploys (section 4b)
-./trame.sh evidence <node> passed|failed|adopted --by <name> [--for <name>] [--subject <row>] [--language <tag>] [--note "…"] [--url <where>]
+./trame.sh evidence <node> passed|failed|adopted|approved --by <name> [--for <name>] [--subject <row>] [--language <tag>] [--note "…"] [--url <where>]
 ./trame.sh amend <node> <path> <value> --why "…" --by <name> [--from <date>] [--until <date>] [--source "…"] [--dry-run] [--accept]
                                        # changes a chosen value by an amendment, said first (g85); in trame dev, from the page (g86)
 ./trame.sh advance --by <name> [--accept] [--promote "what changes"]   # in Trame: the next generation, in one command (section 7)
@@ -423,6 +423,13 @@ std's (`ReferenceSyntax` in `#std/engine`, std 0.30.0). libs/commands writes its
   taken out by a removal (g166, kind `removal`, ADR `RemovedByARemoval`): `removal(Target, "value.pullRequest.merge", {
   owner, why, from, until })` claims the part at its path, and the engine takes it out of the value (the key gone) while
   it is in force; the target's owner approves it, as an amendment. A whole node leaves by a repeal, never a removal.
+  An approval is its owner's act, given as evidence (g183, ADR `ApprovalsSigned`, decided by ghalaax on 27 December):
+  `trame evidence <amendment> approved --by <name>` (Trame's standard `OwnersActs`), sealed by the project's ways (the
+  person's key where their actor declares one), tied to the amendment as it is written, so that a change of it awaits
+  an approval again; refused to its author, to anyone who neither owns what it changes nor is of the team that does, and
+  for someone else; the page offers it on the amendment's card. The approvals written as nodes before (`approval(…)`)
+  stay records. `trame onboard` asks each owner, one question each, what awaits their act (approvals and adoptions) and
+  gives it on a yes (std 0.61.0). Never write an approval for someone, nor give one in their name.
 - **A publication freezes what people decide** (D1, g108). `trame publish` freezes in `trame.lock`, part by part, what
   each declaration's kind says people decide: its fields chosen or cited, and what is *stated* (the title and
   description of a goal, an ADR, an assumption, a decision, a requirement; an ADR's reasons; an amendment, a repeal, an

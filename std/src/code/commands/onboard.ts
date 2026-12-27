@@ -3,9 +3,10 @@
 // them in the graph's order, each idempotent, so that the command runs again as often as wanted; it stops at the first
 // that fails. Each other step is shipped as a dry run, which changes nothing, and is said by what its status says:
 // already as the graph decides, left to the people of its role with the line they type, or left to them unread when
-// the dry run fails. What a person does for another is never one of their steps.
+// the dry run fails. What a person does for another is never one of their steps. Then what awaits the person's act
+// (since 0.61.0): each approval and adoption theirs, asked one by one, given as their evidence only on a yes.
 
-import { KindName, RoleField, ShipmentEdge, ShipmentField } from "#trame/kernel"
+import { ActorEdge, ActorField, AmendmentField, HoleCode, KindName, RoleField, ShipmentEdge, ShipmentField } from "#trame/kernel"
 import type { BodyOf } from "#trame/kernel"
 import type { CommandRequest } from "#trame/kinds/entry-point"
 import type { Onboard } from "../../commands"
@@ -18,7 +19,7 @@ interface Step {
   readonly people: readonly string[]
 }
 
-const body: BodyOf<typeof Onboard> = ({ settings, propagation, project, programs, say, exit, detailed, posix, texts, values }) => async (req) => {
+const body: BodyOf<typeof Onboard> = ({ settings, propagation, project, programs, evidence, questions, say, exit, detailed, posix, texts, values }) => async (req) => {
   const { by } = (req as CommandRequest).body?.options ?? {}
   if (!values.isText(by)) return { status: exit.failure, body: [say.onboardUsage()] }
   const { engine } = propagation
@@ -54,7 +55,32 @@ const body: BodyOf<typeof Onboard> = ({ settings, propagation, project, programs
       : step.people.map((p) => (status === detailed.changes ? say.leftTo : say.leftUnchecked)(p, step.role, typed(lineFor(step, p))))
     left.push(...said)
   }
-  return { status: exit.success, body: [say.onboarded(by), ...left] }
+
+  // What awaits the person's act (since 0.61.0): an approval of what they answer for and did not write, an adoption of
+  // what their decision adopts; each asked by its own question, given as their evidence only on a yes.
+  const answering = (owner: string | undefined) => {
+    const team = graph.all(KindName.actor).nodes().find((a) => a.field(ActorField.handle) === owner)
+    return owner === by || (team !== undefined && graph.from(team).out(ActorEdge.members).nodes().some((m) => m.field(ActorField.handle) === by))
+  }
+  const acts = [
+    { code: HoleCode.amendmentAwaitsApproval, verdict: settings.approved },
+    { code: HoleCode.adoptionAwaited, verdict: settings.adopted },
+    { code: HoleCode.adoptionStale, verdict: settings.adopted },
+  ]
+  const awaiting = graph.issues().flatMap((issue) => acts.filter((a) => a.code === issue.code).flatMap((a) =>
+    issue.node !== undefined && answering(issue.owner) && (a.verdict !== settings.approved || issue.node.owner !== by) ? [{ node: issue.node, verdict: a.verdict }] : []))
+  const asked: string[] = []
+  for (const { node, verdict } of awaiting) {
+    const why = node.field(AmendmentField.why)
+    const answer = await questions.ask(verdict === settings.approved ? say.approveQuestion(node.title, values.isText(why) ? why : texts.empty) : say.adoptQuestion(node.title))
+    if (answer === undefined) asked.push(say.awaitsYourAct(node.title))
+    else if (!answer) asked.push(say.actLeft(node.title))
+    else {
+      const given = await evidence.give({ node: node.ref, verdict, by })
+      asked.push(given.refused === undefined ? say.actGiven(node.title) : say.actRefused(node.title, given.refused))
+    }
+  }
+  return { status: exit.success, body: [say.onboarded(by), ...left, ...asked] }
 }
 
 export default body

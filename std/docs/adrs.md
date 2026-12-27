@@ -2,12 +2,13 @@
 
 *The choices that shape the product without being values, in force on 27 December 2026: why each was taken, what was rejected, and the nodes that apply it.*
 
-> **18 architecture decisions, 16 held by the nodes that apply them**
+> **19 architecture decisions, 17 held by the nodes that apply them**
 
 | Decision | Status | Applied by |
 |---|---|---|
 | [Each caller is kept to their own records](access.md#KeptToTheirOwn) | **held** | [The caller kept in memory](access.md#CallerInMemory), [The caller of the request](access.md#CallerOfTheRequest), [Who calls](access.md#TheCaller) |
 | [The onboarding is the graph's](commands.md#OnboardingOfTheGraph) | **held** | [Onboard](commands.md#Onboard), [How a project onboards](commands.md#OnboardingSettings) |
+| [What awaits the owner's act, asked one by one](commands.md#ActsAskedOneByOne) | **held** | [Onboard](commands.md#Onboard), [The project's evidence](engine.md#ProjectEvidence), [Questions asked](tooling.md#Questions) |
 | [A library offers commands, a project chooses them](commands.md#CommandsOfALibrary) | **held** | [The library's commands](commands.md#LibraryCommands), [Merge a pull request](commands.md#MergePullRequest), [Open a pull request](commands.md#OpenPullRequest), [Propagate](commands.md#Propagate), [Command](patterns.md#Command) |
 | [The engine is a provider](engine.md#EngineAsAProvider) | **held** | [Evidence kept in memory](engine.md#EvidenceInMemory), [Recorded by the engine](engine.md#EvidenceInTheEngine), [The evidence a scenario keeps](engine.md#EvidenceKept), [Reading a language](engine.md#LanguageReading), [A project compiled by the engine that plays the scenario](engine.md#ProjectCompiledHere), [The project's evidence](engine.md#ProjectEvidence), [The project the engine prepared](engine.md#ProjectInTheEngine), [The project of a scenario](engine.md#ProjectOfTheScenario), [Read by the engine](engine.md#ReadByTheEngine), [The project at hand](engine.md#TheProject) |
 | [A component in a browser starts with its page](platform.md#StartsWithThePage) | unknown | [The browser loads the page](platform.md#BrowserLoading), [Loading of a page](platform.md#PageLoading) |
@@ -54,7 +55,7 @@ Consequences: The admission runs the body within the caller's scope; what keeps 
 
 ### The onboarding is the graph's
 
-`OnboardingOfTheGraph` · `src/commands.ts:314` · status: **held** · published
+`OnboardingOfTheGraph` · `src/commands.ts:327` · status: **held** · published
 
 What brings a project and its people onto a platform is a shipment its role ships, marked as a step of the onboarding; onboard reads them (std 0.60.0, decided by ghalaax on 26 December).
 
@@ -72,11 +73,33 @@ Consequences: A shipment says the role whose people ship it (by), which trame sh
 - Serves: [Commands chosen, not written again](product.md#ChosenCommands)
 - Applied by: [Onboard](commands.md#Onboard), [How a project onboards](commands.md#OnboardingSettings)
 
+<a id="ActsAskedOneByOne"></a>
+
+### What awaits the owner's act, asked one by one
+
+`ActsAskedOneByOne` · `src/commands.ts:345` · status: **held** · published
+
+onboard asks each person what awaits their act, approvals and adoptions, by a question each, and gives it as their evidence only on a yes (std 0.61.0, decided by ghalaax on 27 December).
+
+Context: An owner's acts, approving an amendment or adopting a library's decisions, waited until someone remembered them: written in the code at the owner's word, or typed by hand with trame evidence.
+
+Consequences: After the steps, onboard reads the graph's issues that await the person's act (an approval of what they answer for and did not write, an adoption of what their decision adopts) and asks each by its own question (Questions: the terminal on a machine, nobody where there is none); on a yes it gives it as their evidence through the engine (ProjectEvidence), which seals it and refuses what is not theirs to give; on a no it leaves it; where nobody can answer, it only says it.
+
+| Rejected | Why |
+|---|---|
+| Approve everything listed at once (--approve) | decided by ghalaax on 27 December: each act its own question, nothing given without a yes |
+| Approvals written in the code by onboard | decided by ghalaax on 27 December: an approval is the owner's evidence, sealed, given by the engine |
+| Only approvals | decided by ghalaax on 27 December: an adoption awaits its owner's act the same way |
+
+- Decided by: trame
+- Serves: [Commands chosen, not written again](product.md#ChosenCommands)
+- Applied by: [Onboard](commands.md#Onboard), [Questions asked](tooling.md#Questions), [The project's evidence](engine.md#ProjectEvidence)
+
 <a id="CommandsOfALibrary"></a>
 
 ### A library offers commands, a project chooses them
 
-`CommandsOfALibrary` · `src/commands.ts:358` · status: **held** · published
+`CommandsOfALibrary` · `src/commands.ts:389` · status: **held** · published
 
 The commands any project of a repository needs (open a pull request, carry a version across) are written once, in the library; a project runs one when a technical choice of its own chooses it, with its decisions as settings.
 
@@ -99,7 +122,7 @@ Consequences: The library's component LibraryCommands holds the commands; a proj
 
 ### The engine is a provider
 
-`EngineAsAProvider` · `src/engine.ts:189` · status: **held** · published
+`EngineAsAProvider` · `src/engine.ts:210` · status: **held** · published
 
 What a command needs of the engine (the project compiled at a date, with what a view receives; a language read; later the evidence, the assembly, the publication, the engine's identity) is a port of the library, realized by an adapter that reads the API the language defines; a command, or a language, of a library or a project reaches the engine only through them.
 
@@ -273,7 +296,7 @@ Consequences: A library's command that keeps running is played in memory like an
 
 ### Members kept in memory, in the scenarios
 
-`MembersPlayedInMemory` · `src/scenarios.ts:1101` · status: **held** · published
+`MembersPlayedInMemory` · `src/scenarios.ts:1141` · status: **held** · published
 
 The library's scenarios play the members of a platform kept in memory, an add-on of PlatformMembers (std 0.57.0).
 
@@ -293,7 +316,7 @@ Consequences: The library's scenarios choose MembersInMemory as the add-on of Pl
 
 ### How the library's scenarios run
 
-`HowTheScenariosRun` · `src/scenarios.ts:1310` · status: **held** · published
+`HowTheScenariosRun` · `src/scenarios.ts:1350` · status: **held** · published
 
 Every port the library's code touches is played in memory, by the realizations the library offers for that (they keep their port's promise, as a project's scenarios need); a command's settings are the scenario's own; the library judges as the language says (a way the judgment library offers, since 1 December); its languages are read by the engine that builds it, whose grammars no library carries.
 
@@ -314,7 +337,7 @@ Consequences: A project that judges harder chooses EveryWarning or one of its ow
 
 ### Every way of merging is played
 
-`EachWayOfMergingPlayed` · `src/scenarios.ts:1420` · status: **held** · published
+`EachWayOfMergingPlayed` · `src/scenarios.ts:1460` · status: **held** · published
 
 One environment chooses one way: the others are played in environments of the library's own.
 
@@ -399,7 +422,7 @@ Consequences: The library chooses judgment's way AsTheLanguageSays where its bui
 
 ### The SDLC's tooling is realized once
 
-`ToolingAsPorts` · `src/tooling.ts:649` · status: **held** · published
+`ToolingAsPorts` · `src/tooling.ts:724` · status: **held** · published
 
 The files of a project and a headless browser are ports of the library, each realized for a machine and in memory: every project's checks and deployments use them, and play them in scenarios, rather than calling the machine itself.
 

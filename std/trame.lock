@@ -43,6 +43,12 @@
       "source": "4b950e6a",
       "url": "072b60df"
     },
+    "commands.ActsAskedOneByOne": {
+      "statement": "d7332f99",
+      "context": "681e4178",
+      "consequences": "b5e3a0b3",
+      "rejected": "e36b1bf2"
+    },
     "commands.CommandsOfALibrary": {
       "statement": "a38fc2cf",
       "context": "d73478ef",
@@ -500,6 +506,10 @@
       "context": "acfbedd4",
       "consequences": "ea6767e1",
       "rejected": "6a09e667"
+    },
+    "tooling.YesAnswers": {
+      "statement": "35c9c2d7",
+      "rejected": "c422a006"
     },
     "typescript.TypeScriptSyntax": {
       "statement": "fb1d6a3b",
