@@ -591,10 +591,28 @@
       "diagnostics": []
     },
     {
+      "id": "commands.ActsAskedOneByOne",
+      "kind": "adr",
+      "title": "What awaits the owner's act, asked one by one",
+      "source": "src/commands.ts:345",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "context": "An owner's acts, approving an amendment or adopting a library's decisions, waited until someone remembered them: written in the code at the owner's word, or typed by hand with trame evidence.",
+        "consequences": "After the steps, onboard reads the graph's issues that await the person's act (an approval of what they answer for and did not write, an adoption of what their decision adopts) and asks each by its own question (Questions: the terminal on a machine, nobody where there is none); on a yes it gives it as their evidence through the engine (ProjectEvidence), which seals it and refuses what is not theirs to give; on a no it leaves it; where nobody can answer, it only says it.",
+        "rejected": {
+          "Approve everything listed at once (--approve)": "decided by ghalaax on 27 December: each act its own question, nothing given without a yes",
+          "Approvals written in the code by onboard": "decided by ghalaax on 27 December: an approval is the owner's evidence, sealed, given by the engine",
+          "Only approvals": "decided by ghalaax on 27 December: an adoption awaits its owner's act the same way"
+        }
+      },
+      "diagnostics": []
+    },
+    {
       "id": "commands.BringBack",
       "kind": "entry",
       "title": "Bring a run back",
-      "source": "src/commands.ts:235",
+      "source": "src/commands.ts:241",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -641,7 +659,7 @@
       "id": "commands.CommandsOfALibrary",
       "kind": "adr",
       "title": "A library offers commands, a project chooses them",
-      "source": "src/commands.ts:358",
+      "source": "src/commands.ts:389",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -683,7 +701,7 @@
       "id": "commands.MakeSite",
       "kind": "entry",
       "title": "Make the repository's site",
-      "source": "src/commands.ts:335",
+      "source": "src/commands.ts:366",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -727,7 +745,7 @@
       "id": "commands.MergePullRequest",
       "kind": "entry",
       "title": "Merge a pull request",
-      "source": "src/commands.ts:202",
+      "source": "src/commands.ts:208",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -757,7 +775,7 @@
       "id": "commands.Onboard",
       "kind": "entry",
       "title": "Onboard",
-      "source": "src/commands.ts:294",
+      "source": "src/commands.ts:307",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -778,6 +796,8 @@
           "propagation": "commands.PropagationSettings",
           "project": "engine.TheProject",
           "programs": "tooling.ProgramRuns",
+          "evidence": "engine.ProjectEvidence",
+          "questions": "tooling.Questions",
           "say": "commands.CommandWords",
           "exit": "system.ExitStatus",
           "detailed": "system.DetailedExitCodes",
@@ -796,7 +816,7 @@
       "id": "commands.OnboardingOfTheGraph",
       "kind": "adr",
       "title": "The onboarding is the graph's",
-      "source": "src/commands.ts:314",
+      "source": "src/commands.ts:327",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -814,7 +834,7 @@
       "id": "commands.OnboardingSettings",
       "kind": "port",
       "title": "How a project onboards",
-      "source": "src/commands.ts:283",
+      "source": "src/commands.ts:293",
       "fields": {
         "owner": "trame",
         "declaredEffects": []
@@ -825,7 +845,7 @@
       "id": "commands.OpenPullRequest",
       "kind": "entry",
       "title": "Open a pull request",
-      "source": "src/commands.ts:183",
+      "source": "src/commands.ts:189",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -855,7 +875,7 @@
       "id": "commands.Propagate",
       "kind": "entry",
       "title": "Propagate",
-      "source": "src/commands.ts:218",
+      "source": "src/commands.ts:224",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -906,7 +926,7 @@
       "id": "commands.SiteSettings",
       "kind": "port",
       "title": "How a site is made",
-      "source": "src/commands.ts:268",
+      "source": "src/commands.ts:274",
       "fields": {
         "owner": "trame",
         "declaredEffects": []
@@ -1094,7 +1114,7 @@
       "id": "engine.EngineAsAProvider",
       "kind": "adr",
       "title": "The engine is a provider",
-      "source": "src/engine.ts:189",
+      "source": "src/engine.ts:210",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1122,7 +1142,7 @@
       "id": "engine.EvidenceInMemory",
       "kind": "function",
       "title": "Evidence kept in memory",
-      "source": "src/engine.ts:149",
+      "source": "src/engine.ts:160",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1137,7 +1157,7 @@
       "id": "engine.EvidenceInTheEngine",
       "kind": "implementation",
       "title": "Recorded by the engine",
-      "source": "src/engine.ts:126",
+      "source": "src/engine.ts:133",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -1154,7 +1174,7 @@
       "id": "engine.EvidenceKept",
       "kind": "port",
       "title": "The evidence a scenario keeps",
-      "source": "src/engine.ts:142",
+      "source": "src/engine.ts:153",
       "fields": {
         "owner": "trame",
         "declaredEffects": []
@@ -1165,7 +1185,7 @@
       "id": "engine.LanguageReading",
       "kind": "port",
       "title": "Reading a language",
-      "source": "src/engine.ts:169",
+      "source": "src/engine.ts:190",
       "fields": {
         "owner": "trame",
         "declaredEffects": [
@@ -1179,7 +1199,7 @@
       "id": "engine.ProjectCompiledHere",
       "kind": "implementation",
       "title": "A project compiled by the engine that plays the scenario",
-      "source": "src/engine.ts:100",
+      "source": "src/engine.ts:101",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1198,11 +1218,16 @@
       "id": "engine.ProjectEvidence",
       "kind": "port",
       "title": "The project's evidence",
-      "source": "src/engine.ts:119",
+      "source": "src/engine.ts:126",
       "fields": {
         "owner": "trame",
         "declaredEffects": {
           "bringBack": [
+            "read",
+            "write",
+            "asynchronous"
+          ],
+          "give": [
             "read",
             "write",
             "asynchronous"
@@ -1215,7 +1240,7 @@
       "id": "engine.ProjectInTheEngine",
       "kind": "implementation",
       "title": "The project the engine prepared",
-      "source": "src/engine.ts:88",
+      "source": "src/engine.ts:89",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -1243,7 +1268,7 @@
       "id": "engine.ReadByTheEngine",
       "kind": "implementation",
       "title": "Read by the engine",
-      "source": "src/engine.ts:176",
+      "source": "src/engine.ts:197",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -3792,10 +3817,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "trame",
-        "version": "182",
+        "version": "183",
         "joins": "language",
         "from": "path",
-        "at": "../generations/g182"
+        "at": "../generations/g183"
       },
       "diagnostics": []
     },
@@ -5299,6 +5324,21 @@
         "date": "2026-12-26",
         "what": "trame onboard reads its steps from the graph: the machine asked first, then each shipment of the onboarding (onboarding, by its role) the person's role ships, the others shipped as a dry run whose status says whether they wait (DetailedExitCodes, as Terraform's plan says); OnboardingSettings gives only the words of the line",
         "fingerprint": "3d09b451d3f09c8c",
+        "language": "shared"
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "releases.R0_61_0",
+      "kind": "release",
+      "title": "Version 0.61.0",
+      "source": "src/releases.ts:922",
+      "fields": {
+        "owner": "trame",
+        "version": "0.61.0",
+        "date": "2026-12-27",
+        "what": "trame onboard asks each person what awaits their act, approvals and adoptions, one question each (Questions, at the terminal on a machine), and gives it as their evidence on a yes (ProjectEvidence.give, through the engine); Onboarding gives the verdicts' words",
+        "fingerprint": "17f92d3915075885",
         "language": "shared"
       },
       "diagnostics": []
@@ -7008,7 +7048,7 @@
       "id": "scenarios.ByAPersonPlayed",
       "kind": "binding",
       "title": "Each way of merging where it is played",
-      "source": "src/scenarios.ts:1373",
+      "source": "src/scenarios.ts:1413",
       "status": "held",
       "fields": {
         "owner": "trame"
@@ -7019,7 +7059,7 @@
       "id": "scenarios.CallerKeptInMemory",
       "kind": "scenario",
       "title": "Who calls, kept in memory",
-      "source": "src/scenarios.ts:586",
+      "source": "src/scenarios.ts:589",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -7054,7 +7094,7 @@
       "id": "scenarios.DeviceInMemory",
       "kind": "scenario",
       "title": "The device, in memory",
-      "source": "src/scenarios.ts:939",
+      "source": "src/scenarios.ts:979",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -7096,7 +7136,7 @@
       "id": "scenarios.DrawsKeepTheirPromise",
       "kind": "scenario",
       "title": "Seeded draws keep their promise",
-      "source": "src/scenarios.ts:911",
+      "source": "src/scenarios.ts:951",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -7132,7 +7172,7 @@
       "id": "scenarios.EachWayOfMergingPlayed",
       "kind": "adr",
       "title": "Every way of merging is played",
-      "source": "src/scenarios.ts:1420",
+      "source": "src/scenarios.ts:1460",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -7148,7 +7188,7 @@
       "id": "scenarios.EnvironmentInMemoryKeeps",
       "kind": "scenario",
       "title": "An environment kept in memory",
-      "source": "src/scenarios.ts:880",
+      "source": "src/scenarios.ts:920",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -7190,7 +7230,7 @@
       "id": "scenarios.FormatsOfTheScenarios",
       "kind": "binding",
       "title": "The formats of the scenarios",
-      "source": "src/scenarios.ts:1153",
+      "source": "src/scenarios.ts:1193",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -7202,7 +7242,7 @@
       "id": "scenarios.HistoryOfTheScenarios",
       "kind": "binding",
       "title": "The scenarios' history, on GitHub",
-      "source": "src/scenarios.ts:1166",
+      "source": "src/scenarios.ts:1206",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -7214,7 +7254,7 @@
       "id": "scenarios.HistoryOnGitHubPlayed",
       "kind": "scenario",
       "title": "A project's history on GitHub",
-      "source": "src/scenarios.ts:1180",
+      "source": "src/scenarios.ts:1220",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -7237,7 +7277,7 @@
       "id": "scenarios.HowTheScenariosRun",
       "kind": "adr",
       "title": "How the library's scenarios run",
-      "source": "src/scenarios.ts:1310",
+      "source": "src/scenarios.ts:1350",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -7266,7 +7306,7 @@
       "id": "scenarios.LanguagesRead",
       "kind": "scenario",
       "title": "The languages read by the engine",
-      "source": "src/scenarios.ts:1008",
+      "source": "src/scenarios.ts:1048",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -7305,7 +7345,7 @@
       "id": "scenarios.LinesReadAnswersWritten",
       "kind": "scenario",
       "title": "A command's line read, its answer written",
-      "source": "src/scenarios.ts:1233",
+      "source": "src/scenarios.ts:1273",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -7363,7 +7403,7 @@
       "id": "scenarios.MembersGivenAsDecided",
       "kind": "scenario",
       "title": "Members given as decided",
-      "source": "src/scenarios.ts:1129",
+      "source": "src/scenarios.ts:1169",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -7397,7 +7437,7 @@
       "id": "scenarios.MembersOfTheScenarios",
       "kind": "binding",
       "title": "The members of the scenarios",
-      "source": "src/scenarios.ts:1088",
+      "source": "src/scenarios.ts:1128",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -7409,7 +7449,7 @@
       "id": "scenarios.MembersPlayedInMemory",
       "kind": "adr",
       "title": "Members kept in memory, in the scenarios",
-      "source": "src/scenarios.ts:1101",
+      "source": "src/scenarios.ts:1141",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -7425,7 +7465,7 @@
       "id": "scenarios.MembersScenarioData",
       "kind": "decision",
       "title": "What the members' scenario decides",
-      "source": "src/scenarios.ts:1115",
+      "source": "src/scenarios.ts:1155",
       "fields": {
         "owner": "trame",
         "value": {
@@ -7467,7 +7507,7 @@
       "id": "scenarios.MergedByAPersonPlayed",
       "kind": "scenario",
       "title": "Merged by a person, played",
-      "source": "src/scenarios.ts:1380",
+      "source": "src/scenarios.ts:1420",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -7490,7 +7530,7 @@
       "id": "scenarios.MergedOnceItHolds",
       "kind": "scenario",
       "title": "A pull request merged once it holds",
-      "source": "src/scenarios.ts:512",
+      "source": "src/scenarios.ts:515",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -7564,7 +7604,7 @@
       "id": "scenarios.MergedUnlessDecidedPlayed",
       "kind": "scenario",
       "title": "Merged unless people decided, played",
-      "source": "src/scenarios.ts:1406",
+      "source": "src/scenarios.ts:1446",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -7587,7 +7627,7 @@
       "id": "scenarios.MergedWhenItHoldsPlayed",
       "kind": "scenario",
       "title": "Merged when it holds, played",
-      "source": "src/scenarios.ts:1393",
+      "source": "src/scenarios.ts:1433",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -7610,7 +7650,7 @@
       "id": "scenarios.MergingByAPerson",
       "kind": "environment",
       "title": "Merged by a person",
-      "source": "src/scenarios.ts:1360",
+      "source": "src/scenarios.ts:1400",
       "fields": {
         "owner": "trame"
       },
@@ -7620,7 +7660,7 @@
       "id": "scenarios.MergingChecks",
       "kind": "catalog",
       "title": "What the scenarios of merging check",
-      "source": "src/scenarios.ts:1346",
+      "source": "src/scenarios.ts:1386",
       "fields": {
         "owner": "trame",
         "messages": "(function)"
@@ -7631,7 +7671,7 @@
       "id": "scenarios.MergingSamples",
       "kind": "decision",
       "title": "Ways of merging, played",
-      "source": "src/scenarios.ts:1327",
+      "source": "src/scenarios.ts:1367",
       "fields": {
         "owner": "trame",
         "value": {
@@ -7680,7 +7720,7 @@
       "id": "scenarios.NoFormatChosen",
       "kind": "scenario",
       "title": "Documents without a format",
-      "source": "src/scenarios.ts:1290",
+      "source": "src/scenarios.ts:1330",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -7705,7 +7745,7 @@
       "id": "scenarios.OnboardedByRole",
       "kind": "scenario",
       "title": "Onboarded by role",
-      "source": "src/scenarios.ts:726",
+      "source": "src/scenarios.ts:729",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -7738,7 +7778,7 @@
           "status": "passed"
         },
         {
-          "name": "Someone who holds every role ships every step, and nothing is left",
+          "name": "Someone who holds every role ships every step, and nothing is left but what awaits their act, said where nobody answers",
           "status": "passed"
         }
       ],
@@ -7748,7 +7788,7 @@
       "id": "scenarios.OnboardingScenarioData",
       "kind": "decision",
       "title": "What the onboarding's scenario decides",
-      "source": "src/scenarios.ts:366",
+      "source": "src/scenarios.ts:367",
       "fields": {
         "owner": "trame",
         "value": {
@@ -7760,7 +7800,9 @@
             "machine": [
               "doctor"
             ],
-            "dryRun": "--dry-run"
+            "dryRun": "--dry-run",
+            "approved": "approved",
+            "adopted": "adopted"
           },
           "me": "bea",
           "other": "ada",
@@ -7778,16 +7820,48 @@
               "title": "The packages on their registry",
               "role": "Administrators"
             }
-          ]
+          ],
+          "act": {
+            "amendment": "product.TwoReaders",
+            "title": "Two readers",
+            "why": "Each change read by two people"
+          }
         }
       },
+      "diagnostics": []
+    },
+    {
+      "id": "scenarios.OwnersActsAsked",
+      "kind": "scenario",
+      "title": "What awaits the owner's act, asked",
+      "source": "src/scenarios.ts:790",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "onboard": "commands.Onboard",
+          "questions": "tooling.QuestionsKept",
+          "evidence": "engine.EvidenceKept",
+          "data": "scenarios.OnboardingScenarioData",
+          "say": "commands.CommandWords",
+          "checks": "scenarios.ScenarioChecks",
+          "counts": "algebra.Counts"
+        },
+        "body": "(function)"
+      },
+      "result": [
+        {
+          "name": "What awaits the person's act is asked by its own question: given as their evidence on a yes, left on a no, said when refused; its author is never asked",
+          "status": "passed"
+        }
+      ],
       "diagnostics": []
     },
     {
       "id": "scenarios.PropagatedInOrder",
       "kind": "scenario",
       "title": "A version carried across the projects",
-      "source": "src/scenarios.ts:786",
+      "source": "src/scenarios.ts:826",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -7840,7 +7914,7 @@
       "id": "scenarios.PullRequestOpened",
       "kind": "scenario",
       "title": "A pull request opened",
-      "source": "src/scenarios.ts:452",
+      "source": "src/scenarios.ts:455",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -7916,7 +7990,7 @@
       "id": "scenarios.RepositoryInMemoryKeeps",
       "kind": "scenario",
       "title": "A repository kept in memory",
-      "source": "src/scenarios.ts:849",
+      "source": "src/scenarios.ts:889",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -7954,7 +8028,7 @@
       "id": "scenarios.RunningInMemory",
       "kind": "scenario",
       "title": "Running, in memory",
-      "source": "src/scenarios.ts:1030",
+      "source": "src/scenarios.ts:1070",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -8009,7 +8083,7 @@
       "id": "scenarios.RunsBroughtBackWhenAttested",
       "kind": "scenario",
       "title": "A run brought back only when GitHub attests it",
-      "source": "src/scenarios.ts:618",
+      "source": "src/scenarios.ts:621",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -8059,7 +8133,7 @@
       "id": "scenarios.ScenarioBringingBack",
       "kind": "function",
       "title": "Where the scenarios' runs are brought back from",
-      "source": "src/scenarios.ts:407",
+      "source": "src/scenarios.ts:410",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -8085,7 +8159,7 @@
       "id": "scenarios.ScenarioCommand",
       "kind": "decision",
       "title": "A command's line, in the scenarios",
-      "source": "src/scenarios.ts:1196",
+      "source": "src/scenarios.ts:1236",
       "fields": {
         "owner": "trame",
         "value": {
@@ -8192,7 +8266,7 @@
       "id": "scenarios.ScenarioData",
       "kind": "decision",
       "title": "What the library's scenarios are given",
-      "source": "src/scenarios.ts:219",
+      "source": "src/scenarios.ts:220",
       "fields": {
         "owner": "trame",
         "value": {
@@ -8556,7 +8630,7 @@
       "id": "scenarios.ScenarioOnboarding",
       "kind": "function",
       "title": "The onboarding of the scenarios",
-      "source": "src/scenarios.ts:387",
+      "source": "src/scenarios.ts:390",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -8571,7 +8645,7 @@
       "id": "scenarios.ScenarioPlaceOnGitHub",
       "kind": "function",
       "title": "Where the scenarios' project is on GitHub",
-      "source": "src/scenarios.ts:427",
+      "source": "src/scenarios.ts:430",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -8586,7 +8660,7 @@
       "id": "scenarios.ScenarioPropagation",
       "kind": "function",
       "title": "How the scenarios' versions are carried",
-      "source": "src/scenarios.ts:347",
+      "source": "src/scenarios.ts:348",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -8601,7 +8675,7 @@
       "id": "scenarios.ScenarioPullRequests",
       "kind": "function",
       "title": "How the scenarios' pull requests are opened",
-      "source": "src/scenarios.ts:337",
+      "source": "src/scenarios.ts:338",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -8616,7 +8690,7 @@
       "id": "scenarios.ScenarioSettings",
       "kind": "binding",
       "title": "The scenarios' settings",
-      "source": "src/scenarios.ts:437",
+      "source": "src/scenarios.ts:440",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -8628,7 +8702,7 @@
       "id": "scenarios.ScenarioSite",
       "kind": "function",
       "title": "How the scenarios' site is made",
-      "source": "src/scenarios.ts:417",
+      "source": "src/scenarios.ts:420",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -8643,7 +8717,7 @@
       "id": "scenarios.SiteMadeFromItsProjects",
       "kind": "scenario",
       "title": "A site made from its projects",
-      "source": "src/scenarios.ts:676",
+      "source": "src/scenarios.ts:679",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -8702,7 +8776,7 @@
       "id": "scenarios.TheOnboardedProject",
       "kind": "function",
       "title": "The project the onboarding's scenario compiles",
-      "source": "src/scenarios.ts:397",
+      "source": "src/scenarios.ts:400",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -8717,7 +8791,7 @@
       "id": "scenarios.ToolingInMemory",
       "kind": "scenario",
       "title": "The tooling, in memory",
-      "source": "src/scenarios.ts:973",
+      "source": "src/scenarios.ts:1013",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -8769,7 +8843,7 @@
       "id": "scenarios.WhenItHolds",
       "kind": "environment",
       "title": "Merged when it holds",
-      "source": "src/scenarios.ts:1366",
+      "source": "src/scenarios.ts:1406",
       "fields": {
         "owner": "trame"
       },
@@ -8779,7 +8853,7 @@
       "id": "scenarios.WhenItHoldsPlayed",
       "kind": "binding",
       "title": "Merged when it holds, where it is played",
-      "source": "src/scenarios.ts:1375",
+      "source": "src/scenarios.ts:1415",
       "status": "held",
       "fields": {
         "owner": "trame"
@@ -8790,7 +8864,7 @@
       "id": "scenarios.WithoutFormats",
       "kind": "environment",
       "title": "Without formats",
-      "source": "src/scenarios.ts:1284",
+      "source": "src/scenarios.ts:1324",
       "fields": {
         "owner": "trame"
       },
@@ -8881,6 +8955,11 @@
           {
             "node": "commands.CommandsOfALibrary",
             "via": "commands.LibraryCommands",
+            "obligation": "sdlc.DecisionsApplied"
+          },
+          {
+            "node": "commands.ActsAskedOneByOne",
+            "via": "commands.Onboard",
             "obligation": "sdlc.DecisionsApplied"
           },
           {
@@ -8975,6 +9054,11 @@
           },
           {
             "node": "scenarios.OnboardedByRole",
+            "via": "commands.Onboard",
+            "obligation": "sdlc.FunctionsVerified"
+          },
+          {
+            "node": "scenarios.OwnersActsAsked",
             "via": "commands.Onboard",
             "obligation": "sdlc.FunctionsVerified"
           },
@@ -9156,6 +9240,7 @@
           "algorithms.MultiplicativeHash",
           "algorithms.SeededDraws",
           "algorithms.Sha256",
+          "commands.ActsAskedOneByOne",
           "commands.BringBack",
           "commands.BringingBackSettings",
           "commands.CommandsOfALibrary",
@@ -9342,6 +9427,7 @@
           "scenarios.NoFormatChosen",
           "scenarios.OnboardedByRole",
           "scenarios.OnboardingScenarioData",
+          "scenarios.OwnersActsAsked",
           "scenarios.PropagatedInOrder",
           "scenarios.PullRequestOpened",
           "scenarios.ReadInTheEngine",
@@ -9415,9 +9501,15 @@
           "tooling.ProgramRunsInMemory",
           "tooling.ProgramRunsKept",
           "tooling.ProjectRepairs",
+          "tooling.Questions",
+          "tooling.QuestionsAtTheTerminal",
+          "tooling.QuestionsInMemory",
+          "tooling.QuestionsKept",
+          "tooling.QuestionWords",
           "tooling.StandardOptions",
           "tooling.ToolingAsPorts",
           "tooling.ToolWords",
+          "tooling.YesAnswers",
           "typescript.ArrayLiteral",
           "typescript.AsExpression",
           "typescript.Assignment",
@@ -9541,6 +9633,7 @@
           "algorithms.MultiplicativeHash",
           "algorithms.SeededDraws",
           "algorithms.Sha256",
+          "commands.ActsAskedOneByOne",
           "commands.BringBack",
           "commands.BringingBackSettings",
           "commands.CommandsOfALibrary",
@@ -9727,6 +9820,7 @@
           "scenarios.NoFormatChosen",
           "scenarios.OnboardedByRole",
           "scenarios.OnboardingScenarioData",
+          "scenarios.OwnersActsAsked",
           "scenarios.PropagatedInOrder",
           "scenarios.PullRequestOpened",
           "scenarios.ReadInTheEngine",
@@ -9800,9 +9894,15 @@
           "tooling.ProgramRunsInMemory",
           "tooling.ProgramRunsKept",
           "tooling.ProjectRepairs",
+          "tooling.Questions",
+          "tooling.QuestionsAtTheTerminal",
+          "tooling.QuestionsInMemory",
+          "tooling.QuestionsKept",
+          "tooling.QuestionWords",
           "tooling.StandardOptions",
           "tooling.ToolingAsPorts",
           "tooling.ToolWords",
+          "tooling.YesAnswers",
           "typescript.ArrayLiteral",
           "typescript.AsExpression",
           "typescript.Assignment",
@@ -10010,7 +10110,7 @@
       },
       "result": {
         "path": "src",
-        "code": "8df89b49"
+        "code": "9612e68c"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
@@ -10700,7 +10800,7 @@
       "id": "tooling.BrowserInMemory",
       "kind": "function",
       "title": "A browser kept in memory",
-      "source": "src/tooling.ts:497",
+      "source": "src/tooling.ts:572",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -10715,7 +10815,7 @@
       "id": "tooling.BrowserScripted",
       "kind": "port",
       "title": "Browser script",
-      "source": "src/tooling.ts:490",
+      "source": "src/tooling.ts:565",
       "fields": {
         "owner": "trame",
         "declaredEffects": []
@@ -10872,7 +10972,7 @@
       "id": "tooling.HeadlessBrowser",
       "kind": "port",
       "title": "Headless browser",
-      "source": "src/tooling.ts:394",
+      "source": "src/tooling.ts:469",
       "fields": {
         "owner": "trame",
         "declaredEffects": [
@@ -10889,7 +10989,7 @@
       "id": "tooling.HeadlessChromium",
       "kind": "decision",
       "title": "Chromium without a screen",
-      "source": "src/tooling.ts:426",
+      "source": "src/tooling.ts:501",
       "fields": {
         "owner": "trame",
         "value": {
@@ -11020,7 +11120,7 @@
       "id": "tooling.OriginSources",
       "kind": "port",
       "title": "The sources of each origin",
-      "source": "src/tooling.ts:622",
+      "source": "src/tooling.ts:697",
       "fields": {
         "owner": "trame",
         "declaredEffects": {
@@ -11051,7 +11151,7 @@
       "id": "tooling.PackageOrigins",
       "kind": "vocabulary",
       "title": "Where a package comes from",
-      "source": "src/tooling.ts:633",
+      "source": "src/tooling.ts:708",
       "fields": {
         "owner": "trame",
         "words": {
@@ -11066,7 +11166,7 @@
       "id": "tooling.PackageSources",
       "kind": "port",
       "title": "Where a package comes from",
-      "source": "src/tooling.ts:603",
+      "source": "src/tooling.ts:678",
       "fields": {
         "owner": "trame",
         "declaredEffects": {
@@ -11097,7 +11197,7 @@
       "id": "tooling.PlaywrightApi",
       "kind": "standard",
       "title": "Playwright's API",
-      "source": "src/tooling.ts:411",
+      "source": "src/tooling.ts:486",
       "fields": {
         "owner": "trame",
         "source": "Playwright documentation, class Page, event \"pageerror\"",
@@ -11115,7 +11215,7 @@
       "id": "tooling.PlaywrightBrowser",
       "kind": "implementation",
       "title": "Chromium, driven by Playwright",
-      "source": "src/tooling.ts:440",
+      "source": "src/tooling.ts:515",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -11135,7 +11235,7 @@
       "id": "tooling.PlaywrightBrowserInstalled",
       "kind": "implementation",
       "title": "Playwright's browser, installed",
-      "source": "src/tooling.ts:465",
+      "source": "src/tooling.ts:540",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -11152,7 +11252,7 @@
       "id": "tooling.PlaywrightPackage",
       "kind": "package",
       "title": "Playwright",
-      "source": "src/tooling.ts:401",
+      "source": "src/tooling.ts:476",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -11256,6 +11356,74 @@
       "diagnostics": []
     },
     {
+      "id": "tooling.Questions",
+      "kind": "port",
+      "title": "Questions asked",
+      "source": "src/tooling.ts:378",
+      "fields": {
+        "owner": "trame",
+        "declaredEffects": {
+          "ask": [
+            "terminal",
+            "asynchronous"
+          ]
+        }
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "tooling.QuestionsAtTheTerminal",
+      "kind": "implementation",
+      "title": "Questions at the terminal",
+      "source": "src/tooling.ts:407",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "yes": "tooling.YesAnswers",
+          "say": "tooling.QuestionWords"
+        },
+        "body": {
+          "file": "./code/tooling/questions-at-the-terminal.ts",
+          "language": "typescript"
+        }
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "tooling.QuestionsInMemory",
+      "kind": "function",
+      "title": "Questions asked in memory",
+      "source": "src/tooling.ts:429",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "body": "(function)"
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "tooling.QuestionsKept",
+      "kind": "port",
+      "title": "The questions a scenario keeps.",
+      "source": "src/tooling.ts:422",
+      "fields": {
+        "owner": "trame",
+        "declaredEffects": []
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "tooling.QuestionWords",
+      "kind": "catalog",
+      "title": "What a question says",
+      "source": "src/tooling.ts:393",
+      "fields": {
+        "owner": "trame",
+        "messages": "(function)"
+      },
+      "diagnostics": []
+    },
+    {
       "id": "tooling.StandardOptions",
       "kind": "decision",
       "title": "The options of every command",
@@ -11279,7 +11447,7 @@
       "id": "tooling.ToolingAsPorts",
       "kind": "adr",
       "title": "The SDLC's tooling is realized once",
-      "source": "src/tooling.ts:649",
+      "source": "src/tooling.ts:724",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -11292,10 +11460,27 @@
       "id": "tooling.ToolWords",
       "kind": "catalog",
       "title": "What the library's tools say",
-      "source": "src/tooling.ts:450",
+      "source": "src/tooling.ts:525",
       "fields": {
         "owner": "trame",
         "messages": "(function)"
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "tooling.YesAnswers",
+      "kind": "decision",
+      "title": "The answers that say yes",
+      "source": "src/tooling.ts:384",
+      "fields": {
+        "owner": "trame",
+        "value": [
+          "y",
+          "yes"
+        ],
+        "rejected": {
+          "Yes by default, on an empty line": "an act given for someone must be their yes, never their silence"
+        }
       },
       "diagnostics": []
     },
@@ -13277,6 +13462,26 @@
       "kind": "serves"
     },
     {
+      "from": "commands.ActsAskedOneByOne",
+      "to": "product.ChosenCommands",
+      "kind": "serves"
+    },
+    {
+      "from": "commands.ActsAskedOneByOne",
+      "to": "commands.Onboard",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "commands.ActsAskedOneByOne",
+      "to": "tooling.Questions",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "commands.ActsAskedOneByOne",
+      "to": "engine.ProjectEvidence",
+      "kind": "appliedBy"
+    },
+    {
       "from": "commands.BringBack",
       "to": "product.ChosenCommands",
       "kind": "serves"
@@ -13529,6 +13734,16 @@
     {
       "from": "commands.Onboard",
       "to": "tooling.ProgramRuns",
+      "kind": "deps"
+    },
+    {
+      "from": "commands.Onboard",
+      "to": "engine.ProjectEvidence",
+      "kind": "deps"
+    },
+    {
+      "from": "commands.Onboard",
+      "to": "tooling.Questions",
       "kind": "deps"
     },
     {
@@ -16567,6 +16782,46 @@
       "kind": "serves"
     },
     {
+      "from": "releases.R0_61_0",
+      "to": "product.CallersNamed",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_61_0",
+      "to": "product.ChosenCommands",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_61_0",
+      "to": "product.CitedNotCopied",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_61_0",
+      "to": "product.KnownDesigns",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_61_0",
+      "to": "product.RealizedOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_61_0",
+      "to": "product.SharedOperations",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_61_0",
+      "to": "product.SharedRules",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_61_0",
+      "to": "product.VersionsThatHold",
+      "kind": "serves"
+    },
+    {
       "from": "releases.R0_7_0",
       "to": "product.CitedNotCopied",
       "kind": "serves"
@@ -17843,6 +18098,11 @@
     },
     {
       "from": "scenarios.InMemory",
+      "to": "tooling.QuestionsInMemory",
+      "kind": "chooses"
+    },
+    {
+      "from": "scenarios.InMemory",
       "to": "scenarios.Test",
       "kind": "environments"
     },
@@ -18328,6 +18588,71 @@
     },
     {
       "from": "scenarios.OnboardedByRole",
+      "to": "algebra.Counts",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.OwnersActsAsked",
+      "to": "commands.Onboard",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.OwnersActsAsked",
+      "to": "tooling.QuestionsInMemory",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.OwnersActsAsked",
+      "to": "engine.EvidenceInMemory",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.OwnersActsAsked",
+      "to": "scenarios.TheOnboardedProject",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.OwnersActsAsked",
+      "to": "engine.ProjectCompiledHere",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.OwnersActsAsked",
+      "to": "scenarios.Test",
+      "kind": "env"
+    },
+    {
+      "from": "scenarios.OwnersActsAsked",
+      "to": "commands.Onboard",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.OwnersActsAsked",
+      "to": "tooling.QuestionsKept",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.OwnersActsAsked",
+      "to": "engine.EvidenceKept",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.OwnersActsAsked",
+      "to": "scenarios.OnboardingScenarioData",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.OwnersActsAsked",
+      "to": "commands.CommandWords",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.OwnersActsAsked",
+      "to": "scenarios.ScenarioChecks",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.OwnersActsAsked",
       "to": "algebra.Counts",
       "kind": "deps"
     },
@@ -19912,6 +20237,41 @@
       "kind": "deps"
     },
     {
+      "from": "tooling.QuestionsAtTheTerminal",
+      "to": "tooling.Questions",
+      "kind": "implements"
+    },
+    {
+      "from": "tooling.QuestionsAtTheTerminal",
+      "to": "tooling.YesAnswers",
+      "kind": "deps"
+    },
+    {
+      "from": "tooling.QuestionsAtTheTerminal",
+      "to": "tooling.QuestionWords",
+      "kind": "deps"
+    },
+    {
+      "from": "tooling.QuestionsInMemory",
+      "to": "product.RealizedOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "tooling.QuestionsInMemory",
+      "to": "tooling.Questions",
+      "kind": "implements"
+    },
+    {
+      "from": "tooling.QuestionsInMemory",
+      "to": "tooling.QuestionsKept",
+      "kind": "implements"
+    },
+    {
+      "from": "tooling.QuestionWords",
+      "to": "tooling.CommandLanguage",
+      "kind": "language"
+    },
+    {
       "from": "tooling.ToolingAsPorts",
       "to": "product.RealizedOnce",
       "kind": "serves"
@@ -20474,7 +20834,7 @@
     {
       "severity": "warning",
       "where": "evidence",
-      "what": "22 nodes of code a scenario or a rule's cases check, with branches they must run each way, and no measure of what they run that speaks of the code as it is: trame coverage measures it"
+      "what": "23 nodes of code a scenario or a rule's cases check, with branches they must run each way, and no measure of what they run that speaks of the code as it is: trame coverage measures it"
     }
   ]
 }

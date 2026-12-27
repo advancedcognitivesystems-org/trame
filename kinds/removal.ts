@@ -1,8 +1,8 @@
 import {
-  defineKind, field, optional, edge, hole, doc, keysOf, edgesOf, REMOVE, DateRole, Validity, KindName, ResolutionKind, ChangeWay,
+  defineKind, field, optional, edge, hole, doc, keysOf, REMOVE, DateRole, Validity, KindName, ClaimEdge, ResolutionKind, ChangeWay,
   type AnyNode, type Node, type Resolution, HoleCode,
 } from "../trame/kernel"
-import { approval } from "./approval"
+import { approvedBy } from "./approval"
 import words from "./words"
 
 const say = words()
@@ -16,7 +16,7 @@ const fields = {
 }
 const F = keysOf(fields)
 const edges = {
-  removes: edge.amends({ label: say.removalRemoves(), inverse: say.removalRemovedBy() }),
+  [ClaimEdge.removes]: edge.amends({ label: say.removalRemoves(), inverse: say.removalRemovedBy() }),
 }
 const E = keysOf(edges)
 
@@ -59,7 +59,7 @@ const kind = defineKind({
     if (!g.lib.values.isText(path) || g.lib.references.isWholeNode(path)) return [hole.error(HoleCode.removalOfTheWholeNode, say.removalOfTheWholeNode(), self.owner)]
     // Who answers for what it removes approves it, unless they wrote it.
     const owner = target.owner
-    const approved = owner === undefined || owner === self.owner || g.from(self).in(edgesOf(approval).approves).nodes().some((a) => a.owner === owner)
+    const approved = owner === undefined || owner === self.owner || approvedBy(self, owner, g)
     return [
       target.base(path) === undefined && hole.error(HoleCode.removalOfNothing, say.removalOfNothing(path, target.title), self.owner),
       !approved && hole.warning(HoleCode.amendmentAwaitsApproval, say.amendmentAwaitsApproval(owner, target.title), owner),

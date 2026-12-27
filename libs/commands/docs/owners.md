@@ -4,7 +4,7 @@
 
 | Owner | To decide or settle | Errors | To watch | Owns |
 |---|---|---|---|---|
-| trame | 0 | 0 | 3 | 102 |
+| trame | 0 | 0 | 4 | 102 |
 
 <a id="trame"></a>
 
@@ -12,6 +12,7 @@
 
 | Severity | Code | What | Where | Owner | Consequence |
 |---|---|---|---|---|---|
+| warning | `coverage-awaited` | 7 nodes of code a scenario or a rule's cases check, with branches they must run each way, and no measure of what they run that speaks of the code as it is: trame coverage measures it | evidence | trame |  |
 | warning | `shipment-awaits` | To ship: The commands of every project is unknown | [The next version](sdlc.md#NextVersion) | trame |  |
 | warning | `shipment-awaits` | To ship: The commands of every project is unknown | [On npm](sdlc.md#OnNpm) | trame |  |
 | warning | `artifact-stale` | Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again | [The commands of every project](sdlc.md#TheLibrary) | trame |  |
@@ -122,10 +123,3 @@
 | [What the libraries offer, taken: ThePageInABrowser](taken.md#PageTaken) | Technical choice | **held** |
 | [What libs/npm offers, taken: PublishedFromAMachine](taken.md#PublishedTaken) | Technical choice | **unknown** |
 | [Taken from the libraries](taken.md#TakenFromTheLibraries) | Architecture decision | **unknown** |
-
-## unassigned
-
-| Severity | Code | What | Where | Owner | Consequence |
-|---|---|---|---|---|---|
-| warning | `branch-untested` | 1 branch the scenarios and the rules' cases do not run each way: play the case that takes the way left: b.asked (src/code/coverage.ts:21, never run) | [Coverage](commands.md#Coverage) | to be assigned |  |
-| warning | `branch-untested` | 2 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: doc.id !== DocumentName.snapshot (src/code/payload.ts:24, never run), historyOnly (src/code/payload.ts:25, never the way at line 25) | [Payload](commands.md#Payload) | to be assigned |  |

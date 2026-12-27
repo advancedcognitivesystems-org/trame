@@ -1959,6 +1959,27 @@ Releases [Trame on the command line](architecture.md#TrameCli), assembled by [Ge
 - Released by: trame
 - Releases: [Trame on the command line](architecture.md#TrameCli)
 - Assembled by: [Generation 181](#G181)
+- Assembled: [Generation 183](#G183)
+
+<a id="G183"></a>
+
+### Generation 183
+
+`G183` · `src/releases.ts:2730`
+
+An approval of an amendment or a removal is evidence its owner gives, sealed, tied to it as written, never by its author (trame evidence <node> approved); the page offers it on the card
+
+Releases [Trame on the command line](architecture.md#TrameCli), assembled by [Generation 182](#G182).
+
+- Version: `g183`
+- Released on: 27 December 2026
+- Fingerprint: `5abe3e7476c71a0f`
+- Language: the repository's, shared
+- Language archived: `60ac14f76e65084a`
+
+- Released by: trame
+- Releases: [Trame on the command line](architecture.md#TrameCli)
+- Assembled by: [Generation 182](#G182)
 
 <a id="G19"></a>
 

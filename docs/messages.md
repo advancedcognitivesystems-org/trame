@@ -38,7 +38,7 @@ Decides 5 branches of the code:
 
 ### A catalog counts in its language
 
-`CountsInTheLanguage` · `src/messages.ts:989` · status: **held** · published
+`CountsInTheLanguage` · `src/messages.ts:999` · status: **held** · published
 
 A count and its noun follow the plural rules of the language the catalog is written in, with the forms the catalog writes for each category; nothing below the catalogs presumes a language.
 
@@ -61,7 +61,7 @@ Consequences: A catalog that counts receives the decided language and counts by 
 
 ### Messages of an advance
 
-`AdvanceMessages` · `src/messages.ts:900`
+`AdvanceMessages` · `src/messages.ts:910`
 
 What trame advance says as it goes, and what a generation says of itself.
 
@@ -160,7 +160,7 @@ What trame advance says as it goes, and what a generation says of itself.
 
 ### Messages of the commands
 
-`CommandMessages` · `src/messages.ts:372`
+`CommandMessages` · `src/messages.ts:373`
 
 What the commands print: summaries, usage, refusals.
 
@@ -390,8 +390,15 @@ What the commands print: summaries, usage, refusals.
     shipped: (title: string, target: string, dossier: string) => `shipped ${title} (${target}) · dossier: ${dossier}`,
     /** A measure asked by someone the graph does not declare (since g158). */
     measureByUndeclared: (by: string) => `${by} is no actor the graph declares: a measure is recorded as the evidence of whoever asks it`,
-    evidenceUsage: (passed: string, failed: string, adopted: string) =>
-      `trame evidence <node> ${passed}|${failed}|${adopted} --by <name> [--subject <row>] [--language <tag>] [--note "…"] [--url <where>]`,
+    evidenceUsage: (passed: string, failed: string, adopted: string, approved: string) =>
+      `trame evidence <node> ${passed}|${failed}|${adopted}|${approved} --by <name> [--subject <row>] [--language <tag>] [--note "…"] [--url <where>]`,
+    /** An approval given on what changes nothing of another node (since g183). */
+    approvesNothing: (title: string) => `${title} is no amendment nor removal: there is nothing to approve`,
+    /** An approval given by someone who does not answer for what it changes (since g183). */
+    notTheChangedsOwner: (by: string, title: string, changed: string, owner: string | undefined) =>
+      `${by} does not answer for ${changed}: ${title} is approved by its owner${owner === undefined ? "" : ` (${owner})`} or one of the team that is, for themselves`,
+    /** An approval of one's own amendment or removal (since g183). */
+    ownChange: (by: string, title: string) => `${by} wrote ${title}: whoever answers for what it changes approves it, never its author`,
     /** An adoption given on what adopts nothing (since g141). */
     adoptsNothing: (title: string) => `${title} adopts no decision of a library: there is nothing to adopt`,
     /** An adoption given by someone who does not own the decision that adopts (since g141). */
@@ -668,7 +675,7 @@ What the drivers say about a body: hidden dependencies, access to the platform, 
 
 ### Words of Trame's views
 
-`EngineViewWords` · `src/messages.ts:662`
+`EngineViewWords` · `src/messages.ts:670`
 
 What the views of Trame's own graph say: the catalogue of literals, the versions of the engine.
 
@@ -681,7 +688,7 @@ The messages are written in `../engine-views/words.ts`.
 
 ### Words of the kinds
 
-`KindWords` · `src/messages.ts:642`
+`KindWords` · `src/messages.ts:650`
 
 What the kinds say: their labels, the labels of their fields and edges, what their holes say, what they render. The kinds are files of the language, outside the graph: their words are a catalog all the same, which they call; a kind writes no text of its own.
 
@@ -750,7 +757,7 @@ What the laws of kinds and views report when one does not hold.
 
 ### Messages of the outputs
 
-`OutputMessages` · `src/messages.ts:345`
+`OutputMessages` · `src/messages.ts:346`
 
 What the machine outputs, the lock, the payload, the date bundle, the differences and the page say.
 
@@ -788,7 +795,7 @@ What the machine outputs, the lock, the payload, the date bundle, the difference
 
 ### Messages of the platform
 
-`PlatformMessages` · `src/messages.ts:672`
+`PlatformMessages` · `src/messages.ts:680`
 
 What the implementations of the ports say (the command line, the terminal, the processes).
 
@@ -825,7 +832,7 @@ What the implementations of the ports say (the command line, the terminal, the p
 
 ### Messages of the scenarios
 
-`ScenarioMessages` · `src/messages.ts:698`
+`ScenarioMessages` · `src/messages.ts:706`
 
 The names of the checks that the engine's scenarios make.
 
@@ -890,6 +897,8 @@ The names of the checks that the engine's scenarios make.
     measureByUndeclaredRefused: (by: string) => `A measure recorded as the evidence of ${by}, whom the example does not declare, is refused`,
     measureRecordedAndRead: (by: string) => `A measure recorded is ${by}'s evidence, sealed; the next build reads from it how the scenarios ran each branch, and awaits none`,
     measureInAFreshProcess: () => "The API's measure starts the engine again with its command measure and gives what it prints; a process that fails gives why",
+    approvalByOthersRefused: (author: string, stranger: string) => `${author}, who wrote the amendment, and ${stranger}, of no team that answers for what it changes, are refused its approval`,
+    approvalRecorded: (who: string) => `${who}, of the team that answers for what the amendment changes, approves it: the evidence is his, tied to the amendment as written, sealed, and it awaits no approval`,
     adoptionRecorded: (who: string) => `${who} adopts what his decision adopts: the evidence is his, tied to what it adopts as it is, sealed`,
     viewByItsName: (view: string) => `trame ${view}, named like no command of the project, prints the view`,
     versionShippedFirst: () => "The library's version is shipped through its graph before it is frozen: its dossier is written",
@@ -917,7 +926,7 @@ The names of the checks that the engine's scenarios make.
     shippedByItsRole: (shipment: string) => `${shipment} is refused to someone not of the role that ships it, and shipped by them as a dry run, which deploys nothing`,
     repositoryDryRun: () => "As a dry run, the repository left by hand says each part it would set, and nothing is set; once set, nothing would change",
     peopleDryRun: () => "As a dry run, each right missing is said and nothing given; once given, nothing would change, and who holds a role no role gives is said still",
-    trameOnboarding: () => "Trame's onboarding asks the machine by the engine's command doctor, and has a shipment say what it would change by the option of Trame's dry run",
+    trameOnboarding: () => "Trame's onboarding asks the machine by the engine's command doctor, has a shipment say what it would change by the option of Trame's dry run, and gives an owner's acts by the verdicts trame evidence takes",
     peopleReadAsLeft: () => "A repository its owner left alone is read: a maintainer holds no role, which is said",
     peopleGiven: () => "Giving the roles gives what is missing once, and the repository holds every role given, read back",
     peopleBeyondSaid: () => "Beside a stranger who holds a role the graph does not give, giving takes nothing away and fails naming them",
@@ -1031,7 +1040,7 @@ The names of the checks that the engine's scenarios make.
 - Owner: trame
 - Parameters: `language` ← [Language](#Language)
 - Written in: [Language](#Language)
-- Used by: [An adoption recorded](command-scenarios.md#AdoptionRecorded), [An advance, in memory](command-scenarios.md#AdvanceInMemory), [An advance that stops, or refuses its candidate](command-scenarios.md#AdvanceStopsOrRefuses), [A body is read and checked](command-scenarios.md#BodiesReadAndChecked), [The command line](command-scenarios.md#CommandLineChooses), [A component assembled](command-scenarios.md#ComponentAssembled), [A component run](command-scenarios.md#ComponentRun), [Declarations published](command-scenarios.md#DeclarationsPublished), [The doctor](command-scenarios.md#DoctorAsks), [The engine's API](command-scenarios.md#EngineApiGiven), [Evidence brought back](command-scenarios.md#EvidenceBroughtBack), [Evidence given for someone](command-scenarios.md#EvidenceForSomeone), [An example's output written again](command-scenarios.md#ExampleOutputRewritten), [The examples of a project, met](command-scenarios.md#ExamplesMet), [A library carries kinds](command-scenarios.md#KindsCarried), [The laws, tested by their command](command-scenarios.md#LawsTested), [A command of a library the project chooses](command-scenarios.md#LibraryCommandRun), [A library released](command-scenarios.md#LibraryReleased), [The manifest written](command-scenarios.md#ManifestWritten), [Measured on demand](command-scenarios.md#MeasuredOnDemand), [The packages audited](command-scenarios.md#PackagesAudited), [A project's packages installed where they lie](command-scenarios.md#PackagesInstalledWhereTheyLie), [The packages upgraded](command-scenarios.md#PackagesUpgraded), [The example's page, as it assembles it](command-scenarios.md#PageAsTheProjectAssemblesIt), [The page delivered](command-scenarios.md#PageDelivered), [A part of a value removed](command-scenarios.md#PartRemoved), [Only the parts a project chooses are published](command-scenarios.md#PartsChosenPublished), [A program given the person who ships](command-scenarios.md#ProgramsGivenThePerson), [A command of the project](command-scenarios.md#ProjectCommandRun), [A project repaired](command-scenarios.md#ProjectRepaired), [A project started](command-scenarios.md#ProjectStarted), [A published value changed](command-scenarios.md#PublishedValueChanged), [The registry filled](command-scenarios.md#RegistryFilled), [Shipments run, evidence given](command-scenarios.md#ShipmentsRun), [Stages shipped in order](command-scenarios.md#StagesShipped), [A Terraform module is checked](command-scenarios.md#TerraformModulesChecked), [A value amended](command-scenarios.md#ValueAmended), [Add-ons, in the order chosen](scenarios.md#AddOnsInOrder), [What an audience asks is written before the body](scenarios.md#AdmissionWrittenBeforeTheBody), [A body amended runs amended](scenarios.md#AmendedBodiesRun), [Each branch classed by what decides it](scenarios.md#BranchesClassed), [A compilation given back](scenarios.md#CompilationGivenBack), [The described engine compiles the example](scenarios.md#CompileExample), [V8 counts each way](scenarios.md#CountedEachWay), [The documents write in the decided language](scenarios.md#DocumentWords), [EngineReckons](scenarios.md#EngineReckons), [The graph as before](scenarios.md#GraphLikeBefore), [The rules that guard an entry point are built with it](scenarios.md#GuardsBuiltWithTheEntry), [A project judges harder, never softer](scenarios.md#JudgingHarder), [The laws of the kinds hold](scenarios.md#KindLaws), [A node named in a value](scenarios.md#NodesNamedInValues), [Another project read apart](scenarios.md#ReadApart), [A seal by a key an amendment declares](scenarios.md#SealByAnAmendedKey), [TypeScript 7 checks as TypeScript 6 does](scenarios.md#TypesCheckedAsTypeScriptSixChecks), [A generation advanced in one command](sdlc.md#AdvancedInOneCommand), [The roles are given as the graph gives them](sdlc.md#GivingThePeople), [The graph page is opened as a person would](sdlc.md#OpeningTheGraphPage), [Trame's settings, as std's commands read them](sdlc.md#OurCommandsSettled), [Trame's history is read on GitHub](sdlc.md#OurHistoryLinked), [The repository is set as the graph decides](sdlc.md#SettingTheRepository), [Trame's onboarding, as its line says it](sdlc.md#TrameOnboarding)
+- Used by: [An adoption recorded](command-scenarios.md#AdoptionRecorded), [An advance, in memory](command-scenarios.md#AdvanceInMemory), [An advance that stops, or refuses its candidate](command-scenarios.md#AdvanceStopsOrRefuses), [An approval recorded](command-scenarios.md#ApprovalRecorded), [A body is read and checked](command-scenarios.md#BodiesReadAndChecked), [The command line](command-scenarios.md#CommandLineChooses), [A component assembled](command-scenarios.md#ComponentAssembled), [A component run](command-scenarios.md#ComponentRun), [Declarations published](command-scenarios.md#DeclarationsPublished), [The doctor](command-scenarios.md#DoctorAsks), [The engine's API](command-scenarios.md#EngineApiGiven), [Evidence brought back](command-scenarios.md#EvidenceBroughtBack), [Evidence given for someone](command-scenarios.md#EvidenceForSomeone), [An example's output written again](command-scenarios.md#ExampleOutputRewritten), [The examples of a project, met](command-scenarios.md#ExamplesMet), [A library carries kinds](command-scenarios.md#KindsCarried), [The laws, tested by their command](command-scenarios.md#LawsTested), [A command of a library the project chooses](command-scenarios.md#LibraryCommandRun), [A library released](command-scenarios.md#LibraryReleased), [The manifest written](command-scenarios.md#ManifestWritten), [Measured on demand](command-scenarios.md#MeasuredOnDemand), [The packages audited](command-scenarios.md#PackagesAudited), [A project's packages installed where they lie](command-scenarios.md#PackagesInstalledWhereTheyLie), [The packages upgraded](command-scenarios.md#PackagesUpgraded), [The example's page, as it assembles it](command-scenarios.md#PageAsTheProjectAssemblesIt), [The page delivered](command-scenarios.md#PageDelivered), [A part of a value removed](command-scenarios.md#PartRemoved), [Only the parts a project chooses are published](command-scenarios.md#PartsChosenPublished), [A program given the person who ships](command-scenarios.md#ProgramsGivenThePerson), [A command of the project](command-scenarios.md#ProjectCommandRun), [A project repaired](command-scenarios.md#ProjectRepaired), [A project started](command-scenarios.md#ProjectStarted), [A published value changed](command-scenarios.md#PublishedValueChanged), [The registry filled](command-scenarios.md#RegistryFilled), [Shipments run, evidence given](command-scenarios.md#ShipmentsRun), [Stages shipped in order](command-scenarios.md#StagesShipped), [A Terraform module is checked](command-scenarios.md#TerraformModulesChecked), [A value amended](command-scenarios.md#ValueAmended), [Add-ons, in the order chosen](scenarios.md#AddOnsInOrder), [What an audience asks is written before the body](scenarios.md#AdmissionWrittenBeforeTheBody), [A body amended runs amended](scenarios.md#AmendedBodiesRun), [Each branch classed by what decides it](scenarios.md#BranchesClassed), [A compilation given back](scenarios.md#CompilationGivenBack), [The described engine compiles the example](scenarios.md#CompileExample), [V8 counts each way](scenarios.md#CountedEachWay), [The documents write in the decided language](scenarios.md#DocumentWords), [EngineReckons](scenarios.md#EngineReckons), [The graph as before](scenarios.md#GraphLikeBefore), [The rules that guard an entry point are built with it](scenarios.md#GuardsBuiltWithTheEntry), [A project judges harder, never softer](scenarios.md#JudgingHarder), [The laws of the kinds hold](scenarios.md#KindLaws), [A node named in a value](scenarios.md#NodesNamedInValues), [Another project read apart](scenarios.md#ReadApart), [A seal by a key an amendment declares](scenarios.md#SealByAnAmendedKey), [TypeScript 7 checks as TypeScript 6 does](scenarios.md#TypesCheckedAsTypeScriptSixChecks), [A generation advanced in one command](sdlc.md#AdvancedInOneCommand), [The roles are given as the graph gives them](sdlc.md#GivingThePeople), [The graph page is opened as a person would](sdlc.md#OpeningTheGraphPage), [Trame's settings, as std's commands read them](sdlc.md#OurCommandsSettled), [Trame's history is read on GitHub](sdlc.md#OurHistoryLinked), [The repository is set as the graph decides](sdlc.md#SettingTheRepository), [Trame's onboarding, as its line says it](sdlc.md#TrameOnboarding)
 - Applies: [A catalog counts in its language](#CountsInTheLanguage), [The words are in catalogs](principles.md#WordsInCatalogs)
 
 <a id="ViewMessages"></a>
@@ -1082,6 +1091,7 @@ What the loading of views and the compilation API say.
     giveApproves: () => "Approves",
     giveAsksChanges: () => "Asks for changes",
     giveAdopts: () => "Adopts the library's decisions as they say now",
+    giveApprovesTheChange: () => "Approves it, as it is written",
     bodyLabel: () => "Body",
     provisioningLabel: () => "Provisioning",
     parametersLabel: () => "Parameters",
@@ -1107,7 +1117,7 @@ What the loading of views and the compilation API say.
 
 ### Words of the views
 
-`ViewWords` · `src/messages.ts:652`
+`ViewWords` · `src/messages.ts:660`
 
 What the views say: their titles, their introductions, their headings, what they say of the graph.
 

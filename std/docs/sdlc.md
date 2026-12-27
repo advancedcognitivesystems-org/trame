@@ -284,7 +284,7 @@ The library as its people write it: what a version freezes, and what projects im
 - Path: `src`
 - Leaves out the modules: `packages`, `releases`, `sdlc`, `taken`
 
-Built 26 December 2026 by claude, fingerprint `d6b7f6f903d5b4d2c65552b78146984e141b7cd23ceff61ae990ee8745e0aabf`.
+Built 27 December 2026 by claude, fingerprint `3f70bdeff94c789cd058c66d3e9781afdb42a764bbcd8fa34640b845860db2ef`.
 
 Shipped by [The next version](#NextVersion) 10 November 2026, fingerprint `899a945c8e6cedd8f5b631d42814486280ce02f0b93c4e2b7dac85775c2c8c9d`.
 
@@ -398,6 +398,8 @@ Shipped by [The next version](#NextVersion) 26 December 2026, fingerprint `285e6
 
 Shipped by [The next version](#NextVersion) 26 December 2026, fingerprint `d6b7f6f903d5b4d2c65552b78146984e141b7cd23ceff61ae990ee8745e0aabf`.
 
+Shipped by [The next version](#NextVersion) 27 December 2026, fingerprint `3f70bdeff94c789cd058c66d3e9781afdb42a764bbcd8fa34640b845860db2ef`.
+
 - Owner: trame
 - A version of the project: true
 - Leaves out the modules: packages, releases, sdlc, taken
@@ -420,6 +422,7 @@ A version of the standard library, for the projects that import it: shipped by t
 | [The standard library](#TheLibrary) | **unknown** | shipped |
 | [Each caller is kept to their own records](access.md#KeptToTheirOwn) | **held** | [Its decisions applied](#DecisionsApplied), for [The caller kept in memory](access.md#CallerInMemory) |
 | [A library offers commands, a project chooses them](commands.md#CommandsOfALibrary) | **held** | [Its decisions applied](#DecisionsApplied), for [The library's commands](commands.md#LibraryCommands) |
+| [What awaits the owner's act, asked one by one](commands.md#ActsAskedOneByOne) | **held** | [Its decisions applied](#DecisionsApplied), for [Onboard](commands.md#Onboard) |
 | [The onboarding is the graph's](commands.md#OnboardingOfTheGraph) | **held** | [Its decisions applied](#DecisionsApplied), for [Onboard](commands.md#Onboard) |
 | [The engine is a provider](engine.md#EngineAsAProvider) | **held** | [Its decisions applied](#DecisionsApplied), for [Evidence kept in memory](engine.md#EvidenceInMemory) |
 | [The device's services, as ports](platform.md#DeviceAsPorts) | **held** | [Its decisions applied](#DecisionsApplied), for [Animation frames](platform.md#AnimationFrames) |
@@ -438,6 +441,7 @@ A version of the standard library, for the projects that import it: shipped by t
 | [A site made from its projects](scenarios.md#SiteMadeFromItsProjects) | **held** | [Its functions verified](#FunctionsVerified), for [Make the repository's site](commands.md#MakeSite) |
 | [A pull request merged once it holds](scenarios.md#MergedOnceItHolds) | **held** | [Its functions verified](#FunctionsVerified), for [Merge a pull request](commands.md#MergePullRequest) |
 | [Onboarded by role](scenarios.md#OnboardedByRole) | **held** | [Its functions verified](#FunctionsVerified), for [Onboard](commands.md#Onboard) |
+| [What awaits the owner's act, asked](scenarios.md#OwnersActsAsked) | **held** | [Its functions verified](#FunctionsVerified), for [Onboard](commands.md#Onboard) |
 | [A pull request opened](scenarios.md#PullRequestOpened) | **held** | [Its functions verified](#FunctionsVerified), for [Open a pull request](commands.md#OpenPullRequest) |
 | [A version carried across the projects](scenarios.md#PropagatedInOrder) | **held** | [Its functions verified](#FunctionsVerified), for [Propagate](commands.md#Propagate) |
 | [A build writes the documents and the graph](../.trame/commands/docs/scenarios.md#BuildWritesTheDocuments) | **held** | [Its functions verified](#FunctionsVerified), for [A project compiled by the engine that plays the scenario](engine.md#ProjectCompiledHere) |
@@ -470,7 +474,7 @@ A version of the standard library, for the projects that import it: shipped by t
 | [The repository's workflows, trusted again](../.trame/npm/docs/scenarios.md#RepositoryTrusted) | **held** | [Its functions verified](#FunctionsVerified), for [Programs run in memory](tooling.md#ProgramRunsInMemory) |
 | [Playwright](tooling.md#PlaywrightPackage) | **held** | [Its packages safe](#PackagesSafe), for [Chromium, driven by Playwright](tooling.md#PlaywrightBrowser) |
 
-Shipped 26 December 2026 by claude; its dossier: `evidence/shipments/NextVersion-2026-12-26-779f0de3.json`.
+Shipped 27 December 2026 by claude; its dossier: `evidence/shipments/NextVersion-2026-12-27-c9c226b3.json`.
 
 - Owner: trame
 - Ships: [The standard library](#TheLibrary)
@@ -514,7 +518,7 @@ The workflow that checks each pull request, written by trame ship from the graph
 | [The npm workflow](#NpmWorkflow) | **held** | shipped |
 | [The pull requests' workflow](#PullRequestWorkflow) | **held** | shipped |
 
-Shipped 27 December 2026 by claude; its dossier: `evidence/shipments/RunnersWritten-2026-12-27-e480e4d3.json`.
+Shipped 27 December 2026 by claude; its dossier: `evidence/shipments/RunnersWritten-2026-12-27-3eebede7.json`.
 
 - Owner: trame
 - Ships: [The pull requests' workflow](#PullRequestWorkflow), [The npm workflow](#NpmWorkflow)

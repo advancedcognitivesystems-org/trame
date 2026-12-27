@@ -405,6 +405,22 @@
       }
     },
     {
+      "id": "commands.ActsAskedOneByOne",
+      "kind": "adr",
+      "title": "What awaits the owner's act, asked one by one",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "context": "An owner's acts, approving an amendment or adopting a library's decisions, waited until someone remembered them: written in the code at the owner's word, or typed by hand with trame evidence.",
+        "consequences": "After the steps, onboard reads the graph's issues that await the person's act (an approval of what they answer for and did not write, an adoption of what their decision adopts) and asks each by its own question (Questions: the terminal on a machine, nobody where there is none); on a yes it gives it as their evidence through the engine (ProjectEvidence), which seals it and refuses what is not theirs to give; on a no it leaves it; where nobody can answer, it only says it.",
+        "rejected": {
+          "Approve everything listed at once (--approve)": "decided by ghalaax on 27 December: each act its own question, nothing given without a yes",
+          "Approvals written in the code by onboard": "decided by ghalaax on 27 December: an approval is the owner's evidence, sealed, given by the engine",
+          "Only approvals": "decided by ghalaax on 27 December: an adoption awaits its owner's act the same way"
+        }
+      }
+    },
+    {
       "id": "commands.BringBack",
       "kind": "entry",
       "title": "Bring a run back",
@@ -577,6 +593,8 @@
           "propagation": "commands.PropagationSettings",
           "project": "engine.TheProject",
           "programs": "tooling.ProgramRuns",
+          "evidence": "engine.ProjectEvidence",
+          "questions": "tooling.Questions",
           "say": "commands.CommandWords",
           "exit": "system.ExitStatus",
           "detailed": "system.DetailedExitCodes",
@@ -962,6 +980,11 @@
         "owner": "trame",
         "declaredEffects": {
           "bringBack": [
+            "read",
+            "write",
+            "asynchronous"
+          ],
+          "give": [
             "read",
             "write",
             "asynchronous"
@@ -2809,10 +2832,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "trame",
-        "version": "182",
+        "version": "183",
         "joins": "language",
         "from": "path",
-        "at": "../generations/g182"
+        "at": "../generations/g183"
       }
     },
     {
@@ -4108,6 +4131,19 @@
         "date": "2026-12-26",
         "what": "trame onboard reads its steps from the graph: the machine asked first, then each shipment of the onboarding (onboarding, by its role) the person's role ships, the others shipped as a dry run whose status says whether they wait (DetailedExitCodes, as Terraform's plan says); OnboardingSettings gives only the words of the line",
         "fingerprint": "3d09b451d3f09c8c",
+        "language": "shared"
+      }
+    },
+    {
+      "id": "releases.R0_61_0",
+      "kind": "release",
+      "title": "Version 0.61.0",
+      "fields": {
+        "owner": "trame",
+        "version": "0.61.0",
+        "date": "2026-12-27",
+        "what": "trame onboard asks each person what awaits their act, approvals and adoptions, one question each (Questions, at the terminal on a machine), and gives it as their evidence on a yes (ProjectEvidence.give, through the engine); Onboarding gives the verdicts' words",
+        "fingerprint": "17f92d3915075885",
         "language": "shared"
       }
     },
@@ -6147,7 +6183,9 @@
             "machine": [
               "doctor"
             ],
-            "dryRun": "--dry-run"
+            "dryRun": "--dry-run",
+            "approved": "approved",
+            "adopted": "adopted"
           },
           "me": "bea",
           "other": "ada",
@@ -6165,8 +6203,32 @@
               "title": "The packages on their registry",
               "role": "Administrators"
             }
-          ]
+          ],
+          "act": {
+            "amendment": "product.TwoReaders",
+            "title": "Two readers",
+            "why": "Each change read by two people"
+          }
         }
+      }
+    },
+    {
+      "id": "scenarios.OwnersActsAsked",
+      "kind": "scenario",
+      "title": "What awaits the owner's act, asked",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "onboard": "commands.Onboard",
+          "questions": "tooling.QuestionsKept",
+          "evidence": "engine.EvidenceKept",
+          "data": "scenarios.OnboardingScenarioData",
+          "say": "commands.CommandWords",
+          "checks": "scenarios.ScenarioChecks",
+          "counts": "algebra.Counts"
+        },
+        "body": "(function)"
       }
     },
     {
@@ -8303,6 +8365,64 @@
       }
     },
     {
+      "id": "tooling.Questions",
+      "kind": "port",
+      "title": "Questions asked",
+      "fields": {
+        "owner": "trame",
+        "declaredEffects": {
+          "ask": [
+            "terminal",
+            "asynchronous"
+          ]
+        }
+      }
+    },
+    {
+      "id": "tooling.QuestionsAtTheTerminal",
+      "kind": "implementation",
+      "title": "Questions at the terminal",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "yes": "tooling.YesAnswers",
+          "say": "tooling.QuestionWords"
+        },
+        "body": {
+          "file": "./code/tooling/questions-at-the-terminal.ts",
+          "language": "typescript"
+        }
+      }
+    },
+    {
+      "id": "tooling.QuestionsInMemory",
+      "kind": "function",
+      "title": "Questions asked in memory",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "body": "(function)"
+      }
+    },
+    {
+      "id": "tooling.QuestionsKept",
+      "kind": "port",
+      "title": "The questions a scenario keeps.",
+      "fields": {
+        "owner": "trame",
+        "declaredEffects": []
+      }
+    },
+    {
+      "id": "tooling.QuestionWords",
+      "kind": "catalog",
+      "title": "What a question says",
+      "fields": {
+        "owner": "trame",
+        "messages": "(function)"
+      }
+    },
+    {
       "id": "tooling.StandardOptions",
       "kind": "decision",
       "title": "The options of every command",
@@ -8338,6 +8458,21 @@
       "fields": {
         "owner": "trame",
         "messages": "(function)"
+      }
+    },
+    {
+      "id": "tooling.YesAnswers",
+      "kind": "decision",
+      "title": "The answers that say yes",
+      "fields": {
+        "owner": "trame",
+        "value": [
+          "y",
+          "yes"
+        ],
+        "rejected": {
+          "Yes by default, on an empty line": "an act given for someone must be their yes, never their silence"
+        }
       }
     },
     {
@@ -9820,6 +9955,26 @@
       "kind": "serves"
     },
     {
+      "from": "commands.ActsAskedOneByOne",
+      "to": "product.ChosenCommands",
+      "kind": "serves"
+    },
+    {
+      "from": "commands.ActsAskedOneByOne",
+      "to": "commands.Onboard",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "commands.ActsAskedOneByOne",
+      "to": "tooling.Questions",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "commands.ActsAskedOneByOne",
+      "to": "engine.ProjectEvidence",
+      "kind": "appliedBy"
+    },
+    {
       "from": "commands.BringBack",
       "to": "product.ChosenCommands",
       "kind": "serves"
@@ -10072,6 +10227,16 @@
     {
       "from": "commands.Onboard",
       "to": "tooling.ProgramRuns",
+      "kind": "deps"
+    },
+    {
+      "from": "commands.Onboard",
+      "to": "engine.ProjectEvidence",
+      "kind": "deps"
+    },
+    {
+      "from": "commands.Onboard",
+      "to": "tooling.Questions",
       "kind": "deps"
     },
     {
@@ -13110,6 +13275,46 @@
       "kind": "serves"
     },
     {
+      "from": "releases.R0_61_0",
+      "to": "product.CallersNamed",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_61_0",
+      "to": "product.ChosenCommands",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_61_0",
+      "to": "product.CitedNotCopied",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_61_0",
+      "to": "product.KnownDesigns",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_61_0",
+      "to": "product.RealizedOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_61_0",
+      "to": "product.SharedOperations",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_61_0",
+      "to": "product.SharedRules",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_61_0",
+      "to": "product.VersionsThatHold",
+      "kind": "serves"
+    },
+    {
       "from": "releases.R0_7_0",
       "to": "product.CitedNotCopied",
       "kind": "serves"
@@ -14386,6 +14591,11 @@
     },
     {
       "from": "scenarios.InMemory",
+      "to": "tooling.QuestionsInMemory",
+      "kind": "chooses"
+    },
+    {
+      "from": "scenarios.InMemory",
       "to": "scenarios.Test",
       "kind": "environments"
     },
@@ -14871,6 +15081,71 @@
     },
     {
       "from": "scenarios.OnboardedByRole",
+      "to": "algebra.Counts",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.OwnersActsAsked",
+      "to": "commands.Onboard",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.OwnersActsAsked",
+      "to": "tooling.QuestionsInMemory",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.OwnersActsAsked",
+      "to": "engine.EvidenceInMemory",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.OwnersActsAsked",
+      "to": "scenarios.TheOnboardedProject",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.OwnersActsAsked",
+      "to": "engine.ProjectCompiledHere",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.OwnersActsAsked",
+      "to": "scenarios.Test",
+      "kind": "env"
+    },
+    {
+      "from": "scenarios.OwnersActsAsked",
+      "to": "commands.Onboard",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.OwnersActsAsked",
+      "to": "tooling.QuestionsKept",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.OwnersActsAsked",
+      "to": "engine.EvidenceKept",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.OwnersActsAsked",
+      "to": "scenarios.OnboardingScenarioData",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.OwnersActsAsked",
+      "to": "commands.CommandWords",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.OwnersActsAsked",
+      "to": "scenarios.ScenarioChecks",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.OwnersActsAsked",
       "to": "algebra.Counts",
       "kind": "deps"
     },
@@ -16203,6 +16478,41 @@
       "from": "tooling.ProgramRunsInMemory",
       "to": "tooling.Files",
       "kind": "deps"
+    },
+    {
+      "from": "tooling.QuestionsAtTheTerminal",
+      "to": "tooling.Questions",
+      "kind": "implements"
+    },
+    {
+      "from": "tooling.QuestionsAtTheTerminal",
+      "to": "tooling.YesAnswers",
+      "kind": "deps"
+    },
+    {
+      "from": "tooling.QuestionsAtTheTerminal",
+      "to": "tooling.QuestionWords",
+      "kind": "deps"
+    },
+    {
+      "from": "tooling.QuestionsInMemory",
+      "to": "product.RealizedOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "tooling.QuestionsInMemory",
+      "to": "tooling.Questions",
+      "kind": "implements"
+    },
+    {
+      "from": "tooling.QuestionsInMemory",
+      "to": "tooling.QuestionsKept",
+      "kind": "implements"
+    },
+    {
+      "from": "tooling.QuestionWords",
+      "to": "tooling.CommandLanguage",
+      "kind": "language"
     },
     {
       "from": "tooling.ToolingAsPorts",

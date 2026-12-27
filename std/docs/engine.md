@@ -33,7 +33,7 @@ Source: Trame, the prelude (trame/kernel.ts: refOf, getPath)
 
 ### The engine is a provider
 
-`EngineAsAProvider` · `src/engine.ts:189` · status: **held** · published
+`EngineAsAProvider` · `src/engine.ts:210` · status: **held** · published
 
 What a command needs of the engine (the project compiled at a date, with what a view receives; a language read; later the evidence, the assembly, the publication, the engine's identity) is a port of the library, realized by an adapter that reads the API the language defines; a command, or a language, of a library or a project reaches the engine only through them.
 
@@ -57,7 +57,7 @@ Consequences: Every command reaches the engine the same way, through ports versi
 
 ### The evidence a scenario keeps
 
-`EvidenceKept` · `src/engine.ts:142`
+`EvidenceKept` · `src/engine.ts:153`
 
 What a scenario sets of the project's evidence kept in memory, and reads of it.
 
@@ -79,13 +79,13 @@ What a scenario sets of the project's evidence kept in memory, and reads of it.
 - Owner: trame
 - Applies: [The engine is a provider](#EngineAsAProvider)
 - Implemented by: [Evidence kept in memory](#EvidenceInMemory)
-- Used by: [A run brought back only when GitHub attests it](scenarios.md#RunsBroughtBackWhenAttested)
+- Used by: [What awaits the owner's act, asked](scenarios.md#OwnersActsAsked), [A run brought back only when GitHub attests it](scenarios.md#RunsBroughtBackWhenAttested)
 
 <a id="LanguageReading"></a>
 
 ### Reading a language
 
-`LanguageReading` · `src/engine.ts:169`
+`LanguageReading` · `src/engine.ts:190`
 
 The reader of the languages bodies are written in (tree-sitter): it loads a language's grammar, reads an example of it, and says which predicates of its queries tree-sitter keeps aside. A language node names it as its reader. It reads back a text written in the language too (since 0.32.0): what a page writes, before it is given.
 
@@ -115,13 +115,14 @@ The reader of the languages bodies are written in (tree-sitter): it loads a lang
 
 ### The project's evidence
 
-`ProjectEvidence` · `src/engine.ts:119`
+`ProjectEvidence` · `src/engine.ts:126`
 
-What the engine records of the project a command runs for: so far, what a run elsewhere kept, brought back (D2).
+What the engine records of the project a command runs for: what a run elsewhere kept, brought back (D2); what a person gives, as trame evidence records it (std 0.61.0).
 
 | Method | What it may do |
 |---|---|
 | `bringBack` | read, write, asynchronous |
+| `give` | read, write, asynchronous |
 
 | Environment | Answered by | Chosen by |
 |---|---|---|
@@ -140,8 +141,8 @@ What the engine records of the project a command runs for: so far, what a run el
 
 - Owner: trame
 - Effects: asynchronous, read, write
-- Used by: [Bring a run back](commands.md#BringBack)
-- Applies: [The engine is a provider](#EngineAsAProvider)
+- Applies: [What awaits the owner's act, asked one by one](commands.md#ActsAskedOneByOne), [The engine is a provider](#EngineAsAProvider)
+- Used by: [Bring a run back](commands.md#BringBack), [Onboard](commands.md#Onboard)
 - Implemented by: [Evidence kept in memory](#EvidenceInMemory), [Recorded by the engine](#EvidenceInTheEngine)
 
 <a id="ProjectOfTheScenario"></a>
@@ -195,10 +196,14 @@ The project a command runs for, compiled at the day its command line says: what 
 | [Browser](taken.md#Browser) | none | — |
 | [Local](taken.md#Local) | [The project the engine prepared](#ProjectInTheEngine) | [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken) |
 
-Decides 14 branches of the code:
+Decides 18 branches of the code:
 
-- [Onboard](commands.md#Onboard), `src/code/commands/onboard.ts:53`, Rule, `status === exit.success`
-- [Onboard](commands.md#Onboard), `src/code/commands/onboard.ts:54`, Rule, `status === detailed.changes`
+- [Onboard](commands.md#Onboard), `src/code/commands/onboard.ts:54`, Rule, `status === exit.success`
+- [Onboard](commands.md#Onboard), `src/code/commands/onboard.ts:55`, Rule, `status === detailed.changes`
+- [Onboard](commands.md#Onboard), `src/code/commands/onboard.ts:71`, Rule, `issue.node !== undefined && answering(issue.owner) && (a.verdict !== settings.approved || issue.node.owner !== by)`
+- [Onboard](commands.md#Onboard), `src/code/commands/onboard.ts:75`, Rule, `verdict === settings.approved`
+- [Onboard](commands.md#Onboard), `src/code/commands/onboard.ts:76`, Rule, `answer === undefined`
+- [Onboard](commands.md#Onboard), `src/code/commands/onboard.ts:77`, Rule, `!answer`
 - [Published on npm](../.trame/npm/docs/publication.md#PublishOnNpm), `.trame/npm/src/code/publish-on-npm.ts:23`, Rule, `onNpm === undefined`
 - [Published on npm](../.trame/npm/docs/publication.md#PublishOnNpm), `.trame/npm/src/code/publish-on-npm.ts:34`, Rule, `first === true && cli.versions(onNpm).includes(placeholder.stage)`
 - [Published on npm](../.trame/npm/docs/publication.md#PublishOnNpm), `.trame/npm/src/code/publish-on-npm.ts:35`, Rule, `deprecates`
@@ -224,12 +229,13 @@ Decides 14 branches of the code:
 
 ### Evidence kept in memory
 
-`EvidenceInMemory` · `src/engine.ts:149` · status: **held**
+`EvidenceInMemory` · `src/engine.ts:160` · status: **held**
 
 In a scenario, what is brought back is kept as it was handed, and answered as the scenario says, in its order; once its answers are spent, it adds nothing. What the engine does with it is played by the engine's own scenarios.
 
-1 branch:
+2 branches:
 
+- Data: 1
 - Own workings: 1
 
 - Owner: trame
@@ -239,7 +245,7 @@ In a scenario, what is brought back is kept as it was handed, and answered as th
 - Implements: [The project's evidence](#ProjectEvidence), [The evidence a scenario keeps](#EvidenceKept)
 - Applies: [The engine is a provider](#EngineAsAProvider)
 - Chosen by: [In memory](scenarios.md#InMemory)
-- Verified by: [A run brought back only when GitHub attests it](scenarios.md#RunsBroughtBackWhenAttested)
+- Verified by: [What awaits the owner's act, asked](scenarios.md#OwnersActsAsked), [A run brought back only when GitHub attests it](scenarios.md#RunsBroughtBackWhenAttested)
 
 ## Message catalog
 
@@ -256,6 +262,7 @@ In a scenario, what is brought back is kept as it was handed, and answered as th
     noEngine: () => "no engine runs this program: its commands are typed through trame, which runs them in its own process",
     nothingPrepared: () => "the engine prepared no project for this command: it runs it from a project's directory",
     noWayBack: () => "the engine that runs this command brings no evidence back: it takes a generation since g149",
+    noEvidenceGiven: () => "the engine that runs this command records no evidence a person gives: it takes a generation since g146",
   })
 ```
 
@@ -271,13 +278,13 @@ In a scenario, what is brought back is kept as it was handed, and answered as th
 
 ### Recorded by the engine
 
-`EvidenceInTheEngine` · `src/engine.ts:126`
+`EvidenceInTheEngine` · `src/engine.ts:133`
 
 On a machine, the evidence of the project the engine prepared for the command is recorded by the engine, through its API (since g149). Run without an engine, or by one that brings nothing back, it says so.
 
-3 branches:
+4 branches:
 
-- Own workings: 3
+- Own workings: 4
 
 - Owner: trame
 - Parameters: `say` ← [What the engine's adapters say](#EngineWords)
@@ -289,7 +296,7 @@ On a machine, the evidence of the project the engine prepared for the command is
 
 ### A project compiled by the engine that plays the scenario
 
-`ProjectCompiledHere` · `src/engine.ts:100` · status: **held**
+`ProjectCompiledHere` · `src/engine.ts:101` · status: **held**
 
 In a scenario, the project at hand is the one the scenario names (a project of the library's own), compiled at the day it says by the engine that plays the scenario, checked as the dispatch checks one; once. What a command computes from the graph is then played on a real graph, only the platform kept in memory.
 
@@ -301,7 +308,7 @@ In a scenario, the project at hand is the one the scenario names (a project of t
 - Parameters: `chosen` ← [The project of a scenario](#ProjectOfTheScenario) · `say` ← [What the engine's adapters say](#EngineWords)
 - Body: `./code/engine/project-compiled-here.ts` (typescript)
 - Implements: [The project at hand](#TheProject)
-- Verified by: [A build writes the documents and the graph](../.trame/commands/docs/scenarios.md#BuildWritesTheDocuments), [A payload of the graph](../.trame/commands/docs/scenarios.md#PayloadOfTheSmallProject), [After a build, nothing changes](../.trame/commands/docs/scenarios.md#PlanAfterTheSameBuild), [A plan says what a build would change](../.trame/commands/docs/scenarios.md#PlanSaysWhatChanges), [Without a build, a plan says so](../.trame/commands/docs/scenarios.md#PlanWithoutABuild), [A snapshot writes the graph in force](../.trame/commands/docs/scenarios.md#SnapshotTaken), [A view answers its document](../.trame/commands/docs/scenarios.md#ViewAnswersItsDocument), [Onboarded by role](scenarios.md#OnboardedByRole)
+- Verified by: [A build writes the documents and the graph](../.trame/commands/docs/scenarios.md#BuildWritesTheDocuments), [A payload of the graph](../.trame/commands/docs/scenarios.md#PayloadOfTheSmallProject), [After a build, nothing changes](../.trame/commands/docs/scenarios.md#PlanAfterTheSameBuild), [A plan says what a build would change](../.trame/commands/docs/scenarios.md#PlanSaysWhatChanges), [Without a build, a plan says so](../.trame/commands/docs/scenarios.md#PlanWithoutABuild), [A snapshot writes the graph in force](../.trame/commands/docs/scenarios.md#SnapshotTaken), [A view answers its document](../.trame/commands/docs/scenarios.md#ViewAnswersItsDocument), [Onboarded by role](scenarios.md#OnboardedByRole), [What awaits the owner's act, asked](scenarios.md#OwnersActsAsked)
 - Chosen by: [Compiled by the engine that plays them](../.trame/commands/docs/scenarios.md#CompiledByTheEngine), [The command, on a real graph](../.trame/npm/docs/scenarios.md#CompiledByTheEngine), [The project of the onboarding's scenario, compiled by the engine that plays it](scenarios.md#CompiledByTheEngine)
 - Applies: [The engine is a provider](#EngineAsAProvider)
 
@@ -309,7 +316,7 @@ In a scenario, the project at hand is the one the scenario names (a project of t
 
 ### The project the engine prepared
 
-`ProjectInTheEngine` · `src/engine.ts:88`
+`ProjectInTheEngine` · `src/engine.ts:89`
 
 On a machine, a command runs in the engine (std's CommandsInTheEngine): the project at hand is the one the engine prepared to find the command, compiled once at the day the line says. Run without an engine, it has none, and says so.
 
@@ -328,7 +335,7 @@ On a machine, a command runs in the engine (std's CommandsInTheEngine): the proj
 
 ### Read by the engine
 
-`ReadByTheEngine` · `src/engine.ts:176` · status: **held**
+`ReadByTheEngine` · `src/engine.ts:197` · status: **held**
 
 A language is read by the engine that compiles the project, with its reader, through the API the language defines (since g128): in a build, in a library's scenarios, wherever the engine runs. Without an engine, it says so.
 

@@ -222,6 +222,19 @@ export const TrameCommands = standard({
 })
 
 /**
+ * The owners' acts on the command line
+ * What trame evidence records of an owner's act besides an adoption (since g183, decided by ghalaax on 27 December): an
+ * approval of an amendment or a removal, given by whoever answers for what it changes.
+ */
+export const OwnersActs = standard({
+  owner: "trame",
+  source: "Trame, its command line: trame evidence <amendment> approved --by <name>",
+  constants: {
+    approved: { value: "approved", meaning: "The evidence says whoever answers for what an amendment or a removal changes approves it, as it is written" },
+  },
+})
+
+/**
  * trame install, on the command line
  * The command that installs the packages a project reads where they lie, which the engine keeps (since g174), beside
  * the command line published before it.

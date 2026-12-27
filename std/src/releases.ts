@@ -915,3 +915,16 @@ export const R0_60_0 = release({
   language: "shared",
   serves: [CallersNamed, ChosenCommands, CitedNotCopied, KnownDesigns, RealizedOnce, SharedOperations, SharedRules, VersionsThatHold],
 })
+
+/**
+ * Version 0.61.0
+ */
+export const R0_61_0 = release({
+  owner: "trame",
+  version: "0.61.0",
+  date: "2026-12-27",
+  what: "trame onboard asks each person what awaits their act, approvals and adoptions, one question each (Questions, at the terminal on a machine), and gives it as their evidence on a yes (ProjectEvidence.give, through the engine); Onboarding gives the verdicts' words",
+  fingerprint: "17f92d3915075885",
+  language: "shared",
+  serves: [CallersNamed, ChosenCommands, CitedNotCopied, KnownDesigns, RealizedOnce, SharedOperations, SharedRules, VersionsThatHold],
+})

@@ -1549,9 +1549,9 @@
     "fingerprint": "af86dd19e4bc258f4ccc10a7cd6318e2453ef68cc3c2691362028d614ffb7702",
     "code": "12e0a88a",
     "by": "claude",
-    "engine": "3bcbb105329918b5",
+    "engine": "2910a90cf0085973",
     "signature": "ssh",
-    "seal": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg+0iF9eZOvgoRB51NSWy/wuDUuY\nGmL8+cpw6OJwMvppIAAAAOdHJhbWUtZXZpZGVuY2UAAAAAAAAABnNoYTUxMgAAAFMAAAAL\nc3NoLWVkMjU1MTkAAABAOvSxOJaluVeAZ9bZ6dN1icuWgMB7v1AFArBNRqV4YkgLWICwVb\n3KYFuVKjXowJCU2oOCXS/8hNxVHyUaBH/IBg==\n-----END SSH SIGNATURE-----"
+    "seal": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg+0iF9eZOvgoRB51NSWy/wuDUuY\nGmL8+cpw6OJwMvppIAAAAOdHJhbWUtZXZpZGVuY2UAAAAAAAAABnNoYTUxMgAAAFMAAAAL\nc3NoLWVkMjU1MTkAAABAQkhGCE+h7Cfbepjnev1Q77e87aN9b2mVcPWHJ0MJ3IYmBJckO2\nQzx7yC/EQGlCxQMBTPvBhrhUQUUrcMzWSbBA==\n-----END SSH SIGNATURE-----"
   },
   {
     "node": "sdlc.NpmWorkflow",
@@ -1572,9 +1572,9 @@
     "fingerprint": "62a62b835bd608dd11316007f81155f34069549e251def2adca174a1ade74c22",
     "code": "08326e1a",
     "by": "claude",
-    "engine": "3bcbb105329918b5",
+    "engine": "2910a90cf0085973",
     "signature": "ssh",
-    "seal": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg+0iF9eZOvgoRB51NSWy/wuDUuY\nGmL8+cpw6OJwMvppIAAAAOdHJhbWUtZXZpZGVuY2UAAAAAAAAABnNoYTUxMgAAAFMAAAAL\nc3NoLWVkMjU1MTkAAABAeMSFV8fnEQKlTmgd/lRXljrQCQNr45V+rOb2ynJq9dKbuTLJNn\n3NRvVN6JHdKEj4u0dPH3bs4s0OrEtcPN2dDg==\n-----END SSH SIGNATURE-----"
+    "seal": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg+0iF9eZOvgoRB51NSWy/wuDUuY\nGmL8+cpw6OJwMvppIAAAAOdHJhbWUtZXZpZGVuY2UAAAAAAAAABnNoYTUxMgAAAFMAAAAL\nc3NoLWVkMjU1MTkAAABA5eBhbOzFk18Mz+BRUUqUoOZvqaEMn2OHQDe5NEI7fyP5KLUOr+\nOAgbT1lDON2epQMavn1D06WkKlxEH+fLDoDg==\n-----END SSH SIGNATURE-----"
   },
   {
     "node": "sdlc.PullRequestWorkflow",
@@ -1608,5 +1608,16 @@
     "by": "claude",
     "signature": "ssh",
     "seal": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg+0iF9eZOvgoRB51NSWy/wuDUuY\nGmL8+cpw6OJwMvppIAAAAOdHJhbWUtZXZpZGVuY2UAAAAAAAAABnNoYTUxMgAAAFMAAAAL\nc3NoLWVkMjU1MTkAAABA4Qpd5t1QH4Psqt3AhXII0A3QjWy9jzBg/h4Cea8O7nHD/GkN2K\nElb6pyCQB+Wy7D7ZclrNT9hsjwhcpUIdM+BA==\n-----END SSH SIGNATURE-----"
+  },
+  {
+    "node": "sdlc.RunnersWritten",
+    "at": "2026-12-27",
+    "source": "shipped",
+    "value": 1,
+    "fingerprint": "c47ac356",
+    "url": "evidence/shipments/RunnersWritten-2026-12-27-c47ac356.json",
+    "by": "claude",
+    "signature": "ssh",
+    "seal": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg+0iF9eZOvgoRB51NSWy/wuDUuY\nGmL8+cpw6OJwMvppIAAAAOdHJhbWUtZXZpZGVuY2UAAAAAAAAABnNoYTUxMgAAAFMAAAAL\nc3NoLWVkMjU1MTkAAABAqPIotxIZbHuW6H55eNE560zH9nMnVV0LpCZIS/KJE9oQPujYLe\ne2kl4GuD1SOH/L65lgUWFUz2eVyOXfLPPCCg==\n-----END SSH SIGNATURE-----"
   }
 ]

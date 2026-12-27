@@ -153,6 +153,17 @@ Function · `SeededDraws` · **held**
 
 ## Standard library · Commands
 
+### What awaits the owner's act, asked one by one
+
+Architecture decision · `ActsAskedOneByOne` · **held**
+
+- Decided by: trame
+- Context: An owner's acts, approving an amendment or adopting a library's decisions, waited until someone remembered them: written in the code at the owner's word, or typed by hand with trame evidence.
+- Consequences: After the steps, onboard reads the graph's issues that await the person's act (an approval of what they answer for and did not write, an adoption of what their decision adopts) and asks each by its own question (Questions: the terminal on a machine, nobody where there is none); on a yes it gives it as their evidence through the engine (ProjectEvidence), which seals it and refuses what is not theirs to give; on a no it leaves it; where nobody can answer, it only says it.
+- Rejected: Approve everything listed at once (--approve), decided by ghalaax on 27 December: each act its own question, nothing given without a yes; Approvals written in the code by onboard, decided by ghalaax on 27 December: an approval is the owner's evidence, sealed, given by the engine; Only approvals, decided by ghalaax on 27 December: an adoption awaits its owner's act the same way
+- Serves: Commands chosen, not written again
+- Applied by: Onboard, Questions asked, The project's evidence
+
 ### A library offers commands, a project chooses them
 
 Architecture decision · `CommandsOfALibrary` · **held**
@@ -261,11 +272,11 @@ Entry point · `Onboard` · **held**
 
 - Owner: trame
 - Trigger: { type: command, name: onboard, help: The machine asked, every shipment of the onboarding the person's roles ship, idempotent; then what is left to others, checked by a dry run, options: { name: by, meaning: Who onboards: the person whose roles say which steps are theirs, takes: a handle } }
-- Parameters: { settings: commands.OnboardingSettings, propagation: commands.PropagationSettings, project: engine.TheProject, programs: tooling.ProgramRuns, say: commands.CommandWords, exit: system.ExitStatus, detailed: system.DetailedExitCodes, posix: system.Posix, texts: algebra.Texts, values: algebra.ValueTypes }
+- Parameters: { settings: commands.OnboardingSettings, propagation: commands.PropagationSettings, project: engine.TheProject, programs: tooling.ProgramRuns, evidence: engine.ProjectEvidence, questions: tooling.Questions, say: commands.CommandWords, exit: system.ExitStatus, detailed: system.DetailedExitCodes, posix: system.Posix, texts: algebra.Texts, values: algebra.ValueTypes }
 - Serves: Commands chosen, not written again
 - Part of: The library's commands
 - For: The operators
-- Depends on: How a project onboards, How a version is carried, The project at hand, Programs run, What the library's commands say, Exit status, Exit statuses that say a change waits, POSIX signals and errors, Texts, Types of values
+- Depends on: How a project onboards, How a version is carried, The project at hand, Programs run, The project's evidence, Questions asked, What the library's commands say, Exit status, Exit statuses that say a change waits, POSIX signals and errors, Texts, Types of values
 
 ### Open a pull request
 
@@ -388,7 +399,7 @@ Port · `LanguageReading`
 Port · `ProjectEvidence`
 
 - Owner: trame
-- Declared effects: { bringBack: read, write, asynchronous }
+- Declared effects: { bringBack: read, write, asynchronous, give: read, write, asynchronous }
 
 ### The project of a scenario
 
@@ -929,10 +940,10 @@ Package · `Language`
 
 - Owner: trame
 - Name: trame
-- Version: 182
+- Version: 183
 - How it joins the graph: language
 - Where it comes from: path
-- Its path: ../generations/g182
+- Its path: ../generations/g183
 - Serves: Ports of the platform, realized once
 
 ### The people of the repository
@@ -2038,6 +2049,18 @@ Release · `R0_60_0`
 - Language: shared
 - Serves: Who calls, named once, Commands chosen, not written again, A published value is cited, not copied, Known designs, named, Ports of the platform, realized once, Shared operations instead of literals, Rules applied, not written again, Versions that hold
 
+### Version 0.61.0
+
+Release · `R0_61_0`
+
+- Released by: trame
+- Version: 0.61.0
+- Released on: 2026-12-27
+- What changes: trame onboard asks each person what awaits their act, approvals and adoptions, one question each (Questions, at the terminal on a machine), and gives it as their evidence on a yes (ProjectEvidence.give, through the engine); Onboarding gives the verdicts' words
+- Fingerprint: 17f92d3915075885
+- Language: shared
+- Serves: Who calls, named once, Commands chosen, not written again, A published value is cited, not copied, Known designs, named, Ports of the platform, realized once, Shared operations instead of literals, Rules applied, not written again, Versions that hold
+
 ### Version 0.7.0
 
 Release · `R0_7_0`
@@ -2652,7 +2675,7 @@ Decision · `MergingSamples`
 Decision · `OnboardingScenarioData`
 
 - Decided by: trame
-- Value: { project: { root: #std/samples/onboarded, today: 2026-12-26 }, settings: { machine: doctor, dryRun: --dry-run }, me: bea, other: ada, mine: product.MachinesSet, theirs: { ref: product.OnTheForge, title: The repository on its forge, role: Administrators }, { ref: product.OnTheRegistry, title: The packages on their registry, role: Administrators } }
+- Value: { project: { root: #std/samples/onboarded, today: 2026-12-26 }, settings: { machine: doctor, dryRun: --dry-run, approved: approved, adopted: adopted }, me: bea, other: ada, mine: product.MachinesSet, theirs: { ref: product.OnTheForge, title: The repository on its forge, role: Administrators }, { ref: product.OnTheRegistry, title: The packages on their registry, role: Administrators }, act: { amendment: product.TwoReaders, title: Two readers, why: Each change read by two people } }
 
 ### A command's line, in the scenarios
 
@@ -2841,7 +2864,7 @@ Technical choice · `InMemory` · **held**
 
 - Decided by: trame
 - Context: A realization kept in memory is what a project's scenarios run in place of the device: it must keep its port's promise.
-- Chooses: Preferences kept in memory, A voice that writes down, The screen kept awake, in memory, Frames turned by hand, Files kept in memory, A browser kept in memory, A repository kept in memory, Branches kept in memory, Pull requests kept in memory, Programs run in memory, A clock stopped, A server in memory, Lines kept, Runs kept in memory, Evidence kept in memory, The caller kept in memory, Merged once it holds, unless people decided
+- Chooses: Preferences kept in memory, A voice that writes down, The screen kept awake, in memory, Frames turned by hand, Files kept in memory, A browser kept in memory, A repository kept in memory, Branches kept in memory, Pull requests kept in memory, Programs run in memory, A clock stopped, A server in memory, Lines kept, Runs kept in memory, Evidence kept in memory, The caller kept in memory, Merged once it holds, unless people decided, Questions asked in memory
 - In: Test
 - Follows: Strategy
 - Serves: Ports of the platform, realized once
@@ -3064,6 +3087,16 @@ Scenario · `OnboardedByRole` · **held**
 - Verifies: Onboard, The onboarding of the scenarios, The project the onboarding's scenario compiles, A project compiled by the engine that plays the scenario, Programs run in memory
 - In: Test
 - Depends on: Onboard, The programs a scenario keeps: the file it says a program writes is written when that program runs., What the onboarding's scenario decides, What the library's scenarios are given, What the library's commands say, What the library's scenarios check, Exit status, Exit statuses that say a change waits, POSIX signals and errors, Texts, Counts
+
+### What awaits the owner's act, asked
+
+Scenario · `OwnersActsAsked` · **held**
+
+- Owner: trame
+- Parameters: { onboard: commands.Onboard, questions: tooling.QuestionsKept, evidence: engine.EvidenceKept, data: scenarios.OnboardingScenarioData, say: commands.CommandWords, checks: scenarios.ScenarioChecks, counts: algebra.Counts }
+- Verifies: Onboard, Questions asked in memory, Evidence kept in memory, The project the onboarding's scenario compiles, A project compiled by the engine that plays the scenario
+- In: Test
+- Depends on: Onboard, The questions a scenario keeps., The evidence a scenario keeps, What the onboarding's scenario decides, What the library's commands say, What the library's scenarios check, Counts
 
 ### A version carried across the projects
 
@@ -3615,6 +3648,14 @@ Decision · `StandardOptions`
 - Value: { format: { name: format, meaning: the format the documents a command answers are written in, takes: the word of a format the project chose } }
 - Rejected: Each command its own format option, the same option declared again by every command that answers documents, written differently by each
 
+### The answers that say yes
+
+Decision · `YesAnswers`
+
+- Decided by: trame
+- Value: y, yes
+- Rejected: Yes by default, on an empty line, an act given for someone must be their yes, never their silence
+
 ### The SDLC's tooling is realized once
 
 Architecture decision · `ToolingAsPorts` · **held**
@@ -3721,6 +3762,20 @@ Port · `ProjectRepairs`
 - Declared effects: { repair: read, write }
 - Extension point: true
 
+### Questions asked
+
+Port · `Questions`
+
+- Owner: trame
+- Declared effects: { ask: terminal, asynchronous }
+
+### The questions a scenario keeps.
+
+Port · `QuestionsKept`
+
+- Owner: trame
+- Declared effects: 
+
 ### Documents in JSON
 
 Function · `AnswersInJson` · **held**
@@ -3778,9 +3833,24 @@ Function · `ProgramRunsInMemory` · **held**
 - Implements: Programs run, The programs a scenario keeps: the file it says a program writes is written when that program runs.
 - Depends on: Exit status, Project files
 
+### Questions asked in memory
+
+Function · `QuestionsInMemory` · **held**
+
+- Owner: trame
+- Serves: Ports of the platform, realized once
+- Implements: Questions asked, The questions a scenario keeps.
+
 ### What std's exposures say of a line
 
 Message catalog · `LineWords`
+
+- Owner: trame
+- Written in: The language the library's commands and tools speak in.
+
+### What a question says
+
+Message catalog · `QuestionWords`
 
 - Owner: trame
 - Written in: The language the library's commands and tools speak in.
@@ -3847,6 +3917,15 @@ Implementation · `PlaywrightBrowserInstalled`
 - Implements: What the machine must also have
 - Uses: Playwright
 - Depends on: What the library's tools say
+
+### Questions at the terminal
+
+Implementation · `QuestionsAtTheTerminal`
+
+- Owner: trame
+- Parameters: { yes: tooling.YesAnswers, say: tooling.QuestionWords }
+- Implements: Questions asked
+- Depends on: The answers that say yes, What a question says
 
 ### Playwright
 

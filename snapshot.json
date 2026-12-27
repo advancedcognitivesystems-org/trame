@@ -699,7 +699,7 @@
       "id": "browser.OurPageAssembled",
       "kind": "adr",
       "title": "Trame's page, assembled",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "context": "The page's program is libs/documents' component, which names no environment: a project assembles it where it chooses the browser's realizations.",
@@ -713,7 +713,7 @@
       "id": "browser.TheBrowserRunsThePage",
       "kind": "binding",
       "title": "The browser runs the page",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "context": "The page's script took what it needed from the browser itself, here and there: the graph could not say what the page asks of the browser, nor try it elsewhere."
@@ -869,6 +869,49 @@
           },
           "why": "A scenario amends the example",
           "by": "lea"
+        }
+      }
+    },
+    {
+      "id": "command-scenarios.ApprovalRecorded",
+      "kind": "scenario",
+      "title": "An approval recorded",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "evidence": "commands.RecordEvidence",
+          "compiler": "engine.Compiler",
+          "clock": "architecture.Clock",
+          "processLog": "architecture.ProcessLog",
+          "writeLog": "architecture.WriteLog",
+          "currentProcess": "architecture.Process",
+          "paths": "architecture.Paths",
+          "layout": "conventions.Layout",
+          "records": "shipping.ShippingRecords",
+          "projects": "command-scenarios.ScenarioProjects",
+          "samples": "command-scenarios.ApprovalSamples",
+          "acts": "conventions.OwnersActs",
+          "line": "conventions.TrameCommands",
+          "exitStatus": "std/system.ExitStatus",
+          "checks": "signatures/seals.SealChecks",
+          "counts": "std/algebra.Counts",
+          "messages": "messages.ScenarioMessages"
+        },
+        "body": "(function)"
+      }
+    },
+    {
+      "id": "command-scenarios.ApprovalSamples",
+      "kind": "decision",
+      "title": "Who approves an amendment, in the scenarios",
+      "fields": {
+        "owner": "trame",
+        "value": {
+          "amendment": "product.GreetingDelayLonger",
+          "author": "ada",
+          "answering": "claude",
+          "stranger": "someone-else"
         }
       }
     },
@@ -2324,6 +2367,7 @@
         "owner": "trame",
         "deps": {
           "line": "conventions.TrameCommands",
+          "acts": "conventions.OwnersActs",
           "sdlc": "shipping.SdlcEvidence",
           "actors": "commands.ActorNamed",
           "sequences": "std/algebra.Sequences",
@@ -2744,7 +2788,6 @@
         },
         "deps": {
           "exitStatus": "std/system.ExitStatus",
-          "line": "conventions.TrameCommands",
           "preparation": "commands.Preparation",
           "giving": "commands.EvidenceGiving",
           "sdlc": "shipping.SdlcEvidence",
@@ -3327,6 +3370,21 @@
           "runExtension": ".json",
           "launcher": "trame.sh",
           "launcherScript": "trame.mjs"
+        }
+      }
+    },
+    {
+      "id": "conventions.OwnersActs",
+      "kind": "standard",
+      "title": "The owners' acts on the command line",
+      "fields": {
+        "owner": "trame",
+        "source": "Trame, its command line: trame evidence <amendment> approved --by <name>",
+        "constants": {
+          "approved": {
+            "value": "approved",
+            "meaning": "The evidence says whoever answers for what an amendment or a removal changes approves it, as it is written"
+          }
         }
       }
     },
@@ -4130,7 +4188,8 @@
           "messages": "messages.ViewMessages",
           "pipeline": "engine.ShipmentPipeline",
           "units": "documents/language.Units",
-          "line": "conventions.TrameCommands"
+          "line": "conventions.TrameCommands",
+          "acts": "conventions.OwnersActs"
         },
         "body": {
           "file": "./code/engine/compilation-api.ts",
@@ -5745,10 +5804,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "std",
-        "version": "0.60.0",
+        "version": "0.61.0",
         "joins": "library",
         "from": "path",
-        "at": "std/releases/0.60.0"
+        "at": "std/releases/0.61.0"
       }
     },
     {
@@ -6960,6 +7019,21 @@
       }
     },
     {
+      "id": "principles.ApprovalsSigned",
+      "kind": "adr",
+      "title": "An approval is its owner's signed act",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "context": "An approval was a node written in the code, approval({ approves, owner }): whoever wrote it, nothing proved it was the owner's act, and ghalaax's were written at his word by claude.",
+        "consequences": "trame evidence <amendment> approved --by <name> records it (OwnersActs), sealed by the ways of the project (the person's key where their actor declares one), tied to the amendment's declaration as written: changed, it awaits an approval again. Refused to its author, to anyone who neither owns what it changes nor is of the team that does, and for someone else (--for). The page offers it on the amendment's card. The approvals written before stay records; trame onboard asks each owner what awaits their act (std 0.61.0).",
+        "rejected": {
+          "Approvals written in the code, at the owner's word": "decided by ghalaax on 27 December: nothing proves the act is theirs",
+          "Approved by its author when they are of the team": "an approval says someone else agrees: the author's word is the amendment itself"
+        }
+      }
+    },
+    {
       "id": "principles.ChangesAreClaims",
       "kind": "adr",
       "title": "A change to a node is a claim",
@@ -7443,7 +7517,7 @@
       "id": "principles.ShippedThroughTheGraph",
       "kind": "adr",
       "title": "A version ships through the graph",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "context": "Two products ship differently (a page placed where it is served, an engine frozen into a generation) and their pipelines lived in scripts and in their authors' heads: nothing said what had been checked, by whom, on which version, nor why a version could go.",
@@ -9059,6 +9133,20 @@
         "fingerprint": "e492516ba45295a3",
         "language": "shared",
         "archive": "c27febae47a32d0d"
+      }
+    },
+    {
+      "id": "releases.G183",
+      "kind": "release",
+      "title": "Generation 183",
+      "fields": {
+        "owner": "trame",
+        "version": "g183",
+        "date": "2026-12-27",
+        "what": "An approval of an amendment or a removal is evidence its owner gives, sealed, tied to it as written, never by its author (trame evidence <node> approved); the page offers it on the card",
+        "fingerprint": "5abe3e7476c71a0f",
+        "language": "shared",
+        "archive": "60ac14f76e65084a"
       }
     },
     {
@@ -11491,7 +11579,7 @@
       "id": "sdlc.CoverageMeasured",
       "kind": "check",
       "title": "What the scenarios run is measured",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame"
       }
@@ -11644,7 +11732,7 @@
       "id": "sdlc.GraphPage",
       "kind": "artifact",
       "title": "The graph page",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "path": "trame-page.html",
@@ -11666,7 +11754,7 @@
       "id": "sdlc.GraphPageOpens",
       "kind": "check",
       "title": "The graph page opens",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame"
       }
@@ -11848,7 +11936,7 @@
       "id": "sdlc.NextGeneration",
       "kind": "shipment",
       "title": "The next generation",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "target": "generation"
@@ -11907,7 +11995,7 @@
       "id": "sdlc.OnboardingOfStd",
       "kind": "binding",
       "title": "The onboarding Trame takes from std",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame"
       }
@@ -12077,7 +12165,8 @@
       "fields": {
         "owner": "trame",
         "deps": {
-          "line": "conventions.TrameCommands"
+          "line": "conventions.TrameCommands",
+          "acts": "conventions.OwnersActs"
         },
         "body": "(function)"
       }
@@ -12857,6 +12946,7 @@
         "deps": {
           "onboarding": "std/commands.OnboardingSettings",
           "line": "conventions.TrameCommands",
+          "acts": "conventions.OwnersActs",
           "messages": "messages.ScenarioMessages"
         },
         "body": "(function)"
@@ -14695,6 +14785,91 @@
     },
     {
       "from": "command-scenarios.AdvanceStopsOrRefuses",
+      "to": "messages.ScenarioMessages",
+      "kind": "deps"
+    },
+    {
+      "from": "command-scenarios.ApprovalRecorded",
+      "to": "commands.RecordEvidence",
+      "kind": "verifies"
+    },
+    {
+      "from": "command-scenarios.ApprovalRecorded",
+      "to": "commands.EvidenceGiving",
+      "kind": "verifies"
+    },
+    {
+      "from": "command-scenarios.ApprovalRecorded",
+      "to": "architecture.Test",
+      "kind": "env"
+    },
+    {
+      "from": "command-scenarios.ApprovalRecorded",
+      "to": "commands.RecordEvidence",
+      "kind": "deps"
+    },
+    {
+      "from": "command-scenarios.ApprovalRecorded",
+      "to": "engine.Compiler",
+      "kind": "deps"
+    },
+    {
+      "from": "command-scenarios.ApprovalRecorded",
+      "to": "architecture.Clock",
+      "kind": "deps"
+    },
+    {
+      "from": "command-scenarios.ApprovalRecorded",
+      "to": "architecture.ProcessLog",
+      "kind": "deps"
+    },
+    {
+      "from": "command-scenarios.ApprovalRecorded",
+      "to": "architecture.WriteLog",
+      "kind": "deps"
+    },
+    {
+      "from": "command-scenarios.ApprovalRecorded",
+      "to": "architecture.Process",
+      "kind": "deps"
+    },
+    {
+      "from": "command-scenarios.ApprovalRecorded",
+      "to": "architecture.Paths",
+      "kind": "deps"
+    },
+    {
+      "from": "command-scenarios.ApprovalRecorded",
+      "to": "conventions.Layout",
+      "kind": "deps"
+    },
+    {
+      "from": "command-scenarios.ApprovalRecorded",
+      "to": "shipping.ShippingRecords",
+      "kind": "deps"
+    },
+    {
+      "from": "command-scenarios.ApprovalRecorded",
+      "to": "command-scenarios.ScenarioProjects",
+      "kind": "deps"
+    },
+    {
+      "from": "command-scenarios.ApprovalRecorded",
+      "to": "command-scenarios.ApprovalSamples",
+      "kind": "deps"
+    },
+    {
+      "from": "command-scenarios.ApprovalRecorded",
+      "to": "conventions.OwnersActs",
+      "kind": "deps"
+    },
+    {
+      "from": "command-scenarios.ApprovalRecorded",
+      "to": "conventions.TrameCommands",
+      "kind": "deps"
+    },
+    {
+      "from": "command-scenarios.ApprovalRecorded",
       "to": "messages.ScenarioMessages",
       "kind": "deps"
     },
@@ -17475,6 +17650,11 @@
     },
     {
       "from": "commands.EvidenceGiving",
+      "to": "conventions.OwnersActs",
+      "kind": "deps"
+    },
+    {
+      "from": "commands.EvidenceGiving",
       "to": "shipping.SdlcEvidence",
       "kind": "deps"
     },
@@ -18082,11 +18262,6 @@
       "from": "commands.RecordEvidence",
       "to": "architecture.TrameCli",
       "kind": "in"
-    },
-    {
-      "from": "commands.RecordEvidence",
-      "to": "conventions.TrameCommands",
-      "kind": "deps"
     },
     {
       "from": "commands.RecordEvidence",
@@ -19216,6 +19391,11 @@
     {
       "from": "engine.CompilationApi",
       "to": "conventions.TrameCommands",
+      "kind": "deps"
+    },
+    {
+      "from": "engine.CompilationApi",
+      "to": "conventions.OwnersActs",
       "kind": "deps"
     },
     {
@@ -21589,6 +21769,21 @@
       "kind": "appliedBy"
     },
     {
+      "from": "principles.ApprovalsSigned",
+      "to": "product.SingleSource",
+      "kind": "serves"
+    },
+    {
+      "from": "principles.ApprovalsSigned",
+      "to": "commands.EvidenceGiving",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "principles.ApprovalsSigned",
+      "to": "commands.RecordEvidence",
+      "kind": "appliedBy"
+    },
+    {
       "from": "principles.ChangesAreClaims",
       "to": "product.SingleSource",
       "kind": "serves"
@@ -23481,6 +23676,16 @@
     {
       "from": "releases.G182",
       "to": "releases.G181",
+      "kind": "assembledBy"
+    },
+    {
+      "from": "releases.G183",
+      "to": "architecture.TrameCli",
+      "kind": "component"
+    },
+    {
+      "from": "releases.G183",
+      "to": "releases.G182",
       "kind": "assembledBy"
     },
     {
@@ -26269,6 +26474,11 @@
       "kind": "deps"
     },
     {
+      "from": "sdlc.OurOnboarding",
+      "to": "conventions.OwnersActs",
+      "kind": "deps"
+    },
+    {
       "from": "sdlc.OurPageLinksItsHistory",
       "to": "product.ExecutableSpecification",
       "kind": "serves"
@@ -26891,6 +27101,11 @@
     {
       "from": "sdlc.TrameOnboarding",
       "to": "conventions.TrameCommands",
+      "kind": "deps"
+    },
+    {
+      "from": "sdlc.TrameOnboarding",
+      "to": "conventions.OwnersActs",
       "kind": "deps"
     },
     {

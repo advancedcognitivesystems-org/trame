@@ -347,7 +347,7 @@ Function · `TwoWays` · **held**
 
 ### Trame's page, assembled
 
-Architecture decision · `OurPageAssembled` · **held**
+Architecture decision · `OurPageAssembled` · **unknown**
 
 - Decided by: trame
 - Context: The page's program is libs/documents' component, which names no environment: a project assembles it where it chooses the browser's realizations.
@@ -358,7 +358,7 @@ Architecture decision · `OurPageAssembled` · **held**
 
 ### The browser runs the page
 
-Technical choice · `TheBrowserRunsThePage` · **held**
+Technical choice · `TheBrowserRunsThePage` · **unknown**
 
 - Decided by: trame
 - Context: The page's script took what it needed from the browser itself, here and there: the graph could not say what the page asks of the browser, nor try it elsewhere.
@@ -387,6 +387,13 @@ Decision · `AmendmentSamples`
 
 - Decided by: trame
 - Value: { refused: { node: LateFee, path: value, value: 0.4 }, recorded: { node: FreeCancellationPeriod, path: value.fast, value: 360, name: FreeCancellationPeriodAmendment, module: src/cancellation.ts }, code: { node: Refund, path: body, value: 0 }, why: A scenario amends the example, by: lea }
+
+### Who approves an amendment, in the scenarios
+
+Decision · `ApprovalSamples`
+
+- Decided by: trame
+- Value: { amendment: product.GreetingDelayLonger, author: ada, answering: claude, stranger: someone-else }
 
 ### What the example is assembled for
 
@@ -536,6 +543,16 @@ Scenario · `AdvanceStopsOrRefuses` · **held**
 - Verifies: Advance
 - In: Test
 - Depends on: Advance, Process log, Write log, Terminal log, Process, Paths, Project layout, File reading, File writing, Trame's commands, Messages of an advance, What the engines an advance starts answer in a scenario, The engine a project runs, Messages of the commands, Messages of the scenarios
+
+### An approval recorded
+
+Scenario · `ApprovalRecorded` · **held**
+
+- Owner: trame
+- Parameters: { evidence: commands.RecordEvidence, compiler: engine.Compiler, clock: architecture.Clock, processLog: architecture.ProcessLog, writeLog: architecture.WriteLog, currentProcess: architecture.Process, paths: architecture.Paths, layout: conventions.Layout, records: shipping.ShippingRecords, projects: command-scenarios.ScenarioProjects, samples: command-scenarios.ApprovalSamples, acts: conventions.OwnersActs, line: conventions.TrameCommands, exitStatus: std/system.ExitStatus, checks: signatures/seals.SealChecks, counts: std/algebra.Counts, messages: messages.ScenarioMessages }
+- Verifies: Record evidence, Evidence given
+- In: Test
+- Depends on: Record evidence, Compiler, Clock, Process log, Write log, Process, Paths, Project layout, Where the SDLC's evidence is kept, The projects of the repository the scenarios enter, Who approves an amendment, in the scenarios, The owners' acts on the command line, Trame's commands, Messages of the scenarios
 
 ### A body is read and checked
 
@@ -950,9 +967,9 @@ Function · `EvidenceBringing` · **held**
 Function · `EvidenceGiving` · **held**
 
 - Owner: trame
-- Parameters: { line: conventions.TrameCommands, sdlc: shipping.SdlcEvidence, actors: commands.ActorNamed, sequences: std/algebra.Sequences, counts: std/algebra.Counts, values: std/algebra.ValueTypes, messages: messages.CommandMessages }
+- Parameters: { line: conventions.TrameCommands, acts: conventions.OwnersActs, sdlc: shipping.SdlcEvidence, actors: commands.ActorNamed, sequences: std/algebra.Sequences, counts: std/algebra.Counts, values: std/algebra.ValueTypes, messages: messages.CommandMessages }
 - Serves: Ship only what holds
-- Depends on: Trame's commands, Evidence of the SDLC, The actor a name speaks for, Messages of the commands
+- Depends on: Trame's commands, The owners' acts on the command line, Evidence of the SDLC, The actor a name speaks for, Messages of the commands
 
 ### How the evidence a command writes is sealed
 
@@ -1183,10 +1200,10 @@ Entry point · `RecordEvidence` · **held**
 
 - Owner: trame
 - Trigger: { type: command, name: evidence }
-- Parameters: { exitStatus: std/system.ExitStatus, line: conventions.TrameCommands, preparation: commands.Preparation, giving: commands.EvidenceGiving, sdlc: shipping.SdlcEvidence, sealing: commands.EvidenceSealing, writing: architecture.FileWriting, paths: architecture.Paths, terminal: architecture.Terminal, messages: messages.CommandMessages }
+- Parameters: { exitStatus: std/system.ExitStatus, preparation: commands.Preparation, giving: commands.EvidenceGiving, sdlc: shipping.SdlcEvidence, sealing: commands.EvidenceSealing, writing: architecture.FileWriting, paths: architecture.Paths, terminal: architecture.Terminal, messages: messages.CommandMessages }
 - Serves: Ship only what holds
 - Part of: Trame on the command line
-- Depends on: Trame's commands, Preparation, Evidence given, Evidence of the SDLC, How the evidence a command writes is sealed, File writing, Paths, Terminal, Messages of the commands
+- Depends on: Preparation, Evidence given, Evidence of the SDLC, How the evidence a command writes is sealed, File writing, Paths, Terminal, Messages of the commands
 
 ### Fill the registry
 
@@ -1282,6 +1299,14 @@ Standard · `InstallCommand`
 - Maintained by: trame
 - Source: Trame, its command line: trame install (since g174)
 - Constants: { install: { value: install, meaning: Installs, from their lockfiles, the packages the project reads where they lie: the repository's, its libraries', its own } }
+
+### The owners' acts on the command line
+
+Standard · `OwnersActs`
+
+- Maintained by: trame
+- Source: Trame, its command line: trame evidence <amendment> approved --by <name>
+- Constants: { approved: { value: approved, meaning: The evidence says whoever answers for what an amendment or a removal changes approves it, as it is written } }
 
 ### Trame's commands
 
@@ -1639,9 +1664,9 @@ Function · `Assembly` · **held**
 Function · `CompilationApi` · **held**
 
 - Owner: trame
-- Parameters: { values: std/algebra.ValueTypes, rank: conventions.DefaultRank, positions: engine.Positions, references: engine.References, prelude: architecture.Prelude, counts: std/algebra.Counts, sequences: std/algebra.Sequences, texts: std/algebra.Texts, punctuation: documents/language.Punctuation, ids: documents/rendering.DocumentIds, layout: conventions.Layout, uri: std/web.Uri, messages: messages.ViewMessages, pipeline: engine.ShipmentPipeline, units: documents/language.Units, line: conventions.TrameCommands }
+- Parameters: { values: std/algebra.ValueTypes, rank: conventions.DefaultRank, positions: engine.Positions, references: engine.References, prelude: architecture.Prelude, counts: std/algebra.Counts, sequences: std/algebra.Sequences, texts: std/algebra.Texts, punctuation: documents/language.Punctuation, ids: documents/rendering.DocumentIds, layout: conventions.Layout, uri: std/web.Uri, messages: messages.ViewMessages, pipeline: engine.ShipmentPipeline, units: documents/language.Units, line: conventions.TrameCommands, acts: conventions.OwnersActs }
 - Serves: A specification that runs
-- Depends on: Default rank, Positions, References, Prelude, Project layout, Messages of the views, A shipment's pipeline, Trame's commands
+- Depends on: Default rank, Positions, References, Prelude, Project layout, Messages of the views, A shipment's pipeline, Trame's commands, The owners' acts on the command line
 
 ### Compiler
 
@@ -2459,10 +2484,10 @@ Package · `StandardLibrary`
 
 - Owner: trame
 - Name: std
-- Version: 0.60.0
+- Version: 0.61.0
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: std/releases/0.60.0
+- Its path: std/releases/0.61.0
 - Serves: A single source of truth
 
 ### tsx
@@ -3198,6 +3223,17 @@ Architecture decision · `AmendmentsBesideTheirValue` · **held**
 - Serves: A single source of truth
 - Applied by: Amendments go in the sources
 
+### An approval is its owner's signed act
+
+Architecture decision · `ApprovalsSigned` · **held**
+
+- Decided by: trame
+- Context: An approval was a node written in the code, approval({ approves, owner }): whoever wrote it, nothing proved it was the owner's act, and ghalaax's were written at his word by claude.
+- Consequences: trame evidence <amendment> approved --by <name> records it (OwnersActs), sealed by the ways of the project (the person's key where their actor declares one), tied to the amendment's declaration as written: changed, it awaits an approval again. Refused to its author, to anyone who neither owns what it changes nor is of the team that does, and for someone else (--for). The page offers it on the amendment's card. The approvals written before stay records; trame onboard asks each owner what awaits their act (std 0.61.0).
+- Rejected: Approvals written in the code, at the owner's word, decided by ghalaax on 27 December: nothing proves the act is theirs; Approved by its author when they are of the team, an approval says someone else agrees: the author's word is the amendment itself
+- Serves: A single source of truth
+- Applied by: Evidence given, Record evidence
+
 ### A change to a node is a claim
 
 Architecture decision · `ChangesAreClaims` · **held**
@@ -3558,7 +3594,7 @@ Architecture decision · `SdlcWithStdTooling` · **unknown**
 
 ### A version ships through the graph
 
-Architecture decision · `ShippedThroughTheGraph` · **held**
+Architecture decision · `ShippedThroughTheGraph` · **unknown**
 
 - Decided by: trame
 - Context: Two products ship differently (a page placed where it is served, an engine frozen into a generation) and their pipelines lived in scripts and in their authors' heads: nothing said what had been checked, by whom, on which version, nor why a version could go.
@@ -5037,6 +5073,20 @@ Release · `G182`
 - Language archived: c27febae47a32d0d
 - Releases: Trame on the command line
 - Assembled by: Generation 181
+
+### Generation 183
+
+Release · `G183`
+
+- Released by: trame
+- Version: g183
+- Released on: 2026-12-27
+- What changes: An approval of an amendment or a removal is evidence its owner gives, sealed, tied to it as written, never by its author (trame evidence <node> approved); the page offers it on the card
+- Fingerprint: 5abe3e7476c71a0f
+- Language: shared
+- Language archived: 60ac14f76e65084a
+- Releases: Trame on the command line
+- Assembled by: Generation 182
 
 ### Generation 19
 
@@ -6909,9 +6959,9 @@ Function · `OurMachineSettings` · **unknown**
 Function · `OurOnboarding` · **held**
 
 - Owner: trame
-- Parameters: { line: conventions.TrameCommands }
+- Parameters: { line: conventions.TrameCommands, acts: conventions.OwnersActs }
 - Serves: A specification that runs
-- Depends on: Trame's commands
+- Depends on: Trame's commands, The owners' acts on the command line
 
 ### Where Trame is on GitHub
 
@@ -7097,7 +7147,7 @@ Technical choice · `GenerationsPublished` · **unknown**
 
 ### The onboarding Trame takes from std
 
-Technical choice · `OnboardingOfStd` · **held**
+Technical choice · `OnboardingOfStd` · **unknown**
 
 - Decided by: trame
 - Chooses: Trame's onboarding
@@ -7269,10 +7319,10 @@ Scenario · `SettingTheRepository` · **held**
 Scenario · `TrameOnboarding` · **held**
 
 - Owner: trame
-- Parameters: { onboarding: std/commands.OnboardingSettings, line: conventions.TrameCommands, messages: messages.ScenarioMessages }
+- Parameters: { onboarding: std/commands.OnboardingSettings, line: conventions.TrameCommands, acts: conventions.OwnersActs, messages: messages.ScenarioMessages }
 - Verifies: Trame's onboarding
 - In: Test
-- Depends on: Trame's commands, Messages of the scenarios
+- Depends on: Trame's commands, The owners' acts on the command line, Messages of the scenarios
 
 ### Trame's administrators
 
@@ -7299,7 +7349,7 @@ Artefact · `EngineCandidate` · **held**
 
 ### The graph page
 
-Artefact · `GraphPage` · **held**
+Artefact · `GraphPage` · **unknown**
 
 - Owner: trame
 - Path: trame-page.html
@@ -7372,14 +7422,14 @@ Check · `CandidateRunsOnTheMachine` · **held**
 
 ### What the scenarios run is measured
 
-Check · `CoverageMeasured` · **held**
+Check · `CoverageMeasured` · **unknown**
 
 - Owner: trame
 - Signed by: Trame's maintainers
 
 ### The graph page opens
 
-Check · `GraphPageOpens` · **held**
+Check · `GraphPageOpens` · **unknown**
 
 - Owner: trame
 - Checks: The graph page
@@ -7438,7 +7488,7 @@ Shipment · `IntoMain` · **unknown**
 
 ### The next generation
 
-Shipment · `NextGeneration` · **held**
+Shipment · `NextGeneration` · **unknown**
 
 - Owner: trame
 - Target: generation

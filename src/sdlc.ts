@@ -26,7 +26,7 @@ import {
 import { Adapter, Strategy, Command, Plugin } from "#std/patterns"
 import { SystemSupported, NodeRecentEnough, GitInstalled, WhatTheMachineRuns, type MachineRequired } from "#machine/machine"
 import { OpenPullRequest, MergePullRequest, Propagate, PullRequestSettings, PropagationSettings, MakeSite, SiteSettings, Onboard, OnboardingSettings } from "#std/commands"
-import { ProjectInTheEngine, TheProject } from "#std/engine"
+import { ProjectInTheEngine, TheProject, EvidenceInTheEngine } from "#std/engine"
 import { PublishOnNpm, PublishAllOnNpm, TrustOnNpm, TrustAllOnNpm, OntoNpm, FrozenVersions } from "#npm/publication"
 import { implementation } from "../kinds/implementation"
 import { ReleaseRecords } from "./generations"
@@ -35,8 +35,8 @@ import { CommandsOnAMachine } from "#commands/compositions"
 import { KeysOfTheActors, SigningKeysOnGitHub } from "#signatures/published"
 import { GitCliBranches, GitHubCliPullRequests, AutoMergeByGitHubCli, AutoMergeInAClaudeSession, MergedUnlessDecided } from "#std/repository"
 import { HistoryOnGitHub, PlaceOnGitHubSettings, HistoryWhereTheRepositoryKeepsIt, GitHubCliRuns } from "#std/repository"
-import { EarlierVersions } from "#std/tooling"
-import { Layout, TrameCommands, TrameEnvironment, ProjectStart, LanguageNames } from "./conventions"
+import { EarlierVersions, QuestionsAtTheTerminal } from "#std/tooling"
+import { Layout, TrameCommands, OwnersActs, TrameEnvironment, ProjectStart, LanguageNames } from "./conventions"
 import { TypeScript } from "#std/languages"
 import { Posix, NodeEvents, NodeEncodings, NodeModuleSpecifiers } from "#std/system"
 import { Texts, Sequences } from "#std/algebra"
@@ -1348,14 +1348,15 @@ export const OurOnboardingStepsRepealed = repeal(OurOnboardingSteps, {
 
 /**
  * Trame's onboarding
- * The words of Trame's line onboard types: the engine's command that asks the machine, and the option of a dry run.
+ * The words of Trame's line onboard types: the engine's command that asks the machine, the option of a dry run, and the
+ * verdicts of an owner's acts, an approval and an adoption (std 0.61.0).
  */
 export const OurOnboarding = fn({
   owner: "trame",
   implements: [OnboardingSettings],
   serves: [ExecutableSpecification],
-  deps: { line: TrameCommands },
-  body: ({ line }) => ({ machine: [EngineCommand.doctor], dryRun: line.dryRun }),
+  deps: { line: TrameCommands, acts: OwnersActs },
+  body: ({ line, acts }) => ({ machine: [EngineCommand.doctor], dryRun: line.dryRun, approved: acts.approved, adopted: line.adopted }),
 })
 
 /**
@@ -1366,9 +1367,10 @@ export const TrameOnboarding = scenario({
   owner: "trame",
   verifies: [OurOnboarding],
   env: Test,
-  deps: { onboarding: OnboardingSettings, line: TrameCommands, messages: ScenarioMessages },
-  body: ({ onboarding, line, messages }) => async (check) => {
-    check(messages.trameOnboarding(), JSON.stringify(onboarding.machine) === JSON.stringify([EngineCommand.doctor]) && onboarding.dryRun === line.dryRun)
+  deps: { onboarding: OnboardingSettings, line: TrameCommands, acts: OwnersActs, messages: ScenarioMessages },
+  body: ({ onboarding, line, acts, messages }) => async (check) => {
+    check(messages.trameOnboarding(), JSON.stringify(onboarding.machine) === JSON.stringify([EngineCommand.doctor]) && onboarding.dryRun === line.dryRun
+      && onboarding.approved === acts.approved && onboarding.adopted === line.adopted)
   },
 })
 
@@ -1390,11 +1392,12 @@ export const CommandsOfStd = binding({
  * The onboarding Trame takes from std
  * onboard (std 0.58.0, its steps the graph's since 0.60.0), where Trame's commands run on a person's machine: it is typed
  * without naming an environment (since g182). A session of Claude Code onboards nobody: it holds no person's
- * credentials on GitHub or npm.
+ * credentials on GitHub or npm. What awaits a person's act is asked at their terminal and given through the engine
+ * (std 0.61.0).
  */
 export const OnboardingOfStd = binding({
   owner: "trame",
-  chooses: [Onboard, OurOnboarding],
+  chooses: [Onboard, OurOnboarding, QuestionsAtTheTerminal, EvidenceInTheEngine],
   environments: [Local],
   follows: [Command],
   serves: [ExecutableSpecification],

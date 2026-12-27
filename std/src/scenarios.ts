@@ -12,7 +12,7 @@ import {
   PreferencesStore, MemoryPreferences, SpeechVoice, SpeechHeard, WrittenSpeech, ScreenAwake, ScreenKeptAwake, AwakeInMemory, AnimationFrames, TimeTurned,
   FramesByHand,
 } from "./platform"
-import { EarlierVersions, Files, FilesKept, FilesInMemory, HeadlessBrowser, BrowserScripted, BrowserInMemory, ProgramRunsInMemory, ProgramRunsKept, AnswersInJson, CommandLines, CommandLineRead, LongOptions, LineWords, StandardOptions } from "./tooling"
+import { EarlierVersions, Files, FilesKept, FilesInMemory, HeadlessBrowser, BrowserScripted, BrowserInMemory, ProgramRunsInMemory, ProgramRunsKept, AnswersInJson, CommandLines, CommandLineRead, LongOptions, LineWords, StandardOptions, QuestionsInMemory, QuestionsKept } from "./tooling"
 import { JsonFormatting } from "./text"
 import { foreign, type Document } from "#trame/kernel"
 import type { Trigger } from "#trame/kinds/entry-point"
@@ -57,7 +57,7 @@ export const InMemory = binding({
   owner: "trame",
   chooses: [
     MemoryPreferences, WrittenSpeech, AwakeInMemory, FramesByHand, FilesInMemory, BrowserInMemory, RepositoryInMemory, BranchesInMemory, PullRequestsInMemory,
-    ProgramRunsInMemory, ClockStopped, ServerInMemory, LinesInMemory, RunsInMemory, EvidenceInMemory, CallerInMemory, MergedUnlessDecided,
+    ProgramRunsInMemory, ClockStopped, ServerInMemory, LinesInMemory, RunsInMemory, EvidenceInMemory, CallerInMemory, MergedUnlessDecided, QuestionsInMemory,
   ],
   environments: [Test],
   follows: [Strategy],
@@ -122,7 +122,8 @@ export const ScenarioChecks = catalog({
     onboardUsage: () => "Onboarding without a handle is refused, saying how to give it",
     onboardedByRole: () => "The machine is asked first; each shipment of the onboarding the person's role ships is shipped by them, at the repository's root; each of others is shipped as a dry run, and said by what it answers",
     onboardingStops: () => "The machine that fails, or a step that fails, stops the onboarding there, saying which",
-    onboardingAll: () => "Someone who holds every role ships every step, and nothing is left",
+    onboardingAll: () => "Someone who holds every role ships every step, and nothing is left but what awaits their act, said where nobody answers",
+    actsAskedOneByOne: () => "What awaits the person's act is asked by its own question: given as their evidence on a yes, left on a no, said when refused; its author is never asked",
     membersToGive: () => "Of the rights decided, a place gives what a person lacks or holds less of, and says who holds a right nobody decided; a greater right holds",
     membersGiven: () => "The rights given are read back as held, nothing taken away, the right nobody decided still said",
     membersUnread: () => "A place never set cannot be read",
@@ -366,17 +367,19 @@ interface StepExpected {
 export const OnboardingScenarioData = decision<{
   readonly project: ProjectChosen; readonly settings: Onboarding; readonly me: string; readonly other: string
   readonly mine: readonly string[]; readonly theirs: readonly StepExpected[]
+  readonly act: { readonly amendment: string; readonly title: string; readonly why: string }
 }>({
   owner: "trame",
   value: {
     project: { root: "#std/samples/onboarded", today: "2026-12-26" },
-    settings: { machine: ["doctor"], dryRun: "--dry-run" },
+    settings: { machine: ["doctor"], dryRun: "--dry-run", approved: "approved", adopted: "adopted" },
     me: "bea", other: "ada",
     mine: [foreign("product.MachinesSet")],
     theirs: [
       { ref: foreign("product.OnTheForge"), title: "The repository on its forge", role: "Administrators" },
       { ref: foreign("product.OnTheRegistry"), title: "The packages on their registry", role: "Administrators" },
     ],
+    act: { amendment: foreign("product.TwoReaders"), title: "Two readers", why: "Each change read by two people" },
   },
 })
 
@@ -772,8 +775,45 @@ export const OnboardedByRole = scenario({
 
     const all = runs.runs().length
     const everything = await asked(data.other)
-    check(checks.onboardingAll(), everything.status === exit.success && JSON.stringify(everything.body) === JSON.stringify([say.onboarded(data.other)])
+    check(checks.onboardingAll(), everything.status === exit.success
+      && JSON.stringify(everything.body) === JSON.stringify([say.onboarded(data.other), say.awaitsYourAct(data.act.title)])
       && argsSince(all) === JSON.stringify([machine, ...[...data.mine, ...data.theirs.map((s) => s.ref)].sort().map((ref) => line(ref, data.other))]))
+  },
+})
+
+/**
+ * What awaits the owner's act, asked
+ * trame onboard on the sample project (std 0.61.0): Ada answers for the decision Bea amends; asked whether she approves
+ * it, a yes gives it as her evidence, a no leaves it, and a refusal of the engine is said; Bea, who wrote it, is never
+ * asked.
+ */
+export const OwnersActsAsked = scenario({
+  owner: "trame",
+  verifies: [Onboard, QuestionsInMemory, EvidenceInMemory, TheOnboardedProject, ProjectCompiledHere],
+  env: Test,
+  deps: {
+    onboard: Onboard, questions: QuestionsKept, evidence: EvidenceKept, data: OnboardingScenarioData, say: CommandWords, checks: ScenarioChecks, counts: Counts,
+  },
+  body: ({ onboard, questions, evidence, data, say, checks, counts }) => async (check) => {
+    const asked = (by: string) => onboard({ params: {}, body: { args: [], options: { by } } })
+    const { act, settings } = data
+    const question = say.approveQuestion(act.title, act.why)
+    questions.answer(true)
+    const yes = await asked(data.other)
+    const [given] = evidence.given()
+    questions.answer(false)
+    const no = await asked(data.other)
+    // The engine's refusal, as the scenario words it: what the amendment is for will do.
+    evidence.refuse(act.amendment, act.why)
+    questions.answer(true)
+    const refused = await asked(data.other)
+    const askedOfAda = questions.asked().length
+    await asked(data.me)
+    check(checks.actsAskedOneByOne(), (yes.body as string[]).includes(say.actGiven(act.title)) && given?.node === act.amendment
+      && given.verdict === settings.approved && given.by === data.other && counts.single(evidence.given())
+      && (no.body as string[]).includes(say.actLeft(act.title))
+      && (refused.body as string[]).includes(say.actRefused(act.title, act.why))
+      && questions.asked().every((q) => q === question) && questions.asked().length === askedOfAda)
   },
 })
 

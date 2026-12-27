@@ -364,6 +364,81 @@ export const ProgramRunsInMemory = fn({
   },
 })
 
+/** What a command asks the person who runs it (std 0.61.0). */
+export interface QuestionsAsked {
+  /** Asks a question to answer by yes or no: the answer, or nothing when nobody can answer (no terminal). */
+  ask(question: string): Promise<boolean | undefined>
+}
+
+/**
+ * Questions asked
+ * What a command asks the person who runs it, to answer by yes or no, before it acts for them (std 0.61.0): nothing is
+ * done without a yes; where nobody can answer, it is only said.
+ */
+export const Questions = port<QuestionsAsked>({ owner: "trame", declaredEffects: { ask: ["terminal", "asynchronous"] } })
+
+/**
+ * The answers that say yes
+ * What a person types at the terminal to answer yes, in the language of the commands' words; anything else is a no.
+ */
+export const YesAnswers = decision<readonly string[]>({
+  owner: "trame",
+  value: ["y", "yes"],
+  rejected: { "Yes by default, on an empty line": "an act given for someone must be their yes, never their silence" },
+})
+
+/**
+ * What a question says
+ */
+export const QuestionWords = catalog({
+  owner: "trame",
+  language: CommandLanguage,
+  messages: () => ({
+    /** What follows a question at the terminal: how to answer, no by default. */
+    howToAnswer: () => " [y/N] ",
+  }),
+})
+
+/**
+ * Questions at the terminal
+ * On a machine, a question is asked at the terminal the command runs in, and read from it: yes as the answers that say
+ * so, anything else no; without a terminal (a runner, a pipe), nobody answers, and nothing is asked.
+ */
+export const QuestionsAtTheTerminal = implementation({
+  owner: "trame", implements: [Questions],
+  deps: { yes: YesAnswers, say: QuestionWords },
+  body: code.file("./code/tooling/questions-at-the-terminal.ts"),
+})
+
+/** What a scenario sets of the questions kept in memory: the answers given, in their order, and the questions asked. */
+export interface QuestionsScript {
+  /** The next question is answered so: yes, no, or nobody. */
+  answer(answer: boolean | undefined): void
+  /** The questions asked, in their order. */
+  asked(): readonly string[]
+}
+
+/** The questions a scenario keeps. */
+export const QuestionsKept = port<QuestionsScript>({ owner: "trame", declaredEffects: [] })
+
+/**
+ * Questions asked in memory
+ * In a scenario, a question is kept, and answered as the scenario says, in its order; once its answers are spent,
+ * nobody answers.
+ */
+export const QuestionsInMemory = fn({
+  owner: "trame", implements: [Questions, QuestionsKept], serves: [RealizedOnce],
+  body: () => {
+    const asked: string[] = []
+    const answers: (boolean | undefined)[] = []
+    return {
+      ask: async (question: string) => (asked.push(question), answers.shift()),
+      answer: (answer: boolean | undefined) => void answers.push(answer),
+      asked: () => [...asked],
+    }
+  },
+})
+
 /** A page opened in a browser without a screen: what it shows, and what a person would do on it. */
 export interface BrowserPage {
   /** The errors the page raised since it opened. */

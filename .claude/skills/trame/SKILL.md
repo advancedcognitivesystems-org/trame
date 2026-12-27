@@ -80,6 +80,9 @@ on a decision's word in a body.
   `decision`, a shared operation in a `structure`, a closed set of words in a `vocabulary`, words for people in a
   `catalog` (a scenario's check labels too), a name shared by engine and language in a prelude vocabulary, a private
   value in the function's constants, what a number measures in a `quantity`.
+- An amendment or a removal is approved by its target's owner as evidence (g183): `trame evidence <amendment> approved
+  --by <owner>`, sealed, tied to it as written; never by its author, never for someone else. `trame onboard` asks each
+  owner what awaits their act, one question each.
 - A shipment may say whose people ship it (`by: Role`, g182): `trame ship` refuses anyone else, but for a dry run,
   which passes `--dry-run` to the deploying entry points that declare it and exits 2 when one says a change waits (std's
   `DetailedExitCodes`). `onboarding: true` (with `by`) makes it a step of the onboarding, which `trame onboard --by
@@ -281,7 +284,7 @@ Run it:
 ```
 ./trame.sh ship <shipment> --by <name> --dry-run   # builds, checks, records, says what is missing and whose
 ./trame.sh ship <shipment> --by <name>             # then deploys and writes the dossier (evidence/shipments/)
-./trame.sh evidence <node> passed|failed --by <name> [--subject <row>] [--language <tag>] [--note "…"] [--url <where>]
+./trame.sh evidence <node> passed|failed|adopted|approved --by <name> [--subject <row>] [--language <tag>] [--note "…"] [--url <where>]
 ./trame.sh doctor                                   # does this machine run Trame? one line per question
 ./trame.sh plan [--at <date>]                       # what a build would change against graph.json, written nowhere
 ./trame.sh amend <node> <path> <value> --why "…" --by <name> [--dry-run]   # a chosen value, by amendment, said first

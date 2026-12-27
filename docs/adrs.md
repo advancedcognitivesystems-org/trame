@@ -2,13 +2,13 @@
 
 *The choices that shape the product without being values, in force on 27 December 2026: why each was taken, what was rejected, and the nodes that apply it.*
 
-> **69 architecture decisions, 59 held by the nodes that apply them**
+> **70 architecture decisions, 58 held by the nodes that apply them**
 
 | Decision | Status | Applied by |
 |---|---|---|
 | [Every branch is classed by what decides it](branches.md#EveryBranchClassed) | **held** | [How a branch is classed](branches.md#BranchClassing), [The branches of code](branches.md#BranchesOfCode), [Which branches are refused](branches.md#BranchesRefused), [What a dependency brings a branch](branches.md#WhatADependencyGives) |
 | [The scenarios run each branch both ways](branches.md#BranchesRunBothWays) | **held** | [How a branch is classed](branches.md#BranchClassing), [Which branches the scenarios run both ways](branches.md#BranchesTested) |
-| [Trame's page, assembled](browser.md#OurPageAssembled) | **held** | [The browser runs the page](browser.md#TheBrowserRunsThePage) |
+| [Trame's page, assembled](browser.md#OurPageAssembled) | **unknown** | [The browser runs the page](browser.md#TheBrowserRunsThePage) |
 | [What the scenarios run is measured on demand, and kept as evidence](commands.md#MeasureAsEvidence) | **held** | [Measure what the scenarios run](commands.md#Measure), [A measure in a fresh process](engine.md#FreshMeasure), [A measure recorded](shipping.md#MeasureRecording), [Where measures are kept](shipping.md#MeasureRecords) |
 | [A project's packages installed by the engine, from the graph](commands.md#InstalledByTheEngine) | **held** | [Install the packages the project reads](commands.md#Install), [Where the packages a project reads lie](engine.md#PackagesWhereTheyLie) |
 | [The punctuation is the language's](documents.md#PunctuationOfTheLanguage) | **held** | [Documents written in the library's language](documents.md#DocumentsInOurLanguage), [Language](messages.md#Language) |
@@ -17,16 +17,17 @@
 | [What a writer writes is read back before it is written](languages.md#ReadBackWhatIsWritten) | **held** | [Page](../libs/documents/releases/0.9.1/docs/page.md#Page), [Drivers](languages.md#Drivers) |
 | [A catalog counts in its language](messages.md#CountsInTheLanguage) | **held** | [Lists](../libs/documents/releases/0.9.1/docs/language.md#Lists), [Messages of an advance](messages.md#AdvanceMessages), [Messages of the commands](messages.md#CommandMessages), [Messages of the compiler](messages.md#CompilerMessages), [Messages of the scenarios](messages.md#ScenarioMessages), [Messages of the views](messages.md#ViewMessages) |
 | [The page is the library's](page.md#ThePageIsTheLibrarys) | **held** | [How the engine makes a page](page.md#PageMadeOnTheMachine) |
-| [The sources of the origins are chosen](platform.md#OriginsChosen) | **held** | [Each origin its source](platform.md#EachOriginItsSource), [The origins of the scenarios](platform.md#OriginsOfTheScenarios), [Packages by their origin](platform.md#PackagesByOrigin), [The sources of each origin](../std/releases/0.60.0/docs/tooling.md#OriginSources) |
+| [The sources of the origins are chosen](platform.md#OriginsChosen) | **held** | [Each origin its source](platform.md#EachOriginItsSource), [The origins of the scenarios](platform.md#OriginsOfTheScenarios), [Packages by their origin](platform.md#PackagesByOrigin), [The sources of each origin](../std/releases/0.61.0/docs/tooling.md#OriginSources) |
 | [A project reaches Trame from npm](platform.md#ProjectsFromNpm) | **unknown** | [Each origin its source](platform.md#EachOriginItsSource), [npm on this machine](platform.md#NpmOnThisMachine), [Trame's names on npm](platform.md#TrameNamesOnNpm) |
 | [What the scenarios run is measured by V8](platform.md#MeasuredByV8OnTheMachine) | **held** | [What the scenarios run is measured by V8](platform.md#MeasuredByV8), [V8's coverage](platform.md#V8Coverage) |
-| [Every choice is a strategy of its domain](principles.md#EveryChoiceAStrategy) | **held** | [Abstract Factory](../std/releases/0.60.0/docs/patterns.md#AbstractFactory), [Adapter](../std/releases/0.60.0/docs/patterns.md#Adapter), [Bridge](../std/releases/0.60.0/docs/patterns.md#Bridge), [Repository](../std/releases/0.60.0/docs/patterns.md#Repository), [Strategy](../std/releases/0.60.0/docs/patterns.md#Strategy) |
-| [The graph is written in TypeScript](principles.md#GraphInTypeScript) | **held** | [TypeScript compiler](architecture.md#TypeScriptCompiler), [Documentation comment](conventions.md#DocComment), [Static reading](engine.md#StaticAnalysis), [TypeScript](../std/releases/0.60.0/docs/languages.md#TypeScript) |
+| [Every choice is a strategy of its domain](principles.md#EveryChoiceAStrategy) | **held** | [Abstract Factory](../std/releases/0.61.0/docs/patterns.md#AbstractFactory), [Adapter](../std/releases/0.61.0/docs/patterns.md#Adapter), [Bridge](../std/releases/0.61.0/docs/patterns.md#Bridge), [Repository](../std/releases/0.61.0/docs/patterns.md#Repository), [Strategy](../std/releases/0.61.0/docs/patterns.md#Strategy) |
+| [The graph is written in TypeScript](principles.md#GraphInTypeScript) | **held** | [TypeScript compiler](architecture.md#TypeScriptCompiler), [Documentation comment](conventions.md#DocComment), [Static reading](engine.md#StaticAnalysis), [TypeScript](../std/releases/0.61.0/docs/languages.md#TypeScript) |
 | [The prelude and the compiler know no kind of node](principles.md#NoKindInTheCore) | **held** | [Compiler](engine.md#Compiler), [Laws](engine.md#Laws), [Project](engine.md#Project) |
 | [The traversal API is the only way to read the graph](principles.md#OneWayToRead) | **held** | [Rendering does not read the graph](architecture.md#RenderingWithoutGraph), [Compilation API](engine.md#CompilationApi), [Graph](engine.md#GraphApi), [Views](engine.md#Views) |
 | [The source carries the history](principles.md#HistoryInTheSource) | **held** | [Publish](commands.md#Publish), [Lock](engine.md#Lock) |
 | [A project chooses the parts it publishes](principles.md#PublicationChosen) | **held** | [Publish](commands.md#Publish), [Compiler](engine.md#Compiler), [Lock](engine.md#Lock) |
 | [A part of a value is removed by a removal](principles.md#RemovedByARemoval) | **held** | [Compiler](engine.md#Compiler) |
+| [An approval is its owner's signed act](principles.md#ApprovalsSigned) | **held** | [Evidence given](commands.md#EvidenceGiving), [Record evidence](commands.md#RecordEvidence) |
 | [A node named in a value is linked](principles.md#NamedNodesLinked) | **held** | [Compiler](engine.md#Compiler) |
 | [A change to a node is a claim](principles.md#ChangesAreClaims) | **held** | [Compiler](engine.md#Compiler), [Laws](engine.md#Laws) |
 | [An undecided value blocks; it does not crash](principles.md#UndecidedBlocks) | **held** | [Compiler](engine.md#Compiler), [Wiring](engine.md#Wiring) |
@@ -37,7 +38,7 @@
 | [A literal in a kind or a view is an error](principles.md#NoLiteralInTheLanguage) | **held** | [Compiler](engine.md#Compiler), [Syntax reader](syntax.md#SyntaxReader) |
 | [A key is made of its parts](principles.md#KeysOfParts) | **held** | [Compilation API](engine.md#CompilationApi), [Compiler](engine.md#Compiler), [Laws](engine.md#Laws), [Payload](engine.md#PayloadBuilder), [Static reading](engine.md#StaticAnalysis) |
 | [Trame builds Trame](principles.md#TrameBuildsTrame) | **held** | [Advance](commands.md#Advance), [Accept a candidate](generations.md#AcceptCandidate), [The described engine compiles the example](scenarios.md#CompileExample), [The graph as before](scenarios.md#GraphLikeBefore), [The laws of the kinds hold](scenarios.md#KindLaws) |
-| [A technology is chosen in one node](principles.md#TechnologyInOneNode) | **unknown** | [The TypeScript compiler reads the declarations](platform.md#CompilerReadsDeclarations), [The engine's own files sit beside its code](platform.md#EngineFilesBesideCode), [esbuild bundles the page's program](platform.md#EsbuildBundles), [Scenarios run in memory](platform.md#InMemoryScenarios), [On a machine, Node.js reads, writes and runs](platform.md#NodeMachine), [NodePlatform](platform.md#NodePlatform), [tree-sitter reads the bodies](platform.md#TreeSitterReads), [tsx runs TypeScript](platform.md#TsxRuns), [Documents in Markdown](rendering.md#DocumentsInMarkdown), [Figures in Mermaid](rendering.md#FiguresInMermaid), [The page's figures in SVG](rendering.md#PageFiguresDrawn), [The page in HTML](rendering.md#PageInHtml), [Figures in the terminal, as text](rendering.md#TerminalFiguresAsText), [The terminal in plain text](rendering.md#TerminalInText), [Abstract Factory](../std/releases/0.60.0/docs/patterns.md#AbstractFactory), [Adapter](../std/releases/0.60.0/docs/patterns.md#Adapter), [Bridge](../std/releases/0.60.0/docs/patterns.md#Bridge), [Repository](../std/releases/0.60.0/docs/patterns.md#Repository), [Strategy](../std/releases/0.60.0/docs/patterns.md#Strategy) |
+| [A technology is chosen in one node](principles.md#TechnologyInOneNode) | **unknown** | [The TypeScript compiler reads the declarations](platform.md#CompilerReadsDeclarations), [The engine's own files sit beside its code](platform.md#EngineFilesBesideCode), [esbuild bundles the page's program](platform.md#EsbuildBundles), [Scenarios run in memory](platform.md#InMemoryScenarios), [On a machine, Node.js reads, writes and runs](platform.md#NodeMachine), [NodePlatform](platform.md#NodePlatform), [tree-sitter reads the bodies](platform.md#TreeSitterReads), [tsx runs TypeScript](platform.md#TsxRuns), [Documents in Markdown](rendering.md#DocumentsInMarkdown), [Figures in Mermaid](rendering.md#FiguresInMermaid), [The page's figures in SVG](rendering.md#PageFiguresDrawn), [The page in HTML](rendering.md#PageInHtml), [Figures in the terminal, as text](rendering.md#TerminalFiguresAsText), [The terminal in plain text](rendering.md#TerminalInText), [Abstract Factory](../std/releases/0.61.0/docs/patterns.md#AbstractFactory), [Adapter](../std/releases/0.61.0/docs/patterns.md#Adapter), [Bridge](../std/releases/0.61.0/docs/patterns.md#Bridge), [Repository](../std/releases/0.61.0/docs/patterns.md#Repository), [Strategy](../std/releases/0.61.0/docs/patterns.md#Strategy) |
 | [The prelude: the runtime of the language](principles.md#PreludeLayer) | **held** | [Prelude](architecture.md#Prelude), [The frozen API](conventions.md#FrozenApi), [The prelude's public API](conventions.md#PreludeApi), [Laws](engine.md#Laws) |
 | [Kinds and views: the vocabulary, as reviewed files](principles.md#VocabularyLayer) | **held** | [Laws](engine.md#Laws), [Project](engine.md#Project), [Views](engine.md#Views) |
 | [The graph: the description of a product](principles.md#GraphLayer) | **held** | [Compilation API](engine.md#CompilationApi), [Compiler](engine.md#Compiler) |
@@ -48,7 +49,7 @@
 | [A package is used by its name](principles.md#PackagesByName) | **held** | [Advance](commands.md#Advance), [Start a project](commands.md#Init), [Write the manifest](commands.md#WriteManifest), [Laws](engine.md#Laws), [Project](engine.md#Project), [Packages by their origin](platform.md#PackagesByOrigin), [Each package comes from where its reference says](platform.md#PackagesByTheirOrigin) |
 | [A product is delivered by a node of the graph](principles.md#DeliveredByTheGraph) | **held** | [Deliver](commands.md#Deliver), [Style of a delivered page](delivery.md#DeliveredStyle) |
 | [The data a product carries is a dataset](principles.md#DataAsDatasets) | **held** | [Fingerprints](engine.md#Fingerprints), [Graph](engine.md#GraphApi) |
-| [A version ships through the graph](principles.md#ShippedThroughTheGraph) | **held** | [Record evidence](commands.md#RecordEvidence), [Ship](commands.md#Ship), [The candidate plays the laws](sdlc.md#CandidateKeepsTheLaws), [The next generation](sdlc.md#NextGeneration), [Evidence of the SDLC](shipping.md#SdlcEvidence), [Ship only what holds](shipping.md#ShipOnlyWhatHolds), [Where the SDLC's evidence is kept](shipping.md#ShippingRecords) |
+| [A version ships through the graph](principles.md#ShippedThroughTheGraph) | **unknown** | [Record evidence](commands.md#RecordEvidence), [Ship](commands.md#Ship), [The candidate plays the laws](sdlc.md#CandidateKeepsTheLaws), [The next generation](sdlc.md#NextGeneration), [Evidence of the SDLC](shipping.md#SdlcEvidence), [Ship only what holds](shipping.md#ShipOnlyWhatHolds), [Where the SDLC's evidence is kept](shipping.md#ShippingRecords) |
 | [Who acts is declared](principles.md#ActorsDeclared) | **held** | [Start a project](commands.md#Init), [Compiler](engine.md#Compiler) |
 | [The words are in catalogs](principles.md#WordsInCatalogs) | **held** | [Messages of an advance](messages.md#AdvanceMessages), [Messages of the commands](messages.md#CommandMessages), [Messages of the compiler](messages.md#CompilerMessages), [Messages of the drivers](messages.md#DriverMessages), [Messages of the laws](messages.md#LawMessages), [Messages of the outputs](messages.md#OutputMessages), [Messages of the platform](messages.md#PlatformMessages), [Messages of the scenarios](messages.md#ScenarioMessages), [Messages of the views](messages.md#ViewMessages), [Checks of a body](syntax.md#BodyChecks), [Syntax reader](syntax.md#SyntaxReader) |
 | [What a command does is played in memory first](principles.md#PlayedInMemoryFirst) | **held** | [Scenarios write in memory, over the disk](platform.md#FilesInMemoryOverTheDisk), [The sample add-ons, second first](scenarios.md#SampleAddOnsInOrder), [Trame's settings in the scenarios](sdlc.md#OurSettingsInTheScenarios), [The SDLC in memory](sdlc.md#SdlcInMemory) |
@@ -127,7 +128,7 @@ Consequences: Every branch records where the code reaches it and where each of i
 
 ### Trame's page, assembled
 
-`OurPageAssembled` · `src/browser.ts:30` · status: **held** · published
+`OurPageAssembled` · `src/browser.ts:30` · status: **unknown** · published
 
 Trame assembles the library's page for its environment Browser, as the command line for a machine.
 
@@ -150,7 +151,7 @@ Consequences: Trame's environment Browser chooses the library's realizations; th
 
 ### What the scenarios run is measured on demand, and kept as evidence
 
-`MeasureAsEvidence` · `src/commands.ts:338` · status: **held** · published
+`MeasureAsEvidence` · `src/commands.ts:341` · status: **held** · published
 
 A build counts nothing; a measure is made when asked, in a process of its own, and recorded as sealed evidence that every build reads while it speaks of the code as it is.
 
@@ -173,7 +174,7 @@ Consequences: A build counts nothing, as before g156. The engine's API measures 
 
 ### A project's packages installed by the engine, from the graph
 
-`InstalledByTheEngine` · `src/commands.ts:423` · status: **held** · published
+`InstalledByTheEngine` · `src/commands.ts:426` · status: **held** · published
 
 The packages a project reads are installed where they lie by the engine, by the rule the run plan follows on a runner (since g174).
 
@@ -287,7 +288,7 @@ Consequences: Each language has its module (how Trame reads it, what Trame write
 
 ### A catalog counts in its language
 
-`CountsInTheLanguage` · `src/messages.ts:989` · status: **held** · published
+`CountsInTheLanguage` · `src/messages.ts:999` · status: **held** · published
 
 A count and its noun follow the plural rules of the language the catalog is written in, with the forms the catalog writes for each category; nothing below the catalogs presumes a language.
 
@@ -348,7 +349,7 @@ Consequences: Each strategy answers for its origin (a word of std's PackageOrigi
 
 - Decided by: trame
 - Serves: [A technology is changed in one node](product.md#ReplaceableTechnology)
-- Applied by: [The sources of each origin](../std/releases/0.60.0/docs/tooling.md#OriginSources), [Each origin its source](platform.md#EachOriginItsSource), [The origins of the scenarios](platform.md#OriginsOfTheScenarios), [Packages by their origin](platform.md#PackagesByOrigin)
+- Applied by: [The sources of each origin](../std/releases/0.61.0/docs/tooling.md#OriginSources), [Each origin its source](platform.md#EachOriginItsSource), [The origins of the scenarios](platform.md#OriginsOfTheScenarios), [Packages by their origin](platform.md#PackagesByOrigin)
 
 <a id="ProjectsFromNpm"></a>
 
@@ -413,7 +414,7 @@ Consequences: Whatever the domain, a choice is the same concept: the contract ab
 
 - Decided by: trame
 - Serves: [Every choice is a strategy of its domain](product.md#StrategiesOfTheirDomain)
-- Applied by: [Strategy](../std/releases/0.60.0/docs/patterns.md#Strategy), [Adapter](../std/releases/0.60.0/docs/patterns.md#Adapter), [Bridge](../std/releases/0.60.0/docs/patterns.md#Bridge), [Abstract Factory](../std/releases/0.60.0/docs/patterns.md#AbstractFactory), [Repository](../std/releases/0.60.0/docs/patterns.md#Repository)
+- Applied by: [Strategy](../std/releases/0.61.0/docs/patterns.md#Strategy), [Adapter](../std/releases/0.61.0/docs/patterns.md#Adapter), [Bridge](../std/releases/0.61.0/docs/patterns.md#Bridge), [Abstract Factory](../std/releases/0.61.0/docs/patterns.md#AbstractFactory), [Repository](../std/releases/0.61.0/docs/patterns.md#Repository)
 
 <a id="GraphInTypeScript"></a>
 
@@ -434,7 +435,7 @@ Consequences: The static reading takes titles, lines, references and type errors
 
 - Decided by: trame
 - Serves: [A specification that runs](product.md#ExecutableSpecification)
-- Applied by: [Static reading](engine.md#StaticAnalysis), [TypeScript compiler](architecture.md#TypeScriptCompiler), [TypeScript](../std/releases/0.60.0/docs/languages.md#TypeScript), [Documentation comment](conventions.md#DocComment)
+- Applied by: [Static reading](engine.md#StaticAnalysis), [TypeScript compiler](architecture.md#TypeScriptCompiler), [TypeScript](../std/releases/0.61.0/docs/languages.md#TypeScript), [Documentation comment](conventions.md#DocComment)
 
 <a id="NoKindInTheCore"></a>
 
@@ -540,11 +541,32 @@ Consequences: A kind of its own, removal: removal(target, "value.pullRequest.mer
 - Serves: [A single source of truth](product.md#SingleSource)
 - Applied by: [Compiler](engine.md#Compiler)
 
+<a id="ApprovalsSigned"></a>
+
+### An approval is its owner's signed act
+
+`ApprovalsSigned` · `src/principles.ts:176` · status: **held** · published
+
+Whoever answers for what an amendment or a removal changes approves it by evidence of their own, sealed, tied to it as it is written (since g183, decided by ghalaax on 27 December).
+
+Context: An approval was a node written in the code, approval({ approves, owner }): whoever wrote it, nothing proved it was the owner's act, and ghalaax's were written at his word by claude.
+
+Consequences: trame evidence <amendment> approved --by <name> records it (OwnersActs), sealed by the ways of the project (the person's key where their actor declares one), tied to the amendment's declaration as written: changed, it awaits an approval again. Refused to its author, to anyone who neither owns what it changes nor is of the team that does, and for someone else (--for). The page offers it on the amendment's card. The approvals written before stay records; trame onboard asks each owner what awaits their act (std 0.61.0).
+
+| Rejected | Why |
+|---|---|
+| Approvals written in the code, at the owner's word | decided by ghalaax on 27 December: nothing proves the act is theirs |
+| Approved by its author when they are of the team | an approval says someone else agrees: the author's word is the amendment itself |
+
+- Decided by: trame
+- Serves: [A single source of truth](product.md#SingleSource)
+- Applied by: [Evidence given](commands.md#EvidenceGiving), [Record evidence](commands.md#RecordEvidence)
+
 <a id="NamedNodesLinked"></a>
 
 ### A node named in a value is linked
 
-`NamedNodesLinked` · `src/principles.ts:176` · status: **held** · published
+`NamedNodesLinked` · `src/principles.ts:193` · status: **held** · published
 
 A decided value that names a node of its project holds the node, not a text of its name; another project's node is said to be one (since g180).
 
@@ -566,7 +588,7 @@ Consequences: link(node), from the kernel, writes the node in a value, typed Ref
 
 ### A change to a node is a claim
 
-`ChangesAreClaims` · `src/principles.ts:194` · status: **held** · published
+`ChangesAreClaims` · `src/principles.ts:211` · status: **held** · published
 
 An amendment claims values of another node, a repeal claims its removal. When two claims overlap, the kind concerned settles them; if it cannot, the value is contested.
 
@@ -586,7 +608,7 @@ Consequences: The compiler detects overlaps, always records them, and applies wh
 
 ### An undecided value blocks; it does not crash
 
-`UndecidedBlocks` · `src/principles.ts:208` · status: **held** · published
+`UndecidedBlocks` · `src/principles.ts:225` · status: **held** · published
 
 Reading a value that is not decided, or contested, raises a hole assigned to an owner. What depends on it is blocked and says so.
 
@@ -606,7 +628,7 @@ Consequences: A criterion that reads an undecided value is blocked, a service th
 
 ### Without evidence, a status is unknown
 
-`UnknownWithoutEvidence` · `src/principles.ts:222` · status: **held** · published
+`UnknownWithoutEvidence` · `src/principles.ts:239` · status: **held** · published
 
 A node is held or violated only on evidence: a criterion played, a scenario run, a measurement. Otherwise its status is unknown, never held by default.
 
@@ -622,7 +644,7 @@ Consequences: One of the laws of the kinds: the first version of the service lev
 
 ### One output for each reader
 
-`OneOutputPerReader` · `src/principles.ts:235` · status: **held** · published
+`OneOutputPerReader` · `src/principles.ts:252` · status: **held** · published
 
 Compiling gives documents and a page for people, a consolidated snapshot without history for agents, and assembled programs for machines.
 
@@ -638,7 +660,7 @@ Consequences: One source, several outputs, each from the same compilation: the d
 
 ### Code holds no hidden decision
 
-`NoHiddenDecision` · `src/principles.ts:248` · status: **held** · published
+`NoHiddenDecision` · `src/principles.ts:265` · status: **held** · published
 
 A body receives the world through its parameters only; only implementations touch the platform; a value written in a body is declared in the graph instead, with its meaning, and the text people read is in catalogs.
 
@@ -658,7 +680,7 @@ Consequences: The checks of a body refuse a hidden dependency, an access to the 
 
 ### A literal in a body is an error
 
-`EveryLiteralDeclared` · `src/principles.ts:265` · status: **held** · published
+`EveryLiteralDeclared` · `src/principles.ts:282` · status: **held** · published
 
 A value written in a body is declared in the graph instead, with its meaning, and the body receives it as a parameter. The reader sets aside what names something (a key, a module, a type); a catalog's text is what it declares.
 
@@ -679,7 +701,7 @@ Consequences: One error per node, with each place, in every language a driver re
 
 ### A literal in a kind or a view is an error
 
-`NoLiteralInTheLanguage` · `src/principles.ts:282` · status: **held** · published
+`NoLiteralInTheLanguage` · `src/principles.ts:299` · status: **held** · published
 
 The language follows the rule of the bodies: a kind or a view the project writes holds no value of its own. What it needs comes from the graph through the engine, and its words from its catalog.
 
@@ -700,7 +722,7 @@ Consequences: Since g53 a file of the language that writes a literal is an error
 
 ### A key is made of its parts
 
-`KeysOfParts` · `src/principles.ts:299` · status: **held** · published
+`KeysOfParts` · `src/principles.ts:316` · status: **held** · published
 
 What tells two things apart (an issue, an overlap, a body) is the JSON of its parts, never texts joined with a separator.
 
@@ -720,7 +742,7 @@ Consequences: A record that needs a part carries it (an overlap carries its targ
 
 ### Trame builds Trame
 
-`TrameBuildsTrame` · `src/principles.ts:313` · status: **held** · published
+`TrameBuildsTrame` · `src/principles.ts:330` · status: **held** · published
 
 The engine is a graph like any product's, and only a frozen generation compiled from that graph assembles the next one.
 
@@ -740,7 +762,7 @@ Consequences: A capability exists only once it is written in the graph, and serv
 
 ### A technology is chosen in one node
 
-`TechnologyInOneNode` · `src/principles.ts:328` · status: **unknown** · published
+`TechnologyInOneNode` · `src/principles.ts:345` · status: **unknown** · published
 
 What answers a port in an environment is said by a technical choice (a binding), never by the realization itself nor by the code that uses the port. A realization that touches nothing is a function; one that touches the platform is an implementation. The choice names the patterns it follows, and its shape is checked against them.
 
@@ -756,13 +778,13 @@ Consequences: A binding chooses the realizations of one or more ports in some en
 
 - Decided by: trame
 - Serves: [A technology is changed in one node](product.md#ReplaceableTechnology)
-- Applied by: [NodePlatform](platform.md#NodePlatform), [On a machine, Node.js reads, writes and runs](platform.md#NodeMachine), [Scenarios run in memory](platform.md#InMemoryScenarios), [esbuild bundles the page's program](platform.md#EsbuildBundles), [tree-sitter reads the bodies](platform.md#TreeSitterReads), [tsx runs TypeScript](platform.md#TsxRuns), [The TypeScript compiler reads the declarations](platform.md#CompilerReadsDeclarations), [The engine's own files sit beside its code](platform.md#EngineFilesBesideCode), [Documents in Markdown](rendering.md#DocumentsInMarkdown), [Figures in Mermaid](rendering.md#FiguresInMermaid), [The terminal in plain text](rendering.md#TerminalInText), [Figures in the terminal, as text](rendering.md#TerminalFiguresAsText), [The page in HTML](rendering.md#PageInHtml), [The page's figures in SVG](rendering.md#PageFiguresDrawn), [Strategy](../std/releases/0.60.0/docs/patterns.md#Strategy), [Adapter](../std/releases/0.60.0/docs/patterns.md#Adapter), [Bridge](../std/releases/0.60.0/docs/patterns.md#Bridge), [Abstract Factory](../std/releases/0.60.0/docs/patterns.md#AbstractFactory), [Repository](../std/releases/0.60.0/docs/patterns.md#Repository)
+- Applied by: [NodePlatform](platform.md#NodePlatform), [On a machine, Node.js reads, writes and runs](platform.md#NodeMachine), [Scenarios run in memory](platform.md#InMemoryScenarios), [esbuild bundles the page's program](platform.md#EsbuildBundles), [tree-sitter reads the bodies](platform.md#TreeSitterReads), [tsx runs TypeScript](platform.md#TsxRuns), [The TypeScript compiler reads the declarations](platform.md#CompilerReadsDeclarations), [The engine's own files sit beside its code](platform.md#EngineFilesBesideCode), [Documents in Markdown](rendering.md#DocumentsInMarkdown), [Figures in Mermaid](rendering.md#FiguresInMermaid), [The terminal in plain text](rendering.md#TerminalInText), [Figures in the terminal, as text](rendering.md#TerminalFiguresAsText), [The page in HTML](rendering.md#PageInHtml), [The page's figures in SVG](rendering.md#PageFiguresDrawn), [Strategy](../std/releases/0.61.0/docs/patterns.md#Strategy), [Adapter](../std/releases/0.61.0/docs/patterns.md#Adapter), [Bridge](../std/releases/0.61.0/docs/patterns.md#Bridge), [Abstract Factory](../std/releases/0.61.0/docs/patterns.md#AbstractFactory), [Repository](../std/releases/0.61.0/docs/patterns.md#Repository)
 
 <a id="PreludeLayer"></a>
 
 ### The prelude: the runtime of the language
 
-`PreludeLayer` · `src/principles.ts:348` · status: **held** · published
+`PreludeLayer` · `src/principles.ts:365` · status: **held** · published
 
 trame/ holds the registry of nodes and kinds, the API of kinds, the intermediate format, the vocabularies and formatting. It is written rarely, by hand, and the engine reaches it only through its public API.
 
@@ -782,7 +804,7 @@ Consequences: The graph describes the prelude as a port; a body imports only its
 
 ### Kinds and views: the vocabulary, as reviewed files
 
-`VocabularyLayer` · `src/principles.ts:362` · status: **held** · published
+`VocabularyLayer` · `src/principles.ts:379` · status: **held** · published
 
 kinds/ and views/ say what a node can be and which questions are asked of the graph. An LLM proposes them, a person reviews them; typing and the laws protect them.
 
@@ -798,7 +820,7 @@ Consequences: A project names the directories of its kinds and views (trame.json
 
 ### The graph: the description of a product
 
-`GraphLayer` · `src/principles.ts:375` · status: **held** · published
+`GraphLayer` · `src/principles.ts:392` · status: **held** · published
 
 src/ holds a product's graph, written by an LLM together with the people who decide. The build protects it: holes, overlaps, criteria, scenarios.
 
@@ -814,7 +836,7 @@ Consequences: Every build checks the whole graph and says what is undecided, con
 
 ### The engine: a graph like any product's
 
-`EngineLayer` · `src/principles.ts:388` · status: **held** · published
+`EngineLayer` · `src/principles.ts:405` · status: **held** · published
 
 In Trame's repository, src/ is the engine's graph and src/code/ holds one body per code node, whose dependencies are its parameters. The engine changes only there.
 
@@ -830,7 +852,7 @@ Consequences: The engine is a component (TrameCli) whose commands are entry poin
 
 ### Generations: frozen engines
 
-`GenerationLayer` · `src/principles.ts:401` · status: **held** · published
+`GenerationLayer` · `src/principles.ts:418` · status: **held** · published
 
 generations/ holds the engines that were accepted: each one assembled by the one before from the graph of its time, with a copy of that graph, never edited. Only g0 was written by hand.
 
@@ -846,7 +868,7 @@ Consequences: The language (prelude and kinds) stays shared through links until 
 
 ### A library is a Trame project, imported by path
 
-`LibrariesAreProjects` · `src/principles.ts:414` · status: **held** · published
+`LibrariesAreProjects` · `src/principles.ts:431` · status: **held** · published
 
 What is generic (structures, standards, design patterns, ports of the platform) lives in libraries: Trame projects with their own graph, documents and laws, which other projects import by name and path.
 
@@ -869,7 +891,7 @@ Consequences: A project names its libraries in its configuration (trame.json, un
 
 ### A library is imported by its name
 
-`LibrariesByName` · `src/principles.ts:433` · status: **held** · published
+`LibrariesByName` · `src/principles.ts:450` · status: **held** · published
 
 Code names a library by its name (#std/algebra), never by a path into it; the project's import map, which trame manifest writes from its configuration, says where the name leads: the library as it is, or a version it froze.
 
@@ -893,7 +915,7 @@ Consequences: trame.json names each library by a path, or by a path and a versio
 
 ### A package is used by its name
 
-`PackagesByName` · `src/principles.ts:453` · status: **held** · published
+`PackagesByName` · `src/principles.ts:470` · status: **held** · published
 
 Every package names what it uses, the language included: #trame/kernel and #trame/kinds/… as #std/…; where each name leads is the project's import map, and where the package comes from is a port with its strategies.
 
@@ -915,7 +937,7 @@ Consequences: A project names the language as it names a library: its import map
 
 ### A product is delivered by a node of the graph
 
-`DeliveredByTheGraph` · `src/principles.ts:472` · status: **held** · published
+`DeliveredByTheGraph` · `src/principles.ts:489` · status: **held** · published
 
 How a component reaches the people who use it is a delivery (kind delivery): the component, the environment it is assembled for, a target, where it is written. trame deliver writes it; a new target is a new word of DeliveryTarget and what trame deliver does for it.
 
@@ -936,7 +958,7 @@ Consequences: The first target is a page a browser opens as it is: the component
 
 ### The data a product carries is a dataset
 
-`DataAsDatasets` · `src/principles.ts:489` · status: **held** · published
+`DataAsDatasets` · `src/principles.ts:506` · status: **held** · published
 
 Rows a product carries (an app's poses, its sequences) are a node of the graph: typed rows, the key that names each, the rules each keeps, the languages its texts are written in; a review is evidence tied to what it saw.
 
@@ -958,7 +980,7 @@ Consequences: A dataset (kind dataset) holds its rows as a typed value, so the T
 
 ### A version ships through the graph
 
-`ShippedThroughTheGraph` · `src/principles.ts:510` · status: **held** · published
+`ShippedThroughTheGraph` · `src/principles.ts:527` · status: **unknown** · published
 
 What makes a version available is declared in the project's graph: the artefacts it produces and what produces them (kind artifact), the checks a scenario in memory cannot make, run by a program of the SDLC or made by hand and signed by a role (kind check), the reviews and the role that gives them (kinds review and role), and the shipment that requires them and the programs that deploy it (kind shipment). trame ship and trame evidence record what was found, attributed to a person and tied to the fingerprint of what was seen; the next build reads it.
 
@@ -980,7 +1002,7 @@ Consequences: A shipment holds when each obligation holds; trame ship builds its
 
 ### Who acts is declared
 
-`ActorsDeclared` · `src/principles.ts:529` · status: **held** · published
+`ActorsDeclared` · `src/principles.ts:546` · status: **held** · published
 
 The people, the agents and the machines that act in a project are actors of its graph (kind actor, in the language): a person, a team of actors, an agent that acts for people, a machine. An owner, a role's people, the evidence given name one of them by its handle; a name nobody declares is an error.
 
@@ -1002,7 +1024,7 @@ Consequences: The language holds the kind actor (its handle, what it is, a team'
 
 ### The words are in catalogs
 
-`WordsInCatalogs` · `src/principles.ts:547` · status: **held** · published
+`WordsInCatalogs` · `src/principles.ts:564` · status: **held** · published
 
 What a part of the product says to people, in a terminal or a document, is written in a message catalog, in the decided language; code calls its messages by name.
 
@@ -1022,7 +1044,7 @@ Consequences: A catalog's text is what it declares: it is not a literal to decla
 
 ### What a command does is played in memory first
 
-`PlayedInMemoryFirst` · `src/principles.ts:571` · status: **held** · published
+`PlayedInMemoryFirst` · `src/principles.ts:588` · status: **held** · published
 
 Every program Trame runs (the engine's commands, the programs of its SDLC) is played by scenarios before it runs on a machine: in memory, over the disk as it is, with the doubles a scenario answers (the processes, the server, the repository, the settings of std's commands, the add-ons in an order of their own).
 
@@ -1043,7 +1065,7 @@ Consequences: Each port a command touches has a realization in memory, chosen in
 
 ### A run is kept while what it reads is as it was
 
-`RunsKept` · `src/principles.ts:589` · status: **held** · published
+`RunsKept` · `src/principles.ts:606` · status: **held** · published
 
 A scenario played, the reading of TypeScript, the examples of a syntax element are given back while the code they wire and the files their project reads are as they were: on disk on a machine, where commands run as separate processes, in the process in the scenarios, which leave nothing behind.
 
@@ -1064,7 +1086,7 @@ Consequences: A build after a change to one body plays again only the scenarios 
 
 ### A reading is kept by the code that reads
 
-`ReadingsKeptByTheirCode` · `src/principles.ts:607` · status: **held** · published
+`ReadingsKeptByTheirCode` · `src/principles.ts:624` · status: **held** · published
 
 What TypeScript and tree-sitter read of a project is kept beside it under the code that read it (a body's own code, since g169) and the files as they were: every process, build and engine that reads with the same code finds it, the scenarios too (since g170).
 
@@ -1086,7 +1108,7 @@ Consequences: A reading is given back while the code that reads and the files it
 
 ### Types checked by TypeScript 7
 
-`TypesCheckedByTypeScriptSeven` · `src/principles.ts:625` · status: **held** · published
+`TypesCheckedByTypeScriptSeven` · `src/principles.ts:642` · status: **held** · published
 
 The errors of a project's program are found by TypeScript 7, the compiler rewritten in Go, in a process of its own; the declarations are still read by TypeScript 6, in the engine's process (B3).
 
@@ -1109,7 +1131,7 @@ Consequences: The check is a port of its own (TypeChecking): TypeScript 6's stra
 
 ### Evidence is sealed as its project chooses
 
-`EvidenceSealed` · `src/principles.ts:645` · status: **unknown** · published
+`EvidenceSealed` · `src/principles.ts:662` · status: **unknown** · published
 
 Each record of evidence is sealed by the first of the project's ways that can for its signer, then the engine's: by the key git signs with when its signer declares it, by attribution otherwise; the engine checks every record by the way it names (C4, since g161; by attribution alone since g72).
 
@@ -1131,7 +1153,7 @@ Consequences: A record that no longer holds its seal, or holds a key its signer 
 
 ### An amendment sits beside the value it changes
 
-`AmendmentsBesideTheirValue` · `src/principles.ts:663` · status: **held** · published
+`AmendmentsBesideTheirValue` · `src/principles.ts:680` · status: **held** · published
 
 trame amend, and the page in trame dev, write an amendment into the module that declares the value, after it: whoever reads the module sees the value and what changed it.
 
@@ -1151,7 +1173,7 @@ Consequences: Where amendments go is the port Amendments: in the sources now; on
 
 ### Every question of the machine is an add-on
 
-`MachineQuestionsAsAddOns` · `src/principles.ts:677` · status: **unknown** · published
+`MachineQuestionsAsAddOns` · `src/principles.ts:694` · status: **unknown** · published
 
 What trame doctor asks is answered by add-ons (decided 25 November): the engine's own, chosen in its graph and asked always, then the project's, which a provider's adapter or libs/machine offers and the project chooses.
 
@@ -1171,7 +1193,7 @@ Consequences: A question lives with what needs it: the engine's with the engine,
 
 ### Trame's SDLC runs with std's tooling
 
-`SdlcWithStdTooling` · `src/principles.ts:692` · status: **unknown** · published
+`SdlcWithStdTooling` · `src/principles.ts:709` · status: **unknown** · published
 
 The programs of Trame's SDLC reach files, a browser and GitHub through std's ports, realized once in std: on the machine by its adapters (the engine's process, the disk, Playwright, GitHub's command line, its automatic merge), in memory in the scenarios. Trame adopts std's decisions on its tooling and on its repository.
 
@@ -1186,13 +1208,13 @@ Consequences: A session of Claude Code merges through its proxy (AutoMergeInASes
 - Decided by: trame
 - Serves: [What is generic is written once](product.md#WrittenOnce)
 - Applied by: [The SDLC on the machine](sdlc.md#SdlcOnTheMachine), [The repository's work on a machine](sdlc.md#RepositoryWorkOnAMachine), [GitHub merges once it holds, asked by its command line](sdlc.md#AutoMergeOnTheMachine), [GitHub merges once it holds, asked in a session](sdlc.md#AutoMergeInASession)
-- Adopts: [The SDLC's tooling is realized once](../std/releases/0.60.0/docs/tooling.md#ToolingAsPorts), [A repository is set by its project's graph](../std/releases/0.60.0/docs/repository.md#RepositoryThroughItsApi)
+- Adopts: [The SDLC's tooling is realized once](../std/releases/0.61.0/docs/tooling.md#ToolingAsPorts), [A repository is set by its project's graph](../std/releases/0.61.0/docs/repository.md#RepositoryThroughItsApi)
 
 <a id="CommandsFromLibraries"></a>
 
 ### Trame runs the commands libraries offer
 
-`CommandsFromLibraries` · `src/principles.ts:707` · status: **unknown** · published
+`CommandsFromLibraries` · `src/principles.ts:724` · status: **unknown** · published
 
 Opening a pull request, merging it, carrying a version across the repository (std's), what a build would change (libs/commands'): Trame chooses them, with its decisions as their settings, and adopts the libraries' decision.
 
@@ -1207,13 +1229,13 @@ Consequences: A command a library offers changes with a release of the library; 
 - Decided by: trame
 - Serves: [What is generic is written once](product.md#WrittenOnce)
 - Applied by: [The commands Trame takes from std](sdlc.md#CommandsOfStd), [The onboarding Trame takes from std](sdlc.md#OnboardingOfStd), [The commands Trame takes from libs/commands](sdlc.md#CommandsWrittenOnce)
-- Adopts: [A library offers commands, a project chooses them](../std/releases/0.60.0/docs/commands.md#CommandsOfALibrary), [The commands, taken whole](../libs/commands/releases/0.10.0/docs/compositions.md#CommandsTakenWhole)
+- Adopts: [A library offers commands, a project chooses them](../std/releases/0.61.0/docs/commands.md#CommandsOfALibrary), [The commands, taken whole](../libs/commands/releases/0.10.0/docs/compositions.md#CommandsTakenWhole)
 
 <a id="EngineProvidesForTrame"></a>
 
 ### The engine is a provider, for Trame too
 
-`EngineProvidesForTrame` · `src/principles.ts:722` · status: **unknown** · published
+`EngineProvidesForTrame` · `src/principles.ts:739` · status: **unknown** · published
 
 A command, a language of a library, reach the engine through std's ports of its primitives, which the engine realizes through its API (E3): Trame adopts std's decision, for the commands it takes and the languages it reads.
 
@@ -1228,13 +1250,13 @@ Consequences: What Trame's commands and std's languages reach of the engine is w
 - Decided by: trame
 - Serves: [What is generic is written once](product.md#WrittenOnce)
 - Applied by: [The commands Trame takes from libs/commands](sdlc.md#CommandsWrittenOnce), [std's languages, read by the engine](syntax.md#StdLanguagesRead)
-- Adopts: [The engine is a provider](../std/releases/0.60.0/docs/engine.md#EngineAsAProvider)
+- Adopts: [The engine is a provider](../std/releases/0.61.0/docs/engine.md#EngineAsAProvider)
 
 <a id="RulesCasesMeasured"></a>
 
 ### A rule's cases are measured
 
-`RulesCasesMeasured` · `src/principles.ts:737` · status: **held** · published
+`RulesCasesMeasured` · `src/principles.ts:754` · status: **held** · published
 
 Its acceptance criteria, and the examples of a rule that constrains another, are played inside the measure, as a scenario is: they are the cases of the rule (since g164).
 
@@ -1255,7 +1277,7 @@ Consequences: The cases of a rule are played inside a measure of the code they r
 
 ### A scenario decides for itself
 
-`ScenariosDecideForThemselves` · `src/principles.ts:754` · status: **held** · published
+`ScenariosDecideForThemselves` · `src/principles.ts:771` · status: **held** · published
 
 A scenario may give a decision a value of its own, wired in its run only: the way a decided flag is not set to is played (since g164).
 
@@ -1473,7 +1495,7 @@ Consequences: Trame takes libs/npm's npm-publish-all with its npm-publish (Gener
 
 ### Trame's page carries its day, and links to its history
 
-`OurPageLinksItsHistory` · `src/sdlc.ts:1497` · status: **held** · published
+`OurPageLinksItsHistory` · `src/sdlc.ts:1500` · status: **held** · published
 
 Trame's exported page (its artifact, the root of its site) carries the day it is exported; its days and versions before are the commits of its repository on GitHub, which the page links to.
 
@@ -1489,7 +1511,7 @@ Consequences: The page weighs what one day weighs. Each commit of main keeps Tra
 - Decided by: trame
 - Serves: [A specification that runs](product.md#ExecutableSpecification)
 - Applied by: [Trame's history, on GitHub](sdlc.md#OurHistoryOnGitHub), [Where Trame is, on the machine](sdlc.md#OurPlaceChosen)
-- Adopts: [A page carries its day; its history is where the repository keeps it](../std/releases/0.60.0/docs/repository.md#HistoryWhereTheRepositoryKeepsIt)
+- Adopts: [A page carries its day; its history is where the repository keeps it](../std/releases/0.61.0/docs/repository.md#HistoryWhereTheRepositoryKeepsIt)
 
 ## Trame · Syntax
 

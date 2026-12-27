@@ -134,6 +134,10 @@
       "statement": "fc3cea3b",
       "rejected": "6a09e667"
     },
+    "command-scenarios.ApprovalSamples": {
+      "statement": "c5681883",
+      "rejected": "6a09e667"
+    },
     "command-scenarios.AssemblySamples": {
       "statement": "489633de",
       "rejected": "6a09e667"
@@ -252,6 +256,12 @@
     "conventions.Layout": {
       "statement": "b2df5e7d",
       "rejected": "6a09e667"
+    },
+    "conventions.OwnersActs": {
+      "statement": "53b7d427",
+      "constants": "7d379563",
+      "source": "81b6bc93",
+      "url": "6a09e667"
     },
     "conventions.PreludeApi": {
       "statement": "3ec7cfae",
@@ -504,6 +514,12 @@
       "context": "b3ccd6bb",
       "consequences": "f297513a",
       "rejected": "f1d69a47"
+    },
+    "principles.ApprovalsSigned": {
+      "statement": "df0ff73d",
+      "context": "82ed8d1e",
+      "consequences": "557cea80",
+      "rejected": "5b4db41f"
     },
     "principles.ChangesAreClaims": {
       "statement": "990f43c8",

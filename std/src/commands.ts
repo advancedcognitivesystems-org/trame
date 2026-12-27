@@ -9,7 +9,7 @@ import { decision } from "#trame/kinds/decision"
 import { adr } from "#trame/kinds/adr"
 import { ChosenCommands } from "./product"
 import { TheOperators } from "./access"
-import { ProgramCommands, Files, ProgramRuns, CommandLanguage } from "./tooling"
+import { ProgramCommands, Files, ProgramRuns, CommandLanguage, Questions } from "./tooling"
 import { Branches, PullRequests, Runs, GitHubPagesSite, Merging } from "./repository"
 import type { MergeMethod } from "./repository"
 import { ExitStatus, DetailedExitCodes, Posix } from "./system"
@@ -155,6 +155,12 @@ export const CommandWords = catalog({
     leftTo: (handle: string, role: string, line: string) => `  left to ${handle} (${role}): ${line}`,
     leftUnchecked: (handle: string, role: string, line: string) => `  left to ${handle} (${role}), what it would change unread: ${line}`,
     alreadyAsDecided: (step: string) => `  already as the graph decides: ${step}`,
+    approveQuestion: (title: string, why: string) => `Approve "${title}"? ${why}`,
+    adoptQuestion: (title: string) => `Adopt what "${title}" adopts, as it says now?`,
+    actGiven: (title: string) => `  given: ${title}, sealed as yours`,
+    actRefused: (title: string, why: string) => `  refused: ${title}: ${why}`,
+    actLeft: (title: string) => `  left as it is, awaiting your act: ${title}`,
+    awaitsYourAct: (title: string) => `  awaits your act (nobody to ask here: a terminal asks it): ${title}`,
     siteUsage: (by: string) => `Say who makes the site: trame make-site ${by} <name>`,
     exportingGraph: (dir: string, page: string) => `${dir}: its graph's page, into ${page}`,
     deliveringApp: (dir: string) => `${dir}: the app delivered again from its code`,
@@ -273,6 +279,10 @@ export interface Onboarding {
   readonly machine: readonly string[]
   /** The option that has a shipment say what it would change, and change nothing. */
   readonly dryRun: string
+  /** The verdict of an approval of an amendment or a removal, as trame evidence takes it (std 0.61.0). */
+  readonly approved: string
+  /** The verdict of an adoption of a library's decisions, as trame evidence takes it (std 0.61.0). */
+  readonly adopted: string
 }
 
 /**
@@ -289,7 +299,10 @@ export const OnboardingSettings = port<Onboarding>({ owner: "trame", declaredEff
  * reads, applies what differs only, and reads back), so that it runs again as often as wanted; it stops at the first
  * that fails. Each other step is shipped as a dry run, which changes nothing: already as the graph decides, or left to
  * the people of its role with the line they type, or left to them unread when the dry run fails. What a person does for
- * another is never one of their steps (std 0.58.0; the steps the graph's shipments since 0.60.0).
+ * another is never one of their steps (std 0.58.0; the steps the graph's shipments since 0.60.0). Then what awaits the
+ * person's act (since 0.61.0): each amendment or removal whose approval waits on them (they answer for what it changes,
+ * and did not write it), each decision of a library their decision adopts; each asked by its own question, and given as
+ * their evidence only on a yes; where nobody can answer, only said.
  */
 export const Onboard = entryPoint({
   owner: "trame",
@@ -300,8 +313,8 @@ export const Onboard = entryPoint({
     options: [{ name: "by", meaning: "Who onboards: the person whose roles say which steps are theirs", takes: "a handle" }],
   }),
   deps: {
-    settings: OnboardingSettings, propagation: PropagationSettings, project: TheProject, programs: ProgramRuns, say: CommandWords, exit: ExitStatus,
-    detailed: DetailedExitCodes, posix: Posix, texts: Texts, values: ValueTypes,
+    settings: OnboardingSettings, propagation: PropagationSettings, project: TheProject, programs: ProgramRuns, evidence: ProjectEvidence, questions: Questions,
+    say: CommandWords, exit: ExitStatus, detailed: DetailedExitCodes, posix: Posix, texts: Texts, values: ValueTypes,
   },
   body: code.file("./code/commands/onboard.ts"),
 })
@@ -322,6 +335,24 @@ export const OnboardingOfTheGraph = adr({
   },
   serves: [ChosenCommands],
   appliedBy: [Onboard, OnboardingSettings],
+})
+
+/**
+ * What awaits the owner's act, asked one by one
+ * onboard asks each person what awaits their act, approvals and adoptions, by a question each, and gives it as their
+ * evidence only on a yes (std 0.61.0, decided by ghalaax on 27 December).
+ */
+export const ActsAskedOneByOne = adr({
+  owner: "trame",
+  context: "An owner's acts, approving an amendment or adopting a library's decisions, waited until someone remembered them: written in the code at the owner's word, or typed by hand with trame evidence.",
+  consequences: "After the steps, onboard reads the graph's issues that await the person's act (an approval of what they answer for and did not write, an adoption of what their decision adopts) and asks each by its own question (Questions: the terminal on a machine, nobody where there is none); on a yes it gives it as their evidence through the engine (ProjectEvidence), which seals it and refuses what is not theirs to give; on a no it leaves it; where nobody can answer, it only says it.",
+  rejected: {
+    "Approve everything listed at once (--approve)": "decided by ghalaax on 27 December: each act its own question, nothing given without a yes",
+    "Approvals written in the code by onboard": "decided by ghalaax on 27 December: an approval is the owner's evidence, sealed, given by the engine",
+    "Only approvals": "decided by ghalaax on 27 December: an adoption awaits its owner's act the same way",
+  },
+  serves: [ChosenCommands],
+  appliedBy: [Onboard, Questions, ProjectEvidence],
 })
 
 /**
