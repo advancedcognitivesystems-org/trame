@@ -1954,10 +1954,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "trame",
-        "version": "184",
+        "version": "185",
         "joins": "language",
         "from": "path",
-        "at": "../generations/g184"
+        "at": "../generations/g185"
       },
       "diagnostics": []
     },
@@ -1969,10 +1969,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "team",
-        "version": "0.4.6",
+        "version": "0.4.7",
         "joins": "library",
         "from": "path",
-        "at": "../libs/team/releases/0.4.6"
+        "at": "../libs/team/releases/0.4.7"
       },
       "diagnostics": []
     },
@@ -2902,9 +2902,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "std",
-        "version": "0.62.0",
+        "version": "0.63.0",
         "joins": "library",
-        "at": "../std/releases/0.62.0"
+        "at": "../std/releases/0.63.0"
       },
       "diagnostics": []
     },

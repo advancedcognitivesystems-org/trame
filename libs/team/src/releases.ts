@@ -135,3 +135,16 @@ export const R0_4_6 = release({
   language: "shared",
   serves: [DeclaredOnce],
 })
+
+/**
+ * Version 0.4.7
+ */
+export const R0_4_7 = release({
+  owner: "trame",
+  version: "0.4.7",
+  date: "2026-12-27",
+  what: "Claude declares its token on GitHub: in a file only rtx2's user reads, at .config/claude-github/token from its home, until 22 December 2027 (g185), awaiting the approval of ghalaax, who answers for Claude's actor",
+  fingerprint: "3c97891e3b712749",
+  language: "shared",
+  serves: [DeclaredOnce],
+})

@@ -11,7 +11,7 @@ import { RunsElsewhere } from "./product"
  * repository.
  */
 export const Language = pkg({
-  owner: "trame", packageName: "trame", version: "184", joins: "language", from: "path", at: "../generations/g184",
+  owner: "trame", packageName: "trame", version: "185", joins: "language", from: "path", at: "../generations/g185",
   serves: [RunsElsewhere],
 })
 
@@ -22,7 +22,7 @@ export const Language = pkg({
  * written (since g114, a project's own name leads to its own sources).
  */
 export const People = pkg({
-  owner: "trame", packageName: "team", version: "0.4.6", joins: "library", from: "path", at: "../libs/team/releases/0.4.6",
+  owner: "trame", packageName: "team", version: "0.4.7", joins: "library", from: "path", at: "../libs/team/releases/0.4.7",
   serves: [RunsElsewhere],
 })
 

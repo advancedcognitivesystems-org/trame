@@ -2,13 +2,37 @@
 
 *The choices that shape the product without being values, in force on 27 December 2026: why each was taken, what was rejected, and the nodes that apply it.*
 
-> **3 architecture decisions, 1 held by the nodes that apply them**
+> **4 architecture decisions, 1 held by the nodes that apply them**
 
 | Decision | Status | Applied by |
 |---|---|---|
+| [A person's access, asked of GitHub by its command line](access.md#AccessByGitHubsCommandLine) | unknown | [A person's access on GitHub](access.md#GitHubAccess), [The token GitHub's command line holds](access.md#TokenOfGitHubsCommandLine) |
 | [GitHub's members, by its command line](members.md#MembersByGitHubsCommandLine) | unknown | [Members on GitHub, by its command line](members.md#MembersOnGitHub) |
 | [What people decided is merged by a person](sdlc.md#MergedByPeopleWhenTheyDecided) | **held** | [Merged once it holds, unless people decided](sdlc.md#OurWayOfMerging) |
 | [Taken from the libraries](taken.md#TakenFromTheLibraries) | **unknown** | [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken), [What the libraries offer, taken: ThePageInABrowser](taken.md#PageTaken), [What libs/npm offers, taken: PublishedFromAMachine](taken.md#PublishedTaken) |
+
+## GitHub · Access
+
+<a id="AccessByGitHubsCommandLine"></a>
+
+### A person's access, asked of GitHub by its command line
+
+`AccessByGitHubsCommandLine` · `src/access.ts:97` · published
+
+What a person's token may do on GitHub is GitHub's to say: its command line asks it with the token, as std's adapters of GitHub do.
+
+Context: Whose a token is, when it ends and what it holds on a repository, only GitHub says: the token's own settings are not readable, but each answer of its API says whose it is and, for a token that ends, when; a repository says what its user may do there.
+
+Consequences: GitHubAccess asks GitHub's API by gh, with the token read where the person's actor says it lives (a file, or gh's own login: TokenOfGitHubsCommandLine), and judges what it says by std's AccessJudged; a project chooses them where its people's commands run, and proves them by a check that runs trame doctor --by.
+
+| Rejected | Why |
+|---|---|
+| The token's permissions read one by one | GitHub says none of a fine-grained token's permissions: what a repository says its user may do, and the commands that use them, are what tell |
+| A client of GitHub's API in the library | a package more to keep safe, where gh already makes the calls |
+
+- Decided by: trame
+- Serves: [GitHub, a provider](product.md#GitHubAProvider)
+- Applied by: [A person's access on GitHub](access.md#GitHubAccess), [The token GitHub's command line holds](access.md#TokenOfGitHubsCommandLine)
 
 ## GitHub · Members
 

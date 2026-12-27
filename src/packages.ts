@@ -157,7 +157,7 @@ export const VersionOrder = fn({
  * repository, at the version it froze.
  */
 export const StandardLibrary = pkg({
-  owner: "trame", packageName: "std", version: "0.62.0", joins: "library", from: "path", at: "std/releases/0.62.0", serves: [SingleSource],
+  owner: "trame", packageName: "std", version: "0.63.0", joins: "library", from: "path", at: "std/releases/0.63.0", serves: [SingleSource],
 })
 
 /**
@@ -206,7 +206,7 @@ export const NpmCleanInstall = standard({
  * Who works on Trame's repository, declared once as actors (C4): every owner of this project names one of them.
  */
 export const People = pkg({
-  owner: "trame", packageName: "team", version: "0.4.6", joins: "library", from: "path", at: "libs/team/releases/0.4.6",
+  owner: "trame", packageName: "team", version: "0.4.7", joins: "library", from: "path", at: "libs/team/releases/0.4.7",
   serves: [SingleSource],
 })
 
@@ -278,6 +278,6 @@ export const NpmLibrary = pkg({
  * GitHub's command line, at the version Trame uses, by its path in the repository.
  */
 export const GitHubLibrary = pkg({
-  owner: "trame", packageName: "github", version: "0.1.0", joins: "library", from: "path", at: "libs/github/releases/0.1.0",
+  owner: "trame", packageName: "github", version: "0.2.0", joins: "library", from: "path", at: "libs/github/releases/0.2.0",
   serves: [SingleSource],
 })

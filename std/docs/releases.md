@@ -1110,6 +1110,22 @@ trame onboard finds a person among the members of the team that owns what awaits
 - Released by: trame
 - Serves: [Who calls, named once](product.md#CallersNamed), [Commands chosen, not written again](product.md#ChosenCommands), [A published value is cited, not copied](product.md#CitedNotCopied), [Known designs, named](product.md#KnownDesigns), [Ports of the platform, realized once](product.md#RealizedOnce), [Shared operations instead of literals](product.md#SharedOperations), [Rules applied, not written again](product.md#SharedRules), [Versions that hold](product.md#VersionsThatHold)
 
+<a id="R0_63_0"></a>
+
+### Version 0.63.0
+
+`R0_63_0` · `src/releases.ts:948`
+
+trame doctor --by asks what a person needs on the machine (PersonNeeds, g185): a token read where its actor says it lives (TokenPlaces: TokenInAFile, a file only its owner reads), judged by AccessJudged against the rights a project's roles give (MembersDecided), said a month before its end (TokenEndNear); trame onboard asks the machine for the person who onboards
+
+- Version: `0.63.0`
+- Released on: 27 December 2026
+- Fingerprint: `f9e7bf7802d1d9f4`
+- Language: the repository's, shared
+
+- Released by: trame
+- Serves: [Who calls, named once](product.md#CallersNamed), [Commands chosen, not written again](product.md#ChosenCommands), [A published value is cited, not copied](product.md#CitedNotCopied), [Known designs, named](product.md#KnownDesigns), [Ports of the platform, realized once](product.md#RealizedOnce), [Shared operations instead of literals](product.md#SharedOperations), [Rules applied, not written again](product.md#SharedRules), [Versions that hold](product.md#VersionsThatHold)
+
 <a id="R0_7_0"></a>
 
 ### Version 0.7.0

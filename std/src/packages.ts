@@ -11,7 +11,7 @@ import { RealizedOnce, VersionsThatHold } from "./product"
  * owner moves it when a version of the library needs a newer language.
  */
 export const Language = pkg({
-  owner: "trame", packageName: "trame", version: "184", joins: "language", from: "path", at: "../generations/g184",
+  owner: "trame", packageName: "trame", version: "185", joins: "language", from: "path", at: "../generations/g185",
   serves: [RealizedOnce],
 })
 
@@ -30,7 +30,7 @@ export const ContinuousIntegration = pkg({
  * Who works on Trame's repository, declared once as actors (C4): every owner of this project names one of them.
  */
 export const People = pkg({
-  owner: "trame", packageName: "team", version: "0.4.6", joins: "library", from: "path", at: "../libs/team/releases/0.4.6",
+  owner: "trame", packageName: "team", version: "0.4.7", joins: "library", from: "path", at: "../libs/team/releases/0.4.7",
   serves: [VersionsThatHold],
 })
 

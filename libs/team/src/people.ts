@@ -58,6 +58,15 @@ export const ClaudeOnGitHubApproved = approval({ approves: ClaudeOnGitHub, owner
  */
 export const ClaudeSigningKey = amend(Claude, { keys: ["ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPtIhfXmTr4KEQedTUlsv8Lg1LmBpi/PnKcOjicDL6aS"] }, { owner: "claude", why: "Claude declares the key it signs with" })
 
+/**
+ * Claude's token on GitHub
+ * The token Claude's account advancedcognitivesystems-ai acts with on rtx2, in a file only its user reads, which GitHub
+ * ends on 22 December 2027: what trame doctor --by claude asks GitHub of (g185). Without a date, as its login.
+ */
+export const ClaudeTokenOnGitHub = amend(Claude, { tokens: { github: { lives: "file", at: ".config/claude-github/token", until: "2027-12-22" } } }, {
+  owner: "claude", why: "Claude declares where its token on GitHub lives and when it ends",
+})
+
 /** Claude's signing key, approved by ghalaax, who answers for Claude's actor. */
 export const ClaudeSigningKeyApproved = approval({ approves: ClaudeSigningKey, owner: "ghalaax", why: "approved by ghalaax on 24 December 2026, written at his word by claude" })
 

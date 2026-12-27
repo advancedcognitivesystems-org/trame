@@ -250,6 +250,10 @@ export const HoleCode = {
   actorDeclaredTwice: "actor-declared-twice",
   actorSortUnknown: "actor-sort-unknown",
   actorKeyForm: "actor-key-form",
+  /** A token an actor declares without where it lives, or whose end is no day (since g185). */
+  actorTokenForm: "actor-token-form",
+  /** A token an actor declares past its end (since g185). */
+  actorTokenEnded: "actor-token-ended",
   teamWithoutMembers: "team-without-members",
   delegationOutsideRole: "delegation-outside-role",
   delegationUnbounded: "delegation-unbounded",
@@ -411,6 +415,8 @@ export const KeptCommandPoints = {
   repairs: { programs: "std/tooling.ProjectRepairs", inItsLibrary: "tooling.ProjectRepairs" },
   /** How a project seals the evidence it writes (C4, since g161): libs/signatures' ways, which its choice orders. */
   seals: { programs: "signatures/seals.Signatures", inItsLibrary: "seals.Signatures" },
+  /** What trame doctor --by asks of the person who runs it (since g185): their tokens, on each platform. */
+  person: { programs: "std/tooling.PersonNeeds", inItsLibrary: "tooling.PersonNeeds" },
 } as const
 
 /**
@@ -419,9 +425,10 @@ export const KeptCommandPoints = {
  */
 export const EngineCommand = { doctor: "doctor", init: "init" } as const
 export type EngineCommand = ValueOf<typeof EngineCommand>
-export const EngineCommandPoint: Readonly<Record<EngineCommand, { readonly programs: string; readonly inItsLibrary: string }>> = {
-  doctor: KeptCommandPoints.machine,
-  init: KeptCommandPoints.repairs,
+export const EngineCommandPoint: Readonly<Record<EngineCommand, readonly { readonly programs: string; readonly inItsLibrary: string }[]>> = {
+  // The machine, then the person who runs it (since g185).
+  doctor: [KeptCommandPoints.machine, KeptCommandPoints.person],
+  init: [KeptCommandPoints.repairs],
 }
 
 /** Is this node the extension point given (std's), from a project that imports std, or in std's own graph? */
@@ -700,7 +707,7 @@ export const OwnedField = { ownedBy: "ownedBy" } as const
  * Who acts (C4, since g113): an actor's handle (the text an owner, a role's people, a piece of evidence give), what it is,
  * the members of a team, its identities elsewhere (its login on GitHub); the engine reads the names.
  */
-export const ActorField = { handle: "handle", sort: "sort", identities: "identities", keys: "keys" } as const
+export const ActorField = { handle: "handle", sort: "sort", identities: "identities", keys: "keys", tokens: "tokens" } as const
 export const ActorEdge = { members: "members" } as const
 /** The edge of a claim on another node, by which an approval of it finds what it changes (since g183). */
 export const ClaimEdge = { amends: "amends", removes: "removes" } as const

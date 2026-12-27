@@ -50,7 +50,7 @@ Source: GitHub Docs: Repository roles for an organization (read, triage, write, 
 
 - Maintained by: trame
 - Serves: [GitHub, a provider](product.md#GitHubAProvider)
-- Used by: [Members on GitHub, by its command line](#MembersOnGitHub)
+- Used by: [A person's access on GitHub](access.md#GitHubAccess), [Members on GitHub, by its command line](#MembersOnGitHub)
 
 ## Architecture decision
 

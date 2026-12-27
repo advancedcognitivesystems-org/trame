@@ -165,3 +165,19 @@ Claude's key approved
 
 - Released by: trame
 - Serves: [Who acts is declared once](product.md#DeclaredOnce)
+
+<a id="R0_4_7"></a>
+
+### Version 0.4.7
+
+`R0_4_7` · `src/releases.ts:142`
+
+Claude declares its token on GitHub: in a file only rtx2's user reads, at .config/claude-github/token from its home, until 22 December 2027 (g185), awaiting the approval of ghalaax, who answers for Claude's actor
+
+- Version: `0.4.7`
+- Released on: 27 December 2026
+- Fingerprint: `3c97891e3b712749`
+- Language: the repository's, shared
+
+- Released by: trame
+- Serves: [Who acts is declared once](product.md#DeclaredOnce)

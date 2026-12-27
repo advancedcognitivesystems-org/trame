@@ -149,13 +149,13 @@ What onboard types to ask the machine, and to have a shipment say what it would 
 
 Decides 7 branches of the code:
 
-- [Onboard](#Onboard), `src/code/commands/onboard.ts:33`, Rule, `(await run(settings.machine, machine)) !== exit.success`
-- [Onboard](#Onboard), `src/code/commands/onboard.ts:54`, Rule, `status === exit.success`
-- [Onboard](#Onboard), `src/code/commands/onboard.ts:55`, Rule, `status === detailed.changes`
-- [Onboard](#Onboard), `src/code/commands/onboard.ts:69`, Rule, `issue.node !== undefined && answering(issue.owner) && (a.verdict !== settings.approved || issue.node.owner !== by)`
-- [Onboard](#Onboard), `src/code/commands/onboard.ts:73`, Rule, `verdict === settings.approved`
-- [Onboard](#Onboard), `src/code/commands/onboard.ts:74`, Rule, `answer === undefined`
-- [Onboard](#Onboard), `src/code/commands/onboard.ts:75`, Rule, `!answer`
+- [Onboard](#Onboard), `src/code/commands/onboard.ts:35`, Rule, `(await run(doctor, machine)) !== exit.success`
+- [Onboard](#Onboard), `src/code/commands/onboard.ts:56`, Rule, `status === exit.success`
+- [Onboard](#Onboard), `src/code/commands/onboard.ts:57`, Rule, `status === detailed.changes`
+- [Onboard](#Onboard), `src/code/commands/onboard.ts:71`, Rule, `issue.node !== undefined && answering(issue.owner) && (a.verdict !== settings.approved || issue.node.owner !== by)`
+- [Onboard](#Onboard), `src/code/commands/onboard.ts:75`, Rule, `verdict === settings.approved`
+- [Onboard](#Onboard), `src/code/commands/onboard.ts:76`, Rule, `answer === undefined`
+- [Onboard](#Onboard), `src/code/commands/onboard.ts:77`, Rule, `!answer`
 
 - Owner: trame
 - Used by: [Onboard](#Onboard)
@@ -187,9 +187,9 @@ The settings of the command propagate: the project at the repository's root answ
 
 Decides 9 branches of the code:
 
-- [Onboard](#Onboard), `src/code/commands/onboard.ts:33`, Rule, `(await run(settings.machine, machine)) !== exit.success`
-- [Onboard](#Onboard), `src/code/commands/onboard.ts:54`, Rule, `status === exit.success`
-- [Onboard](#Onboard), `src/code/commands/onboard.ts:55`, Rule, `status === detailed.changes`
+- [Onboard](#Onboard), `src/code/commands/onboard.ts:35`, Rule, `(await run(doctor, machine)) !== exit.success`
+- [Onboard](#Onboard), `src/code/commands/onboard.ts:56`, Rule, `status === exit.success`
+- [Onboard](#Onboard), `src/code/commands/onboard.ts:57`, Rule, `status === detailed.changes`
 - [Propagate](#Propagate), `src/code/commands/propagate.ts:14`, Rule, `at === undefined`
 - [Propagate](#Propagate), `src/code/commands/propagate.ts:15`, Rule, `!person`
 - [Propagate](#Propagate), `src/code/commands/propagate.ts:45`, Rule, `files.exists(path)`

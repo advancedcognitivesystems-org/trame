@@ -927,10 +927,10 @@ Package · `Language`
 
 - Owner: ghalaax
 - Name: trame
-- Version: 184
+- Version: 185
 - How it joins the graph: language
 - Where it comes from: path
-- Its path: ../../generations/g184
+- Its path: ../../generations/g185
 - Serves: Practise yoga on one's own, guided
 
 ### The questions of the machine
@@ -951,10 +951,10 @@ Package · `People`
 
 - Owner: ghalaax
 - Name: team
-- Version: 0.4.6
+- Version: 0.4.7
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: ../../libs/team/releases/0.4.6
+- Its path: ../../libs/team/releases/0.4.7
 - Serves: Practise yoga on one's own, guided
 
 ### The standard library
@@ -963,10 +963,10 @@ Package · `StandardLibrary`
 
 - Owner: ghalaax
 - Name: std
-- Version: 0.62.0
+- Version: 0.63.0
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: ../../std/releases/0.62.0
+- Its path: ../../std/releases/0.63.0
 - Serves: Practise yoga on one's own, guided
 
 ## Poselia · Practice

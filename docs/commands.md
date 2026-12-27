@@ -16,7 +16,7 @@
 | warning | `branch-untested` | 13 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: deps.values.isText(ceiling) (src/code/commands/audit.ts:49, never the way at line 49), ceiling !== undefined && reaches(latest, ceiling) (src/code/commands/audit.ts:57, never run), v (src/code/commands/audit.ts:62, never the way at line 62), v (src/code/commands/audit.ts:62, never the way at line 62), l (src/code/commands/audit.ts:63, never the way at line 63), l (src/code/commands/audit.ts:64, never the way at line 64), p.ceiling !== undefined && reaches(l.latest, p.ceiling) (src/code/commands/audit.ts:64, never run), a.node === b.node && a.source === b.source (src/code/commands/audit.ts:70, never run), deps.reading.existsSync(file) (src/code/commands/audit.ts:71, never the way at line 71), a.at.localeCompare(b.at) (src/code/commands/audit.ts:72, never the way not written), !l (src/code/commands/audit.ts:78, never the way at line 78), p.ceiling !== undefined && reaches(l.latest, p.ceiling) (src/code/commands/audit.ts:78, never run), v (src/code/commands/audit.ts:79, never the way at line 79) | [Audit the packages](#Audit) | to be assigned |  |
 | warning | `branch-untested` | 10 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: !ctx (src/code/commands/command-or-view.ts:68, never the way at line 68), !found (src/code/commands/command-or-view.ts:80, never the way at line 81), !only (src/code/commands/command-or-view.ts:86, never the way at line 86), e.id === o.envName (src/code/commands/command-or-view.ts:87, never the way at line 87), o.envName !== undefined && !named (src/code/commands/command-or-view.ts:88, never the way at line 89), o.envName === undefined && deps.counts.any(others) (src/code/commands/command-or-view.ts:91, never the way at line 92), deps.projectCommands.inTheEngine(ctx.c, assembly) (src/code/commands/command-or-view.ts:116, never the way not written), files.find((f) => !f.launches) (src/code/commands/command-or-view.ts:117, never the way at line 117), files.find((f) => f.launches) (src/code/commands/command-or-view.ts:127, never run), c (src/code/commands/command-or-view.ts:130, never run) | [A command of the project, or a view](#CommandOrView) | to be assigned |  |
 | warning | `branch-untested` | 10 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: errors.length (src/code/commands/deliver.ts:56, never the way at line 56), !name \|\| d.id === name (src/code/commands/deliver.ts:57, never the way at line 57), !deliveries.length (src/code/commands/deliver.ts:58, never the way at line 58), d.field(DeliveryField.target) !== DeliveryTarget.page \|\| !component \|\| !environment (src/code/commands/deliver.ts:65, never the way at line 65), !assembly (src/code/commands/deliver.ts:69, never the way at line 69), emitErrors.length (src/code/commands/deliver.ts:71, never the way at line 71), files.find((f) => !f.launches) (src/code/commands/deliver.ts:78, never the way at line 78), f (src/code/commands/deliver.ts:92, never the way at line 92), isFileBody(b) && s.decl (src/code/commands/deliver.ts:96, never run), values.isObject(x) (src/code/commands/deliver.ts:100, never run) | [Deliver](#Deliver) | to be assigned |  |
-| warning | `branch-untested` | 2 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: ctx (src/code/commands/doctor.ts:48, never the way not written), refused (src/code/commands/doctor.ts:50, never the way at line 51) | [Ask the machine](#Doctor) | to be assigned |  |
+| warning | `branch-untested` | 3 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: ctx (src/code/commands/doctor.ts:57, never the way not written), refused (src/code/commands/doctor.ts:59, never the way at line 60), asked.refused (src/code/commands/doctor.ts:81, never the way at line 82) | [Ask the machine](#Doctor) | to be assigned |  |
 | warning | `branch-untested` | 3 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: Array.isArray(found) (src/code/commands/bringing.ts:40, never the way at line 40), reading.existsSync(file) (src/code/commands/bringing.ts:42, never the way at line 42), values.isText(e.seal) (src/code/commands/bringing.ts:48, never the way not written) | [Evidence brought back](#EvidenceBringing) | to be assigned |  |
 | warning | `branch-untested` | 26 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: !verdicts.includes(verdict) (src/code/commands/giving.ts:65, never the way at line 65), !target (src/code/commands/giving.ts:67, never the way at line 67), verdict === line.failed (src/code/commands/giving.ts:76, never the way at line 76), asked.note === undefined (src/code/commands/giving.ts:77, never the way at line 77), asked.url === undefined (src/code/commands/giving.ts:77, never the way at line 77), !role (src/code/commands/giving.ts:87, never the way at line 87), Array.isArray(people) (src/code/commands/giving.ts:89, never the way at line 89), Array.isArray(declared) (src/code/commands/giving.ts:93, never the way at line 93), d.agent === by (src/code/commands/giving.ts:94, never the way not written), !mine.length (src/code/commands/giving.ts:95, never the way at line 95), values.isText(d.until) (src/code/commands/giving.ts:96, never the way not written), role.field(RoleField.notAuthor) === true && (principal === author \|\| by === author) (src/code/commands/giving.ts:100, never the way at line 100), subject.kind === KindName.dataset (src/code/commands/giving.ts:105, never run), subject.result<{ reviews?: Row[] }>()?.reviews (src/code/commands/giving.ts:106, never run), (asked.subject === undefined \|\| r.row === asked.subject) (src/code/commands/giving.ts:107, never run), !rows.length (src/code/commands/giving.ts:108, never run), r.language === undefined (src/code/commands/giving.ts:110, never run), target.kind !== KindName.adr \|\| !out(comp, target, AdrEdge.adopts).length (src/code/commands/giving.ts:123, never the way at line 123), !changed (src/code/commands/giving.ts:132, never the way at line 132), principal === target.owner (src/code/commands/giving.ts:134, never the way at line 134), target.kind === KindName.check (src/code/commands/giving.ts:137, never the way not written), fingerprint === undefined (src/code/commands/giving.ts:140, never the way at line 140), target.kind === KindName.review (src/code/commands/giving.ts:143, never run), target.kind === KindName.artifact (src/code/commands/giving.ts:152, never run), asked.url === undefined (src/code/commands/giving.ts:153, never run), e instanceof Refused (src/code/commands/giving.ts:158, never the way not written) | [Evidence given](#EvidenceGiving) | to be assigned |  |
 | warning | `branch-untested` | 3 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: values.isText(handle) (src/code/commands/sealing.ts:34, never the way at line 34), e.seal !== undefined (src/code/commands/sealing.ts:49, never the way at line 49), sealed (src/code/commands/sealing.ts:55, never the way not written) | [How the evidence a command writes is sealed](#EvidenceSealing) | to be assigned |  |
@@ -36,7 +36,7 @@
 | warning | `branch-untested` | 16 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: !version \|\| !what (src/code/commands/release.ts:82, never the way at line 82), existsSync(dest) (src/code/commands/release.ts:96, never the way at line 97), shipsVersion (src/code/commands/release.ts:108, never the way at line 108), Array.isArray(leaves) (src/code/commands/release.ts:110, never the way at line 110), graphDriver.read?.({ key: join(sourceDir, f), file: join(sourceDir, f) }).imports (src/code/commands/release.ts:114, never the way at line 114), deps.counts.any(reaching) (src/code/commands/release.ts:118, never the way at line 118), shipsVersion (src/code/commands/release.ts:120, never the way not written), o.by === undefined (src/code/commands/release.ts:121, never the way at line 121), shipped.status !== deps.exitStatus.success (src/code/commands/release.ts:123, never the way at line 123), path === dir (src/code/commands/release.ts:134, never the way not written), path.startsWith(specifiers.parent) (src/code/commands/release.ts:137, never run), graphDriver.read?.({ key: original, file: original }).imports (src/code/commands/release.ts:142, never the way at line 142), v.owner (src/code/commands/release.ts:161, never the way at line 161), y - x (src/code/commands/release.ts:162, never run), deps.counts.any(goals) (src/code/commands/release.ts:167, never the way at line 167), path.startsWith(specifiers.parent) (src/code/commands/release.ts:172, never the way at line 172) | [Release a version](#Release) | to be assigned |  |
 | warning | `branch-untested` | 5 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: name === undefined (src/code/commands/render-view.ts:29, never the way at line 29), answer.refused !== undefined (src/code/commands/render-view.ts:32, never the way at line 32), o.format === undefined (src/code/commands/render-view.ts:34, never the way at line 34), !format (src/code/commands/render-view.ts:35, never the way at line 35), o.format === undefined (src/code/commands/render-view.ts:35, never run) | [Render a view](#RenderView) | to be assigned |  |
 | warning | `branch-untested` | 1 branch the scenarios and the rules' cases do not run each way: play the case that takes the way left: c (src/code/commands/run.ts:21, never the way at line 21) | [Run a component](#Run) | to be assigned |  |
-| warning | `branch-untested` | 59 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: o.by === undefined (src/code/commands/ship.ts:101, never the way at line 101), o.for === undefined (src/code/commands/ship.ts:106, never the way at line 106), !found (src/code/commands/ship.ts:109, never the way at line 109), forWhom === undefined (src/code/commands/ship.ts:113, never the way at line 113), pipeline.errors.length (src/code/commands/ship.ts:130, never the way at line 130), forWhom (src/code/commands/ship.ts:135, never the way not written), Array.isArray(people) (src/code/commands/ship.ts:138, never the way at line 138), forWhom === undefined (src/code/commands/ship.ts:140, never the way not written), Array.isArray(declared) (src/code/commands/ship.ts:142, never run), d.agent === by && d.for === forWhom && deps.values.isText(d.until) (src/code/commands/ship.ts:143, never run), inForce.length (src/code/commands/ship.ts:144, never the way at line 144, 144), forWhom !== undefined (src/code/commands/ship.ts:153, never the way at line 154), role === undefined (src/code/commands/ship.ts:156, never run), refused !== undefined (src/code/commands/ship.ts:157, never run), stepsOf(p, PipelineStage.prove).find((s) => s.origin?.foundations)?.origin?.foundations?.problems (src/code/commands/ship.ts:163, never the way at line 163), foundations(pipeline) > zero (src/code/commands/ship.ts:164, never the way at line 164), !where (src/code/commands/ship.ts:174, never the way at line 174), !assembly (src/code/commands/ship.ts:179, never the way at line 179), emitErrors.length (src/code/commands/ship.ts:181, never the way at line 181), files.find((f) => f.launches) (src/code/commands/ship.ts:187, never the way at line 187), files.find((f) => !f.launches) (src/code/commands/ship.ts:188, never the way at line 188), !component (src/code/commands/ship.ts:205, never the way at line 205), trigger?.type === TriggerType.command (src/code/commands/ship.ts:207, never the way at line 207), made.inTheEngine (src/code/commands/ship.ts:211, never the way not written), code (src/code/commands/ship.ts:220, never run), deps.values.isText(code) (src/code/commands/ship.ts:226, never the way at line 226), fingerprint === undefined \|\| fingerprint !== deps.sequences.last(last) (src/code/commands/ship.ts:239, never the way not written), producer?.kind === KindName.component (src/code/commands/ship.ts:246, never the way at line 246), head(out(step.node, EdgeName.environment)) (src/code/commands/ship.ts:246, never run), producer?.kind === KindName.entry (src/code/commands/ship.ts:247, never the way at line 248), code !== exitStatus.success (src/code/commands/ship.ts:249, never run), !runs (src/code/commands/ship.ts:254, never the way at line 254), settings (src/code/commands/ship.ts:256, never the way at line 256), then.length (src/code/commands/ship.ts:262, never the way at line 262), settings (src/code/commands/ship.ts:262, never the way at line 262), language (src/code/commands/ship.ts:266, never the way not written), errors.length (src/code/commands/ship.ts:270, never the way at line 270), producer?.kind === KindName.component && sdlc.built(path) !== undefined (src/code/commands/ship.ts:276, never the way at line 277), fingerprint === undefined (src/code/commands/ship.ts:279, never the way at line 279), command === line.init && o.by !== undefined (src/code/commands/ship.ts:294, never the way at line 294), environment (src/code/commands/ship.ts:294, never the way at line 294), code (src/code/commands/ship.ts:298, never the way at line 298), step.on (src/code/commands/ship.ts:303, never the way at line 303), passed (src/code/commands/ship.ts:305, never the way at line 305), s.standing ?? s.node.status (src/code/commands/ship.ts:318, never the way at line 318), shipment.result<{ gaps?: readonly { node: string; obligation: string; weight?: string }[] }>()?.gaps (src/code/commands/ship.ts:320, never the way at line 320), foundations(proven) > zero (src/code/commands/ship.ts:322, never the way at line 322), !deps.holds(obligations.map(statusOf)) \|\| blocking.length (src/code/commands/ship.ts:323, never the way at line 324), comp.node(ref).first()?.title (src/code/commands/ship.ts:325, never run), trigger?.type === TriggerType.command (src/code/commands/ship.ts:340, never the way not written), trigger.options (src/code/commands/ship.ts:340, never the way at line 340), code !== exitStatus.success && code !== detailed.changes (src/code/commands/ship.ts:345, never the way at line 345), o.promote === undefined (src/code/commands/ship.ts:355, never the way at line 355), o.accept (src/code/commands/ship.ts:355, never the way at line 355), code !== exitStatus.success (src/code/commands/ship.ts:360, never the way at line 361), v.kind === KindName.review (src/code/commands/ship.ts:370, never the way at line 370), v.kind === KindName.scenario (src/code/commands/ship.ts:379, never the way at line 379), shipment.result<{ reached?: readonly string[] }>()?.reached (src/code/commands/ship.ts:393, never the way at line 393), deployedAs === undefined (src/code/commands/ship.ts:396, never the way at line 396) | [Ship](#Ship) | to be assigned |  |
+| warning | `branch-untested` | 60 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: o.by === undefined (src/code/commands/ship.ts:101, never the way at line 101), o.for === undefined (src/code/commands/ship.ts:106, never the way at line 106), !found (src/code/commands/ship.ts:109, never the way at line 109), forWhom === undefined (src/code/commands/ship.ts:113, never the way at line 113), pipeline.errors.length (src/code/commands/ship.ts:130, never the way at line 130), forWhom (src/code/commands/ship.ts:135, never the way not written), Array.isArray(people) (src/code/commands/ship.ts:138, never the way at line 138), forWhom === undefined (src/code/commands/ship.ts:140, never the way not written), Array.isArray(declared) (src/code/commands/ship.ts:142, never run), d.agent === by && d.for === forWhom && deps.values.isText(d.until) (src/code/commands/ship.ts:143, never run), inForce.length (src/code/commands/ship.ts:144, never the way at line 144, 144), forWhom !== undefined (src/code/commands/ship.ts:153, never the way at line 154), role === undefined (src/code/commands/ship.ts:156, never run), refused !== undefined (src/code/commands/ship.ts:157, never run), stepsOf(p, PipelineStage.prove).find((s) => s.origin?.foundations)?.origin?.foundations?.problems (src/code/commands/ship.ts:163, never the way at line 163), foundations(pipeline) > zero (src/code/commands/ship.ts:164, never the way at line 164), !where (src/code/commands/ship.ts:174, never the way at line 174), !assembly (src/code/commands/ship.ts:179, never the way at line 179), emitErrors.length (src/code/commands/ship.ts:181, never the way at line 181), files.find((f) => f.launches) (src/code/commands/ship.ts:187, never the way at line 187), files.find((f) => !f.launches) (src/code/commands/ship.ts:188, never the way at line 188), !component (src/code/commands/ship.ts:205, never the way at line 205), trigger?.type === TriggerType.command (src/code/commands/ship.ts:207, never the way at line 207), made.inTheEngine (src/code/commands/ship.ts:211, never the way not written), code (src/code/commands/ship.ts:220, never run), deps.values.isText(code) (src/code/commands/ship.ts:226, never the way at line 226), fingerprint === undefined \|\| fingerprint !== deps.sequences.last(last) (src/code/commands/ship.ts:239, never the way not written), producer?.kind === KindName.component (src/code/commands/ship.ts:246, never the way at line 246), head(out(step.node, EdgeName.environment)) (src/code/commands/ship.ts:246, never run), producer?.kind === KindName.entry (src/code/commands/ship.ts:247, never the way at line 248), code !== exitStatus.success (src/code/commands/ship.ts:249, never run), !runs (src/code/commands/ship.ts:254, never the way at line 254), settings (src/code/commands/ship.ts:256, never the way at line 256), then.length (src/code/commands/ship.ts:262, never the way at line 262), settings (src/code/commands/ship.ts:262, never the way at line 262), language (src/code/commands/ship.ts:266, never the way not written), errors.length (src/code/commands/ship.ts:270, never the way at line 270), producer?.kind === KindName.component && sdlc.built(path) !== undefined (src/code/commands/ship.ts:276, never the way at line 277), fingerprint === undefined (src/code/commands/ship.ts:279, never the way at line 279), command === line.init (src/code/commands/ship.ts:295, never the way not written), personal && o.by !== undefined (src/code/commands/ship.ts:296, never the way at line 296), environment (src/code/commands/ship.ts:296, never the way at line 296), code (src/code/commands/ship.ts:300, never the way at line 300), step.on (src/code/commands/ship.ts:305, never the way at line 305), passed (src/code/commands/ship.ts:307, never the way at line 307), s.standing ?? s.node.status (src/code/commands/ship.ts:320, never the way at line 320), shipment.result<{ gaps?: readonly { node: string; obligation: string; weight?: string }[] }>()?.gaps (src/code/commands/ship.ts:322, never the way at line 322), foundations(proven) > zero (src/code/commands/ship.ts:324, never the way at line 324), !deps.holds(obligations.map(statusOf)) \|\| blocking.length (src/code/commands/ship.ts:325, never the way at line 326), comp.node(ref).first()?.title (src/code/commands/ship.ts:327, never run), trigger?.type === TriggerType.command (src/code/commands/ship.ts:342, never the way not written), trigger.options (src/code/commands/ship.ts:342, never the way at line 342), code !== exitStatus.success && code !== detailed.changes (src/code/commands/ship.ts:347, never the way at line 347), o.promote === undefined (src/code/commands/ship.ts:357, never the way at line 357), o.accept (src/code/commands/ship.ts:357, never the way at line 357), code !== exitStatus.success (src/code/commands/ship.ts:362, never the way at line 363), v.kind === KindName.review (src/code/commands/ship.ts:372, never the way at line 372), v.kind === KindName.scenario (src/code/commands/ship.ts:381, never the way at line 381), shipment.result<{ reached?: readonly string[] }>()?.reached (src/code/commands/ship.ts:395, never the way at line 395), deployedAs === undefined (src/code/commands/ship.ts:398, never the way at line 398) | [Ship](#Ship) | to be assigned |  |
 | warning | `branch-untested` | 21 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: v.library === undefined (src/code/commands/taking.ts:85, never run), g (src/code/commands/taking.ts:86, never the way at line 86), g (src/code/commands/taking.ts:87, never the way at line 87), g (src/code/commands/taking.ts:88, never the way at line 88), g (src/code/commands/taking.ts:96, never the way at line 96), g (src/code/commands/taking.ts:115, never the way at line 115), what.libraries.includes(lib.name) && !referenced.has(lib.name) (src/code/commands/taking.ts:120, never the way at line 120), counts.any(packages) (src/code/commands/taking.ts:121, never the way at line 121), g (src/code/commands/taking.ts:125, never the way at line 125), language (src/code/commands/taking.ts:125, never run), language === undefined (src/code/commands/taking.ts:127, never the way at line 127), goal === undefined (src/code/commands/taking.ts:128, never the way at line 128), c.found?.id (src/code/commands/taking.ts:144, never the way not written), counts.any(declared) (src/code/commands/taking.ts:150, never the way at line 150), served !== undefined (src/code/commands/taking.ts:151, never the way at line 151), lib.version (src/code/commands/taking.ts:156, never run), deps.values.isText(origin) (src/code/commands/taking.ts:158, never run), placed (src/code/commands/taking.ts:158, never run), served === undefined (src/code/commands/taking.ts:175, never the way at line 175), counts.any(missing) && deps.reading.existsSync(configuration) (src/code/commands/taking.ts:186, never the way at line 187), config.libraries (src/code/commands/taking.ts:188, never run) | [What a project takes, written](#Taking) | to be assigned |  |
 | warning | `branch-untested` | 3 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: failed.length \|\| imports.length (src/code/commands/test-kinds.ts:43, never the way at line 43), mine.length (src/code/commands/test-kinds.ts:51, never the way at line 51), viewFailures.length (src/code/commands/test-kinds.ts:53, never the way at line 53) | [Test the laws](#TestKinds) | to be assigned |  |
 | warning | `branch-untested` | 11 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: deps.values.isText(x) (src/code/commands/upgrade.ts:48, never the way at line 48), !o.args.length (src/code/commands/upgrade.ts:52, never the way at line 52), current === undefined \|\| !decl (src/code/commands/upgrade.ts:59, never the way at line 59), c.graph.packageVersions?.(v.ref) (src/code/commands/upgrade.ts:60, never the way at line 60), newest === undefined (src/code/commands/upgrade.ts:63, never the way not written), at === undefined (src/code/commands/upgrade.ts:66, never run), edits.get(file) (src/code/commands/upgrade.ts:68, never the way at line 68), at !== undefined && before !== undefined (src/code/commands/upgrade.ts:70, never the way at line 70), v.decl && join(o.root, v.decl.file) === file (src/code/commands/upgrade.ts:84, never run), starts.find((l) => l > e.line) (src/code/commands/upgrade.ts:87, never run), code (src/code/commands/upgrade.ts:102, never run) | [Upgrade](#Upgrade) | to be assigned |  |
@@ -48,7 +48,7 @@
 
 ### A project's packages installed by the engine, from the graph
 
-`InstalledByTheEngine` · `src/commands.ts:426` · status: **held** · published
+`InstalledByTheEngine` · `src/commands.ts:428` · status: **held** · published
 
 The packages a project reads are installed where they lie by the engine, by the rule the run plan follows on a runner (since g174).
 
@@ -70,7 +70,7 @@ Consequences: The run plan and trame install read one rule (PackagesWhereTheyLie
 
 ### What the scenarios run is measured on demand, and kept as evidence
 
-`MeasureAsEvidence` · `src/commands.ts:341` · status: **held** · published
+`MeasureAsEvidence` · `src/commands.ts:343` · status: **held** · published
 
 A build counts nothing; a measure is made when asked, in a process of its own, and recorded as sealed evidence that every build reads while it speaks of the code as it is.
 
@@ -106,11 +106,11 @@ Who acts, or whom for, as a command's line names them (--by, --for): an actor by
 The scenarios run 3 of the 3 branches they measure each way.
 
 - Owner: trame
-- Parameters: `counts` ← [Counts](../std/releases/0.62.0/docs/algebra.md#Counts) · `values` ← [Types of values](../std/releases/0.62.0/docs/algebra.md#ValueTypes)
+- Parameters: `counts` ← [Counts](../std/releases/0.63.0/docs/algebra.md#Counts) · `values` ← [Types of values](../std/releases/0.63.0/docs/algebra.md#ValueTypes)
 - Body: `./code/commands/actor-named.ts` (typescript)
 - Serves: [Ship only what holds](shipping.md#ShipOnlyWhatHolds)
 - Verified by: [Evidence given for someone](command-scenarios.md#EvidenceForSomeone)
-- Used by: [Evidence given](#EvidenceGiving), [Ship](#Ship)
+- Used by: [Ask the machine](#Doctor), [Evidence given](#EvidenceGiving), [Ship](#Ship)
 
 <a id="AddOns"></a>
 
@@ -128,7 +128,7 @@ The realizations of one of its extension points (std's) that a choice of the pro
 The scenarios run 2 of the 12 branches they measure each way.
 
 - Owner: trame
-- Parameters: `wiring` ← [Wiring](engine.md#Wiring) · `counts` ← [Counts](../std/releases/0.62.0/docs/algebra.md#Counts) · `messages` ← [Messages of the commands](messages.md#CommandMessages)
+- Parameters: `wiring` ← [Wiring](engine.md#Wiring) · `counts` ← [Counts](../std/releases/0.63.0/docs/algebra.md#Counts) · `messages` ← [Messages of the commands](messages.md#CommandMessages)
 - Body: `./code/commands/add-ons.ts` (typescript)
 - Effects: execution, keeps, read
 - Serves: [A specification that runs](product.md#ExecutableSpecification)
@@ -139,7 +139,7 @@ The scenarios run 2 of the 12 branches they measure each way.
 
 ### An amendment prepared
 
-`Amending` · `src/commands.ts:362` · status: **held**
+`Amending` · `src/commands.ts:364` · status: **held**
 
 A chosen value of a node changed by an amendment, compiled first with the graph in memory, the day it comes into force: what it would change, or why it is refused (a value code is built on, a cited one without its source, a value of another type, an error raised). It writes nothing: trame amend and trame dev record it, through the port "Where an amendment goes".
 
@@ -152,7 +152,7 @@ A chosen value of a node changed by an amendment, compiled first with the graph 
 The scenarios run 4 of the 23 branches they measure each way.
 
 - Owner: trame
-- Parameters: `preparation` ← [Preparation](#Preparation) · `machine` ← [Machine outputs](engine.md#MachineOutputs) · `comparison` ← [Two builds compared](../libs/commands/releases/0.10.0/docs/commands.md#BuildComparison) · `prelude` ← [Prelude](architecture.md#Prelude) · `references` ← [References](engine.md#References) · `project` ← [Project](engine.md#Project) · `specifiers` ← [Node.js module specifiers](../std/releases/0.62.0/docs/system.md#NodeModuleSpecifiers) · `layout` ← [Project layout](conventions.md#Layout) · `values` ← [Types of values](../std/releases/0.62.0/docs/algebra.md#ValueTypes) · `paths` ← [Paths](architecture.md#Paths) · `messages` ← [Messages of the commands](messages.md#CommandMessages) · `naming` ← [How an amendment is named](conventions.md#AmendmentNaming) · `counts` ← [Counts](../std/releases/0.62.0/docs/algebra.md#Counts)
+- Parameters: `preparation` ← [Preparation](#Preparation) · `machine` ← [Machine outputs](engine.md#MachineOutputs) · `comparison` ← [Two builds compared](../libs/commands/releases/0.10.0/docs/commands.md#BuildComparison) · `prelude` ← [Prelude](architecture.md#Prelude) · `references` ← [References](engine.md#References) · `project` ← [Project](engine.md#Project) · `specifiers` ← [Node.js module specifiers](../std/releases/0.63.0/docs/system.md#NodeModuleSpecifiers) · `layout` ← [Project layout](conventions.md#Layout) · `values` ← [Types of values](../std/releases/0.63.0/docs/algebra.md#ValueTypes) · `paths` ← [Paths](architecture.md#Paths) · `messages` ← [Messages of the commands](messages.md#CommandMessages) · `naming` ← [How an amendment is named](conventions.md#AmendmentNaming) · `counts` ← [Counts](../std/releases/0.63.0/docs/algebra.md#Counts)
 - Body: `./code/commands/amending.ts` (typescript)
 - Effects: asynchronous, execution, keeps, process, read, terminal, time
 - Serves: [A single source of truth](product.md#SingleSource)
@@ -174,7 +174,7 @@ The program of a component for an environment, and its infrastructure, ready to 
 The scenarios run 8 of the 17 branches they measure each way.
 
 - Owner: trame
-- Parameters: `preparation` ← [Preparation](#Preparation) · `assembly` ← [Assembly](engine.md#Assembly) · `layout` ← [Terminal text](../libs/documents/releases/0.9.1/docs/text.md#TerminalText) · `punctuation` ← [Punctuation](../libs/documents/releases/0.9.1/docs/language.md#Punctuation) · `texts` ← [Texts](../std/releases/0.62.0/docs/algebra.md#Texts) · `counts` ← [Counts](../std/releases/0.62.0/docs/algebra.md#Counts) · `messages` ← [Messages of the commands](messages.md#CommandMessages)
+- Parameters: `preparation` ← [Preparation](#Preparation) · `assembly` ← [Assembly](engine.md#Assembly) · `layout` ← [Terminal text](../libs/documents/releases/0.9.1/docs/text.md#TerminalText) · `punctuation` ← [Punctuation](../libs/documents/releases/0.9.1/docs/language.md#Punctuation) · `texts` ← [Texts](../std/releases/0.63.0/docs/algebra.md#Texts) · `counts` ← [Counts](../std/releases/0.63.0/docs/algebra.md#Counts) · `messages` ← [Messages of the commands](messages.md#CommandMessages)
 - Body: `./code/commands/assembler.ts` (typescript)
 - Effects: asynchronous, execution, keeps, process, read, terminal, time
 - Serves: [A specification that runs](product.md#ExecutableSpecification)
@@ -196,7 +196,7 @@ What a run elsewhere recorded and sealed (a runner of GitHub, D2), which a comma
 The scenarios run 4 of the 7 branches they measure each way.
 
 - Owner: trame
-- Parameters: `sdlc` ← [Evidence of the SDLC](shipping.md#SdlcEvidence) · `reading` ← [File reading](architecture.md#FileReading) · `paths` ← [Paths](architecture.md#Paths) · `encodings` ← [Node.js character encodings](../std/releases/0.62.0/docs/system.md#NodeEncodings) · `checks` ← [The checks of seals](../libs/signatures/releases/0.3.0/docs/seals.md#SealChecks) · `values` ← [Types of values](../std/releases/0.62.0/docs/algebra.md#ValueTypes) · `messages` ← [Messages of the commands](messages.md#CommandMessages)
+- Parameters: `sdlc` ← [Evidence of the SDLC](shipping.md#SdlcEvidence) · `reading` ← [File reading](architecture.md#FileReading) · `paths` ← [Paths](architecture.md#Paths) · `encodings` ← [Node.js character encodings](../std/releases/0.63.0/docs/system.md#NodeEncodings) · `checks` ← [The checks of seals](../libs/signatures/releases/0.3.0/docs/seals.md#SealChecks) · `values` ← [Types of values](../std/releases/0.63.0/docs/algebra.md#ValueTypes) · `messages` ← [Messages of the commands](messages.md#CommandMessages)
 - Body: `./code/commands/bringing.ts` (typescript)
 - Effects: read
 - Serves: [Ship only what holds](shipping.md#ShipOnlyWhatHolds)
@@ -219,7 +219,7 @@ What a person gives, attributed to them, on what is there now: a check made by h
 The scenarios run 12 of the 38 branches they measure each way.
 
 - Owner: trame
-- Parameters: `line` ← [Trame's commands](conventions.md#TrameCommands) · `acts` ← [The owners' acts on the command line](conventions.md#OwnersActs) · `sdlc` ← [Evidence of the SDLC](shipping.md#SdlcEvidence) · `actors` ← [The actor a name speaks for](#ActorNamed) · `sequences` ← [Sequences](../std/releases/0.62.0/docs/algebra.md#Sequences) · `counts` ← [Counts](../std/releases/0.62.0/docs/algebra.md#Counts) · `values` ← [Types of values](../std/releases/0.62.0/docs/algebra.md#ValueTypes) · `messages` ← [Messages of the commands](messages.md#CommandMessages)
+- Parameters: `line` ← [Trame's commands](conventions.md#TrameCommands) · `acts` ← [The owners' acts on the command line](conventions.md#OwnersActs) · `sdlc` ← [Evidence of the SDLC](shipping.md#SdlcEvidence) · `actors` ← [The actor a name speaks for](#ActorNamed) · `sequences` ← [Sequences](../std/releases/0.63.0/docs/algebra.md#Sequences) · `counts` ← [Counts](../std/releases/0.63.0/docs/algebra.md#Counts) · `values` ← [Types of values](../std/releases/0.63.0/docs/algebra.md#ValueTypes) · `messages` ← [Messages of the commands](messages.md#CommandMessages)
 - Body: `./code/commands/giving.ts` (typescript)
 - Effects: read
 - Serves: [Ship only what holds](shipping.md#ShipOnlyWhatHolds)
@@ -242,7 +242,7 @@ By the ways the project chooses, in their order (libs/signatures' Signatures, wi
 The scenarios run 4 of the 7 branches they measure each way.
 
 - Owner: trame
-- Parameters: `ways` ← [Signatures](../libs/signatures/releases/0.3.0/docs/seals.md#Signatures) · `addOns` ← [The add-ons of a command the engine keeps](#AddOns) · `values` ← [Types of values](../std/releases/0.62.0/docs/algebra.md#ValueTypes) · `messages` ← [Messages of the commands](messages.md#CommandMessages)
+- Parameters: `ways` ← [Signatures](../libs/signatures/releases/0.3.0/docs/seals.md#Signatures) · `addOns` ← [The add-ons of a command the engine keeps](#AddOns) · `values` ← [Types of values](../std/releases/0.63.0/docs/algebra.md#ValueTypes) · `messages` ← [Messages of the commands](messages.md#CommandMessages)
 - Body: `./code/commands/sealing.ts` (typescript)
 - Effects: execution, keeps, process, read
 - Serves: [A specification that runs](product.md#ExecutableSpecification)
@@ -253,7 +253,7 @@ The scenarios run 4 of the 7 branches they measure each way.
 
 ### Rewriting an example
 
-`ExampleRewriting` · `src/commands.ts:614` · status: **held**
+`ExampleRewriting` · `src/commands.ts:616` · status: **held**
 
 An example's output written again where its element's declaration has it: as JSON, or as the lines its array joins.
 
@@ -264,7 +264,7 @@ An example's output written again where its element's declaration has it: as JSO
 The scenarios run 4 of the 9 branches they measure each way.
 
 - Owner: trame
-- Parameters: `ts` ← [TypeScript compiler](architecture.md#TypeScriptCompiler) · `file` ← [Text file](../std/releases/0.62.0/docs/text.md#TextFile) · `sequences` ← [Sequences](../std/releases/0.62.0/docs/algebra.md#Sequences) · `texts` ← [Texts](../std/releases/0.62.0/docs/algebra.md#Texts) · `syntax` ← [The syntax of the programs written in TypeScript](../std/releases/0.62.0/docs/typescript.md#TypeScriptSyntax) · `values` ← [Types of values](../std/releases/0.62.0/docs/algebra.md#ValueTypes)
+- Parameters: `ts` ← [TypeScript compiler](architecture.md#TypeScriptCompiler) · `file` ← [Text file](../std/releases/0.63.0/docs/text.md#TextFile) · `sequences` ← [Sequences](../std/releases/0.63.0/docs/algebra.md#Sequences) · `texts` ← [Texts](../std/releases/0.63.0/docs/algebra.md#Texts) · `syntax` ← [The syntax of the programs written in TypeScript](../std/releases/0.63.0/docs/typescript.md#TypeScriptSyntax) · `values` ← [Types of values](../std/releases/0.63.0/docs/algebra.md#ValueTypes)
 - Body: `./code/commands/example-rewriting.ts` (typescript)
 - Effects: read
 - Serves: [A specification that runs](product.md#ExecutableSpecification)
@@ -289,7 +289,7 @@ Reads the options, checks and compiles the project, refuses cleanly: what all co
 The scenarios run 14 of the 54 branches they measure each way.
 
 - Owner: trame
-- Parameters: `line` ← [Trame's commands](conventions.md#TrameCommands) · `compiler` ← [Compiler](engine.md#Compiler) · `compilationApi` ← [Compilation API](engine.md#CompilationApi) · `laws` ← [Laws](engine.md#Laws) · `views` ← [Views](engine.md#Views) · `lock` ← [Lock](engine.md#Lock) · `common` ← [Common rendering](../libs/documents/releases/0.9.1/docs/rendering.md#Common) · `terminal` ← [Terminal](architecture.md#Terminal) · `currentProcess` ← [Process](architecture.md#Process) · `clock` ← [Clock](architecture.md#Clock) · `severityOrder` ← [Sort problems by severity](product.md#SeverityOrder) · `devPort` ← [The port of trame dev](../libs/commands/releases/0.10.0/docs/commands.md#DevPort) · `exitStatus` ← [Exit status](../std/releases/0.62.0/docs/system.md#ExitStatus) · `layout` ← [Terminal text](../libs/documents/releases/0.9.1/docs/text.md#TerminalText) · `columns` ← [Columns in the terminal](../libs/documents/releases/0.9.1/docs/text.md#TerminalColumns) · `cell` ← [Padded cell](../libs/documents/releases/0.9.1/docs/text.md#PaddedCell) · `counts` ← [Counts](../std/releases/0.62.0/docs/algebra.md#Counts) · `sequences` ← [Sequences](../std/releases/0.62.0/docs/algebra.md#Sequences) · `texts` ← [Texts](../std/releases/0.62.0/docs/algebra.md#Texts) · `messages` ← [Messages of the commands](messages.md#CommandMessages) · `projectLayout` ← [Project layout](conventions.md#Layout) · `uri` ← [URI](../std/releases/0.62.0/docs/web.md#Uri) · `references` ← [References](engine.md#References) · `projectCommands` ← [The project's commands](#ProjectCommands) · `kept` ← [The commands the engine keeps](conventions.md#KeptCommands) · `machine` ← [Machine outputs](engine.md#MachineOutputs) · `paths` ← [Paths](architecture.md#Paths) · `reading` ← [File reading](architecture.md#FileReading) · `specifiers` ← [Node.js module specifiers](../std/releases/0.62.0/docs/system.md#NodeModuleSpecifiers) · `reader` ← [Syntax reader](syntax.md#SyntaxReader) · `long` ← [Long options](../std/releases/0.62.0/docs/tooling.md#LongOptions) · `standard` ← [The options of every command](../std/releases/0.62.0/docs/tooling.md#StandardOptions) · `payload` ← [Payload](engine.md#PayloadBuilder) · `dateBundle` ← [Date bundle](engine.md#DateBundle) · `freshMeasure` ← [A measure in a fresh process](engine.md#FreshMeasure) · `watching` ← [Watching a project](engine.md#Watching) · `project` ← [Project](engine.md#Project)
+- Parameters: `line` ← [Trame's commands](conventions.md#TrameCommands) · `compiler` ← [Compiler](engine.md#Compiler) · `compilationApi` ← [Compilation API](engine.md#CompilationApi) · `laws` ← [Laws](engine.md#Laws) · `views` ← [Views](engine.md#Views) · `lock` ← [Lock](engine.md#Lock) · `common` ← [Common rendering](../libs/documents/releases/0.9.1/docs/rendering.md#Common) · `terminal` ← [Terminal](architecture.md#Terminal) · `currentProcess` ← [Process](architecture.md#Process) · `clock` ← [Clock](architecture.md#Clock) · `severityOrder` ← [Sort problems by severity](product.md#SeverityOrder) · `devPort` ← [The port of trame dev](../libs/commands/releases/0.10.0/docs/commands.md#DevPort) · `exitStatus` ← [Exit status](../std/releases/0.63.0/docs/system.md#ExitStatus) · `layout` ← [Terminal text](../libs/documents/releases/0.9.1/docs/text.md#TerminalText) · `columns` ← [Columns in the terminal](../libs/documents/releases/0.9.1/docs/text.md#TerminalColumns) · `cell` ← [Padded cell](../libs/documents/releases/0.9.1/docs/text.md#PaddedCell) · `counts` ← [Counts](../std/releases/0.63.0/docs/algebra.md#Counts) · `sequences` ← [Sequences](../std/releases/0.63.0/docs/algebra.md#Sequences) · `texts` ← [Texts](../std/releases/0.63.0/docs/algebra.md#Texts) · `messages` ← [Messages of the commands](messages.md#CommandMessages) · `projectLayout` ← [Project layout](conventions.md#Layout) · `uri` ← [URI](../std/releases/0.63.0/docs/web.md#Uri) · `references` ← [References](engine.md#References) · `projectCommands` ← [The project's commands](#ProjectCommands) · `kept` ← [The commands the engine keeps](conventions.md#KeptCommands) · `machine` ← [Machine outputs](engine.md#MachineOutputs) · `paths` ← [Paths](architecture.md#Paths) · `reading` ← [File reading](architecture.md#FileReading) · `specifiers` ← [Node.js module specifiers](../std/releases/0.63.0/docs/system.md#NodeModuleSpecifiers) · `reader` ← [Syntax reader](syntax.md#SyntaxReader) · `long` ← [Long options](../std/releases/0.63.0/docs/tooling.md#LongOptions) · `standard` ← [The options of every command](../std/releases/0.63.0/docs/tooling.md#StandardOptions) · `payload` ← [Payload](engine.md#PayloadBuilder) · `dateBundle` ← [Date bundle](engine.md#DateBundle) · `freshMeasure` ← [A measure in a fresh process](engine.md#FreshMeasure) · `watching` ← [Watching a project](engine.md#Watching) · `project` ← [Project](engine.md#Project)
 - Body: `./code/commands/preparation.ts` (typescript)
 - Effects: asynchronous, execution, keeps, process, read, terminal, time
 - Serves: [A specification that runs](product.md#ExecutableSpecification)
@@ -300,7 +300,7 @@ The scenarios run 14 of the 54 branches they measure each way.
 
 ### What a person may do to a project, through the API
 
-`ProjectActs` · `src/commands.ts:535` · status: **held**
+`ProjectActs` · `src/commands.ts:537` · status: **held**
 
 On the project a command runs for: amend a value, give evidence, bring back what a run elsewhere recorded, record a measure of what the scenarios run; each refused with what refuses it, or recorded with the writer of the command that gives them (since g159, the dispatch's until then). The dispatch gives them to a command of the project, trame ship to a check whose program runs in the engine.
 
@@ -311,7 +311,7 @@ On the project a command runs for: amend a value, give evidence, bring back what
 The scenarios run 1 of the 4 branches they measure each way.
 
 - Owner: trame
-- Parameters: `amending` ← [An amendment prepared](#Amending) · `giving` ← [Evidence given](#EvidenceGiving) · `bringing` ← [Evidence brought back](#EvidenceBringing) · `sdlc` ← [Evidence of the SDLC](shipping.md#SdlcEvidence) · `measures` ← [A measure recorded](shipping.md#MeasureRecording) · `sealing` ← [How the evidence a command writes is sealed](#EvidenceSealing) · `paths` ← [Paths](architecture.md#Paths) · `values` ← [Types of values](../std/releases/0.62.0/docs/algebra.md#ValueTypes) · `file` ← [Text file](../std/releases/0.62.0/docs/text.md#TextFile)
+- Parameters: `amending` ← [An amendment prepared](#Amending) · `giving` ← [Evidence given](#EvidenceGiving) · `bringing` ← [Evidence brought back](#EvidenceBringing) · `sdlc` ← [Evidence of the SDLC](shipping.md#SdlcEvidence) · `measures` ← [A measure recorded](shipping.md#MeasureRecording) · `sealing` ← [How the evidence a command writes is sealed](#EvidenceSealing) · `paths` ← [Paths](architecture.md#Paths) · `values` ← [Types of values](../std/releases/0.63.0/docs/algebra.md#ValueTypes) · `file` ← [Text file](../std/releases/0.63.0/docs/text.md#TextFile)
 - Body: `./code/commands/acts.ts` (typescript)
 - Effects: asynchronous, execution, keeps, process, read, terminal, time
 - Serves: [A specification that runs](product.md#ExecutableSpecification)
@@ -333,7 +333,7 @@ The commands of a project (E3): the entry points a command triggers in the compo
 The scenarios run 8 of the 12 branches they measure each way.
 
 - Owner: trame
-- Parameters: `wiring` ← [Wiring](engine.md#Wiring) · `counts` ← [Counts](../std/releases/0.62.0/docs/algebra.md#Counts) · `messages` ← [Messages of the commands](messages.md#CommandMessages)
+- Parameters: `wiring` ← [Wiring](engine.md#Wiring) · `counts` ← [Counts](../std/releases/0.63.0/docs/algebra.md#Counts) · `messages` ← [Messages of the commands](messages.md#CommandMessages)
 - Body: `./code/commands/project-commands.ts` (typescript)
 - Effects: execution, keeps, read
 - Serves: [A specification that runs](product.md#ExecutableSpecification)
@@ -355,7 +355,7 @@ The page's program as the project assembles it, for the first of its environment
 The scenarios run 3 of the 9 branches they measure each way.
 
 - Owner: trame
-- Parameters: `program` ← [The page's program](page.md#PageProgram) · `assembler` ← [Assembler](#Assembler) · `assembly` ← [Assembly](engine.md#Assembly) · `bundler` ← [Bundling](architecture.md#Bundling) · `led` ← [The names a bundle is led by](delivery.md#NamesLed) · `pageBundle` ← [Bundle of the page](page.md#PageBundle) · `paths` ← [Paths](architecture.md#Paths) · `messages` ← [Messages of the commands](messages.md#CommandMessages) · `specifiers` ← [Node.js module specifiers](../std/releases/0.62.0/docs/system.md#NodeModuleSpecifiers) · `references` ← [Trame references](../std/releases/0.62.0/docs/engine.md#ReferenceSyntax)
+- Parameters: `program` ← [The page's program](page.md#PageProgram) · `assembler` ← [Assembler](#Assembler) · `assembly` ← [Assembly](engine.md#Assembly) · `bundler` ← [Bundling](architecture.md#Bundling) · `led` ← [The names a bundle is led by](delivery.md#NamesLed) · `pageBundle` ← [Bundle of the page](page.md#PageBundle) · `paths` ← [Paths](architecture.md#Paths) · `messages` ← [Messages of the commands](messages.md#CommandMessages) · `specifiers` ← [Node.js module specifiers](../std/releases/0.63.0/docs/system.md#NodeModuleSpecifiers) · `references` ← [Trame references](../std/releases/0.63.0/docs/engine.md#ReferenceSyntax)
 - Body: `./code/page/project-page.ts` (typescript)
 - Effects: asynchronous, execution, keeps, process, read, terminal, time
 - Serves: [A specification that runs](product.md#ExecutableSpecification)
@@ -366,7 +366,7 @@ The scenarios run 3 of the 9 branches they measure each way.
 
 ### A module of references
 
-`ReferencesModule` · `src/commands.ts:459` · status: **held**
+`ReferencesModule` · `src/commands.ts:461` · status: **held**
 
 Writes the packages of Trame a project uses as package nodes, as a person would: trame init writes the first, an advance the example's language.
 
@@ -377,7 +377,7 @@ Writes the packages of Trame a project uses as package nodes, as a person would:
 The scenarios run 0 of the 4 branches they measure each way.
 
 - Owner: trame
-- Parameters: `syntax` ← [The syntax of the programs written in TypeScript](../std/releases/0.62.0/docs/typescript.md#TypeScriptSyntax) · `title` ← [Title of a module](../std/releases/0.62.0/docs/typescript.md#ModuleTitle) · `doc` ← [Documentation comment](../std/releases/0.62.0/docs/typescript.md#DocBlock) · `exported` ← [Export](../std/releases/0.62.0/docs/typescript.md#ExportDeclaration) · `constant` ← [Constant](../std/releases/0.62.0/docs/typescript.md#ConstDeclaration) · `call` ← [Call](../std/releases/0.62.0/docs/typescript.md#Call) · `object` ← [Object](../std/releases/0.62.0/docs/typescript.md#ObjectLiteral) · `property` ← [Property](../std/releases/0.62.0/docs/typescript.md#Property) · `text` ← [Text](../std/releases/0.62.0/docs/typescript.md#StringLiteral) · `list` ← [List on one line](../std/releases/0.62.0/docs/typescript.md#InlineArray) · `imports` ← [Import of names](../std/releases/0.62.0/docs/typescript.md#NamedImport) · `texts` ← [Texts](../std/releases/0.62.0/docs/algebra.md#Texts)
+- Parameters: `syntax` ← [The syntax of the programs written in TypeScript](../std/releases/0.63.0/docs/typescript.md#TypeScriptSyntax) · `title` ← [Title of a module](../std/releases/0.63.0/docs/typescript.md#ModuleTitle) · `doc` ← [Documentation comment](../std/releases/0.63.0/docs/typescript.md#DocBlock) · `exported` ← [Export](../std/releases/0.63.0/docs/typescript.md#ExportDeclaration) · `constant` ← [Constant](../std/releases/0.63.0/docs/typescript.md#ConstDeclaration) · `call` ← [Call](../std/releases/0.63.0/docs/typescript.md#Call) · `object` ← [Object](../std/releases/0.63.0/docs/typescript.md#ObjectLiteral) · `property` ← [Property](../std/releases/0.63.0/docs/typescript.md#Property) · `text` ← [Text](../std/releases/0.63.0/docs/typescript.md#StringLiteral) · `list` ← [List on one line](../std/releases/0.63.0/docs/typescript.md#InlineArray) · `imports` ← [Import of names](../std/releases/0.63.0/docs/typescript.md#NamedImport) · `texts` ← [Texts](../std/releases/0.63.0/docs/algebra.md#Texts)
 - Body: `./code/commands/references.ts` (typescript)
 - Serves: [A single source of truth](product.md#SingleSource)
 - Verified by: [A project started](command-scenarios.md#ProjectStarted)
@@ -398,7 +398,7 @@ A view, rendered for the terminal, in Markdown or in JSON.
 The scenarios run 0 of the 5 branches they measure each way.
 
 - Owner: trame
-- Parameters: `preparation` ← [Preparation](#Preparation) · `views` ← [Views](engine.md#Views) · `formats` ← [Formats of an answer](../std/releases/0.62.0/docs/tooling.md#AnswerFormats) · `refused` ← [Why a view gives no document, said](../libs/commands/releases/0.10.0/docs/commands.md#ViewRefused) · `terminal` ← [Terminal](architecture.md#Terminal) · `lineWords` ← [What std's exposures say of a line](../std/releases/0.62.0/docs/tooling.md#LineWords)
+- Parameters: `preparation` ← [Preparation](#Preparation) · `views` ← [Views](engine.md#Views) · `formats` ← [Formats of an answer](../std/releases/0.63.0/docs/tooling.md#AnswerFormats) · `refused` ← [Why a view gives no document, said](../libs/commands/releases/0.10.0/docs/commands.md#ViewRefused) · `terminal` ← [Terminal](architecture.md#Terminal) · `lineWords` ← [What std's exposures say of a line](../std/releases/0.63.0/docs/tooling.md#LineWords)
 - Body: `./code/commands/render-view.ts` (typescript)
 - Effects: asynchronous, execution, keeps, process, read, terminal, time
 - Serves: [A specification that runs](product.md#ExecutableSpecification)
@@ -409,7 +409,7 @@ The scenarios run 0 of the 5 branches they measure each way.
 
 ### What a project takes, written
 
-`Taking` · `src/commands.ts:474` · status: **held**
+`Taking` · `src/commands.ts:476` · status: **held**
 
 What trame init writes into a project that does not take the libraries' compositions yet (since g139): in a module of its own, a choice that takes each in the project's environment where it belongs (or a new one), the packages of the libraries it lacks, and the decision that adopts the libraries' and applies the choices; never over a file.
 
@@ -421,7 +421,7 @@ What trame init writes into a project that does not take the libraries' composit
 The scenarios run 2 of the 28 branches they measure each way.
 
 - Owner: trame
-- Parameters: `what` ← [What a project takes](conventions.md#WhatAProjectTakes) · `start` ← [How a project starts](conventions.md#ProjectStart) · `layout` ← [Project layout](conventions.md#Layout) · `project` ← [Project](engine.md#Project) · `references` ← [A module of references](#ReferencesModule) · `refs` ← [Trame references](../std/releases/0.62.0/docs/engine.md#ReferenceSyntax) · `specifiers` ← [Node.js module specifiers](../std/releases/0.62.0/docs/system.md#NodeModuleSpecifiers) · `reading` ← [File reading](architecture.md#FileReading) · `paths` ← [Paths](architecture.md#Paths) · `encodings` ← [Node.js character encodings](../std/releases/0.62.0/docs/system.md#NodeEncodings) · `file` ← [Text file](../std/releases/0.62.0/docs/text.md#TextFile) · `json` ← [JSON formatting](../std/releases/0.62.0/docs/text.md#JsonFormatting) · `language` ← [TypeScript](../std/releases/0.62.0/docs/languages.md#TypeScript) · `syntax` ← [The syntax of the programs written in TypeScript](../std/releases/0.62.0/docs/typescript.md#TypeScriptSyntax) · `title` ← [Title of a module](../std/releases/0.62.0/docs/typescript.md#ModuleTitle) · `doc` ← [Documentation comment](../std/releases/0.62.0/docs/typescript.md#DocBlock) · `exported` ← [Export](../std/releases/0.62.0/docs/typescript.md#ExportDeclaration) · `constant` ← [Constant](../std/releases/0.62.0/docs/typescript.md#ConstDeclaration) · `call` ← [Call](../std/releases/0.62.0/docs/typescript.md#Call) · `object` ← [Object](../std/releases/0.62.0/docs/typescript.md#ObjectLiteral) · `block` ← [Object on several lines](../std/releases/0.62.0/docs/typescript.md#ObjectBlock) · `property` ← [Property](../std/releases/0.62.0/docs/typescript.md#Property) · `text` ← [Text](../std/releases/0.62.0/docs/typescript.md#StringLiteral) · `imports` ← [Import of names](../std/releases/0.62.0/docs/typescript.md#NamedImport) · `list` ← [List on one line](../std/releases/0.62.0/docs/typescript.md#InlineArray) · `messages` ← [Messages of the commands](messages.md#CommandMessages) · `texts` ← [Texts](../std/releases/0.62.0/docs/algebra.md#Texts) · `counts` ← [Counts](../std/releases/0.62.0/docs/algebra.md#Counts) · `values` ← [Types of values](../std/releases/0.62.0/docs/algebra.md#ValueTypes)
+- Parameters: `what` ← [What a project takes](conventions.md#WhatAProjectTakes) · `start` ← [How a project starts](conventions.md#ProjectStart) · `layout` ← [Project layout](conventions.md#Layout) · `project` ← [Project](engine.md#Project) · `references` ← [A module of references](#ReferencesModule) · `refs` ← [Trame references](../std/releases/0.63.0/docs/engine.md#ReferenceSyntax) · `specifiers` ← [Node.js module specifiers](../std/releases/0.63.0/docs/system.md#NodeModuleSpecifiers) · `reading` ← [File reading](architecture.md#FileReading) · `paths` ← [Paths](architecture.md#Paths) · `encodings` ← [Node.js character encodings](../std/releases/0.63.0/docs/system.md#NodeEncodings) · `file` ← [Text file](../std/releases/0.63.0/docs/text.md#TextFile) · `json` ← [JSON formatting](../std/releases/0.63.0/docs/text.md#JsonFormatting) · `language` ← [TypeScript](../std/releases/0.63.0/docs/languages.md#TypeScript) · `syntax` ← [The syntax of the programs written in TypeScript](../std/releases/0.63.0/docs/typescript.md#TypeScriptSyntax) · `title` ← [Title of a module](../std/releases/0.63.0/docs/typescript.md#ModuleTitle) · `doc` ← [Documentation comment](../std/releases/0.63.0/docs/typescript.md#DocBlock) · `exported` ← [Export](../std/releases/0.63.0/docs/typescript.md#ExportDeclaration) · `constant` ← [Constant](../std/releases/0.63.0/docs/typescript.md#ConstDeclaration) · `call` ← [Call](../std/releases/0.63.0/docs/typescript.md#Call) · `object` ← [Object](../std/releases/0.63.0/docs/typescript.md#ObjectLiteral) · `block` ← [Object on several lines](../std/releases/0.63.0/docs/typescript.md#ObjectBlock) · `property` ← [Property](../std/releases/0.63.0/docs/typescript.md#Property) · `text` ← [Text](../std/releases/0.63.0/docs/typescript.md#StringLiteral) · `imports` ← [Import of names](../std/releases/0.63.0/docs/typescript.md#NamedImport) · `list` ← [List on one line](../std/releases/0.63.0/docs/typescript.md#InlineArray) · `messages` ← [Messages of the commands](messages.md#CommandMessages) · `texts` ← [Texts](../std/releases/0.63.0/docs/algebra.md#Texts) · `counts` ← [Counts](../std/releases/0.63.0/docs/algebra.md#Counts) · `values` ← [Types of values](../std/releases/0.63.0/docs/algebra.md#ValueTypes)
 - Body: `./code/commands/taking.ts` (typescript)
 - Effects: read
 - Serves: [A single source of truth](product.md#SingleSource)
@@ -449,12 +449,12 @@ Triggered by `command promote`
 The scenarios run 39 of the 64 branches they measure each way.
 
 - Owner: trame
-- Parameters: `exitStatus` ← [Exit status](../std/releases/0.62.0/docs/system.md#ExitStatus) · `preparation` ← [Preparation](#Preparation) · `engines` ← [The fingerprint of an engine](engine.md#EngineFingerprint) · `line` ← [Trame's commands](conventions.md#TrameCommands) · `layout` ← [Project layout](conventions.md#Layout) · `advancement` ← [What an advance assembles](generations.md#Advancement) · `accept` ← [Accept a candidate](generations.md#AcceptCandidate) · `example` ← [Example project](platform.md#ExampleRoot) · `day` ← [Day of the scenarios](platform.md#TestDay) · `environment` ← [Trame's environment](conventions.md#TrameEnvironment) · `language` ← [TypeScript](../std/releases/0.62.0/docs/languages.md#TypeScript) · `programs` ← [Programs](architecture.md#Programs) · `trees` ← [File trees](architecture.md#FileTrees) · `reading` ← [File reading](architecture.md#FileReading) · `writing` ← [File writing](architecture.md#FileWriting) · `paths` ← [Paths](architecture.md#Paths) · `hashing` ← [Hashing](architecture.md#Hashing) · `sha256` ← [SHA-256](../std/releases/0.62.0/docs/algorithms.md#Sha256) · `fingerprint` ← [Length of a fingerprint](engine.md#Fingerprint) · `encodings` ← [Node.js character encodings](../std/releases/0.62.0/docs/system.md#NodeEncodings) · `diff` ← [Unified differences](../std/releases/0.62.0/docs/text.md#UnifiedDiff) · `file` ← [Text file](../std/releases/0.62.0/docs/text.md#TextFile) · `terminal` ← [Terminal](architecture.md#Terminal) · `table` ← [Columns](../libs/documents/releases/0.9.1/docs/text.md#Columns) · `columns` ← [Terminal text](../libs/documents/releases/0.9.1/docs/text.md#TerminalText) · `laws` ← [Messages of the commands](messages.md#CommandMessages) · `counts` ← [Counts](../std/releases/0.62.0/docs/algebra.md#Counts) · `sequences` ← [Sequences](../std/releases/0.62.0/docs/algebra.md#Sequences) · `texts` ← [Texts](../std/releases/0.62.0/docs/algebra.md#Texts) · `values` ← [Types of values](../std/releases/0.62.0/docs/algebra.md#ValueTypes) · `messages` ← [Messages of an advance](messages.md#AdvanceMessages) · `pin` ← [The engine a project runs](generations.md#EnginePin) · `sharing` ← [Generations that share the language](generations.md#LanguageSharing) · `releases` ← [Releases of the engine](generations.md#Releases) · `records` ← [Records of the releases](generations.md#ReleaseRecords) · `json` ← [JSON formatting](../std/releases/0.62.0/docs/text.md#JsonFormatting) · `specifiers` ← [Node.js module specifiers](../std/releases/0.62.0/docs/system.md#NodeModuleSpecifiers) · `references` ← [Trame references](../std/releases/0.62.0/docs/engine.md#ReferenceSyntax) · `clock` ← [Clock](architecture.md#Clock) · `project` ← [Project](engine.md#Project) · `packages` ← [Where a package comes from](../std/releases/0.62.0/docs/tooling.md#PackageSources) · `names` ← [The language's names](conventions.md#LanguageNames) · `drivers` ← [Drivers](languages.md#Drivers) · `start` ← [How a project starts](conventions.md#ProjectStart)
+- Parameters: `exitStatus` ← [Exit status](../std/releases/0.63.0/docs/system.md#ExitStatus) · `preparation` ← [Preparation](#Preparation) · `engines` ← [The fingerprint of an engine](engine.md#EngineFingerprint) · `line` ← [Trame's commands](conventions.md#TrameCommands) · `layout` ← [Project layout](conventions.md#Layout) · `advancement` ← [What an advance assembles](generations.md#Advancement) · `accept` ← [Accept a candidate](generations.md#AcceptCandidate) · `example` ← [Example project](platform.md#ExampleRoot) · `day` ← [Day of the scenarios](platform.md#TestDay) · `environment` ← [Trame's environment](conventions.md#TrameEnvironment) · `language` ← [TypeScript](../std/releases/0.63.0/docs/languages.md#TypeScript) · `programs` ← [Programs](architecture.md#Programs) · `trees` ← [File trees](architecture.md#FileTrees) · `reading` ← [File reading](architecture.md#FileReading) · `writing` ← [File writing](architecture.md#FileWriting) · `paths` ← [Paths](architecture.md#Paths) · `hashing` ← [Hashing](architecture.md#Hashing) · `sha256` ← [SHA-256](../std/releases/0.63.0/docs/algorithms.md#Sha256) · `fingerprint` ← [Length of a fingerprint](engine.md#Fingerprint) · `encodings` ← [Node.js character encodings](../std/releases/0.63.0/docs/system.md#NodeEncodings) · `diff` ← [Unified differences](../std/releases/0.63.0/docs/text.md#UnifiedDiff) · `file` ← [Text file](../std/releases/0.63.0/docs/text.md#TextFile) · `terminal` ← [Terminal](architecture.md#Terminal) · `table` ← [Columns](../libs/documents/releases/0.9.1/docs/text.md#Columns) · `columns` ← [Terminal text](../libs/documents/releases/0.9.1/docs/text.md#TerminalText) · `laws` ← [Messages of the commands](messages.md#CommandMessages) · `counts` ← [Counts](../std/releases/0.63.0/docs/algebra.md#Counts) · `sequences` ← [Sequences](../std/releases/0.63.0/docs/algebra.md#Sequences) · `texts` ← [Texts](../std/releases/0.63.0/docs/algebra.md#Texts) · `values` ← [Types of values](../std/releases/0.63.0/docs/algebra.md#ValueTypes) · `messages` ← [Messages of an advance](messages.md#AdvanceMessages) · `pin` ← [The engine a project runs](generations.md#EnginePin) · `sharing` ← [Generations that share the language](generations.md#LanguageSharing) · `releases` ← [Releases of the engine](generations.md#Releases) · `records` ← [Records of the releases](generations.md#ReleaseRecords) · `json` ← [JSON formatting](../std/releases/0.63.0/docs/text.md#JsonFormatting) · `specifiers` ← [Node.js module specifiers](../std/releases/0.63.0/docs/system.md#NodeModuleSpecifiers) · `references` ← [Trame references](../std/releases/0.63.0/docs/engine.md#ReferenceSyntax) · `clock` ← [Clock](architecture.md#Clock) · `project` ← [Project](engine.md#Project) · `packages` ← [Where a package comes from](../std/releases/0.63.0/docs/tooling.md#PackageSources) · `names` ← [The language's names](conventions.md#LanguageNames) · `drivers` ← [Drivers](languages.md#Drivers) · `start` ← [How a project starts](conventions.md#ProjectStart)
 - Body: `./code/commands/advance.ts` (typescript)
 - Effects: asynchronous, execution, keeps, process, read, terminal, time, write
 - Serves: [A specification that runs](product.md#ExecutableSpecification)
 - Part of: [Trame on the command line](architecture.md#TrameCli)
-- For: [Anyone](../std/releases/0.62.0/docs/access.md#Anyone)
+- For: [Anyone](../std/releases/0.63.0/docs/access.md#Anyone)
 - Verified by: [An advance, in memory](command-scenarios.md#AdvanceInMemory), [An advance that stops, or refuses its candidate](command-scenarios.md#AdvanceStopsOrRefuses)
 - Used by: [An advance, in memory](command-scenarios.md#AdvanceInMemory), [An advance that stops, or refuses its candidate](command-scenarios.md#AdvanceStopsOrRefuses)
 - Applies: [Generations: frozen engines](principles.md#GenerationLayer), [A library is a Trame project, imported by path](principles.md#LibrariesAreProjects), [A package is used by its name](principles.md#PackagesByName), [Trame builds Trame](principles.md#TrameBuildsTrame)
@@ -464,7 +464,7 @@ The scenarios run 39 of the 64 branches they measure each way.
 
 ### Amend
 
-`Amend` · `src/commands.ts:379` · status: **held**
+`Amend` · `src/commands.ts:381` · status: **held**
 
 Changes a chosen value of a node by an amendment: who, why, from when, the value. What it would change is said first (statuses, issues raised, a criterion or a scenario that would fail); unless it raises an error (or --accept), it is recorded where the project's amendments go, and its owner's approval awaited when someone else wrote it. --dry-run only says. A cited value changes only with its source (--source); a value code is built on, never from here.
 
@@ -477,12 +477,12 @@ Triggered by `command amend`
 The scenarios run 3 of the 7 branches they measure each way.
 
 - Owner: trame
-- Parameters: `exitStatus` ← [Exit status](../std/releases/0.62.0/docs/system.md#ExitStatus) · `preparation` ← [Preparation](#Preparation) · `amending` ← [An amendment prepared](#Amending) · `place` ← [Where an amendment goes](architecture.md#AmendmentPlace) · `text` ← [Terminal text](../libs/documents/releases/0.9.1/docs/text.md#TerminalText) · `texts` ← [Texts](../std/releases/0.62.0/docs/algebra.md#Texts) · `terminal` ← [Terminal](architecture.md#Terminal) · `messages` ← [Messages of the commands](messages.md#CommandMessages)
+- Parameters: `exitStatus` ← [Exit status](../std/releases/0.63.0/docs/system.md#ExitStatus) · `preparation` ← [Preparation](#Preparation) · `amending` ← [An amendment prepared](#Amending) · `place` ← [Where an amendment goes](architecture.md#AmendmentPlace) · `text` ← [Terminal text](../libs/documents/releases/0.9.1/docs/text.md#TerminalText) · `texts` ← [Texts](../std/releases/0.63.0/docs/algebra.md#Texts) · `terminal` ← [Terminal](architecture.md#Terminal) · `messages` ← [Messages of the commands](messages.md#CommandMessages)
 - Body: `./code/commands/amend.ts` (typescript)
 - Effects: asynchronous, execution, keeps, process, read, terminal, time, write
 - Serves: [A single source of truth](product.md#SingleSource)
 - Part of: [Trame on the command line](architecture.md#TrameCli)
-- For: [Anyone](../std/releases/0.62.0/docs/access.md#Anyone)
+- For: [Anyone](../std/releases/0.63.0/docs/access.md#Anyone)
 - Verified by: [A value amended](command-scenarios.md#ValueAmended)
 - Used by: [A value amended](command-scenarios.md#ValueAmended)
 
@@ -490,17 +490,17 @@ The scenarios run 3 of the 7 branches they measure each way.
 
 ### Assemble a component
 
-`Assemble` · `src/commands.ts:510` · status: **held**
+`Assemble` · `src/commands.ts:512` · status: **held**
 
 Triggered by `command assemble`
 
 - Owner: trame
-- Parameters: `exitStatus` ← [Exit status](../std/releases/0.62.0/docs/system.md#ExitStatus) · `preparation` ← [Preparation](#Preparation) · `assembler` ← [Assembler](#Assembler) · `writing` ← [File writing](architecture.md#FileWriting) · `paths` ← [Paths](architecture.md#Paths) · `terminal` ← [Terminal](architecture.md#Terminal) · `messages` ← [Messages of the commands](messages.md#CommandMessages)
+- Parameters: `exitStatus` ← [Exit status](../std/releases/0.63.0/docs/system.md#ExitStatus) · `preparation` ← [Preparation](#Preparation) · `assembler` ← [Assembler](#Assembler) · `writing` ← [File writing](architecture.md#FileWriting) · `paths` ← [Paths](architecture.md#Paths) · `terminal` ← [Terminal](architecture.md#Terminal) · `messages` ← [Messages of the commands](messages.md#CommandMessages)
 - Body: `./code/commands/assemble.ts` (typescript)
 - Effects: asynchronous, execution, keeps, process, read, terminal, time, write
 - Serves: [A specification that runs](product.md#ExecutableSpecification)
 - Part of: [Trame on the command line](architecture.md#TrameCli)
-- For: [Anyone](../std/releases/0.62.0/docs/access.md#Anyone)
+- For: [Anyone](../std/releases/0.63.0/docs/access.md#Anyone)
 - Verified by: [A component assembled](command-scenarios.md#ComponentAssembled)
 - Used by: [A component assembled](command-scenarios.md#ComponentAssembled), [Run a component](#Run)
 
@@ -521,12 +521,12 @@ Triggered by `command audit`
 The scenarios run 0 of the 13 branches they measure each way.
 
 - Owner: trame
-- Parameters: `exitStatus` ← [Exit status](../std/releases/0.62.0/docs/system.md#ExitStatus) · `preparation` ← [Preparation](#Preparation) · `reports` ← [Reports on packages](architecture.md#PackageReports) · `audit` ← [Audit of the packages](packages.md#PackageAudit) · `layout` ← [Project layout](conventions.md#Layout) · `reading` ← [File reading](architecture.md#FileReading) · `writing` ← [File writing](architecture.md#FileWriting) · `paths` ← [Paths](architecture.md#Paths) · `versions` ← [Order of versions](packages.md#VersionOrder) · `encodings` ← [Node.js character encodings](../std/releases/0.62.0/docs/system.md#NodeEncodings) · `json` ← [JSON formatting](../std/releases/0.62.0/docs/text.md#JsonFormatting) · `terminal` ← [Terminal](architecture.md#Terminal) · `table` ← [Columns](../libs/documents/releases/0.9.1/docs/text.md#Columns) · `columns` ← [Terminal text](../libs/documents/releases/0.9.1/docs/text.md#TerminalText) · `counts` ← [Counts](../std/releases/0.62.0/docs/algebra.md#Counts) · `values` ← [Types of values](../std/releases/0.62.0/docs/algebra.md#ValueTypes) · `messages` ← [Messages of the commands](messages.md#CommandMessages)
+- Parameters: `exitStatus` ← [Exit status](../std/releases/0.63.0/docs/system.md#ExitStatus) · `preparation` ← [Preparation](#Preparation) · `reports` ← [Reports on packages](architecture.md#PackageReports) · `audit` ← [Audit of the packages](packages.md#PackageAudit) · `layout` ← [Project layout](conventions.md#Layout) · `reading` ← [File reading](architecture.md#FileReading) · `writing` ← [File writing](architecture.md#FileWriting) · `paths` ← [Paths](architecture.md#Paths) · `versions` ← [Order of versions](packages.md#VersionOrder) · `encodings` ← [Node.js character encodings](../std/releases/0.63.0/docs/system.md#NodeEncodings) · `json` ← [JSON formatting](../std/releases/0.63.0/docs/text.md#JsonFormatting) · `terminal` ← [Terminal](architecture.md#Terminal) · `table` ← [Columns](../libs/documents/releases/0.9.1/docs/text.md#Columns) · `columns` ← [Terminal text](../libs/documents/releases/0.9.1/docs/text.md#TerminalText) · `counts` ← [Counts](../std/releases/0.63.0/docs/algebra.md#Counts) · `values` ← [Types of values](../std/releases/0.63.0/docs/algebra.md#ValueTypes) · `messages` ← [Messages of the commands](messages.md#CommandMessages)
 - Body: `./code/commands/audit.ts` (typescript)
 - Effects: asynchronous, execution, keeps, network, process, read, terminal, time, write
 - Serves: [A single source of truth](product.md#SingleSource)
 - Part of: [Trame on the command line](architecture.md#TrameCli)
-- For: [Anyone](../std/releases/0.62.0/docs/access.md#Anyone)
+- For: [Anyone](../std/releases/0.63.0/docs/access.md#Anyone)
 - Verified by: [The packages audited](command-scenarios.md#PackagesAudited)
 - Used by: [The packages audited](command-scenarios.md#PackagesAudited)
 
@@ -534,7 +534,7 @@ The scenarios run 0 of the 13 branches they measure each way.
 
 ### A command of the project, or a view
 
-`CommandOrView` · `src/commands.ts:598` · status: **held**
+`CommandOrView` · `src/commands.ts:600` · status: **held**
 
 Any other word: the name of a view, or of a command of the project (E3), whose component is assembled for its environment and run with the rest of the line, as trame run would. A command of the engine it does not keep is asked here first (since g119): the project's of that name replaces it. A program whose commands run in the engine is imported in the engine's process, with the engine's modules.
 
@@ -547,12 +547,12 @@ Triggered by `command *`
 The scenarios run 6 of the 16 branches they measure each way.
 
 - Owner: trame
-- Parameters: `line` ← [Trame's commands](conventions.md#TrameCommands) · `exitStatus` ← [Exit status](../std/releases/0.62.0/docs/system.md#ExitStatus) · `preparation` ← [Preparation](#Preparation) · `renderView` ← [Render a view](#RenderView) · `compiler` ← [Compiler](engine.md#Compiler) · `views` ← [Views](engine.md#Views) · `assembler` ← [Assembler](#Assembler) · `projectCommands` ← [The project's commands](#ProjectCommands) · `writing` ← [File writing](architecture.md#FileWriting) · `paths` ← [Paths](architecture.md#Paths) · `currentProcess` ← [Process](architecture.md#Process) · `posix` ← [POSIX signals and errors](../std/releases/0.62.0/docs/system.md#Posix) · `events` ← [Node.js events](../std/releases/0.62.0/docs/system.md#NodeEvents) · `terminal` ← [Terminal](architecture.md#Terminal) · `counts` ← [Counts](../std/releases/0.62.0/docs/algebra.md#Counts) · `sequences` ← [Sequences](../std/releases/0.62.0/docs/algebra.md#Sequences) · `messages` ← [Messages of the commands](messages.md#CommandMessages) · `place` ← [Where an amendment goes](architecture.md#AmendmentPlace) · `page` ← [The project's page](#ProjectPage) · `acts` ← [What a person may do to a project, through the API](#ProjectActs)
+- Parameters: `line` ← [Trame's commands](conventions.md#TrameCommands) · `exitStatus` ← [Exit status](../std/releases/0.63.0/docs/system.md#ExitStatus) · `preparation` ← [Preparation](#Preparation) · `renderView` ← [Render a view](#RenderView) · `compiler` ← [Compiler](engine.md#Compiler) · `views` ← [Views](engine.md#Views) · `assembler` ← [Assembler](#Assembler) · `projectCommands` ← [The project's commands](#ProjectCommands) · `writing` ← [File writing](architecture.md#FileWriting) · `paths` ← [Paths](architecture.md#Paths) · `currentProcess` ← [Process](architecture.md#Process) · `posix` ← [POSIX signals and errors](../std/releases/0.63.0/docs/system.md#Posix) · `events` ← [Node.js events](../std/releases/0.63.0/docs/system.md#NodeEvents) · `terminal` ← [Terminal](architecture.md#Terminal) · `counts` ← [Counts](../std/releases/0.63.0/docs/algebra.md#Counts) · `sequences` ← [Sequences](../std/releases/0.63.0/docs/algebra.md#Sequences) · `messages` ← [Messages of the commands](messages.md#CommandMessages) · `place` ← [Where an amendment goes](architecture.md#AmendmentPlace) · `page` ← [The project's page](#ProjectPage) · `acts` ← [What a person may do to a project, through the API](#ProjectActs)
 - Body: `./code/commands/command-or-view.ts` (typescript)
 - Effects: asynchronous, execution, keeps, process, read, terminal, time, write
 - Serves: [A specification that runs](product.md#ExecutableSpecification)
 - Part of: [Trame on the command line](architecture.md#TrameCli)
-- For: [Anyone](../std/releases/0.62.0/docs/access.md#Anyone)
+- For: [Anyone](../std/releases/0.63.0/docs/access.md#Anyone)
 - Verified by: [A command of a library the project chooses](command-scenarios.md#LibraryCommandRun), [A command of the project](command-scenarios.md#ProjectCommandRun)
 - Used by: [A command of a library the project chooses](command-scenarios.md#LibraryCommandRun), [A command of the project](command-scenarios.md#ProjectCommandRun)
 
@@ -574,12 +574,12 @@ Triggered by `command deliver`
 The scenarios run 0 of the 12 branches they measure each way.
 
 - Owner: trame
-- Parameters: `exitStatus` ← [Exit status](../std/releases/0.62.0/docs/system.md#ExitStatus) · `preparation` ← [Preparation](#Preparation) · `assembly` ← [Assembly](engine.md#Assembly) · `assembler` ← [Assembler](#Assembler) · `bundler` ← [Bundling](architecture.md#Bundling) · `led` ← [The names a bundle is led by](delivery.md#NamesLed) · `bundle` ← [Bundle of the page](page.md#PageBundle) · `document` ← [Document of the page](../libs/documents/releases/0.9.1/docs/page.md#PageDocument) · `html` ← [HTML](../std/releases/0.62.0/docs/html.md#Html) · `script` ← [Script](../libs/documents/releases/0.9.1/docs/html.md#ScriptElement) · `style` ← [Style of a delivered page](delivery.md#DeliveredStyle) · `reading` ← [File reading](architecture.md#FileReading) · `writing` ← [File writing](architecture.md#FileWriting) · `paths` ← [Paths](architecture.md#Paths) · `encodings` ← [Node.js character encodings](../std/releases/0.62.0/docs/system.md#NodeEncodings) · `terminal` ← [Terminal](architecture.md#Terminal) · `sequences` ← [Sequences](../std/releases/0.62.0/docs/algebra.md#Sequences) · `texts` ← [Texts](../std/releases/0.62.0/docs/algebra.md#Texts) · `values` ← [Types of values](../std/releases/0.62.0/docs/algebra.md#ValueTypes) · `messages` ← [Messages of the commands](messages.md#CommandMessages)
+- Parameters: `exitStatus` ← [Exit status](../std/releases/0.63.0/docs/system.md#ExitStatus) · `preparation` ← [Preparation](#Preparation) · `assembly` ← [Assembly](engine.md#Assembly) · `assembler` ← [Assembler](#Assembler) · `bundler` ← [Bundling](architecture.md#Bundling) · `led` ← [The names a bundle is led by](delivery.md#NamesLed) · `bundle` ← [Bundle of the page](page.md#PageBundle) · `document` ← [Document of the page](../libs/documents/releases/0.9.1/docs/page.md#PageDocument) · `html` ← [HTML](../std/releases/0.63.0/docs/html.md#Html) · `script` ← [Script](../libs/documents/releases/0.9.1/docs/html.md#ScriptElement) · `style` ← [Style of a delivered page](delivery.md#DeliveredStyle) · `reading` ← [File reading](architecture.md#FileReading) · `writing` ← [File writing](architecture.md#FileWriting) · `paths` ← [Paths](architecture.md#Paths) · `encodings` ← [Node.js character encodings](../std/releases/0.63.0/docs/system.md#NodeEncodings) · `terminal` ← [Terminal](architecture.md#Terminal) · `sequences` ← [Sequences](../std/releases/0.63.0/docs/algebra.md#Sequences) · `texts` ← [Texts](../std/releases/0.63.0/docs/algebra.md#Texts) · `values` ← [Types of values](../std/releases/0.63.0/docs/algebra.md#ValueTypes) · `messages` ← [Messages of the commands](messages.md#CommandMessages)
 - Body: `./code/commands/deliver.ts` (typescript)
 - Effects: asynchronous, execution, keeps, process, read, terminal, time, write
 - Serves: [A specification that runs](product.md#ExecutableSpecification)
 - Part of: [Trame on the command line](architecture.md#TrameCli)
-- For: [Anyone](../std/releases/0.62.0/docs/access.md#Anyone)
+- For: [Anyone](../std/releases/0.63.0/docs/access.md#Anyone)
 - Verified by: [The page delivered](command-scenarios.md#PageDelivered)
 - Used by: [The page delivered](command-scenarios.md#PageDelivered), [Ship](#Ship)
 - Applies: [A product is delivered by a node of the graph](principles.md#DeliveredByTheGraph)
@@ -588,27 +588,27 @@ The scenarios run 0 of the 12 branches they measure each way.
 
 ### Ask the machine
 
-`Doctor` · `src/commands.ts:314` · status: **held**
+`Doctor` · `src/commands.ts:315` · status: **held**
 
-trame doctor: does this machine run Trame? It says the day, writes a file and reads it back, copies a directory and compares the copy, runs a program with the engine's loader, keeps a run until a file changes, serves HTTP on a port the system gives, waits, and asks the registry about the project's packages: one line for each, and the status of the whole. Run on a machine by a check of Trame's shipment, it proves the realizations no scenario in memory can run.
+trame doctor: does this machine run Trame? It says the day, writes a file and reads it back, copies a directory and compares the copy, runs a program with the engine's loader, keeps a run until a file changes, serves HTTP on a port the system gives, waits, and asks the registry about the project's packages: one line for each, and the status of the whole. Run on a machine by a check of Trame's shipment, it proves the realizations no scenario in memory can run. With --by, it asks last what the person needs on the machine, as their actor declares it (since g185): their tokens, on each platform.
 
 Triggered by `command doctor`
 
-5 branches:
+9 branches:
 
-- Data: 3
+- Data: 7
 - Answer: 1
 - Own workings: 1
 
-The scenarios run 2 of the 5 branches they measure each way.
+The scenarios run 5 of the 9 branches they measure each way.
 
 - Owner: trame
-- Parameters: `exitStatus` ← [Exit status](../std/releases/0.62.0/docs/system.md#ExitStatus) · `preparation` ← [Preparation](#Preparation) · `engine` ← [What the engine needs of the machine](doctor.md#EngineNeeds) · `terminal` ← [Terminal](architecture.md#Terminal) · `messages` ← [Messages of the commands](messages.md#CommandMessages) · `addOns` ← [The add-ons of a command the engine keeps](#AddOns)
+- Parameters: `exitStatus` ← [Exit status](../std/releases/0.63.0/docs/system.md#ExitStatus) · `preparation` ← [Preparation](#Preparation) · `engine` ← [What the engine needs of the machine](doctor.md#EngineNeeds) · `terminal` ← [Terminal](architecture.md#Terminal) · `messages` ← [Messages of the commands](messages.md#CommandMessages) · `addOns` ← [The add-ons of a command the engine keeps](#AddOns) · `named` ← [The actor a name speaks for](#ActorNamed) · `values` ← [Types of values](../std/releases/0.63.0/docs/algebra.md#ValueTypes)
 - Body: `./code/commands/doctor.ts` (typescript)
 - Effects: asynchronous, execution, keeps, network, process, read, terminal, time, write
 - Serves: [A specification that runs](product.md#ExecutableSpecification)
 - Part of: [Trame on the command line](architecture.md#TrameCli)
-- For: [Anyone](../std/releases/0.62.0/docs/access.md#Anyone)
+- For: [Anyone](../std/releases/0.63.0/docs/access.md#Anyone)
 - Verified by: [The doctor](command-scenarios.md#DoctorAsks)
 - Used by: [The doctor](command-scenarios.md#DoctorAsks)
 - Runs: [The candidate runs on the machine](sdlc.md#CandidateRunsOnTheMachine)
@@ -617,7 +617,7 @@ The scenarios run 2 of the 5 branches they measure each way.
 
 ### Examples
 
-`Examples` · `src/commands.ts:626` · status: **held**
+`Examples` · `src/commands.ts:628` · status: **held**
 
 trame examples [--accept]: the examples of the project's syntax elements not met, with what they write; written again in their declarations with --accept.
 
@@ -630,12 +630,12 @@ Triggered by `command examples`
 The scenarios run 0 of the 8 branches they measure each way.
 
 - Owner: trame
-- Parameters: `exitStatus` ← [Exit status](../std/releases/0.62.0/docs/system.md#ExitStatus) · `preparation` ← [Preparation](#Preparation) · `rewriting` ← [Rewriting an example](#ExampleRewriting) · `reading` ← [File reading](architecture.md#FileReading) · `writing` ← [File writing](architecture.md#FileWriting) · `paths` ← [Paths](architecture.md#Paths) · `terminal` ← [Terminal](architecture.md#Terminal) · `line` ← [Trame's commands](conventions.md#TrameCommands) · `encodings` ← [Node.js character encodings](../std/releases/0.62.0/docs/system.md#NodeEncodings) · `counts` ← [Counts](../std/releases/0.62.0/docs/algebra.md#Counts) · `messages` ← [Messages of the commands](messages.md#CommandMessages)
+- Parameters: `exitStatus` ← [Exit status](../std/releases/0.63.0/docs/system.md#ExitStatus) · `preparation` ← [Preparation](#Preparation) · `rewriting` ← [Rewriting an example](#ExampleRewriting) · `reading` ← [File reading](architecture.md#FileReading) · `writing` ← [File writing](architecture.md#FileWriting) · `paths` ← [Paths](architecture.md#Paths) · `terminal` ← [Terminal](architecture.md#Terminal) · `line` ← [Trame's commands](conventions.md#TrameCommands) · `encodings` ← [Node.js character encodings](../std/releases/0.63.0/docs/system.md#NodeEncodings) · `counts` ← [Counts](../std/releases/0.63.0/docs/algebra.md#Counts) · `messages` ← [Messages of the commands](messages.md#CommandMessages)
 - Body: `./code/commands/examples.ts` (typescript)
 - Effects: asynchronous, execution, keeps, process, read, terminal, time, write
 - Serves: [A specification that runs](product.md#ExecutableSpecification)
 - Part of: [Trame on the command line](architecture.md#TrameCli)
-- For: [Anyone](../std/releases/0.62.0/docs/access.md#Anyone)
+- For: [Anyone](../std/releases/0.63.0/docs/access.md#Anyone)
 - Verified by: [The examples of a project, met](command-scenarios.md#ExamplesMet)
 - Used by: [The examples of a project, met](command-scenarios.md#ExamplesMet)
 
@@ -643,7 +643,7 @@ The scenarios run 0 of the 8 branches they measure each way.
 
 ### Help
 
-`Help` · `src/commands.ts:641` · status: **held**
+`Help` · `src/commands.ts:643` · status: **held**
 
 What a person may type here: the commands of the engine, those of the project with the entry point and the component each runs, and the views.
 
@@ -656,12 +656,12 @@ Triggered by `command help`
 The scenarios run 0 of the 7 branches they measure each way.
 
 - Owner: trame
-- Parameters: `exitStatus` ← [Exit status](../std/releases/0.62.0/docs/system.md#ExitStatus) · `preparation` ← [Preparation](#Preparation) · `projectCommands` ← [The project's commands](#ProjectCommands) · `views` ← [Views](engine.md#Views) · `terminal` ← [Terminal](architecture.md#Terminal) · `cell` ← [Padded cell](../libs/documents/releases/0.9.1/docs/text.md#PaddedCell) · `columns` ← [Columns in the terminal](../libs/documents/releases/0.9.1/docs/text.md#TerminalColumns) · `messages` ← [Messages of the commands](messages.md#CommandMessages) · `long` ← [Long options](../std/releases/0.62.0/docs/tooling.md#LongOptions) · `standard` ← [The options of every command](../std/releases/0.62.0/docs/tooling.md#StandardOptions)
+- Parameters: `exitStatus` ← [Exit status](../std/releases/0.63.0/docs/system.md#ExitStatus) · `preparation` ← [Preparation](#Preparation) · `projectCommands` ← [The project's commands](#ProjectCommands) · `views` ← [Views](engine.md#Views) · `terminal` ← [Terminal](architecture.md#Terminal) · `cell` ← [Padded cell](../libs/documents/releases/0.9.1/docs/text.md#PaddedCell) · `columns` ← [Columns in the terminal](../libs/documents/releases/0.9.1/docs/text.md#TerminalColumns) · `messages` ← [Messages of the commands](messages.md#CommandMessages) · `long` ← [Long options](../std/releases/0.63.0/docs/tooling.md#LongOptions) · `standard` ← [The options of every command](../std/releases/0.63.0/docs/tooling.md#StandardOptions)
 - Body: `./code/commands/help.ts` (typescript)
 - Effects: asynchronous, execution, keeps, process, read, terminal, time
 - Serves: [A specification that runs](product.md#ExecutableSpecification)
 - Part of: [Trame on the command line](architecture.md#TrameCli)
-- For: [Anyone](../std/releases/0.62.0/docs/access.md#Anyone)
+- For: [Anyone](../std/releases/0.63.0/docs/access.md#Anyone)
 - Verified by: [A command of a library the project chooses](command-scenarios.md#LibraryCommandRun), [A command of the project](command-scenarios.md#ProjectCommandRun)
 - Used by: [A command of a library the project chooses](command-scenarios.md#LibraryCommandRun), [A command of the project](command-scenarios.md#ProjectCommandRun)
 
@@ -669,7 +669,7 @@ The scenarios run 0 of the 7 branches they measure each way.
 
 ### Start a project
 
-`Init` · `src/commands.ts:492` · status: **held**
+`Init` · `src/commands.ts:494` · status: **held**
 
 In an empty directory: its configuration (the generation that runs, the libraries the language's home uses), a first module with the goal it serves, the guide for agents and the skill, then its manifest, by a fresh engine.
 
@@ -684,12 +684,12 @@ Triggered by `command init`
 The scenarios run 12 of the 28 branches they measure each way.
 
 - Owner: trame
-- Parameters: `exitStatus` ← [Exit status](../std/releases/0.62.0/docs/system.md#ExitStatus) · `preparation` ← [Preparation](#Preparation) · `layout` ← [Project layout](conventions.md#Layout) · `project` ← [Project](engine.md#Project) · `prelude` ← [Prelude](architecture.md#Prelude) · `start` ← [How a project starts](conventions.md#ProjectStart) · `pin` ← [The engine a project runs](generations.md#EnginePin) · `reading` ← [File reading](architecture.md#FileReading) · `writing` ← [File writing](architecture.md#FileWriting) · `paths` ← [Paths](architecture.md#Paths) · `encodings` ← [Node.js character encodings](../std/releases/0.62.0/docs/system.md#NodeEncodings) · `file` ← [Text file](../std/releases/0.62.0/docs/text.md#TextFile) · `json` ← [JSON formatting](../std/releases/0.62.0/docs/text.md#JsonFormatting) · `language` ← [TypeScript](../std/releases/0.62.0/docs/languages.md#TypeScript) · `syntax` ← [The syntax of the programs written in TypeScript](../std/releases/0.62.0/docs/typescript.md#TypeScriptSyntax) · `title` ← [Title of a module](../std/releases/0.62.0/docs/typescript.md#ModuleTitle) · `doc` ← [Documentation comment](../std/releases/0.62.0/docs/typescript.md#DocBlock) · `exported` ← [Export](../std/releases/0.62.0/docs/typescript.md#ExportDeclaration) · `constant` ← [Constant](../std/releases/0.62.0/docs/typescript.md#ConstDeclaration) · `call` ← [Call](../std/releases/0.62.0/docs/typescript.md#Call) · `object` ← [Object](../std/releases/0.62.0/docs/typescript.md#ObjectLiteral) · `property` ← [Property](../std/releases/0.62.0/docs/typescript.md#Property) · `text` ← [Text](../std/releases/0.62.0/docs/typescript.md#StringLiteral) · `imports` ← [Import of names](../std/releases/0.62.0/docs/typescript.md#NamedImport) · `terminal` ← [Terminal](architecture.md#Terminal) · `messages` ← [Messages of the commands](messages.md#CommandMessages) · `currentProcess` ← [Process](architecture.md#Process) · `events` ← [Node.js events](../std/releases/0.62.0/docs/system.md#NodeEvents) · `line` ← [Trame's commands](conventions.md#TrameCommands) · `texts` ← [Texts](../std/releases/0.62.0/docs/algebra.md#Texts) · `references` ← [A module of references](#ReferencesModule) · `names` ← [The language's names](conventions.md#LanguageNames) · `specifiers` ← [Node.js module specifiers](../std/releases/0.62.0/docs/system.md#NodeModuleSpecifiers) · `member` ← [Property access](../std/releases/0.62.0/docs/typescript.md#MemberAccess) · `list` ← [List on one line](../std/releases/0.62.0/docs/typescript.md#InlineArray) · `addOns` ← [The add-ons of a command the engine keeps](#AddOns) · `projectCommands` ← [The project's commands](#ProjectCommands) · `values` ← [Types of values](../std/releases/0.62.0/docs/algebra.md#ValueTypes) · `counts` ← [Counts](../std/releases/0.62.0/docs/algebra.md#Counts) · `taking` ← [What a project takes, written](#Taking) · `engines` ← [The fingerprint of an engine](engine.md#EngineFingerprint) · `packages` ← [Where a package comes from](../std/releases/0.62.0/docs/tooling.md#PackageSources)
+- Parameters: `exitStatus` ← [Exit status](../std/releases/0.63.0/docs/system.md#ExitStatus) · `preparation` ← [Preparation](#Preparation) · `layout` ← [Project layout](conventions.md#Layout) · `project` ← [Project](engine.md#Project) · `prelude` ← [Prelude](architecture.md#Prelude) · `start` ← [How a project starts](conventions.md#ProjectStart) · `pin` ← [The engine a project runs](generations.md#EnginePin) · `reading` ← [File reading](architecture.md#FileReading) · `writing` ← [File writing](architecture.md#FileWriting) · `paths` ← [Paths](architecture.md#Paths) · `encodings` ← [Node.js character encodings](../std/releases/0.63.0/docs/system.md#NodeEncodings) · `file` ← [Text file](../std/releases/0.63.0/docs/text.md#TextFile) · `json` ← [JSON formatting](../std/releases/0.63.0/docs/text.md#JsonFormatting) · `language` ← [TypeScript](../std/releases/0.63.0/docs/languages.md#TypeScript) · `syntax` ← [The syntax of the programs written in TypeScript](../std/releases/0.63.0/docs/typescript.md#TypeScriptSyntax) · `title` ← [Title of a module](../std/releases/0.63.0/docs/typescript.md#ModuleTitle) · `doc` ← [Documentation comment](../std/releases/0.63.0/docs/typescript.md#DocBlock) · `exported` ← [Export](../std/releases/0.63.0/docs/typescript.md#ExportDeclaration) · `constant` ← [Constant](../std/releases/0.63.0/docs/typescript.md#ConstDeclaration) · `call` ← [Call](../std/releases/0.63.0/docs/typescript.md#Call) · `object` ← [Object](../std/releases/0.63.0/docs/typescript.md#ObjectLiteral) · `property` ← [Property](../std/releases/0.63.0/docs/typescript.md#Property) · `text` ← [Text](../std/releases/0.63.0/docs/typescript.md#StringLiteral) · `imports` ← [Import of names](../std/releases/0.63.0/docs/typescript.md#NamedImport) · `terminal` ← [Terminal](architecture.md#Terminal) · `messages` ← [Messages of the commands](messages.md#CommandMessages) · `currentProcess` ← [Process](architecture.md#Process) · `events` ← [Node.js events](../std/releases/0.63.0/docs/system.md#NodeEvents) · `line` ← [Trame's commands](conventions.md#TrameCommands) · `texts` ← [Texts](../std/releases/0.63.0/docs/algebra.md#Texts) · `references` ← [A module of references](#ReferencesModule) · `names` ← [The language's names](conventions.md#LanguageNames) · `specifiers` ← [Node.js module specifiers](../std/releases/0.63.0/docs/system.md#NodeModuleSpecifiers) · `member` ← [Property access](../std/releases/0.63.0/docs/typescript.md#MemberAccess) · `list` ← [List on one line](../std/releases/0.63.0/docs/typescript.md#InlineArray) · `addOns` ← [The add-ons of a command the engine keeps](#AddOns) · `projectCommands` ← [The project's commands](#ProjectCommands) · `values` ← [Types of values](../std/releases/0.63.0/docs/algebra.md#ValueTypes) · `counts` ← [Counts](../std/releases/0.63.0/docs/algebra.md#Counts) · `taking` ← [What a project takes, written](#Taking) · `engines` ← [The fingerprint of an engine](engine.md#EngineFingerprint) · `packages` ← [Where a package comes from](../std/releases/0.63.0/docs/tooling.md#PackageSources)
 - Body: `./code/commands/init.ts` (typescript)
 - Effects: asynchronous, execution, keeps, process, read, terminal, time, write
 - Serves: [A single source of truth](product.md#SingleSource)
 - Part of: [Trame on the command line](architecture.md#TrameCli)
-- For: [Anyone](../std/releases/0.62.0/docs/access.md#Anyone)
+- For: [Anyone](../std/releases/0.63.0/docs/access.md#Anyone)
 - Verified by: [A project repaired](command-scenarios.md#ProjectRepaired), [A project started](command-scenarios.md#ProjectStarted)
 - Used by: [A project repaired](command-scenarios.md#ProjectRepaired), [A project started](command-scenarios.md#ProjectStarted)
 - Applies: [Who acts is declared](principles.md#ActorsDeclared), [A package is used by its name](principles.md#PackagesByName)
@@ -698,7 +698,7 @@ The scenarios run 12 of the 28 branches they measure each way.
 
 ### Install the packages the project reads
 
-`Install` · `src/commands.ts:411` · status: **held**
+`Install` · `src/commands.ts:413` · status: **held**
 
 The packages the project reads, installed where they lie from each lockfile, as the run plan installs them on a runner (PackagesWhereTheyLie): those of a directory whose packages are not there yet; nothing when all are (since g174). Kept: it runs before the graph can load, and the launcher asks it when the project's packages are missing.
 
@@ -711,12 +711,12 @@ Triggered by `command install`
 The scenarios run 1 of the 2 branches they measure each way.
 
 - Owner: trame
-- Parameters: `exitStatus` ← [Exit status](../std/releases/0.62.0/docs/system.md#ExitStatus) · `preparation` ← [Preparation](#Preparation) · `lying` ← [Where the packages a project reads lie](engine.md#PackagesWhereTheyLie) · `installs` ← [Packages installed](architecture.md#PackageInstalls) · `reading` ← [File reading](architecture.md#FileReading) · `paths` ← [Paths](architecture.md#Paths) · `specifiers` ← [Node.js module specifiers](../std/releases/0.62.0/docs/system.md#NodeModuleSpecifiers) · `counts` ← [Counts](../std/releases/0.62.0/docs/algebra.md#Counts) · `terminal` ← [Terminal](architecture.md#Terminal) · `messages` ← [Messages of the commands](messages.md#CommandMessages)
+- Parameters: `exitStatus` ← [Exit status](../std/releases/0.63.0/docs/system.md#ExitStatus) · `preparation` ← [Preparation](#Preparation) · `lying` ← [Where the packages a project reads lie](engine.md#PackagesWhereTheyLie) · `installs` ← [Packages installed](architecture.md#PackageInstalls) · `reading` ← [File reading](architecture.md#FileReading) · `paths` ← [Paths](architecture.md#Paths) · `specifiers` ← [Node.js module specifiers](../std/releases/0.63.0/docs/system.md#NodeModuleSpecifiers) · `counts` ← [Counts](../std/releases/0.63.0/docs/algebra.md#Counts) · `terminal` ← [Terminal](architecture.md#Terminal) · `messages` ← [Messages of the commands](messages.md#CommandMessages)
 - Body: `./code/commands/install.ts` (typescript)
 - Effects: asynchronous, execution, keeps, network, process, read, terminal, time, write
 - Serves: [A single source of truth](product.md#SingleSource)
 - Part of: [Trame on the command line](architecture.md#TrameCli)
-- For: [Anyone](../std/releases/0.62.0/docs/access.md#Anyone)
+- For: [Anyone](../std/releases/0.63.0/docs/access.md#Anyone)
 - Verified by: [A project's packages installed where they lie](command-scenarios.md#PackagesInstalledWhereTheyLie)
 - Used by: [A project's packages installed where they lie](command-scenarios.md#PackagesInstalledWhereTheyLie)
 - Applies: [A project's packages installed by the engine, from the graph](#InstalledByTheEngine)
@@ -725,7 +725,7 @@ The scenarios run 1 of the 2 branches they measure each way.
 
 ### Measure what the scenarios run
 
-`Measure` · `src/commands.ts:329` · status: **held**
+`Measure` · `src/commands.ts:331` · status: **held**
 
 The project compiled in a process V8 counts from before its code is read, each scenario inside a measure of the code it runs; what the scenarios ran of each node of its code that a scenario verifies, printed as JSON (since g158). The engine's API starts it in a fresh process for trame coverage: a build counts nothing.
 
@@ -738,12 +738,12 @@ Triggered by `command measure`
 The scenarios run 0 of the 1 branch they measure each way.
 
 - Owner: trame
-- Parameters: `exitStatus` ← [Exit status](../std/releases/0.62.0/docs/system.md#ExitStatus) · `preparation` ← [Preparation](#Preparation) · `coverage` ← [What the code ran](architecture.md#CodeCoverage) · `terminal` ← [Terminal](architecture.md#Terminal)
+- Parameters: `exitStatus` ← [Exit status](../std/releases/0.63.0/docs/system.md#ExitStatus) · `preparation` ← [Preparation](#Preparation) · `coverage` ← [What the code ran](architecture.md#CodeCoverage) · `terminal` ← [Terminal](architecture.md#Terminal)
 - Body: `./code/commands/measure.ts` (typescript)
 - Effects: asynchronous, execution, keeps, process, read, terminal, time
 - Serves: [A specification that runs](product.md#ExecutableSpecification)
 - Part of: [Trame on the command line](architecture.md#TrameCli)
-- For: [Anyone](../std/releases/0.62.0/docs/access.md#Anyone)
+- For: [Anyone](../std/releases/0.63.0/docs/access.md#Anyone)
 - Verified by: [Measured on demand](command-scenarios.md#MeasuredOnDemand)
 - Used by: [Measured on demand](command-scenarios.md#MeasuredOnDemand)
 - Applies: [What the scenarios run is measured on demand, and kept as evidence](#MeasureAsEvidence)
@@ -765,12 +765,12 @@ Triggered by `command publish`
 The scenarios run 3 of the 5 branches they measure each way.
 
 - Owner: trame
-- Parameters: `exitStatus` ← [Exit status](../std/releases/0.62.0/docs/system.md#ExitStatus) · `preparation` ← [Preparation](#Preparation) · `lock` ← [Lock](engine.md#Lock) · `writing` ← [File writing](architecture.md#FileWriting) · `terminal` ← [Terminal](architecture.md#Terminal) · `layout` ← [Terminal text](../libs/documents/releases/0.9.1/docs/text.md#TerminalText) · `columns` ← [Columns in the terminal](../libs/documents/releases/0.9.1/docs/text.md#TerminalColumns) · `cell` ← [Padded cell](../libs/documents/releases/0.9.1/docs/text.md#PaddedCell) · `texts` ← [Texts](../std/releases/0.62.0/docs/algebra.md#Texts) · `messages` ← [Messages of the commands](messages.md#CommandMessages)
+- Parameters: `exitStatus` ← [Exit status](../std/releases/0.63.0/docs/system.md#ExitStatus) · `preparation` ← [Preparation](#Preparation) · `lock` ← [Lock](engine.md#Lock) · `writing` ← [File writing](architecture.md#FileWriting) · `terminal` ← [Terminal](architecture.md#Terminal) · `layout` ← [Terminal text](../libs/documents/releases/0.9.1/docs/text.md#TerminalText) · `columns` ← [Columns in the terminal](../libs/documents/releases/0.9.1/docs/text.md#TerminalColumns) · `cell` ← [Padded cell](../libs/documents/releases/0.9.1/docs/text.md#PaddedCell) · `texts` ← [Texts](../std/releases/0.63.0/docs/algebra.md#Texts) · `messages` ← [Messages of the commands](messages.md#CommandMessages)
 - Body: `./code/commands/publish.ts` (typescript)
 - Effects: asynchronous, execution, keeps, process, read, terminal, time, write
 - Serves: [A single source of truth](product.md#SingleSource)
 - Part of: [Trame on the command line](architecture.md#TrameCli)
-- For: [Anyone](../std/releases/0.62.0/docs/access.md#Anyone)
+- For: [Anyone](../std/releases/0.63.0/docs/access.md#Anyone)
 - Verified by: [Declarations published](command-scenarios.md#DeclarationsPublished), [Only the parts a project chooses are published](command-scenarios.md#PartsChosenPublished), [A published value changed](command-scenarios.md#PublishedValueChanged)
 - Used by: [Declarations published](command-scenarios.md#DeclarationsPublished), [Only the parts a project chooses are published](command-scenarios.md#PartsChosenPublished), [A published value changed](command-scenarios.md#PublishedValueChanged)
 - Applies: [The source carries the history](principles.md#HistoryInTheSource), [A project chooses the parts it publishes](principles.md#PublicationChosen)
@@ -792,12 +792,12 @@ Triggered by `command evidence`
 The scenarios run 2 of the 7 branches they measure each way.
 
 - Owner: trame
-- Parameters: `exitStatus` ← [Exit status](../std/releases/0.62.0/docs/system.md#ExitStatus) · `preparation` ← [Preparation](#Preparation) · `giving` ← [Evidence given](#EvidenceGiving) · `sdlc` ← [Evidence of the SDLC](shipping.md#SdlcEvidence) · `sealing` ← [How the evidence a command writes is sealed](#EvidenceSealing) · `writing` ← [File writing](architecture.md#FileWriting) · `paths` ← [Paths](architecture.md#Paths) · `terminal` ← [Terminal](architecture.md#Terminal) · `messages` ← [Messages of the commands](messages.md#CommandMessages)
+- Parameters: `exitStatus` ← [Exit status](../std/releases/0.63.0/docs/system.md#ExitStatus) · `preparation` ← [Preparation](#Preparation) · `giving` ← [Evidence given](#EvidenceGiving) · `sdlc` ← [Evidence of the SDLC](shipping.md#SdlcEvidence) · `sealing` ← [How the evidence a command writes is sealed](#EvidenceSealing) · `writing` ← [File writing](architecture.md#FileWriting) · `paths` ← [Paths](architecture.md#Paths) · `terminal` ← [Terminal](architecture.md#Terminal) · `messages` ← [Messages of the commands](messages.md#CommandMessages)
 - Body: `./code/commands/evidence.ts` (typescript)
 - Effects: asynchronous, execution, keeps, process, read, terminal, time, write
 - Serves: [Ship only what holds](shipping.md#ShipOnlyWhatHolds)
 - Part of: [Trame on the command line](architecture.md#TrameCli)
-- For: [Anyone](../std/releases/0.62.0/docs/access.md#Anyone)
+- For: [Anyone](../std/releases/0.63.0/docs/access.md#Anyone)
 - Verified by: [An adoption recorded](command-scenarios.md#AdoptionRecorded), [An approval recorded](command-scenarios.md#ApprovalRecorded), [Evidence given for someone](command-scenarios.md#EvidenceForSomeone), [Shipments run, evidence given](command-scenarios.md#ShipmentsRun)
 - Used by: [An adoption recorded](command-scenarios.md#AdoptionRecorded), [An approval recorded](command-scenarios.md#ApprovalRecorded), [Evidence given for someone](command-scenarios.md#EvidenceForSomeone), [Shipments run, evidence given](command-scenarios.md#ShipmentsRun)
 - Applies: [An approval is its owner's signed act](principles.md#ApprovalsSigned), [A version ships through the graph](principles.md#ShippedThroughTheGraph)
@@ -806,7 +806,7 @@ The scenarios run 2 of the 7 branches they measure each way.
 
 ### Fill the registry
 
-`Registry` · `src/commands.ts:444` · status: **held**
+`Registry` · `src/commands.ts:446` · status: **held**
 
 Publishes to the registry of this machine the generations frozen in the language's home (each with its language) and the releases of its libraries; after a clone, what fills the registry again.
 
@@ -819,12 +819,12 @@ Triggered by `command registry`
 The scenarios run 1 of the 5 branches they measure each way.
 
 - Owner: trame
-- Parameters: `exitStatus` ← [Exit status](../std/releases/0.62.0/docs/system.md#ExitStatus) · `preparation` ← [Preparation](#Preparation) · `layout` ← [Project layout](conventions.md#Layout) · `project` ← [Project](engine.md#Project) · `packages` ← [Where a package comes from](../std/releases/0.62.0/docs/tooling.md#PackageSources) · `names` ← [The language's names](conventions.md#LanguageNames) · `reading` ← [File reading](architecture.md#FileReading) · `trees` ← [File trees](architecture.md#FileTrees) · `paths` ← [Paths](architecture.md#Paths) · `terminal` ← [Terminal](architecture.md#Terminal) · `messages` ← [Messages of the commands](messages.md#CommandMessages)
+- Parameters: `exitStatus` ← [Exit status](../std/releases/0.63.0/docs/system.md#ExitStatus) · `preparation` ← [Preparation](#Preparation) · `layout` ← [Project layout](conventions.md#Layout) · `project` ← [Project](engine.md#Project) · `packages` ← [Where a package comes from](../std/releases/0.63.0/docs/tooling.md#PackageSources) · `names` ← [The language's names](conventions.md#LanguageNames) · `reading` ← [File reading](architecture.md#FileReading) · `trees` ← [File trees](architecture.md#FileTrees) · `paths` ← [Paths](architecture.md#Paths) · `terminal` ← [Terminal](architecture.md#Terminal) · `messages` ← [Messages of the commands](messages.md#CommandMessages)
 - Body: `./code/commands/registry.ts` (typescript)
 - Effects: asynchronous, execution, keeps, process, read, terminal, time, write
 - Serves: [A single source of truth](product.md#SingleSource)
 - Part of: [Trame on the command line](architecture.md#TrameCli)
-- For: [Anyone](../std/releases/0.62.0/docs/access.md#Anyone)
+- For: [Anyone](../std/releases/0.63.0/docs/access.md#Anyone)
 - Verified by: [The registry filled](command-scenarios.md#RegistryFilled)
 - Used by: [The registry filled](command-scenarios.md#RegistryFilled)
 
@@ -832,7 +832,7 @@ The scenarios run 1 of the 5 branches they measure each way.
 
 ### Release a version
 
-`Release` · `src/commands.ts:577` · status: **held**
+`Release` · `src/commands.ts:579` · status: **held**
 
 Freezes a version of a library under releases/<version>: its graph, its code, and its documents written at that version; links the language at the same place, so that the copy reaches it as the library does; then writes the release in the library's module of releases. Refused when something is left to decide or in error.
 
@@ -845,12 +845,12 @@ Triggered by `command release`
 The scenarios run 3 of the 19 branches they measure each way.
 
 - Owner: trame
-- Parameters: `packages` ← [Where a package comes from](../std/releases/0.62.0/docs/tooling.md#PackageSources) · `exitStatus` ← [Exit status](../std/releases/0.62.0/docs/system.md#ExitStatus) · `preparation` ← [Preparation](#Preparation) · `layout` ← [Project layout](conventions.md#Layout) · `project` ← [Project](engine.md#Project) · `machine` ← [Machine outputs](engine.md#MachineOutputs) · `files` ← [Rendering of the files](../libs/documents/releases/0.9.1/docs/rendering.md#FileRendering) · `settled` ← [A release is settled](libraries.md#ReleaseIsSettled) · `names` ← [Names of a library's releases](libraries.md#LibraryReleaseNames) · `releases` ← [Releases of the engine](generations.md#Releases) · `records` ← [Records of the releases](generations.md#ReleaseRecords) · `versions` ← [Semantic versioning](../std/releases/0.62.0/docs/measures.md#SemanticVersioning) · `specifiers` ← [Node.js module specifiers](../std/releases/0.62.0/docs/system.md#NodeModuleSpecifiers) · `reading` ← [File reading](architecture.md#FileReading) · `writing` ← [File writing](architecture.md#FileWriting) · `trees` ← [File trees](architecture.md#FileTrees) · `paths` ← [Paths](architecture.md#Paths) · `hashing` ← [Hashing](architecture.md#Hashing) · `sha256` ← [SHA-256](../std/releases/0.62.0/docs/algorithms.md#Sha256) · `fingerprint` ← [Length of a fingerprint](engine.md#Fingerprint) · `encodings` ← [Node.js character encodings](../std/releases/0.62.0/docs/system.md#NodeEncodings) · `language` ← [TypeScript](../std/releases/0.62.0/docs/languages.md#TypeScript) · `clock` ← [Clock](architecture.md#Clock) · `terminal` ← [Terminal](architecture.md#Terminal) · `messages` ← [Messages of the commands](messages.md#CommandMessages) · `advance` ← [Messages of an advance](messages.md#AdvanceMessages) · `sequences` ← [Sequences](../std/releases/0.62.0/docs/algebra.md#Sequences) · `counts` ← [Counts](../std/releases/0.62.0/docs/algebra.md#Counts) · `drivers` ← [Drivers](languages.md#Drivers) · `text` ← [Text](../std/releases/0.62.0/docs/typescript.md#StringLiteral) · `ship` ← [Ship](#Ship) · `line` ← [Trame's commands](conventions.md#TrameCommands)
+- Parameters: `packages` ← [Where a package comes from](../std/releases/0.63.0/docs/tooling.md#PackageSources) · `exitStatus` ← [Exit status](../std/releases/0.63.0/docs/system.md#ExitStatus) · `preparation` ← [Preparation](#Preparation) · `layout` ← [Project layout](conventions.md#Layout) · `project` ← [Project](engine.md#Project) · `machine` ← [Machine outputs](engine.md#MachineOutputs) · `files` ← [Rendering of the files](../libs/documents/releases/0.9.1/docs/rendering.md#FileRendering) · `settled` ← [A release is settled](libraries.md#ReleaseIsSettled) · `names` ← [Names of a library's releases](libraries.md#LibraryReleaseNames) · `releases` ← [Releases of the engine](generations.md#Releases) · `records` ← [Records of the releases](generations.md#ReleaseRecords) · `versions` ← [Semantic versioning](../std/releases/0.63.0/docs/measures.md#SemanticVersioning) · `specifiers` ← [Node.js module specifiers](../std/releases/0.63.0/docs/system.md#NodeModuleSpecifiers) · `reading` ← [File reading](architecture.md#FileReading) · `writing` ← [File writing](architecture.md#FileWriting) · `trees` ← [File trees](architecture.md#FileTrees) · `paths` ← [Paths](architecture.md#Paths) · `hashing` ← [Hashing](architecture.md#Hashing) · `sha256` ← [SHA-256](../std/releases/0.63.0/docs/algorithms.md#Sha256) · `fingerprint` ← [Length of a fingerprint](engine.md#Fingerprint) · `encodings` ← [Node.js character encodings](../std/releases/0.63.0/docs/system.md#NodeEncodings) · `language` ← [TypeScript](../std/releases/0.63.0/docs/languages.md#TypeScript) · `clock` ← [Clock](architecture.md#Clock) · `terminal` ← [Terminal](architecture.md#Terminal) · `messages` ← [Messages of the commands](messages.md#CommandMessages) · `advance` ← [Messages of an advance](messages.md#AdvanceMessages) · `sequences` ← [Sequences](../std/releases/0.63.0/docs/algebra.md#Sequences) · `counts` ← [Counts](../std/releases/0.63.0/docs/algebra.md#Counts) · `drivers` ← [Drivers](languages.md#Drivers) · `text` ← [Text](../std/releases/0.63.0/docs/typescript.md#StringLiteral) · `ship` ← [Ship](#Ship) · `line` ← [Trame's commands](conventions.md#TrameCommands)
 - Body: `./code/commands/release.ts` (typescript)
 - Effects: asynchronous, execution, keeps, process, read, terminal, time, write
 - Serves: [A single source of truth](product.md#SingleSource)
 - Part of: [Trame on the command line](architecture.md#TrameCli)
-- For: [Anyone](../std/releases/0.62.0/docs/access.md#Anyone)
+- For: [Anyone](../std/releases/0.63.0/docs/access.md#Anyone)
 - Verified by: [A library released](command-scenarios.md#LibraryReleased)
 - Used by: [A library released](command-scenarios.md#LibraryReleased)
 - Applies: [A library is imported by its name](principles.md#LibrariesByName)
@@ -859,7 +859,7 @@ The scenarios run 3 of the 19 branches they measure each way.
 
 ### Run a component
 
-`Run` · `src/commands.ts:521` · status: **held**
+`Run` · `src/commands.ts:523` · status: **held**
 
 Assembles, then runs the program and exits with its code.
 
@@ -872,12 +872,12 @@ Triggered by `command run`
 The scenarios run 0 of the 1 branch they measure each way.
 
 - Owner: trame
-- Parameters: `exitStatus` ← [Exit status](../std/releases/0.62.0/docs/system.md#ExitStatus) · `assemble` ← [Assemble a component](#Assemble) · `currentProcess` ← [Process](architecture.md#Process) · `posix` ← [POSIX signals and errors](../std/releases/0.62.0/docs/system.md#Posix) · `events` ← [Node.js events](../std/releases/0.62.0/docs/system.md#NodeEvents)
+- Parameters: `exitStatus` ← [Exit status](../std/releases/0.63.0/docs/system.md#ExitStatus) · `assemble` ← [Assemble a component](#Assemble) · `currentProcess` ← [Process](architecture.md#Process) · `posix` ← [POSIX signals and errors](../std/releases/0.63.0/docs/system.md#Posix) · `events` ← [Node.js events](../std/releases/0.63.0/docs/system.md#NodeEvents)
 - Body: `./code/commands/run.ts` (typescript)
 - Effects: asynchronous, execution, keeps, process, read, terminal, time, write
 - Serves: [A specification that runs](product.md#ExecutableSpecification)
 - Part of: [Trame on the command line](architecture.md#TrameCli)
-- For: [Anyone](../std/releases/0.62.0/docs/access.md#Anyone)
+- For: [Anyone](../std/releases/0.63.0/docs/access.md#Anyone)
 - Verified by: [A component run](command-scenarios.md#ComponentRun)
 - Used by: [A component run](command-scenarios.md#ComponentRun)
 
@@ -885,28 +885,28 @@ The scenarios run 0 of the 1 branch they measure each way.
 
 ### Ship
 
-`Ship` · `src/commands.ts:556` · status: **held**
+`Ship` · `src/commands.ts:558` · status: **held**
 
 trame ship <shipment> --by <name>: runs the shipment's pipeline as the engine computes it (the one the view of the pipelines shows): builds its artefacts (and those its checks read), runs the checks a program of the SDLC makes, records what they found as evidence attributed to the person who ships; compiles again, and refuses while an obligation does not hold, saying which and whose (requirement "Ship only what holds"); then runs the programs that deploy it, in order, and writes its dossier. --dry-run stops before deploying: each program that deploys and takes a dry run says what it would change, and the shipment's status says whether a change waits (since g182). A shipment its role's people ship is refused to anyone else, but as a dry run (since g182). The programs of the SDLC are assembled for the shipment's environment.
 
 Triggered by `command ship`
 
-75 branches:
+76 branches:
 
 - Rule: 1
-- Data: 69
+- Data: 70
 - Answer: 1
 - Own workings: 4
 
-The scenarios run 15 of the 75 branches they measure each way.
+The scenarios run 15 of the 76 branches they measure each way.
 
 - Owner: trame
-- Parameters: `exitStatus` ← [Exit status](../std/releases/0.62.0/docs/system.md#ExitStatus) · `line` ← [Trame's commands](conventions.md#TrameCommands) · `preparation` ← [Preparation](#Preparation) · `deliver` ← [Deliver](#Deliver) · `assembly` ← [Assembly](engine.md#Assembly) · `assembler` ← [Assembler](#Assembler) · `sdlc` ← [Evidence of the SDLC](shipping.md#SdlcEvidence) · `sealing` ← [How the evidence a command writes is sealed](#EvidenceSealing) · `runPlan` ← [The plan of a run elsewhere](shipping.md#ShipmentRunPlan) · `actors` ← [The actor a name speaks for](#ActorNamed) · `holds` ← [Ship only what holds](shipping.md#ShipOnlyWhatHolds) · `bundler` ← [Bundling](architecture.md#Bundling) · `led` ← [The names a bundle is led by](delivery.md#NamesLed) · `programBundle` ← [The fingerprint of a program](shipping.md#ProgramBundle) · `currentProcess` ← [Process](architecture.md#Process) · `projectCommands` ← [The project's commands](#ProjectCommands) · `events` ← [Node.js events](../std/releases/0.62.0/docs/system.md#NodeEvents) · `reading` ← [File reading](architecture.md#FileReading) · `writing` ← [File writing](architecture.md#FileWriting) · `paths` ← [Paths](architecture.md#Paths) · `encodings` ← [Node.js character encodings](../std/releases/0.62.0/docs/system.md#NodeEncodings) · `terminal` ← [Terminal](architecture.md#Terminal) · `sequences` ← [Sequences](../std/releases/0.62.0/docs/algebra.md#Sequences) · `counts` ← [Counts](../std/releases/0.62.0/docs/algebra.md#Counts) · `values` ← [Types of values](../std/releases/0.62.0/docs/algebra.md#ValueTypes) · `engines` ← [The fingerprint of an engine](engine.md#EngineFingerprint) · `messages` ← [Messages of the commands](messages.md#CommandMessages) · `page` ← [The project's page](#ProjectPage) · `reader` ← [Syntax reader](syntax.md#SyntaxReader) · `gnu` ← [Positions in a file](../std/releases/0.62.0/docs/text.md#GnuPositions) · `person` ← [Who a program is given](shipping.md#ProgramPerson) · `acts` ← [What a person may do to a project, through the API](#ProjectActs) · `place` ← [Where an amendment goes](architecture.md#AmendmentPlace) · `detailed` ← [Exit statuses that say a change waits](../std/releases/0.62.0/docs/system.md#DetailedExitCodes) · `long` ← [Long options](../std/releases/0.62.0/docs/tooling.md#LongOptions) · `texts` ← [Texts](../std/releases/0.62.0/docs/algebra.md#Texts)
+- Parameters: `exitStatus` ← [Exit status](../std/releases/0.63.0/docs/system.md#ExitStatus) · `line` ← [Trame's commands](conventions.md#TrameCommands) · `preparation` ← [Preparation](#Preparation) · `deliver` ← [Deliver](#Deliver) · `assembly` ← [Assembly](engine.md#Assembly) · `assembler` ← [Assembler](#Assembler) · `sdlc` ← [Evidence of the SDLC](shipping.md#SdlcEvidence) · `sealing` ← [How the evidence a command writes is sealed](#EvidenceSealing) · `runPlan` ← [The plan of a run elsewhere](shipping.md#ShipmentRunPlan) · `actors` ← [The actor a name speaks for](#ActorNamed) · `holds` ← [Ship only what holds](shipping.md#ShipOnlyWhatHolds) · `bundler` ← [Bundling](architecture.md#Bundling) · `led` ← [The names a bundle is led by](delivery.md#NamesLed) · `programBundle` ← [The fingerprint of a program](shipping.md#ProgramBundle) · `currentProcess` ← [Process](architecture.md#Process) · `projectCommands` ← [The project's commands](#ProjectCommands) · `events` ← [Node.js events](../std/releases/0.63.0/docs/system.md#NodeEvents) · `reading` ← [File reading](architecture.md#FileReading) · `writing` ← [File writing](architecture.md#FileWriting) · `paths` ← [Paths](architecture.md#Paths) · `encodings` ← [Node.js character encodings](../std/releases/0.63.0/docs/system.md#NodeEncodings) · `terminal` ← [Terminal](architecture.md#Terminal) · `sequences` ← [Sequences](../std/releases/0.63.0/docs/algebra.md#Sequences) · `counts` ← [Counts](../std/releases/0.63.0/docs/algebra.md#Counts) · `values` ← [Types of values](../std/releases/0.63.0/docs/algebra.md#ValueTypes) · `engines` ← [The fingerprint of an engine](engine.md#EngineFingerprint) · `messages` ← [Messages of the commands](messages.md#CommandMessages) · `page` ← [The project's page](#ProjectPage) · `reader` ← [Syntax reader](syntax.md#SyntaxReader) · `gnu` ← [Positions in a file](../std/releases/0.63.0/docs/text.md#GnuPositions) · `person` ← [Who a program is given](shipping.md#ProgramPerson) · `acts` ← [What a person may do to a project, through the API](#ProjectActs) · `place` ← [Where an amendment goes](architecture.md#AmendmentPlace) · `detailed` ← [Exit statuses that say a change waits](../std/releases/0.63.0/docs/system.md#DetailedExitCodes) · `long` ← [Long options](../std/releases/0.63.0/docs/tooling.md#LongOptions) · `texts` ← [Texts](../std/releases/0.63.0/docs/algebra.md#Texts)
 - Body: `./code/commands/ship.ts` (typescript)
 - Effects: asynchronous, execution, keeps, process, read, terminal, time, write
 - Serves: [Ship only what holds](shipping.md#ShipOnlyWhatHolds)
 - Part of: [Trame on the command line](architecture.md#TrameCli)
-- For: [Anyone](../std/releases/0.62.0/docs/access.md#Anyone)
+- For: [Anyone](../std/releases/0.63.0/docs/access.md#Anyone)
 - Verified by: [Shipments run, evidence given](command-scenarios.md#ShipmentsRun), [Stages shipped in order](command-scenarios.md#StagesShipped)
 - Used by: [Shipments run, evidence given](command-scenarios.md#ShipmentsRun), [Stages shipped in order](command-scenarios.md#StagesShipped), [Release a version](#Release)
 - Applies: [A version ships through the graph](principles.md#ShippedThroughTheGraph)
@@ -928,12 +928,12 @@ Triggered by `command test-kinds`
 The scenarios run 0 of the 3 branches they measure each way.
 
 - Owner: trame
-- Parameters: `exitStatus` ← [Exit status](../std/releases/0.62.0/docs/system.md#ExitStatus) · `preparation` ← [Preparation](#Preparation) · `compiler` ← [Compiler](engine.md#Compiler) · `views` ← [Views](engine.md#Views) · `laws` ← [Laws](engine.md#Laws) · `terminal` ← [Terminal](architecture.md#Terminal) · `layout` ← [Terminal text](../libs/documents/releases/0.9.1/docs/text.md#TerminalText) · `columns` ← [Columns in the terminal](../libs/documents/releases/0.9.1/docs/text.md#TerminalColumns) · `cell` ← [Padded cell](../libs/documents/releases/0.9.1/docs/text.md#PaddedCell) · `messages` ← [Messages of the commands](messages.md#CommandMessages)
+- Parameters: `exitStatus` ← [Exit status](../std/releases/0.63.0/docs/system.md#ExitStatus) · `preparation` ← [Preparation](#Preparation) · `compiler` ← [Compiler](engine.md#Compiler) · `views` ← [Views](engine.md#Views) · `laws` ← [Laws](engine.md#Laws) · `terminal` ← [Terminal](architecture.md#Terminal) · `layout` ← [Terminal text](../libs/documents/releases/0.9.1/docs/text.md#TerminalText) · `columns` ← [Columns in the terminal](../libs/documents/releases/0.9.1/docs/text.md#TerminalColumns) · `cell` ← [Padded cell](../libs/documents/releases/0.9.1/docs/text.md#PaddedCell) · `messages` ← [Messages of the commands](messages.md#CommandMessages)
 - Body: `./code/commands/test-kinds.ts` (typescript)
 - Effects: asynchronous, execution, keeps, process, read, terminal, time
 - Serves: [A specification that runs](product.md#ExecutableSpecification)
 - Part of: [Trame on the command line](architecture.md#TrameCli)
-- For: [Anyone](../std/releases/0.62.0/docs/access.md#Anyone)
+- For: [Anyone](../std/releases/0.63.0/docs/access.md#Anyone)
 - Verified by: [The laws, tested by their command](command-scenarios.md#LawsTested)
 - Used by: [The laws, tested by their command](command-scenarios.md#LawsTested)
 - Runs: [The candidate plays the laws](sdlc.md#CandidateKeepsTheLaws)
@@ -942,7 +942,7 @@ The scenarios run 0 of the 3 branches they measure each way.
 
 ### Upgrade
 
-`Upgrade` · `src/commands.ts:394` · status: **held**
+`Upgrade` · `src/commands.ts:396` · status: **held**
 
 Moves each package of Trame the project references, or those named, to the newest version its origin holds: the reference written again in its module, then the manifest (C1, since g100).
 
@@ -956,12 +956,12 @@ Triggered by `command upgrade`
 The scenarios run 0 of the 12 branches they measure each way.
 
 - Owner: trame
-- Parameters: `exitStatus` ← [Exit status](../std/releases/0.62.0/docs/system.md#ExitStatus) · `preparation` ← [Preparation](#Preparation) · `reading` ← [File reading](architecture.md#FileReading) · `writing` ← [File writing](architecture.md#FileWriting) · `paths` ← [Paths](architecture.md#Paths) · `versions` ← [Order of versions](packages.md#VersionOrder) · `text` ← [Text](../std/releases/0.62.0/docs/typescript.md#StringLiteral) · `file` ← [Text file](../std/releases/0.62.0/docs/text.md#TextFile) · `encodings` ← [Node.js character encodings](../std/releases/0.62.0/docs/system.md#NodeEncodings) · `events` ← [Node.js events](../std/releases/0.62.0/docs/system.md#NodeEvents) · `currentProcess` ← [Process](architecture.md#Process) · `line` ← [Trame's commands](conventions.md#TrameCommands) · `values` ← [Types of values](../std/releases/0.62.0/docs/algebra.md#ValueTypes) · `sequences` ← [Sequences](../std/releases/0.62.0/docs/algebra.md#Sequences) · `counts` ← [Counts](../std/releases/0.62.0/docs/algebra.md#Counts) · `texts` ← [Texts](../std/releases/0.62.0/docs/algebra.md#Texts) · `terminal` ← [Terminal](architecture.md#Terminal) · `messages` ← [Messages of the commands](messages.md#CommandMessages)
+- Parameters: `exitStatus` ← [Exit status](../std/releases/0.63.0/docs/system.md#ExitStatus) · `preparation` ← [Preparation](#Preparation) · `reading` ← [File reading](architecture.md#FileReading) · `writing` ← [File writing](architecture.md#FileWriting) · `paths` ← [Paths](architecture.md#Paths) · `versions` ← [Order of versions](packages.md#VersionOrder) · `text` ← [Text](../std/releases/0.63.0/docs/typescript.md#StringLiteral) · `file` ← [Text file](../std/releases/0.63.0/docs/text.md#TextFile) · `encodings` ← [Node.js character encodings](../std/releases/0.63.0/docs/system.md#NodeEncodings) · `events` ← [Node.js events](../std/releases/0.63.0/docs/system.md#NodeEvents) · `currentProcess` ← [Process](architecture.md#Process) · `line` ← [Trame's commands](conventions.md#TrameCommands) · `values` ← [Types of values](../std/releases/0.63.0/docs/algebra.md#ValueTypes) · `sequences` ← [Sequences](../std/releases/0.63.0/docs/algebra.md#Sequences) · `counts` ← [Counts](../std/releases/0.63.0/docs/algebra.md#Counts) · `texts` ← [Texts](../std/releases/0.63.0/docs/algebra.md#Texts) · `terminal` ← [Terminal](architecture.md#Terminal) · `messages` ← [Messages of the commands](messages.md#CommandMessages)
 - Body: `./code/commands/upgrade.ts` (typescript)
 - Effects: asynchronous, execution, keeps, process, read, terminal, time, write
 - Serves: [A single source of truth](product.md#SingleSource)
 - Part of: [Trame on the command line](architecture.md#TrameCli)
-- For: [Anyone](../std/releases/0.62.0/docs/access.md#Anyone)
+- For: [Anyone](../std/releases/0.63.0/docs/access.md#Anyone)
 - Verified by: [The packages upgraded](command-scenarios.md#PackagesUpgraded)
 - Used by: [The packages upgraded](command-scenarios.md#PackagesUpgraded)
 
@@ -984,12 +984,12 @@ Triggered by `command manifest`
 The scenarios run 6 of the 25 branches they measure each way.
 
 - Owner: trame
-- Parameters: `exitStatus` ← [Exit status](../std/releases/0.62.0/docs/system.md#ExitStatus) · `preparation` ← [Preparation](#Preparation) · `npm` ← [npm's manifest](../std/releases/0.62.0/docs/system.md#NpmManifest) · `layout` ← [Project layout](conventions.md#Layout) · `project` ← [Project](engine.md#Project) · `specifiers` ← [Node.js module specifiers](../std/releases/0.62.0/docs/system.md#NodeModuleSpecifiers) · `reading` ← [File reading](architecture.md#FileReading) · `writing` ← [File writing](architecture.md#FileWriting) · `packages` ← [Where a package comes from](../std/releases/0.62.0/docs/tooling.md#PackageSources) · `names` ← [The language's names](conventions.md#LanguageNames) · `prelude` ← [Prelude](architecture.md#Prelude) · `pin` ← [The engine a project runs](generations.md#EnginePin) · `values` ← [Types of values](../std/releases/0.62.0/docs/algebra.md#ValueTypes) · `counts` ← [Counts](../std/releases/0.62.0/docs/algebra.md#Counts) · `paths` ← [Paths](architecture.md#Paths) · `encodings` ← [Node.js character encodings](../std/releases/0.62.0/docs/system.md#NodeEncodings) · `installs` ← [Packages installed](architecture.md#PackageInstalls) · `lock` ← [npm's lockfile](packages.md#NpmLockfile) · `file` ← [Text file](../std/releases/0.62.0/docs/text.md#TextFile) · `json` ← [JSON formatting](../std/releases/0.62.0/docs/text.md#JsonFormatting) · `language` ← [TypeScript](../std/releases/0.62.0/docs/languages.md#TypeScript) · `terminal` ← [Terminal](architecture.md#Terminal) · `messages` ← [Messages of the commands](messages.md#CommandMessages) · `currentProcess` ← [Process](architecture.md#Process) · `events` ← [Node.js events](../std/releases/0.62.0/docs/system.md#NodeEvents) · `line` ← [Trame's commands](conventions.md#TrameCommands) · `texts` ← [Texts](../std/releases/0.62.0/docs/algebra.md#Texts) · `typeScript` ← [Options of the static reading](engine.md#TypeScriptOptions) · `configuration` ← [TypeScript's configuration of a project](../std/releases/0.62.0/docs/languages.md#TypeScriptConfiguration)
+- Parameters: `exitStatus` ← [Exit status](../std/releases/0.63.0/docs/system.md#ExitStatus) · `preparation` ← [Preparation](#Preparation) · `npm` ← [npm's manifest](../std/releases/0.63.0/docs/system.md#NpmManifest) · `layout` ← [Project layout](conventions.md#Layout) · `project` ← [Project](engine.md#Project) · `specifiers` ← [Node.js module specifiers](../std/releases/0.63.0/docs/system.md#NodeModuleSpecifiers) · `reading` ← [File reading](architecture.md#FileReading) · `writing` ← [File writing](architecture.md#FileWriting) · `packages` ← [Where a package comes from](../std/releases/0.63.0/docs/tooling.md#PackageSources) · `names` ← [The language's names](conventions.md#LanguageNames) · `prelude` ← [Prelude](architecture.md#Prelude) · `pin` ← [The engine a project runs](generations.md#EnginePin) · `values` ← [Types of values](../std/releases/0.63.0/docs/algebra.md#ValueTypes) · `counts` ← [Counts](../std/releases/0.63.0/docs/algebra.md#Counts) · `paths` ← [Paths](architecture.md#Paths) · `encodings` ← [Node.js character encodings](../std/releases/0.63.0/docs/system.md#NodeEncodings) · `installs` ← [Packages installed](architecture.md#PackageInstalls) · `lock` ← [npm's lockfile](packages.md#NpmLockfile) · `file` ← [Text file](../std/releases/0.63.0/docs/text.md#TextFile) · `json` ← [JSON formatting](../std/releases/0.63.0/docs/text.md#JsonFormatting) · `language` ← [TypeScript](../std/releases/0.63.0/docs/languages.md#TypeScript) · `terminal` ← [Terminal](architecture.md#Terminal) · `messages` ← [Messages of the commands](messages.md#CommandMessages) · `currentProcess` ← [Process](architecture.md#Process) · `events` ← [Node.js events](../std/releases/0.63.0/docs/system.md#NodeEvents) · `line` ← [Trame's commands](conventions.md#TrameCommands) · `texts` ← [Texts](../std/releases/0.63.0/docs/algebra.md#Texts) · `typeScript` ← [Options of the static reading](engine.md#TypeScriptOptions) · `configuration` ← [TypeScript's configuration of a project](../std/releases/0.63.0/docs/languages.md#TypeScriptConfiguration)
 - Body: `./code/commands/manifest.ts` (typescript)
 - Effects: asynchronous, execution, keeps, network, process, read, terminal, time, write
 - Serves: [A single source of truth](product.md#SingleSource)
 - Part of: [Trame on the command line](architecture.md#TrameCli)
-- For: [Anyone](../std/releases/0.62.0/docs/access.md#Anyone)
+- For: [Anyone](../std/releases/0.63.0/docs/access.md#Anyone)
 - Verified by: [The manifest written](command-scenarios.md#ManifestWritten)
 - Used by: [The manifest written](command-scenarios.md#ManifestWritten)
 - Applies: [A library is imported by its name](principles.md#LibrariesByName), [A package is used by its name](principles.md#PackagesByName)

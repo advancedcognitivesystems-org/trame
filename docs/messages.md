@@ -38,7 +38,7 @@ Decides 5 branches of the code:
 
 ### A catalog counts in its language
 
-`CountsInTheLanguage` · `src/messages.ts:1000` · status: **held** · published
+`CountsInTheLanguage` · `src/messages.ts:1002` · status: **held** · published
 
 A count and its noun follow the plural rules of the language the catalog is written in, with the forms the catalog writes for each category; nothing below the catalogs presumes a language.
 
@@ -61,7 +61,7 @@ Consequences: A catalog that counts receives the decided language and counts by 
 
 ### Messages of an advance
 
-`AdvanceMessages` · `src/messages.ts:911`
+`AdvanceMessages` · `src/messages.ts:913`
 
 What trame advance says as it goes, and what a generation says of itself.
 
@@ -428,6 +428,7 @@ What the commands print: summaries, usage, refusals.
     doctorRegistry: () => "the registry answers about the packages",
     doctorInstalls: () => "the installer installs what a manifest names and writes its lockfile",
     doctorRuns: () => "a run is kept, and given back until a file it read changes",
+    doctorNoActor: (name: string) => `no actor of the graph answers to ${name}: nothing it needs on this machine can be asked`,
     doctorSummary: (answered: number, asked: number) => `doctor · ${answered} of ${asked} answered`,
     deploymentNeedsUrl: (title: string) => `where was ${title} deployed? give --url <where>`,
     }
@@ -675,7 +676,7 @@ What the drivers say about a body: hidden dependencies, access to the platform, 
 
 ### Words of Trame's views
 
-`EngineViewWords` · `src/messages.ts:670`
+`EngineViewWords` · `src/messages.ts:671`
 
 What the views of Trame's own graph say: the catalogue of literals, the versions of the engine.
 
@@ -688,7 +689,7 @@ The messages are written in `../engine-views/words.ts`.
 
 ### Words of the kinds
 
-`KindWords` · `src/messages.ts:650`
+`KindWords` · `src/messages.ts:651`
 
 What the kinds say: their labels, the labels of their fields and edges, what their holes say, what they render. The kinds are files of the language, outside the graph: their words are a catalog all the same, which they call; a kind writes no text of its own.
 
@@ -795,7 +796,7 @@ What the machine outputs, the lock, the payload, the date bundle, the difference
 
 ### Messages of the platform
 
-`PlatformMessages` · `src/messages.ts:680`
+`PlatformMessages` · `src/messages.ts:681`
 
 What the implementations of the ports say (the command line, the terminal, the processes).
 
@@ -832,7 +833,7 @@ What the implementations of the ports say (the command line, the terminal, the p
 
 ### Messages of the scenarios
 
-`ScenarioMessages` · `src/messages.ts:706`
+`ScenarioMessages` · `src/messages.ts:707`
 
 The names of the checks that the engine's scenarios make.
 
@@ -899,6 +900,7 @@ The names of the checks that the engine's scenarios make.
     measureInAFreshProcess: () => "The API's measure starts the engine again with its command measure and gives what it prints; a process that fails gives why",
     approvalByOthersRefused: (author: string, stranger: string) => `${author}, who wrote the amendment, and ${stranger}, of no team that answers for what it changes, are refused its approval`,
     libraryTeamAnswers: (team: string, member: string) => `the compilation a command receives leaves ${team}, libs/team's, out of the project's own actors, and says that ${team} and ${member} answer for what ${team} owns`,
+    doctorAsksThePerson: (person: string, stranger: string) => `with --by ${person}, an actor of the example, doctor asks what the project asks of the person and holds; with --by ${stranger}, whom no actor answers to, it fails and says so`,
     approvalRecorded: (who: string) => `${who}, of the team that answers for what the amendment changes, approves it: the evidence is his, tied to the amendment as written, sealed, and it awaits no approval`,
     adoptionRecorded: (who: string) => `${who} adopts what his decision adopts: the evidence is his, tied to what it adopts as it is, sealed`,
     viewByItsName: (view: string) => `trame ${view}, named like no command of the project, prints the view`,
@@ -1118,7 +1120,7 @@ What the loading of views and the compilation API say.
 
 ### Words of the views
 
-`ViewWords` · `src/messages.ts:660`
+`ViewWords` · `src/messages.ts:661`
 
 What the views say: their titles, their introductions, their headings, what they say of the graph.
 

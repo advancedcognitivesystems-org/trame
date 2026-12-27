@@ -1,6 +1,6 @@
 import {
-  defineKind, field, optional, optionalEdge, edge, hole, doc, keysOf, KindName, EdgeName, ActorField, ActorEdge, ActorSort, ChangeWay, HoleCode,
-  type Node, type View, type Graph,
+  defineKind, field, optional, optionalEdge, edge, hole, doc, keysOf, daysBetween, KindName, EdgeName, ActorField, ActorEdge, ActorSort, ChangeWay,
+  HoleCode, type Node, type View, type Graph, type TokenDeclared,
 } from "../trame/kernel"
 import words from "./words"
 
@@ -12,6 +12,7 @@ const fields = {
   [ActorField.sort]: field.value<ActorSort>(say.actorSort()),
   [ActorField.identities]: optional(field.map(say.actorIdentities())),
   [ActorField.keys]: optional(field.value<readonly string[]>(say.actorKeys())),
+  [ActorField.tokens]: optional(field.value<Readonly<Record<string, TokenDeclared>>>(say.actorTokens())),
 }
 const F = keysOf(fields)
 const edges = {
@@ -27,6 +28,12 @@ export const handleOf = (v: { field(path: string): unknown }): unknown => v.fiel
 export const declaredHandles = (g: Graph): Set<string> =>
   new Set(g.all(KindName.actor).nodes().map(handleOf).filter(g.lib.values.isText))
 
+/** The tokens an actor declares, by platform (since g185): none when it declares none, or not as a record. */
+const tokensOf = (v: View, g: Graph): Readonly<Record<string, TokenDeclared>> => {
+  const tokens = v.field(F.tokens)
+  return g.lib.values.isObject(tokens) ? (tokens as Readonly<Record<string, TokenDeclared>>) : {}
+}
+
 /** What tells two declarations of an actor apart: what it is, its identities, the handles of its members. */
 const shapeOf = (v: View, g: Graph): string =>
   JSON.stringify([v.field(F.sort), v.field(F.identities) ?? {}, g.from(v).out(E.members).nodes().map(handleOf).sort()])
@@ -40,11 +47,14 @@ const shapeOf = (v: View, g: Graph): string =>
 const kind = defineKind({
   name: KindName.actor,
   label: { one: say.actorActor(), many: say.actorActors() },
-  renderOwns: [F.handle, F.sort, F.identities, F.keys],
+  renderOwns: [F.handle, F.sort, F.identities, F.keys, F.tokens],
   fields,
   edges,
   statement: ChangeWay.stated,
-  changes: { [F.handle]: ChangeWay.chosen, [F.sort]: ChangeWay.chosen, [F.identities]: ChangeWay.chosen, [F.keys]: ChangeWay.chosen, [E.members]: ChangeWay.chosen },
+  changes: {
+    [F.handle]: ChangeWay.chosen, [F.sort]: ChangeWay.chosen, [F.identities]: ChangeWay.chosen, [F.keys]: ChangeWay.chosen, [F.tokens]: ChangeWay.chosen,
+    [E.members]: ChangeWay.chosen,
+  },
 
   holes: (self, g) => {
     const { values, counts, texts } = g.lib
@@ -57,6 +67,11 @@ const kind = defineKind({
       const [type, bytes, more] = key.split(texts.space)
       return !type || !bytes || more !== undefined
     })
+    // A token is declared by where it lives, and ends on a day (since g185); one past its end acts no more.
+    const tokens = Object.entries(tokensOf(self, g))
+    const unformed = tokens.filter(([, t]) => !values.isObject(t) || !values.isText(t.lives) || (t.at !== undefined && !values.isText(t.at))
+      || (t.until !== undefined && !(values.isText(t.until) && g.lib.dates.isCalendarDate(t.until))))
+    const ended = tokens.filter(([, t]) => values.isObject(t) && values.isText(t.until) && g.lib.dates.isCalendarDate(t.until) && daysBetween(g.today, t.until) < counts.zero)
     const name = handleOf(self)
     const known = Object.values(ActorSort).some((s) => s === sort)
     const others = values.isText(name)
@@ -68,6 +83,8 @@ const kind = defineKind({
         hole.warning(HoleCode.teamWithoutMembers, say.actorTeamWithoutMembers(), self.owner),
       ...others.map((o) => hole.error(HoleCode.actorDeclaredTwice, say.actorDeclaredTwice(String(name), o.title), self.owner)),
       ...malformed.map((key) => hole.error(HoleCode.actorKeyForm, say.actorKeyForm(String(key)), self.owner)),
+      ...unformed.map(([platform]) => hole.error(HoleCode.actorTokenForm, say.actorTokenForm(platform), self.owner)),
+      ...ended.map(([platform, t]) => hole.warning(HoleCode.actorTokenEnded, say.actorTokenEnded(platform, g.lib.dates.format(String(t.until))), self.owner)),
     ]
   },
 
@@ -82,11 +99,16 @@ const kind = defineKind({
     const entries = values.isObject(identities) ? Object.entries(identities as Record<string, unknown>).filter(([, v]) => values.isText(v)) : []
     const keys = self.field(F.keys)
     const declared = Array.isArray(keys) ? keys.filter(values.isText) : []
+    const tokens = Object.entries(tokensOf(self, g)).filter(([, t]) => values.isObject(t) && values.isText(t.lives))
     return [doc.facts([
       { label: say.actorHandle(), value: [doc.ident(String(handleOf(self)))] },
       { label: say.actorSort(), value: [said ? sorts[said]() : String(sort)] },
       ...entries.map(([where, who]) => ({ label: texts.concat([say.actorIdentities(), texts.space, where]), value: [doc.ident(String(who))] })),
       ...declared.map((key) => ({ label: say.actorKeys(), value: [doc.ident(key)] })),
+      ...tokens.map(([platform, t]) => ({
+        label: texts.concat([say.actorTokens(), texts.space, platform]),
+        value: [say.actorTokenLives(t.lives, values.isText(t.at) ? t.at : undefined, values.isText(t.until) ? g.lib.dates.format(t.until) : undefined)],
+      })),
     ])]
   },
 })
@@ -101,6 +123,8 @@ interface ActorInput {
   identities?: Readonly<Record<string, string>>
   /** Its public keys, in OpenSSH's form: a signature made with one is theirs (C4, since g161). */
   keys?: readonly string[]
+  /** Its tokens, by platform: where each lives and when it ends, never the token (since g185). */
+  tokens?: Readonly<Record<string, TokenDeclared>>
   /** The actors a team gathers. */
   members?: readonly Node<typeof KindName.actor>[]
   /** What it is declared for. */

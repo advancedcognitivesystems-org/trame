@@ -2753,3 +2753,18 @@ export const G184 = release({
   archive: "27bda903c4786fb8",
   assembledBy: G183,
 })
+
+/**
+ * Generation 185
+ */
+export const G185 = release({
+  owner: "trame",
+  component: TrameCli,
+  version: "g185",
+  date: "2026-12-27",
+  what: "trame doctor --by <handle> asks, after the machine, what the person needs on it: the add-ons of std's PersonNeeds, given their actor as declared that day; an actor declares its tokens, by platform, where each lives and its end",
+  fingerprint: "60d1cf547a5a1060",
+  language: "shared",
+  archive: "041b04337ea0ec0c",
+  assembledBy: G184,
+})

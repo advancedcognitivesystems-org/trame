@@ -291,7 +291,9 @@ const body = (deps: Deps): Handler => async (req) => {
    * shipment's environment, its lines written out as they come; its status is the check's.
    */
   const runCommand = async (command: string): Promise<number> => {
-    const args = [command, ...(command === line.init && o.by !== undefined ? [line.by, o.by] : []), ...(environment ? [line.env, environment.id] : [])]
+    // Who ships it: init writes its project for them, doctor asks what they need on the machine (since g185).
+    const personal = command === line.init || command === line.doctor
+    const args = [command, ...(personal && o.by !== undefined ? [line.by, o.by] : []), ...(environment ? [line.env, environment.id] : [])]
     const child = deps.currentProcess.relaunch(args, o.root)
     child.stdout?.setEncoding(deps.encodings.utf8)
     child.stdout?.on(deps.events.data, (d: string) => terminal.writeRaw(d))

@@ -1524,10 +1524,20 @@ export const StagesShipped = scenario({
 })
 
 /**
+ * Who the doctor is asked for
+ * In the example, an actor it declares, and a name no actor answers to (since g185).
+ */
+export const DoctorPeople = decision<{ person: string; stranger: string }>({
+  owner: "trame",
+  value: { person: "karim", stranger: "mallory" },
+})
+
+/**
  * The doctor
  * trame doctor asks the machine (here, the one of the scenarios: files in memory, a server in memory, a program that
  * answers what the scenario says) whether it runs Trame, and answers each question on a line; a program that does not
- * print what it was given fails the doctor.
+ * print what it was given fails the doctor. With --by, it asks for the person too: for an actor of the example, what
+ * the project asks of them; for a name no actor answers to, it fails and says so (since g185).
  */
 export const DoctorAsks = scenario({
   owner: "trame",
@@ -1535,9 +1545,9 @@ export const DoctorAsks = scenario({
   env: Test,
   deps: {
     doctor: Doctor, processLog: ProcessLog, terminalLog: TerminalLog, probe: DoctorProbe, line: TrameCommands, exitStatus: ExitStatus,
-    commands: CommandMessages, file: TextFile, texts: Texts, counts: Counts, messages: ScenarioMessages,
+    commands: CommandMessages, file: TextFile, texts: Texts, counts: Counts, people: DoctorPeople, messages: ScenarioMessages,
   },
-  body: ({ doctor, processLog, terminalLog, probe, line, exitStatus, commands, file, texts, counts, messages }) => async (check) => {
+  body: ({ doctor, processLog, terminalLog, probe, line, exitStatus, commands, file, texts, counts, people, messages }) => async (check) => {
     processLog.answer(probe.text + file.endOfLine, exitStatus.success)
     const healthy = await doctor({ params: { command: line.doctor }, body: { args: [] } })
     const lines = terminalLog.lines()
@@ -1549,6 +1559,16 @@ export const DoctorAsks = scenario({
     processLog.answer(texts.empty, exitStatus.failure)
     const sick = await doctor({ params: { command: line.doctor }, body: { args: [] } })
     check(messages.doctorSaysWhatFails(), sick.status === exitStatus.failure && terminalLog.lines().slice(from).includes(commands.doctorFails(commands.doctorPrograms())))
+    // For a person (since g185): an actor the example declares, then a name no actor answers to.
+    const asked = (name: string) => {
+      processLog.answer(probe.text + file.endOfLine, exitStatus.success)
+      return doctor({ params: { command: line.doctor }, body: { args: [line.by, name] } })
+    }
+    const known = await asked(people.person)
+    const since = terminalLog.lines().length
+    const unknown = await asked(people.stranger)
+    check(messages.doctorAsksThePerson(people.person, people.stranger), known.status === exitStatus.success && unknown.status === exitStatus.failure
+      && terminalLog.lines().slice(since).includes(commands.doctorFails(commands.doctorNoActor(people.stranger))))
   },
 })
 

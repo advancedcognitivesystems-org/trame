@@ -309,13 +309,15 @@ export const RecordEvidence = entryPoint({
  * compares the copy, runs a program with the engine's loader, keeps a run until a file changes, serves HTTP on a port
  * the system gives, waits, and asks
  * the registry about the project's packages: one line for each, and the status of the whole. Run on a machine by a
- * check of Trame's shipment, it proves the realizations no scenario in memory can run.
+ * check of Trame's shipment, it proves the realizations no scenario in memory can run. With --by, it asks last what the
+ * person needs on the machine, as their actor declares it (since g185): their tokens, on each platform.
  */
 export const Doctor = entryPoint({
   owner: "trame", in: TrameCli, for: Anyone, serves: [ExecutableSpecification],
   trigger: command(commandNames.doctor),
   deps: {
     exitStatus: ExitStatus, preparation: Preparation, engine: EngineNeeds, terminal: Terminal, messages: CommandMessages, addOns: AddOns,
+    named: ActorNamed, values: ValueTypes,
   },
   body: code.file<typeof import("./code/commands/doctor").default>("./code/commands/doctor.ts"),
 })

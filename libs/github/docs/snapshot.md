@@ -2,6 +2,59 @@
 
 *The exact state expected on 27 December 2026, without history: the values in force, without the amendments that produced them.*
 
+## GitHub · Access
+
+### A token on GitHub's API
+
+Standard · `GitHubTokens`
+
+- Maintained by: trame
+- Source: GitHub REST API: Users (Get the authenticated user: login), Repositories (Get a repository: permissions), the GitHub-Authentication-Token-Expiration header of a token that ends; GitHub CLI manual: gh api (--include), gh auth token, environment (GH_TOKEN); RFC 9110, section 5.1 (a field line: its name, a colon, its value)
+- Address: https://docs.github.com/en/rest/users/users#get-the-authenticated-user
+- Constants: { include: { value: --include, meaning: gh api prints the answer's status line and headers before its body }, user: { value: user, meaning: The user whose token makes the call }, login: { value: login, meaning: A user's login }, permissions: { value: permissions, meaning: What the user may do on a repository, by the words the API takes }, expiration: { value: github-authentication-token-expiration, meaning: The header that says when a token ends, in lower case: its day, then its time }, variable: { value: GH_TOKEN, meaning: The variable gh takes the token of a call from, before its own login }, auth: { value: auth, meaning: gh's command of its login }, token: { value: token, meaning: Prints the token gh's login holds }, fieldSeparator: { value: :, meaning: Between a header's name and its value } }
+- Serves: GitHub, a provider
+
+### The language the library's words are written in.
+
+Decision · `WordsLanguage`
+
+- Decided by: trame
+- Value: { tag: en-GB }
+
+### A person's access, asked of GitHub by its command line
+
+Architecture decision · `AccessByGitHubsCommandLine`
+
+- Decided by: trame
+- Context: Whose a token is, when it ends and what it holds on a repository, only GitHub says: the token's own settings are not readable, but each answer of its API says whose it is and, for a token that ends, when; a repository says what its user may do there.
+- Consequences: GitHubAccess asks GitHub's API by gh, with the token read where the person's actor says it lives (a file, or gh's own login: TokenOfGitHubsCommandLine), and judges what it says by std's AccessJudged; a project chooses them where its people's commands run, and proves them by a check that runs trame doctor --by.
+- Rejected: The token's permissions read one by one, GitHub says none of a fine-grained token's permissions: what a repository says its user may do, and the commands that use them, are what tell; A client of GitHub's API in the library, a package more to keep safe, where gh already makes the calls
+- Serves: GitHub, a provider
+- Applied by: A person's access on GitHub, The token GitHub's command line holds
+
+### What the library says of a person's access on GitHub
+
+Message catalog · `GitHubAccessWords`
+
+- Owner: trame
+- Written in: The language the library's words are written in.
+
+### A person's access on GitHub
+
+Implementation · `GitHubAccess`
+
+- Owner: trame
+- Parameters: { places: std/repository.TokenPlaces, decided: std/repository.MembersDecided, judged: std/repository.AccessJudged, identities: std/repository.IdentityPlaces, api: std/repository.GitHubRepositoryApi, tokens: access.GitHubTokens, roles: members.GitHubRoles, cli: std/system.NodeCli, events: std/system.NodeEvents, exit: std/system.ExitStatus, texts: std/algebra.Texts, counts: std/algebra.Counts, sequences: std/algebra.Sequences, values: std/algebra.ValueTypes, file: std/text.TextFile, say: access.GitHubAccessWords }
+- Depends on: A token on GitHub's API, A repository's roles on GitHub, What the library says of a person's access on GitHub
+
+### The token GitHub's command line holds
+
+Implementation · `TokenOfGitHubsCommandLine`
+
+- Owner: trame
+- Parameters: { api: std/repository.GitHubRepositoryApi, tokens: access.GitHubTokens, cli: std/system.NodeCli, events: std/system.NodeEvents, exit: std/system.ExitStatus, texts: std/algebra.Texts, say: access.GitHubAccessWords }
+- Depends on: A token on GitHub's API, What the library says of a person's access on GitHub
+
 ## GitHub · Members
 
 ### A repository's collaborators on GitHub
@@ -75,9 +128,9 @@ Package · `Language`
 
 - Owner: trame
 - Name: trame
-- Version: 184
+- Version: 185
 - How it joins the graph: language
-- Its path: ../../generations/g184
+- Its path: ../../generations/g185
 - Serves: GitHub, a provider
 
 ### The people of the repository
@@ -86,10 +139,10 @@ Package · `People`
 
 - Owner: trame
 - Name: team
-- Version: 0.4.6
+- Version: 0.4.7
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: ../team/releases/0.4.6
+- Its path: ../team/releases/0.4.7
 - Serves: GitHub, a provider
 
 ### std
@@ -98,9 +151,9 @@ Package · `StandardLibrary`
 
 - Owner: trame
 - Name: std
-- Version: 0.62.0
+- Version: 0.63.0
 - How it joins the graph: library
-- Its path: ../../std/releases/0.62.0
+- Its path: ../../std/releases/0.63.0
 - Serves: GitHub, a provider
 
 ## GitHub · Product
@@ -122,6 +175,18 @@ Release · `R0_1_0`
 - Released on: 2026-12-26
 - What changes: GitHub as a provider: who holds which role on a repository, read from its collaborators and given by GitHub's command line, never taken away (MembersOnGitHub, an add-on of std 0.57.0's PlatformMembers), with GitHub's roles and its collaborators' API
 - Fingerprint: 670ec3d823bc4451
+- Language: shared
+- Serves: GitHub, a provider
+
+### Version 0.2.0
+
+Release · `R0_2_0`
+
+- Released by: trame
+- Version: 0.2.0
+- Released on: 2026-12-27
+- What changes: A person's access on GitHub, an add-on of trame doctor --by (std 0.63.0's PersonNeeds): the token their actor declares there, read where it lives, asked of GitHub by gh api (whose it is, when it ends, what it holds on the repository their roles give a right on) and judged by std's AccessJudged; and the token gh's own login holds, a place a token lives in (TokenOfGitHubsCommandLine)
+- Fingerprint: 96a00d72382c7af8
 - Language: shared
 - Serves: GitHub, a provider
 
@@ -165,7 +230,7 @@ Artefact · `PullRequestWorkflow` · **held**
 
 ### The strategies of GitHub
 
-Artefact · `TheLibrary` · **unknown**
+Artefact · `TheLibrary` · **held**
 
 - Owner: trame
 - Path: src
@@ -174,7 +239,7 @@ Artefact · `TheLibrary` · **unknown**
 
 ### The next version
 
-Shipment · `NextVersion` · **unknown**
+Shipment · `NextVersion` · **held**
 
 - Owner: trame
 - Target: version

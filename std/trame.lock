@@ -289,6 +289,12 @@
       "statement": "367fa538",
       "rejected": "6a09e667"
     },
+    "repository.PrivateFiles": {
+      "statement": "32e1bf6b",
+      "constants": "aaa4e90a",
+      "source": "5052781a",
+      "url": "3993d611"
+    },
     "repository.ReadBackPatience": {
       "statement": "13b4bbdd",
       "rejected": "0a12c3c7"
@@ -305,6 +311,16 @@
       "consequences": "a70fa514",
       "rejected": "07c3235c"
     },
+    "repository.TokenEndNear": {
+      "statement": "d37294bd",
+      "rejected": "5ff0f932"
+    },
+    "repository.TokensDeclaredAndChecked": {
+      "statement": "de031384",
+      "context": "27267336",
+      "consequences": "e42de8d9",
+      "rejected": "54babb14"
+    },
     "running.RunningThroughPorts": {
       "statement": "503e23eb",
       "context": "1e2253be",
@@ -313,6 +329,10 @@
     },
     "running.ScenarioInstant": {
       "statement": "1de99b84",
+      "rejected": "6a09e667"
+    },
+    "scenarios.AccessScenarioData": {
+      "statement": "5effcf7b",
       "rejected": "6a09e667"
     },
     "scenarios.EachWayOfMergingPlayed": {

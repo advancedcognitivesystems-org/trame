@@ -4,7 +4,7 @@ import { code } from "#trame/kernel"
 import { standard } from "#trame/kinds/standard"
 import { port, extensionPoint } from "#trame/kinds/port"
 import { catalog } from "#trame/kinds/catalog"
-import type { Document, MachineNeed, Places, ProjectRepair } from "#trame/kernel"
+import type { Document, MachineNeed, PersonNeed, Places, ProjectRepair } from "#trame/kernel"
 import { implementation } from "#trame/kinds/implementation"
 import { fn } from "#trame/kinds/function"
 import { decision } from "#trame/kinds/decision"
@@ -163,6 +163,14 @@ export const CommandLines = fn({
  * program a check runs: what only this project needs.
  */
 export const MachineNeeds = extensionPoint<MachineNeed>({ owner: "trame", declaredEffects: { ask: ["read", "process", "network", "display", "time", "asynchronous"] } })
+
+/**
+ * What a person needs on the machine
+ * The extension point of trame doctor --by (std 0.63.0, g185): what a project asks of the person who runs it, besides
+ * the machine, each add-on its choice makes answering for them in one line, given their actor as declared that day: a
+ * token on a platform, where their declaration says it lives, theirs, able to do what their roles give, not near its end.
+ */
+export const PersonNeeds = extensionPoint<PersonNeed>({ owner: "trame", declaredEffects: { ask: ["read", "process", "network", "time", "asynchronous"] } })
 
 /**
  * What repairs a project

@@ -111,9 +111,9 @@ Package · `Language`
 
 - Owner: trame
 - Name: trame
-- Version: 184
+- Version: 185
 - How it joins the graph: language
-- Its path: ../../generations/g184
+- Its path: ../../generations/g185
 - Serves: Data described once
 
 ### The people of the repository
@@ -122,10 +122,10 @@ Package · `People`
 
 - Owner: trame
 - Name: team
-- Version: 0.4.6
+- Version: 0.4.7
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: ../team/releases/0.4.6
+- Its path: ../team/releases/0.4.7
 - Serves: Data described once
 
 ### std
@@ -134,9 +134,9 @@ Package · `stdLibrary`
 
 - Owner: trame
 - Name: std
-- Version: 0.62.0
+- Version: 0.63.0
 - How it joins the graph: library
-- Its path: ../../std/releases/0.62.0
+- Its path: ../../std/releases/0.63.0
 - Serves: Data described once
 
 ## Data · Principles

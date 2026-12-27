@@ -417,6 +417,33 @@ export interface MachineNeed {
   ask(): Promise<{ holds: boolean; says: string }>
 }
 
+/**
+ * A token an actor declares (since g185): where it lives, a word one of std's TokenPlaces answers for (a file, the login
+ * of a platform's command line), where there when the place needs it (a file's path from the person's home), and the
+ * day it ends; never the token itself.
+ */
+export interface TokenDeclared {
+  readonly lives: string
+  readonly at?: string
+  readonly until?: string
+}
+
+/**
+ * A person as trame doctor --by asks what they need on the machine (since g185): their handle, their identities
+ * elsewhere and the tokens their actor declares, as in force on the day the doctor runs.
+ */
+export interface PersonAsked {
+  readonly handle: string
+  readonly identities: Readonly<Record<string, string>>
+  readonly tokens: Readonly<Record<string, TokenDeclared>>
+  readonly today: string
+}
+
+/** What a project asks of a person on the machine (since g185): whether it holds for them, said in one line. */
+export interface PersonNeed {
+  ask(person: PersonAsked): Promise<{ holds: boolean; says: string }>
+}
+
 /** A project as trame init repairs it: where it is, its title, who runs init, the commands it already has. */
 export interface RepairedProject {
   root: string

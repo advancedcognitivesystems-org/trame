@@ -58,9 +58,10 @@ const programmed = (self: View, g: Graph): boolean => g.from(self).out(E.runs).e
 const ranBy = (self: View, g: Graph): View[] => {
   const command = commandOf(self)
   if (command !== undefined) {
-    const point = g.all(KindName.port).nodes().find((p) => isPoint(EngineCommandPoint[command], p))
-    if (!point) return []
-    return g.all(KindName.environment).nodes().filter((e) => e.library === undefined).flatMap((env) => wiredBy(g, [point], env).filter((v) => v.ref !== point.ref))
+    // Each point the command takes add-ons for: doctor's, the machine's and the person's (since g185).
+    const points = g.all(KindName.port).nodes().filter((p) => EngineCommandPoint[command].some((point) => isPoint(point, p)))
+    return g.all(KindName.environment).nodes().filter((e) => e.library === undefined)
+      .flatMap((env) => points.flatMap((point) => wiredBy(g, [point], env).filter((v) => v.ref !== point.ref)))
   }
   const program = g.from(self).out(E.runs).first()
   if (!program) return []

@@ -417,6 +417,13 @@ Decision · `ChosenSamples`
 - Decided by: trame
 - Value: { goal: product.NotesKept, decision: product.KeptFor, actor: product.Tester, removed: { decision: product.Keeping, gone: archive, kept: days } }
 
+### Who the doctor is asked for
+
+Decision · `DoctorPeople`
+
+- Decided by: trame
+- Value: { person: karim, stranger: mallory }
+
 ### A team a library declares
 
 Decision · `LibraryTeam`
@@ -616,10 +623,10 @@ Scenario · `DeclarationsPublished` · **held**
 Scenario · `DoctorAsks` · **held**
 
 - Owner: trame
-- Parameters: { doctor: commands.Doctor, processLog: architecture.ProcessLog, terminalLog: architecture.TerminalLog, probe: doctor.DoctorProbe, line: conventions.TrameCommands, exitStatus: std/system.ExitStatus, commands: messages.CommandMessages, file: std/text.TextFile, texts: std/algebra.Texts, counts: std/algebra.Counts, messages: messages.ScenarioMessages }
+- Parameters: { doctor: commands.Doctor, processLog: architecture.ProcessLog, terminalLog: architecture.TerminalLog, probe: doctor.DoctorProbe, line: conventions.TrameCommands, exitStatus: std/system.ExitStatus, commands: messages.CommandMessages, file: std/text.TextFile, texts: std/algebra.Texts, counts: std/algebra.Counts, people: command-scenarios.DoctorPeople, messages: messages.ScenarioMessages }
 - Verifies: Ask the machine, The runs of a project, Runs kept in the process, Asking, The clock gives the day, A file written is read back, A directory copied is the same as the original, A program runs with the engine's loader, and prints what it says, A run is kept, and given back until a file it read changes, A server listens on a port the system gives, The time passes, The registry answers about the packages, The installer installs what a manifest names and writes its lockfile
 - In: Test
-- Depends on: Ask the machine, Process log, Terminal log, What the doctor writes, runs and waits for, Trame's commands, Messages of the commands, Messages of the scenarios
+- Depends on: Ask the machine, Process log, Terminal log, What the doctor writes, runs and waits for, Trame's commands, Messages of the commands, Who the doctor is asked for, Messages of the scenarios
 
 ### The engine's API
 
@@ -1140,10 +1147,10 @@ Entry point · `Doctor` · **held**
 
 - Owner: trame
 - Trigger: { type: command, name: doctor }
-- Parameters: { exitStatus: std/system.ExitStatus, preparation: commands.Preparation, engine: doctor.EngineNeeds, terminal: architecture.Terminal, messages: messages.CommandMessages, addOns: commands.AddOns }
+- Parameters: { exitStatus: std/system.ExitStatus, preparation: commands.Preparation, engine: doctor.EngineNeeds, terminal: architecture.Terminal, messages: messages.CommandMessages, addOns: commands.AddOns, named: commands.ActorNamed, values: std/algebra.ValueTypes }
 - Serves: A specification that runs
 - Part of: Trame on the command line
-- Depends on: Preparation, What the engine needs of the machine, Terminal, Messages of the commands, The add-ons of a command the engine keeps
+- Depends on: Preparation, What the engine needs of the machine, Terminal, Messages of the commands, The add-ons of a command the engine keeps, The actor a name speaks for
 
 ### Examples
 
@@ -2397,10 +2404,10 @@ Package · `GitHubLibrary`
 
 - Owner: trame
 - Name: github
-- Version: 0.1.0
+- Version: 0.2.0
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: libs/github/releases/0.1.0
+- Its path: libs/github/releases/0.2.0
 - Serves: A single source of truth
 
 ### Grammar of HCL
@@ -2477,10 +2484,10 @@ Package · `People`
 
 - Owner: trame
 - Name: team
-- Version: 0.4.6
+- Version: 0.4.7
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: libs/team/releases/0.4.6
+- Its path: libs/team/releases/0.4.7
 - Serves: A single source of truth
 
 ### The signatures
@@ -2501,10 +2508,10 @@ Package · `StandardLibrary`
 
 - Owner: trame
 - Name: std
-- Version: 0.62.0
+- Version: 0.63.0
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: std/releases/0.62.0
+- Its path: std/releases/0.63.0
 - Serves: A single source of truth
 
 ### tsx
@@ -3611,7 +3618,7 @@ Architecture decision · `SdlcWithStdTooling` · **unknown**
 
 ### A version ships through the graph
 
-Architecture decision · `ShippedThroughTheGraph` · **held**
+Architecture decision · `ShippedThroughTheGraph` · **unknown**
 
 - Decided by: trame
 - Context: Two products ship differently (a page placed where it is served, an engine frozen into a generation) and their pipelines lived in scripts and in their authors' heads: nothing said what had been checked, by whom, on which version, nor why a version could go.
@@ -5118,6 +5125,20 @@ Release · `G184`
 - Language archived: 27bda903c4786fb8
 - Releases: Trame on the command line
 - Assembled by: Generation 183
+
+### Generation 185
+
+Release · `G185`
+
+- Released by: trame
+- Version: g185
+- Released on: 2026-12-27
+- What changes: trame doctor --by <handle> asks, after the machine, what the person needs on it: the add-ons of std's PersonNeeds, given their actor as declared that day; an actor declares its tokens, by platform, where each lives and its end
+- Fingerprint: 60d1cf547a5a1060
+- Language: shared
+- Language archived: 041b04337ea0ec0c
+- Releases: Trame on the command line
+- Assembled by: Generation 184
 
 ### Generation 19
 
@@ -6960,6 +6981,17 @@ Architecture decision · `TheEngineOnNpm` · **unknown**
 - Serves: A specification that runs
 - Applied by: The language's generations, on npm, Trame's generations published from a machine, How a generation is published on npm
 
+### Each person's tokens, declared and checked
+
+Architecture decision · `TokensAskedWhereTheyWork` · **unknown**
+
+- Decided by: trame
+- Context: Claude's token on GitHub lived in a file of rtx2, ghalaax's in gh's login, and nothing said whose each was, what it could do or when it ended: a command found out by failing, a shipment or a merge half done.
+- Consequences: Each actor declares its tokens, by platform, where each lives and its end, never the token (g185); trame doctor --by, which trame onboard runs first, asks GitHub whose the token is, when it ends and what it holds on Trame's repository against what Trame's roles give (RightsOnItsRepository), said a month before its end. A generation ships once its people's access is asked (AccessAsked).
+- Rejected: The agents' tokens only, decided by ghalaax on 27 December: every actor who acts on a platform, a person's gh login as an agent's file; A step of trame onboard only, decided by ghalaax on 27 December: trame doctor --by, so that a person asks it whenever they want; Presence alone, decided by ghalaax on 27 December: whose it is, its rights and its end, which a token there may lack
+- Serves: A specification that runs
+- Applied by: Each person's tokens, where they work, The rights Trame's roles give on its repository
+
 ### Trame's SDLC
 
 Component · `TrameSdlc`
@@ -7048,6 +7080,15 @@ Function · `ReadAsTheRepositorySays` · **held**
 - Serves: A single source of truth
 - Implements: What a project reads besides its libraries
 - Depends on: The repository's projects, Paths
+
+### The rights Trame's roles give on its repository
+
+Function · `RightsOnItsRepository` · **unknown**
+
+- Owner: trame
+- Parameters: { decided: sdlc.PeopleDecided, repository: sdlc.TheRepository, places: std/repository.IdentityPlaces }
+- Serves: A specification that runs
+- Depends on: The roles, as the graph gives them on GitHub, Trame's repository
 
 ### Advance
 
@@ -7276,6 +7317,14 @@ Technical choice · `SiteOfStd` · **held**
 - In: Local
 - Serves: A specification that runs
 
+### Each person's tokens, where they work
+
+Technical choice · `TokensOnTheMachine` · **unknown**
+
+- Decided by: trame
+- Chooses: The rights Trame's roles give on its repository
+- In: Local
+
 ### What the machine must also have
 
 Technical choice · `WhatTheMachineMustHave` · **unknown**
@@ -7388,7 +7437,7 @@ Artefact · `GraphPage` · **held**
 
 ### The npm workflow
 
-Artefact · `NpmWorkflow` · **held**
+Artefact · `NpmWorkflow` · **unknown**
 
 - Owner: trame
 - Path: .github/workflows/trame-npm.yml
@@ -7398,7 +7447,7 @@ Artefact · `NpmWorkflow` · **held**
 
 ### The pull requests' workflow
 
-Artefact · `PullRequestWorkflow` · **held**
+Artefact · `PullRequestWorkflow` · **unknown**
 
 - Owner: trame
 - Path: .github/workflows/trame-pull-request.yml
@@ -7415,7 +7464,7 @@ Artefact · `SiteFiles` · **unknown**
 
 ### The site's workflow
 
-Artefact · `SiteWorkflow` · **held**
+Artefact · `SiteWorkflow` · **unknown**
 
 - Owner: trame
 - Path: .github/workflows/trame-site.yml
@@ -7431,6 +7480,15 @@ Artefact · `TheEngine` · **unknown**
 - Owner: trame
 - Path: src
 - A version of the project: true
+
+### The person's access is asked
+
+Check · `AccessAsked` · **unknown**
+
+- Owner: trame
+- Run by the engine's command: doctor
+- Signed by: Trame's maintainers
+- Verifies: The rights Trame's roles give on its repository
 
 ### The candidate plays the laws
 
@@ -7519,12 +7577,12 @@ Shipment · `IntoMain` · **unknown**
 
 ### The next generation
 
-Shipment · `NextGeneration` · **held**
+Shipment · `NextGeneration` · **unknown**
 
 - Owner: trame
 - Target: generation
 - Ships: The candidate engine, The graph page
-- Requires: What the scenarios run is measured, Who holds which role, read from GitHub
+- Requires: What the scenarios run is measured, Who holds which role, read from GitHub, The person's access is asked
 - Deployed by: Advance
 - Programs assembled for: Local
 - Follows the policy: How a generation is made
@@ -7577,7 +7635,7 @@ Shipment · `RepositorySet` · **unknown**
 
 ### The files that run it elsewhere
 
-Shipment · `RunnersWritten` · **held**
+Shipment · `RunnersWritten` · **unknown**
 
 - Owner: trame
 - Target: repository

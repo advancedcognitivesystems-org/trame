@@ -2001,6 +2001,27 @@ Releases [Trame on the command line](architecture.md#TrameCli), assembled by [Ge
 - Released by: trame
 - Releases: [Trame on the command line](architecture.md#TrameCli)
 - Assembled by: [Generation 183](#G183)
+- Assembled: [Generation 185](#G185)
+
+<a id="G185"></a>
+
+### Generation 185
+
+`G185` · `src/releases.ts:2760`
+
+trame doctor --by <handle> asks, after the machine, what the person needs on it: the add-ons of std's PersonNeeds, given their actor as declared that day; an actor declares its tokens, by platform, where each lives and its end
+
+Releases [Trame on the command line](architecture.md#TrameCli), assembled by [Generation 184](#G184).
+
+- Version: `g185`
+- Released on: 27 December 2026
+- Fingerprint: `60d1cf547a5a1060`
+- Language: the repository's, shared
+- Language archived: `041b04337ea0ec0c`
+
+- Released by: trame
+- Releases: [Trame on the command line](architecture.md#TrameCli)
+- Assembled by: [Generation 184](#G184)
 
 <a id="G19"></a>
 

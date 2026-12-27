@@ -275,6 +275,7 @@
       "sort": "3d33cb82",
       "identities": "6a09e667",
       "keys": "6a09e667",
+      "tokens": "6a09e667",
       "members": "6a09e667"
     },
     "people.KarimOnGitHub": {
@@ -292,6 +293,7 @@
       "sort": "3d33cb82",
       "identities": "6a09e667",
       "keys": "6a09e667",
+      "tokens": "6a09e667",
       "members": "6a09e667"
     },
     "people.ServiceTeam": {
@@ -300,6 +302,7 @@
       "sort": "f2fcefca",
       "identities": "6a09e667",
       "keys": "6a09e667",
+      "tokens": "6a09e667",
       "members": "a03edb89"
     },
     "principles.AdministeredThroughItsApi": {
@@ -576,6 +579,15 @@
     {
       "at": "2026-10-30",
       "why": "an actor may declare its public keys (C4): a part frozen with nothing in it",
+      "nodes": [
+        "people.Karim",
+        "people.Lea",
+        "people.ServiceTeam"
+      ]
+    },
+    {
+      "at": "2026-10-30",
+      "why": "The actor kind freezes the tokens an actor declares (g185)",
       "nodes": [
         "people.Karim",
         "people.Lea",

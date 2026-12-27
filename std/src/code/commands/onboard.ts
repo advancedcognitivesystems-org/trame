@@ -28,9 +28,11 @@ const body: BodyOf<typeof Onboard> = ({ settings, propagation, project, programs
   const typed = (line: readonly string[]) => [launcher, ...line].join(texts.space)
   const run = (line: readonly string[], said: string) => programs.run({ program: launcher, args: line, dir: posix.currentDirectory, said })
 
-  // The machine first: nobody is onboarded on a machine that does not run the project.
-  const machine = say.onboarding(say.onboardingMachine(), typed(settings.machine))
-  if ((await run(settings.machine, machine)) !== exit.success) return { status: exit.failure, body: [say.onboardingStopped(machine)] }
+  // The machine first, for the person who onboards (std 0.63.0: what they need on it, their tokens): nobody is onboarded
+  // on a machine that does not run the project.
+  const doctor = [...settings.machine, engine.by, by]
+  const machine = say.onboarding(say.onboardingMachine(), typed(doctor))
+  if ((await run(doctor, machine)) !== exit.success) return { status: exit.failure, body: [say.onboardingStopped(machine)] }
 
   // The steps: each shipment of the onboarding, with the role whose people ship it, in the graph's order.
   const { graph } = await project.compiled()

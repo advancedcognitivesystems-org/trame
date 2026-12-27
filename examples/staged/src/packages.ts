@@ -15,7 +15,7 @@ export const Language = pkg({ owner: "trame", packageName: "trame", version: "tr
  * The standard library
  * The structures, the standards, the ports of the browser and of the SDLC the page and its programs build on.
  */
-export const StandardLibrary = pkg({ owner: "trame", packageName: "std", version: "0.62.0", joins: "library", at: "../../std/releases/0.62.0", serves: [PageInStages] })
+export const StandardLibrary = pkg({ owner: "trame", packageName: "std", version: "0.63.0", joins: "library", at: "../../std/releases/0.63.0", serves: [PageInStages] })
 
 /**
  * Continuous integration
@@ -27,7 +27,7 @@ export const ContinuousIntegration = pkg({ owner: "trame", packageName: "ci", ve
  * The people of the repository
  * Who owns the project's nodes and holds its roles, declared once as actors (C4).
  */
-export const People = pkg({ owner: "trame", packageName: "team", version: "0.4.6", joins: "library", at: "../../libs/team/releases/0.4.6", serves: [PageInStages] })
+export const People = pkg({ owner: "trame", packageName: "team", version: "0.4.7", joins: "library", at: "../../libs/team/releases/0.4.7", serves: [PageInStages] })
 
 /**
  * The questions of the machine

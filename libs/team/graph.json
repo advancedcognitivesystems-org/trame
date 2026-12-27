@@ -90,10 +90,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "trame",
-        "version": "184",
+        "version": "185",
         "joins": "language",
         "from": "path",
-        "at": "../../generations/g184"
+        "at": "../../generations/g185"
       },
       "diagnostics": []
     },
@@ -111,7 +111,14 @@
         },
         "keys": [
           "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPtIhfXmTr4KEQedTUlsv8Lg1LmBpi/PnKcOjicDL6aS"
-        ]
+        ],
+        "tokens": {
+          "github": {
+            "at": ".config/claude-github/token",
+            "lives": "file",
+            "until": "2027-12-22"
+          }
+        }
       },
       "amendedBy": [
         {
@@ -124,6 +131,14 @@
           "by": "people.ClaudeSigningKey",
           "paths": [
             "keys"
+          ]
+        },
+        {
+          "by": "people.ClaudeTokenOnGitHub",
+          "paths": [
+            "tokens.github.at",
+            "tokens.github.lives",
+            "tokens.github.until"
           ]
         }
       ],
@@ -178,12 +193,35 @@
       "id": "people.ClaudeSigningKeyApproved",
       "kind": "approval",
       "title": "Claude's signing key, approved by ghalaax, who answers for Claude's actor.",
-      "source": "src/people.ts:62",
+      "source": "src/people.ts:71",
       "fields": {
         "owner": "ghalaax",
         "why": "approved by ghalaax on 24 December 2026, written at his word by claude"
       },
       "diagnostics": []
+    },
+    {
+      "id": "people.ClaudeTokenOnGitHub",
+      "kind": "amendment",
+      "title": "Claude's token on GitHub",
+      "source": "src/people.ts:66",
+      "fields": {
+        "owner": "claude",
+        "why": "Claude declares where its token on GitHub lives and when it ends",
+        "patch": {
+          "tokens": {
+            "github": {
+              "lives": "file",
+              "at": ".config/claude-github/token",
+              "until": "2027-12-22"
+            }
+          }
+        }
+      },
+      "active": true,
+      "diagnostics": [
+        "warning: Awaits the approval of ghalaax, who answers for “Claude”"
+      ]
     },
     {
       "id": "people.Ghalaax",
@@ -250,7 +288,7 @@
       "id": "people.GitHubRunner",
       "kind": "actor",
       "title": "The runner of GitHub Actions",
-      "source": "src/people.ts:68",
+      "source": "src/people.ts:77",
       "fields": {
         "owner": "ghalaax",
         "handle": "github-actions",
@@ -265,7 +303,7 @@
       "id": "people.Trame",
       "kind": "actor",
       "title": "Trame's team",
-      "source": "src/people.ts:74",
+      "source": "src/people.ts:83",
       "fields": {
         "owner": "ghalaax",
         "handle": "trame",
@@ -434,6 +472,21 @@
       "diagnostics": []
     },
     {
+      "id": "releases.R0_4_7",
+      "kind": "release",
+      "title": "Version 0.4.7",
+      "source": "src/releases.ts:142",
+      "fields": {
+        "owner": "trame",
+        "version": "0.4.7",
+        "date": "2026-12-27",
+        "what": "Claude declares its token on GitHub: in a file only rtx2's user reads, at .config/claude-github/token from its home, until 22 December 2027 (g185), awaiting the approval of ghalaax, who answers for Claude's actor",
+        "fingerprint": "3c97891e3b712749",
+        "language": "shared"
+      },
+      "diagnostics": []
+    },
+    {
       "id": "sdlc.MergedByPeopleWhenTheyDecided",
       "kind": "adr",
       "title": "What people decided is merged by a person",
@@ -455,7 +508,7 @@
       "kind": "shipment",
       "title": "The next version",
       "source": "src/sdlc.ts:50",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "target": "version"
@@ -473,6 +526,7 @@
           "people.ClaudeOnGitHubApproved",
           "people.ClaudeSigningKey",
           "people.ClaudeSigningKeyApproved",
+          "people.ClaudeTokenOnGitHub",
           "people.Ghalaax",
           "people.GhalaaxSigningKey",
           "people.GhalaaxSigningKeyAtEveryDate",
@@ -481,9 +535,7 @@
           "product.DeclaredOnce"
         ]
       },
-      "diagnostics": [
-        "warning: To ship: The people of the repository is unknown"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.OurWayOfMerging",
@@ -604,7 +656,7 @@
       "kind": "artifact",
       "title": "The people of the repository",
       "source": "src/sdlc.ts:27",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "path": "src",
@@ -618,11 +670,9 @@
       },
       "result": {
         "path": "src",
-        "code": "192bf659"
+        "code": "0e11372f"
       },
-      "diagnostics": [
-        "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.VersionMode",
@@ -714,9 +764,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "std",
-        "version": "0.62.0",
+        "version": "0.63.0",
         "joins": "library",
-        "at": "../../std/releases/0.62.0"
+        "at": "../../std/releases/0.63.0"
       },
       "diagnostics": []
     },
@@ -782,6 +832,11 @@
       "from": "people.ClaudeSigningKeyApproved",
       "to": "people.ClaudeSigningKey",
       "kind": "approves"
+    },
+    {
+      "from": "people.ClaudeTokenOnGitHub",
+      "to": "people.Claude",
+      "kind": "amends"
     },
     {
       "from": "people.Ghalaax",
@@ -870,6 +925,11 @@
     },
     {
       "from": "releases.R0_4_6",
+      "to": "product.DeclaredOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_4_7",
       "to": "product.DeclaredOnce",
       "kind": "serves"
     },
