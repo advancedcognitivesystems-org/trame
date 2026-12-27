@@ -2,8 +2,8 @@
 
 // The project std's scenario of trame onboard compiles (ProjectCompiledHere), as #std/samples/onboarded: its people,
 // the roles they hold, the shipments that bring it onto its platforms, each by its role, and one more shipment that is
-// no step of the onboarding; a decision Ada answers for, which Bea amends (std 0.61.0). It is never built: its graph is
-// what the engine compiles of it.
+// no step of the onboarding; a decision Ada answers for, as one of the team that owns it (std 0.62.0), which Bea amends
+// (std 0.61.0). It is never built: its graph is what the engine compiles of it.
 
 import { ActorSort } from "#trame/kernel"
 import { actor } from "#trame/kinds/actor"
@@ -30,6 +30,12 @@ export const Ada = actor({ owner: "ada", handle: "ada", sort: ActorSort.person, 
  * Who maintains the project.
  */
 export const Bea = actor({ owner: "ada", handle: "bea", sort: ActorSort.person, serves: [OnItsPlatforms] })
+
+/**
+ * Keepers
+ * The team that keeps the project's rules: Ada answers for what it owns.
+ */
+export const Keepers = actor({ owner: "ada", handle: "keepers", sort: ActorSort.team, members: [Ada], serves: [OnItsPlatforms] })
 
 /**
  * Administrators
@@ -69,12 +75,12 @@ export const Released = shipment({ owner: "ada", target: "release", ships: [], b
 
 /**
  * How many people read a change
- * What Ada decides for the project.
+ * What the keepers decide for the project.
  */
-export const Readers = decision<{ count: number }>({ owner: "ada", value: { count: 1 } })
+export const Readers = decision<{ count: number }>({ owner: "keepers", value: { count: 1 } })
 
 /**
  * Two readers
- * Bea asks for a second reader, which Ada, who answers for it, approves or not.
+ * Bea asks for a second reader, which Ada, of the team that answers for it, approves or not.
  */
 export const TwoReaders = amend(Readers, { value: { count: 2 } }, { owner: "bea", why: "Each change read by two people" })

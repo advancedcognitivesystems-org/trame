@@ -3817,10 +3817,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "trame",
-        "version": "183",
+        "version": "184",
         "joins": "language",
         "from": "path",
-        "at": "../generations/g183"
+        "at": "../generations/g184"
       },
       "diagnostics": []
     },
@@ -5339,6 +5339,21 @@
         "date": "2026-12-27",
         "what": "trame onboard asks each person what awaits their act, approvals and adoptions, one question each (Questions, at the terminal on a machine), and gives it as their evidence on a yes (ProjectEvidence.give, through the engine); Onboarding gives the verdicts' words",
         "fingerprint": "17f92d3915075885",
+        "language": "shared"
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "releases.R0_62_0",
+      "kind": "release",
+      "title": "Version 0.62.0",
+      "source": "src/releases.ts:935",
+      "fields": {
+        "owner": "trame",
+        "version": "0.62.0",
+        "date": "2026-12-27",
+        "what": "trame onboard finds a person among the members of the team that owns what awaits their act, a team a library declares too (libs/team's), by the compilation's answering (g184): std 0.61.0 looked teams up among the project's own nodes and asked Trame's people nothing",
+        "fingerprint": "73f04f35636ba3dc",
         "language": "shared"
       },
       "diagnostics": []
@@ -8940,7 +8955,7 @@
       "kind": "shipment",
       "title": "The next version",
       "source": "src/sdlc.ts:104",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "target": "version"
@@ -9549,9 +9564,7 @@
           "web.WebSpeechApi"
         ]
       },
-      "diagnostics": [
-        "warning: To ship: The standard library is unknown"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.NpmSettings",
@@ -9587,7 +9600,7 @@
       "kind": "artifact",
       "title": "The npm workflow",
       "source": "src/sdlc.ts:189",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "path": "../.github/workflows/std-npm.yml",
@@ -9597,14 +9610,16 @@
         "path": "../.github/workflows/std-npm.yml",
         "code": "b18e6ca5"
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
+      ]
     },
     {
       "id": "sdlc.OnNpm",
       "kind": "shipment",
       "title": "On npm",
       "source": "src/sdlc.ts:169",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "target": "npm"
@@ -9942,9 +9957,7 @@
           "web.WebSpeechApi"
         ]
       },
-      "diagnostics": [
-        "warning: To ship: The standard library is unknown"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.OurWayOfMerging",
@@ -10003,7 +10016,7 @@
       "kind": "artifact",
       "title": "The pull requests' workflow",
       "source": "src/sdlc.ts:154",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "path": "../.github/workflows/std-pull-request.yml",
@@ -10013,7 +10026,9 @@
         "path": "../.github/workflows/std-pull-request.yml",
         "code": "e4cd9852"
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
+      ]
     },
     {
       "id": "sdlc.RequirementsServed",
@@ -10040,7 +10055,7 @@
       "kind": "shipment",
       "title": "The files that run it elsewhere",
       "source": "src/sdlc.ts:203",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "target": "repository"
@@ -10054,7 +10069,10 @@
           "sdlc.PullRequestWorkflow"
         ]
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: To ship: The npm workflow is unknown",
+        "warning: To ship: The pull requests' workflow is unknown"
+      ]
     },
     {
       "id": "sdlc.StatementsPublished",
@@ -10096,7 +10114,7 @@
       "kind": "artifact",
       "title": "The standard library",
       "source": "src/sdlc.ts:29",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "path": "src",
@@ -10110,11 +10128,9 @@
       },
       "result": {
         "path": "src",
-        "code": "9612e68c"
+        "code": "abdbde36"
       },
-      "diagnostics": [
-        "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.VersionMode",
@@ -16818,6 +16834,46 @@
     },
     {
       "from": "releases.R0_61_0",
+      "to": "product.VersionsThatHold",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_62_0",
+      "to": "product.CallersNamed",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_62_0",
+      "to": "product.ChosenCommands",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_62_0",
+      "to": "product.CitedNotCopied",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_62_0",
+      "to": "product.KnownDesigns",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_62_0",
+      "to": "product.RealizedOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_62_0",
+      "to": "product.SharedOperations",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_62_0",
+      "to": "product.SharedRules",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_62_0",
       "to": "product.VersionsThatHold",
       "kind": "serves"
     },

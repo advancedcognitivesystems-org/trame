@@ -10,14 +10,14 @@ import { CallersKnown } from "./product"
  * The language the library is written in, at the generation the repository runs, by its path: g153, whose programs ask
  * a component's admission before the body of an entry point whose audience carries an identity.
  */
-export const Language = pkg({ owner: "trame", packageName: "trame", version: "183", joins: "language", at: "../../generations/g183", serves: [CallersKnown] })
+export const Language = pkg({ owner: "trame", packageName: "trame", version: "184", joins: "language", at: "../../generations/g184", serves: [CallersKnown] })
 
 /**
  * std
  * The standard library: the caller of a request and its scope (std 0.42.0's access), HTTP's statuses and headers, the
  * clock, the measures, the patterns.
  */
-export const StandardLibrary = pkg({ owner: "trame", packageName: "std", version: "0.61.0", joins: "library", from: "path", at: "../../std/releases/0.61.0", serves: [CallersKnown] })
+export const StandardLibrary = pkg({ owner: "trame", packageName: "std", version: "0.62.0", joins: "library", from: "path", at: "../../std/releases/0.62.0", serves: [CallersKnown] })
 
 /**
  * The library of data

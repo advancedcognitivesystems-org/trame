@@ -2738,3 +2738,18 @@ export const G183 = release({
   archive: "60ac14f76e65084a",
   assembledBy: G182,
 })
+
+/**
+ * Generation 184
+ */
+export const G184 = release({
+  owner: "trame",
+  component: TrameCli,
+  version: "g184",
+  date: "2026-12-27",
+  what: "Who answers for an owner, a team a library declares too, is one rule of the prelude (answeringFor), which the compilation gives the commands (answering): what trame onboard asks a person by",
+  fingerprint: "a4d431f286b7d173",
+  language: "shared",
+  archive: "27bda903c4786fb8",
+  assembledBy: G183,
+})

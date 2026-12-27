@@ -766,6 +766,7 @@ export const ScenarioMessages = catalog({
     measureRecordedAndRead: (by: string) => `A measure recorded is ${by}'s evidence, sealed; the next build reads from it how the scenarios ran each branch, and awaits none`,
     measureInAFreshProcess: () => "The API's measure starts the engine again with its command measure and gives what it prints; a process that fails gives why",
     approvalByOthersRefused: (author: string, stranger: string) => `${author}, who wrote the amendment, and ${stranger}, of no team that answers for what it changes, are refused its approval`,
+    libraryTeamAnswers: (team: string, member: string) => `the compilation a command receives leaves ${team}, libs/team's, out of the project's own actors, and says that ${team} and ${member} answer for what ${team} owns`,
     approvalRecorded: (who: string) => `${who}, of the team that answers for what the amendment changes, approves it: the evidence is his, tied to the amendment as written, sealed, and it awaits no approval`,
     adoptionRecorded: (who: string) => `${who} adopts what his decision adopts: the evidence is his, tied to what it adopts as it is, sealed`,
     viewByItsName: (view: string) => `trame ${view}, named like no command of the project, prints the view`,

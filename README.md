@@ -524,7 +524,8 @@ onboarding, which brings the project and its people onto each platform it lives 
 done and which wait for whom. Until g182 the onboarding was a list Trame decided beside its shipments, which said twice
 who ships what. Since g183 an approval of an amendment or a removal is evidence too, its owner's act (ADR "An approval
 is its owner's signed act"): `trame evidence <amendment> approved --by <name>`, sealed, tied to the amendment as
-written, refused to its author; `trame onboard` asks each owner, one question each, what awaits their act. `trame
+written, refused to its author; `trame onboard` asks each owner, one question each, what awaits their act, a member
+of the team that owns it too, libs/team's included (g184: the compilation says who answers for an owner). `trame
 evidence <node> passed|failed --by <name>`
 records what a person gives (a check by hand, a review, where an artefact was deployed), refused to someone who is not
 of the role, or to the author when the role reviews only others' work. In `trame dev` the page gives it too (g146): a

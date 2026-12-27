@@ -699,7 +699,7 @@
       "id": "browser.OurPageAssembled",
       "kind": "adr",
       "title": "Trame's page, assembled",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "context": "The page's program is libs/documents' component, which names no environment: a project assembles it where it chooses the browser's realizations.",
@@ -713,7 +713,7 @@
       "id": "browser.TheBrowserRunsThePage",
       "kind": "binding",
       "title": "The browser runs the page",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "context": "The page's script took what it needed from the browser itself, here and there: the graph could not say what the page asks of the browser, nor try it elsewhere."
@@ -1301,6 +1301,18 @@
           "shipping": "shipping.ShippingRecords"
         },
         "body": "(function)"
+      }
+    },
+    {
+      "id": "command-scenarios.LibraryTeam",
+      "kind": "decision",
+      "title": "A team a library declares",
+      "fields": {
+        "owner": "trame",
+        "value": {
+          "team": "trame",
+          "member": "claude"
+        }
       }
     },
     {
@@ -1900,6 +1912,24 @@
           "exitStatus": "std/system.ExitStatus",
           "texts": "std/algebra.Texts",
           "counts": "std/algebra.Counts",
+          "messages": "messages.ScenarioMessages"
+        },
+        "body": "(function)"
+      }
+    },
+    {
+      "id": "command-scenarios.TeamsAnswerTogether",
+      "kind": "scenario",
+      "title": "A library's team answers through the compilation",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "preparation": "commands.Preparation",
+          "processLog": "architecture.ProcessLog",
+          "projects": "command-scenarios.ScenarioProjects",
+          "sample": "command-scenarios.LibraryTeam",
+          "line": "conventions.TrameCommands",
           "messages": "messages.ScenarioMessages"
         },
         "body": "(function)"
@@ -5804,10 +5834,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "std",
-        "version": "0.61.0",
+        "version": "0.62.0",
         "joins": "library",
         "from": "path",
-        "at": "std/releases/0.61.0"
+        "at": "std/releases/0.62.0"
       }
     },
     {
@@ -7517,7 +7547,7 @@
       "id": "principles.ShippedThroughTheGraph",
       "kind": "adr",
       "title": "A version ships through the graph",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "context": "Two products ship differently (a page placed where it is served, an engine frozen into a generation) and their pipelines lived in scripts and in their authors' heads: nothing said what had been checked, by whom, on which version, nor why a version could go.",
@@ -9147,6 +9177,20 @@
         "fingerprint": "5abe3e7476c71a0f",
         "language": "shared",
         "archive": "60ac14f76e65084a"
+      }
+    },
+    {
+      "id": "releases.G184",
+      "kind": "release",
+      "title": "Generation 184",
+      "fields": {
+        "owner": "trame",
+        "version": "g184",
+        "date": "2026-12-27",
+        "what": "Who answers for an owner, a team a library declares too, is one rule of the prelude (answeringFor), which the compilation gives the commands (answering): what trame onboard asks a person by",
+        "fingerprint": "a4d431f286b7d173",
+        "language": "shared",
+        "archive": "27bda903c4786fb8"
       }
     },
     {
@@ -11579,7 +11623,7 @@
       "id": "sdlc.CoverageMeasured",
       "kind": "check",
       "title": "What the scenarios run is measured",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame"
       }
@@ -11732,7 +11776,7 @@
       "id": "sdlc.GraphPage",
       "kind": "artifact",
       "title": "The graph page",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "path": "trame-page.html",
@@ -11754,7 +11798,7 @@
       "id": "sdlc.GraphPageOpens",
       "kind": "check",
       "title": "The graph page opens",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame"
       }
@@ -11936,7 +11980,7 @@
       "id": "sdlc.NextGeneration",
       "kind": "shipment",
       "title": "The next generation",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "target": "generation"
@@ -11984,7 +12028,7 @@
       "id": "sdlc.NpmWorkflow",
       "kind": "artifact",
       "title": "The npm workflow",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "path": ".github/workflows/trame-npm.yml",
@@ -12433,7 +12477,7 @@
       "id": "sdlc.PullRequestWorkflow",
       "kind": "artifact",
       "title": "The pull requests' workflow",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "path": ".github/workflows/trame-pull-request.yml",
@@ -12707,7 +12751,7 @@
       "id": "sdlc.RunnersWritten",
       "kind": "shipment",
       "title": "The files that run it elsewhere",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "target": "repository"
@@ -12859,7 +12903,7 @@
       "id": "sdlc.SiteWorkflow",
       "kind": "artifact",
       "title": "The site's workflow",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "path": ".github/workflows/trame-site.yml",
@@ -16955,6 +16999,51 @@
     },
     {
       "from": "command-scenarios.StagesShipped",
+      "to": "messages.ScenarioMessages",
+      "kind": "deps"
+    },
+    {
+      "from": "command-scenarios.TeamsAnswerTogether",
+      "to": "commands.Preparation",
+      "kind": "verifies"
+    },
+    {
+      "from": "command-scenarios.TeamsAnswerTogether",
+      "to": "engine.CompilationApi",
+      "kind": "verifies"
+    },
+    {
+      "from": "command-scenarios.TeamsAnswerTogether",
+      "to": "architecture.Test",
+      "kind": "env"
+    },
+    {
+      "from": "command-scenarios.TeamsAnswerTogether",
+      "to": "commands.Preparation",
+      "kind": "deps"
+    },
+    {
+      "from": "command-scenarios.TeamsAnswerTogether",
+      "to": "architecture.ProcessLog",
+      "kind": "deps"
+    },
+    {
+      "from": "command-scenarios.TeamsAnswerTogether",
+      "to": "command-scenarios.ScenarioProjects",
+      "kind": "deps"
+    },
+    {
+      "from": "command-scenarios.TeamsAnswerTogether",
+      "to": "command-scenarios.LibraryTeam",
+      "kind": "deps"
+    },
+    {
+      "from": "command-scenarios.TeamsAnswerTogether",
+      "to": "conventions.TrameCommands",
+      "kind": "deps"
+    },
+    {
+      "from": "command-scenarios.TeamsAnswerTogether",
       "to": "messages.ScenarioMessages",
       "kind": "deps"
     },
@@ -23686,6 +23775,16 @@
     {
       "from": "releases.G183",
       "to": "releases.G182",
+      "kind": "assembledBy"
+    },
+    {
+      "from": "releases.G184",
+      "to": "architecture.TrameCli",
+      "kind": "component"
+    },
+    {
+      "from": "releases.G184",
+      "to": "releases.G183",
       "kind": "assembledBy"
     },
     {

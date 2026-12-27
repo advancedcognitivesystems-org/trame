@@ -150,6 +150,10 @@
       "statement": "b6055573",
       "rejected": "6a09e667"
     },
+    "command-scenarios.LibraryTeam": {
+      "statement": "ae64d109",
+      "rejected": "6a09e667"
+    },
     "command-scenarios.MeasureSamples": {
       "statement": "1c192e17",
       "rejected": "6a09e667"

@@ -928,3 +928,16 @@ export const R0_61_0 = release({
   language: "shared",
   serves: [CallersNamed, ChosenCommands, CitedNotCopied, KnownDesigns, RealizedOnce, SharedOperations, SharedRules, VersionsThatHold],
 })
+
+/**
+ * Version 0.62.0
+ */
+export const R0_62_0 = release({
+  owner: "trame",
+  version: "0.62.0",
+  date: "2026-12-27",
+  what: "trame onboard finds a person among the members of the team that owns what awaits their act, a team a library declares too (libs/team's), by the compilation's answering (g184): std 0.61.0 looked teams up among the project's own nodes and asked Trame's people nothing",
+  fingerprint: "73f04f35636ba3dc",
+  language: "shared",
+  serves: [CallersNamed, ChosenCommands, CitedNotCopied, KnownDesigns, RealizedOnce, SharedOperations, SharedRules, VersionsThatHold],
+})

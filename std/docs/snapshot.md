@@ -940,10 +940,10 @@ Package · `Language`
 
 - Owner: trame
 - Name: trame
-- Version: 183
+- Version: 184
 - How it joins the graph: language
 - Where it comes from: path
-- Its path: ../generations/g183
+- Its path: ../generations/g184
 - Serves: Ports of the platform, realized once
 
 ### The people of the repository
@@ -2058,6 +2058,18 @@ Release · `R0_61_0`
 - Released on: 2026-12-27
 - What changes: trame onboard asks each person what awaits their act, approvals and adoptions, one question each (Questions, at the terminal on a machine), and gives it as their evidence on a yes (ProjectEvidence.give, through the engine); Onboarding gives the verdicts' words
 - Fingerprint: 17f92d3915075885
+- Language: shared
+- Serves: Who calls, named once, Commands chosen, not written again, A published value is cited, not copied, Known designs, named, Ports of the platform, realized once, Shared operations instead of literals, Rules applied, not written again, Versions that hold
+
+### Version 0.62.0
+
+Release · `R0_62_0`
+
+- Released by: trame
+- Version: 0.62.0
+- Released on: 2026-12-27
+- What changes: trame onboard finds a person among the members of the team that owns what awaits their act, a team a library declares too (libs/team's), by the compilation's answering (g184): std 0.61.0 looked teams up among the project's own nodes and asked Trame's people nothing
+- Fingerprint: 73f04f35636ba3dc
 - Language: shared
 - Serves: Who calls, named once, Commands chosen, not written again, A published value is cited, not copied, Known designs, named, Ports of the platform, realized once, Shared operations instead of literals, Rules applied, not written again, Versions that hold
 
@@ -3208,7 +3220,7 @@ Technical choice · `OurWayOfMerging` · **held**
 
 ### The npm workflow
 
-Artefact · `NpmWorkflow` · **held**
+Artefact · `NpmWorkflow` · **unknown**
 
 - Owner: trame
 - Path: ../.github/workflows/std-npm.yml
@@ -3218,7 +3230,7 @@ Artefact · `NpmWorkflow` · **held**
 
 ### The pull requests' workflow
 
-Artefact · `PullRequestWorkflow` · **held**
+Artefact · `PullRequestWorkflow` · **unknown**
 
 - Owner: trame
 - Path: ../.github/workflows/std-pull-request.yml
@@ -3228,7 +3240,7 @@ Artefact · `PullRequestWorkflow` · **held**
 
 ### The standard library
 
-Artefact · `TheLibrary` · **unknown**
+Artefact · `TheLibrary` · **held**
 
 - Owner: trame
 - Path: src
@@ -3237,7 +3249,7 @@ Artefact · `TheLibrary` · **unknown**
 
 ### The next version
 
-Shipment · `NextVersion` · **unknown**
+Shipment · `NextVersion` · **held**
 
 - Owner: trame
 - Target: version
@@ -3246,7 +3258,7 @@ Shipment · `NextVersion` · **unknown**
 
 ### On npm
 
-Shipment · `OnNpm` · **unknown**
+Shipment · `OnNpm` · **held**
 
 - Owner: trame
 - Target: npm
@@ -3255,7 +3267,7 @@ Shipment · `OnNpm` · **unknown**
 
 ### The files that run it elsewhere
 
-Shipment · `RunnersWritten` · **held**
+Shipment · `RunnersWritten` · **unknown**
 
 - Owner: trame
 - Target: repository

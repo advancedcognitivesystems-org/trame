@@ -1094,6 +1094,22 @@ trame onboard asks each person what awaits their act, approvals and adoptions, o
 - Released by: trame
 - Serves: [Who calls, named once](product.md#CallersNamed), [Commands chosen, not written again](product.md#ChosenCommands), [A published value is cited, not copied](product.md#CitedNotCopied), [Known designs, named](product.md#KnownDesigns), [Ports of the platform, realized once](product.md#RealizedOnce), [Shared operations instead of literals](product.md#SharedOperations), [Rules applied, not written again](product.md#SharedRules), [Versions that hold](product.md#VersionsThatHold)
 
+<a id="R0_62_0"></a>
+
+### Version 0.62.0
+
+`R0_62_0` · `src/releases.ts:935`
+
+trame onboard finds a person among the members of the team that owns what awaits their act, a team a library declares too (libs/team's), by the compilation's answering (g184): std 0.61.0 looked teams up among the project's own nodes and asked Trame's people nothing
+
+- Version: `0.62.0`
+- Released on: 27 December 2026
+- Fingerprint: `73f04f35636ba3dc`
+- Language: the repository's, shared
+
+- Released by: trame
+- Serves: [Who calls, named once](product.md#CallersNamed), [Commands chosen, not written again](product.md#ChosenCommands), [A published value is cited, not copied](product.md#CitedNotCopied), [Known designs, named](product.md#KnownDesigns), [Ports of the platform, realized once](product.md#RealizedOnce), [Shared operations instead of literals](product.md#SharedOperations), [Rules applied, not written again](product.md#SharedRules), [Versions that hold](product.md#VersionsThatHold)
+
 <a id="R0_7_0"></a>
 
 ### Version 0.7.0

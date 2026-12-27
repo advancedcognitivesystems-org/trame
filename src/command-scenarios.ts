@@ -10,7 +10,7 @@ import { amend } from "../kinds/amendment"
 import { Process, WriteLog, TerminalLog, ProcessLog, Test, Clock, FileReading, FileWriting, FileTrees, Paths, CommandLine, AmendmentPlace } from "./architecture"
 import { Signatures, SealChecks, Attribution, AttributionCheck, type EvidenceRecord, type SealChecking, type SealWay } from "#signatures/seals"
 import { ReadAsTheRepositorySays } from "./sdlc"
-import { PayloadBuilder, Assembly, Project, PackagesWhereTheyLie, Compiler, Lock, References, DateBundle, Watching, ShipmentPipeline, Views, EngineFingerprint, ProjectRuns, FreshMeasure, Relaunched } from "./engine"
+import { PayloadBuilder, Assembly, Project, PackagesWhereTheyLie, Compiler, CompilationApi, Lock, References, DateBundle, Watching, ShipmentPipeline, Views, EngineFingerprint, ProjectRuns, FreshMeasure, Relaunched } from "./engine"
 import {
   CommandOrView, RenderView, Assemble, Assembler, TestKinds, Publish, Audit, Release, WriteManifest, Run,
   Deliver, Ship, RecordEvidence, EvidenceGiving, ActorNamed, EvidenceBringing, Doctor, Advance, Amend, Amending, Init, ReferencesModule, Registry, Upgrade,
@@ -1013,6 +1013,38 @@ export const ApprovalRecorded = scenario({
     const [entry] = recorded()
     check(messages.approvalRecorded(samples.answering), given.status === d.exitStatus.success && entry?.by === samples.answering && entry.fingerprint !== undefined
       && sealHolds(d.checks, entry) && before && !(await awaits()))
+  },
+})
+
+/**
+ * A team a library declares
+ * examples/staged reads its people from libs/team: the team that owns its greeting's delay, and one of its members.
+ */
+export const LibraryTeam = decision<{ team: string; member: string }>({
+  owner: "trame",
+  value: { team: "trame", member: "claude" },
+})
+
+/**
+ * A library's team answers through the compilation
+ * The compilation a command receives of examples/staged leaves libs/team's actors out of its own nodes, and still says
+ * who answers for its team: the team and each of its members (since g184), by which trame onboard finds what awaits a
+ * person's act.
+ */
+export const TeamsAnswerTogether = scenario({
+  owner: "trame",
+  verifies: [Preparation, CompilationApi],
+  env: Test,
+  deps: { preparation: Preparation, processLog: ProcessLog, projects: ScenarioProjects, sample: LibraryTeam, line: TrameCommands, messages: ScenarioMessages },
+  body: (d) => async (check) => {
+    const { sample } = d
+    d.processLog.enter(d.projects.application)
+    const o = d.preparation.options(d.line.build, [], d.line.build)
+    const given = d.preparation.api({ o, ctx: await d.preparation.prepare(o) }).prepared()
+    const graph = given?.graph
+    const own = graph?.all(KindName.actor).nodes().some((a) => a.field(ActorField.handle) === sample.team)
+    const answering = graph?.answering(sample.team) ?? []
+    check(d.messages.libraryTeamAnswers(sample.team, sample.member), !own && answering.includes(sample.team) && answering.includes(sample.member))
   },
 })
 

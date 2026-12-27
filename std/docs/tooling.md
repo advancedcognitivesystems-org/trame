@@ -649,8 +649,8 @@ What a command asks the person who runs it, to answer by yes or no, before it ac
 
 Decides 2 branches of the code:
 
-- [Onboard](commands.md#Onboard), `src/code/commands/onboard.ts:76`, Rule, `answer === undefined`
-- [Onboard](commands.md#Onboard), `src/code/commands/onboard.ts:77`, Rule, `!answer`
+- [Onboard](commands.md#Onboard), `src/code/commands/onboard.ts:74`, Rule, `answer === undefined`
+- [Onboard](commands.md#Onboard), `src/code/commands/onboard.ts:75`, Rule, `!answer`
 
 - Owner: trame
 - Effects: asynchronous, terminal

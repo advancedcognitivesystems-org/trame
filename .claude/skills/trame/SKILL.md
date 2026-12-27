@@ -82,7 +82,8 @@ on a decision's word in a body.
   value in the function's constants, what a number measures in a `quantity`.
 - An amendment or a removal is approved by its target's owner as evidence (g183): `trame evidence <amendment> approved
   --by <owner>`, sealed, tied to it as written; never by its author, never for someone else. `trame onboard` asks each
-  owner what awaits their act, one question each.
+  owner what awaits their act, one question each. Who answers for an owner (the owner, its team's members, a library's
+  team too) is the prelude's `answeringFor`, the compilation's `answering` (g184).
 - A shipment may say whose people ship it (`by: Role`, g182): `trame ship` refuses anyone else, but for a dry run,
   which passes `--dry-run` to the deploying entry points that declare it and exits 2 when one says a change waits (std's
   `DetailedExitCodes`). `onboarding: true` (with `by`) makes it a step of the onboarding, which `trame onboard --by

@@ -10,7 +10,7 @@ import { GeometryWrittenOnce } from "./product"
  * The language the library is written in, at the generation it pins: by its path in the repository.
  */
 export const Language = pkg({
-  owner: "trame", packageName: "trame", version: "183", joins: "language", from: "path", at: "../../generations/g183",
+  owner: "trame", packageName: "trame", version: "184", joins: "language", from: "path", at: "../../generations/g184",
   serves: [GeometryWrittenOnce],
 })
 
@@ -20,7 +20,7 @@ export const Language = pkg({
  * by its path in the repository.
  */
 export const StandardLibrary = pkg({
-  owner: "trame", packageName: "std", version: "0.61.0", joins: "library", from: "path", at: "../../std/releases/0.61.0",
+  owner: "trame", packageName: "std", version: "0.62.0", joins: "library", from: "path", at: "../../std/releases/0.62.0",
   serves: [GeometryWrittenOnce],
 })
 
