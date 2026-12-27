@@ -34,7 +34,7 @@ Source: The GNU C Library, Program Arguments, Argument Syntax (long options); PO
 
 ### Playwright's API
 
-`PlaywrightApi` · `src/tooling.ts:486` · published
+`PlaywrightApi` · `src/tooling.ts:494` · published
 
 The names Playwright gives to what a page tells: the event of an error the page raised.
 
@@ -54,7 +54,7 @@ Source: Playwright documentation, class Page, event "pageerror" · `https://play
 
 ### Where a package comes from
 
-`PackageOrigins` · `src/tooling.ts:708`
+`PackageOrigins` · `src/tooling.ts:716`
 
 The origins a reference to a package names: by its path (a directory on the machine, the package as it is or a version it froze), from the registry of the machine (a version published there), from npm's (a version the shipment that releases it published there, since std 0.50.0).
 
@@ -81,13 +81,13 @@ The origins a reference to a package names: by its path (a directory on the mach
 | tag | en-GB |
 
 - Decided by: trame
-- Language of: [What the library's commands say](commands.md#CommandWords), [What the engine's adapters say](engine.md#EngineWords), [What a realization of this module says](running.md#RunningWords), [What std's exposures say of a line](#LineWords), [What a question says](#QuestionWords), [What the library's tools say](#ToolWords)
+- Language of: [What the library's commands say](commands.md#CommandWords), [What the engine's adapters say](engine.md#EngineWords), [What std says of a person's tokens](repository.md#AccessWords), [What a realization of this module says](running.md#RunningWords), [What the judgement of a token is checked by](scenarios.md#AccessChecks), [What std's exposures say of a line](#LineWords), [What a question says](#QuestionWords), [What the library's tools say](#ToolWords)
 
 <a id="HeadlessChromium"></a>
 
 ### Chromium without a screen
 
-`HeadlessChromium` · `src/tooling.ts:501` · published
+`HeadlessChromium` · `src/tooling.ts:509` · published
 
 How Chromium starts without a screen: WebGL drawn by software (ANGLE on SwiftShader), so that a page drawing in three dimensions runs on a machine without a graphics card; the window's size, in pixels.
 
@@ -137,7 +137,7 @@ Decides 8 branches of the code:
 
 ### The answers that say yes
 
-`YesAnswers` · `src/tooling.ts:384` · published
+`YesAnswers` · `src/tooling.ts:392` · published
 
 What a person types at the terminal to answer yes, in the language of the commands' words; anything else is a no.
 
@@ -156,7 +156,7 @@ What a person types at the terminal to answer yes, in the language of the comman
 
 ### The SDLC's tooling is realized once
 
-`ToolingAsPorts` · `src/tooling.ts:724` · status: **held** · published
+`ToolingAsPorts` · `src/tooling.ts:732` · status: **held** · published
 
 The files of a project and a headless browser are ports of the library, each realized for a machine and in memory: every project's checks and deployments use them, and play them in scenarios, rather than calling the machine itself.
 
@@ -209,7 +209,7 @@ Decides 1 branch of the code:
 
 ### Browser script
 
-`BrowserScripted` · `src/tooling.ts:565`
+`BrowserScripted` · `src/tooling.ts:573`
 
 The pages the browser kept in memory shows, as a scenario writes them, and what was clicked on them.
 
@@ -237,7 +237,7 @@ The pages the browser kept in memory shows, as a scenario writes them, and what 
 
 ### Where the earlier versions are read
 
-`EarlierVersions` · `src/tooling.ts:192`
+`EarlierVersions` · `src/tooling.ts:200`
 
 The extension point of an exported page (std 0.46.0): the page carries its day only, and links to each place an add-on its project's choice makes gives, where its earlier days and versions are read, each kept whole. None chosen, the page links nowhere.
 
@@ -272,7 +272,7 @@ An extension point: every realization chosen in an environment answers it, in th
 
 ### Project files
 
-`Files` · `src/tooling.ts:233`
+`Files` · `src/tooling.ts:241`
 
 Reads, writes and copies the files of the project, and gives a file's fingerprint.
 
@@ -314,7 +314,7 @@ Decides 2 branches of the code:
 
 ### Files written
 
-`FilesKept` · `src/tooling.ts:247`
+`FilesKept` · `src/tooling.ts:255`
 
 The files a check or a deployment wrote, for a scenario to read: realized together with the files kept in memory.
 
@@ -342,7 +342,7 @@ The files a check or a deployment wrote, for a scenario to read: realized togeth
 
 ### Headless browser
 
-`HeadlessBrowser` · `src/tooling.ts:469`
+`HeadlessBrowser` · `src/tooling.ts:477`
 
 Opens a page the project delivered, without a screen, and answers what it shows.
 
@@ -406,7 +406,7 @@ An extension point: every realization chosen in an environment answers it, in th
 
 ### The sources of each origin
 
-`OriginSources` · `src/tooling.ts:697`
+`OriginSources` · `src/tooling.ts:705`
 
 Where a package comes from, origin by origin: each strategy answers for one word of PackageOrigins (by its path, from a registry), and every one a choice makes is asked by the origin a reference names. Declared in Trame's graph until std 0.50.0, beside the port it answers for since, so that a library offers the source of an origin (npm's): a source may run a program for it (npm's command line, since std 0.52.0).
 
@@ -449,7 +449,7 @@ Decides 1 branch of the code:
 
 ### Where a package comes from
 
-`PackageSources` · `src/tooling.ts:678`
+`PackageSources` · `src/tooling.ts:686`
 
 A project uses packages (the language of the generation it pins, its libraries) by their name only, each at its version; where the package's files come from is a choice with its strategies: a local path (a directory on the machine, reached through a link under the project), a registry (a package fetched at its version). The project's import map leads to where the strategy placed the package; moving a package elsewhere changes only its source.
 
@@ -478,6 +478,40 @@ A project uses packages (the language of the generation it pins, its libraries) 
 - Owner: trame
 - Effects: process, read, write
 - Applies: [The SDLC's tooling is realized once](#ToolingAsPorts)
+
+<a id="PersonNeeds"></a>
+
+### What a person needs on the machine
+
+`PersonNeeds` · `src/tooling.ts:173`
+
+The extension point of trame doctor --by (std 0.63.0, g185): what a project asks of the person who runs it, besides the machine, each add-on its choice makes answering for them in one line, given their actor as declared that day: a token on a platform, where their declaration says it lives, theirs, able to do what their roles give, not near its end.
+
+An extension point: every realization chosen in an environment answers it, in the order of the choice.
+
+| Method | What it may do |
+|---|---|
+| `ask` | read, process, network, time, asynchronous |
+
+| Environment | Answered by | Chosen by |
+|---|---|---|
+| [Served](../.trame/commands/docs/scenarios.md#Served) | none | — |
+| [Test](../.trame/commands/docs/scenarios.md#Test) | none | — |
+| [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
+| [Strict](../.trame/judgment/docs/scenarios.md#Strict) | none | — |
+| [Test](../.trame/judgment/docs/scenarios.md#Test) | none | — |
+| [Test](../.trame/npm/docs/scenarios.md#Test) | none | — |
+| [Merged by a person](scenarios.md#MergingByAPerson) | none | — |
+| [Test](scenarios.md#Test) | none | — |
+| [Merged when it holds](scenarios.md#WhenItHolds) | none | — |
+| [Without formats](scenarios.md#WithoutFormats) | none | — |
+| [Browser](taken.md#Browser) | none | — |
+| [Local](taken.md#Local) | none | — |
+
+- Owner: trame
+- Extension point: true
+- Effects: asynchronous, network, process, read, time
+- Applies: [A person's tokens, declared and checked](repository.md#TokensDeclaredAndChecked)
 
 <a id="ProgramCommands"></a>
 
@@ -512,7 +546,7 @@ A program of the SDLC (a check, a deployment), run by a person or by trame ship:
 
 ### Programs run
 
-`ProgramRuns` · `src/tooling.ts:304`
+`ProgramRuns` · `src/tooling.ts:312`
 
 The programs a command of the library runs for a project, one after the other: trame itself, in each project of the repository, say.
 
@@ -540,9 +574,9 @@ Decides 9 branches of the code:
 - [Make the repository's site](commands.md#MakeSite), `src/code/commands/make-site.ts:25`, Rule, `(await run(g.dir, exporting, [engine.export, path(back(g.dir), page(g.at))])) !== exit.success`
 - [Make the repository's site](commands.md#MakeSite), `src/code/commands/make-site.ts:31`, Rule, `(await run(a.dir, delivering, [engine.deliver])) !== exit.success`
 - [Make the repository's site](commands.md#MakeSite), `src/code/commands/make-site.ts:33`, Rule, `(await run(a.dir, shipping, [engine.ship, a.shipment, ...person])) !== exit.success`
-- [Onboard](commands.md#Onboard), `src/code/commands/onboard.ts:33`, Rule, `(await run(settings.machine, machine)) !== exit.success`
-- [Onboard](commands.md#Onboard), `src/code/commands/onboard.ts:54`, Rule, `status === exit.success`
-- [Onboard](commands.md#Onboard), `src/code/commands/onboard.ts:55`, Rule, `status === detailed.changes`
+- [Onboard](commands.md#Onboard), `src/code/commands/onboard.ts:35`, Rule, `(await run(doctor, machine)) !== exit.success`
+- [Onboard](commands.md#Onboard), `src/code/commands/onboard.ts:56`, Rule, `status === exit.success`
+- [Onboard](commands.md#Onboard), `src/code/commands/onboard.ts:57`, Rule, `status === detailed.changes`
 - [Propagate](commands.md#Propagate), `src/code/commands/propagate.ts:50`, Rule, `(await run(p, upgrading, [engine.upgrade])) !== exit.success`
 - [Propagate](commands.md#Propagate), `src/code/commands/propagate.ts:54`, Rule, `(await run(p, writing, [engine.ship, p.runners, engine.by, person])) !== exit.success`
 - [Propagate](commands.md#Propagate), `src/code/commands/propagate.ts:57`, Rule, `(await run(p, building, [engine.build], p.day ? { [engine.today]: p.day } : undefined)) !== exit.success`
@@ -556,7 +590,7 @@ Decides 9 branches of the code:
 
 ### The programs a scenario keeps: the file it says a program writes is written when that program runs.
 
-`ProgramRunsKept` · `src/tooling.ts:332`
+`ProgramRunsKept` · `src/tooling.ts:340`
 
 | Method | What it may do |
 |---|---|
@@ -590,7 +624,7 @@ Decides 9 branches of the code:
 
 ### What repairs a project
 
-`ProjectRepairs` · `src/tooling.ts:173`
+`ProjectRepairs` · `src/tooling.ts:181`
 
 The extension point of trame init (since g120): what a project, or a library it takes them from, writes into a project that lacks it, each add-on its choice makes saying the files it wrote, none when nothing lacked. Run in an empty directory as in a project already there, never over a file.
 
@@ -624,7 +658,7 @@ An extension point: every realization chosen in an environment answers it, in th
 
 ### Questions asked
 
-`Questions` · `src/tooling.ts:378`
+`Questions` · `src/tooling.ts:386`
 
 What a command asks the person who runs it, to answer by yes or no, before it acts for them (std 0.61.0): nothing is done without a yes; where nobody can answer, it is only said.
 
@@ -649,8 +683,8 @@ What a command asks the person who runs it, to answer by yes or no, before it ac
 
 Decides 2 branches of the code:
 
-- [Onboard](commands.md#Onboard), `src/code/commands/onboard.ts:74`, Rule, `answer === undefined`
-- [Onboard](commands.md#Onboard), `src/code/commands/onboard.ts:75`, Rule, `!answer`
+- [Onboard](commands.md#Onboard), `src/code/commands/onboard.ts:76`, Rule, `answer === undefined`
+- [Onboard](commands.md#Onboard), `src/code/commands/onboard.ts:77`, Rule, `!answer`
 
 - Owner: trame
 - Effects: asynchronous, terminal
@@ -662,7 +696,7 @@ Decides 2 branches of the code:
 
 ### The questions a scenario keeps.
 
-`QuestionsKept` · `src/tooling.ts:422`
+`QuestionsKept` · `src/tooling.ts:430`
 
 | Environment | Answered by | Chosen by |
 |---|---|---|
@@ -713,7 +747,7 @@ A format of an answer: the documents as the intermediate format gives them, in J
 
 ### A browser kept in memory
 
-`BrowserInMemory` · `src/tooling.ts:572` · status: **held**
+`BrowserInMemory` · `src/tooling.ts:580` · status: **held**
 
 In a scenario, a page opened shows what the scenario wrote for its file (nothing found, no error, when it wrote nothing); clicks are recorded; waiting takes no time.
 
@@ -775,7 +809,7 @@ What std's exposures do with each command: its line read by what it declares (re
 
 ### Files kept in memory
 
-`FilesInMemory` · `src/tooling.ts:264` · status: **held**
+`FilesInMemory` · `src/tooling.ts:272` · status: **held**
 
 In a scenario, the project's files are kept in memory, empty at first; a fingerprint is the hash of the text.
 
@@ -795,7 +829,7 @@ In a scenario, the project's files are kept in memory, empty at first; a fingerp
 
 ### Programs run in memory
 
-`ProgramRunsInMemory` · `src/tooling.ts:339` · status: **held**
+`ProgramRunsInMemory` · `src/tooling.ts:347` · status: **held**
 
 In a scenario, a program run is kept, writes the file the scenario said it would, and succeeds unless the scenario made those of its directory fail, or those of its directory that hold a word.
 
@@ -816,7 +850,7 @@ In a scenario, a program run is kept, writes the file the scenario said it would
 
 ### Questions asked in memory
 
-`QuestionsInMemory` · `src/tooling.ts:429` · status: **held**
+`QuestionsInMemory` · `src/tooling.ts:437` · status: **held**
 
 In a scenario, a question is kept, and answered as the scenario says, in its order; once its answers are spent, nobody answers.
 
@@ -856,7 +890,7 @@ In a scenario, a question is kept, and answered as the scenario says, in its ord
 
 ### What a question says
 
-`QuestionWords` · `src/tooling.ts:393`
+`QuestionWords` · `src/tooling.ts:401`
 
 <details><summary>The messages, in code</summary>
 
@@ -877,7 +911,7 @@ In a scenario, a question is kept, and answered as the scenario says, in its ord
 
 ### What the library's tools say
 
-`ToolWords` · `src/tooling.ts:525`
+`ToolWords` · `src/tooling.ts:533`
 
 <details><summary>The messages, in code</summary>
 
@@ -900,7 +934,7 @@ In a scenario, a question is kept, and answered as the scenario says, in its ord
 
 ### Commands run in the engine
 
-`CommandsInTheEngine` · `src/tooling.ts:213`
+`CommandsInTheEngine` · `src/tooling.ts:221`
 
 The program's commands are offered to the engine that imports it, in its own process (E3, since g119): trame <name> runs the one named there, and trame ship the checks and deployments it runs, with the engine's modules at hand (compilation, views, laws, lock, assembly, evidence) rather than a second engine. Run alone, by its path, the program runs nothing and fails: its commands are typed through trame.
 
@@ -920,7 +954,7 @@ The program's commands are offered to the engine that imports it, in its own pro
 
 ### The machine's files
 
-`MachineFiles` · `src/tooling.ts:254`
+`MachineFiles` · `src/tooling.ts:262`
 
 The files of the project on the machine, from the directory the program runs in; a fingerprint is the SHA-256 digest of the file, in hexadecimal.
 
@@ -935,7 +969,7 @@ The files of the project on the machine, from the directory the program runs in;
 
 ### Node's command line
 
-`NodeProgramCommands` · `src/tooling.ts:200`
+`NodeProgramCommands` · `src/tooling.ts:208`
 
 The first argument given to the program chooses the entry point whose command it names, which receives the others; what it answers, when it is lines of text, is written on the standard output; the program ends with the status the entry point answers, or fails when no command has that name.
 
@@ -954,7 +988,7 @@ The first argument given to the program chooses the entry point whose command it
 
 ### Programs run by Node
 
-`NodeProgramRuns` · `src/tooling.ts:311`
+`NodeProgramRuns` · `src/tooling.ts:319`
 
 Starts the program in its directory (a path found from where the command runs), with its variables added to those of the command, on the same terminal; says first what it runs. A program that cannot start fails.
 
@@ -971,7 +1005,7 @@ Starts the program in its directory (a path found from where the command runs), 
 
 ### Chromium, driven by Playwright
 
-`PlaywrightBrowser` · `src/tooling.ts:515`
+`PlaywrightBrowser` · `src/tooling.ts:523`
 
 The headless browser of a machine: Chromium started by Playwright as decided, a page opened from the file's address, its errors kept as they come.
 
@@ -991,7 +1025,7 @@ The headless browser of a machine: Chromium started by Playwright as decided, a 
 
 ### Playwright's browser, installed
 
-`PlaywrightBrowserInstalled` · `src/tooling.ts:540`
+`PlaywrightBrowserInstalled` · `src/tooling.ts:548`
 
 An add-on of trame doctor (since g120): the Chromium the version of Playwright the project uses drives is where Playwright looks for it. A machine whose browsers moved refuses a check run by another version, which the engine's own questions do not see.
 
@@ -1010,7 +1044,7 @@ An add-on of trame doctor (since g120): the Chromium the version of Playwright t
 
 ### Questions at the terminal
 
-`QuestionsAtTheTerminal` · `src/tooling.ts:407`
+`QuestionsAtTheTerminal` · `src/tooling.ts:415`
 
 On a machine, a question is asked at the terminal the command runs in, and read from it: yes as the answers that say so, anything else no; without a terminal (a runner, a pipe), nobody answers, and nothing is asked.
 
@@ -1029,7 +1063,7 @@ On a machine, a question is asked at the terminal the command runs in, and read 
 
 ### Playwright
 
-`PlaywrightPackage` · `src/tooling.ts:476` · status: **held**
+`PlaywrightPackage` · `src/tooling.ts:484` · status: **held**
 
 Drives Chromium without a screen: the version whose browser the machine has. Once installed, it installs the Chromium it drives, with what the system needs to run it: a machine that runs a check of the page does it first.
 

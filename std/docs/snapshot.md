@@ -940,10 +940,10 @@ Package · `Language`
 
 - Owner: trame
 - Name: trame
-- Version: 184
+- Version: 185
 - How it joins the graph: language
 - Where it comes from: path
-- Its path: ../generations/g184
+- Its path: ../generations/g185
 - Serves: Ports of the platform, realized once
 
 ### The people of the repository
@@ -952,10 +952,10 @@ Package · `People`
 
 - Owner: trame
 - Name: team
-- Version: 0.4.6
+- Version: 0.4.7
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: ../libs/team/releases/0.4.6
+- Its path: ../libs/team/releases/0.4.7
 - Serves: Versions that hold
 
 ## Standard library · Design patterns
@@ -2073,6 +2073,18 @@ Release · `R0_62_0`
 - Language: shared
 - Serves: Who calls, named once, Commands chosen, not written again, A published value is cited, not copied, Known designs, named, Ports of the platform, realized once, Shared operations instead of literals, Rules applied, not written again, Versions that hold
 
+### Version 0.63.0
+
+Release · `R0_63_0`
+
+- Released by: trame
+- Version: 0.63.0
+- Released on: 2026-12-27
+- What changes: trame doctor --by asks what a person needs on the machine (PersonNeeds, g185): a token read where its actor says it lives (TokenPlaces: TokenInAFile, a file only its owner reads), judged by AccessJudged against the rights a project's roles give (MembersDecided), said a month before its end (TokenEndNear); trame onboard asks the machine for the person who onboards
+- Fingerprint: f9e7bf7802d1d9f4
+- Language: shared
+- Serves: Who calls, named once, Commands chosen, not written again, A published value is cited, not copied, Known designs, named, Ports of the platform, realized once, Shared operations instead of literals, Rules applied, not written again, Versions that hold
+
 ### Version 0.7.0
 
 Release · `R0_7_0`
@@ -2191,6 +2203,16 @@ Standard · `GitHubRunsCli`
 - Constants: { program: { value: gh, meaning: GitHub's command line, with the token of whoever runs it }, run: { value: run, meaning: The runs of workflows }, download: { value: download, meaning: Downloads a run's artefacts, each into a directory named after it }, repo: { value: --repo, meaning: The repository, owner/name }, pattern: { value: --pattern, meaning: The artefacts whose names match, as a glob }, dir: { value: --dir, meaning: Where they are downloaded }, attestation: { value: attestation, meaning: The attestations of artefacts }, verify: { value: verify, meaning: Verifies a file's attestation: it ends well when GitHub attested it for the repository }, any: { value: *, meaning: In a pattern of names, any characters (a glob, as gh run download --pattern reads it) }, prefix: { value: trame-run-, meaning: Before the name of the directory a run is downloaded into, in the machine's temporary directory } }
 - Serves: A published value is cited, not copied
 
+### A file only its owner reads
+
+Standard · `PrivateFiles`
+
+- Maintained by: trame
+- Source: POSIX.1-2017, <sys/stat.h>: S_IRWXG (00070) and S_IRWXO (00007), the permission bits of the file's group and of the others
+- Address: https://pubs.opengroup.org/onlinepubs/9699919799/basedefs/sys_stat.h.html
+- Constants: { othersBits: { value: 63, meaning: The bits by which another than its owner may read, write or run the file } }
+- Serves: A published value is cited, not copied
+
 ### The parts of an environment
 
 Vocabulary · `EnvironmentParts`
@@ -2223,6 +2245,14 @@ Vocabulary · `RepositoryParts`
 - Words: { methods: The ways a pull request may be merged: only the one decided, autoMerge: Whether GitHub merges a pull request once it holds, when asked, deletesMerged: Whether the branch of a pull request is deleted once merged, protected: Whether the branch is never deleted nor rewritten, and receives nothing but pull requests, approvals: How many approvals a pull request needs, checks: The checks a pull request must pass, upToDate: Whether a pull request must be up to date with the branch first, pages: Whether the pages are built by a workflow }
 - Serves: Ports of the platform, realized once
 
+### Where std reads a token
+
+Vocabulary · `TokenLives`
+
+- Owner: trame
+- Words: { file: A file the person alone reads, at its path from their home }
+- Serves: Ports of the platform, realized once
+
 ### The artefact that keeps a shipment's evidence
 
 Decision · `EvidenceArtefacts`
@@ -2245,6 +2275,14 @@ Decision · `ReadBackPatience`
 - Decided by: trame
 - Value: { attempts: 10 s, every: 2 s }
 - Rejected: Read back once, on 19 December GitHub answered with the old merge settings for a few seconds, and RepositorySet failed though it had applied everything; A fixed wait before reading back, every shipment would wait, even when GitHub agrees at once
+
+### When a token's end is near
+
+Decision · `TokenEndNear`
+
+- Decided by: trame
+- Value: { days: 30 }
+- Rejected: A week, a token renewed by an administrator, an organization's settings changed, take longer than a week to come back
 
 ### A page carries its day; its history is where the repository keeps it
 
@@ -2290,6 +2328,17 @@ Architecture decision · `RunsBroughtBack` · **held**
 - Serves: Ports of the platform, realized once
 - Applied by: The artefact that keeps a shipment's evidence, The runs of a repository, GitHub's command line, for runs, The runs a scenario keeps, Runs kept in memory
 
+### A person's tokens, declared and checked
+
+Architecture decision · `TokensDeclaredAndChecked` · **held**
+
+- Decided by: trame
+- Context: A token lived where its person put it, unsaid: Claude's on GitHub in a file of rtx2, ghalaax's in gh's login; nothing said whose it was, what it could do, when it ended, until a command failed for want of it.
+- Consequences: An actor declares each token, by platform, where it lives and its end (g185), never the token; trame doctor --by asks the add-ons of PersonNeeds, which read it where it lives (TokenPlaces), ask its platform whose it is, what it holds on the place a project's roles give rights on (MembersDecided) and when it ends, and judge it (AccessJudged): said a month before its end (TokenEndNear).
+- Rejected: The token in the graph, a secret, which a repository shows to whoever reads it; Checked when a command needs it, a person learns their token fails in the middle of what it does, on a shipment or a merge; A step of trame onboard only, decided by ghalaax on 27 December: trame doctor --by, which onboard runs first
+- Serves: Ports of the platform, realized once
+- Applied by: A token a file holds, A person's access judged, Where a token lives, The rights a project's roles give, What a person needs on the machine
+
 ### The automatic merge
 
 Port · `AutoMerge`
@@ -2310,6 +2359,14 @@ Port · `BranchesKept`
 
 - Owner: trame
 - Declared effects: 
+
+### The rights a project's roles give
+
+Port · `MembersDecided`
+
+- Owner: trame
+- Declared effects: { platform: , place: , decided:  }
+- Extension point: true
 
 ### The members a scenario keeps
 
@@ -2381,6 +2438,23 @@ Port · `RunsKept`
 
 - Owner: trame
 - Declared effects: 
+
+### Where a token lives
+
+Port · `TokenPlaces`
+
+- Owner: trame
+- Declared effects: { place: , read: read, process, asynchronous }
+- Extension point: true
+
+### A person's access judged
+
+Function · `AccessJudged` · **held**
+
+- Owner: trame
+- Parameters: { near: repository.TokenEndNear, counts: algebra.Counts, say: repository.AccessWords }
+- Serves: Ports of the platform, realized once
+- Depends on: When a token's end is near, Counts, What std says of a person's tokens
 
 ### Branches kept in memory
 
@@ -2487,6 +2561,13 @@ Function · `RunsInMemory` · **held**
 - Serves: Ports of the platform, realized once
 - Implements: The runs of a repository, The runs a scenario keeps
 
+### What std says of a person's tokens
+
+Message catalog · `AccessWords`
+
+- Owner: trame
+- Written in: The language the library's commands and tools speak in.
+
 ### The automatic merge, by GitHub's command line
 
 Implementation · `AutoMergeByGitHubCli`
@@ -2540,6 +2621,15 @@ Implementation · `GitHubCliRuns`
 - Parameters: { gh: repository.GitHubRunsCli, again: repository.GitHubRunsAgain, named: repository.EvidenceArtefacts, sha: algorithms.Sha256, cli: system.NodeCli, events: system.NodeEvents, exit: system.ExitStatus, encodings: system.NodeEncodings, texts: algebra.Texts }
 - Implements: The runs of a repository
 - Depends on: GitHub's runs and attestations, GitHub's runs, listed and run again, The artefact that keeps a shipment's evidence, SHA-256, Node.js command line and child processes, Node.js events, Exit status, Node.js character encodings, Texts
+
+### A token a file holds
+
+Implementation · `TokenInAFile`
+
+- Owner: trame
+- Parameters: { lives: repository.TokenLives, modes: repository.PrivateFiles, encodings: system.NodeEncodings, counts: algebra.Counts, say: repository.AccessWords }
+- Implements: Where a token lives
+- Depends on: Where std reads a token, A file only its owner reads, Node.js character encodings, Counts, What std says of a person's tokens
 
 ## Standard library · Running
 
@@ -2667,6 +2757,13 @@ Implementation · `StandardOutput`
 - Implements: Printing as it goes
 
 ## Standard library · Scenarios
+
+### Tokens as a platform answers for them
+
+Decision · `AccessScenarioData`
+
+- Decided by: trame
+- Value: { platform: github, handle: ada, today: 2026-12-27, order: read, triage, write, maintain, admin, cases: { a greater right, her login written otherwise: { expected: { login: ada, given: { right: write, place: ada/garden }, until: 2027-12-22 }, found: { login: Ada, right: admin, until: 2027-12-22 }, holds: true }, refused by the platform: { expected: { login: ada, until: 2027-12-22 }, found: {  }, holds: false }, no login declared: { expected: { until: 2027-12-22 }, found: { login: ada, until: 2027-12-22 }, holds: false }, someone else's: { expected: { login: ada, until: 2027-12-22 }, found: { login: bea, until: 2027-12-22 }, holds: false }, an end the platform does not give: { expected: { login: ada, until: 2027-12-22 }, found: { login: ada }, holds: false }, an end the actor does not declare: { expected: { login: ada }, found: { login: ada, until: 2027-12-22 }, holds: false }, another end: { expected: { login: ada, until: 2027-12-22 }, found: { login: ada, until: 2027-06-01 }, holds: false }, ended: { expected: { login: ada, until: 2026-12-01 }, found: { login: ada, until: 2026-12-01 }, holds: false }, a lesser right: { expected: { login: ada, given: { right: write, place: ada/garden } }, found: { login: ada, right: read }, holds: false }, no right: { expected: { login: ada, given: { right: write, place: ada/garden } }, found: { login: ada }, holds: false }, near its end: { expected: { login: ada, until: 2027-01-10 }, found: { login: ada, until: 2027-01-10 }, holds: true }, without end nor role: { expected: { login: ada }, found: { login: ada }, holds: true } } }
 
 ### What the members' scenario decides
 
@@ -2812,6 +2909,13 @@ Function · `TheOnboardedProject` · **held**
 - Serves: Ports of the platform, realized once
 - Implements: The project of a scenario
 - Depends on: What the onboarding's scenario decides
+
+### What the judgement of a token is checked by
+
+Message catalog · `AccessChecks`
+
+- Owner: trame
+- Written in: The language the library's commands and tools speak in.
 
 ### What the scenarios of merging check
 
@@ -2959,6 +3063,16 @@ Environment · `WhenItHolds`
 Environment · `WithoutFormats`
 
 - Owner: trame
+
+### A person's tokens judged as decided
+
+Scenario · `AccessJudgedOnItsCases` · **held**
+
+- Owner: trame
+- Parameters: { judged: repository.AccessJudged, data: scenarios.AccessScenarioData, checks: scenarios.AccessChecks }
+- Verifies: A person's access judged
+- In: Test
+- Depends on: A person's access judged, Tokens as a platform answers for them, What the judgement of a token is checked by
 
 ### Who calls, kept in memory
 
@@ -3220,7 +3334,7 @@ Technical choice · `OurWayOfMerging` · **held**
 
 ### The npm workflow
 
-Artefact · `NpmWorkflow` · **unknown**
+Artefact · `NpmWorkflow` · **held**
 
 - Owner: trame
 - Path: ../.github/workflows/std-npm.yml
@@ -3230,7 +3344,7 @@ Artefact · `NpmWorkflow` · **unknown**
 
 ### The pull requests' workflow
 
-Artefact · `PullRequestWorkflow` · **unknown**
+Artefact · `PullRequestWorkflow` · **held**
 
 - Owner: trame
 - Path: ../.github/workflows/std-pull-request.yml
@@ -3267,7 +3381,7 @@ Shipment · `OnNpm` · **held**
 
 ### The files that run it elsewhere
 
-Shipment · `RunnersWritten` · **unknown**
+Shipment · `RunnersWritten` · **held**
 
 - Owner: trame
 - Target: repository
@@ -3744,6 +3858,14 @@ Port · `PackageSources`
 
 - Owner: trame
 - Declared effects: { place: read, write, process, publish: read, write, process, versions: read, process, holds: read }
+
+### What a person needs on the machine
+
+Port · `PersonNeeds`
+
+- Owner: trame
+- Declared effects: { ask: read, process, network, time, asynchronous }
+- Extension point: true
 
 ### Commands of a program
 

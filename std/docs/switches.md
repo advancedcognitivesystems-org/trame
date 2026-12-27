@@ -2,15 +2,15 @@
 
 *Every branch of the product's code (each if, conditional expression, switch, logical operator outside a condition and catch), classed by what decides it, as of 27 December 2026. A word of a decision compared is a way of doing chosen inside a body: a strategy hidden there, refused until it is a strategy of a port that a binding chooses. The others are catalogued, the classes the product's scenarios must run both ways first.*
 
-> **242 branches in 46 bodies; 0 strategies hidden**
+> **259 branches in 48 bodies; 0 strategies hidden**
 
 | Class | What decides it | Branches |
 |---|---|---|
 | Word of a decision | A decided value compared with a word: a way of doing chosen inside the body, refused | 0 |
-| Rule | A decided value against what the body receives or is answered: a rule of the product | 45 |
-| Data | What the body receives, or what a port answers with it: the product's data | 146 |
+| Rule | A decided value against what the body receives or is answered: a rule of the product | 46 |
+| Data | What the body receives, or what a port answers with it: the product's data | 161 |
 | Decided | A decided value alone: a flag, a threshold | 0 |
-| Answer | What a port answers alone, or a failure caught | 17 |
+| Answer | What a port answers alone, or a failure caught | 18 |
 | Own workings | Nothing the graph passes: the body's constants and its own values | 34 |
 
 <a id="rule"></a>
@@ -36,13 +36,13 @@ A decided value against what the body receives or is answered: a rule of the pro
 | [Merge a pull request](commands.md#MergePullRequest) | `src/code/commands/merge-pull-request.ts:36` | a truth | `!(await pulls.merge(repository, number, method))` | [The branches](repository.md#Branches), [Pull requests](repository.md#PullRequests), [How pull requests are opened](commands.md#PullRequestSettings) | not measured |
 | [Merge a pull request](commands.md#MergePullRequest) | `src/code/commands/merge-pull-request.ts:38` | an equality | `branch === read.head` | [The branches](repository.md#Branches), [Pull requests](repository.md#PullRequests), [How pull requests are opened](commands.md#PullRequestSettings) | not measured |
 | [Merge a pull request](commands.md#MergePullRequest) | `src/code/commands/merge-pull-request.ts:38` | a truth | `(await branches.update(read.base))` | [The branches](repository.md#Branches), [Pull requests](repository.md#PullRequests), [How pull requests are opened](commands.md#PullRequestSettings) | not measured |
-| [Onboard](commands.md#Onboard) | `src/code/commands/onboard.ts:33` | an equality | `(await run(settings.machine, machine)) !== exit.success` | [Programs run](tooling.md#ProgramRuns), [How a version is carried](commands.md#PropagationSettings), [How a project onboards](commands.md#OnboardingSettings) | not measured |
-| [Onboard](commands.md#Onboard) | `src/code/commands/onboard.ts:54` | an equality | `status === exit.success` | [Programs run](tooling.md#ProgramRuns), [The project at hand](engine.md#TheProject), [How a version is carried](commands.md#PropagationSettings), [How a project onboards](commands.md#OnboardingSettings) | not measured |
-| [Onboard](commands.md#Onboard) | `src/code/commands/onboard.ts:55` | an equality | `status === detailed.changes` | [Programs run](tooling.md#ProgramRuns), [The project at hand](engine.md#TheProject), [How a version is carried](commands.md#PropagationSettings), [How a project onboards](commands.md#OnboardingSettings) | not measured |
-| [Onboard](commands.md#Onboard) | `src/code/commands/onboard.ts:69` | a presence | `issue.node !== undefined && answering(issue.owner) && (a.verdict !== settings.approved \|\| issue.node.owner !== by)` | [The project at hand](engine.md#TheProject), [How a project onboards](commands.md#OnboardingSettings) | not measured |
-| [Onboard](commands.md#Onboard) | `src/code/commands/onboard.ts:73` | an equality | `verdict === settings.approved` | [The project at hand](engine.md#TheProject), [How a project onboards](commands.md#OnboardingSettings) | not measured |
-| [Onboard](commands.md#Onboard) | `src/code/commands/onboard.ts:74` | a presence | `answer === undefined` | [The project at hand](engine.md#TheProject), [Questions asked](tooling.md#Questions), [How a project onboards](commands.md#OnboardingSettings) | not measured |
-| [Onboard](commands.md#Onboard) | `src/code/commands/onboard.ts:75` | a truth | `!answer` | [The project at hand](engine.md#TheProject), [Questions asked](tooling.md#Questions), [How a project onboards](commands.md#OnboardingSettings) | not measured |
+| [Onboard](commands.md#Onboard) | `src/code/commands/onboard.ts:35` | an equality | `(await run(doctor, machine)) !== exit.success` | [Programs run](tooling.md#ProgramRuns), [How a version is carried](commands.md#PropagationSettings), [How a project onboards](commands.md#OnboardingSettings) | not measured |
+| [Onboard](commands.md#Onboard) | `src/code/commands/onboard.ts:56` | an equality | `status === exit.success` | [Programs run](tooling.md#ProgramRuns), [The project at hand](engine.md#TheProject), [How a version is carried](commands.md#PropagationSettings), [How a project onboards](commands.md#OnboardingSettings) | not measured |
+| [Onboard](commands.md#Onboard) | `src/code/commands/onboard.ts:57` | an equality | `status === detailed.changes` | [Programs run](tooling.md#ProgramRuns), [The project at hand](engine.md#TheProject), [How a version is carried](commands.md#PropagationSettings), [How a project onboards](commands.md#OnboardingSettings) | not measured |
+| [Onboard](commands.md#Onboard) | `src/code/commands/onboard.ts:71` | a presence | `issue.node !== undefined && answering(issue.owner) && (a.verdict !== settings.approved \|\| issue.node.owner !== by)` | [The project at hand](engine.md#TheProject), [How a project onboards](commands.md#OnboardingSettings) | not measured |
+| [Onboard](commands.md#Onboard) | `src/code/commands/onboard.ts:75` | an equality | `verdict === settings.approved` | [The project at hand](engine.md#TheProject), [How a project onboards](commands.md#OnboardingSettings) | not measured |
+| [Onboard](commands.md#Onboard) | `src/code/commands/onboard.ts:76` | a presence | `answer === undefined` | [The project at hand](engine.md#TheProject), [Questions asked](tooling.md#Questions), [How a project onboards](commands.md#OnboardingSettings) | not measured |
+| [Onboard](commands.md#Onboard) | `src/code/commands/onboard.ts:77` | a truth | `!answer` | [The project at hand](engine.md#TheProject), [Questions asked](tooling.md#Questions), [How a project onboards](commands.md#OnboardingSettings) | not measured |
 | [Open a pull request](commands.md#OpenPullRequest) | `src/code/commands/open-pull-request.ts:15` | an equality | `branch === base` | [The branches](repository.md#Branches), [How pull requests are opened](commands.md#PullRequestSettings) | not measured |
 | [Open a pull request](commands.md#OpenPullRequest) | `src/code/commands/open-pull-request.ts:18` | a presence | `changed === undefined` | [The branches](repository.md#Branches), [How pull requests are opened](commands.md#PullRequestSettings) | not measured |
 | [Open a pull request](commands.md#OpenPullRequest) | `src/code/commands/open-pull-request.ts:32` | a presence | `found` | [The branches](repository.md#Branches), [Pull requests](repository.md#PullRequests), [How pull requests are opened](commands.md#PullRequestSettings) | not measured |
@@ -55,6 +55,7 @@ A decided value against what the body receives or is answered: a rule of the pro
 | [Propagate](commands.md#Propagate) | `src/code/commands/propagate.ts:50` | an equality | `(await run(p, upgrading, [engine.upgrade])) !== exit.success` | [Programs run](tooling.md#ProgramRuns), [How a version is carried](commands.md#PropagationSettings) | not measured |
 | [Propagate](commands.md#Propagate) | `src/code/commands/propagate.ts:54` | an equality | `(await run(p, writing, [engine.ship, p.runners, engine.by, person])) !== exit.success` | [Programs run](tooling.md#ProgramRuns), [How a version is carried](commands.md#PropagationSettings) | not measured |
 | [Propagate](commands.md#Propagate) | `src/code/commands/propagate.ts:57` | an equality | `(await run(p, building, [engine.build], p.day ? { [engine.today]: p.day } : undefined)) !== exit.success` | [Programs run](tooling.md#ProgramRuns), [How a version is carried](commands.md#PropagationSettings) | not measured |
+| [A person's access judged](repository.md#AccessJudged) | `src/repository.ts:1400` | a presence | `left !== undefined && left <= near.days` | [When a token's end is near](repository.md#TokenEndNear) | not measured |
 | [GitHub's command line, for runs](repository.md#GitHubCliRuns) | `src/code/tooling/github-cli-runs.ts:46` | a truth | `!(await ends([gh.run, gh.download, run, gh.repo, repository, gh.pattern, pattern, gh.dir, dir]))` | [The artefact that keeps a shipment's evidence](repository.md#EvidenceArtefacts) | not measured |
 | [A command's line, read](tooling.md#CommandLineRead) | `src/code/tooling/command-line.ts:38` | a presence | `everyCommand.get(name)` | [The options of every command](tooling.md#StandardOptions) | not measured |
 | [A command's line, read](tooling.md#CommandLineRead) | `src/code/tooling/command-line.ts:39` | a truth | `!option` | [The options of every command](tooling.md#StandardOptions) | not measured |
@@ -85,6 +86,7 @@ What the body receives, or what a port answers with it: the product's data
 | [Evidence kept in memory](engine.md#EvidenceInMemory) | 1 | 0 |
 | [The browser keeps the preferences](platform.md#BrowserPreferences) | 1 | 0 |
 | [The browser's voice](platform.md#BrowserSpeech) | 3 | 0 |
+| [A person's access judged](repository.md#AccessJudged) | 12 | 0 |
 | [The automatic merge, by GitHub's command line](repository.md#AutoMergeByGitHubCli) | 1 | 0 |
 | [Branches kept in memory](repository.md#BranchesInMemory) | 2 | 0 |
 | [An environment compared with its settings](repository.md#EnvironmentCompared) | 4 | 0 |
@@ -98,6 +100,7 @@ What the body receives, or what a port answers with it: the product's data
 | [A repository compared with its settings](repository.md#RepositoryCompared) | 3 | 0 |
 | [A repository kept in memory](repository.md#RepositoryInMemory) | 5 | 0 |
 | [Runs kept in memory](repository.md#RunsInMemory) | 1 | 0 |
+| [A token a file holds](repository.md#TokenInAFile) | 3 | 0 |
 | [A server in memory](running.md#ServerInMemory) | 5 | 0 |
 | [Documents in JSON](tooling.md#AnswersInJson) | 1 | 0 |
 | [A browser kept in memory](tooling.md#BrowserInMemory) | 2 | 0 |
@@ -124,6 +127,7 @@ What a port answers alone, or a failure caught
 | [Propagate](commands.md#Propagate) | 4 | 0 |
 | [The browser keeps the preferences](platform.md#BrowserPreferences) | 2 | 0 |
 | [The browser keeps the screen awake](platform.md#BrowserWakeLock) | 1 | 0 |
+| [A token a file holds](repository.md#TokenInAFile) | 1 | 0 |
 
 <a id="internal"></a>
 

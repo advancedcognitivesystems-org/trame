@@ -34,10 +34,10 @@ Package · `Language`
 
 - Owner: trame
 - Name: trame
-- Version: 184
+- Version: 185
 - How it joins the graph: language
 - Where it comes from: path
-- Its path: ../../generations/g184
+- Its path: ../../generations/g185
 - Serves: Who acts is declared once
 
 ## Team · People
@@ -51,6 +51,7 @@ Actor · `Claude`
 - What it is: agent
 - Identities: github, advancedcognitivesystems-ai
 - Public key: ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPtIhfXmTr4KEQedTUlsv8Lg1LmBpi/PnKcOjicDL6aS
+- Token: { github: { at: .config/claude-github/token, lives: file, until: 2027-12-22 } }
 - Serves: Who acts is declared once
 
 ### ghalaax
@@ -214,6 +215,18 @@ Release · `R0_4_6`
 - Language: shared
 - Serves: Who acts is declared once
 
+### Version 0.4.7
+
+Release · `R0_4_7`
+
+- Released by: trame
+- Version: 0.4.7
+- Released on: 2026-12-27
+- What changes: Claude declares its token on GitHub: in a file only rtx2's user reads, at .config/claude-github/token from its home, until 22 December 2027 (g185), awaiting the approval of ghalaax, who answers for Claude's actor
+- Fingerprint: 3c97891e3b712749
+- Language: shared
+- Serves: Who acts is declared once
+
 ## Team · SDLC
 
 ### How a pull request is checked on GitHub
@@ -254,7 +267,7 @@ Artefact · `PullRequestWorkflow` · **held**
 
 ### The people of the repository
 
-Artefact · `TheLibrary` · **unknown**
+Artefact · `TheLibrary` · **held**
 
 - Owner: trame
 - Path: src
@@ -263,7 +276,7 @@ Artefact · `TheLibrary` · **unknown**
 
 ### The next version
 
-Shipment · `NextVersion` · **unknown**
+Shipment · `NextVersion` · **held**
 
 - Owner: trame
 - Target: version
@@ -333,9 +346,9 @@ Package · `stdLibrary`
 
 - Owner: trame
 - Name: std
-- Version: 0.62.0
+- Version: 0.63.0
 - How it joins the graph: library
-- Its path: ../../std/releases/0.62.0
+- Its path: ../../std/releases/0.63.0
 - Serves: Who acts is declared once
 
 ### What the libraries offer, taken: CommandsOnAMachine

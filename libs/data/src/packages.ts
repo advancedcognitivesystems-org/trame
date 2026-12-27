@@ -9,13 +9,13 @@ import { DataDescribedOnce } from "./product"
  * Trame
  * The language the project is written in, at the generation that started it: its owner moves it by an amendment.
  */
-export const Language = pkg({ owner: "trame", packageName: "trame", version: "184", joins: "language", at: "../../generations/g184", serves: [DataDescribedOnce] })
+export const Language = pkg({ owner: "trame", packageName: "trame", version: "185", joins: "language", at: "../../generations/g185", serves: [DataDescribedOnce] })
 
 /**
  * std
  * A library the project builds on, at the version the language's home uses.
  */
-export const stdLibrary = pkg({ owner: "trame", packageName: "std", version: "0.62.0", joins: "library", at: "../../std/releases/0.62.0", serves: [DataDescribedOnce] })
+export const stdLibrary = pkg({ owner: "trame", packageName: "std", version: "0.63.0", joins: "library", at: "../../std/releases/0.63.0", serves: [DataDescribedOnce] })
 
 /**
  * The library of continuous integration
@@ -32,7 +32,7 @@ export const ContinuousIntegration = pkg({
  * Who works on Trame's repository, declared once as actors (C4): every owner of this project names one of them.
  */
 export const People = pkg({
-  owner: "trame", packageName: "team", version: "0.4.6", joins: "library", from: "path", at: "../team/releases/0.4.6",
+  owner: "trame", packageName: "team", version: "0.4.7", joins: "library", from: "path", at: "../team/releases/0.4.7",
   serves: [DataDescribedOnce],
 })
 

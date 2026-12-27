@@ -12,7 +12,7 @@ import {
   PreferencesStore, MemoryPreferences, SpeechVoice, SpeechHeard, WrittenSpeech, ScreenAwake, ScreenKeptAwake, AwakeInMemory, AnimationFrames, TimeTurned,
   FramesByHand,
 } from "./platform"
-import { EarlierVersions, Files, FilesKept, FilesInMemory, HeadlessBrowser, BrowserScripted, BrowserInMemory, ProgramRunsInMemory, ProgramRunsKept, AnswersInJson, CommandLines, CommandLineRead, LongOptions, LineWords, StandardOptions, QuestionsInMemory, QuestionsKept } from "./tooling"
+import { CommandLanguage, EarlierVersions, Files, FilesKept, FilesInMemory, HeadlessBrowser, BrowserScripted, BrowserInMemory, ProgramRunsInMemory, ProgramRunsKept, AnswersInJson, CommandLines, CommandLineRead, LongOptions, LineWords, StandardOptions, QuestionsInMemory, QuestionsKept } from "./tooling"
 import { JsonFormatting } from "./text"
 import { foreign, type Document } from "#trame/kernel"
 import type { Trigger } from "#trame/kinds/entry-point"
@@ -34,7 +34,7 @@ import { HtmlMarkup, CssStyleSheets, TypeScript } from "./languages"
 import { Counts, Sequences } from "./algebra"
 import { ExitStatus, DetailedExitCodes, Posix } from "./system"
 import { RepositoryApi, RepositoryKept, RepositoryInMemory, RepositoryCompared, EnvironmentCompared } from "./repository"
-import { PlatformMembers, MembersKept, MembersInMemory, MembersCompared, type MemberRight } from "./repository"
+import { PlatformMembers, MembersKept, MembersInMemory, MembersCompared, AccessJudged, type MemberRight, type AccessAsked } from "./repository"
 import { TheCaller, CallerInMemory } from "./access"
 import type { EnvironmentSettings, EnvironmentState, RepositorySettings, RepositoryState } from "./repository"
 import { PullRequests } from "./repository"
@@ -721,7 +721,7 @@ export const SiteMadeFromItsProjects = scenario({
 
 /**
  * Onboarded by role
- * trame onboard on the sample project: the machine asked first; the shipment of bea's role shipped by her; ada's two
+ * trame onboard on the sample project: the machine asked first, for the person who onboards (std 0.63.0); the shipment of bea's role shipped by her; ada's two
  * shipped as dry runs, one that would change something, said left to ada with her line, and one already as the graph
  * decides; then a dry run that fails, said left to ada unread. The machine that fails, or a step that fails, stops it
  * there; ada, who holds both roles, ships every step and leaves none (std 0.58.0; the steps the graph's since 0.60.0).
@@ -751,7 +751,9 @@ export const OnboardedByRole = scenario({
     if (!forge || !registry || !mine || !asks) return
     runs.answerIn(posix.currentDirectory, forge.ref, detailed.changes)
     const done = await asked(data.me)
-    const expected = [machine, ...data.mine.map((ref) => line(ref, data.me)), ...data.theirs.map((s) => [...line(s.ref, data.me), dryRun])]
+    // The machine asked for the person who onboards (std 0.63.0), then their steps, then the others' as dry runs.
+    const doctor = (by: string) => [...machine, engine.by, by]
+    const expected = [doctor(data.me), ...data.mine.map((ref) => line(ref, data.me)), ...data.theirs.map((s) => [...line(s.ref, data.me), dryRun])]
     check(checks.onboardedByRole(), done.status === exit.success && argsSince(counts.zero) === JSON.stringify(expected)
       && runs.runs().every((r) => r.dir === posix.currentDirectory)
       && JSON.stringify(done.body) === JSON.stringify([
@@ -777,7 +779,7 @@ export const OnboardedByRole = scenario({
     const everything = await asked(data.other)
     check(checks.onboardingAll(), everything.status === exit.success
       && JSON.stringify(everything.body) === JSON.stringify([say.onboarded(data.other), say.awaitsYourAct(data.act.title)])
-      && argsSince(all) === JSON.stringify([machine, ...[...data.mine, ...data.theirs.map((s) => s.ref)].sort().map((ref) => line(ref, data.other))]))
+      && argsSince(all) === JSON.stringify([doctor(data.other), ...[...data.mine, ...data.theirs.map((s) => s.ref)].sort().map((ref) => line(ref, data.other))]))
   },
 })
 
@@ -1464,4 +1466,72 @@ export const EachWayOfMergingPlayed = adr({
   rejected: { "The ways wired directly by the scenarios": "a project that chooses one by a binding would find it reached directly, not through its port" },
   serves: [RealizedOnce],
   appliedBy: [ByAPersonPlayed, WhenItHoldsPlayed],
+})
+
+
+// A person's access judged (std 0.63.0) ---------------------------------------------------------------------------------
+
+/**
+ * Tokens as a platform answers for them
+ * The day they are judged, GitHub's rights in order, and each case: what Ada's actor declares and the role she is given
+ * on her repository, what the platform says of the token, and whether it holds.
+ */
+export const AccessScenarioData = decision<{
+  platform: string
+  handle: string
+  today: string
+  order: readonly string[]
+  cases: Readonly<Record<string, { expected: AccessAsked["expected"]; found: AccessAsked["found"]; holds: boolean }>>
+}>({
+  owner: "trame",
+  value: {
+    platform: "github",
+    handle: "ada",
+    today: "2026-12-27",
+    order: ["read", "triage", "write", "maintain", "admin"],
+    cases: {
+      "a greater right, her login written otherwise": {
+        expected: { login: "ada", given: { right: "write", place: "ada/garden" }, until: "2027-12-22" }, found: { login: "Ada", right: "admin", until: "2027-12-22" }, holds: true,
+      },
+      "refused by the platform": { expected: { login: "ada", until: "2027-12-22" }, found: {}, holds: false },
+      "no login declared": { expected: { until: "2027-12-22" }, found: { login: "ada", until: "2027-12-22" }, holds: false },
+      "someone else's": { expected: { login: "ada", until: "2027-12-22" }, found: { login: "bea", until: "2027-12-22" }, holds: false },
+      "an end the platform does not give": { expected: { login: "ada", until: "2027-12-22" }, found: { login: "ada" }, holds: false },
+      "an end the actor does not declare": { expected: { login: "ada" }, found: { login: "ada", until: "2027-12-22" }, holds: false },
+      "another end": { expected: { login: "ada", until: "2027-12-22" }, found: { login: "ada", until: "2027-06-01" }, holds: false },
+      "ended": { expected: { login: "ada", until: "2026-12-01" }, found: { login: "ada", until: "2026-12-01" }, holds: false },
+      "a lesser right": { expected: { login: "ada", given: { right: "write", place: "ada/garden" } }, found: { login: "ada", right: "read" }, holds: false },
+      "no right": { expected: { login: "ada", given: { right: "write", place: "ada/garden" } }, found: { login: "ada" }, holds: false },
+      "near its end": { expected: { login: "ada", until: "2027-01-10" }, found: { login: "ada", until: "2027-01-10" }, holds: true },
+      "without end nor role": { expected: { login: "ada" }, found: { login: "ada" }, holds: true },
+    },
+  },
+})
+
+/**
+ * What the judgement of a token is checked by
+ */
+export const AccessChecks = catalog({
+  owner: "trame",
+  language: CommandLanguage,
+  messages: () => ({
+    judged: (name: string, holds: boolean) => `a token ${name} ${holds ? "holds" : "does not hold"}`,
+  }),
+})
+
+/**
+ * A person's tokens judged as decided
+ * Each case of a token as its platform answers for it holds or not as decided; one near its end says so (std 0.63.0).
+ */
+export const AccessJudgedOnItsCases = scenario({
+  owner: "trame",
+  verifies: [AccessJudged],
+  env: Test,
+  deps: { judged: AccessJudged, data: AccessScenarioData, checks: AccessChecks },
+  body: ({ judged, data, checks }) => async (check) => {
+    const { platform, handle, order, today } = data
+    for (const [name, { expected, found, holds }] of Object.entries(data.cases)) {
+      check(checks.judged(name, holds), judged({ platform, handle, order, expected, found, today }).holds === holds)
+    }
+  },
 })

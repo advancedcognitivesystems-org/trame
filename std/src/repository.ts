@@ -9,13 +9,15 @@ import { implementation } from "#trame/kinds/implementation"
 import { fn } from "#trame/kinds/function"
 import { adr } from "#trame/kinds/adr"
 import { decision } from "#trame/kinds/decision"
+import { catalog } from "#trame/kinds/catalog"
+import { daysBetween } from "#trame/kernel"
 import { NodeCli, NodeEvents, ExitStatus, NodeEncodings } from "./system"
 import { Texts, ValueTypes, Counts } from "./algebra"
 import { TextFile } from "./text"
 import { RealizedOnce, CitedNotCopied } from "./product"
 import { Sha256 } from "./algorithms"
 import { Time, s as seconds, type Duration } from "./measures"
-import { EarlierVersions } from "./tooling"
+import { EarlierVersions, CommandLanguage, PersonNeeds } from "./tooling"
 
 // The settings of a repository on GitHub, as a project's graph decides them: its main branch receives nothing but pull
 // requests, which pass the checks the graph names and as many approvals as it says; GitHub may merge one once it holds,
@@ -1245,4 +1247,174 @@ export const HistoryWhereTheRepositoryKeepsIt = adr({
   },
   serves: [RealizedOnce],
   appliedBy: [EarlierVersions, PlaceOnGitHubSettings, HistoryOnGitHub],
+})
+
+
+// A person's tokens: where each lives, and what it may do (std 0.63.0) -------------------------------------------------
+
+/**
+ * Where std reads a token
+ * The places of a token std answers for, as an actor's declaration names them (lives): a file only its owner reads. A
+ * library offers its platform's places besides (libs/github: the login GitHub's command line keeps, named gh).
+ */
+export const TokenLives = vocabulary({
+  owner: "trame",
+  serves: [RealizedOnce],
+  words: { file: "A file the person alone reads, at its path from their home" },
+})
+
+/** What one place gives of a token (std 0.63.0): the token, or why it gives none. */
+export interface TokenRead {
+  readonly token?: string
+  readonly why?: string
+}
+
+/** A place a token lives in: the word an actor's declaration names it by, and what it reads there for a platform. */
+export interface TokenPlace {
+  readonly place: string
+  read(platform: string, at: string | undefined): Promise<TokenRead>
+}
+
+/**
+ * Where a token lives
+ * The extension point of the places a person keeps their tokens in (std 0.63.0): each add-on says the word an actor's
+ * declaration names it by and reads a platform's token there. What checks a person's access on a platform picks the one
+ * their declaration names; the token never leaves the process that asks.
+ */
+export const TokenPlaces = extensionPoint<TokenPlace>({ owner: "trame", declaredEffects: { place: [], read: ["read", "process", "asynchronous"] } })
+
+/**
+ * A file only its owner reads
+ * The bits of a file's mode by which its group and the others may read, write or run it: a token's file holds none.
+ */
+export const PrivateFiles = standard({
+  owner: "trame",
+  serves: [CitedNotCopied],
+  source: "POSIX.1-2017, <sys/stat.h>: S_IRWXG (00070) and S_IRWXO (00007), the permission bits of the file's group and of the others",
+  url: "https://pubs.opengroup.org/onlinepubs/9699919799/basedefs/sys_stat.h.html",
+  constants: {
+    othersBits: { value: 0o077, meaning: "The bits by which another than its owner may read, write or run the file" },
+  },
+})
+
+/**
+ * What std says of a person's tokens
+ */
+export const AccessWords = catalog({
+  owner: "trame",
+  language: CommandLanguage,
+  messages: () => ({
+    fileUnsaid: () => "the declaration says no path for the file",
+    fileMissing: (path: string) => `no file can be read at ${path}`,
+    fileOpen: (path: string) => `${path} may be read by others than its owner: make it theirs alone (chmod 600)`,
+    fileEmpty: (path: string) => `${path} holds no token`,
+    refused: (handle: string, platform: string) => `${platform} refuses the token ${handle} declares: renew it`,
+    noLogin: (handle: string, platform: string) => `${handle} declares no login on ${platform}, where the token would act for them`,
+    notTheirs: (handle: string, platform: string, login: string, theirs: string) => `the token ${handle} declares on ${platform} is ${login}'s, not ${theirs}'s`,
+    endUndeclared: (handle: string, platform: string, day: string) => `${platform} ends the token of ${handle} on ${day}, which the actor does not declare`,
+    endUnknown: (handle: string, platform: string, day: string) => `${handle} declares their token on ${platform} ends on ${day}, and ${platform} gives it no end`,
+    endOther: (handle: string, platform: string, day: string, declared: string) => `${platform} ends the token of ${handle} on ${day}, not on ${declared} as declared`,
+    ended: (handle: string, platform: string, day: string) => `the token of ${handle} on ${platform} ended on ${day}: renew it, and declare its end`,
+    lesser: (handle: string, platform: string, place: string, held: string | undefined, given: string) => `the token of ${handle} on ${platform} holds ${held ?? "no right"} on ${place}, where their roles give ${given}`,
+    near: (handle: string, platform: string, days: number, day: string) => `the token of ${handle} on ${platform} ends in ${days} days, on ${day}: renew it before`,
+    holds: (handle: string, platform: string, login: string, held: { right: string; place: string } | undefined, day: string | undefined) =>
+      [`${handle} on ${platform}: ${login}`, ...(held === undefined ? [] : [`${held.right} on ${held.place}`]), ...(day === undefined ? [] : [`until ${day}`])].join(", "),
+  }),
+})
+
+/**
+ * When a token's end is near
+ * Decided on 27 December: a token's end is said a month before, time to renew it and declare its new end.
+ */
+export const TokenEndNear = decision<{ days: number }>({
+  owner: "trame",
+  value: { days: 30 },
+  rejected: { "A week": "a token renewed by an administrator, an organization's settings changed, take longer than a week to come back" },
+})
+
+/**
+ * A token a file holds
+ * Reads the token a file holds at its path from the person's home (an absolute path as it is), its spaces and lines
+ * left out; a file that others than its owner may read, or that holds nothing, gives none, saying why (std 0.63.0).
+ */
+export const TokenInAFile = implementation({
+  owner: "trame", implements: [TokenPlaces],
+  deps: { lives: TokenLives, modes: PrivateFiles, encodings: NodeEncodings, counts: Counts, say: AccessWords },
+  body: code.file("./code/platform/token-in-a-file.ts"),
+})
+
+/** The rights a project decides on a place of a platform (std 0.63.0): who, by their login there, holds which. */
+export interface DecidedOnAPlatform {
+  readonly platform: string
+  readonly place: string
+  decided(): readonly MemberRight[]
+}
+
+/**
+ * The rights a project's roles give
+ * The extension point of what a project decides each person holds on a place of a platform (std 0.63.0): each add-on
+ * its choice makes says the platform, the place, and who holds which right there by the graph's roles. What gives the
+ * roles on the platform reads it, and what checks a person's token there.
+ */
+export const MembersDecided = extensionPoint<DecidedOnAPlatform>({ owner: "trame", declaredEffects: { platform: [], place: [], decided: [] } })
+
+/** What a token's access is judged against, and what its platform says of it (std 0.63.0). */
+export interface AccessAsked {
+  readonly platform: string
+  readonly handle: string
+  /** The platform's rights, the least first. */
+  readonly order: readonly string[]
+  /** The person's login there, the right their roles give on a place, the end they declare. */
+  readonly expected: { readonly login?: string; readonly given?: { readonly right: string; readonly place: string }; readonly until?: string }
+  /** What the platform says: whose it is (nothing when it refuses it), the right it holds on the place, its end. */
+  readonly found: { readonly login?: string; readonly right?: string; readonly until?: string }
+  readonly today: string
+}
+
+/**
+ * A person's access judged
+ * A token holds when its platform accepts it, it is the person's, its end is the one they declare and not past, and it
+ * holds on the place at least the right their roles give; it holds and says so when its end is near (std 0.63.0).
+ */
+export const AccessJudged = fn({
+  owner: "trame",
+  serves: [RealizedOnce],
+  deps: { near: TokenEndNear, counts: Counts, say: AccessWords },
+  body: ({ near, counts, say }) => (asked: AccessAsked): { holds: boolean; says: string } => {
+    const { platform, handle, order, expected, found, today } = asked
+    const fails = (says: string) => ({ holds: false, says })
+    if (found.login === undefined) return fails(say.refused(handle, platform))
+    if (expected.login === undefined) return fails(say.noLogin(handle, platform))
+    if (found.login.toLowerCase() !== expected.login.toLowerCase()) return fails(say.notTheirs(handle, platform, found.login, expected.login))
+    if (found.until === undefined) {
+      if (expected.until !== undefined) return fails(say.endUnknown(handle, platform, expected.until))
+    } else {
+      if (expected.until === undefined) return fails(say.endUndeclared(handle, platform, found.until))
+      if (found.until !== expected.until) return fails(say.endOther(handle, platform, found.until, expected.until))
+      if (daysBetween(today, found.until) < counts.zero) return fails(say.ended(handle, platform, found.until))
+    }
+    const { given } = expected
+    const held = found.right === undefined ? undefined : order.indexOf(found.right)
+    if (given !== undefined && (held === undefined || held < order.indexOf(given.right))) return fails(say.lesser(handle, platform, given.place, found.right, given.right))
+    const left = found.until === undefined ? undefined : daysBetween(today, found.until)
+    if (left !== undefined && left <= near.days) return { holds: true, says: say.near(handle, platform, left, String(found.until)) }
+    return { holds: true, says: say.holds(handle, platform, found.login, given === undefined ? undefined : { right: String(found.right), place: given.place }, found.until) }
+  },
+})
+
+/**
+ * A person's tokens, declared and checked
+ * Where a person's tokens live, and what each may do, are checked where the person works, before anything needs them.
+ */
+export const TokensDeclaredAndChecked = adr({
+  owner: "trame",
+  context: "A token lived where its person put it, unsaid: Claude's on GitHub in a file of rtx2, ghalaax's in gh's login; nothing said whose it was, what it could do, when it ended, until a command failed for want of it.",
+  consequences: "An actor declares each token, by platform, where it lives and its end (g185), never the token; trame doctor --by asks the add-ons of PersonNeeds, which read it where it lives (TokenPlaces), ask its platform whose it is, what it holds on the place a project's roles give rights on (MembersDecided) and when it ends, and judge it (AccessJudged): said a month before its end (TokenEndNear).",
+  rejected: {
+    "The token in the graph": "a secret, which a repository shows to whoever reads it",
+    "Checked when a command needs it": "a person learns their token fails in the middle of what it does, on a shipment or a merge",
+    "A step of trame onboard only": "decided by ghalaax on 27 December: trame doctor --by, which onboard runs first",
+  },
+  serves: [RealizedOnce],
+  appliedBy: [TokenInAFile, AccessJudged, TokenPlaces, MembersDecided, PersonNeeds],
 })

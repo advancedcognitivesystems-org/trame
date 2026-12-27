@@ -262,7 +262,9 @@ How a version becomes available is declared in the graph, with the kinds `role`,
   (g119) the program runs in the engine's process and reaches its modules. A command named like one of the engine's
   replaces it; a name the engine keeps (`init`, `doctor`, `help`, `manifest`) or a view has is an error (`command-hidden`).
 - An extension point (`extensionPoint<C>`, g120) is answered by every realization one choice makes, in its order
-  (pattern `Plugin`): `trame doctor` asks the add-ons of std's `MachineNeeds`, `trame init` calls those of
+  (pattern `Plugin`): `trame doctor` asks the add-ons of std's `MachineNeeds`, and with `--by <handle>` those of
+  `PersonNeeds` for that person (g185: the tokens their actor declares, by platform, where each lives and its end,
+  never the token; GitHub says whose it is, what it holds, when it ends), `trame init` calls those of
   `ProjectRepairs`. `trame init` in a project repairs it: only what lacks, never over a file, nothing the second time.
   A check with `command: EngineCommand.doctor` (g122) proves the project's add-ons to doctor; `trame ship` runs it.
   Questions of the machine without a provider (system, Node, Git) are in `libs/machine`, settings by the project's port

@@ -652,6 +652,11 @@ const body = () => ({
   actorMachine: () => "a machine",
   actorTeamWithoutMembers: () => "A team of nobody: name its members",
   actorSortUnknown: (word: string) => `Is ${word}, which is no sort of actor (a person, a team, an agent, a machine)`,
+  actorTokens: () => "Token",
+  actorTokenLives: (lives: string, at: string | undefined, until: string | undefined) =>
+    [`lives in ${lives}`, ...(at === undefined ? [] : [`at ${at}`]), ...(until === undefined ? [] : [`until ${until}`])].join(", "),
+  actorTokenForm: (platform: string) => `Declares a token on ${platform} without saying where it lives, or with an end that is no day: no doctor can find it, nor judge its end`,
+  actorTokenEnded: (platform: string, day: string) => `Its token on ${platform} ended on ${day}: declare the one that replaces it`,
   actorKeyForm: (key: string) => `Declares ${key}, which is no public key in OpenSSH's form (its type, then the key in base64, without comment): no signature would ever be counted as its`,
   actorDeclaredTwice: (name: string, other: string) => `${name} is declared again by “${other}”, which says otherwise: one actor, one declaration`,
   actorPeopleUndeclared: (names: string) => `Holds ${names}, whom no actor of the graph declares: declare them, or name those it declares`,

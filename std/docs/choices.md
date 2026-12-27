@@ -229,7 +229,7 @@ Context: A command of the library reads its settings through its ports: a scenar
 
 ### The members of the scenarios
 
-`MembersOfTheScenarios` · `src/scenarios.ts:1128` · status: **held**
+`MembersOfTheScenarios` · `src/scenarios.ts:1130` · status: **held**
 
 In the library's scenarios, who holds which right on a platform is kept in memory, the platform's rights GitHub's.
 
@@ -252,7 +252,7 @@ Context: A platform's members are changed only by an administrator, with a token
 
 ### The formats of the scenarios
 
-`FormatsOfTheScenarios` · `src/scenarios.ts:1193` · status: **held**
+`FormatsOfTheScenarios` · `src/scenarios.ts:1195` · status: **held**
 
 In the library's scenarios, a command's documents are written in JSON, the format the library offers.
 
@@ -275,7 +275,7 @@ Context: The library offers one format of its own; Markdown and text are libs/do
 
 ### The scenarios' history, on GitHub
 
-`HistoryOfTheScenarios` · `src/scenarios.ts:1206` · status: **held**
+`HistoryOfTheScenarios` · `src/scenarios.ts:1208` · status: **held**
 
 In the library's scenarios, a project's earlier versions are read on GitHub, where the scenarios say it is.
 
@@ -298,7 +298,7 @@ Context: The library offers one place a project's history is read at, GitHub: it
 
 ### Each way of merging where it is played
 
-`ByAPersonPlayed` · `src/scenarios.ts:1413` · status: **held**
+`ByAPersonPlayed` · `src/scenarios.ts:1415` · status: **held**
 
 The ways of merging by a person and once it holds, each chosen in an environment of its own; the way unless people decided is chosen where the other scenarios run.
 
@@ -321,7 +321,7 @@ Context:
 
 ### Merged when it holds, where it is played
 
-`WhenItHoldsPlayed` · `src/scenarios.ts:1415` · status: **held**
+`WhenItHoldsPlayed` · `src/scenarios.ts:1417` · status: **held**
 
 In [Merged when it holds](scenarios.md#WhenItHolds):
 

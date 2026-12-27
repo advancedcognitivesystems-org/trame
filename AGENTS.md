@@ -68,6 +68,7 @@ the repository, `npx trame` runs the same launcher, installed from npm):
 ./trame.sh assemble <component> --env <environment>
 ./trame.sh audit                       # the registry's reports on the packages, kept as evidence
 ./trame.sh coverage --by <name> [--at <date>]   # what the scenarios run, measured in a process of its own, recorded as your evidence (libs/commands', g158)
+./trame.sh doctor [--by <handle>]       # the machine runs the project; with --by, what the person needs on it: their tokens, whose, what they hold, their end (g185)
 ./trame.sh install                     # the packages the project reads, installed from their lockfiles where they lie (with those of the projects it reads, g175), as a run plan installs them on a runner; kept by the engine, asked by the launcher when they are missing (g174)
 ./trame.sh manifest                    # the packages of the graph and the import map of the language and its libraries, written into package.json; installs them when the lockfile disagrees (g100); the project's tsconfig.json, as the engine reads it (g162)
 ./trame.sh upgrade [package…]          # each package of Trame the project references to the newest version its origin holds, then the manifest (g100)
@@ -232,7 +233,14 @@ the type and the key, without comment), as `ssh-keygen -Y sign` does for the nam
 agent it went through, declares: a record changed afterwards no longer matches its seal, is not counted, and is an
 error naming it. Trame chooses `OurWaysOfSealing` (SSH, then attribution) on a machine, attribution in its scenarios;
 an agent in a container thrown away and a runner of GitHub hold no key, and seal by attribution. Each person declares
-their own key on their actor, never another's. Whether the keys declared are those GitHub publishes is libs/signatures'
+their own key on their actor, never another's. So with its tokens (g185, ADR `TokensAskedWhereTheyWork`, decided by
+ghalaax on 27 December): an actor that acts on a platform declares each token by platform, where it lives (a word of
+std's `TokenPlaces`: `file`, at a path from the person's home, a file only they read; `gh`, the login GitHub's command
+line keeps) and its end, never the token (`tokens: { github: { lives: "file", at: ".config/claude-github/token",
+until: "2027-12-22" } }`); `trame doctor --by <handle>` reads it where it lives and asks GitHub whose it is, when it
+ends and what it holds on the repository against what the roles give (libs/github's `GitHubAccess`, std's
+`AccessJudged`, Trame's `RightsOnItsRepository`), said a month before its end (`TokenEndNear`); `trame ship` gives
+doctor `--by` too, and a generation ships once its shipper's access is asked (`AccessAsked`). Whether the keys declared are those GitHub publishes is libs/signatures'
 command `keys` (`PublishedKeys`, `SigningKeysOnGitHub`), which Trame's check `KeysAsPublished` runs at each merge. Never write `evidence/`
 by hand, and never record evidence in someone else's name: attribute what you run to yourself. An agent gives
 evidence for one of a role's people only under a delegation of that role still in force (C4, g115): `trame evidence
@@ -277,7 +285,7 @@ shipment marked `onboarding: true` with the role that ships it (`by`): Trame's `
 `NpmSet` (libs/npm 0.6.0's `npm-onboard`: each package's first version, npm's placeholder deprecated, its workflow
 trusted again), all by the `Administrators`. Each person onboards with one command, run as often as wanted:
 `./trame.sh onboard --by <handle>` (std's `Onboard`, chosen in Local only, `OnboardingOfStd`) asks the machine first
-(`trame doctor`, whoever runs it), ships each step whose role holds them, in the graph's order, and stops at the first
+(`trame doctor --by <handle>`, whoever runs it: the machine, then their tokens), ships each step whose role holds them, in the graph's order, and stops at the first
 that fails; then it ships each other step as a dry run, which changes nothing, and says it already as the graph decides,
 left to its role's people with the line they type, or left to them unread when the dry run fails. The project answers
 only the words of its line (`OnboardingSettings`: Trame's `OurOnboarding`); never another's step. An administrator of the repository ships it, with their own
@@ -556,7 +564,8 @@ std's (`ReferenceSyntax` in `#std/engine`, std 0.30.0). libs/commands writes its
   on it receives the list (`readonly C[]`), none when nothing is chosen, each add-on whole, with every effect its
   contract declares; two choices that extend the same point in one environment are an error
   (`extension-order-ambiguous`). The commands the engine keeps take add-ons this way: `trame doctor` asks what the
-  realizations of std's `MachineNeeds` ask (Trame: `PlaywrightBrowserInstalled`), `trame init` calls those of
+  realizations of std's `MachineNeeds` ask (Trame: `PlaywrightBrowserInstalled`), then with `--by <handle>` what those
+  of std's `PersonNeeds` ask of that person, given their actor as declared that day (g185), `trame init` calls those of
   `ProjectRepairs`; each runs whatever the others did, and the command ends in failure saying which failed. A check
   that names the command (`command: EngineCommand.doctor`, g122) proves the project's add-ons: `trame ship` runs the
   command. The engine's own questions are add-ons too, of its extension point `EngineNeeds`, chosen in Trame's graph

@@ -496,10 +496,10 @@ Package · `Language`
 
 - Owner: trame
 - Name: trame
-- Version: 184
+- Version: 185
 - How it joins the graph: language
 - Where it comes from: path
-- Its path: ../generations/g184
+- Its path: ../generations/g185
 - Serves: A shipment runs elsewhere as it runs here
 
 ### The people of the repository
@@ -508,10 +508,10 @@ Package · `People`
 
 - Owner: trame
 - Name: team
-- Version: 0.4.6
+- Version: 0.4.7
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: ../libs/team/releases/0.4.6
+- Its path: ../libs/team/releases/0.4.7
 - Serves: A shipment runs elsewhere as it runs here
 
 ## Continuous integration · Product
@@ -920,9 +920,9 @@ Package · `stdLibrary`
 
 - Owner: trame
 - Name: std
-- Version: 0.62.0
+- Version: 0.63.0
 - How it joins the graph: library
-- Its path: ../std/releases/0.62.0
+- Its path: ../std/releases/0.63.0
 - Serves: A shipment runs elsewhere as it runs here
 
 ### What the libraries offer, taken: CommandsOnAMachine

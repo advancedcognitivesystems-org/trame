@@ -525,7 +525,10 @@ done and which wait for whom. Until g182 the onboarding was a list Trame decided
 who ships what. Since g183 an approval of an amendment or a removal is evidence too, its owner's act (ADR "An approval
 is its owner's signed act"): `trame evidence <amendment> approved --by <name>`, sealed, tied to the amendment as
 written, refused to its author; `trame onboard` asks each owner, one question each, what awaits their act, a member
-of the team that owns it too, libs/team's included (g184: the compilation says who answers for an owner). `trame
+of the team that owns it too, libs/team's included (g184: the compilation says who answers for an owner). Since g185
+the machine is asked for the person who onboards: `trame doctor --by <handle>` reads each token their actor declares
+where it lives (a file only they read, gh's login) and asks the platform whose it is, what it holds and when it ends,
+against what their roles give; the graph holds where a token lives and its end, never the token. `trame
 evidence <node> passed|failed --by <name>`
 records what a person gives (a check by hand, a review, where an artefact was deployed), refused to someone who is not
 of the role, or to the author when the role reviews only others' work. In `trame dev` the page gives it too (g146): a

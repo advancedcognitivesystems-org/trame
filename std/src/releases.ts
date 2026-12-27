@@ -941,3 +941,16 @@ export const R0_62_0 = release({
   language: "shared",
   serves: [CallersNamed, ChosenCommands, CitedNotCopied, KnownDesigns, RealizedOnce, SharedOperations, SharedRules, VersionsThatHold],
 })
+
+/**
+ * Version 0.63.0
+ */
+export const R0_63_0 = release({
+  owner: "trame",
+  version: "0.63.0",
+  date: "2026-12-27",
+  what: "trame doctor --by asks what a person needs on the machine (PersonNeeds, g185): a token read where its actor says it lives (TokenPlaces: TokenInAFile, a file only its owner reads), judged by AccessJudged against the rights a project's roles give (MembersDecided), said a month before its end (TokenEndNear); trame onboard asks the machine for the person who onboards",
+  fingerprint: "f9e7bf7802d1d9f4",
+  language: "shared",
+  serves: [CallersNamed, ChosenCommands, CitedNotCopied, KnownDesigns, RealizedOnce, SharedOperations, SharedRules, VersionsThatHold],
+})

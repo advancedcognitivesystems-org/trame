@@ -2,7 +2,7 @@
 
 *The choices that shape the product without being values, in force on 27 December 2026: why each was taken, what was rejected, and the nodes that apply it.*
 
-> **19 architecture decisions, 17 held by the nodes that apply them**
+> **20 architecture decisions, 18 held by the nodes that apply them**
 
 | Decision | Status | Applied by |
 |---|---|---|
@@ -17,6 +17,7 @@
 | [A repository is set by its project's graph](repository.md#RepositoryThroughItsApi) | **held** | [An environment compared with its settings](repository.md#EnvironmentCompared), [The parts of an environment](repository.md#EnvironmentParts), [GitHub's command line](repository.md#GitHubCliRepository), [Where an identity is kept](repository.md#IdentityPlaces), [How GitHub merges a pull request](repository.md#MergeMethods), [A repository on GitHub](repository.md#RepositoryApi), [A repository compared with its settings](repository.md#RepositoryCompared), [A repository kept in memory](repository.md#RepositoryInMemory), [The repositories a scenario keeps](repository.md#RepositoryKept), [The parts of a repository's settings](repository.md#RepositoryParts) |
 | [What a run kept comes back by a pull request](repository.md#RunsBroughtBack) | **held** | [The artefact that keeps a shipment's evidence](repository.md#EvidenceArtefacts), [GitHub's command line, for runs](repository.md#GitHubCliRuns), [The runs of a repository](repository.md#Runs), [Runs kept in memory](repository.md#RunsInMemory), [The runs a scenario keeps](repository.md#RunsKept) |
 | [A page carries its day; its history is where the repository keeps it](repository.md#HistoryWhereTheRepositoryKeepsIt) | **held** | [A project's history on GitHub](repository.md#HistoryOnGitHub), [Where a project is on GitHub](repository.md#PlaceOnGitHubSettings), [Where the earlier versions are read](tooling.md#EarlierVersions) |
+| [A person's tokens, declared and checked](repository.md#TokensDeclaredAndChecked) | **held** | [A person's access judged](repository.md#AccessJudged), [The rights a project's roles give](repository.md#MembersDecided), [A token a file holds](repository.md#TokenInAFile), [Where a token lives](repository.md#TokenPlaces), [What a person needs on the machine](tooling.md#PersonNeeds) |
 | [A command that keeps running asks the machine through ports](running.md#RunningThroughPorts) | **held** | [A clock stopped](running.md#ClockStopped), [Serving HTTP](running.md#HttpServing), [Lines kept](running.md#LinesInMemory), [Printing as it goes](running.md#LinesPrinted), [The machine's clock](running.md#MachineClock), [The machine's timers](running.md#MachineTimers), [A server of Node.js](running.md#NodeHttpServing), [A server in memory](running.md#ServerInMemory), [The standard output](running.md#StandardOutput), [The clock](running.md#TheClock), [Timers](running.md#Waiting) |
 | [Members kept in memory, in the scenarios](scenarios.md#MembersPlayedInMemory) | **held** | [The members of the scenarios](scenarios.md#MembersOfTheScenarios) |
 | [How the library's scenarios run](scenarios.md#HowTheScenariosRun) | **held** | [The project of the onboarding's scenario, compiled by the engine that plays it](scenarios.md#CompiledByTheEngine), [The formats of the scenarios](scenarios.md#FormatsOfTheScenarios), [The scenarios' history, on GitHub](scenarios.md#HistoryOfTheScenarios), [In memory](scenarios.md#InMemory), [Read by the engine that builds](scenarios.md#ReadInTheEngine), [The scenarios' settings](scenarios.md#ScenarioSettings), [Waiting on the machine](scenarios.md#WaitingAsAPersonWould) |
@@ -188,7 +189,7 @@ Consequences: Each service is a port with its effects; the browser's realization
 
 ### How a pull request merges is a strategy
 
-`MergingAsStrategies` · `src/repository.ts:89` · status: **held** · published
+`MergingAsStrategies` · `src/repository.ts:91` · status: **held** · published
 
 Three ways of merging, each a strategy of one port, which a project chooses where its commands and its workflows are written: the command that opens a pull request and the writer of its workflow ask the way, never a word for it.
 
@@ -208,7 +209,7 @@ Consequences: The port Merging answers whether a person merges a pull request, g
 
 ### A repository is set by its project's graph
 
-`RepositoryThroughItsApi` · `src/repository.ts:956` · status: **held** · published
+`RepositoryThroughItsApi` · `src/repository.ts:958` · status: **held** · published
 
 The settings of a repository are a decision of the project's graph, applied through a port of the library and read back: realized once for a machine (GitHub's command line) and once in memory. So are its deployment environments (std 0.38.0): who approves a job that deploys there, and from which branch.
 
@@ -229,7 +230,7 @@ Consequences: A project decides its settings (RepositorySettings) and applies th
 
 ### What a run kept comes back by a pull request
 
-`RunsBroughtBack` · `src/repository.ts:1173` · status: **held** · published
+`RunsBroughtBack` · `src/repository.ts:1175` · status: **held** · published
 
 The evidence a stage records on GitHub is kept there by its workflow and attested by GitHub; a command brings it back into the project, refused while a file is not attested for the repository, and the project's evidence reaches main by a pull request, as any change (D2).
 
@@ -250,7 +251,7 @@ Consequences: The workflow keeps the evidence as an artefact and has GitHub atte
 
 ### A page carries its day; its history is where the repository keeps it
 
-`HistoryWhereTheRepositoryKeepsIt` · `src/repository.ts:1238` · status: **held** · published
+`HistoryWhereTheRepositoryKeepsIt` · `src/repository.ts:1240` · status: **held** · published
 
 An exported page carries the day it was exported; its earlier days and versions are read where the project's repository keeps them, which the page links to (std 0.46.0).
 
@@ -267,6 +268,28 @@ Consequences: Each add-on of EarlierVersions a project chooses gives a place the
 - Serves: [Ports of the platform, realized once](product.md#RealizedOnce)
 - Applied by: [Where the earlier versions are read](tooling.md#EarlierVersions), [Where a project is on GitHub](repository.md#PlaceOnGitHubSettings), [A project's history on GitHub](repository.md#HistoryOnGitHub)
 - Adopted by: [An exported page carries its day](../.trame/commands/docs/commands.md#ExportedForItsDay)
+
+<a id="TokensDeclaredAndChecked"></a>
+
+### A person's tokens, declared and checked
+
+`TokensDeclaredAndChecked` · `src/repository.ts:1409` · status: **held** · published
+
+Where a person's tokens live, and what each may do, are checked where the person works, before anything needs them.
+
+Context: A token lived where its person put it, unsaid: Claude's on GitHub in a file of rtx2, ghalaax's in gh's login; nothing said whose it was, what it could do, when it ended, until a command failed for want of it.
+
+Consequences: An actor declares each token, by platform, where it lives and its end (g185), never the token; trame doctor --by asks the add-ons of PersonNeeds, which read it where it lives (TokenPlaces), ask its platform whose it is, what it holds on the place a project's roles give rights on (MembersDecided) and when it ends, and judge it (AccessJudged): said a month before its end (TokenEndNear).
+
+| Rejected | Why |
+|---|---|
+| The token in the graph | a secret, which a repository shows to whoever reads it |
+| Checked when a command needs it | a person learns their token fails in the middle of what it does, on a shipment or a merge |
+| A step of trame onboard only | decided by ghalaax on 27 December: trame doctor --by, which onboard runs first |
+
+- Decided by: trame
+- Serves: [Ports of the platform, realized once](product.md#RealizedOnce)
+- Applied by: [A token a file holds](repository.md#TokenInAFile), [A person's access judged](repository.md#AccessJudged), [Where a token lives](repository.md#TokenPlaces), [The rights a project's roles give](repository.md#MembersDecided), [What a person needs on the machine](tooling.md#PersonNeeds)
 
 ## Standard library · Running
 
@@ -296,7 +319,7 @@ Consequences: A library's command that keeps running is played in memory like an
 
 ### Members kept in memory, in the scenarios
 
-`MembersPlayedInMemory` · `src/scenarios.ts:1141` · status: **held** · published
+`MembersPlayedInMemory` · `src/scenarios.ts:1143` · status: **held** · published
 
 The library's scenarios play the members of a platform kept in memory, an add-on of PlatformMembers (std 0.57.0).
 
@@ -316,7 +339,7 @@ Consequences: The library's scenarios choose MembersInMemory as the add-on of Pl
 
 ### How the library's scenarios run
 
-`HowTheScenariosRun` · `src/scenarios.ts:1350` · status: **held** · published
+`HowTheScenariosRun` · `src/scenarios.ts:1352` · status: **held** · published
 
 Every port the library's code touches is played in memory, by the realizations the library offers for that (they keep their port's promise, as a project's scenarios need); a command's settings are the scenario's own; the library judges as the language says (a way the judgment library offers, since 1 December); its languages are read by the engine that builds it, whose grammars no library carries.
 
@@ -337,7 +360,7 @@ Consequences: A project that judges harder chooses EveryWarning or one of its ow
 
 ### Every way of merging is played
 
-`EachWayOfMergingPlayed` · `src/scenarios.ts:1460` · status: **held** · published
+`EachWayOfMergingPlayed` · `src/scenarios.ts:1462` · status: **held** · published
 
 One environment chooses one way: the others are played in environments of the library's own.
 
@@ -422,7 +445,7 @@ Consequences: The library chooses judgment's way AsTheLanguageSays where its bui
 
 ### The SDLC's tooling is realized once
 
-`ToolingAsPorts` · `src/tooling.ts:724` · status: **held** · published
+`ToolingAsPorts` · `src/tooling.ts:732` · status: **held** · published
 
 The files of a project and a headless browser are ports of the library, each realized for a machine and in memory: every project's checks and deployments use them, and play them in scenarios, rather than calling the machine itself.
 

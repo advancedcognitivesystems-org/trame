@@ -1108,9 +1108,22 @@
           "file": "std/text.TextFile",
           "texts": "std/algebra.Texts",
           "counts": "std/algebra.Counts",
+          "people": "command-scenarios.DoctorPeople",
           "messages": "messages.ScenarioMessages"
         },
         "body": "(function)"
+      }
+    },
+    {
+      "id": "command-scenarios.DoctorPeople",
+      "kind": "decision",
+      "title": "Who the doctor is asked for",
+      "fields": {
+        "owner": "trame",
+        "value": {
+          "person": "karim",
+          "stranger": "mallory"
+        }
       }
     },
     {
@@ -2358,7 +2371,9 @@
           "engine": "doctor.EngineNeeds",
           "terminal": "architecture.Terminal",
           "messages": "messages.CommandMessages",
-          "addOns": "commands.AddOns"
+          "addOns": "commands.AddOns",
+          "named": "commands.ActorNamed",
+          "values": "std/algebra.ValueTypes"
         },
         "body": {
           "file": "./code/commands/doctor.ts",
@@ -5659,10 +5674,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "github",
-        "version": "0.1.0",
+        "version": "0.2.0",
         "joins": "library",
         "from": "path",
-        "at": "libs/github/releases/0.1.0"
+        "at": "libs/github/releases/0.2.0"
       }
     },
     {
@@ -5808,10 +5823,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "team",
-        "version": "0.4.6",
+        "version": "0.4.7",
         "joins": "library",
         "from": "path",
-        "at": "libs/team/releases/0.4.6"
+        "at": "libs/team/releases/0.4.7"
       }
     },
     {
@@ -5834,10 +5849,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "std",
-        "version": "0.62.0",
+        "version": "0.63.0",
         "joins": "library",
         "from": "path",
-        "at": "std/releases/0.62.0"
+        "at": "std/releases/0.63.0"
       }
     },
     {
@@ -7547,7 +7562,7 @@
       "id": "principles.ShippedThroughTheGraph",
       "kind": "adr",
       "title": "A version ships through the graph",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "context": "Two products ship differently (a page placed where it is served, an engine frozen into a generation) and their pipelines lived in scripts and in their authors' heads: nothing said what had been checked, by whom, on which version, nor why a version could go.",
@@ -9191,6 +9206,20 @@
         "fingerprint": "a4d431f286b7d173",
         "language": "shared",
         "archive": "27bda903c4786fb8"
+      }
+    },
+    {
+      "id": "releases.G185",
+      "kind": "release",
+      "title": "Generation 185",
+      "fields": {
+        "owner": "trame",
+        "version": "g185",
+        "date": "2026-12-27",
+        "what": "trame doctor --by <handle> asks, after the machine, what the person needs on it: the add-ons of std's PersonNeeds, given their actor as declared that day; an actor declares its tokens, by platform, where each lives and its end",
+        "fingerprint": "60d1cf547a5a1060",
+        "language": "shared",
+        "archive": "041b04337ea0ec0c"
       }
     },
     {
@@ -11402,6 +11431,16 @@
       }
     },
     {
+      "id": "sdlc.AccessAsked",
+      "kind": "check",
+      "title": "The person's access is asked",
+      "status": "unknown",
+      "fields": {
+        "owner": "trame",
+        "command": "doctor"
+      }
+    },
+    {
       "id": "sdlc.Administrators",
       "kind": "role",
       "title": "Trame's administrators",
@@ -11980,7 +12019,7 @@
       "id": "sdlc.NextGeneration",
       "kind": "shipment",
       "title": "The next generation",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "target": "generation"
@@ -12028,7 +12067,7 @@
       "id": "sdlc.NpmWorkflow",
       "kind": "artifact",
       "title": "The npm workflow",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "path": ".github/workflows/trame-npm.yml",
@@ -12477,7 +12516,7 @@
       "id": "sdlc.PullRequestWorkflow",
       "kind": "artifact",
       "title": "The pull requests' workflow",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "path": ".github/workflows/trame-pull-request.yml",
@@ -12748,10 +12787,25 @@
       }
     },
     {
+      "id": "sdlc.RightsOnItsRepository",
+      "kind": "function",
+      "title": "The rights Trame's roles give on its repository",
+      "status": "unknown",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "decided": "sdlc.PeopleDecided",
+          "repository": "sdlc.TheRepository",
+          "places": "std/repository.IdentityPlaces"
+        },
+        "body": "(function)"
+      }
+    },
+    {
       "id": "sdlc.RunnersWritten",
       "kind": "shipment",
       "title": "The files that run it elsewhere",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "target": "repository"
@@ -12903,7 +12957,7 @@
       "id": "sdlc.SiteWorkflow",
       "kind": "artifact",
       "title": "The site's workflow",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "path": ".github/workflows/trame-site.yml",
@@ -12978,6 +13032,31 @@
         "value": {
           "name": "advancedcognitivesystems-org/trame"
         }
+      }
+    },
+    {
+      "id": "sdlc.TokensAskedWhereTheyWork",
+      "kind": "adr",
+      "title": "Each person's tokens, declared and checked",
+      "status": "unknown",
+      "fields": {
+        "owner": "trame",
+        "context": "Claude's token on GitHub lived in a file of rtx2, ghalaax's in gh's login, and nothing said whose each was, what it could do or when it ended: a command found out by failing, a shipment or a merge half done.",
+        "consequences": "Each actor declares its tokens, by platform, where each lives and its end, never the token (g185); trame doctor --by, which trame onboard runs first, asks GitHub whose the token is, when it ends and what it holds on Trame's repository against what Trame's roles give (RightsOnItsRepository), said a month before its end. A generation ships once its people's access is asked (AccessAsked).",
+        "rejected": {
+          "The agents' tokens only": "decided by ghalaax on 27 December: every actor who acts on a platform, a person's gh login as an agent's file",
+          "A step of trame onboard only": "decided by ghalaax on 27 December: trame doctor --by, so that a person asks it whenever they want",
+          "Presence alone": "decided by ghalaax on 27 December: whose it is, its rights and its end, which a token there may lack"
+        }
+      }
+    },
+    {
+      "id": "sdlc.TokensOnTheMachine",
+      "kind": "binding",
+      "title": "Each person's tokens, where they work",
+      "status": "unknown",
+      "fields": {
+        "owner": "trame"
       }
     },
     {
@@ -15295,6 +15374,11 @@
     {
       "from": "command-scenarios.DoctorAsks",
       "to": "messages.CommandMessages",
+      "kind": "deps"
+    },
+    {
+      "from": "command-scenarios.DoctorAsks",
+      "to": "command-scenarios.DoctorPeople",
       "kind": "deps"
     },
     {
@@ -17700,6 +17784,11 @@
     {
       "from": "commands.Doctor",
       "to": "commands.AddOns",
+      "kind": "deps"
+    },
+    {
+      "from": "commands.Doctor",
+      "to": "commands.ActorNamed",
       "kind": "deps"
     },
     {
@@ -23788,6 +23877,16 @@
       "kind": "assembledBy"
     },
     {
+      "from": "releases.G185",
+      "to": "architecture.TrameCli",
+      "kind": "component"
+    },
+    {
+      "from": "releases.G185",
+      "to": "releases.G184",
+      "kind": "assembledBy"
+    },
+    {
       "from": "releases.G19",
       "to": "architecture.TrameCli",
       "kind": "component"
@@ -25688,6 +25787,16 @@
       "kind": "deps"
     },
     {
+      "from": "sdlc.AccessAsked",
+      "to": "sdlc.Maintainers",
+      "kind": "by"
+    },
+    {
+      "from": "sdlc.AccessAsked",
+      "to": "sdlc.RightsOnItsRepository",
+      "kind": "verifies"
+    },
+    {
       "from": "sdlc.AdvanceAGeneration",
       "to": "product.ExecutableSpecification",
       "kind": "serves"
@@ -26275,6 +26384,11 @@
     {
       "from": "sdlc.NextGeneration",
       "to": "sdlc.PeopleRead",
+      "kind": "requires"
+    },
+    {
+      "from": "sdlc.NextGeneration",
+      "to": "sdlc.AccessAsked",
       "kind": "requires"
     },
     {
@@ -27008,6 +27122,21 @@
       "kind": "environments"
     },
     {
+      "from": "sdlc.RightsOnItsRepository",
+      "to": "product.ExecutableSpecification",
+      "kind": "serves"
+    },
+    {
+      "from": "sdlc.RightsOnItsRepository",
+      "to": "sdlc.PeopleDecided",
+      "kind": "deps"
+    },
+    {
+      "from": "sdlc.RightsOnItsRepository",
+      "to": "sdlc.TheRepository",
+      "kind": "deps"
+    },
+    {
       "from": "sdlc.RunnersWritten",
       "to": "sdlc.PullRequestWorkflow",
       "kind": "ships"
@@ -27186,6 +27315,31 @@
       "from": "sdlc.TheEngineOnNpm",
       "to": "sdlc.NpmSettings",
       "kind": "appliedBy"
+    },
+    {
+      "from": "sdlc.TokensAskedWhereTheyWork",
+      "to": "product.ExecutableSpecification",
+      "kind": "serves"
+    },
+    {
+      "from": "sdlc.TokensAskedWhereTheyWork",
+      "to": "sdlc.TokensOnTheMachine",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "sdlc.TokensAskedWhereTheyWork",
+      "to": "sdlc.RightsOnItsRepository",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "sdlc.TokensOnTheMachine",
+      "to": "sdlc.RightsOnItsRepository",
+      "kind": "chooses"
+    },
+    {
+      "from": "sdlc.TokensOnTheMachine",
+      "to": "architecture.Local",
+      "kind": "environments"
     },
     {
       "from": "sdlc.TrameOnboarding",

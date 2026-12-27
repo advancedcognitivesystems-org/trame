@@ -150,6 +150,10 @@
       "statement": "b6055573",
       "rejected": "6a09e667"
     },
+    "command-scenarios.DoctorPeople": {
+      "statement": "def5566d",
+      "rejected": "6a09e667"
+    },
     "command-scenarios.LibraryTeam": {
       "statement": "ae64d109",
       "rejected": "6a09e667"
@@ -1187,6 +1191,12 @@
       "until": "6a09e667",
       "patch": "5bb9ed56",
       "amends": "a10d03ea"
+    },
+    "sdlc.TokensAskedWhereTheyWork": {
+      "statement": "b8a287cd",
+      "context": "fce83e27",
+      "consequences": "14e08274",
+      "rejected": "57782dd1"
     },
     "sdlc.TrameSiteParts": {
       "statement": "f0830015",

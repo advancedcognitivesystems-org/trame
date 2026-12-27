@@ -4,7 +4,7 @@
 
 | Owner | To decide or settle | Errors | To watch | Owns |
 |---|---|---|---|---|
-| trame | 0 | 0 | 6 | 430 |
+| trame | 0 | 0 | 2 | 444 |
 
 <a id="trame"></a>
 
@@ -12,11 +12,7 @@
 
 | Severity | Code | What | Where | Owner | Consequence |
 |---|---|---|---|---|---|
-| warning | `coverage-awaited` | 23 nodes of code a scenario or a rule's cases check, with branches they must run each way, and no measure of what they run that speaks of the code as it is: trame coverage measures it | evidence | trame |  |
-| warning | `artifact-stale` | Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again | [The npm workflow](sdlc.md#NpmWorkflow) | trame |  |
-| warning | `artifact-stale` | Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again | [The pull requests' workflow](sdlc.md#PullRequestWorkflow) | trame |  |
-| warning | `shipment-awaits` | To ship: The npm workflow is unknown | [The files that run it elsewhere](sdlc.md#RunnersWritten) | trame |  |
-| warning | `shipment-awaits` | To ship: The pull requests' workflow is unknown | [The files that run it elsewhere](sdlc.md#RunnersWritten) | trame |  |
+| warning | `coverage-awaited` | 24 nodes of code a scenario or a rule's cases check, with branches they must run each way, and no measure of what they run that speaks of the code as it is: trame coverage measures it | evidence | trame |  |
 | warning | `port-unrealized` | No realization, in any environment | [Where a package comes from](tooling.md#PackageSources) | trame |  |
 
 ### Owns
@@ -206,9 +202,12 @@
 | [Version 0.60.0](releases.md#R0_60_0) | Release |  |
 | [Version 0.61.0](releases.md#R0_61_0) | Release |  |
 | [Version 0.62.0](releases.md#R0_62_0) | Release |  |
+| [Version 0.63.0](releases.md#R0_63_0) | Release |  |
 | [Version 0.7.0](releases.md#R0_7_0) | Release |  |
 | [Version 0.8.0](releases.md#R0_8_0) | Release |  |
 | [Version 0.9.0](releases.md#R0_9_0) | Release |  |
+| [A person's access judged](repository.md#AccessJudged) | Function | **held** |
+| [What std says of a person's tokens](repository.md#AccessWords) | Message catalog |  |
 | [The automatic merge](repository.md#AutoMerge) | Port |  |
 | [The automatic merge, by GitHub's command line](repository.md#AutoMergeByGitHubCli) | Implementation |  |
 | [The automatic merge, in a session of Claude Code](repository.md#AutoMergeInAClaudeSession) | Implementation |  |
@@ -234,6 +233,7 @@
 | [A page carries its day; its history is where the repository keeps it](repository.md#HistoryWhereTheRepositoryKeepsIt) | Architecture decision | **held** |
 | [Where an identity is kept](repository.md#IdentityPlaces) | Vocabulary |  |
 | [Members compared with what the roles give](repository.md#MembersCompared) | Function | **held** |
+| [The rights a project's roles give](repository.md#MembersDecided) | Port |  |
 | [Members kept in memory](repository.md#MembersInMemory) | Function | **held** |
 | [The members a scenario keeps](repository.md#MembersKept) | Port |  |
 | [Merged by a person](repository.md#MergedByAPerson) | Function | **held** |
@@ -245,6 +245,7 @@
 | [Where a project is on GitHub](repository.md#PlaceOnGitHubSettings) | Port |  |
 | [The platform of the members kept in memory](repository.md#PlatformInMemory) | Decision |  |
 | [The members of a platform](repository.md#PlatformMembers) | Port |  |
+| [A file only its owner reads](repository.md#PrivateFiles) | Standard |  |
 | [Pull requests](repository.md#PullRequests) | Port |  |
 | [Pull requests kept in memory](repository.md#PullRequestsInMemory) | Function | **held** |
 | [The pull requests a scenario keeps](repository.md#PullRequestsKept) | Port |  |
@@ -259,6 +260,11 @@
 | [What a run kept comes back by a pull request](repository.md#RunsBroughtBack) | Architecture decision | **held** |
 | [Runs kept in memory](repository.md#RunsInMemory) | Function | **held** |
 | [The runs a scenario keeps](repository.md#RunsKept) | Port |  |
+| [When a token's end is near](repository.md#TokenEndNear) | Decision |  |
+| [A token a file holds](repository.md#TokenInAFile) | Implementation |  |
+| [Where std reads a token](repository.md#TokenLives) | Vocabulary |  |
+| [Where a token lives](repository.md#TokenPlaces) | Port |  |
+| [A person's tokens, declared and checked](repository.md#TokensDeclaredAndChecked) | Architecture decision | **held** |
 | [A clock stopped](running.md#ClockStopped) | Function | **held** |
 | [Serving HTTP](running.md#HttpServing) | Port |  |
 | [Lines kept](running.md#LinesInMemory) | Function | **held** |
@@ -275,6 +281,9 @@
 | [The standard output](running.md#StandardOutput) | Implementation |  |
 | [The clock](running.md#TheClock) | Port |  |
 | [Timers](running.md#Waiting) | Port |  |
+| [What the judgement of a token is checked by](scenarios.md#AccessChecks) | Message catalog |  |
+| [A person's tokens judged as decided](scenarios.md#AccessJudgedOnItsCases) | Scenario | **held** |
+| [Tokens as a platform answers for them](scenarios.md#AccessScenarioData) | Decision |  |
 | [Each way of merging where it is played](scenarios.md#ByAPersonPlayed) | Technical choice | **held** |
 | [Who calls, kept in memory](scenarios.md#CallerKeptInMemory) | Scenario | **held** |
 | [The project of the onboarding's scenario, compiled by the engine that plays it](scenarios.md#CompiledByTheEngine) | Technical choice | **held** |
@@ -336,15 +345,15 @@
 | [What people decided is merged by a person](sdlc.md#MergedByPeopleWhenTheyDecided) | Architecture decision | **held** |
 | [The next version](sdlc.md#NextVersion) | Shipment | **held** |
 | [How a version is published on npm](sdlc.md#NpmSettings) | Decision |  |
-| [The npm workflow](sdlc.md#NpmWorkflow) | Artefact | **unknown** |
+| [The npm workflow](sdlc.md#NpmWorkflow) | Artefact | **held** |
 | [On npm](sdlc.md#OnNpm) | Shipment | **held** |
 | [Merged once it holds, unless people decided](sdlc.md#OurWayOfMerging) | Technical choice | **held** |
 | [Its packages safe](sdlc.md#PackagesSafe) | Obligation |  |
 | [How a pull request is checked on GitHub](sdlc.md#PullRequestsOnGitHub) | Decision |  |
-| [The pull requests' workflow](sdlc.md#PullRequestWorkflow) | Artefact | **unknown** |
+| [The pull requests' workflow](sdlc.md#PullRequestWorkflow) | Artefact | **held** |
 | [Its requirements held](sdlc.md#RequirementsServed) | Obligation |  |
 | [Its rules held](sdlc.md#RulesHeld) | Obligation |  |
-| [The files that run it elsewhere](sdlc.md#RunnersWritten) | Shipment | **unknown** |
+| [The files that run it elsewhere](sdlc.md#RunnersWritten) | Shipment | **held** |
 | [What it states, published](sdlc.md#StatementsPublished) | Obligation |  |
 | [The standard library](sdlc.md#TheLibrary) | Artefact | **held** |
 | [How a version is made](sdlc.md#VersionMode) | Policy |  |
@@ -398,6 +407,7 @@
 | [The sources of each origin](tooling.md#OriginSources) | Port |  |
 | [Where a package comes from](tooling.md#PackageOrigins) | Vocabulary |  |
 | [Where a package comes from](tooling.md#PackageSources) | Port |  |
+| [What a person needs on the machine](tooling.md#PersonNeeds) | Port |  |
 | [Playwright's API](tooling.md#PlaywrightApi) | Standard |  |
 | [Chromium, driven by Playwright](tooling.md#PlaywrightBrowser) | Implementation |  |
 | [Playwright's browser, installed](tooling.md#PlaywrightBrowserInstalled) | Implementation |  |

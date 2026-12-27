@@ -2832,10 +2832,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "trame",
-        "version": "184",
+        "version": "185",
         "joins": "language",
         "from": "path",
-        "at": "../generations/g184"
+        "at": "../generations/g185"
       }
     },
     {
@@ -2845,10 +2845,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "team",
-        "version": "0.4.6",
+        "version": "0.4.7",
         "joins": "library",
         "from": "path",
-        "at": "../libs/team/releases/0.4.6"
+        "at": "../libs/team/releases/0.4.7"
       }
     },
     {
@@ -4161,6 +4161,19 @@
       }
     },
     {
+      "id": "releases.R0_63_0",
+      "kind": "release",
+      "title": "Version 0.63.0",
+      "fields": {
+        "owner": "trame",
+        "version": "0.63.0",
+        "date": "2026-12-27",
+        "what": "trame doctor --by asks what a person needs on the machine (PersonNeeds, g185): a token read where its actor says it lives (TokenPlaces: TokenInAFile, a file only its owner reads), judged by AccessJudged against the rights a project's roles give (MembersDecided), said a month before its end (TokenEndNear); trame onboard asks the machine for the person who onboards",
+        "fingerprint": "f9e7bf7802d1d9f4",
+        "language": "shared"
+      }
+    },
+    {
       "id": "releases.R0_7_0",
       "kind": "release",
       "title": "Version 0.7.0",
@@ -4197,6 +4210,30 @@
         "what": "The vocabulary Directions for the way a rule follows an edge; what Playwright asks once installed (its Chromium), for the plan of a run elsewhere; the current directory of POSIX",
         "fingerprint": "bb918531117eb046",
         "language": "shared"
+      }
+    },
+    {
+      "id": "repository.AccessJudged",
+      "kind": "function",
+      "title": "A person's access judged",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "near": "repository.TokenEndNear",
+          "counts": "algebra.Counts",
+          "say": "repository.AccessWords"
+        },
+        "body": "(function)"
+      }
+    },
+    {
+      "id": "repository.AccessWords",
+      "kind": "catalog",
+      "title": "What std says of a person's tokens",
+      "fields": {
+        "owner": "trame",
+        "messages": "(function)"
       }
     },
     {
@@ -5151,6 +5188,20 @@
       }
     },
     {
+      "id": "repository.MembersDecided",
+      "kind": "port",
+      "title": "The rights a project's roles give",
+      "fields": {
+        "owner": "trame",
+        "declaredEffects": {
+          "platform": [],
+          "place": [],
+          "decided": []
+        },
+        "extension": true
+      }
+    },
+    {
       "id": "repository.MembersInMemory",
       "kind": "function",
       "title": "Members kept in memory",
@@ -5289,6 +5340,22 @@
           ]
         },
         "extension": true
+      }
+    },
+    {
+      "id": "repository.PrivateFiles",
+      "kind": "standard",
+      "title": "A file only its owner reads",
+      "fields": {
+        "owner": "trame",
+        "source": "POSIX.1-2017, <sys/stat.h>: S_IRWXG (00070) and S_IRWXO (00007), the permission bits of the file's group and of the others",
+        "url": "https://pubs.opengroup.org/onlinepubs/9699919799/basedefs/sys_stat.h.html",
+        "constants": {
+          "othersBits": {
+            "value": 63,
+            "meaning": "The bits by which another than its owner may read, write or run the file"
+          }
+        }
       }
     },
     {
@@ -5539,6 +5606,83 @@
       }
     },
     {
+      "id": "repository.TokenEndNear",
+      "kind": "decision",
+      "title": "When a token's end is near",
+      "fields": {
+        "owner": "trame",
+        "value": {
+          "days": 30
+        },
+        "rejected": {
+          "A week": "a token renewed by an administrator, an organization's settings changed, take longer than a week to come back"
+        }
+      }
+    },
+    {
+      "id": "repository.TokenInAFile",
+      "kind": "implementation",
+      "title": "A token a file holds",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "lives": "repository.TokenLives",
+          "modes": "repository.PrivateFiles",
+          "encodings": "system.NodeEncodings",
+          "counts": "algebra.Counts",
+          "say": "repository.AccessWords"
+        },
+        "body": {
+          "file": "./code/platform/token-in-a-file.ts",
+          "language": "typescript"
+        }
+      }
+    },
+    {
+      "id": "repository.TokenLives",
+      "kind": "vocabulary",
+      "title": "Where std reads a token",
+      "fields": {
+        "owner": "trame",
+        "words": {
+          "file": "A file the person alone reads, at its path from their home"
+        }
+      }
+    },
+    {
+      "id": "repository.TokenPlaces",
+      "kind": "port",
+      "title": "Where a token lives",
+      "fields": {
+        "owner": "trame",
+        "declaredEffects": {
+          "place": [],
+          "read": [
+            "read",
+            "process",
+            "asynchronous"
+          ]
+        },
+        "extension": true
+      }
+    },
+    {
+      "id": "repository.TokensDeclaredAndChecked",
+      "kind": "adr",
+      "title": "A person's tokens, declared and checked",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "context": "A token lived where its person put it, unsaid: Claude's on GitHub in a file of rtx2, ghalaax's in gh's login; nothing said whose it was, what it could do, when it ended, until a command failed for want of it.",
+        "consequences": "An actor declares each token, by platform, where it lives and its end (g185), never the token; trame doctor --by asks the add-ons of PersonNeeds, which read it where it lives (TokenPlaces), ask its platform whose it is, what it holds on the place a project's roles give rights on (MembersDecided) and when it ends, and judge it (AccessJudged): said a month before its end (TokenEndNear).",
+        "rejected": {
+          "The token in the graph": "a secret, which a repository shows to whoever reads it",
+          "Checked when a command needs it": "a person learns their token fails in the middle of what it does, on a shipment or a merge",
+          "A step of trame onboard only": "decided by ghalaax on 27 December: trame doctor --by, which onboard runs first"
+        }
+      }
+    },
+    {
       "id": "running.ClockStopped",
       "kind": "function",
       "title": "A clock stopped",
@@ -5721,6 +5865,186 @@
         "declaredEffects": [
           "time"
         ]
+      }
+    },
+    {
+      "id": "scenarios.AccessChecks",
+      "kind": "catalog",
+      "title": "What the judgement of a token is checked by",
+      "fields": {
+        "owner": "trame",
+        "messages": "(function)"
+      }
+    },
+    {
+      "id": "scenarios.AccessJudgedOnItsCases",
+      "kind": "scenario",
+      "title": "A person's tokens judged as decided",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "judged": "repository.AccessJudged",
+          "data": "scenarios.AccessScenarioData",
+          "checks": "scenarios.AccessChecks"
+        },
+        "body": "(function)"
+      }
+    },
+    {
+      "id": "scenarios.AccessScenarioData",
+      "kind": "decision",
+      "title": "Tokens as a platform answers for them",
+      "fields": {
+        "owner": "trame",
+        "value": {
+          "platform": "github",
+          "handle": "ada",
+          "today": "2026-12-27",
+          "order": [
+            "read",
+            "triage",
+            "write",
+            "maintain",
+            "admin"
+          ],
+          "cases": {
+            "a greater right, her login written otherwise": {
+              "expected": {
+                "login": "ada",
+                "given": {
+                  "right": "write",
+                  "place": "ada/garden"
+                },
+                "until": "2027-12-22"
+              },
+              "found": {
+                "login": "Ada",
+                "right": "admin",
+                "until": "2027-12-22"
+              },
+              "holds": true
+            },
+            "refused by the platform": {
+              "expected": {
+                "login": "ada",
+                "until": "2027-12-22"
+              },
+              "found": {},
+              "holds": false
+            },
+            "no login declared": {
+              "expected": {
+                "until": "2027-12-22"
+              },
+              "found": {
+                "login": "ada",
+                "until": "2027-12-22"
+              },
+              "holds": false
+            },
+            "someone else's": {
+              "expected": {
+                "login": "ada",
+                "until": "2027-12-22"
+              },
+              "found": {
+                "login": "bea",
+                "until": "2027-12-22"
+              },
+              "holds": false
+            },
+            "an end the platform does not give": {
+              "expected": {
+                "login": "ada",
+                "until": "2027-12-22"
+              },
+              "found": {
+                "login": "ada"
+              },
+              "holds": false
+            },
+            "an end the actor does not declare": {
+              "expected": {
+                "login": "ada"
+              },
+              "found": {
+                "login": "ada",
+                "until": "2027-12-22"
+              },
+              "holds": false
+            },
+            "another end": {
+              "expected": {
+                "login": "ada",
+                "until": "2027-12-22"
+              },
+              "found": {
+                "login": "ada",
+                "until": "2027-06-01"
+              },
+              "holds": false
+            },
+            "ended": {
+              "expected": {
+                "login": "ada",
+                "until": "2026-12-01"
+              },
+              "found": {
+                "login": "ada",
+                "until": "2026-12-01"
+              },
+              "holds": false
+            },
+            "a lesser right": {
+              "expected": {
+                "login": "ada",
+                "given": {
+                  "right": "write",
+                  "place": "ada/garden"
+                }
+              },
+              "found": {
+                "login": "ada",
+                "right": "read"
+              },
+              "holds": false
+            },
+            "no right": {
+              "expected": {
+                "login": "ada",
+                "given": {
+                  "right": "write",
+                  "place": "ada/garden"
+                }
+              },
+              "found": {
+                "login": "ada"
+              },
+              "holds": false
+            },
+            "near its end": {
+              "expected": {
+                "login": "ada",
+                "until": "2027-01-10"
+              },
+              "found": {
+                "login": "ada",
+                "until": "2027-01-10"
+              },
+              "holds": true
+            },
+            "without end nor role": {
+              "expected": {
+                "login": "ada"
+              },
+              "found": {
+                "login": "ada"
+              },
+              "holds": true
+            }
+          }
+        }
       }
     },
     {
@@ -7113,7 +7437,7 @@
       "id": "sdlc.NpmWorkflow",
       "kind": "artifact",
       "title": "The npm workflow",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "path": "../.github/workflows/std-npm.yml",
@@ -7180,7 +7504,7 @@
       "id": "sdlc.PullRequestWorkflow",
       "kind": "artifact",
       "title": "The pull requests' workflow",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "path": "../.github/workflows/std-pull-request.yml",
@@ -7207,7 +7531,7 @@
       "id": "sdlc.RunnersWritten",
       "kind": "shipment",
       "title": "The files that run it elsewhere",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "target": "repository"
@@ -8231,6 +8555,24 @@
             "read"
           ]
         }
+      }
+    },
+    {
+      "id": "tooling.PersonNeeds",
+      "kind": "port",
+      "title": "What a person needs on the machine",
+      "fields": {
+        "owner": "trame",
+        "declaredEffects": {
+          "ask": [
+            "read",
+            "process",
+            "network",
+            "time",
+            "asynchronous"
+          ]
+        },
+        "extension": true
       }
     },
     {
@@ -13368,6 +13710,46 @@
       "kind": "serves"
     },
     {
+      "from": "releases.R0_63_0",
+      "to": "product.CallersNamed",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_63_0",
+      "to": "product.ChosenCommands",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_63_0",
+      "to": "product.CitedNotCopied",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_63_0",
+      "to": "product.KnownDesigns",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_63_0",
+      "to": "product.RealizedOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_63_0",
+      "to": "product.SharedOperations",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_63_0",
+      "to": "product.SharedRules",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_63_0",
+      "to": "product.VersionsThatHold",
+      "kind": "serves"
+    },
+    {
       "from": "releases.R0_7_0",
       "to": "product.CitedNotCopied",
       "kind": "serves"
@@ -13436,6 +13818,31 @@
       "from": "releases.R0_9_0",
       "to": "product.SharedRules",
       "kind": "serves"
+    },
+    {
+      "from": "repository.AccessJudged",
+      "to": "product.RealizedOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "repository.AccessJudged",
+      "to": "repository.TokenEndNear",
+      "kind": "deps"
+    },
+    {
+      "from": "repository.AccessJudged",
+      "to": "algebra.Counts",
+      "kind": "deps"
+    },
+    {
+      "from": "repository.AccessJudged",
+      "to": "repository.AccessWords",
+      "kind": "deps"
+    },
+    {
+      "from": "repository.AccessWords",
+      "to": "tooling.CommandLanguage",
+      "kind": "language"
     },
     {
       "from": "repository.AutoMergeByGitHubCli",
@@ -13908,6 +14315,11 @@
       "kind": "appliedBy"
     },
     {
+      "from": "repository.PrivateFiles",
+      "to": "product.CitedNotCopied",
+      "kind": "serves"
+    },
+    {
       "from": "repository.PullRequestsInMemory",
       "to": "product.RealizedOnce",
       "kind": "serves"
@@ -14068,6 +14480,71 @@
       "kind": "implements"
     },
     {
+      "from": "repository.TokenInAFile",
+      "to": "repository.TokenPlaces",
+      "kind": "implements"
+    },
+    {
+      "from": "repository.TokenInAFile",
+      "to": "repository.TokenLives",
+      "kind": "deps"
+    },
+    {
+      "from": "repository.TokenInAFile",
+      "to": "repository.PrivateFiles",
+      "kind": "deps"
+    },
+    {
+      "from": "repository.TokenInAFile",
+      "to": "system.NodeEncodings",
+      "kind": "deps"
+    },
+    {
+      "from": "repository.TokenInAFile",
+      "to": "algebra.Counts",
+      "kind": "deps"
+    },
+    {
+      "from": "repository.TokenInAFile",
+      "to": "repository.AccessWords",
+      "kind": "deps"
+    },
+    {
+      "from": "repository.TokenLives",
+      "to": "product.RealizedOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "repository.TokensDeclaredAndChecked",
+      "to": "product.RealizedOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "repository.TokensDeclaredAndChecked",
+      "to": "repository.TokenInAFile",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "repository.TokensDeclaredAndChecked",
+      "to": "repository.AccessJudged",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "repository.TokensDeclaredAndChecked",
+      "to": "repository.TokenPlaces",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "repository.TokensDeclaredAndChecked",
+      "to": "repository.MembersDecided",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "repository.TokensDeclaredAndChecked",
+      "to": "tooling.PersonNeeds",
+      "kind": "appliedBy"
+    },
+    {
       "from": "running.ClockStopped",
       "to": "product.RealizedOnce",
       "kind": "serves"
@@ -14216,6 +14693,36 @@
       "from": "running.StandardOutput",
       "to": "running.LinesPrinted",
       "kind": "implements"
+    },
+    {
+      "from": "scenarios.AccessChecks",
+      "to": "tooling.CommandLanguage",
+      "kind": "language"
+    },
+    {
+      "from": "scenarios.AccessJudgedOnItsCases",
+      "to": "repository.AccessJudged",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.AccessJudgedOnItsCases",
+      "to": "scenarios.Test",
+      "kind": "env"
+    },
+    {
+      "from": "scenarios.AccessJudgedOnItsCases",
+      "to": "repository.AccessJudged",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.AccessJudgedOnItsCases",
+      "to": "scenarios.AccessScenarioData",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.AccessJudgedOnItsCases",
+      "to": "scenarios.AccessChecks",
+      "kind": "deps"
     },
     {
       "from": "scenarios.ByAPersonPlayed",

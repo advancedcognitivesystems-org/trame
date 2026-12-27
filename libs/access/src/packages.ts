@@ -10,14 +10,14 @@ import { CallersKnown } from "./product"
  * The language the library is written in, at the generation the repository runs, by its path: g153, whose programs ask
  * a component's admission before the body of an entry point whose audience carries an identity.
  */
-export const Language = pkg({ owner: "trame", packageName: "trame", version: "184", joins: "language", at: "../../generations/g184", serves: [CallersKnown] })
+export const Language = pkg({ owner: "trame", packageName: "trame", version: "185", joins: "language", at: "../../generations/g185", serves: [CallersKnown] })
 
 /**
  * std
  * The standard library: the caller of a request and its scope (std 0.42.0's access), HTTP's statuses and headers, the
  * clock, the measures, the patterns.
  */
-export const StandardLibrary = pkg({ owner: "trame", packageName: "std", version: "0.62.0", joins: "library", from: "path", at: "../../std/releases/0.62.0", serves: [CallersKnown] })
+export const StandardLibrary = pkg({ owner: "trame", packageName: "std", version: "0.63.0", joins: "library", from: "path", at: "../../std/releases/0.63.0", serves: [CallersKnown] })
 
 /**
  * The library of data
@@ -41,7 +41,7 @@ export const ContinuousIntegration = pkg({
  * Who works on Trame's repository, declared once as actors (C4): every owner of this project names one of them.
  */
 export const People = pkg({
-  owner: "trame", packageName: "team", version: "0.4.6", joins: "library", from: "path", at: "../team/releases/0.4.6",
+  owner: "trame", packageName: "team", version: "0.4.7", joins: "library", from: "path", at: "../team/releases/0.4.7",
   serves: [CallersKnown],
 })
 

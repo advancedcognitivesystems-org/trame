@@ -62,8 +62,9 @@ import { TheOperators } from "#std/access"
 import { GitHubWorkflow, type WorkflowSettings } from "#ci/github"
 import { RepositoryApi, RepositoryKept, RepositoryCompared, GitHubCliRepository, RepositoryInMemory } from "#std/repository"
 import type { RepositorySettings, RepositoryState } from "#std/repository"
-import { PlatformMembers, MembersCompared, MembersInMemory, MembersKept, IdentityPlaces, type MemberRight } from "#std/repository"
+import { PlatformMembers, MembersCompared, MembersInMemory, MembersKept, IdentityPlaces, MembersDecided, TokenInAFile, type MemberRight } from "#std/repository"
 import { MembersOnGitHub } from "#github/members"
+import { GitHubAccess, TokenOfGitHubsCommandLine } from "#github/access"
 import { amend } from "../kinds/amendment"
 import { removal } from "../kinds/removal"
 import { repeal } from "../kinds/repeal"
@@ -842,6 +843,61 @@ export const NpmSet = shipment({
 export const PeopleOnTheMachine = binding({ owner: "trame", chooses: [MembersOnGitHub], environments: [Local], follows: [Plugin] })
 
 /**
+ * The rights Trame's roles give on its repository
+ * What trame doctor --by checks a person's token on GitHub against (std 0.63.0's MembersDecided): the rights the
+ * graph's roles give on Trame's repository, by each person's login there.
+ */
+export const RightsOnItsRepository = fn({
+  owner: "trame",
+  implements: [MembersDecided],
+  serves: [ExecutableSpecification],
+  deps: { decided: PeopleDecided, repository: TheRepository, places: IdentityPlaces },
+  body: ({ decided, repository, places }) => {
+    const [github] = places
+    return { platform: String(github), place: repository.name, decided }
+  },
+})
+
+/**
+ * Each person's tokens, where they work
+ * Where Trame's commands run, trame doctor --by asks GitHub of the person's token (libs/github's GitHubAccess), read in
+ * a file only they read (std's TokenInAFile) or in gh's login (TokenOfGitHubsCommandLine), against the rights Trame's
+ * roles give on its repository.
+ */
+export const TokensOnTheMachine = binding({
+  owner: "trame",
+  chooses: [GitHubAccess, TokenInAFile, TokenOfGitHubsCommandLine, RightsOnItsRepository],
+  environments: [Local],
+  follows: [Plugin],
+})
+
+/**
+ * Each person's tokens, declared and checked
+ * Decided by ghalaax on 27 December, with the onboarding: every actor who acts on a platform declares its tokens on
+ * its actor, and trame doctor --by checks them.
+ */
+export const TokensAskedWhereTheyWork = adr({
+  owner: "trame",
+  context: "Claude's token on GitHub lived in a file of rtx2, ghalaax's in gh's login, and nothing said whose each was, what it could do or when it ended: a command found out by failing, a shipment or a merge half done.",
+  consequences: "Each actor declares its tokens, by platform, where each lives and its end, never the token (g185); trame doctor --by, which trame onboard runs first, asks GitHub whose the token is, when it ends and what it holds on Trame's repository against what Trame's roles give (RightsOnItsRepository), said a month before its end. A generation ships once its people's access is asked (AccessAsked).",
+  rejected: {
+    "The agents' tokens only": "decided by ghalaax on 27 December: every actor who acts on a platform, a person's gh login as an agent's file",
+    "A step of trame onboard only": "decided by ghalaax on 27 December: trame doctor --by, so that a person asks it whenever they want",
+    "Presence alone": "decided by ghalaax on 27 December: whose it is, its rights and its end, which a token there may lack",
+  },
+  serves: [ExecutableSpecification],
+  appliedBy: [TokensOnTheMachine, RightsOnItsRepository],
+})
+
+/**
+ * The person's access is asked
+ * trame doctor --by whoever ships (since g185): the token their actor declares on GitHub, read in its file, is theirs,
+ * holds what Trame's roles give them on its repository, and is not past its end. It proves GitHubAccess, TokenInAFile
+ * and the rights decided; gh's own login is proven by whoever keeps their token there.
+ */
+export const AccessAsked = check({ owner: "trame", on: [], command: EngineCommand.doctor, by: Maintainers, verifies: [GitHubAccess, TokenInAFile, RightsOnItsRepository] })
+
+/**
  * Members kept in memory, in Trame's scenarios
  * Trame's scenarios keep who holds which role in memory, with GitHub's roles.
  */
@@ -879,7 +935,7 @@ export const NextGeneration = shipment({
   owner: "trame",
   target: "generation",
   ships: [EngineCandidate, GraphPage],
-  requires: [CoverageMeasured, PeopleRead],
+  requires: [CoverageMeasured, PeopleRead, AccessAsked],
   policy: GenerationMode,
   deploys: [Advance],
   environment: Local,

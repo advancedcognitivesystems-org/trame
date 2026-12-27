@@ -10,7 +10,7 @@
 
 ### Git's command line
 
-`GitCommandLine` · `src/repository.ts:607` · published
+`GitCommandLine` · `src/repository.ts:609` · published
 
 The commands that say which branch is checked out, push it and follow it, fetch another and list the files that differ since the two parted.
 
@@ -44,7 +44,7 @@ Source: Git manual: git (--version), git-rev-parse (--abbrev-ref), git-push (--s
 
 ### GitHub's ways of asking a merge once it holds
 
-`GitHubAutoMerge` · `src/repository.ts:817` · published
+`GitHubAutoMerge` · `src/repository.ts:819` · published
 
 GitHub's command line asks it by GraphQL (enablePullRequestAutoMerge); a session of Claude Code reaches GitHub through a proxy that refuses GraphQL and offers a route of its own, PUT on the pull request's ccr/auto_merge, as it says when GraphQL is called.
 
@@ -70,7 +70,7 @@ Source: GitHub CLI manual: gh pr merge (--auto, --merge, --squash, --rebase, --r
 
 ### GitHub's history of a path
 
-`GitHubCommitsOfAPath` · `src/repository.ts:1207` · published
+`GitHubCommitsOfAPath` · `src/repository.ts:1209` · published
 
 GitHub's site shows the commits of a branch that changed a path (the history of a file or a directory), each a link to the repository as that commit left it.
 
@@ -91,7 +91,7 @@ Source: GitHub Docs, Differences between commit views (the history of a file or 
 
 ### A site on GitHub Pages
 
-`GitHubPagesSite` · `src/repository.ts:975` · published
+`GitHubPagesSite` · `src/repository.ts:977` · published
 
 What GitHub Pages serves a directory of a site by: the file it opens when an address names the directory.
 
@@ -109,7 +109,7 @@ Source: GitHub Docs, Creating a GitHub Pages site: the entry file (index.html) a
 
 ### GitHub's API for pull requests
 
-`GitHubPullRequestsApi` · `src/repository.ts:757` · published
+`GitHubPullRequestsApi` · `src/repository.ts:759` · published
 
 The calls that list the pull requests a branch has open, open one, and what GitHub answers of it.
 
@@ -158,7 +158,7 @@ Source: GitHub REST API: Pulls (List pull requests: head, state; Create a pull r
 
 ### GitHub's API for a repository
 
-`GitHubRepositoryApi` · `src/repository.ts:411` · published
+`GitHubRepositoryApi` · `src/repository.ts:413` · published
 
 The calls and the words that set a repository: its merge methods, automatic merges and merged branches deleted, its rulesets (a branch, the rules that protect it: no deletion, no rewriting, a pull request, the status checks required), the rules in force on a branch, its pages built by a workflow; and GitHub's command line, which makes the calls with the token of whoever runs it.
 
@@ -233,7 +233,7 @@ Source: GitHub REST API: Repositories (Get, Update a repository), Rules (Get rul
 
 ### GitHub's runs, listed and run again
 
-`GitHubRunsAgain` · `src/repository.ts:1084` · published
+`GitHubRunsAgain` · `src/repository.ts:1086` · published
 
 The commands that list a workflow's runs, newest first, with the fields asked as JSON, and run the jobs of a run that failed again (std 0.54.0).
 
@@ -261,7 +261,7 @@ Source: GitHub CLI manual: gh run list (--workflow, --limit, --json, its fields 
 
 ### GitHub's runs and attestations
 
-`GitHubRunsCli` · `src/repository.ts:1060` · published
+`GitHubRunsCli` · `src/repository.ts:1062` · published
 
 The commands that download the artefacts of a run, each into a directory named after it, and verify a file's attestation for a repository (Sigstore, GitHub's artifact attestations).
 
@@ -284,13 +284,31 @@ Source: GitHub CLI manual: gh run download (--repo, --pattern, --dir); gh attest
 - Serves: [A published value is cited, not copied](product.md#CitedNotCopied)
 - Used by: [GitHub's command line, for runs](#GitHubCliRuns)
 
+<a id="PrivateFiles"></a>
+
+### A file only its owner reads
+
+`PrivateFiles` · `src/repository.ts:1290` · published
+
+The bits of a file's mode by which its group and the others may read, write or run it: a token's file holds none.
+
+Source: POSIX.1-2017, <sys/stat.h>: S_IRWXG (00070) and S_IRWXO (00007), the permission bits of the file's group and of the others · `https://pubs.opengroup.org/onlinepubs/9699919799/basedefs/sys_stat.h.html`
+
+| Constant | Value | Meaning |
+|---|---|---|
+| `othersBits` | `63` | The bits by which another than its owner may read, write or run the file |
+
+- Maintained by: trame
+- Serves: [A published value is cited, not copied](product.md#CitedNotCopied)
+- Used by: [A token a file holds](#TokenInAFile)
+
 ## Vocabularies
 
 <a id="EnvironmentParts"></a>
 
 ### The parts of an environment
 
-`EnvironmentParts` · `src/repository.ts:214`
+`EnvironmentParts` · `src/repository.ts:216`
 
 What an environment read back is compared on, each with what it says.
 
@@ -309,7 +327,7 @@ What an environment read back is compared on, each with what it says.
 
 ### Where an identity is kept
 
-`IdentityPlaces` · `src/repository.ts:259`
+`IdentityPlaces` · `src/repository.ts:261`
 
 The places an actor of the graph is known elsewhere, as its identities name them (libs/team: a person's login on GitHub): what a program reads to name a person to a platform.
 
@@ -325,7 +343,7 @@ The places an actor of the graph is known elsewhere, as its identities name them
 
 ### How GitHub merges a pull request
 
-`MergeMethods` · `src/repository.ts:32`
+`MergeMethods` · `src/repository.ts:34`
 
 A merge commit keeps each commit of the branch (a generation is a commit); squashed, the branch is one commit; rebased, its commits are replayed on the main branch.
 
@@ -344,7 +362,7 @@ A merge commit keeps each commit of the branch (a generation is a commit); squas
 
 ### The parts of a repository's settings
 
-`RepositoryParts` · `src/repository.ts:142`
+`RepositoryParts` · `src/repository.ts:144`
 
 What a repository read back is compared on, each with what it says.
 
@@ -364,13 +382,29 @@ What a repository read back is compared on, each with what it says.
 - Used by: [A repository compared with its settings](#RepositoryCompared)
 - Applies: [A repository is set by its project's graph](#RepositoryThroughItsApi)
 
+<a id="TokenLives"></a>
+
+### Where std reads a token
+
+`TokenLives` · `src/repository.ts:1260`
+
+The places of a token std answers for, as an actor's declaration names them (lives): a file only its owner reads. A library offers its platform's places besides (libs/github: the login GitHub's command line keeps, named gh).
+
+| Word | Meaning |
+|---|---|
+| `file` | A file the person alone reads, at its path from their home |
+
+- Owner: trame
+- Serves: [Ports of the platform, realized once](product.md#RealizedOnce)
+- Used by: [A token a file holds](#TokenInAFile)
+
 ## Decisions
 
 <a id="EvidenceArtefacts"></a>
 
 ### The artefact that keeps a shipment's evidence
 
-`EvidenceArtefacts` · `src/repository.ts:990` · published
+`EvidenceArtefacts` · `src/repository.ts:992` · published
 
 On GitHub, a workflow keeps the evidence of a shipment in an artefact named after the shipment, then the joint, then the word: what a stage after it downloads, what bring-back brings back (D2). ci's writer names them so.
 
@@ -392,7 +426,7 @@ Decides 1 branch of the code:
 
 ### The platform of the members kept in memory
 
-`PlatformInMemory` · `src/repository.ts:340` · published
+`PlatformInMemory` · `src/repository.ts:342` · published
 
 The platform the members kept in memory answer for, and its rights in order: GitHub's, which a scenario may decide otherwise (std 0.57.0).
 
@@ -408,7 +442,7 @@ The platform the members kept in memory answer for, and its rights in order: Git
 
 ### How long a repository is read back
 
-`ReadBackPatience` · `src/repository.ts:484` · published
+`ReadBackPatience` · `src/repository.ts:486` · published
 
 GitHub may answer with a repository's settings as they were for a few seconds after they were applied: they are read back until GitHub gives what was applied, at most as many times as decided, with the wait decided between two readings (std 0.55.0).
 
@@ -421,13 +455,33 @@ GitHub may answer with a repository's settings as they were for a few seconds af
 - Rejected: Read back once, on 19 December GitHub answered with the old merge settings for a few seconds, and RepositorySet failed though it had applied everything; A fixed wait before reading back, every shipment would wait, even when GitHub agrees at once
 - Used by: [GitHub's command line](#GitHubCliRepository)
 
+<a id="TokenEndNear"></a>
+
+### When a token's end is near
+
+`TokenEndNear` · `src/repository.ts:1329` · published
+
+Decided on 27 December: a token's end is said a month before, time to renew it and declare its new end.
+
+| Case | Value |
+|---|---|
+| days | 30 |
+
+Decides 1 branch of the code:
+
+- [A person's access judged](#AccessJudged), `src/repository.ts:1400`, Rule, `left !== undefined && left <= near.days`
+
+- Decided by: trame
+- Rejected: A week, a token renewed by an administrator, an organization's settings changed, take longer than a week to come back
+- Used by: [A person's access judged](#AccessJudged)
+
 ## Architecture decisions
 
 <a id="HistoryWhereTheRepositoryKeepsIt"></a>
 
 ### A page carries its day; its history is where the repository keeps it
 
-`HistoryWhereTheRepositoryKeepsIt` · `src/repository.ts:1238` · status: **held** · published
+`HistoryWhereTheRepositoryKeepsIt` · `src/repository.ts:1240` · status: **held** · published
 
 An exported page carries the day it was exported; its earlier days and versions are read where the project's repository keeps them, which the page links to (std 0.46.0).
 
@@ -449,7 +503,7 @@ Consequences: Each add-on of EarlierVersions a project chooses gives a place the
 
 ### How a pull request merges is a strategy
 
-`MergingAsStrategies` · `src/repository.ts:89` · status: **held** · published
+`MergingAsStrategies` · `src/repository.ts:91` · status: **held** · published
 
 Three ways of merging, each a strategy of one port, which a project chooses where its commands and its workflows are written: the command that opens a pull request and the writer of its workflow ask the way, never a word for it.
 
@@ -469,7 +523,7 @@ Consequences: The port Merging answers whether a person merges a pull request, g
 
 ### A repository is set by its project's graph
 
-`RepositoryThroughItsApi` · `src/repository.ts:956` · status: **held** · published
+`RepositoryThroughItsApi` · `src/repository.ts:958` · status: **held** · published
 
 The settings of a repository are a decision of the project's graph, applied through a port of the library and read back: realized once for a machine (GitHub's command line) and once in memory. So are its deployment environments (std 0.38.0): who approves a job that deploys there, and from which branch.
 
@@ -490,7 +544,7 @@ Consequences: A project decides its settings (RepositorySettings) and applies th
 
 ### What a run kept comes back by a pull request
 
-`RunsBroughtBack` · `src/repository.ts:1173` · status: **held** · published
+`RunsBroughtBack` · `src/repository.ts:1175` · status: **held** · published
 
 The evidence a stage records on GitHub is kept there by its workflow and attested by GitHub; a command brings it back into the project, refused while a file is not attested for the repository, and the project's evidence reaches main by a pull request, as any change (D2).
 
@@ -507,13 +561,35 @@ Consequences: The workflow keeps the evidence as an artefact and has GitHub atte
 - Serves: [Ports of the platform, realized once](product.md#RealizedOnce)
 - Applied by: [The artefact that keeps a shipment's evidence](#EvidenceArtefacts), [The runs of a repository](#Runs), [GitHub's command line, for runs](#GitHubCliRuns), [The runs a scenario keeps](#RunsKept), [Runs kept in memory](#RunsInMemory)
 
+<a id="TokensDeclaredAndChecked"></a>
+
+### A person's tokens, declared and checked
+
+`TokensDeclaredAndChecked` · `src/repository.ts:1409` · status: **held** · published
+
+Where a person's tokens live, and what each may do, are checked where the person works, before anything needs them.
+
+Context: A token lived where its person put it, unsaid: Claude's on GitHub in a file of rtx2, ghalaax's in gh's login; nothing said whose it was, what it could do, when it ended, until a command failed for want of it.
+
+Consequences: An actor declares each token, by platform, where it lives and its end (g185), never the token; trame doctor --by asks the add-ons of PersonNeeds, which read it where it lives (TokenPlaces), ask its platform whose it is, what it holds on the place a project's roles give rights on (MembersDecided) and when it ends, and judge it (AccessJudged): said a month before its end (TokenEndNear).
+
+| Rejected | Why |
+|---|---|
+| The token in the graph | a secret, which a repository shows to whoever reads it |
+| Checked when a command needs it | a person learns their token fails in the middle of what it does, on a shipment or a merge |
+| A step of trame onboard only | decided by ghalaax on 27 December: trame doctor --by, which onboard runs first |
+
+- Decided by: trame
+- Serves: [Ports of the platform, realized once](product.md#RealizedOnce)
+- Applied by: [A token a file holds](#TokenInAFile), [A person's access judged](#AccessJudged), [Where a token lives](#TokenPlaces), [The rights a project's roles give](#MembersDecided), [What a person needs on the machine](tooling.md#PersonNeeds)
+
 ## Ports
 
 <a id="AutoMerge"></a>
 
 ### The automatic merge
 
-`AutoMerge` · `src/repository.ts:809`
+`AutoMerge` · `src/repository.ts:811`
 
 How GitHub is asked to merge a pull request once it holds: by its command line where GitHub's GraphQL is reached, by a route of the proxy in a session of Claude Code.
 
@@ -545,7 +621,7 @@ How GitHub is asked to merge a pull request once it holds: by its command line w
 
 ### The branches
 
-`Branches` · `src/repository.ts:594`
+`Branches` · `src/repository.ts:596`
 
 The branch a person works on in the repository: which it is, pushed, and what it changes against another.
 
@@ -598,7 +674,7 @@ Decides 15 branches of the code:
 
 ### The branches a scenario keeps
 
-`BranchesKept` · `src/repository.ts:657`
+`BranchesKept` · `src/repository.ts:659`
 
 | Environment | Answered by | Chosen by |
 |---|---|---|
@@ -619,11 +695,46 @@ Decides 15 branches of the code:
 - Implemented by: [Branches kept in memory](#BranchesInMemory)
 - Used by: [A pull request merged once it holds](scenarios.md#MergedOnceItHolds), [A pull request opened](scenarios.md#PullRequestOpened)
 
+<a id="MembersDecided"></a>
+
+### The rights a project's roles give
+
+`MembersDecided` · `src/repository.ts:1359`
+
+The extension point of what a project decides each person holds on a place of a platform (std 0.63.0): each add-on its choice makes says the platform, the place, and who holds which right there by the graph's roles. What gives the roles on the platform reads it, and what checks a person's token there.
+
+An extension point: every realization chosen in an environment answers it, in the order of the choice.
+
+| Method | What it may do |
+|---|---|
+| `platform` | none |
+| `place` | none |
+| `decided` | none |
+
+| Environment | Answered by | Chosen by |
+|---|---|---|
+| [Served](../.trame/commands/docs/scenarios.md#Served) | none | — |
+| [Test](../.trame/commands/docs/scenarios.md#Test) | none | — |
+| [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
+| [Strict](../.trame/judgment/docs/scenarios.md#Strict) | none | — |
+| [Test](../.trame/judgment/docs/scenarios.md#Test) | none | — |
+| [Test](../.trame/npm/docs/scenarios.md#Test) | none | — |
+| [Merged by a person](scenarios.md#MergingByAPerson) | none | — |
+| [Test](scenarios.md#Test) | none | — |
+| [Merged when it holds](scenarios.md#WhenItHolds) | none | — |
+| [Without formats](scenarios.md#WithoutFormats) | none | — |
+| [Browser](taken.md#Browser) | none | — |
+| [Local](taken.md#Local) | none | — |
+
+- Owner: trame
+- Extension point: true
+- Applies: [A person's tokens, declared and checked](#TokensDeclaredAndChecked)
+
 <a id="MembersKept"></a>
 
 ### The members a scenario keeps
 
-`MembersKept` · `src/repository.ts:333`
+`MembersKept` · `src/repository.ts:335`
 
 What a scenario sets of the members kept in memory, and what it reads back (std 0.57.0).
 
@@ -650,7 +761,7 @@ What a scenario sets of the members kept in memory, and what it reads back (std 
 
 ### How a pull request is merged
 
-`Merging` · `src/repository.ts:53`
+`Merging` · `src/repository.ts:55`
 
 Once the checks a repository requires hold, by a person, or by GitHub once someone asked it to, or so unless it changes what people decided (a lock of the repository's projects), which a person then merges. A way of doing: its strategies are std's, a project chooses one (std 0.44.0; a word of ci's MergeWays until then).
 
@@ -682,7 +793,7 @@ Decides 1 branch of the code:
 
 ### Where a project is on GitHub
 
-`PlaceOnGitHubSettings` · `src/repository.ts:1200`
+`PlaceOnGitHubSettings` · `src/repository.ts:1202`
 
 What a project decides when its history is read on GitHub: its repository, the branch its versions merge into, the directory of its documents in the repository.
 
@@ -710,7 +821,7 @@ What a project decides when its history is read on GitHub: its repository, the b
 
 ### The members of a platform
 
-`PlatformMembers` · `src/repository.ts:294`
+`PlatformMembers` · `src/repository.ts:296`
 
 Who holds which right where a role of the graph gives one (std 0.57.0): each add-on answers for one platform, named by the place of the identities it reads (IdentityPlaces), with its rights in order; it reads who holds which, and gives a right, never taking one away, which stays an act of its own.
 
@@ -748,7 +859,7 @@ An extension point: every realization chosen in an environment answers it, in th
 
 ### Pull requests
 
-`PullRequests` · `src/repository.ts:744`
+`PullRequests` · `src/repository.ts:746`
 
 The pull requests of a repository on GitHub: the one a branch has open, one opened, merged once it holds.
 
@@ -802,7 +913,7 @@ Decides 13 branches of the code:
 
 ### The pull requests a scenario keeps
 
-`PullRequestsKept` · `src/repository.ts:885`
+`PullRequestsKept` · `src/repository.ts:887`
 
 | Environment | Answered by | Chosen by |
 |---|---|---|
@@ -827,7 +938,7 @@ Decides 13 branches of the code:
 
 ### A repository on GitHub
 
-`RepositoryApi` · `src/repository.ts:396`
+`RepositoryApi` · `src/repository.ts:398`
 
 Applies a project's settings to a repository and reads them back, with the rights of whoever asks: only an administrator of the repository may apply them; whoever may push to it may read them.
 
@@ -863,7 +974,7 @@ Applies a project's settings to a repository and reads them back, with the right
 
 ### The repositories a scenario keeps
 
-`RepositoryKept` · `src/repository.ts:527`
+`RepositoryKept` · `src/repository.ts:529`
 
 What a scenario sets of a repository kept in memory, and the settings applied to it.
 
@@ -891,7 +1002,7 @@ What a scenario sets of a repository kept in memory, and the settings applied to
 
 ### The runs of a repository
 
-`Runs` · `src/repository.ts:1050`
+`Runs` · `src/repository.ts:1052`
 
 What a run of a workflow kept, and whether GitHub attests that each file was made by the repository's workflows; a workflow's newest run, and the jobs of a run that failed run again (std 0.54.0).
 
@@ -935,7 +1046,7 @@ Decides 5 branches of the code:
 
 ### The runs a scenario keeps
 
-`RunsKept` · `src/repository.ts:1132`
+`RunsKept` · `src/repository.ts:1134`
 
 What a scenario sets of a run kept in memory.
 
@@ -959,13 +1070,70 @@ What a scenario sets of a run kept in memory.
 - Applies: [What a run kept comes back by a pull request](#RunsBroughtBack)
 - Implemented by: [Runs kept in memory](#RunsInMemory)
 
+<a id="TokenPlaces"></a>
+
+### Where a token lives
+
+`TokenPlaces` · `src/repository.ts:1284`
+
+The extension point of the places a person keeps their tokens in (std 0.63.0): each add-on says the word an actor's declaration names it by and reads a platform's token there. What checks a person's access on a platform picks the one their declaration names; the token never leaves the process that asks.
+
+An extension point: every realization chosen in an environment answers it, in the order of the choice.
+
+| Method | What it may do |
+|---|---|
+| `place` | none |
+| `read` | read, process, asynchronous |
+
+| Environment | Answered by | Chosen by |
+|---|---|---|
+| [Served](../.trame/commands/docs/scenarios.md#Served) | none | — |
+| [Test](../.trame/commands/docs/scenarios.md#Test) | none | — |
+| [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
+| [Strict](../.trame/judgment/docs/scenarios.md#Strict) | none | — |
+| [Test](../.trame/judgment/docs/scenarios.md#Test) | none | — |
+| [Test](../.trame/npm/docs/scenarios.md#Test) | none | — |
+| [Merged by a person](scenarios.md#MergingByAPerson) | none | — |
+| [Test](scenarios.md#Test) | none | — |
+| [Merged when it holds](scenarios.md#WhenItHolds) | none | — |
+| [Without formats](scenarios.md#WithoutFormats) | none | — |
+| [Browser](taken.md#Browser) | none | — |
+| [Local](taken.md#Local) | none | — |
+
+- Owner: trame
+- Extension point: true
+- Effects: asynchronous, process, read
+- Implemented by: [A token a file holds](#TokenInAFile)
+- Applies: [A person's tokens, declared and checked](#TokensDeclaredAndChecked)
+
 ## Functions
+
+<a id="AccessJudged"></a>
+
+### A person's access judged
+
+`AccessJudged` · `src/repository.ts:1379` · status: **held**
+
+A token holds when its platform accepts it, it is the person's, its end is the one they declare and not past, and it holds on the place at least the right their roles give; it holds and says so when its end is near (std 0.63.0).
+
+13 branches:
+
+- Rule: 1
+- Data: 12
+
+- Owner: trame
+- Parameters: `near` ← [When a token's end is near](#TokenEndNear) · `counts` ← [Counts](algebra.md#Counts) · `say` ← [What std says of a person's tokens](#AccessWords)
+- Body: inline, in the declaration
+- Serves: [Ports of the platform, realized once](product.md#RealizedOnce)
+- Applies: [A person's tokens, declared and checked](#TokensDeclaredAndChecked)
+- Verified by: [A person's tokens judged as decided](scenarios.md#AccessJudgedOnItsCases)
+- Used by: [A person's tokens judged as decided](scenarios.md#AccessJudgedOnItsCases)
 
 <a id="BranchesInMemory"></a>
 
 ### Branches kept in memory
 
-`BranchesInMemory` · `src/repository.ts:664` · status: **held**
+`BranchesInMemory` · `src/repository.ts:666` · status: **held**
 
 In a scenario, the branch checked out and what it changes are as the scenario sets them; a push is kept, and pushing or checking out is refused while the scenario says git refuses them.
 
@@ -984,7 +1152,7 @@ In a scenario, the branch checked out and what it changes are as the scenario se
 
 ### An environment compared with its settings
 
-`EnvironmentCompared` · `src/repository.ts:237` · status: **held**
+`EnvironmentCompared` · `src/repository.ts:239` · status: **held**
 
 The parts of an environment read back that do not hold as decided: it exists, the same reviewers in any order, and the one branch decided. Nothing when it holds them all.
 
@@ -1004,7 +1172,7 @@ The parts of an environment read back that do not hold as decided: it exists, th
 
 ### A project's history on GitHub
 
-`HistoryOnGitHub` · `src/repository.ts:1225` · status: **held**
+`HistoryOnGitHub` · `src/repository.ts:1227` · status: **held**
 
 The place an exported page links to for its earlier days and versions: the commits of the project's branch that changed its documents, on GitHub's site.
 
@@ -1021,7 +1189,7 @@ The place an exported page links to for its earlier days and versions: the commi
 
 ### Members compared with what the roles give
 
-`MembersCompared` · `src/repository.ts:313` · status: **held**
+`MembersCompared` · `src/repository.ts:315` · status: **held**
 
 Of the rights decided, those a place does not hold: a person without a right, or with a lesser one in the platform's order; of those it holds, the ones no role gives. A greater right than decided holds it, so that an owner of the platform keeps theirs; logins are compared as the platforms compare them, whatever their case (std 0.57.0).
 
@@ -1039,7 +1207,7 @@ Of the rights decided, those a place does not hold: a person without a right, or
 
 ### Members kept in memory
 
-`MembersInMemory` · `src/repository.ts:350` · status: **held**
+`MembersInMemory` · `src/repository.ts:352` · status: **held**
 
 In a scenario, a place holds the rights the scenario says, and nothing can be read of a place it never set; a right given replaces the one the person held, and is read back (std 0.57.0).
 
@@ -1059,7 +1227,7 @@ In a scenario, a place holds the rights the scenario says, and nothing can be re
 
 ### Merged by a person
 
-`MergedByAPerson` · `src/repository.ts:59` · status: **held**
+`MergedByAPerson` · `src/repository.ts:61` · status: **held**
 
 A person merges each pull request; a workflow keeps GitHub from merging it, always.
 
@@ -1075,7 +1243,7 @@ A person merges each pull request; a workflow keeps GitHub from merging it, alwa
 
 ### Merged once it holds, unless people decided
 
-`MergedUnlessDecided` · `src/repository.ts:78` · status: **held**
+`MergedUnlessDecided` · `src/repository.ts:80` · status: **held**
 
 GitHub merges a pull request once it holds, unless it changes what people decided: a person merges it then, and a workflow keeps GitHub from merging it when a lock changed.
 
@@ -1092,7 +1260,7 @@ GitHub merges a pull request once it holds, unless it changes what people decide
 
 ### Merged when it holds
 
-`MergedWhenItHolds` · `src/repository.ts:68` · status: **held**
+`MergedWhenItHolds` · `src/repository.ts:70` · status: **held**
 
 GitHub merges a pull request once it holds, when someone asked it to; nothing keeps it from doing so.
 
@@ -1108,7 +1276,7 @@ GitHub merges a pull request once it holds, when someone asked it to; nothing ke
 
 ### Pull requests kept in memory
 
-`PullRequestsInMemory` · `src/repository.ts:894` · status: **held**
+`PullRequestsInMemory` · `src/repository.ts:896` · status: **held**
 
 In a scenario, a pull request opened is numbered after those opened before it, its address the path of its call; one open from a branch is found; a merge asked, or made, is kept. A branch's last commit is named as the branch, and the checks run on it are those the scenario says; a pull request changes the files its branch changes, as the scenario says them too. While the scenario says GitHub refuses, nothing is opened nor merged.
 
@@ -1128,7 +1296,7 @@ In a scenario, a pull request opened is numbered after those opened before it, i
 
 ### A repository compared with its settings
 
-`RepositoryCompared` · `src/repository.ts:172` · status: **held**
+`RepositoryCompared` · `src/repository.ts:174` · status: **held**
 
 The parts of the settings a repository read back does not hold: it offers the one method decided and no other, the automatic merge and the deletion of merged branches as decided, its branch protected, as many approvals, the same checks in any order, up to date as decided, and its pages as decided when they were read. Nothing when it holds them all.
 
@@ -1148,7 +1316,7 @@ The parts of the settings a repository read back does not hold: it offers the on
 
 ### A repository kept in memory
 
-`RepositoryInMemory` · `src/repository.ts:537` · status: **held**
+`RepositoryInMemory` · `src/repository.ts:539` · status: **held**
 
 In a scenario, applying settings keeps them and makes the repository so: one method, the automatic merge and the deletion of merged branches as said, the branch protected, the approvals and the checks as said, up to date as said, the pages as said; reading gives back what the repository is, protected by nothing until something was applied or set, its pages only when asked; an environment set is read back as set (or as the scenario says GitHub keeps it), none before. While the scenario says GitHub refuses, nothing is applied nor set, and the refusal is answered.
 
@@ -1168,7 +1336,7 @@ In a scenario, applying settings keeps them and makes the repository so: one met
 
 ### Runs kept in memory
 
-`RunsInMemory` · `src/repository.ts:1140` · status: **held**
+`RunsInMemory` · `src/repository.ts:1142` · status: **held**
 
 In a scenario, a run kept what the scenario says it kept; a run never kept cannot be read. A workflow's newest run is the one the scenario says it ran, none before; a run asked again is run again, and read back (std 0.54.0); no run can be read once the scenario says so (std 0.56.0).
 
@@ -1185,13 +1353,49 @@ In a scenario, a run kept what the scenario says it kept; a run never kept canno
 - Chosen by: [The repository's projects, run in memory](../.trame/npm/docs/scenarios.md#RepositoryInMemory), [In memory](scenarios.md#InMemory)
 - Applies: [What a run kept comes back by a pull request](#RunsBroughtBack)
 
+## Message catalog
+
+<a id="AccessWords"></a>
+
+### What std says of a person's tokens
+
+`AccessWords` · `src/repository.ts:1303`
+
+<details><summary>The messages, in code</summary>
+
+```typescript
+() => ({
+    fileUnsaid: () => "the declaration says no path for the file",
+    fileMissing: (path: string) => `no file can be read at ${path}`,
+    fileOpen: (path: string) => `${path} may be read by others than its owner: make it theirs alone (chmod 600)`,
+    fileEmpty: (path: string) => `${path} holds no token`,
+    refused: (handle: string, platform: string) => `${platform} refuses the token ${handle} declares: renew it`,
+    noLogin: (handle: string, platform: string) => `${handle} declares no login on ${platform}, where the token would act for them`,
+    notTheirs: (handle: string, platform: string, login: string, theirs: string) => `the token ${handle} declares on ${platform} is ${login}'s, not ${theirs}'s`,
+    endUndeclared: (handle: string, platform: string, day: string) => `${platform} ends the token of ${handle} on ${day}, which the actor does not declare`,
+    endUnknown: (handle: string, platform: string, day: string) => `${handle} declares their token on ${platform} ends on ${day}, and ${platform} gives it no end`,
+    endOther: (handle: string, platform: string, day: string, declared: string) => `${platform} ends the token of ${handle} on ${day}, not on ${declared} as declared`,
+    ended: (handle: string, platform: string, day: string) => `the token of ${handle} on ${platform} ended on ${day}: renew it, and declare its end`,
+    lesser: (handle: string, platform: string, place: string, held: string | undefined, given: string) => `the token of ${handle} on ${platform} holds ${held ?? "no right"} on ${place}, where their roles give ${given}`,
+    near: (handle: string, platform: string, days: number, day: string) => `the token of ${handle} on ${platform} ends in ${days} days, on ${day}: renew it before`,
+    holds: (handle: string, platform: string, login: string, held: { right: string; place: string } | undefined, day: string | undefined) =>
+      [`${handle} on ${platform}: ${login}`, ...(held === undefined ? [] : [`${held.right} on ${held.place}`]), ...(day === undefined ? [] : [`until ${day}`])].join(", "),
+  })
+```
+
+</details>
+
+- Owner: trame
+- Written in: [The language the library's commands and tools speak in.](tooling.md#CommandLanguage)
+- Used by: [A person's access judged](#AccessJudged), [A token a file holds](#TokenInAFile)
+
 ## Implementations
 
 <a id="AutoMergeByGitHubCli"></a>
 
 ### The automatic merge, by GitHub's command line
 
-`AutoMergeByGitHubCli` · `src/repository.ts:850`
+`AutoMergeByGitHubCli` · `src/repository.ts:852`
 
 gh pr merge --auto, by the method decided: GitHub's GraphQL, with the token of whoever runs it.
 
@@ -1208,7 +1412,7 @@ gh pr merge --auto, by the method decided: GitHub's GraphQL, with the token of w
 
 ### The automatic merge, in a session of Claude Code
 
-`AutoMergeInAClaudeSession` · `src/repository.ts:860`
+`AutoMergeInAClaudeSession` · `src/repository.ts:862`
 
 The route of the session's proxy, by gh api: PUT on the pull request's ccr/auto_merge, with the method decided.
 
@@ -1221,7 +1425,7 @@ The route of the session's proxy, by gh api: PUT on the pull request's ccr/auto_
 
 ### Git's branches
 
-`GitCliBranches` · `src/repository.ts:638`
+`GitCliBranches` · `src/repository.ts:640`
 
 Asks Git, in the directory the program runs in: the branch checked out, pushed to its remote, the files it changes since it parted from another as the remote has it.
 
@@ -1239,7 +1443,7 @@ Asks Git, in the directory the program runs in: the branch checked out, pushed t
 
 ### GitHub's pull requests, by its command line
 
-`GitHubCliPullRequests` · `src/repository.ts:840`
+`GitHubCliPullRequests` · `src/repository.ts:842`
 
 Lists the pull requests a branch has open and opens one by gh api (REST), with the token of whoever runs it; asks the merge once it holds through the automatic merge chosen where it runs.
 
@@ -1257,7 +1461,7 @@ Lists the pull requests a branch has open and opens one by gh api (REST), with t
 
 ### GitHub's command line
 
-`GitHubCliRepository` · `src/repository.ts:502`
+`GitHubCliRepository` · `src/repository.ts:504`
 
 Applies the settings by gh api, with the token of whoever runs it: the merge methods, the automatic merge and the deletion of merged branches; the ruleset named after the branch, created or replaced, whose rule of pull requests asks nothing but the approvals decided (GitHub's defaults otherwise); the pages built by a workflow, created or replaced; then reads the repository back until it holds what was applied, as patient as decided (std 0.55.0). Reads back the repository, the rules in force on the branch, and its pages when asked. A call that fails stops what applies, and is answered.
 
@@ -1276,7 +1480,7 @@ Applies the settings by gh api, with the token of whoever runs it: the merge met
 
 ### GitHub's command line, for runs
 
-`GitHubCliRuns` · `src/repository.ts:1111`
+`GitHubCliRuns` · `src/repository.ts:1113`
 
 Downloads the artefacts of a run that keep evidence (any name, then the joint and the word) into a directory of its own, verifies each distinct content once (std 0.41.0),, in the machine's temporary directory, reads each file, verifies each file's attestation for the repository, then removes the directory. A workflow's newest run is the first gh run list gives of it, and a run's failed jobs are run again by gh run rerun --failed (std 0.54.0).
 
@@ -1292,3 +1496,22 @@ Downloads the artefacts of a run that keep evidence (any name, then the joint an
 - Implements: [The runs of a repository](#Runs)
 - Chosen by: [Published on npm, from a machine](../.trame/npm/docs/publication.md#PublishedFromAMachine), [What libs/npm offers, taken: PublishedFromAMachine](taken.md#PublishedTaken)
 - Applies: [What a run kept comes back by a pull request](#RunsBroughtBack)
+
+<a id="TokenInAFile"></a>
+
+### A token a file holds
+
+`TokenInAFile` · `src/repository.ts:1340`
+
+Reads the token a file holds at its path from the person's home (an absolute path as it is), its spaces and lines left out; a file that others than its owner may read, or that holds nothing, gives none, saying why (std 0.63.0).
+
+4 branches:
+
+- Data: 3
+- Answer: 1
+
+- Owner: trame
+- Parameters: `lives` ← [Where std reads a token](#TokenLives) · `modes` ← [A file only its owner reads](#PrivateFiles) · `encodings` ← [Node.js character encodings](system.md#NodeEncodings) · `counts` ← [Counts](algebra.md#Counts) · `say` ← [What std says of a person's tokens](#AccessWords)
+- Body: `./code/platform/token-in-a-file.ts` (typescript)
+- Implements: [Where a token lives](#TokenPlaces)
+- Applies: [A person's tokens, declared and checked](#TokensDeclaredAndChecked)
