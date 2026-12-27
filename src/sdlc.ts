@@ -27,7 +27,7 @@ import { Adapter, Strategy, Command, Plugin } from "#std/patterns"
 import { SystemSupported, NodeRecentEnough, GitInstalled, WhatTheMachineRuns, type MachineRequired } from "#machine/machine"
 import { OpenPullRequest, MergePullRequest, Propagate, PullRequestSettings, PropagationSettings, MakeSite, SiteSettings, Onboard, OnboardingSettings } from "#std/commands"
 import { ProjectInTheEngine, TheProject } from "#std/engine"
-import { PublishOnNpm, PublishAllOnNpm, TrustOnNpm, TrustAllOnNpm, FrozenVersions } from "#npm/publication"
+import { PublishOnNpm, PublishAllOnNpm, TrustOnNpm, TrustAllOnNpm, OntoNpm, FrozenVersions } from "#npm/publication"
 import { implementation } from "../kinds/implementation"
 import { ReleaseRecords } from "./generations"
 import { Plan as PlanWrittenOnce, Export as ExportWrittenOnce, Coverage as CoverageWrittenOnce } from "#commands/commands"
@@ -42,7 +42,7 @@ import { Posix, NodeEvents, NodeEncodings, NodeModuleSpecifiers } from "#std/sys
 import { Texts, Sequences } from "#std/algebra"
 import { TestDay } from "./platform"
 import { Html, Css, Svg } from "#std/html"
-import { ExitStatus } from "#std/system"
+import { ExitStatus, DetailedExitCodes } from "#std/system"
 import { BrowserLoading } from "#std/platform"
 import { Counts } from "#std/algebra"
 import { Test, Browser, FileReading, FileTrees, Paths, ProjectsRead } from "./architecture"
@@ -359,6 +359,8 @@ export const SdlcWords = catalog({
     differs: (part: string, decided: string, found: string) => `  ${part}: decided ${decided}, found ${found}`,
     nothing: () => "nothing",
     set: (repository: string) => `${repository} is set as the graph decides, and read back so`,
+    wouldSet: (repository: string) => `${repository} would be set as the graph decides: each part that differs is below (a dry run: nothing set)`,
+    peopleWouldBeGiven: (repository: string) => `${repository} would be given each role the graph gives: each right missing is below (a dry run: nothing given)`,
     callRefused: (call: string) => `GitHub did not take the call ${call}: only an administrator of the repository may set it`,
     unreadable: (repository: string) => `${repository} cannot be read: GitHub's command line, signed in, reads it`,
     noPlatform: (platform: string) => `No add-on of PlatformMembers answers for ${platform} here: a binding chooses one`,
@@ -368,8 +370,6 @@ export const SdlcWords = catalog({
     toGive: (login: string, right: string) => `  ${login}: ${right} to give`,
     beyondRoles: (login: string, right: string) => `  ${login} holds ${right}, which no role of the graph gives: an administrator takes it away, or a role gives it`,
     peopleSet: (repository: string) => `Every role the graph gives on ${repository} is given, and read back so`,
-    maintainersRole: () => "Trame's maintainers",
-    administratorsRole: () => "Trame's administrators",
   }),
 })
 
@@ -586,8 +586,14 @@ export const ApplyTheRepositorySettings = entryPoint({
   owner: "trame",
   in: TrameSdlc, for: TheOperators,
   serves: [ExecutableSpecification],
-  trigger: command("apply-repository-settings"),
-  deps: { repository: RepositoryApi, name: TheRepository, settings: MainBranch, compared: RepositoryCompared, say: SdlcWords, exit: ExitStatus, counts: Counts },
+  trigger: command("apply-repository-settings", {
+    help: "Sets Trame's repository on GitHub as the graph decides, then reads it back",
+    options: [{ name: "dry-run", meaning: "reads the repository and says what it would set, setting nothing: a change waiting is said by its status (since g182)" }],
+  }),
+  deps: {
+    repository: RepositoryApi, name: TheRepository, settings: MainBranch, compared: RepositoryCompared, say: SdlcWords, exit: ExitStatus, detailed: DetailedExitCodes,
+    line: TrameCommands, counts: Counts,
+  },
   body: code.file("./code/sdlc/apply-the-repository-settings.ts"),
 })
 
@@ -619,19 +625,26 @@ export const SettingTheRepository = scenario({
   env: Test,
   deps: {
     read: ReadTheRepositorySettings, apply: ApplyTheRepositorySettings, kept: RepositoryKept, name: TheRepository, settings: MainBranch,
-    data: RepositoryScenarioData, say: SdlcWords, exit: ExitStatus, counts: Counts, messages: ScenarioMessages,
+    data: RepositoryScenarioData, say: SdlcWords, exit: ExitStatus, detailed: DetailedExitCodes, line: TrameCommands, counts: Counts, messages: ScenarioMessages,
   },
-  body: ({ read, apply, kept, name, settings, data, say, exit, counts, messages }) => async (check) => {
+  body: ({ read, apply, kept, name, settings, data, say, exit, detailed, line, counts, messages }) => async (check) => {
     kept.set(name.name, data.left)
     const left = await read({ params: {} })
     const [first, ...parts] = left.body as string[]
     check(messages.repositoryReadAsLeft(), left.status === exit.success && first === say.notAsDecided(name.name) && counts.any(parts))
+    const dry = () => apply({ params: {}, body: { args: [line.dryRun] } })
+    const waiting = await dry()
+    const [would, ...differing] = waiting.body as string[]
+    const untouched = counts.isEmpty(kept.applied())
     const set = await apply({ params: {} })
     const [applied] = kept.applied()
     check(messages.repositorySet(), set.status === exit.success && JSON.stringify(set.body) === JSON.stringify([say.set(name.name)]) &&
       counts.single(kept.applied()) && applied?.repository === name.name && JSON.stringify(applied?.settings) === JSON.stringify(settings))
     const after = await read({ params: {} })
     check(messages.repositoryReadAsSet(), after.status === exit.success && JSON.stringify(after.body) === JSON.stringify([say.asDecided(name.name)]))
+    const done = await dry()
+    check(messages.repositoryDryRun(), waiting.status === detailed.changes && would === say.wouldSet(name.name) && differing.length === parts.length && untouched
+      && done.status === exit.success && JSON.stringify(done.body) === JSON.stringify([say.set(name.name)]) && counts.single(kept.applied()))
   },
 })
 
@@ -656,6 +669,8 @@ export const RepositorySet = shipment({
   policy: SettingsMode,
   deploys: [ApplyTheRepositorySettings],
   environment: Local,
+  by: Administrators,
+  onboarding: true,
 })
 
 // Who holds which role on Trame's repository (onboarding, decided by ghalaax on 26 December) -------------------------
@@ -716,10 +731,13 @@ export const GiveThePeople = entryPoint({
   owner: "trame",
   in: TrameSdlc, for: TheOperators,
   serves: [ExecutableSpecification],
-  trigger: command("apply-people"),
+  trigger: command("apply-people", {
+    help: "Gives on Trame's repository on GitHub each right the graph's roles give, then reads it back",
+    options: [{ name: "dry-run", meaning: "reads who holds which role and says each right it would give, giving nothing: a change waiting is said by its status (since g182)" }],
+  }),
   deps: {
     members: PlatformMembers, places: IdentityPlaces, name: TheRepository, decided: PeopleDecided, compared: MembersCompared, say: SdlcWords, exit: ExitStatus,
-    counts: Counts,
+    detailed: DetailedExitCodes, line: TrameCommands, counts: Counts,
   },
   body: code.file("./code/sdlc/give-the-people.ts"),
 })
@@ -752,22 +770,30 @@ export const GivingThePeople = scenario({
   env: Test,
   deps: {
     read: ReadThePeople, give: GiveThePeople, kept: MembersKept, decided: PeopleDecided, name: TheRepository, data: PeopleScenarioData, say: SdlcWords,
-    exit: ExitStatus, counts: Counts, messages: ScenarioMessages,
+    exit: ExitStatus, detailed: DetailedExitCodes, line: TrameCommands, counts: Counts, messages: ScenarioMessages,
   },
-  body: ({ read, give, kept, decided, name, data, say, exit, counts, messages }) => async (check) => {
+  body: ({ read, give, kept, decided, name, data, say, exit, detailed, line, counts, messages }) => async (check) => {
     kept.hold(name.name, data.left)
     const left = await read({ params: {} })
     const [first, ...parts] = left.body as string[]
     check(messages.peopleReadAsLeft(), left.status === exit.success && first === say.peopleNotAsDecided(name.name) && counts.any(parts))
+    const dry = () => give({ params: {}, body: { args: [line.dryRun] } })
+    const waiting = await dry()
+    const untouched = counts.isEmpty(kept.given())
     const given = await give({ params: {} })
     const [once] = kept.given()
     check(messages.peopleGiven(), given.status === exit.success && JSON.stringify(given.body) === JSON.stringify([say.peopleSet(name.name)])
       && counts.single(kept.given()) && once?.place === name.name && counts.any(once.rights))
     kept.hold(name.name, [...decided(), data.stranger])
+    const strangerSaid = say.beyondRoles(data.stranger.login, data.stranger.right)
+    const nothingToGive = await dry()
     const beyond = await give({ params: {} })
     const [, nothing] = kept.given()
-    check(messages.peopleBeyondSaid(), beyond.status === exit.failure && (beyond.body as string[]).includes(say.beyondRoles(data.stranger.login, data.stranger.right))
+    check(messages.peopleBeyondSaid(), beyond.status === exit.failure && (beyond.body as string[]).includes(strangerSaid)
       && counts.isEmpty(nothing?.rights ?? []))
+    const [would] = waiting.body as string[]
+    check(messages.peopleDryRun(), waiting.status === detailed.changes && would === say.peopleWouldBeGiven(name.name) && untouched
+      && nothingToGive.status === exit.success && JSON.stringify(nothingToGive.body) === JSON.stringify([say.peopleSet(name.name), strangerSaid]))
   },
 })
 
@@ -785,6 +811,27 @@ export const PeopleSet = shipment({
   policy: SettingsMode,
   deploys: [GiveThePeople],
   environment: Local,
+  by: Administrators,
+  onboarding: true,
+})
+
+/**
+ * The repository on npm
+ * Every project of the repository npm names brought onto npm by libs/npm's npm-onboard (libs/npm 0.6.0): its first version
+ * where npm holds none, npm's placeholder deprecated, its workflow trusted again where a version waits for it and its
+ * run failed; each part only what is left. An administrator logged in to npm ships it, a step of Trame's onboarding
+ * (decided by ghalaax on 26 December: the onboarding brings the project onto every platform, npm's first version too):
+ * ./trame.sh ship NpmSet --by <name>.
+ */
+export const NpmSet = shipment({
+  owner: "trame",
+  target: "npm",
+  ships: [],
+  policy: SettingsMode,
+  deploys: [OntoNpm],
+  environment: Local,
+  by: Administrators,
+  onboarding: true,
 })
 
 /**
@@ -1122,13 +1169,14 @@ export const GenerationsOfTheLanguage = implementation({
  * Trame's generations published from a machine
  * libs/npm's commands, where Trame's commands run: npm-publish, publishing the newest generation, and npm-publish-all,
  * every project of the repository npm names (libs/npm 0.3.0); npm-trust and npm-trust-all, which attach again a workflow
- * npm no longer trusts and run its run again, with GitHub's command line for the runs (libs/npm 0.5.0); npm's source,
+ * npm no longer trusts and run its run again, with GitHub's command line for the runs (libs/npm 0.5.0); npm-onboard, which
+ * brings the repository onto npm, what NpmSet deploys (libs/npm 0.6.0); npm's source,
  * its command line and Trame's names there are the engine's own choices (ProjectsFromNpm), the repository's projects its
  * propagation's (OurPropagation).
  */
 export const GenerationsPublished = binding({
   owner: "trame",
-  chooses: [PublishOnNpm, PublishAllOnNpm, TrustOnNpm, TrustAllOnNpm, GenerationsOfTheLanguage, GitHubCliRuns],
+  chooses: [PublishOnNpm, PublishAllOnNpm, TrustOnNpm, TrustAllOnNpm, OntoNpm, GenerationsOfTheLanguage, GitHubCliRuns],
   environments: [Local],
   follows: [Command],
   serves: [ExecutableSpecification],
@@ -1288,55 +1336,68 @@ export const OurOnboardingSteps = decision<readonly { readonly role: "maintainer
 })
 
 /**
+ * The onboarding's steps, the graph's
+ * Decided by ghalaax on 26 December, with std 0.60.0: Trame's onboarding is no list it decides; each step is a shipment
+ * of the onboarding, shipped by its role (RepositorySet, PeopleSet, NpmSet, by the administrators), the machine asked
+ * first by everyone.
+ */
+export const OurOnboardingStepsRepealed = repeal(OurOnboardingSteps, {
+  owner: "trame",
+  why: "Decided by ghalaax on 26 December: the steps are the shipments the graph marks as the onboarding's, by the role that ships them (std 0.60.0); a list beside them said twice who ships what, and named shipments by texts",
+})
+
+/**
  * Trame's onboarding
- * The steps Trame decides, each given its role's people by their handles and the role's name as people read it.
+ * The words of Trame's line onboard types: the engine's command that asks the machine, and the option of a dry run.
  */
 export const OurOnboarding = fn({
   owner: "trame",
   implements: [OnboardingSettings],
   serves: [ExecutableSpecification],
-  deps: { steps: OurOnboardingSteps, maintainers: Maintainers, administrators: Administrators, say: SdlcWords },
-  body: ({ steps, maintainers, administrators, say }) => {
-    const roles = {
-      maintainers: { role: say.maintainersRole(), people: maintainers.people.map((p) => p.handle) },
-      administrators: { role: say.administratorsRole(), people: administrators.people.map((p) => p.handle) },
-    }
-    return { steps: steps.map(({ role, ...step }) => ({ ...roles[role], ...step })) }
-  },
+  deps: { line: TrameCommands },
+  body: ({ line }) => ({ machine: [EngineCommand.doctor], dryRun: line.dryRun }),
 })
 
 /**
- * Trame's onboarding, as its roles give it
- * Each step Trame decides, in its order: the machine its maintainers ask, the administrators' steps after, each with the
- * people of its role.
+ * Trame's onboarding, as its line says it
+ * The machine asked by the engine's command doctor, and a dry run by the option Trame's line takes.
  */
 export const TrameOnboarding = scenario({
   owner: "trame",
   verifies: [OurOnboarding],
   env: Test,
-  deps: { onboarding: OnboardingSettings, steps: OurOnboardingSteps, maintainers: Maintainers, administrators: Administrators, say: SdlcWords, messages: ScenarioMessages },
-  body: ({ onboarding, steps, maintainers, administrators, say, messages }) => async (check) => {
-    const handles = (people: readonly { handle: string }[]) => JSON.stringify(people.map((p) => p.handle))
-    const [machine, ...administered] = onboarding.steps
-    check(messages.trameOnboarding(), JSON.stringify(onboarding.steps.map((s) => s.line)) === JSON.stringify(steps.map((s) => s.line))
-      && machine?.role === say.maintainersRole() && JSON.stringify(machine.people) === handles(maintainers.people)
-      && administered.every((s) => s.role === say.administratorsRole() && JSON.stringify(s.people) === handles(administrators.people)))
+  deps: { onboarding: OnboardingSettings, line: TrameCommands, messages: ScenarioMessages },
+  body: ({ onboarding, line, messages }) => async (check) => {
+    check(messages.trameOnboarding(), JSON.stringify(onboarding.machine) === JSON.stringify([EngineCommand.doctor]) && onboarding.dryRun === line.dryRun)
   },
 })
 
 /**
  * The commands Trame takes from std
- * pull-request, merge, propagate and onboard (std 0.58.0), on the machine and in a session of Claude Code, with Trame's
- * settings.
+ * pull-request, merge and propagate, on the machine and in a session of Claude Code, with Trame's settings.
  */
 export const CommandsOfStd = binding({
   owner: "trame",
-  chooses: [OpenPullRequest, MergePullRequest, Propagate, Onboard, OurPullRequests, OurPropagation, OurOnboarding],
+  chooses: [OpenPullRequest, MergePullRequest, Propagate, OurPullRequests, OurPropagation],
   environments: [Local, Session],
   follows: [Command],
   serves: [ExecutableSpecification],
   context: "Opening a pull request and carrying a version across the repository were done by hand, with gh and a loop of trame.sh, differently each time.",
   rejected: { "Commands of Trame's own": "any project of a repository opens pull requests: std writes them once, Trame chooses them" },
+})
+
+/**
+ * The onboarding Trame takes from std
+ * onboard (std 0.58.0, its steps the graph's since 0.60.0), where Trame's commands run on a person's machine: it is typed
+ * without naming an environment (since g182). A session of Claude Code onboards nobody: it holds no person's
+ * credentials on GitHub or npm.
+ */
+export const OnboardingOfStd = binding({
+  owner: "trame",
+  chooses: [Onboard, OurOnboarding],
+  environments: [Local],
+  follows: [Command],
+  serves: [ExecutableSpecification],
 })
 
 /**

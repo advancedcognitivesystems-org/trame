@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-26",
+  "generated": "2026-12-27",
   "nodes": [
     {
       "id": "app.BrowserScreen",
@@ -4638,10 +4638,10 @@
       "fields": {
         "owner": "ghalaax",
         "packageName": "trame",
-        "version": "181",
+        "version": "182",
         "joins": "language",
         "from": "path",
-        "at": "../../generations/g181"
+        "at": "../../generations/g182"
       },
       "diagnostics": []
     },
@@ -4683,10 +4683,10 @@
       "fields": {
         "owner": "ghalaax",
         "packageName": "std",
-        "version": "0.59.0",
+        "version": "0.60.0",
         "joins": "library",
         "from": "path",
-        "at": "../../std/releases/0.59.0"
+        "at": "../../std/releases/0.60.0"
       },
       "diagnostics": []
     },
@@ -8534,7 +8534,7 @@
       },
       "result": {
         "path": "src",
-        "code": "c5eef321"
+        "code": "3873aaad"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"

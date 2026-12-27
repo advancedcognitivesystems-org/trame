@@ -14,6 +14,8 @@ import { shipment } from "#trame/kinds/shipment"
 import { obligation } from "#trame/kinds/obligation"
 import { policy } from "#trame/kinds/policy"
 import { adr } from "#trame/kinds/adr"
+import { standard } from "#trame/kinds/standard"
+import type { CommandRequest } from "#trame/kinds/entry-point"
 import { ProgramCommands, CommandsInTheEngine, Files, MachineFiles, HeadlessBrowser, PlaywrightBrowser, PlaywrightBrowserInstalled } from "#std/tooling"
 import { SystemSupported, NodeRecentEnough, GitInstalled, WhatTheMachineRuns, type MachineRequired } from "#machine/machine"
 import { Checked, Preceded } from "#judgment/obligations"
@@ -22,7 +24,7 @@ import { Adapter, Plugin, Strategy } from "#std/patterns"
 import { MergedByAPerson } from "#std/repository"
 import { BrowserLoading } from "#std/platform"
 import { Css } from "#std/html"
-import { ExitStatus } from "#std/system"
+import { ExitStatus, DetailedExitCodes } from "#std/system"
 import { Counts } from "#std/algebra"
 import { TheOperators } from "#std/access"
 import { PageInStages, English } from "./product"
@@ -38,6 +40,24 @@ import { Local } from "./taken"
  * Who checks, on a phone, what a browser without a screen cannot see.
  */
 export const PhoneTesters = role({ owner: "trame", people: ["ghalaax"] })
+
+/**
+ * Who publishes the page
+ * Who writes the files that run its shipments elsewhere (since g182: trame ship refuses anyone else, but for a dry run).
+ */
+export const Publishers = role({ owner: "trame", people: ["ghalaax"] })
+
+/**
+ * The option of a dry run
+ * The option Trame's line gives the programs that deploy and declare it, as trame ship --dry-run runs them: they say what
+ * they would change, and change nothing (since g182).
+ */
+export const DryRunOption = standard({
+  owner: "trame",
+  serves: [PageInStages],
+  source: "Trame's command line: trame ship --dry-run, which gives the option to the programs that deploy and declare it",
+  constants: { name: { value: "dry-run", meaning: "Says what the program would change, and changes nothing" } },
+})
 
 /**
  * The page's SDLC
@@ -146,6 +166,8 @@ export const SdlcWords = catalog({
     noGreeting: () => "The page shows no words",
     pageError: (error: string) => `The page raised "${error}"`,
     placed: (from: string, to: string) => `${from} placed at ${to}`,
+    wouldPlace: (from: string, to: string) => `${from} would be placed at ${to}, where another page is served (a dry run: nothing copied)`,
+    placedAlready: (to: string) => `${to} serves the page built already`,
     missing: (path: string) => `${path} is not there: trame ship builds it first`,
   }),
 })
@@ -187,10 +209,18 @@ export const PlaceThePage = entryPoint({
   in: StagedSdlc,
   for: TheOperators,
   serves: [PageInStages],
-  trigger: command("place-page"),
-  deps: { files: Files, page: PageFile, served: ServedPage, say: SdlcWords, exit: ExitStatus },
-  body: ({ files, page, served, say, exit }) => async () => {
+  trigger: command("place-page", {
+    help: "Copies the page built to where it is served",
+    options: [{ name: "dry-run", meaning: "says whether the page served differs from the page built, copying nothing (since g182)" }],
+  }),
+  deps: { files: Files, page: PageFile, served: ServedPage, say: SdlcWords, exit: ExitStatus, detailed: DetailedExitCodes, dry: DryRunOption },
+  body: ({ files, page, served, say, exit, detailed, dry }) => async (req) => {
     if (!files.exists(page.path)) return { status: exit.failure, body: [say.missing(page.path)] }
+    // As a dry run (since g182): whether the page served differs from the page built, nothing copied.
+    if ((req as CommandRequest).body?.options?.[dry.name] === true) {
+      const alreadyServed = files.exists(served.path) && files.read(served.path) === files.read(page.path)
+      return alreadyServed ? { status: exit.success, body: [say.placedAlready(served.path)] } : { status: detailed.changes, body: [say.wouldPlace(page.path, served.path)] }
+    }
     files.copy(page.path, served.path)
     return { status: exit.success, body: [say.placed(page.path, served.path)] }
   },
@@ -305,7 +335,7 @@ export const OurWayOfMerging = binding({ owner: "trame", chooses: [MergedByAPers
  * The files that run it elsewhere
  * The workflow that runs the preview elsewhere, written by trame ship from the graph.
  */
-export const RunnersWritten = shipment({ owner: "trame", target: "repository", ships: [PreviewWorkflow] })
+export const RunnersWritten = shipment({ owner: "trame", target: "repository", ships: [PreviewWorkflow], by: Publishers })
 
 /**
  * The shipments a value names

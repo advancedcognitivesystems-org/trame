@@ -318,7 +318,9 @@ export const NodeProgramRuns = implementation({
 export interface ProgramRunsScript {
   /** The programs run in this directory fail from now on: only those whose arguments hold this word, when one is given. */
   failIn(dir: string, word?: string): void
-  /** The programs run in this directory succeed again. */
+  /** The programs run in this directory whose arguments hold this word answer this status (std 0.60.0). */
+  answerIn(dir: string, word: string, status: number): void
+  /** The programs run in this directory succeed again, whatever the scenario said they answer. */
   succeedIn(dir: string): void
   /** The next program run in this directory writes this file: an upgrade that moves a reference, say. */
   writeIn(dir: string, path: string, content: string): void
@@ -327,7 +329,7 @@ export interface ProgramRunsScript {
 }
 
 /** The programs a scenario keeps: the file it says a program writes is written when that program runs. */
-export const ProgramRunsKept = port<ProgramRunsScript>({ owner: "trame", declaredEffects: { failIn: [], succeedIn: [], writeIn: ["write"], runs: [] } })
+export const ProgramRunsKept = port<ProgramRunsScript>({ owner: "trame", declaredEffects: { failIn: [], answerIn: [], succeedIn: [], writeIn: ["write"], runs: [] } })
 
 /**
  * Programs run in memory
@@ -342,16 +344,20 @@ export const ProgramRunsInMemory = fn({
     // The directories whose programs fail, each with the word those programs hold, or none for all of them.
     const failing = new Map<string, string | undefined>()
     const writes = new Map<string, { path: string; content: string }>()
+    // The statuses the scenario gave, by directory, each for the programs whose arguments hold a word (std 0.60.0).
+    const answers = new Map<string, { word: string; status: number }[]>()
     return {
       run: async (run: ProgramRun) => {
         runs.push(run)
         const written = writes.get(run.dir)
         if (written) files.write(written.path, written.content), writes.delete(run.dir)
         const word = failing.get(run.dir)
-        return failing.has(run.dir) && (word === undefined || run.args.includes(word)) ? exit.failure : exit.success
+        const [answer] = [...(answers.get(run.dir) ?? []).filter((a) => run.args.includes(a.word)).map((a) => a.status), exit.success]
+        return failing.has(run.dir) && (word === undefined || run.args.includes(word)) ? exit.failure : answer
       },
       failIn: (dir: string, word?: string) => void failing.set(dir, word),
-      succeedIn: (dir: string) => void failing.delete(dir),
+      answerIn: (dir: string, word: string, status: number) => void answers.set(dir, [...(answers.get(dir) ?? []), { word, status }]),
+      succeedIn: (dir: string) => void (failing.delete(dir), answers.delete(dir)),
       writeIn: (dir: string, path: string, content: string) => void writes.set(dir, { path, content }),
       runs: () => runs,
     }

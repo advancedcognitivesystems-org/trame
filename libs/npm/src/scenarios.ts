@@ -8,16 +8,17 @@ import { scenario, decides } from "#trame/kinds/scenario"
 import { adr } from "#trame/kinds/adr"
 import { fn } from "#trame/kinds/function"
 import { port } from "#trame/kinds/port"
-import { PackageOrigins, OriginSources, FilesInMemory, ProgramRunsInMemory, ProgramRunsKept } from "#std/tooling"
+import { PackageOrigins, OriginSources, FilesInMemory, ProgramRunsInMemory, ProgramRunsKept, LongOptions } from "#std/tooling"
 import { PropagationSettings, type Propagation } from "#std/commands"
 import { ProjectOfTheScenario, ProjectCompiledHere, type ProjectChosen } from "#std/engine"
-import { ExitStatus, NpmManifest, NodeModuleSpecifiers, Posix } from "#std/system"
-import { Counts, Sequences } from "#std/algebra"
+import { ExitStatus, DetailedExitCodes, NpmManifest, NodeModuleSpecifiers, Posix } from "#std/system"
+import { Counts, Sequences, Texts } from "#std/algebra"
 import { Strategy, Adapter, Plugin } from "#std/patterns"
 import { RunsInMemory, RunsKept } from "#std/repository"
 import { NpmCli, NpmNames, NpmRegistry, NpmWords, NpmPackaging, NpmPlaceholder, type NamesOnNpm } from "./registry"
 import {
   PublishOnNpm, PublishAllOnNpm, TrustOnNpm, TrustAllOnNpm, NewestFrozen, ProjectsOnNpm, PublicationWords, PublicationLine, TrustLine, TrustWords, ReleasesOfALibrary,
+  OntoNpm, OnboardingLine, OnboardingWords,
 } from "./publication"
 import { ReachedFromNpm } from "./product"
 import { WordsLanguage } from "./words"
@@ -340,6 +341,13 @@ export const NpmChecks = catalog({
     allInOrder: () => "Each project npm names is published in the repository's order, the language last, the others left",
     allFirst: () => "The first time, each project's command is told so",
     allStops: () => "The repository's publication stops at the first project that fails, saying which",
+    dryFirstSaid: () => "As a dry run, a first version npm holds none of is said, nothing published, and its status says a change waits",
+    dryPlaceholderSaid: () => "As a dry run, npm's placeholder not deprecated is said, nothing deprecated, and its status says a change waits",
+    dryNothingWaits: () => "As a dry run, nothing left to do is said by a success",
+    dryTrustSaid: () => "As a dry run, the workflow to attach again is said, nothing taken off, attached nor run again, and its status says a change waits",
+    ontoInOrder: () => "Each project npm names has its first version, then its trust, in the repository's order, the language last",
+    ontoDryRun: () => "As a dry run, each project's commands are given the option, and the status says whether a change waits anywhere",
+    ontoStops: () => "Bringing the repository onto npm stops at the first project that fails, saying which",
   }),
 })
 
@@ -624,6 +632,89 @@ export const RepositoryPublished = scenario({
     const after = runs.runs().slice(before)
     check(say.allStops(), stopped.status === exit.failure && JSON.stringify(stopped.body) === JSON.stringify([words.stoppedAt(String(failing?.name))])
       && sequences.last(after)?.dir === failing?.dir && after.every((r) => r.dir !== sequences.last(expected)?.dir))
+  },
+})
+
+/**
+ * What a dry run says it would do
+ * On the small project (since 0.6.0): npm-publish --first as a dry run, while npm holds no version, says the first it
+ * would publish and publishes nothing; once npm holds the newest and its placeholder, says the placeholder it would
+ * deprecate, and deprecates nothing; once deprecated, succeeds. npm-trust as a dry run, the newest waiting and its run
+ * failed, says the workflow it would attach again, and does nothing.
+ */
+export const DryRunsSayWhatTheyWould = scenario({
+  owner: "trame",
+  verifies: [PublishOnNpm, TrustOnNpm, RunsInMemory],
+  env: Test,
+  deps: {
+    publish: PublishOnNpm, trust: TrustOnNpm, kept: NpmKept, ran: RunsKept, names: ScenarioNames, packages: ScenarioPackages, placeholder: NpmPlaceholder,
+    words: PublicationWords, trustWords: TrustWords, line: OnboardingLine, exit: ExitStatus, detailed: DetailedExitCodes, counts: Counts, say: NpmChecks,
+  },
+  body: ({ publish, trust, kept, ran, names, packages, placeholder, words, trustWords, line, exit, detailed, counts, say }) => async (check) => {
+    const onNpm = String(names.names[packages.library.name])
+    const dry = (first: boolean) => publish({ params: {}, body: { args: [], options: { first, [line.dryRun]: true } } })
+    const none = await dry(true)
+    check(say.dryFirstSaid(), none.status === detailed.changes && counts.isEmpty(kept.published())
+      && JSON.stringify(none.body) === JSON.stringify([words.wouldPublish(packages.library.name, packages.library.version)]))
+    kept.holds(onNpm, [placeholder.stage, packages.library.version])
+    const held = await dry(true)
+    check(say.dryPlaceholderSaid(), held.status === detailed.changes && counts.isEmpty(kept.deprecations())
+      && JSON.stringify(held.body) === JSON.stringify([words.wouldDeprecate(onNpm, placeholder.stage)]))
+    await publish({ params: {}, body: { args: [], options: { first: true } } })
+    const done = await dry(true)
+    const workflowsRun = await dry(false)
+    check(say.dryNothingWaits(), done.status === exit.success && workflowsRun.status === exit.success && counts.single(kept.deprecations()))
+
+    const { repository, workflow, run, expired } = packages.trust
+    const [older] = packages.library.held
+    kept.holds(onNpm, [String(older)])
+    kept.listed(onNpm, [expired])
+    ran.ran(repository, workflow, run, true)
+    const waiting = await trust({ params: {}, body: { args: [], options: { [line.dryRun]: true } } })
+    check(say.dryTrustSaid(), waiting.status === detailed.changes && counts.isEmpty(kept.revokes()) && counts.isEmpty(kept.attached())
+      && counts.isEmpty(ran.reruns()) && JSON.stringify(waiting.body) === JSON.stringify([trustWords.wouldTrustAgain(onNpm, workflow, run)]))
+  },
+})
+
+/**
+ * The repository, brought onto npm
+ * trame npm-onboard, in a repository of four projects (since 0.6.0): in each one npm names, the language last,
+ * npm-publish --first then npm-trust; as a dry run, each given the option, its status a change waiting when one project
+ * says so, a success when none does; a project that fails stops it there.
+ */
+export const RepositoryOntoNpm = scenario({
+  owner: "trame",
+  verifies: [OntoNpm, ProjectsOnNpm, ProgramRunsInMemory, RepositoryOfTheScenarios],
+  env: Test,
+  deps: {
+    onto: OntoNpm, runs: ProgramRunsKept, names: ScenarioNames, packages: ScenarioPackages, publication: PublicationLine, trustLine: TrustLine, line: OnboardingLine,
+    long: LongOptions, words: OnboardingWords, exit: ExitStatus, detailed: DetailedExitCodes, texts: Texts, say: NpmChecks,
+  },
+  body: ({ onto, runs, names, packages, publication, trustLine, line, long, words, exit, detailed, texts, say }) => async (check) => {
+    const { projects } = packages.repository
+    const expected = [...projects.filter((p) => names.names[p.name] !== undefined && p.name !== names.language), ...projects.filter((p) => p.name === names.language)]
+    const option = (name: string) => texts.concat([long.prefix, name])
+    const steps = (dry: readonly string[]) => [[publication.one, option(publication.first), ...dry], [trustLine.one, ...dry]]
+    const done = await onto({ params: {}, body: { args: [] } })
+    const ran = [...runs.runs()]
+    check(say.ontoInOrder(), done.status === exit.success && JSON.stringify(done.body) === JSON.stringify([words.onNpm()])
+      && JSON.stringify(ran.map((r) => [r.dir, r.args])) === JSON.stringify(expected.flatMap((p) => steps([]).map((args) => [p.dir, args]))))
+
+    const dry = () => onto({ params: {}, body: { args: [], options: { [line.dryRun]: true } } })
+    const quiet = await dry()
+    const [first, failing] = expected
+    runs.answerIn(String(first?.dir), trustLine.one, detailed.changes)
+    const before = runs.runs().length
+    const waiting = await dry()
+    const asked = runs.runs().slice(before)
+    check(say.ontoDryRun(), quiet.status === exit.success && JSON.stringify(quiet.body) === JSON.stringify([words.nothingToChange()])
+      && waiting.status === detailed.changes && JSON.stringify(waiting.body) === JSON.stringify([words.wouldChange()])
+      && JSON.stringify(asked.map((r) => r.args)) === JSON.stringify(expected.flatMap(() => steps([option(line.dryRun)]))))
+    runs.succeedIn(String(first?.dir))
+
+    runs.failIn(String(failing?.dir))
+    const stopped = await onto({ params: {}, body: { args: [] } })
+    check(say.ontoStops(), stopped.status === exit.failure && JSON.stringify(stopped.body) === JSON.stringify([words.stoppedAt(String(failing?.name))]))
   },
 })
 

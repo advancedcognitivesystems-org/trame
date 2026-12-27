@@ -231,6 +231,7 @@ export const HoleCode = {
   shipmentAwaits: "shipment-awaits",
   shipmentNotPreceded: "shipment-not-preceded",
   shipmentGap: "shipment-gap",
+  onboardingWithoutRole: "onboarding-without-role",
   roleEmpty: "role-empty",
   sealBroken: "seal-broken",
   // Generations.
@@ -613,7 +614,8 @@ export const CheckField = { steps: "steps", command: "command" } as const
 export const CheckEdge = { on: "on", runs: "runs", by: "by" } as const
 export const ReviewField = { approvals: "approvals" } as const
 export const ReviewEdge = { of: "of", by: "by" } as const
-export const ShipmentField = { target: "target" } as const
+/** A shipment's fields the engine reads: its target; whether it is a step of the onboarding (since g182). */
+export const ShipmentField = { target: "target", onboarding: "onboarding" } as const
 /** Where the build evaluates (an environment), and what a technical choice chooses: the engine reads them (C4, g112). */
 export const EnvironmentField = { evaluates: "evaluates" } as const
 
@@ -626,7 +628,8 @@ export const BindingEdge = { chooses: "chooses", takes: "takes" } as const
 /** The reasons a decision or a choice gives, and what an architecture decision adopts: trame init writes them (since g139). */
 export const ReasonField = { context: "context", consequences: "consequences", rejected: "rejected" } as const
 export const AdrEdge = { adopts: "adopts" } as const
-export const ShipmentEdge = { ships: "ships", requires: "requires", deploys: "deploys", environment: "environment", policy: "policy" } as const
+/** A shipment's edges the engine reads; by: the role whose people ship it (since g182). */
+export const ShipmentEdge = { ships: "ships", requires: "requires", deploys: "deploys", environment: "environment", policy: "policy", by: "by" } as const
 export const ObligationField = { params: "params", gaps: "gaps" } as const
 export const PolicyEdge = { obligations: "obligations" } as const
 /**

@@ -49,6 +49,12 @@
       "consequences": "9ed1d3bd",
       "rejected": "d93bcf0e"
     },
+    "commands.OnboardingOfTheGraph": {
+      "statement": "33f2463f",
+      "context": "cd9ef03c",
+      "consequences": "9b55dd48",
+      "rejected": "3ac2413e"
+    },
     "ecmascript.EcmaScript": {
       "statement": "9f4ed415",
       "constants": "6923a30f",
@@ -330,7 +336,7 @@
       "rejected": "6a09e667"
     },
     "scenarios.OnboardingScenarioData": {
-      "statement": "888460cc",
+      "statement": "ad507d0b",
       "rejected": "6a09e667"
     },
     "scenarios.ScenarioCommand": {
@@ -358,6 +364,12 @@
     "sdlc.PullRequestsOnGitHub": {
       "statement": "1fc9c10b",
       "rejected": "20a27e26"
+    },
+    "system.DetailedExitCodes": {
+      "statement": "f506e401",
+      "constants": "92c8a736",
+      "source": "f1d30429",
+      "url": "c23953f0"
     },
     "system.ExitStatus": {
       "statement": "b32344ae",
@@ -555,5 +567,14 @@
       "source": "a19529ca",
       "url": "7d3c0c68"
     }
-  }
+  },
+  "migrations": [
+    {
+      "at": "2026-12-26",
+      "why": "The onboarding scenario reads its steps from a sample project graph since 0.60.0: its data statement says so",
+      "nodes": [
+        "scenarios.OnboardingScenarioData"
+      ]
+    }
+  ]
 }

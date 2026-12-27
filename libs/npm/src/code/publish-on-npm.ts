@@ -13,8 +13,8 @@ import type { BodyOf } from "#trame/kernel"
 import type { CommandRequest } from "#trame/kinds/entry-point"
 import type { PublishOnNpm } from "../publication"
 
-const body: BodyOf<typeof PublishOnNpm> = ({ project, sources, origins: [, , npm], names, frozen, newest, cli, placeholder, say, exit, posix, counts, sequences, texts }) => async (req) => {
-  const { first } = (req as CommandRequest).body?.options ?? {}
+const body: BodyOf<typeof PublishOnNpm> = ({ project, sources, origins: [, , npm], names, frozen, newest, cli, placeholder, say, exit, detailed, line, posix, counts, sequences, texts }) => async (req) => {
+  const { first, [line.dryRun]: dryRun } = (req as CommandRequest).body?.options ?? {}
   const { root } = await project.compiled()
   const name = sequences.last(root.split(posix.slash)) ?? root
   const source = sources.find((s) => s.origin === npm)
@@ -28,7 +28,14 @@ const body: BodyOf<typeof PublishOnNpm> = ({ project, sources, origins: [, , npm
   const none = counts.isEmpty(held)
   if (none && first !== true) return { status: exit.success, body: [say.firstByAPerson(name)] }
   let said = held.includes(version) ? say.held(name, version) : say.leftToTheWorkflow(name, version)
-  if (!held.includes(version) && (none || first !== true)) {
+  const publishes = !held.includes(version) && (none || first !== true)
+  // As a dry run (since 0.6.0): what it would publish and deprecate, nothing done; a change waiting is said by its status.
+  if (dryRun === true) {
+    const deprecates = first === true && cli.versions(onNpm).includes(placeholder.stage) && !cli.deprecated(onNpm, placeholder.stage)
+    const would = [...(publishes ? [say.wouldPublish(name, version)] : []), ...(deprecates ? [say.wouldDeprecate(onNpm, placeholder.stage)] : [])]
+    return counts.isEmpty(would) ? { status: exit.success, body: [said] } : { status: detailed.changes, body: would }
+  }
+  if (publishes) {
     const published = await frozen.published(version)
     try {
       said = say.published(name, version, source.publish({ name, version, ...published }))

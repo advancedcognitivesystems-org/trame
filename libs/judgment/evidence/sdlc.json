@@ -1464,5 +1464,73 @@
     "by": "claude",
     "signature": "ssh",
     "seal": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg+0iF9eZOvgoRB51NSWy/wuDUuY\nGmL8+cpw6OJwMvppIAAAAOdHJhbWUtZXZpZGVuY2UAAAAAAAAABnNoYTUxMgAAAFMAAAAL\nc3NoLWVkMjU1MTkAAABAx+mmNixXWTVsRRu5bKRZLiuD7uXxRwrPoEOagKee7sbE6zXDLJ\njIlc06pid93PmQMLQHLywOblEitKseNI4yCA==\n-----END SSH SIGNATURE-----"
+  },
+  {
+    "node": "sdlc.NpmWorkflow",
+    "at": "2026-12-27",
+    "source": "built",
+    "value": 1,
+    "fingerprint": "cf62a028b98a206d2eb7a76441f7e67c712f953006ccf925ba62a97ba1c409a0",
+    "code": "34a61df1",
+    "by": "claude",
+    "engine": "3bcbb105329918b5",
+    "signature": "ssh",
+    "seal": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg+0iF9eZOvgoRB51NSWy/wuDUuY\nGmL8+cpw6OJwMvppIAAAAOdHJhbWUtZXZpZGVuY2UAAAAAAAAABnNoYTUxMgAAAFMAAAAL\nc3NoLWVkMjU1MTkAAABAWt0aOu6559bOyGv4OO8gKwam5CbqQTWj8Lxwj4B4r4EQN6Hl5+\nY30hef+a5xWEliS3IXs0DpAd5EAVRIm75UCg==\n-----END SSH SIGNATURE-----"
+  },
+  {
+    "node": "sdlc.NpmWorkflow",
+    "at": "2026-12-27",
+    "source": "shipped",
+    "value": 1,
+    "fingerprint": "cf62a028b98a206d2eb7a76441f7e67c712f953006ccf925ba62a97ba1c409a0",
+    "subject": "sdlc.RunnersWritten",
+    "by": "claude",
+    "signature": "ssh",
+    "seal": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg+0iF9eZOvgoRB51NSWy/wuDUuY\nGmL8+cpw6OJwMvppIAAAAOdHJhbWUtZXZpZGVuY2UAAAAAAAAABnNoYTUxMgAAAFMAAAAL\nc3NoLWVkMjU1MTkAAABAY6+YwSYAgtv2N2m8hcz6p9kInJwt1Y/V71WODK45w+unsr6UvV\n0v/FXkQP+fu7+ktB1rxh0MG16udsE3Zc2GDw==\n-----END SSH SIGNATURE-----"
+  },
+  {
+    "node": "sdlc.PullRequestWorkflow",
+    "at": "2026-12-27",
+    "source": "built",
+    "value": 1,
+    "fingerprint": "40f1332fa01d49c3b7a3a16456e17209891e258a1a81774bd6f37cedf84061ba",
+    "code": "0f151142",
+    "by": "claude",
+    "engine": "3bcbb105329918b5",
+    "signature": "ssh",
+    "seal": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg+0iF9eZOvgoRB51NSWy/wuDUuY\nGmL8+cpw6OJwMvppIAAAAOdHJhbWUtZXZpZGVuY2UAAAAAAAAABnNoYTUxMgAAAFMAAAAL\nc3NoLWVkMjU1MTkAAABALuzQRjG+4g1puvWP51MCxxCiWUwOBcLsLPfIIlDA/ADdVGTmOh\nxND/qGZY2WnKupiZqkDAuKOjcA93410JogAw==\n-----END SSH SIGNATURE-----"
+  },
+  {
+    "node": "sdlc.PullRequestWorkflow",
+    "at": "2026-12-27",
+    "source": "shipped",
+    "value": 1,
+    "fingerprint": "40f1332fa01d49c3b7a3a16456e17209891e258a1a81774bd6f37cedf84061ba",
+    "subject": "sdlc.RunnersWritten",
+    "by": "claude",
+    "signature": "ssh",
+    "seal": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg+0iF9eZOvgoRB51NSWy/wuDUuY\nGmL8+cpw6OJwMvppIAAAAOdHJhbWUtZXZpZGVuY2UAAAAAAAAABnNoYTUxMgAAAFMAAAAL\nc3NoLWVkMjU1MTkAAABAPF85lMs603fPvT80EIUJY9d1KNKEkV4h9VSaFCmaGL3UnmIR8M\nTgYaWMKxNYvyqHciJogtN59tG2VDUfnRH+CQ==\n-----END SSH SIGNATURE-----"
+  },
+  {
+    "node": "sdlc.RunnersWritten",
+    "at": "2026-12-27",
+    "source": "shipped",
+    "value": 1,
+    "fingerprint": "c7142e53",
+    "url": "evidence/shipments/RunnersWritten-2026-12-27-c7142e53.json",
+    "by": "claude",
+    "signature": "ssh",
+    "seal": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg+0iF9eZOvgoRB51NSWy/wuDUuY\nGmL8+cpw6OJwMvppIAAAAOdHJhbWUtZXZpZGVuY2UAAAAAAAAABnNoYTUxMgAAAFMAAAAL\nc3NoLWVkMjU1MTkAAABAMZcUPpl3nm3bt9ZNvJkn4FxlHg/XgC0EjTVV2xm+6MSZELI4ga\n086AYyXy7DZ3brd97eHY/RZ7yQmafUrj8jCg==\n-----END SSH SIGNATURE-----"
+  },
+  {
+    "node": "sdlc.RunnersWritten",
+    "at": "2026-12-27",
+    "source": "shipped",
+    "value": 1,
+    "fingerprint": "e5958c25",
+    "url": "evidence/shipments/RunnersWritten-2026-12-27-e5958c25.json",
+    "by": "claude",
+    "signature": "ssh",
+    "seal": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg+0iF9eZOvgoRB51NSWy/wuDUuY\nGmL8+cpw6OJwMvppIAAAAOdHJhbWUtZXZpZGVuY2UAAAAAAAAABnNoYTUxMgAAAFMAAAAL\nc3NoLWVkMjU1MTkAAABAKiRtWFg+MJfQCSJUDqiqk/t1a/aV8XuL3Dmoudpo4+BHYdNk0Z\nhBRoSYTMUBpZ4fVkV2ZTo1Yy5USKubdh+UDg==\n-----END SSH SIGNATURE-----"
   }
 ]

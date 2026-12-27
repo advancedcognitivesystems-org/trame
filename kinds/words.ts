@@ -803,6 +803,11 @@ const body = () => ({
   shipmentNotPreceded: (what: string, before: string) => `To ship: ${what}, shipped first by ${before} as it is now`,
   shipmentLast: (at: Inline, by: string, dossier: Inline | undefined): Inline[] => ["Shipped ", at, " by ", by, ...(dossier ? ["; its dossier: ", dossier] : []), "."],
   shipmentNever: () => "Not shipped yet.",
+  shipmentBy: () => "Shipped by the role",
+  shipmentShipsAsRole: () => "Ships",
+  shipmentOnboarding: () => "Onboarding",
+  shipmentOnboardingStep: () => "a step, which trame onboard takes for the people of its role",
+  shipmentOnboardingWithoutRole: () => "A step of the onboarding no role ships: say whose people ship it (by), or trame onboard gives it to nobody",
 
   // branches (since g155) --------------------------------------------------------------------------------------
 

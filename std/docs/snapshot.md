@@ -1,6 +1,6 @@
 # Snapshot
 
-*The exact state expected on 26 December 2026, without history: the values in force, without the amendments that produced them.*
+*The exact state expected on 27 December 2026, without history: the values in force, without the amendments that produced them.*
 
 ## Standard library · Access
 
@@ -164,6 +164,17 @@ Architecture decision · `CommandsOfALibrary` · **held**
 - Serves: Commands chosen, not written again
 - Applied by: The library's commands, Open a pull request, Merge a pull request, Propagate, Command
 
+### The onboarding is the graph's
+
+Architecture decision · `OnboardingOfTheGraph` · **held**
+
+- Decided by: trame
+- Context: Until 0.60.0 a project decided its onboarding as a list of lines, each with a role: who ships a shipment was said there, apart from the shipment, and what was left to others was said without being read.
+- Consequences: A shipment says the role whose people ship it (by), which trame ship holds to, and whether it is a step of the onboarding (onboarding); onboard asks the machine first, ships the steps of the person's roles, and ships the others' as a dry run, whose status says whether they wait (DetailedExitCodes). The project answers only the words of its line (OnboardingSettings).
+- Rejected: A list of steps the project decides, decided by ghalaax on 26 December: two sources of who ships what, and names nothing checks; Every shipment a role ships, decided by ghalaax on 26 December: an advance or a merge is no step of bringing the project onto a platform; The steps left to others only said, decided by ghalaax on 26 December: a dry run says whether they still wait
+- Serves: Commands chosen, not written again
+- Applied by: Onboard, How a project onboards
+
 ### The library's commands
 
 Component · `LibraryCommands`
@@ -180,7 +191,7 @@ Port · `BringingBackSettings`
 - Owner: trame
 - Declared effects: 
 
-### How a project onboards its people
+### How a project onboards
 
 Port · `OnboardingSettings`
 
@@ -249,12 +260,12 @@ Entry point · `MergePullRequest` · **held**
 Entry point · `Onboard` · **held**
 
 - Owner: trame
-- Trigger: { type: command, name: onboard, help: Every step of the project's onboarding the person's roles take, idempotent; then what is left to others, options: { name: by, meaning: Who onboards: the person whose roles say which steps are theirs, takes: a handle } }
-- Parameters: { settings: commands.OnboardingSettings, propagation: commands.PropagationSettings, programs: tooling.ProgramRuns, say: commands.CommandWords, exit: system.ExitStatus, posix: system.Posix, texts: algebra.Texts, values: algebra.ValueTypes }
+- Trigger: { type: command, name: onboard, help: The machine asked, every shipment of the onboarding the person's roles ship, idempotent; then what is left to others, checked by a dry run, options: { name: by, meaning: Who onboards: the person whose roles say which steps are theirs, takes: a handle } }
+- Parameters: { settings: commands.OnboardingSettings, propagation: commands.PropagationSettings, project: engine.TheProject, programs: tooling.ProgramRuns, say: commands.CommandWords, exit: system.ExitStatus, detailed: system.DetailedExitCodes, posix: system.Posix, texts: algebra.Texts, values: algebra.ValueTypes }
 - Serves: Commands chosen, not written again
 - Part of: The library's commands
 - For: The operators
-- Depends on: How a project onboards its people, How a version is carried, Programs run, What the library's commands say, Exit status, POSIX signals and errors, Texts, Types of values
+- Depends on: How a project onboards, How a version is carried, The project at hand, Programs run, What the library's commands say, Exit status, Exit statuses that say a change waits, POSIX signals and errors, Texts, Types of values
 
 ### Open a pull request
 
@@ -918,10 +929,10 @@ Package · `Language`
 
 - Owner: trame
 - Name: trame
-- Version: 181
+- Version: 182
 - How it joins the graph: language
 - Where it comes from: path
-- Its path: ../generations/g181
+- Its path: ../generations/g182
 - Serves: Ports of the platform, realized once
 
 ### The people of the repository
@@ -2015,6 +2026,18 @@ Release · `R0_6_0`
 - Language: shared
 - Serves: A published value is cited, not copied, Known designs, named, Ports of the platform, realized once, Shared operations instead of literals
 
+### Version 0.60.0
+
+Release · `R0_60_0`
+
+- Released by: trame
+- Version: 0.60.0
+- Released on: 2026-12-26
+- What changes: trame onboard reads its steps from the graph: the machine asked first, then each shipment of the onboarding (onboarding, by its role) the person's role ships, the others shipped as a dry run whose status says whether they wait (DetailedExitCodes, as Terraform's plan says); OnboardingSettings gives only the words of the line
+- Fingerprint: 3d09b451d3f09c8c
+- Language: shared
+- Serves: Who calls, named once, Commands chosen, not written again, A published value is cited, not copied, Known designs, named, Ports of the platform, realized once, Shared operations instead of literals, Rules applied, not written again, Versions that hold
+
 ### Version 0.7.0
 
 Release · `R0_7_0`
@@ -2629,7 +2652,7 @@ Decision · `MergingSamples`
 Decision · `OnboardingScenarioData`
 
 - Decided by: trame
-- Value: { steps: { role: Maintainers, people: ada, bea, line: doctor }, { role: Administrators, people: ada, line: ship, PeopleSet, by: true }, { role: Administrators, people: ada, line: npm-trust-all }, { role: Owners, people: bea, line: approve }, me: ada, other: bea }
+- Value: { project: { root: #std/samples/onboarded, today: 2026-12-26 }, settings: { machine: doctor, dryRun: --dry-run }, me: bea, other: ada, mine: product.MachinesSet, theirs: { ref: product.OnTheForge, title: The repository on its forge, role: Administrators }, { ref: product.OnTheRegistry, title: The packages on their registry, role: Administrators } }
 
 ### A command's line, in the scenarios
 
@@ -2672,7 +2695,7 @@ Architecture decision · `HowTheScenariosRun` · **held**
 - Consequences: A project that judges harder chooses EveryWarning or one of its own (C4); the library leaves its warnings as points to watch. Reading HTML and CSS needs an engine: the library's build has one.
 - Rejected: Scenarios on the machine, they would touch the disk, a browser and GitHub at each build of the library; Strict judgment for the library itself, a library's warnings are often what its projects decide (a port nobody realizes here)
 - Serves: Ports of the platform, realized once
-- Applied by: In memory, Waiting on the machine, The scenarios' settings, Read by the engine that builds, The formats of the scenarios, The scenarios' history, on GitHub
+- Applied by: In memory, Waiting on the machine, The scenarios' settings, Read by the engine that builds, The formats of the scenarios, The scenarios' history, on GitHub, The project of the onboarding's scenario, compiled by the engine that plays it
 
 ### Members kept in memory, in the scenarios
 
@@ -2702,7 +2725,7 @@ Function · `ScenarioOnboarding` · **held**
 - Owner: trame
 - Parameters: { data: scenarios.OnboardingScenarioData }
 - Serves: Ports of the platform, realized once
-- Implements: How a project onboards its people
+- Implements: How a project onboards
 - Depends on: What the onboarding's scenario decides
 
 ### Where the scenarios' project is on GitHub
@@ -2745,6 +2768,16 @@ Function · `ScenarioSite` · **held**
 - Implements: How a site is made
 - Depends on: What the library's scenarios are given
 
+### The project the onboarding's scenario compiles
+
+Function · `TheOnboardedProject` · **held**
+
+- Owner: trame
+- Parameters: { data: scenarios.OnboardingScenarioData }
+- Serves: Ports of the platform, realized once
+- Implements: The project of a scenario
+- Depends on: What the onboarding's scenario decides
+
 ### What the scenarios of merging check
 
 Message catalog · `MergingChecks`
@@ -2767,6 +2800,17 @@ Technical choice · `ByAPersonPlayed` · **held**
 - Chooses: Merged by a person
 - In: Merged by a person
 - Follows: Strategy
+- Serves: Ports of the platform, realized once
+
+### The project of the onboarding's scenario, compiled by the engine that plays it
+
+Technical choice · `CompiledByTheEngine` · **held**
+
+- Decided by: trame
+- Context: A command computes from a graph the engine compiled: a graph a scenario wrote by hand would check the command against what its author thought the engine gives.
+- Chooses: A project compiled by the engine that plays the scenario
+- In: Test
+- Follows: Adapter
 - Serves: Ports of the platform, realized once
 
 ### The formats of the scenarios
@@ -2830,7 +2874,7 @@ Technical choice · `ScenarioSettings` · **held**
 
 - Decided by: trame
 - Context: A command of the library reads its settings through its ports: a scenario answers them with its own.
-- Chooses: How the scenarios' pull requests are opened, How the scenarios' versions are carried, Where the scenarios' runs are brought back from, How the scenarios' site is made, Where the scenarios' project is on GitHub, The onboarding of the scenarios
+- Chooses: How the scenarios' pull requests are opened, How the scenarios' versions are carried, Where the scenarios' runs are brought back from, How the scenarios' site is made, Where the scenarios' project is on GitHub, The onboarding of the scenarios, The project the onboarding's scenario compiles
 - In: Test
 - Follows: Strategy
 - Serves: Ports of the platform, realized once
@@ -3016,10 +3060,10 @@ Scenario · `NoFormatChosen` · **held**
 Scenario · `OnboardedByRole` · **held**
 
 - Owner: trame
-- Parameters: { onboard: commands.Onboard, runs: tooling.ProgramRunsKept, data: scenarios.OnboardingScenarioData, propagation: scenarios.ScenarioData, say: commands.CommandWords, checks: scenarios.ScenarioChecks, exit: system.ExitStatus, posix: system.Posix, counts: algebra.Counts }
-- Verifies: Onboard, The onboarding of the scenarios, Programs run in memory
+- Parameters: { onboard: commands.Onboard, runs: tooling.ProgramRunsKept, data: scenarios.OnboardingScenarioData, propagation: scenarios.ScenarioData, say: commands.CommandWords, checks: scenarios.ScenarioChecks, exit: system.ExitStatus, detailed: system.DetailedExitCodes, posix: system.Posix, texts: algebra.Texts, counts: algebra.Counts }
+- Verifies: Onboard, The onboarding of the scenarios, The project the onboarding's scenario compiles, A project compiled by the engine that plays the scenario, Programs run in memory
 - In: Test
-- Depends on: Onboard, The programs a scenario keeps: the file it says a program writes is written when that program runs., What the onboarding's scenario decides, What the library's scenarios are given, What the library's commands say, What the library's scenarios check, Exit status, POSIX signals and errors, Counts
+- Depends on: Onboard, The programs a scenario keeps: the file it says a program writes is written when that program runs., What the onboarding's scenario decides, What the library's scenarios are given, What the library's commands say, What the library's scenarios check, Exit status, Exit statuses that say a change waits, POSIX signals and errors, Texts, Counts
 
 ### A version carried across the projects
 
@@ -3253,6 +3297,16 @@ Policy · `VersionMode`
 
 ## Standard library · System
 
+### Exit statuses that say a change waits
+
+Standard · `DetailedExitCodes`
+
+- Maintained by: trame
+- Source: Terraform CLI, terraform plan -detailed-exitcode: 0 succeeded with no changes, 1 errored, 2 succeeded with changes present
+- Address: https://developer.hashicorp.com/terraform/cli/commands/plan#detailed-exitcode
+- Constants: { changes: { value: 2, meaning: It succeeded, and would change something: what it read differs from what is decided } }
+- Serves: A published value is cited, not copied
+
 ### Exit status
 
 Standard · `ExitStatus`
@@ -3404,9 +3458,9 @@ Package · `npmLibrary`
 
 - Owner: trame
 - Name: npm
-- Version: 0.5.3
+- Version: 0.6.0
 - How it joins the graph: library
-- Its path: ../libs/npm/releases/0.5.3
+- Its path: ../libs/npm/releases/0.6.0
 - Serves: Ports of the platform, realized once
 
 ### What the libraries offer, taken: CommandsOnAMachine
@@ -3657,7 +3711,7 @@ Port · `ProgramRuns`
 Port · `ProgramRunsKept`
 
 - Owner: trame
-- Declared effects: { failIn: , succeedIn: , writeIn: write, runs:  }
+- Declared effects: { failIn: , answerIn: , succeedIn: , writeIn: write, runs:  }
 
 ### What repairs a project
 

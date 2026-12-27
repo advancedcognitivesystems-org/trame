@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-26",
+  "at": "2026-12-27",
   "nodes": [
     {
       "id": "architecture.AmendmentPlace",
@@ -1820,8 +1820,10 @@
           "samples": "command-scenarios.ProjectSamples",
           "line": "conventions.TrameCommands",
           "exitStatus": "std/system.ExitStatus",
+          "detailed": "std/system.DetailedExitCodes",
           "texts": "std/algebra.Texts",
           "counts": "std/algebra.Counts",
+          "sequences": "std/algebra.Sequences",
           "values": "std/algebra.ValueTypes",
           "messages": "messages.ScenarioMessages"
         },
@@ -2955,7 +2957,10 @@
           "gnu": "std/text.GnuPositions",
           "person": "shipping.ProgramPerson",
           "acts": "commands.ProjectActs",
-          "place": "architecture.AmendmentPlace"
+          "place": "architecture.AmendmentPlace",
+          "detailed": "std/system.DetailedExitCodes",
+          "long": "std/tooling.LongOptions",
+          "texts": "std/algebra.Texts"
         },
         "body": {
           "file": "./code/commands/ship.ts",
@@ -5661,10 +5666,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "npm",
-        "version": "0.5.3",
+        "version": "0.6.0",
         "joins": "library",
         "from": "path",
-        "at": "libs/npm/releases/0.5.3"
+        "at": "libs/npm/releases/0.6.0"
       }
     },
     {
@@ -5740,10 +5745,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "std",
-        "version": "0.59.0",
+        "version": "0.60.0",
         "joins": "library",
         "from": "path",
-        "at": "std/releases/0.59.0"
+        "at": "std/releases/0.60.0"
       }
     },
     {
@@ -9043,6 +9048,20 @@
       }
     },
     {
+      "id": "releases.G182",
+      "kind": "release",
+      "title": "Generation 182",
+      "fields": {
+        "owner": "trame",
+        "version": "g182",
+        "date": "2026-12-27",
+        "what": "A shipment says the role whose people ship it (by), which trame ship holds to but for a dry run; a dry run passes --dry-run to the deploying programs that declare it, and says by its status whether a change waits; a shipment marked onboarding is a step trame onboard derives from the graph",
+        "fingerprint": "e492516ba45295a3",
+        "language": "shared",
+        "archive": "c27febae47a32d0d"
+      }
+    },
+    {
       "id": "releases.G19",
       "kind": "release",
       "title": "Generation 19",
@@ -11353,7 +11372,14 @@
         "owner": "trame",
         "trigger": {
           "type": "command",
-          "name": "apply-repository-settings"
+          "name": "apply-repository-settings",
+          "help": "Sets Trame's repository on GitHub as the graph decides, then reads it back",
+          "options": [
+            {
+              "name": "dry-run",
+              "meaning": "reads the repository and says what it would set, setting nothing: a change waiting is said by its status (since g182)"
+            }
+          ]
         },
         "deps": {
           "repository": "std/repository.RepositoryApi",
@@ -11362,6 +11388,8 @@
           "compared": "std/repository.RepositoryCompared",
           "say": "sdlc.SdlcWords",
           "exit": "std/system.ExitStatus",
+          "detailed": "std/system.DetailedExitCodes",
+          "line": "conventions.TrameCommands",
           "counts": "std/algebra.Counts"
         },
         "body": {
@@ -11561,7 +11589,14 @@
         "owner": "trame",
         "trigger": {
           "type": "command",
-          "name": "apply-people"
+          "name": "apply-people",
+          "help": "Gives on Trame's repository on GitHub each right the graph's roles give, then reads it back",
+          "options": [
+            {
+              "name": "dry-run",
+              "meaning": "reads who holds which role and says each right it would give, giving nothing: a change waiting is said by its status (since g182)"
+            }
+          ]
         },
         "deps": {
           "members": "std/repository.PlatformMembers",
@@ -11571,6 +11606,8 @@
           "compared": "std/repository.MembersCompared",
           "say": "sdlc.SdlcWords",
           "exit": "std/system.ExitStatus",
+          "detailed": "std/system.DetailedExitCodes",
+          "line": "conventions.TrameCommands",
           "counts": "std/algebra.Counts"
         },
         "body": {
@@ -11595,6 +11632,8 @@
           "data": "sdlc.PeopleScenarioData",
           "say": "sdlc.SdlcWords",
           "exit": "std/system.ExitStatus",
+          "detailed": "std/system.DetailedExitCodes",
+          "line": "conventions.TrameCommands",
           "counts": "std/algebra.Counts",
           "messages": "messages.ScenarioMessages"
         },
@@ -11816,6 +11855,17 @@
       }
     },
     {
+      "id": "sdlc.NpmSet",
+      "kind": "shipment",
+      "title": "The repository on npm",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "target": "npm",
+        "onboarding": true
+      }
+    },
+    {
       "id": "sdlc.NpmSettings",
       "kind": "decision",
       "title": "How a generation is published on npm",
@@ -11851,6 +11901,15 @@
         "owner": "trame",
         "path": ".github/workflows/trame-npm.yml",
         "media": "application/yaml"
+      }
+    },
+    {
+      "id": "sdlc.OnboardingOfStd",
+      "kind": "binding",
+      "title": "The onboarding Trame takes from std",
+      "status": "held",
+      "fields": {
+        "owner": "trame"
       }
     },
     {
@@ -12018,62 +12077,9 @@
       "fields": {
         "owner": "trame",
         "deps": {
-          "steps": "sdlc.OurOnboardingSteps",
-          "maintainers": "sdlc.Maintainers",
-          "administrators": "sdlc.Administrators",
-          "say": "sdlc.SdlcWords"
+          "line": "conventions.TrameCommands"
         },
         "body": "(function)"
-      }
-    },
-    {
-      "id": "sdlc.OurOnboardingSteps",
-      "kind": "decision",
-      "title": "How Trame onboards its people",
-      "fields": {
-        "owner": "trame",
-        "value": [
-          {
-            "role": "maintainers",
-            "line": [
-              "doctor"
-            ]
-          },
-          {
-            "role": "administrators",
-            "line": [
-              "ship",
-              "sdlc.RepositorySet"
-            ],
-            "by": true
-          },
-          {
-            "role": "administrators",
-            "line": [
-              "ship",
-              "sdlc.PeopleSet"
-            ],
-            "by": true
-          },
-          {
-            "role": "administrators",
-            "line": [
-              "npm-trust-all"
-            ]
-          },
-          {
-            "role": "administrators",
-            "line": [
-              "npm-publish-all",
-              "--first"
-            ]
-          }
-        ],
-        "rejected": {
-          "Every step for whoever runs it": "a step one person takes for another would act in that person's name",
-          "A command for each person": "decided by ghalaax on 26 December: one command, which each person runs, taking their roles' steps",
-          "The steps typed by hand, from the guide": "each newcomer would miss one, and nothing would say which, nor whose it is"
-        }
       }
     },
     {
@@ -12275,7 +12281,8 @@
       "status": "held",
       "fields": {
         "owner": "trame",
-        "target": "github"
+        "target": "github",
+        "onboarding": true
       }
     },
     {
@@ -12578,7 +12585,8 @@
       "status": "unknown",
       "fields": {
         "owner": "trame",
-        "target": "github"
+        "target": "github",
+        "onboarding": true
       }
     },
     {
@@ -12669,6 +12677,8 @@
           "data": "sdlc.RepositoryScenarioData",
           "say": "sdlc.SdlcWords",
           "exit": "std/system.ExitStatus",
+          "detailed": "std/system.DetailedExitCodes",
+          "line": "conventions.TrameCommands",
           "counts": "std/algebra.Counts",
           "messages": "messages.ScenarioMessages"
         },
@@ -12840,16 +12850,13 @@
     {
       "id": "sdlc.TrameOnboarding",
       "kind": "scenario",
-      "title": "Trame's onboarding, as its roles give it",
+      "title": "Trame's onboarding, as its line says it",
       "status": "held",
       "fields": {
         "owner": "trame",
         "deps": {
           "onboarding": "std/commands.OnboardingSettings",
-          "steps": "sdlc.OurOnboardingSteps",
-          "maintainers": "sdlc.Maintainers",
-          "administrators": "sdlc.Administrators",
-          "say": "sdlc.SdlcWords",
+          "line": "conventions.TrameCommands",
           "messages": "messages.ScenarioMessages"
         },
         "body": "(function)"
@@ -21608,6 +21615,11 @@
     },
     {
       "from": "principles.CommandsFromLibraries",
+      "to": "sdlc.OnboardingOfStd",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "principles.CommandsFromLibraries",
       "to": "sdlc.CommandsWrittenOnce",
       "kind": "appliedBy"
     },
@@ -23459,6 +23471,16 @@
     {
       "from": "releases.G181",
       "to": "releases.G180",
+      "kind": "assembledBy"
+    },
+    {
+      "from": "releases.G182",
+      "to": "architecture.TrameCli",
+      "kind": "component"
+    },
+    {
+      "from": "releases.G182",
+      "to": "releases.G181",
       "kind": "assembledBy"
     },
     {
@@ -25492,6 +25514,11 @@
       "kind": "deps"
     },
     {
+      "from": "sdlc.ApplyTheRepositorySettings",
+      "to": "conventions.TrameCommands",
+      "kind": "deps"
+    },
+    {
       "from": "sdlc.ArchitectureApplied",
       "to": "product.ExecutableSpecification",
       "kind": "serves"
@@ -25604,11 +25631,6 @@
     {
       "from": "sdlc.CommandsOfStd",
       "to": "sdlc.OurPropagation",
-      "kind": "chooses"
-    },
-    {
-      "from": "sdlc.CommandsOfStd",
-      "to": "sdlc.OurOnboarding",
       "kind": "chooses"
     },
     {
@@ -25772,6 +25794,11 @@
       "kind": "deps"
     },
     {
+      "from": "sdlc.GiveThePeople",
+      "to": "conventions.TrameCommands",
+      "kind": "deps"
+    },
+    {
       "from": "sdlc.GivingThePeople",
       "to": "sdlc.ReadThePeople",
       "kind": "verifies"
@@ -25819,6 +25846,11 @@
     {
       "from": "sdlc.GivingThePeople",
       "to": "sdlc.SdlcWords",
+      "kind": "deps"
+    },
+    {
+      "from": "sdlc.GivingThePeople",
+      "to": "conventions.TrameCommands",
       "kind": "deps"
     },
     {
@@ -25957,6 +25989,21 @@
       "kind": "policy"
     },
     {
+      "from": "sdlc.NpmSet",
+      "to": "architecture.Local",
+      "kind": "environment"
+    },
+    {
+      "from": "sdlc.NpmSet",
+      "to": "sdlc.SettingsMode",
+      "kind": "policy"
+    },
+    {
+      "from": "sdlc.NpmSet",
+      "to": "sdlc.Administrators",
+      "kind": "by"
+    },
+    {
       "from": "sdlc.NpmWorkflow",
       "to": "sdlc.OnNpm",
       "kind": "runs"
@@ -25965,6 +26012,21 @@
       "from": "sdlc.NpmWorkflow",
       "to": "sdlc.NpmSettings",
       "kind": "settings"
+    },
+    {
+      "from": "sdlc.OnboardingOfStd",
+      "to": "sdlc.OurOnboarding",
+      "kind": "chooses"
+    },
+    {
+      "from": "sdlc.OnboardingOfStd",
+      "to": "architecture.Local",
+      "kind": "environments"
+    },
+    {
+      "from": "sdlc.OnboardingOfStd",
+      "to": "product.ExecutableSpecification",
+      "kind": "serves"
     },
     {
       "from": "sdlc.OneSiteFromTheGraphs",
@@ -26203,22 +26265,7 @@
     },
     {
       "from": "sdlc.OurOnboarding",
-      "to": "sdlc.OurOnboardingSteps",
-      "kind": "deps"
-    },
-    {
-      "from": "sdlc.OurOnboarding",
-      "to": "sdlc.Maintainers",
-      "kind": "deps"
-    },
-    {
-      "from": "sdlc.OurOnboarding",
-      "to": "sdlc.Administrators",
-      "kind": "deps"
-    },
-    {
-      "from": "sdlc.OurOnboarding",
-      "to": "sdlc.SdlcWords",
+      "to": "conventions.TrameCommands",
       "kind": "deps"
     },
     {
@@ -26477,6 +26524,11 @@
       "kind": "policy"
     },
     {
+      "from": "sdlc.PeopleSet",
+      "to": "sdlc.Administrators",
+      "kind": "by"
+    },
+    {
       "from": "sdlc.PlanRunsInTheEngine",
       "to": "sdlc.Maintainers",
       "kind": "by"
@@ -26632,6 +26684,11 @@
       "kind": "policy"
     },
     {
+      "from": "sdlc.RepositorySet",
+      "to": "sdlc.Administrators",
+      "kind": "by"
+    },
+    {
       "from": "sdlc.RepositoryWorkOnAMachine",
       "to": "architecture.Local",
       "kind": "environments"
@@ -26738,6 +26795,11 @@
     },
     {
       "from": "sdlc.SettingTheRepository",
+      "to": "conventions.TrameCommands",
+      "kind": "deps"
+    },
+    {
+      "from": "sdlc.SettingTheRepository",
       "to": "messages.ScenarioMessages",
       "kind": "deps"
     },
@@ -26828,22 +26890,7 @@
     },
     {
       "from": "sdlc.TrameOnboarding",
-      "to": "sdlc.OurOnboardingSteps",
-      "kind": "deps"
-    },
-    {
-      "from": "sdlc.TrameOnboarding",
-      "to": "sdlc.Maintainers",
-      "kind": "deps"
-    },
-    {
-      "from": "sdlc.TrameOnboarding",
-      "to": "sdlc.Administrators",
-      "kind": "deps"
-    },
-    {
-      "from": "sdlc.TrameOnboarding",
-      "to": "sdlc.SdlcWords",
+      "to": "conventions.TrameCommands",
       "kind": "deps"
     },
     {
@@ -27469,16 +27516,6 @@
     {
       "from": "sdlc.HowAGenerationAdvances",
       "to": "sdlc.NextGeneration",
-      "kind": "uses"
-    },
-    {
-      "from": "sdlc.OurOnboardingSteps",
-      "to": "sdlc.RepositorySet",
-      "kind": "uses"
-    },
-    {
-      "from": "sdlc.OurOnboardingSteps",
-      "to": "sdlc.PeopleSet",
       "kind": "uses"
     },
     {

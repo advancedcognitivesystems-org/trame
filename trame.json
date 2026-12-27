@@ -29,8 +29,8 @@
       "version": "0.2.0"
     },
     "npm": {
-      "at": "libs/npm/releases/0.5.3",
-      "version": "0.5.3"
+      "at": "libs/npm/releases/0.6.0",
+      "version": "0.6.0"
     },
     "team": {
       "at": "libs/team/releases/0.4.6",
@@ -41,9 +41,9 @@
       "version": "0.3.0"
     },
     "std": {
-      "at": "std/releases/0.59.0",
-      "version": "0.59.0"
+      "at": "std/releases/0.60.0",
+      "version": "0.60.0"
     }
   },
-  "engine": "generations/g181"
+  "engine": "generations/g182"
 }

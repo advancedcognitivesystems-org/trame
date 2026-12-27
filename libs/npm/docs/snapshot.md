@@ -1,6 +1,6 @@
 # Snapshot
 
-*The exact state expected on 26 December 2026, without history: the values in force, without the amendments that produced them.*
+*The exact state expected on 27 December 2026, without history: the values in force, without the amendments that produced them.*
 
 ## npm · Packages
 
@@ -34,9 +34,9 @@ Package · `Language`
 
 - Owner: trame
 - Name: trame
-- Version: 181
+- Version: 182
 - How it joins the graph: language
-- Its path: ../../generations/g181
+- Its path: ../../generations/g182
 - Serves: Reached from npm
 
 ### The people of the repository
@@ -57,9 +57,9 @@ Package · `StandardLibrary`
 
 - Owner: trame
 - Name: std
-- Version: 0.59.0
+- Version: 0.60.0
 - How it joins the graph: library
-- Its path: ../../std/releases/0.59.0
+- Its path: ../../std/releases/0.60.0
 - Serves: Reached from npm
 
 ## npm · Product
@@ -71,6 +71,15 @@ Goal · `ReachedFromNpm`
 - Owner: trame
 
 ## npm · Publication
+
+### The line of the onboarding onto npm
+
+Standard · `OnboardingLine`
+
+- Maintained by: trame
+- Source: libs/npm, its command line (the entry point npm-onboard, the option dry-run of npm-publish and npm-trust)
+- Constants: { command: { value: npm-onboard, meaning: Brings every project of the repository npm names onto npm: its first version, npm's placeholder deprecated, its workflow trusted again }, dryRun: { value: dry-run, meaning: The option that has a command say what it would do, and do nothing } }
+- Serves: Reached from npm
 
 ### The line of the library's commands
 
@@ -143,6 +152,17 @@ Function · `ReleasesOfALibrary` · **unknown**
 - Implements: The versions a project froze
 - Depends on: Where npm's versions go, now
 
+### The repository, brought onto npm
+
+Entry point · `OntoNpm` · **held**
+
+- Owner: trame
+- Trigger: { type: command, name: npm-onboard, help: Brings every project of the repository npm names onto npm: its first version, npm's placeholder deprecated, its workflow trusted again, options: { name: dry-run, meaning: says what it would do in each project, and does nothing: a change waiting is said by its status } }
+- Parameters: { repository: publication.ProjectsOnNpm, programs: std/tooling.ProgramRuns, publication: publication.PublicationLine, trust: publication.TrustLine, line: publication.OnboardingLine, long: std/tooling.LongOptions, say: publication.OnboardingWords, exit: std/system.ExitStatus, detailed: std/system.DetailedExitCodes, texts: std/algebra.Texts }
+- Serves: Reached from npm
+- Part of: The library's commands
+- Depends on: The repository's projects on npm, The line of the library's commands, The line of the trust commands, The line of the onboarding onto npm, What the onboarding onto npm says
+
 ### Every project of the repository, published on npm
 
 Entry point · `PublishAllOnNpm` · **held**
@@ -159,11 +179,11 @@ Entry point · `PublishAllOnNpm` · **held**
 Entry point · `PublishOnNpm` · **held**
 
 - Owner: trame
-- Trigger: { type: command, name: npm-publish, help: Publishes on npm the newest version the project froze, unless npm holds it, options: { name: first, meaning: a person's, from a machine: the package's first version, which npm holds none of yet, and npm's placeholder deprecated } }
-- Parameters: { project: std/engine.TheProject, sources: std/tooling.OriginSources, origins: std/tooling.PackageOrigins, names: registry.NpmNames, frozen: publication.FrozenVersions, newest: publication.NewestFrozen, cli: registry.NpmCli, placeholder: registry.NpmPlaceholder, say: publication.PublicationWords, exit: std/system.ExitStatus, posix: std/system.Posix, counts: std/algebra.Counts, sequences: std/algebra.Sequences, texts: std/algebra.Texts }
+- Trigger: { type: command, name: npm-publish, help: Publishes on npm the newest version the project froze, unless npm holds it, options: { name: first, meaning: a person's, from a machine: the package's first version, which npm holds none of yet, and npm's placeholder deprecated }, { name: dry-run, meaning: says what it would publish or deprecate, and does nothing: a change waiting is said by its status (since 0.6.0) } }
+- Parameters: { project: std/engine.TheProject, sources: std/tooling.OriginSources, origins: std/tooling.PackageOrigins, names: registry.NpmNames, frozen: publication.FrozenVersions, newest: publication.NewestFrozen, cli: registry.NpmCli, placeholder: registry.NpmPlaceholder, say: publication.PublicationWords, exit: std/system.ExitStatus, detailed: std/system.DetailedExitCodes, line: publication.OnboardingLine, posix: std/system.Posix, counts: std/algebra.Counts, sequences: std/algebra.Sequences, texts: std/algebra.Texts }
 - Serves: Reached from npm
 - Part of: The library's commands
-- Depends on: The names on npm, The versions a project froze, The newest version frozen, npm's command line, npm's placeholder for staged publishing, What the publication says
+- Depends on: The names on npm, The versions a project froze, The newest version frozen, npm's command line, npm's placeholder for staged publishing, What the publication says, The line of the onboarding onto npm
 
 ### Every project's workflow, trusted again
 
@@ -181,11 +201,18 @@ Entry point · `TrustAllOnNpm` · **held**
 Entry point · `TrustOnNpm` · **held**
 
 - Owner: trame
-- Trigger: { type: command, name: npm-trust, help: Attaches again the workflow of the package whose version waits for it and whose run failed, then runs it again }
-- Parameters: { project: std/engine.TheProject, sources: std/tooling.OriginSources, origins: std/tooling.PackageOrigins, names: registry.NpmNames, frozen: publication.FrozenVersions, newest: publication.NewestFrozen, cli: registry.NpmCli, runs: std/repository.Runs, say: publication.TrustWords, exit: std/system.ExitStatus, posix: std/system.Posix, counts: std/algebra.Counts, sequences: std/algebra.Sequences, texts: std/algebra.Texts }
+- Trigger: { type: command, name: npm-trust, help: Attaches again the workflow of the package whose version waits for it and whose run failed, then runs it again, options: { name: dry-run, meaning: says whether it would attach the workflow again, and does nothing: a change waiting is said by its status (since 0.6.0) } }
+- Parameters: { project: std/engine.TheProject, sources: std/tooling.OriginSources, origins: std/tooling.PackageOrigins, names: registry.NpmNames, frozen: publication.FrozenVersions, newest: publication.NewestFrozen, cli: registry.NpmCli, runs: std/repository.Runs, say: publication.TrustWords, exit: std/system.ExitStatus, detailed: std/system.DetailedExitCodes, line: publication.OnboardingLine, posix: std/system.Posix, counts: std/algebra.Counts, sequences: std/algebra.Sequences, texts: std/algebra.Texts }
 - Serves: Reached from npm
 - Part of: The library's commands
-- Depends on: The names on npm, The versions a project froze, The newest version frozen, npm's command line, What the trust commands say
+- Depends on: The names on npm, The versions a project froze, The newest version frozen, npm's command line, What the trust commands say, The line of the onboarding onto npm
+
+### What the onboarding onto npm says
+
+Message catalog · `OnboardingWords`
+
+- Owner: trame
+- Written in: The language of the library's words
 
 ### What the publication says
 
@@ -465,6 +492,18 @@ Release · `R0_5_3`
 - Language: shared
 - Serves: Reached from npm
 
+### Version 0.6.0
+
+Release · `R0_6_0`
+
+- Released by: trame
+- Version: 0.6.0
+- Released on: 2026-12-26
+- What changes: trame npm-onboard, at the repository's root: in each project npm names, npm-publish --first then npm-trust, each doing only what is left; --dry-run on all three says what they would do and does nothing, a change waiting said by std's DetailedExitCodes
+- Fingerprint: 355b6dfbd739264f
+- Language: shared
+- Serves: Reached from npm
+
 ## npm · Scenarios
 
 ### The small project
@@ -629,6 +668,16 @@ Scenario · `ByHandLeftUntrusted` · **held**
 - Decides for itself: The small project
 - Depends on: Published on npm, A package's workflow, trusted again, npm's command line, as a scenario keeps it., What the scenarios use, npm's command line and manifest, What the scenarios check
 
+### What a dry run says it would do
+
+Scenario · `DryRunsSayWhatTheyWould` · **held**
+
+- Owner: trame
+- Parameters: { publish: publication.PublishOnNpm, trust: publication.TrustOnNpm, kept: scenarios.NpmKept, ran: std/repository.RunsKept, names: scenarios.ScenarioNames, packages: scenarios.ScenarioPackages, placeholder: registry.NpmPlaceholder, words: publication.PublicationWords, trustWords: publication.TrustWords, line: publication.OnboardingLine, exit: std/system.ExitStatus, detailed: std/system.DetailedExitCodes, counts: std/algebra.Counts, say: scenarios.NpmChecks }
+- Verifies: Published on npm, A package's workflow, trusted again
+- In: Test
+- Depends on: Published on npm, A package's workflow, trusted again, npm's command line, as a scenario keeps it., The names of the scenarios, What the scenarios use, npm's placeholder for staged publishing, What the publication says, What the trust commands say, The line of the onboarding onto npm, What the scenarios check
+
 ### The newest version, published once
 
 Scenario · `NewestPublishedOnce` · **held**
@@ -658,6 +707,16 @@ Scenario · `PublishRefusedSaid` · **held**
 - Verifies: Published on npm
 - In: Test
 - Depends on: Published on npm, npm's command line, as a scenario keeps it., What the scenarios check
+
+### The repository, brought onto npm
+
+Scenario · `RepositoryOntoNpm` · **held**
+
+- Owner: trame
+- Parameters: { onto: publication.OntoNpm, runs: std/tooling.ProgramRunsKept, names: scenarios.ScenarioNames, packages: scenarios.ScenarioPackages, publication: publication.PublicationLine, trustLine: publication.TrustLine, line: publication.OnboardingLine, long: std/tooling.LongOptions, words: publication.OnboardingWords, exit: std/system.ExitStatus, detailed: std/system.DetailedExitCodes, texts: std/algebra.Texts, say: scenarios.NpmChecks }
+- Verifies: The repository, brought onto npm, The repository's projects on npm, The scenarios' repository
+- In: Test
+- Depends on: The repository, brought onto npm, The names of the scenarios, What the scenarios use, The line of the library's commands, The line of the trust commands, The line of the onboarding onto npm, What the onboarding onto npm says, What the scenarios check
 
 ### The repository, published
 

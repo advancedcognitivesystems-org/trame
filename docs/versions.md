@@ -1,8 +1,8 @@
 # Versions
 
-*The releases of the components on 26 December 2026, newest first. A project runs the release its configuration pins.*
+*The releases of the components on 27 December 2026, newest first. A project runs the release its configuration pins.*
 
-> **181 releases of 1 component; 160 releases on a language of their own**
+> **182 releases of 1 component; 160 releases on a language of their own**
 
 ## Trame on the command line
 
@@ -10,6 +10,7 @@ Each release, newest first: what changed, the release that assembled it, and whe
 
 | Release | Released on | What changes | Assembled by | Language |
 |---|---|---|---|---|
+| [Generation 182](releases.md#G182) | 27 December 2026 | A shipment says the role whose people ship it (by), which trame ship holds to but for a dry run; a dry run passes --dry-run to the deploying programs that declare it, and says by its status whether a change waits; a shipment marked onboarding is a step trame onboard derives from the graph | [Generation 181](releases.md#G181) | shared |
 | [Generation 181](releases.md#G181) | 26 December 2026 | A node named in a value is an error unless linked or said to be another project's (named-by-text); the advance reads its component and environment by their references; the port Bundler is Bundling | [Generation 180](releases.md#G180) | shared |
 | [Generation 180](releases.md#G180) | 26 December 2026 | A node named in a value: link(node) writes it, typed Ref<K>, read as its reference, the graph holding that the value names it; foreign(name) names another project's node; a decision whose text names a node of its project, neither linked nor foreign, is warned (named-by-text) | [Generation 179](releases.md#G179) | shared |
 | [Generation 179](releases.md#G179) | 23 December 2026 | a compilation gives back what it left on the nodes after another one in the process, and counts a seal by a key an amendment declares (keep, reckoned) | [Generation 178](releases.md#G178) | shared |

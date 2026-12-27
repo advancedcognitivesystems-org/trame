@@ -1,8 +1,21 @@
 # Journal
 
-*What happened to the project, day by day, the latest first, up to the date of the graph (26 December 2026): the versions released, and the evidence given, each with the node it is about and who gave it.*
+*What happened to the project, day by day, the latest first, up to the date of the graph (27 December 2026): the versions released, and the evidence given, each with the node it is about and who gave it.*
 
-> **36 days · 0 versions released · 390 pieces of evidence**
+> **37 days · 0 versions released · 398 pieces of evidence**
+
+## 27 December 2026
+
+| What | Node | By |
+|---|---|---|
+| Built | [The preview's script](sdlc.md#PreviewScript) | claude |
+| Shipped | [The preview's script](sdlc.md#PreviewScript) | claude |
+| Built | [The preview's workflow](sdlc.md#PreviewWorkflow) | claude |
+| Shipped | [The preview's workflow](sdlc.md#PreviewWorkflow) | claude |
+| Built | [The pull requests' workflow](sdlc.md#PullRequestWorkflow) | claude |
+| Shipped | [The pull requests' workflow](sdlc.md#PullRequestWorkflow) | claude |
+| Shipped | [The files that run it elsewhere](sdlc.md#RunnersWritten) | claude |
+| Shipped | [The files that run it elsewhere](sdlc.md#RunnersWritten) | claude |
 
 ## 26 December 2026
 

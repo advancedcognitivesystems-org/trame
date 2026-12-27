@@ -14,7 +14,7 @@ import { OriginSources, PackageOrigins, ProgramCommands, ProgramRuns, LongOption
 import { Runs, GitHubCliRuns } from "#std/repository"
 import { PropagationSettings } from "#std/commands"
 import { TheProject } from "#std/engine"
-import { ExitStatus, Posix } from "#std/system"
+import { ExitStatus, DetailedExitCodes, Posix } from "#std/system"
 import { Anyone, TheOperators } from "#std/access"
 import { SemanticVersioning } from "#std/measures"
 import { Counts, Sequences, Texts, ValueTypes } from "#std/algebra"
@@ -34,7 +34,9 @@ import { WordsLanguage } from "./words"
 // again, and the first publication attaches nothing.
 
 /** The names of the library's commands: the entry points take them, and bodies receive them through PublicationLine. */
-export const publicationCommands = { one: "npm-publish", all: "npm-publish-all", first: "first", trust: "npm-trust", trustAll: "npm-trust-all" } as const
+export const publicationCommands = {
+  one: "npm-publish", all: "npm-publish-all", first: "first", trust: "npm-trust", trustAll: "npm-trust-all", onboard: "npm-onboard", dryRun: "dry-run",
+} as const
 
 /**
  * The line of the library's commands
@@ -64,6 +66,21 @@ export const TrustLine = standard({
   constants: {
     one: { value: publicationCommands.trust, meaning: "Attaches again the workflow of the project at hand, whose version waits for it" },
     all: { value: publicationCommands.trustAll, meaning: "Attaches again the workflow of every project of the repository npm names whose version waits for it" },
+  },
+})
+
+/**
+ * The line of the onboarding onto npm
+ * The command that brings every project of the repository npm names onto npm, and the option that has a command say
+ * what it would do, doing nothing (since 0.6.0).
+ */
+export const OnboardingLine = standard({
+  owner: "trame",
+  serves: [ReachedFromNpm],
+  source: "libs/npm, its command line (the entry point npm-onboard, the option dry-run of npm-publish and npm-trust)",
+  constants: {
+    command: { value: publicationCommands.onboard, meaning: "Brings every project of the repository npm names onto npm: its first version, npm's placeholder deprecated, its workflow trusted again" },
+    dryRun: { value: publicationCommands.dryRun, meaning: "The option that has a command say what it would do, and do nothing" },
   },
 })
 
@@ -166,6 +183,10 @@ export const PublicationWords = catalog({
     stoppedAt: (name: string) => `npm-publish-all: stopped at ${name}, whose publication failed; the projects before it are done`,
     /** Every project npm names, done. */
     publishedAll: () => "npm-publish-all: every project npm names is published, or was already",
+    /** A version it would publish, as a dry run (since 0.6.0). */
+    wouldPublish: (name: string, version: string) => `npm-publish: would publish ${name} ${version}`,
+    /** npm's placeholder it would deprecate, as a dry run (since 0.6.0). */
+    wouldDeprecate: (name: string, version: string) => `npm-publish: would deprecate npm's placeholder ${name}@${version}`,
   }),
 })
 
@@ -207,6 +228,29 @@ export const TrustWords = catalog({
     stoppedAt: (name: string) => `npm-trust-all: stopped at ${name}, which failed; the projects before it are done`,
     /** Every project npm names, done. */
     trustedAll: () => "npm-trust-all: every project npm names whose version waited has its workflow attached again and running, or had nothing waiting",
+    /** The workflow it would attach again, as a dry run (since 0.6.0). */
+    wouldTrustAgain: (name: string, workflow: string, run: string) => `npm-trust: would attach ${workflow} again to ${name} and run its run ${run} again`,
+  }),
+})
+
+/**
+ * What the onboarding onto npm says
+ * (since 0.6.0)
+ */
+export const OnboardingWords = catalog({
+  owner: "trame",
+  language: WordsLanguage,
+  messages: () => ({
+    /** A project of the repository, brought onto npm. */
+    onboarding: (name: string) => `npm-onboard: ${name}`,
+    /** The onboarding stopped at a project. */
+    stoppedAt: (name: string) => `npm-onboard: stopped at ${name}, which failed; the projects before it are done`,
+    /** Every project npm names, on npm. */
+    onNpm: () => "npm-onboard: every project npm names is on npm, its placeholder deprecated and its workflow trusted, or was already",
+    /** As a dry run: something would change. */
+    wouldChange: () => "npm-onboard: some project npm names is not on npm as it should be: what would change is said above",
+    /** As a dry run: nothing would change. */
+    nothingToChange: () => "npm-onboard: every project npm names is on npm as it should be",
   }),
 })
 
@@ -226,11 +270,15 @@ export const PublishOnNpm = entryPoint({
   serves: [ReachedFromNpm],
   trigger: command(publicationCommands.one, {
     help: "Publishes on npm the newest version the project froze, unless npm holds it",
-    options: [{ name: publicationCommands.first, meaning: "a person's, from a machine: the package's first version, which npm holds none of yet, and npm's placeholder deprecated" }],
+    options: [
+      { name: publicationCommands.first, meaning: "a person's, from a machine: the package's first version, which npm holds none of yet, and npm's placeholder deprecated" },
+      { name: publicationCommands.dryRun, meaning: "says what it would publish or deprecate, and does nothing: a change waiting is said by its status (since 0.6.0)" },
+    ],
   }),
   deps: {
     project: TheProject, sources: OriginSources, origins: PackageOrigins, names: NpmNames, frozen: FrozenVersions, newest: NewestFrozen, cli: NpmCli,
-    placeholder: NpmPlaceholder, say: PublicationWords, exit: ExitStatus, posix: Posix, counts: Counts, sequences: Sequences, texts: Texts,
+    placeholder: NpmPlaceholder, say: PublicationWords, exit: ExitStatus, detailed: DetailedExitCodes, line: OnboardingLine, posix: Posix, counts: Counts,
+    sequences: Sequences, texts: Texts,
   },
   body: code.file("./code/publish-on-npm.ts"),
 })
@@ -265,10 +313,13 @@ export const TrustOnNpm = entryPoint({
   owner: "trame",
   in: NpmPublication, for: Anyone,
   serves: [ReachedFromNpm],
-  trigger: command(publicationCommands.trust, { help: "Attaches again the workflow of the package whose version waits for it and whose run failed, then runs it again" }),
+  trigger: command(publicationCommands.trust, {
+    help: "Attaches again the workflow of the package whose version waits for it and whose run failed, then runs it again",
+    options: [{ name: publicationCommands.dryRun, meaning: "says whether it would attach the workflow again, and does nothing: a change waiting is said by its status (since 0.6.0)" }],
+  }),
   deps: {
     project: TheProject, sources: OriginSources, origins: PackageOrigins, names: NpmNames, frozen: FrozenVersions, newest: NewestFrozen, cli: NpmCli, runs: Runs,
-    say: TrustWords, exit: ExitStatus, posix: Posix, counts: Counts, sequences: Sequences, texts: Texts,
+    say: TrustWords, exit: ExitStatus, detailed: DetailedExitCodes, line: OnboardingLine, posix: Posix, counts: Counts, sequences: Sequences, texts: Texts,
   },
   body: code.file("./code/trust-on-npm.ts"),
 })
@@ -286,6 +337,30 @@ export const TrustAllOnNpm = entryPoint({
   trigger: command(publicationCommands.trustAll, { help: "Attaches again, in every project of the repository npm names, the workflow whose version waits and whose run failed" }),
   deps: { repository: ProjectsOnNpm, programs: ProgramRuns, line: TrustLine, say: TrustWords, exit: ExitStatus },
   body: code.file("./code/trust-all-on-npm.ts"),
+})
+
+/**
+ * The repository, brought onto npm
+ * trame npm-onboard, at the repository's root (since 0.6.0): in each project of the repository npm names, the language
+ * last, npm-publish --first (its first version where npm holds none, npm's placeholder deprecated), then npm-trust (its
+ * workflow trusted again where a version waits for it and its run failed): each does only what is left, so that it runs
+ * again as often as wanted, and it stops at the first that fails. As a dry run (--dry-run), each says what it would do,
+ * and nothing is done; its status says whether a change waits. What a person logged in to npm types to bring the
+ * repository onto npm, a step of its onboarding.
+ */
+export const OntoNpm = entryPoint({
+  owner: "trame",
+  in: NpmPublication, for: TheOperators,
+  serves: [ReachedFromNpm],
+  trigger: command(publicationCommands.onboard, {
+    help: "Brings every project of the repository npm names onto npm: its first version, npm's placeholder deprecated, its workflow trusted again",
+    options: [{ name: publicationCommands.dryRun, meaning: "says what it would do in each project, and does nothing: a change waiting is said by its status" }],
+  }),
+  deps: {
+    repository: ProjectsOnNpm, programs: ProgramRuns, publication: PublicationLine, trust: TrustLine, line: OnboardingLine, long: LongOptions, say: OnboardingWords,
+    exit: ExitStatus, detailed: DetailedExitCodes, texts: Texts,
+  },
+  body: code.file("./code/onto-npm.ts"),
 })
 
 /**

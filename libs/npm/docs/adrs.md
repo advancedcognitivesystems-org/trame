@@ -1,6 +1,6 @@
 # Architecture decisions
 
-*The choices that shape the product without being values, in force on 26 December 2026: why each was taken, what was rejected, and the nodes that apply it.*
+*The choices that shape the product without being values, in force on 27 December 2026: why each was taken, what was rejected, and the nodes that apply it.*
 
 > **8 architecture decisions, 4 held by the nodes that apply them**
 
@@ -21,7 +21,7 @@
 
 ### Published from a machine, taken whole, under Trame's names
 
-`PublishedUnderTrameNames` · `src/publication.ts:325` · published
+`PublishedUnderTrameNames` · `src/publication.ts:400` · published
 
 A project takes the command with npm's source, npm's command line, Trame's names on npm and a library's releases, as the library composes them (since 0.2.0).
 
@@ -88,7 +88,7 @@ Consequences: npm's source installs each version in the project's node_modules a
 
 ### The repository's programs, in memory
 
-`RepositoryRunInMemory` · `src/scenarios.ts:278` · status: **held** · published
+`RepositoryRunInMemory` · `src/scenarios.ts:279` · status: **held** · published
 
 The repository's publication runs each project's command as a program the scenario keeps (since 0.3.0).
 
@@ -108,7 +108,7 @@ Consequences: The scenarios run the programs in memory (std's ProgramRunsInMemor
 
 ### How the scenarios run
 
-`HowTheScenariosRun` · `src/scenarios.ts:291` · status: **unknown** · published
+`HowTheScenariosRun` · `src/scenarios.ts:292` · status: **unknown** · published
 
 npm in memory, its source as the library offers it, the command on a small project the engine compiles.
 

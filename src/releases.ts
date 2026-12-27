@@ -2708,3 +2708,18 @@ export const G181 = release({
   archive: "050b02bb55031297",
   assembledBy: G180,
 })
+
+/**
+ * Generation 182
+ */
+export const G182 = release({
+  owner: "trame",
+  component: TrameCli,
+  version: "g182",
+  date: "2026-12-27",
+  what: "A shipment says the role whose people ship it (by), which trame ship holds to but for a dry run; a dry run passes --dry-run to the deploying programs that declare it, and says by its status whether a change waits; a shipment marked onboarding is a step trame onboard derives from the graph",
+  fingerprint: "e492516ba45295a3",
+  language: "shared",
+  archive: "c27febae47a32d0d",
+  assembledBy: G181,
+})

@@ -22,6 +22,22 @@ export const ExitStatus = standard({
 })
 
 /**
+ * Exit statuses that say a change waits
+ * A program that only says what it would change (a plan, a dry run) succeeds with a status of its own when it would
+ * change something, as Terraform's plan says with -detailed-exitcode: nothing to change is a success, an error a
+ * failure (std 0.60.0).
+ */
+export const DetailedExitCodes = standard({
+  owner: "trame",
+  serves: [CitedNotCopied],
+  source: "Terraform CLI, terraform plan -detailed-exitcode: 0 succeeded with no changes, 1 errored, 2 succeeded with changes present",
+  url: "https://developer.hashicorp.com/terraform/cli/commands/plan#detailed-exitcode",
+  constants: {
+    changes: { value: 2, meaning: "It succeeded, and would change something: what it read differs from what is decided" },
+  },
+})
+
+/**
  * POSIX signals and errors
  * The signals a program forwards to the one it runs, and the error that says the reader of its output went away.
  */

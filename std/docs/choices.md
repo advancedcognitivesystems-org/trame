@@ -1,8 +1,8 @@
 # Technical choices
 
-*What answers each port in each environment on 26 December 2026: a technical choice says what it chooses, where, the patterns it follows, why, and what it rejected. The code that uses a port never names what answers it.*
+*What answers each port in each environment on 27 December 2026: a technical choice says what it chooses, where, the patterns it follows, why, and what it rejected. The code that uses a port never names what answers it.*
 
-> **14 technical choices for 65 ports, in 6 environments**
+> **15 technical choices for 66 ports, in 6 environments**
 
 | Port | Test | Without formats | Merged by a person | Merged when it holds | Local | Browser |
 |---|---|---|---|---|---|---|
@@ -11,8 +11,9 @@
 | [How a version is carried](commands.md#PropagationSettings) | [How the scenarios' versions are carried](scenarios.md#ScenarioPropagation) | — | — | — | — | — |
 | [How runs are brought back](commands.md#BringingBackSettings) | [Where the scenarios' runs are brought back from](scenarios.md#ScenarioBringingBack) | — | — | — | — | — |
 | [How a site is made](commands.md#SiteSettings) | [How the scenarios' site is made](scenarios.md#ScenarioSite) | — | — | — | — | — |
-| [How a project onboards its people](commands.md#OnboardingSettings) | [The onboarding of the scenarios](scenarios.md#ScenarioOnboarding) | — | — | — | — | — |
-| [The project at hand](engine.md#TheProject) | — | — | — | — | [The project the engine prepared](engine.md#ProjectInTheEngine) | — |
+| [How a project onboards](commands.md#OnboardingSettings) | [The onboarding of the scenarios](scenarios.md#ScenarioOnboarding) | — | — | — | — | — |
+| [The project at hand](engine.md#TheProject) | [A project compiled by the engine that plays the scenario](engine.md#ProjectCompiledHere) | — | — | — | [The project the engine prepared](engine.md#ProjectInTheEngine) | — |
+| [The project of a scenario](engine.md#ProjectOfTheScenario) | [The project the onboarding's scenario compiles](scenarios.md#TheOnboardedProject) | — | — | — | — | — |
 | [The project's evidence](engine.md#ProjectEvidence) | [Evidence kept in memory](engine.md#EvidenceInMemory) | — | — | — | — | — |
 | [The evidence a scenario keeps](engine.md#EvidenceKept) | [Evidence kept in memory](engine.md#EvidenceInMemory) | — | — | — | — | — |
 | [Reading a language](engine.md#LanguageReading) | [Read by the engine](engine.md#ReadByTheEngine) | — | — | — | [Read by the engine](engine.md#ReadByTheEngine) | — |
@@ -75,7 +76,7 @@
 | Pattern | Status | Followed by |
 |---|---|---|
 | [Strategy](patterns.md#Strategy) | **held** | [In memory](scenarios.md#InMemory), [The scenarios' settings](scenarios.md#ScenarioSettings), [Each way of merging where it is played](scenarios.md#ByAPersonPlayed), [Merged when it holds, where it is played](scenarios.md#WhenItHoldsPlayed), [Merged once it holds, unless people decided](sdlc.md#OurWayOfMerging), [Judged as the language says](taken.md#LanguageJudgment), [Played on a small project](../.trame/commands/docs/scenarios.md#PlayedOnASmallProject), [Files in Markdown, the terminal in text](../.trame/commands/docs/scenarios.md#DocumentsAsFiles), [Figures in Mermaid and in text](../.trame/commands/docs/scenarios.md#FiguresOfTheDocuments), [In the language libs/documents decided](../.trame/commands/docs/scenarios.md#DocumentsLanguage), [The page, as a project makes it](../.trame/commands/docs/scenarios.md#PageAsAProjectMakesIt), [Where the small project is, on GitHub](../.trame/commands/docs/scenarios.md#TheSmallProjectPlaced), [In the language decided](../.trame/documents/docs/compositions.md#DocumentsInTheirLanguage), [Documents in their syntaxes](../.trame/documents/docs/compositions.md#DocumentsInTheirSyntaxes), [The scenarios' language](../.trame/documents/docs/scenarios.md#InTheScenariosLanguage), [Files in Markdown](../.trame/documents/docs/scenarios.md#FilesInMarkdown), [Figures in Mermaid](../.trame/documents/docs/scenarios.md#FiguresInMermaid), [The terminal in text](../.trame/documents/docs/scenarios.md#TerminalInText), [Figures at a terminal, as text](../.trame/documents/docs/scenarios.md#TerminalFiguresAsText), [The page in HTML](../.trame/documents/docs/scenarios.md#PageInHtml), [The page's figures in SVG](../.trame/documents/docs/scenarios.md#PageFiguresDrawn), [Judged as the language says](../.trame/judgment/docs/scenarios.md#LanguageJudgment), [Judged strictly](../.trame/judgment/docs/scenarios.md#StrictJudgment), [npm, in memory](../.trame/npm/docs/scenarios.md#NpmOfTheScenarios), [Played on the small project](../.trame/npm/docs/scenarios.md#PlayedOnTheReleasedProject), [The repository's projects, run in memory](../.trame/npm/docs/scenarios.md#RepositoryInMemory) |
-| [Adapter](patterns.md#Adapter) | **held** | [Waiting on the machine](scenarios.md#WaitingAsAPersonWould), [Read by the engine that builds](scenarios.md#ReadInTheEngine), [Compiled by the engine that plays them](../.trame/commands/docs/scenarios.md#CompiledByTheEngine), [The page's files and its reading, as on a machine](../.trame/commands/docs/scenarios.md#PageFilesAsOnAMachine), [Waiting as a person would](../.trame/commands/docs/scenarios.md#WaitingOnTheMachine), [The small project, served](../.trame/commands/docs/scenarios.md#ServedFromTheSmallProject), [The page made on a machine](../.trame/documents/docs/compositions.md#ThePageOnAMachine), [The page in a browser](../.trame/documents/docs/compositions.md#ThePageInABrowser), [Read by the engine](../.trame/documents/docs/scenarios.md#LanguagesRead), [Style sheets read beside the library](../.trame/documents/docs/scenarios.md#SheetsRead), [The command, on a real graph](../.trame/npm/docs/scenarios.md#CompiledByTheEngine) |
+| [Adapter](patterns.md#Adapter) | **held** | [The project of the onboarding's scenario, compiled by the engine that plays it](scenarios.md#CompiledByTheEngine), [Waiting on the machine](scenarios.md#WaitingAsAPersonWould), [Read by the engine that builds](scenarios.md#ReadInTheEngine), [Compiled by the engine that plays them](../.trame/commands/docs/scenarios.md#CompiledByTheEngine), [The page's files and its reading, as on a machine](../.trame/commands/docs/scenarios.md#PageFilesAsOnAMachine), [Waiting as a person would](../.trame/commands/docs/scenarios.md#WaitingOnTheMachine), [The small project, served](../.trame/commands/docs/scenarios.md#ServedFromTheSmallProject), [The page made on a machine](../.trame/documents/docs/compositions.md#ThePageOnAMachine), [The page in a browser](../.trame/documents/docs/compositions.md#ThePageInABrowser), [Read by the engine](../.trame/documents/docs/scenarios.md#LanguagesRead), [Style sheets read beside the library](../.trame/documents/docs/scenarios.md#SheetsRead), [The command, on a real graph](../.trame/npm/docs/scenarios.md#CompiledByTheEngine) |
 | [Bridge](patterns.md#Bridge) | **held** | [Files in Markdown, the terminal in text](../.trame/commands/docs/scenarios.md#DocumentsAsFiles), [Files in Markdown](../.trame/documents/docs/scenarios.md#FilesInMarkdown), [The terminal in text](../.trame/documents/docs/scenarios.md#TerminalInText), [The page in HTML](../.trame/documents/docs/scenarios.md#PageInHtml) |
 | [Abstract Factory](patterns.md#AbstractFactory) | unknown | — |
 | [Repository](patterns.md#Repository) | unknown | — |
@@ -123,11 +124,34 @@ Context: A realization kept in memory is what a project's scenarios run in place
 - Serves: [Ports of the platform, realized once](product.md#RealizedOnce)
 - Applies: [How the library's scenarios run](scenarios.md#HowTheScenariosRun)
 
+<a id="CompiledByTheEngine"></a>
+
+### The project of the onboarding's scenario, compiled by the engine that plays it
+
+`CompiledByTheEngine` · `src/scenarios.ts:73` · status: **held**
+
+In the library's scenarios, the project at hand is compiled by the engine that plays them, as on a machine it is compiled by the engine that runs the command: trame onboard reads its shipments there (std 0.60.0).
+
+In [Test](scenarios.md#Test):
+
+| Port | Answered by | Which is |
+|---|---|---|
+| [The project at hand](engine.md#TheProject) | [A project compiled by the engine that plays the scenario](engine.md#ProjectCompiledHere) | an implementation |
+
+Context: A command computes from a graph the engine compiled: a graph a scenario wrote by hand would check the command against what its author thought the engine gives.
+
+- Decided by: trame
+- Chooses: [A project compiled by the engine that plays the scenario](engine.md#ProjectCompiledHere)
+- In: [Test](scenarios.md#Test)
+- Follows: [Adapter](patterns.md#Adapter)
+- Serves: [Ports of the platform, realized once](product.md#RealizedOnce)
+- Applies: [How the library's scenarios run](scenarios.md#HowTheScenariosRun)
+
 <a id="WaitingAsAPersonWould"></a>
 
 ### Waiting on the machine
 
-`WaitingAsAPersonWould` · `src/scenarios.ts:72` · status: **held**
+`WaitingAsAPersonWould` · `src/scenarios.ts:86` · status: **held**
 
 In the library's scenarios, a function waited for is called by Node.js's timers: a scenario waits as a person would.
 
@@ -150,7 +174,7 @@ Context: A wait kept in memory would call at once what a person waits for: the s
 
 ### Read by the engine that builds
 
-`ReadInTheEngine` · `src/scenarios.ts:86` · status: **held**
+`ReadInTheEngine` · `src/scenarios.ts:100` · status: **held**
 
 Where the library's build evaluates, its languages (HTML, CSS) are read by the engine that compiles it: their examples, and what the syntax elements of a library write in them.
 
@@ -173,7 +197,7 @@ Context: Reading a language is the engine's: the grammar and its reader are the 
 
 ### The scenarios' settings
 
-`ScenarioSettings` · `src/scenarios.ts:400` · status: **held**
+`ScenarioSettings` · `src/scenarios.ts:437` · status: **held**
 
 Where the library's scenarios run, its commands read the settings the scenarios give.
 
@@ -182,16 +206,17 @@ In [Test](scenarios.md#Test):
 | Port | Answered by | Which is |
 |---|---|---|
 | [How runs are brought back](commands.md#BringingBackSettings) | [Where the scenarios' runs are brought back from](scenarios.md#ScenarioBringingBack) | a function |
-| [How a project onboards its people](commands.md#OnboardingSettings) | [The onboarding of the scenarios](scenarios.md#ScenarioOnboarding) | a function |
+| [How a project onboards](commands.md#OnboardingSettings) | [The onboarding of the scenarios](scenarios.md#ScenarioOnboarding) | a function |
 | [Where a project is on GitHub](repository.md#PlaceOnGitHubSettings) | [Where the scenarios' project is on GitHub](scenarios.md#ScenarioPlaceOnGitHub) | a function |
 | [How a version is carried](commands.md#PropagationSettings) | [How the scenarios' versions are carried](scenarios.md#ScenarioPropagation) | a function |
 | [How pull requests are opened](commands.md#PullRequestSettings) | [How the scenarios' pull requests are opened](scenarios.md#ScenarioPullRequests) | a function |
 | [How a site is made](commands.md#SiteSettings) | [How the scenarios' site is made](scenarios.md#ScenarioSite) | a function |
+| [The project of a scenario](engine.md#ProjectOfTheScenario) | [The project the onboarding's scenario compiles](scenarios.md#TheOnboardedProject) | a function |
 
 Context: A command of the library reads its settings through its ports: a scenario answers them with its own.
 
 - Decided by: trame
-- Chooses: [How the scenarios' pull requests are opened](scenarios.md#ScenarioPullRequests), [How the scenarios' versions are carried](scenarios.md#ScenarioPropagation), [Where the scenarios' runs are brought back from](scenarios.md#ScenarioBringingBack), [How the scenarios' site is made](scenarios.md#ScenarioSite), [Where the scenarios' project is on GitHub](scenarios.md#ScenarioPlaceOnGitHub), [The onboarding of the scenarios](scenarios.md#ScenarioOnboarding)
+- Chooses: [How the scenarios' pull requests are opened](scenarios.md#ScenarioPullRequests), [How the scenarios' versions are carried](scenarios.md#ScenarioPropagation), [Where the scenarios' runs are brought back from](scenarios.md#ScenarioBringingBack), [How the scenarios' site is made](scenarios.md#ScenarioSite), [Where the scenarios' project is on GitHub](scenarios.md#ScenarioPlaceOnGitHub), [The onboarding of the scenarios](scenarios.md#ScenarioOnboarding), [The project the onboarding's scenario compiles](scenarios.md#TheOnboardedProject)
 - In: [Test](scenarios.md#Test)
 - Follows: [Strategy](patterns.md#Strategy)
 - Serves: [Ports of the platform, realized once](product.md#RealizedOnce)
@@ -201,7 +226,7 @@ Context: A command of the library reads its settings through its ports: a scenar
 
 ### The members of the scenarios
 
-`MembersOfTheScenarios` · `src/scenarios.ts:1020` · status: **held**
+`MembersOfTheScenarios` · `src/scenarios.ts:1088` · status: **held**
 
 In the library's scenarios, who holds which right on a platform is kept in memory, the platform's rights GitHub's.
 
@@ -224,7 +249,7 @@ Context: A platform's members are changed only by an administrator, with a token
 
 ### The formats of the scenarios
 
-`FormatsOfTheScenarios` · `src/scenarios.ts:1085` · status: **held**
+`FormatsOfTheScenarios` · `src/scenarios.ts:1153` · status: **held**
 
 In the library's scenarios, a command's documents are written in JSON, the format the library offers.
 
@@ -247,7 +272,7 @@ Context: The library offers one format of its own; Markdown and text are libs/do
 
 ### The scenarios' history, on GitHub
 
-`HistoryOfTheScenarios` · `src/scenarios.ts:1098` · status: **held**
+`HistoryOfTheScenarios` · `src/scenarios.ts:1166` · status: **held**
 
 In the library's scenarios, a project's earlier versions are read on GitHub, where the scenarios say it is.
 
@@ -270,7 +295,7 @@ Context: The library offers one place a project's history is read at, GitHub: it
 
 ### Each way of merging where it is played
 
-`ByAPersonPlayed` · `src/scenarios.ts:1305` · status: **held**
+`ByAPersonPlayed` · `src/scenarios.ts:1373` · status: **held**
 
 The ways of merging by a person and once it holds, each chosen in an environment of its own; the way unless people decided is chosen where the other scenarios run.
 
@@ -293,7 +318,7 @@ Context:
 
 ### Merged when it holds, where it is played
 
-`WhenItHoldsPlayed` · `src/scenarios.ts:1307` · status: **held**
+`WhenItHoldsPlayed` · `src/scenarios.ts:1375` · status: **held**
 
 In [Merged when it holds](scenarios.md#WhenItHolds):
 

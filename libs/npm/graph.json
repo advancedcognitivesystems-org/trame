@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-26",
+  "generated": "2026-12-27",
   "nodes": [
     {
       "id": "packages.ContinuousIntegration",
@@ -39,9 +39,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "trame",
-        "version": "181",
+        "version": "182",
         "joins": "language",
-        "at": "../../generations/g181"
+        "at": "../../generations/g182"
       },
       "diagnostics": []
     },
@@ -68,9 +68,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "std",
-        "version": "0.59.0",
+        "version": "0.60.0",
         "joins": "library",
-        "at": "../../std/releases/0.59.0"
+        "at": "../../std/releases/0.60.0"
       },
       "diagnostics": []
     },
@@ -88,7 +88,7 @@
       "id": "publication.FrozenVersions",
       "kind": "port",
       "title": "The versions a project froze",
-      "source": "src/publication.ts:86",
+      "source": "src/publication.ts:103",
       "fields": {
         "owner": "trame",
         "declaredEffects": {
@@ -109,7 +109,7 @@
       "id": "publication.NewestFrozen",
       "kind": "function",
       "title": "The newest version frozen",
-      "source": "src/publication.ts:105",
+      "source": "src/publication.ts:122",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -127,7 +127,7 @@
       "id": "publication.NpmPublication",
       "kind": "component",
       "title": "The library's commands",
-      "source": "src/publication.ts:128",
+      "source": "src/publication.ts:145",
       "fields": {
         "owner": "trame",
         "language": "typescript",
@@ -138,10 +138,80 @@
       "diagnostics": []
     },
     {
+      "id": "publication.OnboardingLine",
+      "kind": "standard",
+      "title": "The line of the onboarding onto npm",
+      "source": "src/publication.ts:77",
+      "fields": {
+        "owner": "trame",
+        "source": "libs/npm, its command line (the entry point npm-onboard, the option dry-run of npm-publish and npm-trust)",
+        "constants": {
+          "command": {
+            "value": "npm-onboard",
+            "meaning": "Brings every project of the repository npm names onto npm: its first version, npm's placeholder deprecated, its workflow trusted again"
+          },
+          "dryRun": {
+            "value": "dry-run",
+            "meaning": "The option that has a command say what it would do, and do nothing"
+          }
+        }
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "publication.OnboardingWords",
+      "kind": "catalog",
+      "title": "What the onboarding onto npm says",
+      "source": "src/publication.ts:240",
+      "fields": {
+        "owner": "trame",
+        "messages": "(function)"
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "publication.OntoNpm",
+      "kind": "entry",
+      "title": "The repository, brought onto npm",
+      "source": "src/publication.ts:351",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "trigger": {
+          "type": "command",
+          "name": "npm-onboard",
+          "help": "Brings every project of the repository npm names onto npm: its first version, npm's placeholder deprecated, its workflow trusted again",
+          "options": [
+            {
+              "name": "dry-run",
+              "meaning": "says what it would do in each project, and does nothing: a change waiting is said by its status"
+            }
+          ]
+        },
+        "deps": {
+          "repository": "publication.ProjectsOnNpm",
+          "programs": "std/tooling.ProgramRuns",
+          "publication": "publication.PublicationLine",
+          "trust": "publication.TrustLine",
+          "line": "publication.OnboardingLine",
+          "long": "std/tooling.LongOptions",
+          "say": "publication.OnboardingWords",
+          "exit": "std/system.ExitStatus",
+          "detailed": "std/system.DetailedExitCodes",
+          "texts": "std/algebra.Texts"
+        },
+        "body": {
+          "file": "./code/onto-npm.ts",
+          "language": "typescript"
+        }
+      },
+      "diagnostics": []
+    },
+    {
       "id": "publication.ProjectsOnNpm",
       "kind": "function",
       "title": "The repository's projects on npm",
-      "source": "src/publication.ts:117",
+      "source": "src/publication.ts:134",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -162,7 +232,7 @@
       "id": "publication.PublicationLine",
       "kind": "standard",
       "title": "The line of the library's commands",
-      "source": "src/publication.ts:44",
+      "source": "src/publication.ts:46",
       "fields": {
         "owner": "trame",
         "source": "libs/npm, its command line (the entry points of the module publication)",
@@ -187,7 +257,7 @@
       "id": "publication.PublicationWords",
       "kind": "catalog",
       "title": "What the publication says",
-      "source": "src/publication.ts:137",
+      "source": "src/publication.ts:154",
       "fields": {
         "owner": "trame",
         "messages": "(function)"
@@ -198,7 +268,7 @@
       "id": "publication.PublishAllOnNpm",
       "kind": "entry",
       "title": "Every project of the repository, published on npm",
-      "source": "src/publication.ts:244",
+      "source": "src/publication.ts:292",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -233,7 +303,7 @@
       "id": "publication.PublishedFromAMachine",
       "kind": "binding",
       "title": "Published on npm, from a machine",
-      "source": "src/publication.ts:297",
+      "source": "src/publication.ts:372",
       "fields": {
         "owner": "trame",
         "context": "Each project publishes its own versions: the command reads the project at hand, and asks npm through the source of its origin, npm itself on a machine.",
@@ -248,7 +318,7 @@
       "id": "publication.PublishedTakenWhole",
       "kind": "adr",
       "title": "Published from a machine, taken whole",
-      "source": "src/publication.ts:311",
+      "source": "src/publication.ts:386",
       "fields": {
         "owner": "trame",
         "context": "Every project that publishes on npm chooses the same command and the same realizations for it: written in each, the list would be copied.",
@@ -264,7 +334,7 @@
       "id": "publication.PublishedTakenWholeRepealed",
       "kind": "repeal",
       "title": "Taken whole, under Trame's names",
-      "source": "src/publication.ts:341",
+      "source": "src/publication.ts:416",
       "fields": {
         "owner": "trame",
         "why": "A project's names on npm are no longer its own: the composition chooses Trame's, published with libs/npm (PublishedUnderTrameNames)"
@@ -276,7 +346,7 @@
       "id": "publication.PublishedUnderTrameNames",
       "kind": "adr",
       "title": "Published from a machine, taken whole, under Trame's names",
-      "source": "src/publication.ts:325",
+      "source": "src/publication.ts:400",
       "fields": {
         "owner": "trame",
         "context": "Every project of Trame that publishes on npm chooses the same command, the same realizations and the same names: written in each, the list would be copied, and the names kept where no engine installed from npm reads them.",
@@ -292,7 +362,7 @@
       "id": "publication.PublishOnNpm",
       "kind": "entry",
       "title": "Published on npm",
-      "source": "src/publication.ts:223",
+      "source": "src/publication.ts:267",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -304,6 +374,10 @@
             {
               "name": "first",
               "meaning": "a person's, from a machine: the package's first version, which npm holds none of yet, and npm's placeholder deprecated"
+            },
+            {
+              "name": "dry-run",
+              "meaning": "says what it would publish or deprecate, and does nothing: a change waiting is said by its status (since 0.6.0)"
             }
           ]
         },
@@ -318,6 +392,8 @@
           "placeholder": "registry.NpmPlaceholder",
           "say": "publication.PublicationWords",
           "exit": "std/system.ExitStatus",
+          "detailed": "std/system.DetailedExitCodes",
+          "line": "publication.OnboardingLine",
           "posix": "std/system.Posix",
           "counts": "std/algebra.Counts",
           "sequences": "std/algebra.Sequences",
@@ -334,7 +410,7 @@
       "id": "publication.ReleasesOfALibrary",
       "kind": "function",
       "title": "A library's releases",
-      "source": "src/publication.ts:94",
+      "source": "src/publication.ts:111",
       "status": "unknown",
       "fields": {
         "owner": "trame",
@@ -355,7 +431,7 @@
       "id": "publication.TrustAllOnNpm",
       "kind": "entry",
       "title": "Every project's workflow, trusted again",
-      "source": "src/publication.ts:282",
+      "source": "src/publication.ts:333",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -382,7 +458,7 @@
       "id": "publication.TrustLine",
       "kind": "standard",
       "title": "The line of the trust commands",
-      "source": "src/publication.ts:60",
+      "source": "src/publication.ts:62",
       "fields": {
         "owner": "trame",
         "source": "libs/npm, its command line (the entry points npm-trust and npm-trust-all)",
@@ -403,14 +479,20 @@
       "id": "publication.TrustOnNpm",
       "kind": "entry",
       "title": "A package's workflow, trusted again",
-      "source": "src/publication.ts:264",
+      "source": "src/publication.ts:312",
       "status": "held",
       "fields": {
         "owner": "trame",
         "trigger": {
           "type": "command",
           "name": "npm-trust",
-          "help": "Attaches again the workflow of the package whose version waits for it and whose run failed, then runs it again"
+          "help": "Attaches again the workflow of the package whose version waits for it and whose run failed, then runs it again",
+          "options": [
+            {
+              "name": "dry-run",
+              "meaning": "says whether it would attach the workflow again, and does nothing: a change waiting is said by its status (since 0.6.0)"
+            }
+          ]
         },
         "deps": {
           "project": "std/engine.TheProject",
@@ -423,6 +505,8 @@
           "runs": "std/repository.Runs",
           "say": "publication.TrustWords",
           "exit": "std/system.ExitStatus",
+          "detailed": "std/system.DetailedExitCodes",
+          "line": "publication.OnboardingLine",
           "posix": "std/system.Posix",
           "counts": "std/algebra.Counts",
           "sequences": "std/algebra.Sequences",
@@ -439,7 +523,7 @@
       "id": "publication.TrustWords",
       "kind": "catalog",
       "title": "What the trust commands say",
-      "source": "src/publication.ts:176",
+      "source": "src/publication.ts:197",
       "fields": {
         "owner": "trame",
         "messages": "(function)"
@@ -1159,10 +1243,25 @@
       "diagnostics": []
     },
     {
+      "id": "releases.R0_6_0",
+      "kind": "release",
+      "title": "Version 0.6.0",
+      "source": "src/releases.ts:142",
+      "fields": {
+        "owner": "trame",
+        "version": "0.6.0",
+        "date": "2026-12-26",
+        "what": "trame npm-onboard, at the repository's root: in each project npm names, npm-publish --first then npm-trust, each doing only what is left; --dry-run on all three says what they would do and does nothing, a change waiting said by std's DetailedExitCodes",
+        "fingerprint": "355b6dfbd739264f",
+        "language": "shared"
+      },
+      "diagnostics": []
+    },
+    {
       "id": "scenarios.ByHandLeftUntrusted",
       "kind": "scenario",
       "title": "A project published by hand",
-      "source": "src/scenarios.ts:582",
+      "source": "src/scenarios.ts:590",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1196,7 +1295,7 @@
       "id": "scenarios.CompiledByTheEngine",
       "kind": "binding",
       "title": "The command, on a real graph",
-      "source": "src/scenarios.ts:198",
+      "source": "src/scenarios.ts:199",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1205,10 +1304,56 @@
       "diagnostics": []
     },
     {
+      "id": "scenarios.DryRunsSayWhatTheyWould",
+      "kind": "scenario",
+      "title": "What a dry run says it would do",
+      "source": "src/scenarios.ts:645",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "publish": "publication.PublishOnNpm",
+          "trust": "publication.TrustOnNpm",
+          "kept": "scenarios.NpmKept",
+          "ran": "std/repository.RunsKept",
+          "names": "scenarios.ScenarioNames",
+          "packages": "scenarios.ScenarioPackages",
+          "placeholder": "registry.NpmPlaceholder",
+          "words": "publication.PublicationWords",
+          "trustWords": "publication.TrustWords",
+          "line": "publication.OnboardingLine",
+          "exit": "std/system.ExitStatus",
+          "detailed": "std/system.DetailedExitCodes",
+          "counts": "std/algebra.Counts",
+          "say": "scenarios.NpmChecks"
+        },
+        "body": "(function)"
+      },
+      "result": [
+        {
+          "name": "As a dry run, a first version npm holds none of is said, nothing published, and its status says a change waits",
+          "status": "passed"
+        },
+        {
+          "name": "As a dry run, npm's placeholder not deprecated is said, nothing deprecated, and its status says a change waits",
+          "status": "passed"
+        },
+        {
+          "name": "As a dry run, nothing left to do is said by a success",
+          "status": "passed"
+        },
+        {
+          "name": "As a dry run, the workflow to attach again is said, nothing taken off, attached nor run again, and its status says a change waits",
+          "status": "passed"
+        }
+      ],
+      "diagnostics": []
+    },
+    {
       "id": "scenarios.HowTheScenariosRun",
       "kind": "adr",
       "title": "How the scenarios run",
-      "source": "src/scenarios.ts:291",
+      "source": "src/scenarios.ts:292",
       "status": "unknown",
       "fields": {
         "owner": "trame",
@@ -1224,7 +1369,7 @@
       "id": "scenarios.NamesOfTheScenarios",
       "kind": "function",
       "title": "Names, as the scenarios decide them",
-      "source": "src/scenarios.ts:154",
+      "source": "src/scenarios.ts:155",
       "status": "unknown",
       "fields": {
         "owner": "trame",
@@ -1239,7 +1384,7 @@
       "id": "scenarios.NewestPublishedOnce",
       "kind": "scenario",
       "title": "The newest version, published once",
-      "source": "src/scenarios.ts:429",
+      "source": "src/scenarios.ts:437",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1289,7 +1434,7 @@
       "id": "scenarios.NextLeftToTheWorkflow",
       "kind": "scenario",
       "title": "The next version, left to the workflow",
-      "source": "src/scenarios.ts:464",
+      "source": "src/scenarios.ts:472",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1322,7 +1467,7 @@
       "id": "scenarios.NpmChecks",
       "kind": "catalog",
       "title": "What the scenarios check",
-      "source": "src/scenarios.ts:303",
+      "source": "src/scenarios.ts:304",
       "fields": {
         "owner": "trame",
         "messages": "(function)"
@@ -1333,7 +1478,7 @@
       "id": "scenarios.NpmInMemory",
       "kind": "function",
       "title": "npm in memory",
-      "source": "src/scenarios.ts:75",
+      "source": "src/scenarios.ts:76",
       "status": "unknown",
       "fields": {
         "owner": "trame",
@@ -1349,7 +1494,7 @@
       "id": "scenarios.NpmKept",
       "kind": "port",
       "title": "npm's command line, as a scenario keeps it.",
-      "source": "src/scenarios.ts:63",
+      "source": "src/scenarios.ts:64",
       "fields": {
         "owner": "trame",
         "declaredEffects": {
@@ -1371,7 +1516,7 @@
       "id": "scenarios.NpmOfTheScenarios",
       "kind": "binding",
       "title": "npm, in memory",
-      "source": "src/scenarios.ts:180",
+      "source": "src/scenarios.ts:181",
       "status": "unknown",
       "fields": {
         "owner": "trame",
@@ -1383,7 +1528,7 @@
       "id": "scenarios.NpmSourceOfTheScenarios",
       "kind": "binding",
       "title": "npm's source, the one origin of the scenarios",
-      "source": "src/scenarios.ts:188",
+      "source": "src/scenarios.ts:189",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1395,7 +1540,7 @@
       "id": "scenarios.PlayedOnTheReleasedProject",
       "kind": "binding",
       "title": "Played on the small project",
-      "source": "src/scenarios.ts:206",
+      "source": "src/scenarios.ts:207",
       "status": "unknown",
       "fields": {
         "owner": "trame",
@@ -1407,7 +1552,7 @@
       "id": "scenarios.PublishRefusedSaid",
       "kind": "scenario",
       "title": "A version npm refuses",
-      "source": "src/scenarios.ts:487",
+      "source": "src/scenarios.ts:495",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1432,7 +1577,7 @@
       "id": "scenarios.ReleasedProject",
       "kind": "decision",
       "title": "The small project",
-      "source": "src/scenarios.ts:165",
+      "source": "src/scenarios.ts:166",
       "fields": {
         "owner": "trame",
         "value": {
@@ -1446,7 +1591,7 @@
       "id": "scenarios.RepositoryInMemory",
       "kind": "binding",
       "title": "The repository's projects, run in memory",
-      "source": "src/scenarios.ts:269",
+      "source": "src/scenarios.ts:270",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1458,7 +1603,7 @@
       "id": "scenarios.RepositoryOfTheScenarios",
       "kind": "function",
       "title": "The scenarios' repository",
-      "source": "src/scenarios.ts:258",
+      "source": "src/scenarios.ts:259",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1470,10 +1615,51 @@
       "diagnostics": []
     },
     {
+      "id": "scenarios.RepositoryOntoNpm",
+      "kind": "scenario",
+      "title": "The repository, brought onto npm",
+      "source": "src/scenarios.ts:685",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "onto": "publication.OntoNpm",
+          "runs": "std/tooling.ProgramRunsKept",
+          "names": "scenarios.ScenarioNames",
+          "packages": "scenarios.ScenarioPackages",
+          "publication": "publication.PublicationLine",
+          "trustLine": "publication.TrustLine",
+          "line": "publication.OnboardingLine",
+          "long": "std/tooling.LongOptions",
+          "words": "publication.OnboardingWords",
+          "exit": "std/system.ExitStatus",
+          "detailed": "std/system.DetailedExitCodes",
+          "texts": "std/algebra.Texts",
+          "say": "scenarios.NpmChecks"
+        },
+        "body": "(function)"
+      },
+      "result": [
+        {
+          "name": "Each project npm names has its first version, then its trust, in the repository's order, the language last",
+          "status": "passed"
+        },
+        {
+          "name": "As a dry run, each project's commands are given the option, and the status says whether a change waits anywhere",
+          "status": "passed"
+        },
+        {
+          "name": "Bringing the repository onto npm stops at the first project that fails, saying which",
+          "status": "passed"
+        }
+      ],
+      "diagnostics": []
+    },
+    {
       "id": "scenarios.RepositoryPublished",
       "kind": "scenario",
       "title": "The repository, published",
-      "source": "src/scenarios.ts:602",
+      "source": "src/scenarios.ts:610",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1510,7 +1696,7 @@
       "id": "scenarios.RepositoryRunInMemory",
       "kind": "adr",
       "title": "The repository's programs, in memory",
-      "source": "src/scenarios.ts:278",
+      "source": "src/scenarios.ts:279",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1526,7 +1712,7 @@
       "id": "scenarios.RepositoryTrusted",
       "kind": "scenario",
       "title": "The repository's workflows, trusted again",
-      "source": "src/scenarios.ts:635",
+      "source": "src/scenarios.ts:726",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1554,7 +1740,7 @@
       "id": "scenarios.RunsUnreadSaid",
       "kind": "scenario",
       "title": "Runs that cannot be read",
-      "source": "src/scenarios.ts:560",
+      "source": "src/scenarios.ts:568",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1582,7 +1768,7 @@
       "id": "scenarios.ScenarioNames",
       "kind": "decision",
       "title": "The names of the scenarios",
-      "source": "src/scenarios.ts:141",
+      "source": "src/scenarios.ts:142",
       "fields": {
         "owner": "trame",
         "value": {
@@ -1606,7 +1792,7 @@
       "id": "scenarios.ScenarioPackages",
       "kind": "decision",
       "title": "What the scenarios use",
-      "source": "src/scenarios.ts:215",
+      "source": "src/scenarios.ts:216",
       "fields": {
         "owner": "trame",
         "value": {
@@ -1714,7 +1900,7 @@
       "id": "scenarios.SourceAnswersForTheNames",
       "kind": "scenario",
       "title": "npm's source answers for the names",
-      "source": "src/scenarios.ts:352",
+      "source": "src/scenarios.ts:360",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1802,7 +1988,7 @@
       "id": "scenarios.Test",
       "kind": "environment",
       "title": "Test",
-      "source": "src/scenarios.ts:36",
+      "source": "src/scenarios.ts:37",
       "fields": {
         "owner": "trame",
         "evaluates": true
@@ -1813,7 +1999,7 @@
       "id": "scenarios.TheReleasedProject",
       "kind": "function",
       "title": "The small project, chosen",
-      "source": "src/scenarios.ts:170",
+      "source": "src/scenarios.ts:171",
       "status": "unknown",
       "fields": {
         "owner": "trame",
@@ -1828,7 +2014,7 @@
       "id": "scenarios.TrustedAgainOnceRefused",
       "kind": "scenario",
       "title": "The workflow, trusted again once refused",
-      "source": "src/scenarios.ts:505",
+      "source": "src/scenarios.ts:513",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1868,7 +2054,7 @@
       "id": "scenarios.TrustRefusedSaid",
       "kind": "scenario",
       "title": "A workflow npm refuses to attach",
-      "source": "src/scenarios.ts:540",
+      "source": "src/scenarios.ts:548",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1896,7 +2082,7 @@
       "id": "scenarios.UnnamedProjectLeft",
       "kind": "scenario",
       "title": "A project npm does not name",
-      "source": "src/scenarios.ts:654",
+      "source": "src/scenarios.ts:745",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1965,6 +2151,9 @@
           "publication.FrozenVersions",
           "publication.NewestFrozen",
           "publication.NpmPublication",
+          "publication.OnboardingLine",
+          "publication.OnboardingWords",
+          "publication.OntoNpm",
           "publication.ProjectsOnNpm",
           "publication.PublicationLine",
           "publication.PublicationWords",
@@ -1999,6 +2188,7 @@
           "registry.TrameOnNpm",
           "scenarios.ByHandLeftUntrusted",
           "scenarios.CompiledByTheEngine",
+          "scenarios.DryRunsSayWhatTheyWould",
           "scenarios.HowTheScenariosRun",
           "scenarios.NamesOfTheScenarios",
           "scenarios.NewestPublishedOnce",
@@ -2013,6 +2203,7 @@
           "scenarios.ReleasedProject",
           "scenarios.RepositoryInMemory",
           "scenarios.RepositoryOfTheScenarios",
+          "scenarios.RepositoryOntoNpm",
           "scenarios.RepositoryPublished",
           "scenarios.RepositoryRunInMemory",
           "scenarios.RepositoryTrusted",
@@ -2098,6 +2289,9 @@
           "publication.FrozenVersions",
           "publication.NewestFrozen",
           "publication.NpmPublication",
+          "publication.OnboardingLine",
+          "publication.OnboardingWords",
+          "publication.OntoNpm",
           "publication.ProjectsOnNpm",
           "publication.PublicationLine",
           "publication.PublicationWords",
@@ -2132,6 +2326,7 @@
           "registry.TrameOnNpm",
           "scenarios.ByHandLeftUntrusted",
           "scenarios.CompiledByTheEngine",
+          "scenarios.DryRunsSayWhatTheyWould",
           "scenarios.HowTheScenariosRun",
           "scenarios.NamesOfTheScenarios",
           "scenarios.NewestPublishedOnce",
@@ -2146,6 +2341,7 @@
           "scenarios.ReleasedProject",
           "scenarios.RepositoryInMemory",
           "scenarios.RepositoryOfTheScenarios",
+          "scenarios.RepositoryOntoNpm",
           "scenarios.RepositoryPublished",
           "scenarios.RepositoryRunInMemory",
           "scenarios.RepositoryTrusted",
@@ -2309,7 +2505,7 @@
       },
       "result": {
         "path": "src",
-        "code": "b0ba8aef"
+        "code": "528dc86b"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
@@ -2506,6 +2702,81 @@
     {
       "from": "publication.NpmPublication",
       "to": "std/tooling.ProgramCommands",
+      "kind": "deps"
+    },
+    {
+      "from": "publication.OnboardingLine",
+      "to": "product.ReachedFromNpm",
+      "kind": "serves"
+    },
+    {
+      "from": "publication.OnboardingWords",
+      "to": "words.WordsLanguage",
+      "kind": "language"
+    },
+    {
+      "from": "publication.OntoNpm",
+      "to": "product.ReachedFromNpm",
+      "kind": "serves"
+    },
+    {
+      "from": "publication.OntoNpm",
+      "to": "publication.NpmPublication",
+      "kind": "in"
+    },
+    {
+      "from": "publication.OntoNpm",
+      "to": "std/access.TheOperators",
+      "kind": "for"
+    },
+    {
+      "from": "publication.OntoNpm",
+      "to": "publication.ProjectsOnNpm",
+      "kind": "deps"
+    },
+    {
+      "from": "publication.OntoNpm",
+      "to": "std/tooling.ProgramRuns",
+      "kind": "deps"
+    },
+    {
+      "from": "publication.OntoNpm",
+      "to": "publication.PublicationLine",
+      "kind": "deps"
+    },
+    {
+      "from": "publication.OntoNpm",
+      "to": "publication.TrustLine",
+      "kind": "deps"
+    },
+    {
+      "from": "publication.OntoNpm",
+      "to": "publication.OnboardingLine",
+      "kind": "deps"
+    },
+    {
+      "from": "publication.OntoNpm",
+      "to": "std/tooling.LongOptions",
+      "kind": "deps"
+    },
+    {
+      "from": "publication.OntoNpm",
+      "to": "publication.OnboardingWords",
+      "kind": "deps"
+    },
+    {
+      "from": "publication.OntoNpm",
+      "to": "std/system.ExitStatus",
+      "kind": "deps"
+    },
+    {
+      "from": "publication.OntoNpm",
+      "to": "std/system.DetailedExitCodes",
+      "kind": "deps"
+    },
+    {
+      "from": "publication.OntoNpm",
+      "to": "std/algebra.Texts",
       "kind": "deps"
     },
     {
@@ -2725,6 +2996,16 @@
     },
     {
       "from": "publication.PublishOnNpm",
+      "to": "std/system.DetailedExitCodes",
+      "kind": "deps"
+    },
+    {
+      "from": "publication.PublishOnNpm",
+      "to": "publication.OnboardingLine",
+      "kind": "deps"
+    },
+    {
+      "from": "publication.PublishOnNpm",
       "to": "std/system.Posix",
       "kind": "deps"
     },
@@ -2881,6 +3162,16 @@
     {
       "from": "publication.TrustOnNpm",
       "to": "std/system.ExitStatus",
+      "kind": "deps"
+    },
+    {
+      "from": "publication.TrustOnNpm",
+      "to": "std/system.DetailedExitCodes",
+      "kind": "deps"
+    },
+    {
+      "from": "publication.TrustOnNpm",
+      "to": "publication.OnboardingLine",
       "kind": "deps"
     },
     {
@@ -3164,6 +3455,11 @@
       "kind": "serves"
     },
     {
+      "from": "releases.R0_6_0",
+      "to": "product.ReachedFromNpm",
+      "kind": "serves"
+    },
+    {
       "from": "scenarios.ByHandLeftUntrusted",
       "to": "publication.PublishOnNpm",
       "kind": "verifies"
@@ -3242,6 +3538,96 @@
       "from": "scenarios.CompiledByTheEngine",
       "to": "product.ReachedFromNpm",
       "kind": "serves"
+    },
+    {
+      "from": "scenarios.DryRunsSayWhatTheyWould",
+      "to": "publication.PublishOnNpm",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.DryRunsSayWhatTheyWould",
+      "to": "publication.TrustOnNpm",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.DryRunsSayWhatTheyWould",
+      "to": "std/repository.RunsInMemory",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.DryRunsSayWhatTheyWould",
+      "to": "scenarios.Test",
+      "kind": "env"
+    },
+    {
+      "from": "scenarios.DryRunsSayWhatTheyWould",
+      "to": "publication.PublishOnNpm",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.DryRunsSayWhatTheyWould",
+      "to": "publication.TrustOnNpm",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.DryRunsSayWhatTheyWould",
+      "to": "scenarios.NpmKept",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.DryRunsSayWhatTheyWould",
+      "to": "std/repository.RunsKept",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.DryRunsSayWhatTheyWould",
+      "to": "scenarios.ScenarioNames",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.DryRunsSayWhatTheyWould",
+      "to": "scenarios.ScenarioPackages",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.DryRunsSayWhatTheyWould",
+      "to": "registry.NpmPlaceholder",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.DryRunsSayWhatTheyWould",
+      "to": "publication.PublicationWords",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.DryRunsSayWhatTheyWould",
+      "to": "publication.TrustWords",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.DryRunsSayWhatTheyWould",
+      "to": "publication.OnboardingLine",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.DryRunsSayWhatTheyWould",
+      "to": "std/system.ExitStatus",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.DryRunsSayWhatTheyWould",
+      "to": "std/system.DetailedExitCodes",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.DryRunsSayWhatTheyWould",
+      "to": "std/algebra.Counts",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.DryRunsSayWhatTheyWould",
+      "to": "scenarios.NpmChecks",
+      "kind": "deps"
     },
     {
       "from": "scenarios.HowTheScenariosRun",
@@ -3586,6 +3972,96 @@
     {
       "from": "scenarios.RepositoryOfTheScenarios",
       "to": "scenarios.ScenarioPackages",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.RepositoryOntoNpm",
+      "to": "publication.OntoNpm",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.RepositoryOntoNpm",
+      "to": "publication.ProjectsOnNpm",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.RepositoryOntoNpm",
+      "to": "std/tooling.ProgramRunsInMemory",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.RepositoryOntoNpm",
+      "to": "scenarios.RepositoryOfTheScenarios",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.RepositoryOntoNpm",
+      "to": "scenarios.Test",
+      "kind": "env"
+    },
+    {
+      "from": "scenarios.RepositoryOntoNpm",
+      "to": "publication.OntoNpm",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.RepositoryOntoNpm",
+      "to": "std/tooling.ProgramRunsKept",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.RepositoryOntoNpm",
+      "to": "scenarios.ScenarioNames",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.RepositoryOntoNpm",
+      "to": "scenarios.ScenarioPackages",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.RepositoryOntoNpm",
+      "to": "publication.PublicationLine",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.RepositoryOntoNpm",
+      "to": "publication.TrustLine",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.RepositoryOntoNpm",
+      "to": "publication.OnboardingLine",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.RepositoryOntoNpm",
+      "to": "std/tooling.LongOptions",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.RepositoryOntoNpm",
+      "to": "publication.OnboardingWords",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.RepositoryOntoNpm",
+      "to": "std/system.ExitStatus",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.RepositoryOntoNpm",
+      "to": "std/system.DetailedExitCodes",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.RepositoryOntoNpm",
+      "to": "std/algebra.Texts",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.RepositoryOntoNpm",
+      "to": "scenarios.NpmChecks",
       "kind": "deps"
     },
     {
@@ -4464,7 +4940,7 @@
     {
       "severity": "warning",
       "where": "evidence",
-      "what": "5 nodes of code a scenario or a rule's cases check, with branches they must run each way, and no measure of what they run that speaks of the code as it is: trame coverage measures it"
+      "what": "6 nodes of code a scenario or a rule's cases check, with branches they must run each way, and no measure of what they run that speaks of the code as it is: trame coverage measures it"
     }
   ]
 }

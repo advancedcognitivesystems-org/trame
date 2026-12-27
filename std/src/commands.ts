@@ -12,9 +12,9 @@ import { TheOperators } from "./access"
 import { ProgramCommands, Files, ProgramRuns, CommandLanguage } from "./tooling"
 import { Branches, PullRequests, Runs, GitHubPagesSite, Merging } from "./repository"
 import type { MergeMethod } from "./repository"
-import { ExitStatus, Posix } from "./system"
+import { ExitStatus, DetailedExitCodes, Posix } from "./system"
 import { Counts, Sequences, Texts, ValueTypes } from "./algebra"
-import { ProjectEvidence } from "./engine"
+import { ProjectEvidence, TheProject } from "./engine"
 import { Command } from "./patterns"
 
 // The commands the library offers (E3, std 0.22.0). A project runs one when a technical choice of its own chooses it,
@@ -149,9 +149,12 @@ export const CommandWords = catalog({
     propagated: (names: readonly string[]) => `Propagated: ${names.join(", ")}`,
     onboardUsage: () => "Say who onboards, by their handle: trame onboard --by <handle>",
     onboarding: (role: string, line: string) => `${role}: ${line}`,
+    onboardingMachine: () => "The machine",
     onboardingStopped: (step: string) => `Onboarding stopped at ${step}: the steps after it wait for it`,
     onboarded: (handle: string) => `Every step ${handle}'s roles take is done`,
     leftTo: (handle: string, role: string, line: string) => `  left to ${handle} (${role}): ${line}`,
+    leftUnchecked: (handle: string, role: string, line: string) => `  left to ${handle} (${role}), what it would change unread: ${line}`,
+    alreadyAsDecided: (step: string) => `  already as the graph decides: ${step}`,
     siteUsage: (by: string) => `Say who makes the site: trame make-site ${by} <name>`,
     exportingGraph: (dir: string, page: string) => `${dir}: its graph's page, into ${page}`,
     deliveringApp: (dir: string) => `${dir}: the app delivered again from its code`,
@@ -264,48 +267,61 @@ export interface SiteWay {
  */
 export const SiteSettings = port<SiteWay>({ owner: "trame", declaredEffects: [] })
 
-/** A step of a project's onboarding (std 0.58.0): the role that takes it, its people, and the line it runs. */
-export interface OnboardingStep {
-  /** The role whose people take it, as people read it. */
-  readonly role: string
-  /** Its people, by their handles. */
-  readonly people: readonly string[]
-  /** The line it runs at the repository's root, after the launcher: a shipment's (ship, and its name) or any command's. */
-  readonly line: readonly string[]
-  /** Whether the line is given who runs it, as a shipment needs it (--by). */
-  readonly by?: boolean
-}
-
-/** A project's onboarding: its steps, in the order they are taken (std 0.58.0). */
+/** What a project's onboarding asks of the engine's line (std 0.60.0). */
 export interface Onboarding {
-  readonly steps: readonly OnboardingStep[]
+  /** The line, after the launcher, that asks the machine whether it runs the project: everyone's first step. */
+  readonly machine: readonly string[]
+  /** The option that has a shipment say what it would change, and change nothing. */
+  readonly dryRun: string
 }
 
 /**
- * How a project onboards its people
- * The steps a person takes to work on the project, each the act of a role's people, in the order the project decides
- * (std 0.58.0): what onboard runs for whoever runs it, and says of the others.
+ * How a project onboards
+ * What onboard types to ask the machine, and to have a shipment say what it would change (std 0.60.0); the steps are
+ * the graph's: each shipment of the onboarding, by the role whose people ship it.
  */
 export const OnboardingSettings = port<Onboarding>({ owner: "trame", declaredEffects: [] })
 
 /**
  * Onboard
- * trame onboard --by <handle>: each step of the project's onboarding a role of the person takes, in the order the
- * project decides, at the repository's root; each is idempotent (a shipment reads, applies what differs only and reads
- * back; a command does what is left), so that it runs again as often as wanted. It stops at the first step that fails;
- * then it says each step left to others, whose and the line they type. What a person does for another is never one of
- * their steps (std 0.58.0).
+ * trame onboard --by <handle>, at the repository's root: the machine asked first, whoever onboards; then each shipment
+ * of the project's onboarding whose role the person holds, shipped by them in the graph's order, each idempotent (it
+ * reads, applies what differs only, and reads back), so that it runs again as often as wanted; it stops at the first
+ * that fails. Each other step is shipped as a dry run, which changes nothing: already as the graph decides, or left to
+ * the people of its role with the line they type, or left to them unread when the dry run fails. What a person does for
+ * another is never one of their steps (std 0.58.0; the steps the graph's shipments since 0.60.0).
  */
 export const Onboard = entryPoint({
   owner: "trame",
   in: LibraryCommands, for: TheOperators,
   serves: [ChosenCommands],
   trigger: command("onboard", {
-    help: "Every step of the project's onboarding the person's roles take, idempotent; then what is left to others",
+    help: "The machine asked, every shipment of the onboarding the person's roles ship, idempotent; then what is left to others, checked by a dry run",
     options: [{ name: "by", meaning: "Who onboards: the person whose roles say which steps are theirs", takes: "a handle" }],
   }),
-  deps: { settings: OnboardingSettings, propagation: PropagationSettings, programs: ProgramRuns, say: CommandWords, exit: ExitStatus, posix: Posix, texts: Texts, values: ValueTypes },
+  deps: {
+    settings: OnboardingSettings, propagation: PropagationSettings, project: TheProject, programs: ProgramRuns, say: CommandWords, exit: ExitStatus,
+    detailed: DetailedExitCodes, posix: Posix, texts: Texts, values: ValueTypes,
+  },
   body: code.file("./code/commands/onboard.ts"),
+})
+
+/**
+ * The onboarding is the graph's
+ * What brings a project and its people onto a platform is a shipment its role ships, marked as a step of the
+ * onboarding; onboard reads them (std 0.60.0, decided by ghalaax on 26 December).
+ */
+export const OnboardingOfTheGraph = adr({
+  owner: "trame",
+  context: "Until 0.60.0 a project decided its onboarding as a list of lines, each with a role: who ships a shipment was said there, apart from the shipment, and what was left to others was said without being read.",
+  consequences: "A shipment says the role whose people ship it (by), which trame ship holds to, and whether it is a step of the onboarding (onboarding); onboard asks the machine first, ships the steps of the person's roles, and ships the others' as a dry run, whose status says whether they wait (DetailedExitCodes). The project answers only the words of its line (OnboardingSettings).",
+  rejected: {
+    "A list of steps the project decides": "decided by ghalaax on 26 December: two sources of who ships what, and names nothing checks",
+    "Every shipment a role ships": "decided by ghalaax on 26 December: an advance or a merge is no step of bringing the project onto a platform",
+    "The steps left to others only said": "decided by ghalaax on 26 December: a dry run says whether they still wait",
+  },
+  serves: [ChosenCommands],
+  appliedBy: [Onboard, OnboardingSettings],
 })
 
 /**

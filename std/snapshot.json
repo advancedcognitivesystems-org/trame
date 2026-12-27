@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-26",
+  "at": "2026-12-27",
   "nodes": [
     {
       "id": "access.Anyone",
@@ -563,7 +563,7 @@
         "trigger": {
           "type": "command",
           "name": "onboard",
-          "help": "Every step of the project's onboarding the person's roles take, idempotent; then what is left to others",
+          "help": "The machine asked, every shipment of the onboarding the person's roles ship, idempotent; then what is left to others, checked by a dry run",
           "options": [
             {
               "name": "by",
@@ -575,9 +575,11 @@
         "deps": {
           "settings": "commands.OnboardingSettings",
           "propagation": "commands.PropagationSettings",
+          "project": "engine.TheProject",
           "programs": "tooling.ProgramRuns",
           "say": "commands.CommandWords",
           "exit": "system.ExitStatus",
+          "detailed": "system.DetailedExitCodes",
           "posix": "system.Posix",
           "texts": "algebra.Texts",
           "values": "algebra.ValueTypes"
@@ -589,9 +591,25 @@
       }
     },
     {
+      "id": "commands.OnboardingOfTheGraph",
+      "kind": "adr",
+      "title": "The onboarding is the graph's",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "context": "Until 0.60.0 a project decided its onboarding as a list of lines, each with a role: who ships a shipment was said there, apart from the shipment, and what was left to others was said without being read.",
+        "consequences": "A shipment says the role whose people ship it (by), which trame ship holds to, and whether it is a step of the onboarding (onboarding); onboard asks the machine first, ships the steps of the person's roles, and ships the others' as a dry run, whose status says whether they wait (DetailedExitCodes). The project answers only the words of its line (OnboardingSettings).",
+        "rejected": {
+          "A list of steps the project decides": "decided by ghalaax on 26 December: two sources of who ships what, and names nothing checks",
+          "Every shipment a role ships": "decided by ghalaax on 26 December: an advance or a merge is no step of bringing the project onto a platform",
+          "The steps left to others only said": "decided by ghalaax on 26 December: a dry run says whether they still wait"
+        }
+      }
+    },
+    {
       "id": "commands.OnboardingSettings",
       "kind": "port",
-      "title": "How a project onboards its people",
+      "title": "How a project onboards",
       "fields": {
         "owner": "trame",
         "declaredEffects": []
@@ -2791,10 +2809,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "trame",
-        "version": "181",
+        "version": "182",
         "joins": "language",
         "from": "path",
-        "at": "../generations/g181"
+        "at": "../generations/g182"
       }
     },
     {
@@ -4077,6 +4095,19 @@
         "date": "2026-10-26",
         "what": "The voice says whether the device can speak, and picks a voice of the language asked (Chrome on Android); language tags",
         "fingerprint": "040d790c0122ef2a",
+        "language": "shared"
+      }
+    },
+    {
+      "id": "releases.R0_60_0",
+      "kind": "release",
+      "title": "Version 0.60.0",
+      "fields": {
+        "owner": "trame",
+        "version": "0.60.0",
+        "date": "2026-12-26",
+        "what": "trame onboard reads its steps from the graph: the machine asked first, then each shipment of the onboarding (onboarding, by its role) the person's role ships, the others shipped as a dry run whose status says whether they wait (DetailedExitCodes, as Terraform's plan says); OnboardingSettings gives only the words of the line",
+        "fingerprint": "3d09b451d3f09c8c",
         "language": "shared"
       }
     },
@@ -5668,6 +5699,16 @@
       }
     },
     {
+      "id": "scenarios.CompiledByTheEngine",
+      "kind": "binding",
+      "title": "The project of the onboarding's scenario, compiled by the engine that plays it",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "context": "A command computes from a graph the engine compiled: a graph a scenario wrote by hand would check the command against what its author thought the engine gives."
+      }
+    },
+    {
       "id": "scenarios.DeviceInMemory",
       "kind": "scenario",
       "title": "The device, in memory",
@@ -6083,7 +6124,9 @@
           "say": "commands.CommandWords",
           "checks": "scenarios.ScenarioChecks",
           "exit": "system.ExitStatus",
+          "detailed": "system.DetailedExitCodes",
           "posix": "system.Posix",
+          "texts": "algebra.Texts",
           "counts": "algebra.Counts"
         },
         "body": "(function)"
@@ -6096,49 +6139,33 @@
       "fields": {
         "owner": "trame",
         "value": {
-          "steps": [
-            {
-              "role": "Maintainers",
-              "people": [
-                "ada",
-                "bea"
-              ],
-              "line": [
-                "doctor"
-              ]
-            },
-            {
-              "role": "Administrators",
-              "people": [
-                "ada"
-              ],
-              "line": [
-                "ship",
-                "PeopleSet"
-              ],
-              "by": true
-            },
-            {
-              "role": "Administrators",
-              "people": [
-                "ada"
-              ],
-              "line": [
-                "npm-trust-all"
-              ]
-            },
-            {
-              "role": "Owners",
-              "people": [
-                "bea"
-              ],
-              "line": [
-                "approve"
-              ]
-            }
+          "project": {
+            "root": "#std/samples/onboarded",
+            "today": "2026-12-26"
+          },
+          "settings": {
+            "machine": [
+              "doctor"
+            ],
+            "dryRun": "--dry-run"
+          },
+          "me": "bea",
+          "other": "ada",
+          "mine": [
+            "product.MachinesSet"
           ],
-          "me": "ada",
-          "other": "bea"
+          "theirs": [
+            {
+              "ref": "product.OnTheForge",
+              "title": "The repository on its forge",
+              "role": "Administrators"
+            },
+            {
+              "ref": "product.OnTheRegistry",
+              "title": "The packages on their registry",
+              "role": "Administrators"
+            }
+          ]
         }
       }
     },
@@ -6848,6 +6875,19 @@
       }
     },
     {
+      "id": "scenarios.TheOnboardedProject",
+      "kind": "function",
+      "title": "The project the onboarding's scenario compiles",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "data": "scenarios.OnboardingScenarioData"
+        },
+        "body": "(function)"
+      }
+    },
+    {
       "id": "scenarios.ToolingInMemory",
       "kind": "scenario",
       "title": "The tooling, in memory",
@@ -7154,6 +7194,22 @@
       "title": "How a version is made",
       "fields": {
         "owner": "trame"
+      }
+    },
+    {
+      "id": "system.DetailedExitCodes",
+      "kind": "standard",
+      "title": "Exit statuses that say a change waits",
+      "fields": {
+        "owner": "trame",
+        "source": "Terraform CLI, terraform plan -detailed-exitcode: 0 succeeded with no changes, 1 errored, 2 succeeded with changes present",
+        "url": "https://developer.hashicorp.com/terraform/cli/commands/plan#detailed-exitcode",
+        "constants": {
+          "changes": {
+            "value": 2,
+            "meaning": "It succeeded, and would change something: what it read differs from what is decided"
+          }
+        }
       }
     },
     {
@@ -7546,9 +7602,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "npm",
-        "version": "0.5.3",
+        "version": "0.6.0",
         "joins": "library",
-        "at": "../libs/npm/releases/0.5.3"
+        "at": "../libs/npm/releases/0.6.0"
       }
     },
     {
@@ -8222,6 +8278,7 @@
         "owner": "trame",
         "declaredEffects": {
           "failIn": [],
+          "answerIn": [],
           "succeedIn": [],
           "writeIn": [
             "write"
@@ -10009,6 +10066,11 @@
     },
     {
       "from": "commands.Onboard",
+      "to": "engine.TheProject",
+      "kind": "deps"
+    },
+    {
+      "from": "commands.Onboard",
       "to": "tooling.ProgramRuns",
       "kind": "deps"
     },
@@ -10020,6 +10082,11 @@
     {
       "from": "commands.Onboard",
       "to": "system.ExitStatus",
+      "kind": "deps"
+    },
+    {
+      "from": "commands.Onboard",
+      "to": "system.DetailedExitCodes",
       "kind": "deps"
     },
     {
@@ -10036,6 +10103,21 @@
       "from": "commands.Onboard",
       "to": "algebra.ValueTypes",
       "kind": "deps"
+    },
+    {
+      "from": "commands.OnboardingOfTheGraph",
+      "to": "product.ChosenCommands",
+      "kind": "serves"
+    },
+    {
+      "from": "commands.OnboardingOfTheGraph",
+      "to": "commands.Onboard",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "commands.OnboardingOfTheGraph",
+      "to": "commands.OnboardingSettings",
+      "kind": "appliedBy"
     },
     {
       "from": "commands.OpenPullRequest",
@@ -12988,6 +13070,46 @@
       "kind": "serves"
     },
     {
+      "from": "releases.R0_60_0",
+      "to": "product.CallersNamed",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_60_0",
+      "to": "product.ChosenCommands",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_60_0",
+      "to": "product.CitedNotCopied",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_60_0",
+      "to": "product.KnownDesigns",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_60_0",
+      "to": "product.RealizedOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_60_0",
+      "to": "product.SharedOperations",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_60_0",
+      "to": "product.SharedRules",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_60_0",
+      "to": "product.VersionsThatHold",
+      "kind": "serves"
+    },
+    {
       "from": "releases.R0_7_0",
       "to": "product.CitedNotCopied",
       "kind": "serves"
@@ -13883,6 +14005,26 @@
       "kind": "deps"
     },
     {
+      "from": "scenarios.CompiledByTheEngine",
+      "to": "engine.ProjectCompiledHere",
+      "kind": "chooses"
+    },
+    {
+      "from": "scenarios.CompiledByTheEngine",
+      "to": "scenarios.Test",
+      "kind": "environments"
+    },
+    {
+      "from": "scenarios.CompiledByTheEngine",
+      "to": "patterns.Adapter",
+      "kind": "follows"
+    },
+    {
+      "from": "scenarios.CompiledByTheEngine",
+      "to": "product.RealizedOnce",
+      "kind": "serves"
+    },
+    {
       "from": "scenarios.DeviceInMemory",
       "to": "platform.MemoryPreferences",
       "kind": "verifies"
@@ -14150,6 +14292,11 @@
     {
       "from": "scenarios.HowTheScenariosRun",
       "to": "scenarios.HistoryOfTheScenarios",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "scenarios.HowTheScenariosRun",
+      "to": "scenarios.CompiledByTheEngine",
       "kind": "appliedBy"
     },
     {
@@ -14654,6 +14801,16 @@
     },
     {
       "from": "scenarios.OnboardedByRole",
+      "to": "scenarios.TheOnboardedProject",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.OnboardedByRole",
+      "to": "engine.ProjectCompiledHere",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.OnboardedByRole",
       "to": "tooling.ProgramRunsInMemory",
       "kind": "verifies"
     },
@@ -14699,7 +14856,17 @@
     },
     {
       "from": "scenarios.OnboardedByRole",
+      "to": "system.DetailedExitCodes",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.OnboardedByRole",
       "to": "system.Posix",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.OnboardedByRole",
+      "to": "algebra.Texts",
       "kind": "deps"
     },
     {
@@ -15169,6 +15336,11 @@
     },
     {
       "from": "scenarios.ScenarioSettings",
+      "to": "scenarios.TheOnboardedProject",
+      "kind": "chooses"
+    },
+    {
+      "from": "scenarios.ScenarioSettings",
       "to": "scenarios.Test",
       "kind": "environments"
     },
@@ -15260,6 +15432,21 @@
     {
       "from": "scenarios.SiteMadeFromItsProjects",
       "to": "system.ExitStatus",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.TheOnboardedProject",
+      "to": "product.RealizedOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "scenarios.TheOnboardedProject",
+      "to": "engine.ProjectOfTheScenario",
+      "kind": "implements"
+    },
+    {
+      "from": "scenarios.TheOnboardedProject",
+      "to": "scenarios.OnboardingScenarioData",
       "kind": "deps"
     },
     {
@@ -15511,6 +15698,11 @@
       "from": "sdlc.VersionMode",
       "to": "sdlc.StatementsPublished",
       "kind": "obligations"
+    },
+    {
+      "from": "system.DetailedExitCodes",
+      "to": "product.CitedNotCopied",
+      "kind": "serves"
     },
     {
       "from": "system.ExitStatus",

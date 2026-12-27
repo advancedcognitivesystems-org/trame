@@ -902,3 +902,16 @@ export const R0_59_0 = release({
   language: "shared",
   serves: [CallersNamed, ChosenCommands, CitedNotCopied, KnownDesigns, RealizedOnce, SharedOperations, SharedRules, VersionsThatHold],
 })
+
+/**
+ * Version 0.60.0
+ */
+export const R0_60_0 = release({
+  owner: "trame",
+  version: "0.60.0",
+  date: "2026-12-26",
+  what: "trame onboard reads its steps from the graph: the machine asked first, then each shipment of the onboarding (onboarding, by its role) the person's role ships, the others shipped as a dry run whose status says whether they wait (DetailedExitCodes, as Terraform's plan says); OnboardingSettings gives only the words of the line",
+  fingerprint: "3d09b451d3f09c8c",
+  language: "shared",
+  serves: [CallersNamed, ChosenCommands, CitedNotCopied, KnownDesigns, RealizedOnce, SharedOperations, SharedRules, VersionsThatHold],
+})

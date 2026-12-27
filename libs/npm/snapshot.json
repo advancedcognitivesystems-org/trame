@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-26",
+  "at": "2026-12-27",
   "nodes": [
     {
       "id": "packages.ContinuousIntegration",
@@ -34,9 +34,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "trame",
-        "version": "181",
+        "version": "182",
         "joins": "language",
-        "at": "../../generations/g181"
+        "at": "../../generations/g182"
       }
     },
     {
@@ -59,9 +59,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "std",
-        "version": "0.59.0",
+        "version": "0.60.0",
         "joins": "library",
-        "at": "../../std/releases/0.59.0"
+        "at": "../../std/releases/0.60.0"
       }
     },
     {
@@ -116,6 +116,70 @@
         "language": "typescript",
         "deps": {
           "exposure": "std/tooling.ProgramCommands"
+        }
+      }
+    },
+    {
+      "id": "publication.OnboardingLine",
+      "kind": "standard",
+      "title": "The line of the onboarding onto npm",
+      "fields": {
+        "owner": "trame",
+        "source": "libs/npm, its command line (the entry point npm-onboard, the option dry-run of npm-publish and npm-trust)",
+        "constants": {
+          "command": {
+            "value": "npm-onboard",
+            "meaning": "Brings every project of the repository npm names onto npm: its first version, npm's placeholder deprecated, its workflow trusted again"
+          },
+          "dryRun": {
+            "value": "dry-run",
+            "meaning": "The option that has a command say what it would do, and do nothing"
+          }
+        }
+      }
+    },
+    {
+      "id": "publication.OnboardingWords",
+      "kind": "catalog",
+      "title": "What the onboarding onto npm says",
+      "fields": {
+        "owner": "trame",
+        "messages": "(function)"
+      }
+    },
+    {
+      "id": "publication.OntoNpm",
+      "kind": "entry",
+      "title": "The repository, brought onto npm",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "trigger": {
+          "type": "command",
+          "name": "npm-onboard",
+          "help": "Brings every project of the repository npm names onto npm: its first version, npm's placeholder deprecated, its workflow trusted again",
+          "options": [
+            {
+              "name": "dry-run",
+              "meaning": "says what it would do in each project, and does nothing: a change waiting is said by its status"
+            }
+          ]
+        },
+        "deps": {
+          "repository": "publication.ProjectsOnNpm",
+          "programs": "std/tooling.ProgramRuns",
+          "publication": "publication.PublicationLine",
+          "trust": "publication.TrustLine",
+          "line": "publication.OnboardingLine",
+          "long": "std/tooling.LongOptions",
+          "say": "publication.OnboardingWords",
+          "exit": "std/system.ExitStatus",
+          "detailed": "std/system.DetailedExitCodes",
+          "texts": "std/algebra.Texts"
+        },
+        "body": {
+          "file": "./code/onto-npm.ts",
+          "language": "typescript"
         }
       }
     },
@@ -245,6 +309,10 @@
             {
               "name": "first",
               "meaning": "a person's, from a machine: the package's first version, which npm holds none of yet, and npm's placeholder deprecated"
+            },
+            {
+              "name": "dry-run",
+              "meaning": "says what it would publish or deprecate, and does nothing: a change waiting is said by its status (since 0.6.0)"
             }
           ]
         },
@@ -259,6 +327,8 @@
           "placeholder": "registry.NpmPlaceholder",
           "say": "publication.PublicationWords",
           "exit": "std/system.ExitStatus",
+          "detailed": "std/system.DetailedExitCodes",
+          "line": "publication.OnboardingLine",
           "posix": "std/system.Posix",
           "counts": "std/algebra.Counts",
           "sequences": "std/algebra.Sequences",
@@ -343,7 +413,13 @@
         "trigger": {
           "type": "command",
           "name": "npm-trust",
-          "help": "Attaches again the workflow of the package whose version waits for it and whose run failed, then runs it again"
+          "help": "Attaches again the workflow of the package whose version waits for it and whose run failed, then runs it again",
+          "options": [
+            {
+              "name": "dry-run",
+              "meaning": "says whether it would attach the workflow again, and does nothing: a change waiting is said by its status (since 0.6.0)"
+            }
+          ]
         },
         "deps": {
           "project": "std/engine.TheProject",
@@ -356,6 +432,8 @@
           "runs": "std/repository.Runs",
           "say": "publication.TrustWords",
           "exit": "std/system.ExitStatus",
+          "detailed": "std/system.DetailedExitCodes",
+          "line": "publication.OnboardingLine",
           "posix": "std/system.Posix",
           "counts": "std/algebra.Counts",
           "sequences": "std/algebra.Sequences",
@@ -935,6 +1013,19 @@
       }
     },
     {
+      "id": "releases.R0_6_0",
+      "kind": "release",
+      "title": "Version 0.6.0",
+      "fields": {
+        "owner": "trame",
+        "version": "0.6.0",
+        "date": "2026-12-26",
+        "what": "trame npm-onboard, at the repository's root: in each project npm names, npm-publish --first then npm-trust, each doing only what is left; --dry-run on all three says what they would do and does nothing, a change waiting said by std's DetailedExitCodes",
+        "fingerprint": "355b6dfbd739264f",
+        "language": "shared"
+      }
+    },
+    {
       "id": "scenarios.ByHandLeftUntrusted",
       "kind": "scenario",
       "title": "A project published by hand",
@@ -968,6 +1059,32 @@
       "fields": {
         "owner": "trame",
         "context": "The command reads the project the engine compiled: a graph a scenario wrote by hand would check it against what its author thought the engine gives."
+      }
+    },
+    {
+      "id": "scenarios.DryRunsSayWhatTheyWould",
+      "kind": "scenario",
+      "title": "What a dry run says it would do",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "publish": "publication.PublishOnNpm",
+          "trust": "publication.TrustOnNpm",
+          "kept": "scenarios.NpmKept",
+          "ran": "std/repository.RunsKept",
+          "names": "scenarios.ScenarioNames",
+          "packages": "scenarios.ScenarioPackages",
+          "placeholder": "registry.NpmPlaceholder",
+          "words": "publication.PublicationWords",
+          "trustWords": "publication.TrustWords",
+          "line": "publication.OnboardingLine",
+          "exit": "std/system.ExitStatus",
+          "detailed": "std/system.DetailedExitCodes",
+          "counts": "std/algebra.Counts",
+          "say": "scenarios.NpmChecks"
+        },
+        "body": "(function)"
       }
     },
     {
@@ -1161,6 +1278,31 @@
         "owner": "trame",
         "deps": {
           "packages": "scenarios.ScenarioPackages"
+        },
+        "body": "(function)"
+      }
+    },
+    {
+      "id": "scenarios.RepositoryOntoNpm",
+      "kind": "scenario",
+      "title": "The repository, brought onto npm",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "onto": "publication.OntoNpm",
+          "runs": "std/tooling.ProgramRunsKept",
+          "names": "scenarios.ScenarioNames",
+          "packages": "scenarios.ScenarioPackages",
+          "publication": "publication.PublicationLine",
+          "trustLine": "publication.TrustLine",
+          "line": "publication.OnboardingLine",
+          "long": "std/tooling.LongOptions",
+          "words": "publication.OnboardingWords",
+          "exit": "std/system.ExitStatus",
+          "detailed": "std/system.DetailedExitCodes",
+          "texts": "std/algebra.Texts",
+          "say": "scenarios.NpmChecks"
         },
         "body": "(function)"
       }
@@ -1829,6 +1971,51 @@
       "kind": "serves"
     },
     {
+      "from": "publication.OnboardingLine",
+      "to": "product.ReachedFromNpm",
+      "kind": "serves"
+    },
+    {
+      "from": "publication.OnboardingWords",
+      "to": "words.WordsLanguage",
+      "kind": "language"
+    },
+    {
+      "from": "publication.OntoNpm",
+      "to": "product.ReachedFromNpm",
+      "kind": "serves"
+    },
+    {
+      "from": "publication.OntoNpm",
+      "to": "publication.NpmPublication",
+      "kind": "in"
+    },
+    {
+      "from": "publication.OntoNpm",
+      "to": "publication.ProjectsOnNpm",
+      "kind": "deps"
+    },
+    {
+      "from": "publication.OntoNpm",
+      "to": "publication.PublicationLine",
+      "kind": "deps"
+    },
+    {
+      "from": "publication.OntoNpm",
+      "to": "publication.TrustLine",
+      "kind": "deps"
+    },
+    {
+      "from": "publication.OntoNpm",
+      "to": "publication.OnboardingLine",
+      "kind": "deps"
+    },
+    {
+      "from": "publication.OntoNpm",
+      "to": "publication.OnboardingWords",
+      "kind": "deps"
+    },
+    {
       "from": "publication.ProjectsOnNpm",
       "to": "product.ReachedFromNpm",
       "kind": "serves"
@@ -1959,6 +2146,11 @@
       "kind": "deps"
     },
     {
+      "from": "publication.PublishOnNpm",
+      "to": "publication.OnboardingLine",
+      "kind": "deps"
+    },
+    {
       "from": "publication.ReleasesOfALibrary",
       "to": "product.ReachedFromNpm",
       "kind": "serves"
@@ -2036,6 +2228,11 @@
     {
       "from": "publication.TrustOnNpm",
       "to": "publication.TrustWords",
+      "kind": "deps"
+    },
+    {
+      "from": "publication.TrustOnNpm",
+      "to": "publication.OnboardingLine",
       "kind": "deps"
     },
     {
@@ -2229,6 +2426,11 @@
       "kind": "serves"
     },
     {
+      "from": "releases.R0_6_0",
+      "to": "product.ReachedFromNpm",
+      "kind": "serves"
+    },
+    {
       "from": "scenarios.ByHandLeftUntrusted",
       "to": "publication.PublishOnNpm",
       "kind": "verifies"
@@ -2287,6 +2489,71 @@
       "from": "scenarios.CompiledByTheEngine",
       "to": "product.ReachedFromNpm",
       "kind": "serves"
+    },
+    {
+      "from": "scenarios.DryRunsSayWhatTheyWould",
+      "to": "publication.PublishOnNpm",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.DryRunsSayWhatTheyWould",
+      "to": "publication.TrustOnNpm",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.DryRunsSayWhatTheyWould",
+      "to": "scenarios.Test",
+      "kind": "env"
+    },
+    {
+      "from": "scenarios.DryRunsSayWhatTheyWould",
+      "to": "publication.PublishOnNpm",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.DryRunsSayWhatTheyWould",
+      "to": "publication.TrustOnNpm",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.DryRunsSayWhatTheyWould",
+      "to": "scenarios.NpmKept",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.DryRunsSayWhatTheyWould",
+      "to": "scenarios.ScenarioNames",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.DryRunsSayWhatTheyWould",
+      "to": "scenarios.ScenarioPackages",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.DryRunsSayWhatTheyWould",
+      "to": "registry.NpmPlaceholder",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.DryRunsSayWhatTheyWould",
+      "to": "publication.PublicationWords",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.DryRunsSayWhatTheyWould",
+      "to": "publication.TrustWords",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.DryRunsSayWhatTheyWould",
+      "to": "publication.OnboardingLine",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.DryRunsSayWhatTheyWould",
+      "to": "scenarios.NpmChecks",
+      "kind": "deps"
     },
     {
       "from": "scenarios.HowTheScenariosRun",
@@ -2551,6 +2818,66 @@
     {
       "from": "scenarios.RepositoryOfTheScenarios",
       "to": "scenarios.ScenarioPackages",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.RepositoryOntoNpm",
+      "to": "publication.OntoNpm",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.RepositoryOntoNpm",
+      "to": "publication.ProjectsOnNpm",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.RepositoryOntoNpm",
+      "to": "scenarios.RepositoryOfTheScenarios",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.RepositoryOntoNpm",
+      "to": "scenarios.Test",
+      "kind": "env"
+    },
+    {
+      "from": "scenarios.RepositoryOntoNpm",
+      "to": "publication.OntoNpm",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.RepositoryOntoNpm",
+      "to": "scenarios.ScenarioNames",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.RepositoryOntoNpm",
+      "to": "scenarios.ScenarioPackages",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.RepositoryOntoNpm",
+      "to": "publication.PublicationLine",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.RepositoryOntoNpm",
+      "to": "publication.TrustLine",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.RepositoryOntoNpm",
+      "to": "publication.OnboardingLine",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.RepositoryOntoNpm",
+      "to": "publication.OnboardingWords",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.RepositoryOntoNpm",
+      "to": "scenarios.NpmChecks",
       "kind": "deps"
     },
     {
