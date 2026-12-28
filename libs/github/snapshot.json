@@ -151,6 +151,70 @@
       }
     },
     {
+      "id": "access.GitHubForJoining",
+      "kind": "port",
+      "title": "GitHub, for a person who joins",
+      "fields": {
+        "owner": "trame",
+        "declaredEffects": {
+          "logIn": [
+            "read",
+            "process",
+            "terminal",
+            "asynchronous"
+          ],
+          "whose": [
+            "read",
+            "process",
+            "network",
+            "asynchronous"
+          ],
+          "addSigningKey": [
+            "read",
+            "process",
+            "network",
+            "asynchronous"
+          ]
+        }
+      }
+    },
+    {
+      "id": "access.GitHubLoggingIn",
+      "kind": "standard",
+      "title": "Logins and keys by GitHub's command line",
+      "fields": {
+        "owner": "trame",
+        "source": "GitHub CLI manual: gh auth login (interactive), gh api user (login), gh ssh-key add (--type signing, --title)",
+        "url": "https://cli.github.com/manual/gh_ssh-key_add",
+        "constants": {
+          "login": {
+            "value": "login",
+            "meaning": "After auth: logs in, asking on the terminal"
+          },
+          "sshKey": {
+            "value": "ssh-key",
+            "meaning": "gh's command of the account's SSH keys"
+          },
+          "add": {
+            "value": "add",
+            "meaning": "Adds a public key's file"
+          },
+          "type": {
+            "value": "--type",
+            "meaning": "What the key is for"
+          },
+          "signing": {
+            "value": "signing",
+            "meaning": "Signing commits"
+          },
+          "title": {
+            "value": "--title",
+            "meaning": "What the key is called on the account"
+          }
+        }
+      }
+    },
+    {
       "id": "access.GitHubTokens",
       "kind": "standard",
       "title": "A token on GitHub's API",
@@ -209,6 +273,97 @@
             "network",
             "asynchronous"
           ]
+        }
+      }
+    },
+    {
+      "id": "access.JoinedOnGitHub",
+      "kind": "adr",
+      "title": "Joined on GitHub",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "context": "A person who joins has a login on GitHub and a token, which their actor does not declare yet, and a signing key GitHub does not publish yet: doctor --by says so, line by line.",
+        "consequences": "LoginPrepared declares the login gh holds and that the token lives in gh's login, logging in first when gh holds none; KeyPublishedOnGitHub adds the key the person signs with to their account as a signing key, with the token their actor declares (SigningKeyTitle); both by GitHub's command line (JoiningByGitHubsCommandLine), each asked by trame join.",
+        "rejected": {
+          "A token made by join": "a token's rights and end are its person's to choose, on GitHub's site",
+          "The key published with another's token": "a key goes to the account of the person whose token adds it"
+        }
+      }
+    },
+    {
+      "id": "access.JoiningByGitHubsCommandLine",
+      "kind": "implementation",
+      "title": "GitHub, for a person who joins, by its command line",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "api": "std/repository.GitHubRepositoryApi",
+          "tokens": "access.GitHubTokens",
+          "logging": "access.GitHubLoggingIn",
+          "cli": "std/system.NodeCli",
+          "events": "std/system.NodeEvents",
+          "exit": "std/system.ExitStatus",
+          "texts": "std/algebra.Texts",
+          "values": "std/algebra.ValueTypes"
+        },
+        "body": {
+          "file": "./code/joining-by-githubs-command-line.ts",
+          "language": "typescript"
+        }
+      }
+    },
+    {
+      "id": "access.KeyPublishedOnGitHub",
+      "kind": "function",
+      "title": "A person's signing key, published on GitHub",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "keys": "signatures/seals.SigningKeys",
+          "published": "signatures/published.PublishedKeys",
+          "places": "std/repository.TokenPlaces",
+          "github": "access.GitHubForJoining",
+          "identities": "std/repository.IdentityPlaces",
+          "git": "signatures/seals.GitSigning",
+          "title": "access.SigningKeyTitle",
+          "texts": "std/algebra.Texts",
+          "say": "access.GitHubAccessWords"
+        },
+        "body": "(function)"
+      }
+    },
+    {
+      "id": "access.LoginPrepared",
+      "kind": "function",
+      "title": "A person's login and token on GitHub, prepared",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "places": "std/repository.TokenPlaces",
+          "github": "access.GitHubForJoining",
+          "identities": "std/repository.IdentityPlaces",
+          "api": "std/repository.GitHubRepositoryApi",
+          "references": "std/engine.ReferenceSyntax",
+          "texts": "std/algebra.Texts",
+          "say": "access.GitHubAccessWords"
+        },
+        "body": "(function)"
+      }
+    },
+    {
+      "id": "access.SigningKeyTitle",
+      "kind": "decision",
+      "title": "What a signing key is called on GitHub",
+      "fields": {
+        "owner": "trame",
+        "value": {
+          "title": "trame signing"
+        },
+        "rejected": {
+          "The machine's name": "a machine's name says where, not what the key signs"
         }
       }
     },
@@ -421,15 +576,28 @@
       }
     },
     {
+      "id": "packages.Signatures",
+      "kind": "package",
+      "title": "Signatures",
+      "fields": {
+        "owner": "trame",
+        "packageName": "signatures",
+        "version": "0.6.0",
+        "joins": "library",
+        "from": "path",
+        "at": "../signatures/releases/0.6.0"
+      }
+    },
+    {
       "id": "packages.StandardLibrary",
       "kind": "package",
       "title": "std",
       "fields": {
         "owner": "trame",
         "packageName": "std",
-        "version": "0.65.0",
+        "version": "0.66.0",
         "joins": "library",
-        "at": "../../std/releases/0.65.0"
+        "at": "../../std/releases/0.66.0"
       }
     },
     {
@@ -489,6 +657,19 @@
         "date": "2026-12-28",
         "what": "The address of a person's commits, prepared by trame join (AddressPrepared), and asked by doctor --by as a function over GitHub's users (GitHubUsers: UsersOfGitHubsApi, UsersInMemory; AddressExpected), played in memory (AddressAsGitHubVerifies)",
         "fingerprint": "5458c9e20d7373dc",
+        "language": "shared"
+      }
+    },
+    {
+      "id": "releases.R0_5_0",
+      "kind": "release",
+      "title": "Version 0.5.0",
+      "fields": {
+        "owner": "trame",
+        "version": "0.5.0",
+        "date": "2026-12-28",
+        "what": "trame join on GitHub: LoginPrepared declares the login gh holds and that the token lives there, logging in first; KeyPublishedOnGitHub adds the key the person declares to their account as a signing key, with their token (GitHubForJoining, JoiningByGitHubsCommandLine, standard GitHubLoggingIn, decision SigningKeyTitle, ADR JoinedOnGitHub); played in memory (GitHubHere, JoinedOnGitHubInMemory)",
+        "fingerprint": "f57a2334b0a6c53a",
         "language": "shared"
       }
     },
@@ -555,12 +736,105 @@
       }
     },
     {
+      "id": "scenarios.GitHubHere",
+      "kind": "function",
+      "title": "GitHub's command line in memory",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "api": "std/repository.GitHubRepositoryApi",
+          "say": "access.GitHubAccessWords"
+        },
+        "body": "(function)"
+      }
+    },
+    {
+      "id": "scenarios.GitHubKept",
+      "kind": "port",
+      "title": "GitHub's command line, as a scenario keeps it.",
+      "fields": {
+        "owner": "trame",
+        "declaredEffects": []
+      }
+    },
+    {
       "id": "scenarios.InMemory",
       "kind": "binding",
       "title": "In memory",
       "status": "held",
       "fields": {
         "owner": "trame"
+      }
+    },
+    {
+      "id": "scenarios.JoinChecks",
+      "kind": "catalog",
+      "title": "What the scenario of joining on GitHub checks",
+      "fields": {
+        "owner": "trame",
+        "messages": "(function)"
+      }
+    },
+    {
+      "id": "scenarios.JoinedOnGitHubInMemory",
+      "kind": "scenario",
+      "title": "Joined on GitHub, in memory",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "preparations": "std/tooling.PersonPreparations",
+          "github": "scenarios.GitHubKept",
+          "keys": "signatures/seals.KeysKept",
+          "published": "signatures/keys.KeysPublishedKept",
+          "places": "std/repository.TokenPlaces",
+          "api": "std/repository.GitHubRepositoryApi",
+          "identities": "std/repository.IdentityPlaces",
+          "title": "access.SigningKeyTitle",
+          "data": "scenarios.JoinSamples",
+          "checks": "scenarios.JoinChecks"
+        },
+        "body": "(function)"
+      }
+    },
+    {
+      "id": "scenarios.JoiningPlayedInMemory",
+      "kind": "adr",
+      "title": "Joined on GitHub, played in memory",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "context": "Logging in, whose a token is and adding a key are GitHub's, on the network, and the person's, at their terminal.",
+        "consequences": "The scenarios choose GitHubHere for gh's login and command line, libs/signatures' KeyInMemory and KeysPublishedHere for the key at hand and the keys published.",
+        "rejected": {
+          "gh in the scenarios": "a build would log someone in on GitHub"
+        }
+      }
+    },
+    {
+      "id": "scenarios.JoinSamples",
+      "kind": "decision",
+      "title": "Someone who joins on GitHub",
+      "fields": {
+        "owner": "trame",
+        "value": {
+          "person": {
+            "handle": "ada",
+            "identities": {},
+            "keys": [],
+            "tokens": {},
+            "today": "2026-12-28"
+          },
+          "login": "ada",
+          "token": "token-of-ada",
+          "unknown": "token-of-nobody",
+          "file": "/home/ada/.ssh/trame-signing",
+          "publicFile": "/home/ada/.ssh/trame-signing.pub",
+          "key": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAdaAdaAdaAdaAdaAdaAdaAdaAdaAdaAdaAdaAdaAda",
+          "other": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOtherOtherOtherOtherOtherOtherOtherOther",
+          "elsewhere": "a-keychain"
+        }
       }
     },
     {
@@ -593,6 +867,15 @@
       "fields": {
         "owner": "trame",
         "evaluates": true
+      }
+    },
+    {
+      "id": "scenarios.TokenOfGhHere",
+      "kind": "binding",
+      "title": "gh's login and the keys published, in the scenarios",
+      "status": "held",
+      "fields": {
+        "owner": "trame"
       }
     },
     {
@@ -970,9 +1253,84 @@
       "kind": "serves"
     },
     {
+      "from": "access.GitHubLoggingIn",
+      "to": "product.GitHubAProvider",
+      "kind": "serves"
+    },
+    {
       "from": "access.GitHubTokens",
       "to": "product.GitHubAProvider",
       "kind": "serves"
+    },
+    {
+      "from": "access.JoinedOnGitHub",
+      "to": "product.GitHubAProvider",
+      "kind": "serves"
+    },
+    {
+      "from": "access.JoinedOnGitHub",
+      "to": "access.LoginPrepared",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "access.JoinedOnGitHub",
+      "to": "access.KeyPublishedOnGitHub",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "access.JoinedOnGitHub",
+      "to": "access.JoiningByGitHubsCommandLine",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "access.JoiningByGitHubsCommandLine",
+      "to": "access.GitHubForJoining",
+      "kind": "implements"
+    },
+    {
+      "from": "access.JoiningByGitHubsCommandLine",
+      "to": "access.GitHubTokens",
+      "kind": "deps"
+    },
+    {
+      "from": "access.JoiningByGitHubsCommandLine",
+      "to": "access.GitHubLoggingIn",
+      "kind": "deps"
+    },
+    {
+      "from": "access.KeyPublishedOnGitHub",
+      "to": "product.GitHubAProvider",
+      "kind": "serves"
+    },
+    {
+      "from": "access.KeyPublishedOnGitHub",
+      "to": "access.GitHubForJoining",
+      "kind": "deps"
+    },
+    {
+      "from": "access.KeyPublishedOnGitHub",
+      "to": "access.SigningKeyTitle",
+      "kind": "deps"
+    },
+    {
+      "from": "access.KeyPublishedOnGitHub",
+      "to": "access.GitHubAccessWords",
+      "kind": "deps"
+    },
+    {
+      "from": "access.LoginPrepared",
+      "to": "product.GitHubAProvider",
+      "kind": "serves"
+    },
+    {
+      "from": "access.LoginPrepared",
+      "to": "access.GitHubForJoining",
+      "kind": "deps"
+    },
+    {
+      "from": "access.LoginPrepared",
+      "to": "access.GitHubAccessWords",
+      "kind": "deps"
     },
     {
       "from": "access.TokenOfGitHubsCommandLine",
@@ -1045,6 +1403,11 @@
       "kind": "serves"
     },
     {
+      "from": "packages.Signatures",
+      "to": "product.GitHubAProvider",
+      "kind": "serves"
+    },
+    {
       "from": "packages.StandardLibrary",
       "to": "product.GitHubAProvider",
       "kind": "serves"
@@ -1066,6 +1429,11 @@
     },
     {
       "from": "releases.R0_4_0",
+      "to": "product.GitHubAProvider",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_5_0",
       "to": "product.GitHubAProvider",
       "kind": "serves"
     },
@@ -1121,6 +1489,16 @@
     },
     {
       "from": "scenarios.AddressAskedAndPrepared",
+      "to": "access.LoginPrepared",
+      "kind": "chooses"
+    },
+    {
+      "from": "scenarios.AddressAskedAndPrepared",
+      "to": "access.KeyPublishedOnGitHub",
+      "kind": "chooses"
+    },
+    {
+      "from": "scenarios.AddressAskedAndPrepared",
       "to": "scenarios.Test",
       "kind": "environments"
     },
@@ -1133,6 +1511,26 @@
       "from": "scenarios.AddressChecks",
       "to": "access.WordsLanguage",
       "kind": "language"
+    },
+    {
+      "from": "scenarios.GitHubHere",
+      "to": "product.GitHubAProvider",
+      "kind": "serves"
+    },
+    {
+      "from": "scenarios.GitHubHere",
+      "to": "access.GitHubForJoining",
+      "kind": "implements"
+    },
+    {
+      "from": "scenarios.GitHubHere",
+      "to": "scenarios.GitHubKept",
+      "kind": "implements"
+    },
+    {
+      "from": "scenarios.GitHubHere",
+      "to": "access.GitHubAccessWords",
+      "kind": "deps"
     },
     {
       "from": "scenarios.InMemory",
@@ -1148,6 +1546,61 @@
       "from": "scenarios.InMemory",
       "to": "product.GitHubAProvider",
       "kind": "serves"
+    },
+    {
+      "from": "scenarios.JoinChecks",
+      "to": "access.WordsLanguage",
+      "kind": "language"
+    },
+    {
+      "from": "scenarios.JoinedOnGitHubInMemory",
+      "to": "access.LoginPrepared",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.JoinedOnGitHubInMemory",
+      "to": "access.KeyPublishedOnGitHub",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.JoinedOnGitHubInMemory",
+      "to": "scenarios.GitHubHere",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.JoinedOnGitHubInMemory",
+      "to": "scenarios.Test",
+      "kind": "env"
+    },
+    {
+      "from": "scenarios.JoinedOnGitHubInMemory",
+      "to": "scenarios.GitHubKept",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.JoinedOnGitHubInMemory",
+      "to": "access.SigningKeyTitle",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.JoinedOnGitHubInMemory",
+      "to": "scenarios.JoinSamples",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.JoinedOnGitHubInMemory",
+      "to": "scenarios.JoinChecks",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.JoiningPlayedInMemory",
+      "to": "product.GitHubAProvider",
+      "kind": "serves"
+    },
+    {
+      "from": "scenarios.JoiningPlayedInMemory",
+      "to": "scenarios.TokenOfGhHere",
+      "kind": "appliedBy"
     },
     {
       "from": "scenarios.JudgedAsTheLanguageSays",
@@ -1178,6 +1631,26 @@
       "from": "scenarios.PlayedInMemory",
       "to": "scenarios.AddressAskedAndPrepared",
       "kind": "appliedBy"
+    },
+    {
+      "from": "scenarios.PlayedInMemory",
+      "to": "scenarios.TokenOfGhHere",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "scenarios.TokenOfGhHere",
+      "to": "scenarios.GitHubHere",
+      "kind": "chooses"
+    },
+    {
+      "from": "scenarios.TokenOfGhHere",
+      "to": "scenarios.Test",
+      "kind": "environments"
+    },
+    {
+      "from": "scenarios.TokenOfGhHere",
+      "to": "product.GitHubAProvider",
+      "kind": "serves"
     },
     {
       "from": "scenarios.UsersInMemory",

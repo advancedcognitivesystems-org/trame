@@ -25,6 +25,9 @@
       "#npm/*": [
         "./.trame/npm/src/*"
       ],
+      "#signatures/*": [
+        "./.trame/signatures/src/*"
+      ],
       "#std/*": [
         "./.trame/std/src/*"
       ],

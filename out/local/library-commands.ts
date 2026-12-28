@@ -10,12 +10,12 @@ import { Anchor, BacktickString, BlankLine, BlockQuote, Blocks, CodeBlock, CodeS
 import { ClassDefinition, Flowchart, Gantt, GanttName, GanttSection, GanttTask, MermaidLabel, MermaidLink, MermaidNode, Milestone, NodeStyle, StyleProperties, Subgraph } from "#documents/mermaid"
 import { FileRendering, TerminalRendering } from "#documents/rendering"
 import { CodeLines, Columns, ItemLine, PaddedCell, PathStep, TerminalLines, TreeBranch } from "#documents/text"
-import { AddressExpected, AddressPrepared, GitHubAccessWords } from "#github/access"
+import { AddressExpected, AddressPrepared, GitHubAccessWords, KeyPublishedOnGitHub, LoginPrepared } from "#github/access"
 import { PreparationWords, SigningPrepared } from "#signatures/workspace"
-import { OurOnboarding, OurPropagation, OurPullRequests, OurSite } from "../../src/sdlc.ts"
+import { OurJoin, OurOnboarding, OurPropagation, OurPullRequests, OurSite } from "../../src/sdlc.ts"
 import { CommandWords, LibraryCommands } from "#std/commands"
 import { EngineWords } from "#std/engine"
-import { MergedUnlessDecided } from "#std/repository"
+import { AccessWords, MergedUnlessDecided } from "#std/repository"
 import { LineWords, QuestionWords } from "#std/tooling"
 import body_counts from "#std/code/algebra/counts"
 import body_sequences from "#std/code/algebra/sequences"
@@ -35,13 +35,18 @@ import body_answersInJson from "#std/code/tooling/answers-in-json"
 import body_commandLines from "#std/code/tooling/command-lines"
 import body_commandsInTheEngine from "#std/code/tooling/engine-commands"
 import body_projectInTheEngine from "#std/code/engine/project-in-the-engine"
+import body_tokenInAFile from "#std/code/platform/token-in-a-file"
+import body_tokenOfGitHubsCommandLine from "#github/code/token-of-githubs-command-line"
+import body_joiningByGitHubsCommandLine from "#github/code/joining-by-githubs-command-line"
 import body_gitSigningKey from "#signatures/code/git-signing-key"
 import body_keysOfSshDirectory from "#signatures/code/keys-of-ssh-directory"
 import body_gitConfigOfTheWorkspace from "#std/code/platform/git-config-of-the-workspace"
 import body_gitConfigWrittenLocally from "#std/code/platform/git-config-written-locally"
+import body_signingKeysOnGitHub from "#signatures/code/signing-keys-on-github"
 import body_usersOfGitHubsApi from "#github/code/users-of-githubs-api"
 import body_nodeProgramRuns from "#std/code/tooling/node-program-runs"
 import body_questionsAtTheTerminal from "#std/code/tooling/questions-at-the-terminal"
+import body_gitCliCommits from "#std/code/platform/git-cli-commits"
 import body_join from "#std/code/commands/join"
 import body_machineFiles from "#std/code/tooling/machine-files"
 import body_makeSite from "#std/code/commands/make-site"
@@ -244,6 +249,10 @@ const trameCommands = {"program":"trame","assemble":"assemble","build":"build","
 const ownersActs = {"approved":"approved"}
 // "Trame's onboarding" · function, for "How a project onboards"
 const ourOnboarding = await frozen.body(OurOnboarding)({ line: trameCommands, acts: ownersActs })
+// "How a person joins Trame" · decision
+const ourJoining = {"branch":"join/","pullRequest":"pull-request","environment":"architecture.Local"}
+// "Trame's join" · function, for "How a project joins its people"
+const ourJoin = await frozen.body(OurJoin)({ line: trameCommands, joining: ourJoining })
 // "Project layout" · decision
 const layout = {"sources":"src","documents":"docs","documentExtension":".md","output":"out","provision":"provision","evidence":"evidence","evidenceExtension":".json","wordJoint":"-","kinds":"kinds","views":"views","configuration":"trame.json","lock":"trame.lock","graph":"graph.json","snapshot":"snapshot.json","page":"trame-page.html","prelude":"trame","generations":"generations","generation":"g","origin":"ORIGIN.md","engine":"engine.json","differences":"differences.diff","languages":"languages","manifest":"package.json","lockfile":"package-lock.json","releases":"releases","libraryLinks":".trame","runs":"runs","readings":"readings","runExtension":".json","launcher":"trame.sh","launcherScript":"trame.mjs"}
 // "How a project starts" · decision
@@ -264,20 +273,46 @@ const ourPropagation = await frozen.body(OurPropagation)({ layout, start: projec
 const engineWords = await frozen.body(EngineWords)({})
 // "The project the engine prepared" · implementation, for "The project at hand"
 const projectInTheEngine = await body_projectInTheEngine({ say: engineWords })
-// "Git's signing of commits" · standard
-const gitSigning = {"program":"git","config":"config","get":"--get","format":"gpg.format","ssh":"ssh","key":"user.signingKey","literal":"key::","public":".pub"}
-// "SSH signatures" · standard
-const sshSignatureFormat = {"magic":"SSHSIG","version":1,"length":4,"begin":"-----BEGIN SSH SIGNATURE-----","end":"-----END SSH SIGNATURE-----","hash":"sha512","ed25519":"ssh-ed25519","field":" ","endOfLine":"\n","armor":"base64","jwk":"jwk","jwkType":"OKP","jwkCurve":"Ed25519","jwkBytes":"base64url","program":"ssh-keygen","sign":"-Y","signing":"sign","keyFile":"-f","namespace":"-n"}
+// "Where std reads a token" · vocabulary
+const tokenLives = ["file"]
+// "A file only its owner reads" · standard
+const privateFiles = {"othersBits":63}
 // "Node.js character encodings" · standard
 const nodeEncodings = {"utf8":"utf8","hex":"hex"}
-// "Git's key for signing" · implementation, for "The key at hand"
-const gitSigningKey = await body_gitSigningKey({ git: gitSigning, format: sshSignatureFormat, encodings: nodeEncodings })
-// "A key made by OpenSSH" · standard
-const sshKeyMaking = {"directory":".ssh","type":"-t","ed25519":"ed25519","file":"-f","comment":"-C"}
+// "What std says of a person's tokens" · message catalog
+const accessWords = await frozen.body(AccessWords)({})
+// "A token a file holds" · implementation, for "Where a token lives"
+const tokenInAFile = await body_tokenInAFile({ lives: tokenLives, modes: privateFiles, encodings: nodeEncodings, counts, say: accessWords })
+// "GitHub's API for a repository" · standard
+const gitHubRepositoryApi = {"program":"gh","api":"api","method":"--method","patch":"PATCH","post":"POST","put":"PUT","input":"--input","standardInput":"-","repos":"repos/","rulesets":"/rulesets","branchRules":"/rules/branches/","pages":"/pages","separator":"/","allowMerge":"allow_merge_commit","allowSquash":"allow_squash_merge","allowRebase":"allow_rebase_merge","allowAutoMerge":"allow_auto_merge","deleteBranch":"delete_branch_on_merge","name":"name","target":"target","branchTarget":"branch","enforcement":"enforcement","active":"active","conditions":"conditions","refName":"ref_name","include":"include","exclude":"exclude","heads":"refs/heads/","rules":"rules","type":"type","parameters":"parameters","deletion":"deletion","nonFastForward":"non_fast_forward","pullRequest":"pull_request","approvals":"required_approving_review_count","dismissStale":"dismiss_stale_reviews_on_push","codeOwners":"require_code_owner_review","lastPush":"require_last_push_approval","threads":"required_review_thread_resolution","methods":"allowed_merge_methods","statusChecks":"required_status_checks","strict":"strict_required_status_checks_policy","context":"context","buildType":"build_type","workflow":"workflow","id":"id","environments":"/environments/","branchPolicies":"/deployment-branch-policies","users":"users/","reviewers":"reviewers","reviewer":"reviewer","user":"User","login":"login","protectionRules":"protection_rules","branchPolicy":"deployment_branch_policy","protectedBranches":"protected_branches","customPolicies":"custom_branch_policies","policies":"branch_policies"}
+// "A token on GitHub's API" · standard
+const gitHubTokens = {"include":"--include","user":"user","login":"login","permissions":"permissions","expiration":"github-authentication-token-expiration","variable":"GH_TOKEN","auth":"auth","token":"token","fieldSeparator":":"}
 // "Node.js command line and child processes" · standard
 const nodeCli = {"importFirst":"--import","enabled":"1","inherit":"inherit","ignore":"ignore","pipe":"pipe"}
 // "Node.js events" · standard
 const nodeEvents = {"data":"data","close":"close","end":"end","exit":"exit","change":"change","error":"error","unhandledRejection":"unhandledRejection"}
+// "What the library says of a person's access on GitHub" · message catalog
+const gitHubAccessWords = await frozen.body(GitHubAccessWords)({})
+// "The token GitHub's command line holds" · implementation, for "Where a token lives"
+const tokenOfGitHubsCommandLine = await body_tokenOfGitHubsCommandLine({ api: gitHubRepositoryApi, tokens: gitHubTokens, cli: nodeCli, events: nodeEvents, exit: exitStatus, texts, say: gitHubAccessWords })
+// "Where a token lives" · port
+const tokenPlaces = [tokenInAFile, tokenOfGitHubsCommandLine]
+// "Logins and keys by GitHub's command line" · standard
+const gitHubLoggingIn = {"login":"login","sshKey":"ssh-key","add":"add","type":"--type","signing":"signing","title":"--title"}
+// "GitHub, for a person who joins, by its command line" · implementation, for "GitHub, for a person who joins"
+const joiningByGitHubsCommandLine = await body_joiningByGitHubsCommandLine({ api: gitHubRepositoryApi, tokens: gitHubTokens, logging: gitHubLoggingIn, cli: nodeCli, events: nodeEvents, exit: exitStatus, texts, values: valueTypes })
+// "Where an identity is kept" · vocabulary
+const identityPlaces = ["github","email"]
+// "A person's login and token on GitHub, prepared" · function, for "What prepares a person's workspace"
+const loginPrepared = await frozen.body(LoginPrepared)({ places: frozen.limited(tokenPlaces, ["find"]), github: frozen.limited(joiningByGitHubsCommandLine, ["logIn","whose"]), identities: identityPlaces, api: gitHubRepositoryApi, references: referenceSyntax, texts, say: gitHubAccessWords })
+// "Git's signing of commits" · standard
+const gitSigning = {"program":"git","config":"config","get":"--get","format":"gpg.format","ssh":"ssh","key":"user.signingKey","literal":"key::","public":".pub"}
+// "SSH signatures" · standard
+const sshSignatureFormat = {"magic":"SSHSIG","version":1,"length":4,"begin":"-----BEGIN SSH SIGNATURE-----","end":"-----END SSH SIGNATURE-----","hash":"sha512","ed25519":"ssh-ed25519","field":" ","endOfLine":"\n","armor":"base64","jwk":"jwk","jwkType":"OKP","jwkCurve":"Ed25519","jwkBytes":"base64url","program":"ssh-keygen","sign":"-Y","signing":"sign","keyFile":"-f","namespace":"-n"}
+// "Git's key for signing" · implementation, for "The key at hand"
+const gitSigningKey = await body_gitSigningKey({ git: gitSigning, format: sshSignatureFormat, encodings: nodeEncodings })
+// "A key made by OpenSSH" · standard
+const sshKeyMaking = {"directory":".ssh","type":"-t","ed25519":"ed25519","file":"-f","comment":"-C"}
 // "Keys in the person's SSH directory" · implementation, for "A person's key files"
 const keysOfSshDirectory = await body_keysOfSshDirectory({ ssh: sshKeyMaking, keygen: sshSignatureFormat, git: gitSigning, encodings: nodeEncodings, cli: nodeCli, events: nodeEvents, exit: exitStatus, counts })
 // "Git's command line" · standard
@@ -295,21 +330,27 @@ const newSigningKey = {"at":".ssh/trame-signing"}
 // "What the library says of what a workspace lacks" · message catalog
 const preparationWords = await frozen.body(PreparationWords)({})
 // "What a workspace lacks to sign as its person" · function, for "What prepares a person's workspace"
-const signingPrepared = await frozen.body(SigningPrepared)({ keys: frozen.limited(gitSigningKey, ["key"]), files: frozen.limited(keysOfSshDirectory, ["find","make"]), git: frozen.limited(gitConfigOfTheWorkspace, ["get"]), written: frozen.limited(gitConfigWrittenLocally, ["write"]), signing: gitSigning, commits: signedCommits, place: newSigningKey, say: preparationWords })
-// "Where an identity is kept" · vocabulary
-const identityPlaces = ["github","email"]
+const signingPrepared = await frozen.body(SigningPrepared)({ keys: frozen.limited(gitSigningKey, ["key"]), files: frozen.limited(keysOfSshDirectory, ["find","make"]), git: frozen.limited(gitConfigOfTheWorkspace, ["get"]), written: frozen.limited(gitConfigWrittenLocally, ["write"]), signing: gitSigning, commits: signedCommits, place: newSigningKey, counts, say: preparationWords })
+// "GitHub's signing keys" · standard
+const gitHubSigningKeys = {"users":"https://api.github.com/users/","signingKeys":"/ssh_signing_keys","key":"key"}
+// "Signing keys on GitHub" · implementation, for "Where keys are published"
+const signingKeysOnGitHub = await body_signingKeysOnGitHub({ github: gitHubSigningKeys, places: identityPlaces, format: sshSignatureFormat, texts, values: valueTypes })
+// "Where keys are published" · port
+const publishedKeys = [signingKeysOnGitHub]
+// "What a signing key is called on GitHub" · decision
+const signingKeyTitle = {"title":"trame signing"}
+// "A person's signing key, published on GitHub" · function, for "What prepares a person's workspace"
+const keyPublishedOnGitHub = await frozen.body(KeyPublishedOnGitHub)({ keys: frozen.limited(gitSigningKey, ["key"]), published: frozen.limited(publishedKeys, ["find"]), places: frozen.limited(tokenPlaces, ["find"]), github: frozen.limited(joiningByGitHubsCommandLine, ["addSigningKey"]), identities: identityPlaces, git: gitSigning, title: signingKeyTitle, texts, say: gitHubAccessWords })
 // "The address GitHub gives an account" · standard
 const gitHubCommitAddresses = {"users":"https://api.github.com/users/","id":"id","plus":"+","domain":"@users.noreply.github.com"}
 // "GitHub's users, by its public API" · implementation, for "GitHub's users"
 const usersOfGitHubsApi = await body_usersOfGitHubsApi({ addresses: gitHubCommitAddresses, values: valueTypes, texts })
 // "The address a person's commits should carry" · function
 const addressExpected = await frozen.body(AddressExpected)({ places: identityPlaces, users: frozen.limited(usersOfGitHubsApi, ["id"]), addresses: gitHubCommitAddresses, texts })
-// "What the library says of a person's access on GitHub" · message catalog
-const gitHubAccessWords = await frozen.body(GitHubAccessWords)({})
 // "The address of a person's commits, prepared" · function, for "What prepares a person's workspace"
 const addressPrepared = await frozen.body(AddressPrepared)({ git: frozen.limited(gitConfigOfTheWorkspace, ["get"]), written: frozen.limited(gitConfigWrittenLocally, ["write"]), config: gitConfiguration, places: identityPlaces, expected: addressExpected, counts, say: gitHubAccessWords })
 // "What prepares a person's workspace" · port
-const personPreparations = [signingPrepared, addressPrepared]
+const personPreparations = [loginPrepared, signingPrepared, keyPublishedOnGitHub, addressPrepared]
 // "Programs run by Node" · implementation, for "Programs run"
 const nodeProgramRuns = await body_nodeProgramRuns({ cli: nodeCli, events: nodeEvents, exit: exitStatus, posix })
 // "The answers that say yes" · decision
@@ -318,10 +359,14 @@ const yesAnswers = ["y","yes"]
 const questionWords = await frozen.body(QuestionWords)({})
 // "Questions at the terminal" · implementation, for "Questions asked"
 const questionsAtTheTerminal = await body_questionsAtTheTerminal({ yes: yesAnswers, say: questionWords })
+// "Git's commits" · standard
+const gitCommitting = {"switch":"switch","create":"-c","add":"add","all":"-A","commit":"commit","message":"-m"}
+// "Commits by git's command line" · implementation, for "The commits"
+const gitCliCommits = await body_gitCliCommits({ git: gitCommandLine, committing: gitCommitting, cli: nodeCli, exit: exitStatus })
 // "What the library's commands say" · message catalog
 const commandWords = await frozen.body(CommandWords)({})
 // "Join" · entry point
-const join = await body_join({ settings: frozen.limited(ourOnboarding, ["machine"]), propagation: frozen.limited(ourPropagation, ["engine"]), project: frozen.limited(projectInTheEngine, ["compiled"]), preparations: frozen.limited(personPreparations, ["lacks"]), programs: frozen.limited(nodeProgramRuns, ["run"]), questions: frozen.limited(questionsAtTheTerminal, ["ask"]), say: commandWords, exit: exitStatus, posix, texts, values: valueTypes })
+const join = await body_join({ settings: frozen.limited(ourOnboarding, ["machine"]), joining: frozen.limited(ourJoin, ["amend","branch","options","publish","pullRequest","why"]), propagation: frozen.limited(ourPropagation, ["engine","projects"]), project: frozen.limited(projectInTheEngine, ["compiled"]), preparations: frozen.limited(personPreparations, ["lacks"]), programs: frozen.limited(nodeProgramRuns, ["run"]), questions: frozen.limited(questionsAtTheTerminal, ["ask"]), commits: frozen.limited(gitCliCommits, ["branch","commit"]), references: referenceSyntax, say: commandWords, exit: exitStatus, posix, texts, values: valueTypes })
 // "The repository's site" · artefact
 const siteFiles = {"path":"site"}
 // "What Trame's site holds" · decision
@@ -344,8 +389,6 @@ const mainBranch = {"branch":"main","checks":["trame","std","ci","data","team","
 const ourPullRequests = await frozen.body(OurPullRequests)({ repository: theRepository, main: mainBranch, layout, projects: repositoryProjects })
 // "Git's branches" · implementation, for "The branches"
 const gitCliBranches = await body_gitCliBranches({ git: gitCommandLine, cli: nodeCli, events: nodeEvents, exit: exitStatus, texts, file: textFile })
-// "GitHub's API for a repository" · standard
-const gitHubRepositoryApi = {"program":"gh","api":"api","method":"--method","patch":"PATCH","post":"POST","put":"PUT","input":"--input","standardInput":"-","repos":"repos/","rulesets":"/rulesets","branchRules":"/rules/branches/","pages":"/pages","separator":"/","allowMerge":"allow_merge_commit","allowSquash":"allow_squash_merge","allowRebase":"allow_rebase_merge","allowAutoMerge":"allow_auto_merge","deleteBranch":"delete_branch_on_merge","name":"name","target":"target","branchTarget":"branch","enforcement":"enforcement","active":"active","conditions":"conditions","refName":"ref_name","include":"include","exclude":"exclude","heads":"refs/heads/","rules":"rules","type":"type","parameters":"parameters","deletion":"deletion","nonFastForward":"non_fast_forward","pullRequest":"pull_request","approvals":"required_approving_review_count","dismissStale":"dismiss_stale_reviews_on_push","codeOwners":"require_code_owner_review","lastPush":"require_last_push_approval","threads":"required_review_thread_resolution","methods":"allowed_merge_methods","statusChecks":"required_status_checks","strict":"strict_required_status_checks_policy","context":"context","buildType":"build_type","workflow":"workflow","id":"id","environments":"/environments/","branchPolicies":"/deployment-branch-policies","users":"users/","reviewers":"reviewers","reviewer":"reviewer","user":"User","login":"login","protectionRules":"protection_rules","branchPolicy":"deployment_branch_policy","protectedBranches":"protected_branches","customPolicies":"custom_branch_policies","policies":"branch_policies"}
 // "GitHub's API for pull requests" · standard
 const gitHubPullRequestsApi = {"pulls":"/pulls","query":"?","and":"&","equals":"=","head":"head","owner":":","state":"state","openState":"open","base":"base","title":"title","body":"body","number":"number","url":"html_url","ref":"ref","sha":"sha","files":"/files","filename":"filename","merging":"/merge","method":"merge_method","commits":"/commits","checkRuns":"/check-runs","runs":"check_runs","name":"name","status":"status","completed":"completed","conclusion":"conclusion","success":"success","skipped":"skipped","perPage":"per_page","page":"page","first":"1","most":"100"}
 // "GitHub's ways of asking a merge once it holds" · standard

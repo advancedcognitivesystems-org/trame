@@ -57,3 +57,16 @@ export const R0_4_0 = release({
   language: "shared",
   serves: [GitHubAProvider],
 })
+
+/**
+ * Version 0.5.0
+ */
+export const R0_5_0 = release({
+  owner: "trame",
+  version: "0.5.0",
+  date: "2026-12-28",
+  what: "trame join on GitHub: LoginPrepared declares the login gh holds and that the token lives there, logging in first; KeyPublishedOnGitHub adds the key the person declares to their account as a signing key, with their token (GitHubForJoining, JoiningByGitHubsCommandLine, standard GitHubLoggingIn, decision SigningKeyTitle, ADR JoinedOnGitHub); played in memory (GitHubHere, JoinedOnGitHubInMemory)",
+  fingerprint: "f57a2334b0a6c53a",
+  language: "shared",
+  serves: [GitHubAProvider],
+})

@@ -531,8 +531,10 @@ where it lives (a file only they read, gh's login) and asks the platform whose i
 against what their roles give; the graph holds where a token lives and its end, never the token. Since g186 it asks
 too whether git signs as the person there: each commit, by a key their actor declares that GitHub publishes, with an
 address GitHub verifies for them, and says the line that corrects what is wrong; `trame join --by <handle>` (std
-0.65.0) makes what it finds lacking, one question per act: git set to sign with a key of theirs, made if need be, and
-the address GitHub verifies. `trame
+0.65.0) makes what it finds lacking, one question per act: their login and token on GitHub declared, git set to sign
+with a key of theirs, made if need be and published on their account, and the address GitHub verifies; what it
+declares on their actor it amends where the actor is declared, publishes, and proposes by their own pull request (std
+0.66.0). `trame
 evidence <node> passed|failed --by <name>`
 records what a person gives (a check by hand, a review, where an artefact was deployed), refused to someone who is not
 of the role, or to the author when the role reviews only others' work. In `trame dev` the page gives it too (g146): a

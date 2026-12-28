@@ -278,9 +278,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "std",
-        "version": "0.65.0",
+        "version": "0.66.0",
         "joins": "library",
-        "at": "../../std/releases/0.65.0"
+        "at": "../../std/releases/0.66.0"
       },
       "diagnostics": []
     },
@@ -566,6 +566,21 @@
         "date": "2026-12-28",
         "what": "What a workspace lacks to sign as its person, an add-on of trame join (SigningPrepared): git here set to sign each commit with the file of a key the person declares (KeyFiles: KeysOfSshDirectory), or a key of their own made for it by ssh-keygen (NewSigningKey), never the one git signs with now",
         "fingerprint": "46d8554384964184",
+        "language": "shared"
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "releases.R0_6_0",
+      "kind": "release",
+      "title": "Version 0.6.0",
+      "source": "src/releases.ts:103",
+      "fields": {
+        "owner": "trame",
+        "version": "0.6.0",
+        "date": "2026-12-28",
+        "what": "trame join declares the key it makes: a person who declares no key yet declares the one SigningPrepared made for them (an ActorDeclaration of std 0.66.0); one beside others is theirs to add",
+        "fingerprint": "e1a6dded4c8cbaed",
         "language": "shared"
       },
       "diagnostics": []
@@ -1307,7 +1322,7 @@
       },
       "result": {
         "path": "src",
-        "code": "6b62a5a7"
+        "code": "34c96e5f"
       },
       "diagnostics": []
     },
@@ -1867,7 +1882,7 @@
       "id": "workspace.KeyFilesOfTheScenarios",
       "kind": "binding",
       "title": "Key files in the scenarios",
-      "source": "src/workspace.ts:345",
+      "source": "src/workspace.ts:351",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1931,7 +1946,7 @@
       "id": "workspace.PreparationChecks",
       "kind": "catalog",
       "title": "What the scenario of the preparation checks",
-      "source": "src/workspace.ts:362",
+      "source": "src/workspace.ts:368",
       "fields": {
         "owner": "trame",
         "messages": "(function)"
@@ -1942,7 +1957,7 @@
       "id": "workspace.PreparationsOfTheScenarios",
       "kind": "binding",
       "title": "What prepares a person, in the scenarios",
-      "source": "src/workspace.ts:354",
+      "source": "src/workspace.ts:360",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1965,7 +1980,7 @@
       "id": "workspace.PreparedToSign",
       "kind": "adr",
       "title": "A workspace prepared to sign as its person",
-      "source": "src/workspace.ts:416",
+      "source": "src/workspace.ts:428",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -2021,7 +2036,7 @@
       "id": "workspace.SigningPrepared",
       "kind": "function",
       "title": "What a workspace lacks to sign as its person",
-      "source": "src/workspace.ts:310",
+      "source": "src/workspace.ts:312",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -2033,6 +2048,7 @@
           "signing": "seals.GitSigning",
           "commits": "workspace.SignedCommits",
           "place": "workspace.NewSigningKey",
+          "counts": "std/algebra.Counts",
           "say": "workspace.PreparationWords"
         },
         "body": "(function)"
@@ -2108,7 +2124,7 @@
       "id": "workspace.WorkspacePreparedToSign",
       "kind": "scenario",
       "title": "A workspace prepared to sign as its person",
-      "source": "src/workspace.ts:378",
+      "source": "src/workspace.ts:385",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -2140,6 +2156,10 @@
         },
         {
           "name": "where the machine holds none of their keys, one is made and git signs with it, never the key git signed with",
+          "status": "passed"
+        },
+        {
+          "name": "a person who declares no key yet declares the one made for them",
           "status": "passed"
         }
       ],
@@ -2783,6 +2803,21 @@
     },
     {
       "from": "releases.R0_5_0",
+      "to": "product.VersionsThatHold",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_6_0",
+      "to": "product.KeysAsPublished",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_6_0",
+      "to": "product.SealedAsChosen",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_6_0",
       "to": "product.VersionsThatHold",
       "kind": "serves"
     },
@@ -3999,6 +4034,11 @@
     {
       "from": "workspace.SigningPrepared",
       "to": "workspace.NewSigningKey",
+      "kind": "deps"
+    },
+    {
+      "from": "workspace.SigningPrepared",
+      "to": "std/algebra.Counts",
       "kind": "deps"
     },
     {

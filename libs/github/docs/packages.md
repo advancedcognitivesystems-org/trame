@@ -31,7 +31,7 @@ The writers of the files that run a shipment elsewhere (GitHub Actions), at the 
 
 ### The judgment
 
-`Judgment` · `src/packages.ts:45`
+`Judgment` · `src/packages.ts:52`
 
 The families of obligations the project's versions are judged by, its rules and its ways of judging: the judgment library, which left std at 0.35.0 (P4), at the version the project uses.
 
@@ -89,6 +89,27 @@ Who works on Trame's repository, declared once as actors (C4): every owner of th
 - Owner: trame
 - Serves: [GitHub, a provider](product.md#GitHubAProvider)
 
+<a id="Signatures"></a>
+
+### Signatures
+
+`Signatures` · `src/packages.ts:45`
+
+How evidence is sealed and the keys a person signs with: what joining a person reads of their signing key (libs/github 0.5.0).
+
+- Name: `signatures`
+- Version: `0.6.0`
+- Installed: Not installed in the project: its lockfile lists no signatures
+- Vulnerabilities: No report yet: trame audit asks the registry
+- Latest version: No report yet: trame audit asks the registry
+- What it may do: not said: an implementation that imports it cannot promise anything
+- How it joins the graph: `library`
+- Where it comes from: `path`
+- Its path: `../signatures/releases/0.6.0`
+
+- Owner: trame
+- Serves: [GitHub, a provider](product.md#GitHubAProvider)
+
 <a id="StandardLibrary"></a>
 
 ### std
@@ -98,13 +119,13 @@ Who works on Trame's repository, declared once as actors (C4): every owner of th
 The library whose ports the strategies answer: its extension point PlatformMembers, and what it says of GitHub's command line and API.
 
 - Name: `std`
-- Version: `0.65.0`
+- Version: `0.66.0`
 - Installed: Not installed in the project: its lockfile lists no std
 - Vulnerabilities: No report yet: trame audit asks the registry
 - Latest version: No report yet: trame audit asks the registry
 - What it may do: not said: an implementation that imports it cannot promise anything
 - How it joins the graph: `library`
-- Its path: `../../std/releases/0.65.0`
+- Its path: `../../std/releases/0.66.0`
 
 - Owner: trame
 - Serves: [GitHub, a provider](product.md#GitHubAProvider)

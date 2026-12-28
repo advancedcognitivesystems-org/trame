@@ -799,6 +799,7 @@ export const ScenarioMessages = catalog({
     shippedByItsRole: (shipment: string) => `${shipment} is refused to someone not of the role that ships it, and shipped by them as a dry run, which deploys nothing`,
     repositoryDryRun: () => "As a dry run, the repository left by hand says each part it would set, and nothing is set; once set, nothing would change",
     peopleDryRun: () => "As a dry run, each right missing is said and nothing given; once given, nothing would change, and who holds a role no role gives is said still",
+    trameJoining: () => "Trame's join amends a declaration by the words of Trame's line, publishes it, commits it on a branch named after the person and opens its pull request on the machine",
     trameOnboarding: () => "Trame's onboarding asks the machine by the engine's command doctor, has a shipment say what it would change by the option of Trame's dry run, and gives an owner's acts by the verdicts trame evidence takes",
     peopleReadAsLeft: () => "A repository its owner left alone is read: a maintainer holds no role, which is said",
     peopleGiven: () => "Giving the roles gives what is missing once, and the repository holds every role given, read back",

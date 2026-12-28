@@ -57,7 +57,7 @@ flowchart TB
 | 14 | prove | [Evidence sealed as its project chooses](seals.md#SealedByTheWaysChosen) | — | [Its decisions applied](sdlc.md#DecisionsApplied) via [Attribution](seals.md#Attribution) | **held** |  |
 | 15 | prove | [A person's workspace signs as them](workspace.md#SignedWhereTheyWork) | — | [Its decisions applied](sdlc.md#DecisionsApplied) via [Git in the scenarios](workspace.md#GitOfTheScenarios) | **held** |  |
 | 16 | prove | [A workspace prepared to sign as its person](workspace.md#PreparedToSign) | — | [Its decisions applied](sdlc.md#DecisionsApplied) via [Key files in the scenarios](workspace.md#KeyFilesOfTheScenarios) | **held** |  |
-| 17 | record | [The next version](sdlc.md#NextVersion) | — | — | **held** | 28 December 2026 by claude `evidence/shipments/NextVersion-2026-12-28-a31e5f40.json` |
+| 17 | record | [The next version](sdlc.md#NextVersion) | — | — | **held** | 28 December 2026 by claude `evidence/shipments/NextVersion-2026-12-28-5e2329f7.json` |
 
 `trame ship NextVersion --by <name>`
 

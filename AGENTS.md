@@ -69,7 +69,7 @@ the repository, `npx trame` runs the same launcher, installed from npm):
 ./trame.sh audit                       # the registry's reports on the packages, kept as evidence
 ./trame.sh coverage --by <name> [--at <date>]   # what the scenarios run, measured in a process of its own, recorded as your evidence (libs/commands', g158)
 ./trame.sh doctor [--by <handle>]       # the machine runs the project; with --by, what the person needs on it: their tokens (g185), git signing as them (g186)
-./trame.sh join --by <handle>          # std's (0.65.0): what doctor --by finds lacking, prepared act by act, each asked first; then doctor --by again
+./trame.sh join --by <handle>          # std's (0.65.0): what doctor --by finds lacking, prepared act by act, each asked first; what it declares amended on the actor and proposed by the person's pull request (0.66.0); then doctor --by again
 ./trame.sh install                     # the packages the project reads, installed from their lockfiles where they lie (with those of the projects it reads, g175), as a run plan installs them on a runner; kept by the engine, asked by the launcher when they are missing (g174)
 ./trame.sh manifest                    # the packages of the graph and the import map of the language and its libraries, written into package.json; installs them when the lockfile disagrees (g100); the project's tsconfig.json, as the engine reads it (g162)
 ./trame.sh upgrade [package…]          # each package of Trame the project references to the newest version its origin holds, then the manifest (g100)
@@ -250,12 +250,18 @@ GitHub gives their account (`<id>+<login>@users.noreply.github.com`) or the one 
 (`identities: { email }`, libs/github's `CommitAddressOnGitHub`); it changes nothing, and says the line that corrects it.
 `./trame.sh join --by <handle>` (std 0.65.0, chosen in Local with onboard, g187, ADR `JoinedWhereTheyWork`) makes it:
 each add-on of std's `PersonPreparations` says the acts the person lacks, each asked by its own question and made only
-on a yes, the add-ons in their order (libs/signatures' `SigningPrepared`: git here signing each commit with the file of
-a key they declare, found in `~/.ssh`, or a key of their own made at `~/.ssh/trame-signing` by ssh-keygen, their
-passphrase typed by them, never the key git signs with now; libs/github's `AddressPrepared`: the address GitHub
-verifies); it writes only this repository's git configuration (`git config --local`) and a key file when asked, then
-runs `doctor --by` again. Declaring a new key on the actor, publishing it on GitHub and the person's pull request are
-the next steps; until then join says the lines. Whether the keys declared are those GitHub publishes is libs/signatures'
+on a yes, the add-ons in their order, each reading what the ones before declared (libs/github's `LoginPrepared`: the
+login gh holds and that their token lives in gh's login, `gh auth login` first when gh holds none; libs/signatures'
+`SigningPrepared`: git here signing each commit with the file of a key they declare, found in `~/.ssh`, or a key of
+their own made at `~/.ssh/trame-signing` by ssh-keygen, their passphrase typed by them, never the key git signs with
+now, declared when their actor declares none; libs/github's `KeyPublishedOnGitHub`: that key added to their account as
+a signing key with their token, `trame signing`; `AddressPrepared`: the address GitHub verifies); it writes only this
+repository's git configuration (`git config --local`) and a key file when asked. What the acts declare (std 0.66.0,
+signatures 0.6.0, github 0.5.0, ADR `JoinedByTheirPullRequest`) is amended on the actor where it is declared (`trame
+amend` in the project that declares it, libs/team for Trame's people), frozen there by `publish`, then, asked,
+committed on `join/<handle>` and proposed by std's `pull-request` on the machine (Trame's `OurJoining`); its owner
+approves it as any amendment. Then join runs `doctor --by` again. The actor of someone the graph does not declare yet
+is the next step: until then a newcomer is declared by hand. Whether the keys declared are those GitHub publishes is libs/signatures'
 command `keys` (`PublishedKeys`, `SigningKeysOnGitHub`), which Trame's check `KeysAsPublished` runs at each merge. Never write `evidence/`
 by hand, and never record evidence in someone else's name: attribute what you run to yourself. An agent gives
 evidence for one of a role's people only under a delegation of that role still in force (C4, g115): `trame evidence

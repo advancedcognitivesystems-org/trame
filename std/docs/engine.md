@@ -25,7 +25,7 @@ Source: Trame, the prelude (trame/kernel.ts: refOf, getPath)
 - Maintained by: trame
 - Serves: [A published value is cited, not copied](product.md#CitedNotCopied)
 - Refines: [Texts](algebra.md#Texts)
-- Used by: [Common rendering](../.trame/documents/docs/rendering.md#Common)
+- Used by: [Join](commands.md#Join), [Common rendering](../.trame/documents/docs/rendering.md#Common)
 
 ## Architecture decision
 

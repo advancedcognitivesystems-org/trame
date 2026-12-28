@@ -17,8 +17,8 @@
       "version": "0.10.0"
     },
     "github": {
-      "at": "libs/github/releases/0.4.0",
-      "version": "0.4.0"
+      "at": "libs/github/releases/0.5.0",
+      "version": "0.5.0"
     },
     "judgment": {
       "at": "libs/judgment/releases/0.8.0",
@@ -37,12 +37,12 @@
       "version": "0.4.8"
     },
     "signatures": {
-      "at": "libs/signatures/releases/0.5.0",
-      "version": "0.5.0"
+      "at": "libs/signatures/releases/0.6.0",
+      "version": "0.6.0"
     },
     "std": {
-      "at": "std/releases/0.65.0",
-      "version": "0.65.0"
+      "at": "std/releases/0.66.0",
+      "version": "0.66.0"
     }
   },
   "engine": "generations/g187"

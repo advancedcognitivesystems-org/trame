@@ -276,9 +276,9 @@ Package · `StandardLibrary`
 
 - Owner: trame
 - Name: std
-- Version: 0.65.0
+- Version: 0.66.0
 - How it joins the graph: library
-- Its path: ../../std/releases/0.65.0
+- Its path: ../../std/releases/0.66.0
 - Serves: Commands every project runs, written once
 
 ## Commands · Product

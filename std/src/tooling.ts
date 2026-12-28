@@ -172,10 +172,20 @@ export const MachineNeeds = extensionPoint<MachineNeed>({ owner: "trame", declar
  */
 export const PersonNeeds = extensionPoint<PersonNeed>({ owner: "trame", declaredEffects: { ask: ["read", "process", "network", "time", "asynchronous"] } })
 
-/** An act that prepares what a person lacks: what it does, said before it is made, and making it (std 0.65.0). */
+/** What an act declares on the person's actor once made (std 0.66.0): a field of it (a path), its value, and why. */
+export interface ActorDeclaration {
+  readonly path: string
+  readonly value: unknown
+  readonly why: string
+}
+
+/**
+ * An act that prepares what a person lacks: what it does, said before it is made, and making it (std 0.65.0); what it
+ * declares on their actor once made, which join writes where the actor is declared (std 0.66.0).
+ */
 export interface PreparedAct {
   readonly says: string
-  act(): Promise<{ readonly done: boolean; readonly says: string }>
+  act(): Promise<{ readonly done: boolean; readonly says: string; readonly declares?: readonly ActorDeclaration[] }>
 }
 
 /** What prepares a person's workspace: the acts it would make for them, in their order; none when nothing lacks. */
@@ -193,9 +203,9 @@ export const PersonPreparations = extensionPoint<PersonPreparation>({
   owner: "trame", declaredEffects: { lacks: ["read", "write", "process", "network", "terminal", "time", "asynchronous"] },
 })
 
-/** What a scenario sets of the preparations kept in memory: the acts lacking, and those made. */
+/** What a scenario sets of the preparations kept in memory: the acts lacking, what each declares, and those made. */
 export interface PreparationScript {
-  lack(acts: readonly string[]): void
+  lack(acts: readonly { readonly says: string; readonly declares?: readonly ActorDeclaration[] }[]): void
   made(): readonly string[]
 }
 
@@ -209,11 +219,11 @@ export const PreparationsKept = port<PreparationScript>({ owner: "trame", declar
 export const PreparationsInMemory = fn({
   owner: "trame", implements: [PersonPreparations, PreparationsKept], serves: [RealizedOnce],
   body: () => {
-    let lacking: readonly string[] = []
+    let lacking: readonly { readonly says: string; readonly declares?: readonly ActorDeclaration[] }[] = []
     const made: string[] = []
     return {
-      lacks: async () => lacking.map((says) => ({ says, act: async () => ({ done: Boolean(made.push(says)), says }) })),
-      lack: (acts: readonly string[]) => void (lacking = acts),
+      lacks: async () => lacking.map(({ says, declares }) => ({ says, act: async () => ({ done: Boolean(made.push(says)), says, ...(declares === undefined ? {} : { declares }) }) })),
+      lack: (acts: readonly { readonly says: string; readonly declares?: readonly ActorDeclaration[] }[]) => void (lacking = acts),
       made: () => [...made],
     }
   },

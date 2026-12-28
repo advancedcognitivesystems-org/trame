@@ -18,11 +18,27 @@
       "source": "285cd82a",
       "url": "3f8003e0"
     },
+    "access.GitHubLoggingIn": {
+      "statement": "5d370f87",
+      "constants": "62dae5fd",
+      "source": "0ecff807",
+      "url": "e2ba1f32"
+    },
     "access.GitHubTokens": {
       "statement": "e6e9bf8f",
       "constants": "ea3098f8",
       "source": "a3c36c46",
       "url": "9ed0910b"
+    },
+    "access.JoinedOnGitHub": {
+      "statement": "13b08aa0",
+      "context": "09f12abc",
+      "consequences": "5603f5ad",
+      "rejected": "fc8a2f1e"
+    },
+    "access.SigningKeyTitle": {
+      "statement": "ca11d383",
+      "rejected": "73697e4b"
     },
     "access.WordsLanguage": {
       "statement": "74d088ea",
@@ -51,6 +67,16 @@
     },
     "scenarios.AddressSamples": {
       "statement": "1700eb35",
+      "rejected": "6a09e667"
+    },
+    "scenarios.JoiningPlayedInMemory": {
+      "statement": "cb065e2c",
+      "context": "4c008466",
+      "consequences": "9b7563c8",
+      "rejected": "3383a502"
+    },
+    "scenarios.JoinSamples": {
+      "statement": "e5d62b57",
       "rejected": "6a09e667"
     },
     "scenarios.PlayedInMemory": {

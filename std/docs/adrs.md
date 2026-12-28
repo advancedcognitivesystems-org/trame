@@ -2,7 +2,7 @@
 
 *The choices that shape the product without being values, in force on 28 December 2026: why each was taken, what was rejected, and the nodes that apply it.*
 
-> **22 architecture decisions, 20 held by the nodes that apply them**
+> **23 architecture decisions, 21 held by the nodes that apply them**
 
 | Decision | Status | Applied by |
 |---|---|---|
@@ -20,6 +20,7 @@
 | [A page carries its day; its history is where the repository keeps it](repository.md#HistoryWhereTheRepositoryKeepsIt) | **held** | [A project's history on GitHub](repository.md#HistoryOnGitHub), [Where a project is on GitHub](repository.md#PlaceOnGitHubSettings), [Where the earlier versions are read](tooling.md#EarlierVersions) |
 | [A person's tokens, declared and checked](repository.md#TokensDeclaredAndChecked) | **held** | [A person's access judged](repository.md#AccessJudged), [The rights a project's roles give](repository.md#MembersDecided), [A token a file holds](repository.md#TokenInAFile), [Where a token lives](repository.md#TokenPlaces), [What a person needs on the machine](tooling.md#PersonNeeds) |
 | [Git's settings, read where the person works](repository.md#GitReadWhereThePersonWorks) | **held** | [Git's configuration of the workspace](repository.md#GitConfigOfTheWorkspace), [Git's configuration written in the repository](repository.md#GitConfigWrittenLocally), [Git's settings where the person works](repository.md#GitSettings), [Git's settings in memory](repository.md#GitSettingsInMemory), [Git's settings, given where the person works](repository.md#GitSettingsWritten) |
+| [What a person declares, committed](repository.md#CommittedOnTheirBranch) | **held** | [The commits](repository.md#Commits), [Commits kept in memory](repository.md#CommitsInMemory), [Commits by git's command line](repository.md#GitCliCommits) |
 | [A command that keeps running asks the machine through ports](running.md#RunningThroughPorts) | **held** | [A clock stopped](running.md#ClockStopped), [Serving HTTP](running.md#HttpServing), [Lines kept](running.md#LinesInMemory), [Printing as it goes](running.md#LinesPrinted), [The machine's clock](running.md#MachineClock), [The machine's timers](running.md#MachineTimers), [A server of Node.js](running.md#NodeHttpServing), [A server in memory](running.md#ServerInMemory), [The standard output](running.md#StandardOutput), [The clock](running.md#TheClock), [Timers](running.md#Waiting) |
 | [Members kept in memory, in the scenarios](scenarios.md#MembersPlayedInMemory) | **held** | [The members of the scenarios](scenarios.md#MembersOfTheScenarios) |
 | [How the library's scenarios run](scenarios.md#HowTheScenariosRun) | **held** | [The project of the onboarding's scenario, compiled by the engine that plays it](scenarios.md#CompiledByTheEngine), [The formats of the scenarios](scenarios.md#FormatsOfTheScenarios), [The scenarios' history, on GitHub](scenarios.md#HistoryOfTheScenarios), [In memory](scenarios.md#InMemory), [Read by the engine that builds](scenarios.md#ReadInTheEngine), [The scenarios' settings](scenarios.md#ScenarioSettings), [Waiting on the machine](scenarios.md#WaitingAsAPersonWould) |
@@ -58,7 +59,7 @@ Consequences: The admission runs the body within the caller's scope; what keeps 
 
 ### A person joins act by act
 
-`JoinedActByAct` · `src/commands.ts:356` · status: **held** · published
+`JoinedActByAct` · `src/commands.ts:388` · status: **held** · published
 
 Decided by ghalaax on 28 December: trame join prepares what doctor finds lacking, one question per act.
 
@@ -79,7 +80,7 @@ Consequences: trame join asks each add-on of PersonPreparations what the person 
 
 ### The onboarding is the graph's
 
-`OnboardingOfTheGraph` · `src/commands.ts:373` · status: **held** · published
+`OnboardingOfTheGraph` · `src/commands.ts:405` · status: **held** · published
 
 What brings a project and its people onto a platform is a shipment its role ships, marked as a step of the onboarding; onboard reads them (std 0.60.0, decided by ghalaax on 26 December).
 
@@ -101,7 +102,7 @@ Consequences: A shipment says the role whose people ship it (by), which trame sh
 
 ### What awaits the owner's act, asked one by one
 
-`ActsAskedOneByOne` · `src/commands.ts:391` · status: **held** · published
+`ActsAskedOneByOne` · `src/commands.ts:423` · status: **held** · published
 
 onboard asks each person what awaits their act, approvals and adoptions, by a question each, and gives it as their evidence only on a yes (std 0.61.0, decided by ghalaax on 27 December).
 
@@ -123,7 +124,7 @@ Consequences: After the steps, onboard reads the graph's issues that await the p
 
 ### A library offers commands, a project chooses them
 
-`CommandsOfALibrary` · `src/commands.ts:435` · status: **held** · published
+`CommandsOfALibrary` · `src/commands.ts:467` · status: **held** · published
 
 The commands any project of a repository needs (open a pull request, carry a version across) are written once, in the library; a project runs one when a technical choice of its own chooses it, with its decisions as settings.
 
@@ -334,6 +335,26 @@ Consequences: GitSettings reads one variable as git reads it there: GitConfigOfT
 - Serves: [Ports of the platform, realized once](product.md#RealizedOnce)
 - Applied by: [Git's configuration of the workspace](repository.md#GitConfigOfTheWorkspace), [Git's settings in memory](repository.md#GitSettingsInMemory), [Git's settings where the person works](repository.md#GitSettings), [Git's configuration written in the repository](repository.md#GitConfigWrittenLocally), [Git's settings, given where the person works](repository.md#GitSettingsWritten)
 
+<a id="CommittedOnTheirBranch"></a>
+
+### What a person declares, committed
+
+`CommittedOnTheirBranch` · `src/repository.ts:1610` · status: **held** · published
+
+A person's declarations are committed on a branch of their own, signed as git signs them there, and proposed by a pull request (std 0.66.0).
+
+Context: What trame join declares changes the sources of the project that declares the person, which reach main only by a pull request.
+
+Consequences: Commits makes the person's branch and commits every change on it (GitCliCommits by git's command line, CommitsInMemory in a scenario); the commit is signed as git's configuration signs it there, which join set.
+
+| Rejected | Why |
+|---|---|
+| Commits made on main | main is reached by pull requests only |
+
+- Decided by: trame
+- Serves: [Ports of the platform, realized once](product.md#RealizedOnce)
+- Applied by: [Commits by git's command line](repository.md#GitCliCommits), [Commits kept in memory](repository.md#CommitsInMemory), [The commits](repository.md#Commits)
+
 ## Standard library · Running
 
 <a id="RunningThroughPorts"></a>
@@ -362,7 +383,7 @@ Consequences: A library's command that keeps running is played in memory like an
 
 ### Members kept in memory, in the scenarios
 
-`MembersPlayedInMemory` · `src/scenarios.ts:1144` · status: **held** · published
+`MembersPlayedInMemory` · `src/scenarios.ts:1163` · status: **held** · published
 
 The library's scenarios play the members of a platform kept in memory, an add-on of PlatformMembers (std 0.57.0).
 
@@ -382,7 +403,7 @@ Consequences: The library's scenarios choose MembersInMemory as the add-on of Pl
 
 ### How the library's scenarios run
 
-`HowTheScenariosRun` · `src/scenarios.ts:1353` · status: **held** · published
+`HowTheScenariosRun` · `src/scenarios.ts:1372` · status: **held** · published
 
 Every port the library's code touches is played in memory, by the realizations the library offers for that (they keep their port's promise, as a project's scenarios need); a command's settings are the scenario's own; the library judges as the language says (a way the judgment library offers, since 1 December); its languages are read by the engine that builds it, whose grammars no library carries.
 
@@ -403,7 +424,7 @@ Consequences: A project that judges harder chooses EveryWarning or one of its ow
 
 ### Every way of merging is played
 
-`EachWayOfMergingPlayed` · `src/scenarios.ts:1463` · status: **held** · published
+`EachWayOfMergingPlayed` · `src/scenarios.ts:1482` · status: **held** · published
 
 One environment chooses one way: the others are played in environments of the library's own.
 
@@ -488,7 +509,7 @@ Consequences: The library chooses judgment's way AsTheLanguageSays where its bui
 
 ### The SDLC's tooling is realized once
 
-`ToolingAsPorts` · `src/tooling.ts:779` · status: **held** · published
+`ToolingAsPorts` · `src/tooling.ts:789` · status: **held** · published
 
 The files of a project and a headless browser are ports of the library, each realized for a machine and in memory: every project's checks and deployments use them, and play them in scenarios, rather than calling the machine itself.
 

@@ -69,3 +69,19 @@ The address of a person's commits, prepared by trame join (AddressPrepared), and
 
 - Released by: trame
 - Serves: [GitHub, a provider](product.md#GitHubAProvider)
+
+<a id="R0_5_0"></a>
+
+### Version 0.5.0
+
+`R0_5_0` · `src/releases.ts:64`
+
+trame join on GitHub: LoginPrepared declares the login gh holds and that the token lives there, logging in first; KeyPublishedOnGitHub adds the key the person declares to their account as a signing key, with their token (GitHubForJoining, JoiningByGitHubsCommandLine, standard GitHubLoggingIn, decision SigningKeyTitle, ADR JoinedOnGitHub); played in memory (GitHubHere, JoinedOnGitHubInMemory)
+
+- Version: `0.5.0`
+- Released on: 28 December 2026
+- Fingerprint: `f57a2334b0a6c53a`
+- Language: the repository's, shared
+
+- Released by: trame
+- Serves: [GitHub, a provider](product.md#GitHubAProvider)

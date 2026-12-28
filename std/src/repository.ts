@@ -1527,3 +1527,91 @@ export const GitReadWhereThePersonWorks = adr({
   serves: [RealizedOnce],
   appliedBy: [GitConfigOfTheWorkspace, GitSettingsInMemory, GitSettings, GitConfigWrittenLocally, GitSettingsWritten],
 })
+
+
+// A branch and a commit of what a person declared (std 0.66.0) -----------------------------------------------------------
+
+/**
+ * Git's commits
+ * The commands that make a branch and check it out, add every change and commit it with a message: signed as git's
+ * configuration says.
+ */
+export const GitCommitting = standard({
+  owner: "trame",
+  serves: [CitedNotCopied],
+  source: "Git manual: git-switch (-c: a new branch, checked out), git-add (-A: every change), git-commit (-m: its message; signed as commit.gpgSign says)",
+  url: "https://git-scm.com/docs/git-commit",
+  constants: {
+    switch: { value: "switch", meaning: "Checks a branch out" },
+    create: { value: "-c", meaning: "A new branch, from what is checked out" },
+    add: { value: "add", meaning: "Adds changes to what is committed next" },
+    all: { value: "-A", meaning: "Every change of the working tree" },
+    commit: { value: "commit", meaning: "Records what was added" },
+    message: { value: "-m", meaning: "The commit's message" },
+  },
+})
+
+/** What a person's changes become on a branch of their own (std 0.66.0). */
+export interface GitCommits {
+  /** Makes a branch from what is checked out, and checks it out: whether it did. */
+  branch(name: string): Promise<boolean>
+  /** Commits every change of the working tree with a message, signed as git's configuration says: whether it did. */
+  commit(message: string): Promise<boolean>
+}
+
+/**
+ * The commits
+ * A branch made for a person's changes, and every change committed on it.
+ */
+export const Commits = port<GitCommits>({ owner: "trame", declaredEffects: { branch: ["process", "write", "asynchronous"], commit: ["process", "write", "asynchronous"] } })
+
+/**
+ * Commits by git's command line
+ * git switch -c, then git add -A and git commit -m where the command runs; signed as git's configuration says (std 0.66.0).
+ */
+export const GitCliCommits = implementation({
+  owner: "trame", implements: [Commits],
+  deps: { git: GitCommandLine, committing: GitCommitting, cli: NodeCli, exit: ExitStatus },
+  body: code.file("./code/platform/git-cli-commits.ts"),
+})
+
+/** What a scenario reads of the commits kept in memory: the branches made, the messages committed. */
+export interface CommitsScript {
+  branches(): readonly string[]
+  messages(): readonly string[]
+}
+
+/** The commits a scenario keeps. */
+export const CommitsKept = port<CommitsScript>({ owner: "trame", declaredEffects: [] })
+
+/**
+ * Commits kept in memory
+ * In a scenario, each branch made and each message committed is kept, in its order (std 0.66.0).
+ */
+export const CommitsInMemory = fn({
+  owner: "trame", implements: [Commits, CommitsKept], serves: [RealizedOnce],
+  body: () => {
+    const branches: string[] = []
+    const messages: string[] = []
+    return {
+      branch: async (name: string) => Boolean(branches.push(name)),
+      commit: async (message: string) => Boolean(messages.push(message)),
+      branches: () => [...branches],
+      messages: () => [...messages],
+    }
+  },
+})
+
+/**
+ * What a person declares, committed
+ * A person's declarations are committed on a branch of their own, signed as git signs them there, and proposed by a pull
+ * request (std 0.66.0).
+ */
+export const CommittedOnTheirBranch = adr({
+  owner: "trame",
+  context: "What trame join declares changes the sources of the project that declares the person, which reach main only by a pull request.",
+  consequences: "Commits makes the person's branch and commits every change on it (GitCliCommits by git's command line, CommitsInMemory in a scenario); the commit is signed as git's configuration signs it there, which join set.",
+  rejected: { "Commits made on main": "main is reached by pull requests only" },
+  serves: [RealizedOnce],
+  appliedBy: [GitCliCommits, CommitsInMemory, Commits],
+})

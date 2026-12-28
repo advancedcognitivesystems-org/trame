@@ -175,7 +175,7 @@ Consequences: SignsAsTheirs, an add-on of trame doctor --by, reads the key at ha
 
 ### A workspace prepared to sign as its person
 
-`PreparedToSign` · `src/workspace.ts:416` · status: **held** · published
+`PreparedToSign` · `src/workspace.ts:428` · status: **held** · published
 
 Decided by ghalaax on 28 December, with trame join: what doctor finds lacking to sign as the person is prepared, act by act.
 

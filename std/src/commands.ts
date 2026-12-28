@@ -9,12 +9,12 @@ import { decision } from "#trame/kinds/decision"
 import { adr } from "#trame/kinds/adr"
 import { ChosenCommands } from "./product"
 import { TheOperators } from "./access"
-import { ProgramCommands, Files, ProgramRuns, CommandLanguage, Questions, PersonPreparations } from "./tooling"
-import { Branches, PullRequests, Runs, GitHubPagesSite, Merging } from "./repository"
+import { ProgramCommands, Files, ProgramRuns, CommandLanguage, Questions, PersonPreparations, type ActorDeclaration } from "./tooling"
+import { Branches, PullRequests, Runs, GitHubPagesSite, Merging, Commits } from "./repository"
 import type { MergeMethod } from "./repository"
 import { ExitStatus, DetailedExitCodes, Posix } from "./system"
 import { Counts, Sequences, Texts, ValueTypes } from "./algebra"
-import { ProjectEvidence, TheProject } from "./engine"
+import { ProjectEvidence, TheProject, ReferenceSyntax } from "./engine"
 import { Command } from "./patterns"
 
 // The commands the library offers (E3, std 0.22.0). A project runs one when a technical choice of its own chooses it,
@@ -156,6 +156,15 @@ export const CommandWords = catalog({
     joinDeclined: (says: string) => `  left as it is: ${says}`,
     joinLeft: (says: string) => `  lacking (nobody to ask here: a terminal asks it): ${says}`,
     joined: (handle: string) => `What ${handle} lacked here, asked act by act`,
+    joinDeclaring: (dir: string, line: string) => `${dir}: ${line}`,
+    joinDeclared: (path: string) => `  declared on your actor: ${path}`,
+    joinNotDeclared: (path: string) => `  not declared, its amendment refused: ${path}`,
+    joinNowhere: (handle: string) => `  what ${handle} declares has nowhere to go: their actor's project is none of the repository's`,
+    joinProposeQuestion: () => "Commit what you declared on a branch of your own, and open its pull request?",
+    joinCommit: (handle: string) => `${handle} joins: what their workspace declares`,
+    joinProposed: (branch: string) => `  proposed from ${branch}`,
+    joinNotProposed: (branch: string) => `  not proposed: ${branch} could not be made, committed or pushed`,
+    joinPullRequestBody: (handle: string) => `What trame join declared of ${handle}, where they work: it awaits the approval of whoever answers for their actor.`,
     onboarding: (role: string, line: string) => `${role}: ${line}`,
     onboardingMachine: () => "The machine",
     onboardingStopped: (step: string) => `Onboarding stopped at ${step}: the steps after it wait for it`,
@@ -327,12 +336,34 @@ export const Onboard = entryPoint({
   body: code.file("./code/commands/onboard.ts"),
 })
 
+/** How join writes what a person declares, and proposes it (std 0.66.0). */
+export interface Joining {
+  /** The command that amends an actor, and its option that says why. */
+  readonly amend: string
+  readonly why: string
+  /** The command that freezes what was declared. */
+  readonly publish: string
+  /** The command that opens a pull request, and the options it takes here. */
+  readonly pullRequest: string
+  readonly options: readonly string[]
+  /** The branch a person's pull request is opened from, before their handle. */
+  readonly branch: string
+}
+
+/**
+ * How a project joins its people
+ * The settings of trame join: the words of the lines it types to declare, freeze and propose what a person declares.
+ */
+export const JoinSettings = port<Joining>({ owner: "trame", declaredEffects: [] })
+
 /**
  * Join
  * trame join --by <handle>, at the repository's root (std 0.65.0): what the person lacks where they work, as the add-ons
  * of PersonPreparations the project chooses say it (a key, git signing as them, their commits' address), each act asked
  * by its own question and made only on a yes, the add-ons in their order, each reading what the one before made; then
- * the machine asked for them, as trame doctor --by answers it. Run again, it asks only what still lacks.
+ * the machine asked for them, as trame doctor --by answers it. Run again, it asks only what still lacks. What the acts
+ * declare (std 0.66.0) is amended on their actor in the project that declares it, frozen there, then, asked, committed
+ * on a branch of their own and proposed by their pull request.
  */
 export const Join = entryPoint({
   owner: "trame",
@@ -343,8 +374,9 @@ export const Join = entryPoint({
     options: [{ name: "by", meaning: "Who joins: the person whose actor says what they need", takes: "a handle" }],
   }),
   deps: {
-    settings: OnboardingSettings, propagation: PropagationSettings, project: TheProject, preparations: PersonPreparations, programs: ProgramRuns,
-    questions: Questions, say: CommandWords, exit: ExitStatus, posix: Posix, texts: Texts, values: ValueTypes,
+    settings: OnboardingSettings, joining: JoinSettings, propagation: PropagationSettings, project: TheProject, preparations: PersonPreparations,
+    programs: ProgramRuns, questions: Questions, commits: Commits, references: ReferenceSyntax, say: CommandWords, exit: ExitStatus, posix: Posix,
+    texts: Texts, values: ValueTypes,
   },
   body: code.file("./code/commands/join.ts"),
 })

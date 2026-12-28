@@ -4,7 +4,7 @@
 
 | Owner | To decide or settle | Errors | To watch | Owns |
 |---|---|---|---|---|
-| trame | 0 | 0 | 3 | 56 |
+| trame | 0 | 0 | 3 | 72 |
 
 <a id="trame"></a>
 
@@ -12,7 +12,7 @@
 
 | Severity | Code | What | Where | Owner | Consequence |
 |---|---|---|---|---|---|
-| warning | `coverage-awaited` | 3 nodes of code a scenario or a rule's cases check, with branches they must run each way, and no measure of what they run that speaks of the code as it is: trame coverage measures it | evidence | trame |  |
+| warning | `coverage-awaited` | 6 nodes of code a scenario or a rule's cases check, with branches they must run each way, and no measure of what they run that speaks of the code as it is: trame coverage measures it | evidence | trame |  |
 | warning | `artifact-stale` | Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again | [The pull requests' workflow](sdlc.md#PullRequestWorkflow) | trame |  |
 | warning | `shipment-awaits` | To ship: The pull requests' workflow is unknown | [The files that run it elsewhere](sdlc.md#RunnersWritten) | trame |  |
 
@@ -28,8 +28,15 @@
 | [A person's access on GitHub](access.md#GitHubAccess) | Implementation |  |
 | [What the library says of a person's access on GitHub](access.md#GitHubAccessWords) | Message catalog |  |
 | [The address GitHub gives an account](access.md#GitHubCommitAddresses) | Standard |  |
+| [GitHub, for a person who joins](access.md#GitHubForJoining) | Port |  |
+| [Logins and keys by GitHub's command line](access.md#GitHubLoggingIn) | Standard |  |
 | [A token on GitHub's API](access.md#GitHubTokens) | Standard |  |
 | [GitHub's users](access.md#GitHubUsers) | Port |  |
+| [Joined on GitHub](access.md#JoinedOnGitHub) | Architecture decision | **held** |
+| [GitHub, for a person who joins, by its command line](access.md#JoiningByGitHubsCommandLine) | Implementation |  |
+| [A person's signing key, published on GitHub](access.md#KeyPublishedOnGitHub) | Function | **held** |
+| [A person's login and token on GitHub, prepared](access.md#LoginPrepared) | Function | **held** |
+| [What a signing key is called on GitHub](access.md#SigningKeyTitle) | Decision |  |
 | [The token GitHub's command line holds](access.md#TokenOfGitHubsCommandLine) | Implementation |  |
 | [GitHub's users, by its public API](access.md#UsersOfGitHubsApi) | Implementation |  |
 | [The language the library's words are written in.](access.md#WordsLanguage) | Decision |  |
@@ -41,20 +48,29 @@
 | [The judgment](packages.md#Judgment) | Package |  |
 | [Trame](packages.md#Language) | Package |  |
 | [The people of the repository](packages.md#People) | Package |  |
+| [Signatures](packages.md#Signatures) | Package |  |
 | [std](packages.md#StandardLibrary) | Package |  |
 | [GitHub, a provider](product.md#GitHubAProvider) | Goal |  |
 | [Version 0.1.0](releases.md#R0_1_0) | Release |  |
 | [Version 0.2.0](releases.md#R0_2_0) | Release |  |
 | [Version 0.3.0](releases.md#R0_3_0) | Release |  |
 | [Version 0.4.0](releases.md#R0_4_0) | Release |  |
+| [Version 0.5.0](releases.md#R0_5_0) | Release |  |
 | [The address of a person's commits, asked and prepared](scenarios.md#AddressAsGitHubVerifies) | Scenario | **held** |
 | [Asked and prepared, in the scenarios](scenarios.md#AddressAskedAndPrepared) | Technical choice | **held** |
 | [What the scenario of the address checks](scenarios.md#AddressChecks) | Message catalog |  |
 | [A person whose commits GitHub verifies](scenarios.md#AddressSamples) | Decision |  |
+| [GitHub's command line in memory](scenarios.md#GitHubHere) | Function | **held** |
+| [GitHub's command line, as a scenario keeps it.](scenarios.md#GitHubKept) | Port |  |
 | [In memory](scenarios.md#InMemory) | Technical choice | **held** |
+| [What the scenario of joining on GitHub checks](scenarios.md#JoinChecks) | Message catalog |  |
+| [Joined on GitHub, in memory](scenarios.md#JoinedOnGitHubInMemory) | Scenario | **held** |
+| [Joined on GitHub, played in memory](scenarios.md#JoiningPlayedInMemory) | Architecture decision | **held** |
+| [Someone who joins on GitHub](scenarios.md#JoinSamples) | Decision |  |
 | [The language's judgment, in the scenarios](scenarios.md#JudgedAsTheLanguageSays) | Technical choice | **held** |
 | [Played in memory](scenarios.md#PlayedInMemory) | Architecture decision | **held** |
 | [Test](scenarios.md#Test) | Environment |  |
+| [gh's login and the keys published, in the scenarios](scenarios.md#TokenOfGhHere) | Technical choice | **held** |
 | [GitHub's users in memory](scenarios.md#UsersInMemory) | Function | **held** |
 | [The accounts a scenario keeps.](scenarios.md#UsersKept) | Port |  |
 | [What people decided is merged by a person](sdlc.md#MergedByPeopleWhenTheyDecided) | Architecture decision | **held** |

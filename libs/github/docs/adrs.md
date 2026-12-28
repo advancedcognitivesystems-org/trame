@@ -2,14 +2,16 @@
 
 *The choices that shape the product without being values, in force on 28 December 2026: why each was taken, what was rejected, and the nodes that apply it.*
 
-> **6 architecture decisions, 3 held by the nodes that apply them**
+> **8 architecture decisions, 5 held by the nodes that apply them**
 
 | Decision | Status | Applied by |
 |---|---|---|
 | [A person's access, asked of GitHub by its command line](access.md#AccessByGitHubsCommandLine) | unknown | [A person's access on GitHub](access.md#GitHubAccess), [The token GitHub's command line holds](access.md#TokenOfGitHubsCommandLine) |
 | [Commits that GitHub shows verified](access.md#CommitsVerifiedByTheirAddress) | **held** | [The address a person's commits should carry](access.md#AddressExpected), [The address of a person's commits, prepared](access.md#AddressPrepared), [The address of a person's commits, as GitHub verifies it](access.md#CommitAddressOnGitHub), [GitHub's users, by its public API](access.md#UsersOfGitHubsApi) |
+| [Joined on GitHub](access.md#JoinedOnGitHub) | **held** | [GitHub, for a person who joins, by its command line](access.md#JoiningByGitHubsCommandLine), [A person's signing key, published on GitHub](access.md#KeyPublishedOnGitHub), [A person's login and token on GitHub, prepared](access.md#LoginPrepared) |
 | [GitHub's members, by its command line](members.md#MembersByGitHubsCommandLine) | unknown | [Members on GitHub, by its command line](members.md#MembersOnGitHub) |
-| [Played in memory](scenarios.md#PlayedInMemory) | **held** | [Asked and prepared, in the scenarios](scenarios.md#AddressAskedAndPrepared), [In memory](scenarios.md#InMemory), [The language's judgment, in the scenarios](scenarios.md#JudgedAsTheLanguageSays) |
+| [Played in memory](scenarios.md#PlayedInMemory) | **held** | [Asked and prepared, in the scenarios](scenarios.md#AddressAskedAndPrepared), [In memory](scenarios.md#InMemory), [The language's judgment, in the scenarios](scenarios.md#JudgedAsTheLanguageSays), [gh's login and the keys published, in the scenarios](scenarios.md#TokenOfGhHere) |
+| [Joined on GitHub, played in memory](scenarios.md#JoiningPlayedInMemory) | **held** | [gh's login and the keys published, in the scenarios](scenarios.md#TokenOfGhHere) |
 | [What people decided is merged by a person](sdlc.md#MergedByPeopleWhenTheyDecided) | **held** | [Merged once it holds, unless people decided](sdlc.md#OurWayOfMerging) |
 | [Taken from the libraries](taken.md#TakenFromTheLibraries) | **unknown** | [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken), [What the libraries offer, taken: ThePageInABrowser](taken.md#PageTaken), [What libs/npm offers, taken: PublishedFromAMachine](taken.md#PublishedTaken) |
 
@@ -19,7 +21,7 @@
 
 ### A person's access, asked of GitHub by its command line
 
-`AccessByGitHubsCommandLine` · `src/access.ts:107` · published
+`AccessByGitHubsCommandLine` · `src/access.ts:120` · published
 
 What a person's token may do on GitHub is GitHub's to say: its command line asks it with the token, as std's adapters of GitHub do.
 
@@ -40,7 +42,7 @@ Consequences: GitHubAccess asks GitHub's API by gh, with the token read where th
 
 ### Commits that GitHub shows verified
 
-`CommitsVerifiedByTheirAddress` · `src/access.ts:233` · status: **held** · published
+`CommitsVerifiedByTheirAddress` · `src/access.ts:246` · status: **held** · published
 
 Decided by ghalaax on 28 December: the address of a person's commits is the one GitHub gives their account, unless their actor declares another.
 
@@ -56,6 +58,27 @@ Consequences: CommitAddressOnGitHub reads the address git gives the person's com
 - Decided by: trame
 - Serves: [GitHub, a provider](product.md#GitHubAProvider)
 - Applied by: [The address of a person's commits, as GitHub verifies it](access.md#CommitAddressOnGitHub), [The address of a person's commits, prepared](access.md#AddressPrepared), [GitHub's users, by its public API](access.md#UsersOfGitHubsApi), [The address a person's commits should carry](access.md#AddressExpected)
+
+<a id="JoinedOnGitHub"></a>
+
+### Joined on GitHub
+
+`JoinedOnGitHub` · `src/access.ts:401` · status: **held** · published
+
+Decided by ghalaax on 28 December, with trame join: a person's login, token and signing key on GitHub are declared and published as they join.
+
+Context: A person who joins has a login on GitHub and a token, which their actor does not declare yet, and a signing key GitHub does not publish yet: doctor --by says so, line by line.
+
+Consequences: LoginPrepared declares the login gh holds and that the token lives in gh's login, logging in first when gh holds none; KeyPublishedOnGitHub adds the key the person signs with to their account as a signing key, with the token their actor declares (SigningKeyTitle); both by GitHub's command line (JoiningByGitHubsCommandLine), each asked by trame join.
+
+| Rejected | Why |
+|---|---|
+| A token made by join | a token's rights and end are its person's to choose, on GitHub's site |
+| The key published with another's token | a key goes to the account of the person whose token adds it |
+
+- Decided by: trame
+- Serves: [GitHub, a provider](product.md#GitHubAProvider)
+- Applied by: [A person's login and token on GitHub, prepared](access.md#LoginPrepared), [A person's signing key, published on GitHub](access.md#KeyPublishedOnGitHub), [GitHub, for a person who joins, by its command line](access.md#JoiningByGitHubsCommandLine)
 
 ## GitHub · Members
 
@@ -86,7 +109,7 @@ Consequences: MembersOnGitHub reads a repository's collaborators and gives a rol
 
 ### Played in memory
 
-`PlayedInMemory` · `src/scenarios.ts:69` · status: **held** · published
+`PlayedInMemory` · `src/scenarios.ts:123` · status: **held** · published
 
 GitHub answers only on the network, and a person's git is theirs: the scenarios say both.
 
@@ -100,7 +123,27 @@ Consequences: The scenarios choose UsersInMemory and std's GitSettingsInMemory i
 
 - Decided by: trame
 - Serves: [GitHub, a provider](product.md#GitHubAProvider)
-- Applied by: [The language's judgment, in the scenarios](scenarios.md#JudgedAsTheLanguageSays), [In memory](scenarios.md#InMemory), [Asked and prepared, in the scenarios](scenarios.md#AddressAskedAndPrepared)
+- Applied by: [The language's judgment, in the scenarios](scenarios.md#JudgedAsTheLanguageSays), [In memory](scenarios.md#InMemory), [Asked and prepared, in the scenarios](scenarios.md#AddressAskedAndPrepared), [gh's login and the keys published, in the scenarios](scenarios.md#TokenOfGhHere)
+
+<a id="JoiningPlayedInMemory"></a>
+
+### Joined on GitHub, played in memory
+
+`JoiningPlayedInMemory` · `src/scenarios.ts:307` · status: **held** · published
+
+Decided on 28 December: what join prepares on GitHub is played on gh as a scenario keeps it.
+
+Context: Logging in, whose a token is and adding a key are GitHub's, on the network, and the person's, at their terminal.
+
+Consequences: The scenarios choose GitHubHere for gh's login and command line, libs/signatures' KeyInMemory and KeysPublishedHere for the key at hand and the keys published.
+
+| Rejected | Why |
+|---|---|
+| gh in the scenarios | a build would log someone in on GitHub |
+
+- Decided by: trame
+- Serves: [GitHub, a provider](product.md#GitHubAProvider)
+- Applied by: [gh's login and the keys published, in the scenarios](scenarios.md#TokenOfGhHere)
 
 ## GitHub · SDLC
 

@@ -253,7 +253,7 @@ The library as its people write it: what a version freezes, and what projects im
 - Path: `src`
 - Leaves out the modules: `packages`, `releases`, `sdlc`, `taken`
 
-Built 28 December 2026 by claude, fingerprint `d11a77c2c10b530f769bff3d2566c51c97002f9648c39abf6f8b031158674f3b`.
+Built 28 December 2026 by claude, fingerprint `fc1a52d46247194c5481dc7ce2392f3ccdda76de318ed7226766204f7cf8dcf3`.
 
 Shipped by [The next version](#NextVersion) 10 December 2026, fingerprint `d6eec78382244b62d04d43422a2b2e3c0b01e32da2c87e948fd3d8cdc6db8dd8`.
 
@@ -268,6 +268,8 @@ Shipped by [The next version](#NextVersion) 28 December 2026, fingerprint `a9ab8
 Shipped by [The next version](#NextVersion) 28 December 2026, fingerprint `0e066eeee5e7c3f056d96c076eda3523ffe3052465575141687deb3a53af6341`.
 
 Shipped by [The next version](#NextVersion) 28 December 2026, fingerprint `d11a77c2c10b530f769bff3d2566c51c97002f9648c39abf6f8b031158674f3b`.
+
+Shipped by [The next version](#NextVersion) 28 December 2026, fingerprint `fc1a52d46247194c5481dc7ce2392f3ccdda76de318ed7226766204f7cf8dcf3`.
 
 - Owner: trame
 - A version of the project: true
@@ -303,7 +305,7 @@ A version of the library of signatures, for the projects that import it: shipped
 | [A person's workspace signs as them](workspace.md#SignedWhereTheyWork) | **held** | [Its decisions applied](#DecisionsApplied), for [Git in the scenarios](workspace.md#GitOfTheScenarios) |
 | [A workspace prepared to sign as its person](workspace.md#PreparedToSign) | **held** | [Its decisions applied](#DecisionsApplied), for [Key files in the scenarios](workspace.md#KeyFilesOfTheScenarios) |
 
-Shipped 28 December 2026 by claude; its dossier: `evidence/shipments/NextVersion-2026-12-28-a31e5f40.json`.
+Shipped 28 December 2026 by claude; its dossier: `evidence/shipments/NextVersion-2026-12-28-5e2329f7.json`.
 
 - Owner: trame
 - Ships: [The library of signatures](#TheLibrary)

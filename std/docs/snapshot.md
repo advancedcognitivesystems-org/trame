@@ -213,6 +213,13 @@ Port · `BringingBackSettings`
 - Owner: trame
 - Declared effects: 
 
+### How a project joins its people
+
+Port · `JoinSettings`
+
+- Owner: trame
+- Declared effects: 
+
 ### How a project onboards
 
 Port · `OnboardingSettings`
@@ -259,11 +266,11 @@ Entry point · `Join` · **held**
 
 - Owner: trame
 - Trigger: { type: command, name: join, help: Prepares what the person who joins lacks where they work, each act asked first; then asks the machine for them, options: { name: by, meaning: Who joins: the person whose actor says what they need, takes: a handle } }
-- Parameters: { settings: commands.OnboardingSettings, propagation: commands.PropagationSettings, project: engine.TheProject, preparations: tooling.PersonPreparations, programs: tooling.ProgramRuns, questions: tooling.Questions, say: commands.CommandWords, exit: system.ExitStatus, posix: system.Posix, texts: algebra.Texts, values: algebra.ValueTypes }
+- Parameters: { settings: commands.OnboardingSettings, joining: commands.JoinSettings, propagation: commands.PropagationSettings, project: engine.TheProject, preparations: tooling.PersonPreparations, programs: tooling.ProgramRuns, questions: tooling.Questions, commits: repository.Commits, references: engine.ReferenceSyntax, say: commands.CommandWords, exit: system.ExitStatus, posix: system.Posix, texts: algebra.Texts, values: algebra.ValueTypes }
 - Serves: Commands chosen, not written again
 - Part of: The library's commands
 - For: The operators
-- Depends on: How a project onboards, How a version is carried, The project at hand, What prepares a person's workspace, Programs run, Questions asked, What the library's commands say, Exit status, POSIX signals and errors, Texts, Types of values
+- Depends on: How a project onboards, How a project joins its people, How a version is carried, The project at hand, What prepares a person's workspace, Programs run, Questions asked, The commits, Trame references, What the library's commands say, Exit status, POSIX signals and errors, Texts, Types of values
 
 ### Make the repository's site
 
@@ -2132,6 +2139,18 @@ Release · `R0_65_0`
 - Language: shared
 - Serves: Who calls, named once, Commands chosen, not written again, A published value is cited, not copied, Known designs, named, Ports of the platform, realized once, Shared operations instead of literals, Rules applied, not written again, Versions that hold
 
+### Version 0.66.0
+
+Release · `R0_66_0`
+
+- Released by: trame
+- Version: 0.66.0
+- Released on: 2026-12-28
+- What changes: trame join declares what it prepares: each act may declare a part of the person's actor (ActorDeclaration), amended by join where the actor is declared, frozen there by publish, then committed on the person's branch (GitCommits, Commits, GitCliCommits, CommitsInMemory, standard GitCommitting) and proposed by their pull request (JoinSettings: Joining); ADR CommittedOnTheirBranch
+- Fingerprint: 6b62149043e12757
+- Language: shared
+- Serves: Who calls, named once, Commands chosen, not written again, A published value is cited, not copied, Known designs, named, Ports of the platform, realized once, Shared operations instead of literals, Rules applied, not written again, Versions that hold
+
 ### Version 0.7.0
 
 Release · `R0_7_0`
@@ -2178,6 +2197,16 @@ Standard · `GitCommandLine`
 - Source: Git manual: git (--version), git-rev-parse (--abbrev-ref), git-push (--set-upstream), git-fetch, git-diff (--name-only, A...B: since the merge base), git-checkout, git-merge (--ff-only)
 - Address: https://git-scm.com/docs/git-diff
 - Constants: { program: { value: git, meaning: Git's command line }, version: { value: --version, meaning: Says which Git this is: it answers when Git is installed }, revParse: { value: rev-parse, meaning: Says what a name stands for }, abbreviated: { value: --abbrev-ref, meaning: The short name of a reference: the branch's }, head: { value: HEAD, meaning: What is checked out }, detached: { value: HEAD, meaning: What rev-parse --abbrev-ref says when no branch is checked out }, push: { value: push, meaning: Sends a branch to a remote }, upstream: { value: --set-upstream, meaning: The branch follows the one it was sent to }, remote: { value: origin, meaning: The remote the repository came from }, fetch: { value: fetch, meaning: Brings a branch of a remote }, fetched: { value: FETCH_HEAD, meaning: What was just fetched }, diff: { value: diff, meaning: Shows what differs }, names: { value: --name-only, meaning: Only the paths of the files that differ }, since: { value: ..., meaning: Between two names: what the second changes since it parted from the first }, checkout: { value: checkout, meaning: Checks a branch out }, merge: { value: merge, meaning: Joins another history into the branch checked out }, forwardOnly: { value: --ff-only, meaning: Only by moving the branch forward: refused if it would need a merge commit } }
+- Serves: A published value is cited, not copied
+
+### Git's commits
+
+Standard · `GitCommitting`
+
+- Maintained by: trame
+- Source: Git manual: git-switch (-c: a new branch, checked out), git-add (-A: every change), git-commit (-m: its message; signed as commit.gpgSign says)
+- Address: https://git-scm.com/docs/git-commit
+- Constants: { switch: { value: switch, meaning: Checks a branch out }, create: { value: -c, meaning: A new branch, from what is checked out }, add: { value: add, meaning: Adds changes to what is committed next }, all: { value: -A, meaning: Every change of the working tree }, commit: { value: commit, meaning: Records what was added }, message: { value: -m, meaning: The commit's message } }
 - Serves: A published value is cited, not copied
 
 ### Git's configuration, read
@@ -2341,6 +2370,17 @@ Decision · `TokenEndNear`
 - Value: { days: 30 }
 - Rejected: A week, a token renewed by an administrator, an organization's settings changed, take longer than a week to come back
 
+### What a person declares, committed
+
+Architecture decision · `CommittedOnTheirBranch` · **held**
+
+- Decided by: trame
+- Context: What trame join declares changes the sources of the project that declares the person, which reach main only by a pull request.
+- Consequences: Commits makes the person's branch and commits every change on it (GitCliCommits by git's command line, CommitsInMemory in a scenario); the commit is signed as git's configuration signs it there, which join set.
+- Rejected: Commits made on main, main is reached by pull requests only
+- Serves: Ports of the platform, realized once
+- Applied by: Commits by git's command line, Commits kept in memory, The commits
+
 ### Git's settings, read where the person works
 
 Architecture decision · `GitReadWhereThePersonWorks` · **held**
@@ -2424,6 +2464,20 @@ Port · `Branches`
 ### The branches a scenario keeps
 
 Port · `BranchesKept`
+
+- Owner: trame
+- Declared effects: 
+
+### The commits
+
+Port · `Commits`
+
+- Owner: trame
+- Declared effects: { branch: process, write, asynchronous, commit: process, write, asynchronous }
+
+### The commits a scenario keeps.
+
+Port · `CommitsKept`
 
 - Owner: trame
 - Declared effects: 
@@ -2552,6 +2606,14 @@ Function · `BranchesInMemory` · **held**
 - Owner: trame
 - Serves: Ports of the platform, realized once
 - Implements: The branches, The branches a scenario keeps
+
+### Commits kept in memory
+
+Function · `CommitsInMemory` · **held**
+
+- Owner: trame
+- Serves: Ports of the platform, realized once
+- Implements: The commits, The commits a scenario keeps.
 
 ### An environment compared with its settings
 
@@ -2691,6 +2753,15 @@ Implementation · `GitCliBranches`
 - Parameters: { git: repository.GitCommandLine, cli: system.NodeCli, events: system.NodeEvents, exit: system.ExitStatus, texts: algebra.Texts, file: text.TextFile }
 - Implements: The branches
 - Depends on: Git's command line, Node.js command line and child processes, Node.js events, Exit status, Texts, Text file
+
+### Commits by git's command line
+
+Implementation · `GitCliCommits`
+
+- Owner: trame
+- Parameters: { git: repository.GitCommandLine, committing: repository.GitCommitting, cli: system.NodeCli, exit: system.ExitStatus }
+- Implements: The commits
+- Depends on: Git's command line, Git's commits, Node.js command line and child processes, Exit status
 
 ### Git's configuration of the workspace
 
@@ -2892,7 +2963,14 @@ Decision · `GitSettingsSamples`
 Decision · `JoinScenarioData`
 
 - Decided by: trame
-- Value: { person: ada, stranger: nobody, acts: a signing key made, git here signing with it }
+- Value: { person: ada, stranger: nobody, acts: a signing key made, git here signing with it, declares: { path: identities.github, value: ada, why: Ada declares her login on GitHub }, ref: product.Ada }
+
+### How the scenarios join a person
+
+Decision · `JoinScenarioSettings`
+
+- Decided by: trame
+- Value: { amend: amend, why: --why, publish: publish, pullRequest: pull-request, options: --draft, branch: join/ }
 
 ### What the members' scenario decides
 
@@ -2978,6 +3056,16 @@ Function · `ScenarioBringingBack` · **held**
 - Serves: Ports of the platform, realized once
 - Implements: How runs are brought back
 - Depends on: What the library's scenarios are given
+
+### The joining of the scenarios
+
+Function · `ScenarioJoining` · **held**
+
+- Owner: trame
+- Parameters: { data: scenarios.JoinScenarioSettings }
+- Serves: Ports of the platform, realized once
+- Implements: How a project joins its people
+- Depends on: How the scenarios join a person
 
 ### The onboarding of the scenarios
 
@@ -3123,7 +3211,7 @@ Technical choice · `InMemory` · **held**
 
 - Decided by: trame
 - Context: A realization kept in memory is what a project's scenarios run in place of the device: it must keep its port's promise.
-- Chooses: Preferences kept in memory, A voice that writes down, The screen kept awake, in memory, Frames turned by hand, Files kept in memory, Git's settings in memory, A browser kept in memory, A repository kept in memory, Branches kept in memory, Pull requests kept in memory, Programs run in memory, A clock stopped, A server in memory, Lines kept, Runs kept in memory, Evidence kept in memory, The caller kept in memory, Merged once it holds, unless people decided, Questions asked in memory, Preparations kept in memory
+- Chooses: Preferences kept in memory, A voice that writes down, The screen kept awake, in memory, Frames turned by hand, Files kept in memory, Git's settings in memory, A browser kept in memory, A repository kept in memory, Branches kept in memory, Pull requests kept in memory, Programs run in memory, A clock stopped, A server in memory, Lines kept, Runs kept in memory, Evidence kept in memory, The caller kept in memory, Merged once it holds, unless people decided, Questions asked in memory, Preparations kept in memory, Commits kept in memory
 - In: Test
 - Follows: Strategy
 - Serves: Ports of the platform, realized once
@@ -3156,7 +3244,7 @@ Technical choice · `ScenarioSettings` · **held**
 
 - Decided by: trame
 - Context: A command of the library reads its settings through its ports: a scenario answers them with its own.
-- Chooses: How the scenarios' pull requests are opened, How the scenarios' versions are carried, Where the scenarios' runs are brought back from, How the scenarios' site is made, Where the scenarios' project is on GitHub, The onboarding of the scenarios, The project the onboarding's scenario compiles
+- Chooses: How the scenarios' pull requests are opened, How the scenarios' versions are carried, Where the scenarios' runs are brought back from, How the scenarios' site is made, Where the scenarios' project is on GitHub, The onboarding of the scenarios, The joining of the scenarios, The project the onboarding's scenario compiles
 - In: Test
 - Follows: Strategy
 - Serves: Ports of the platform, realized once
@@ -3282,10 +3370,10 @@ Scenario · `HistoryOnGitHubPlayed` · **held**
 Scenario · `JoinedActByActInMemory` · **held**
 
 - Owner: trame
-- Parameters: { join: commands.Join, kept: tooling.PreparationsKept, questions: tooling.QuestionsKept, runs: tooling.ProgramRunsKept, data: scenarios.JoinScenarioData, onboarding: scenarios.OnboardingScenarioData, propagation: scenarios.ScenarioData, say: commands.CommandWords, checks: scenarios.JoinChecks, exit: system.ExitStatus }
-- Verifies: Join, Preparations kept in memory, Questions asked in memory, The project the onboarding's scenario compiles, A project compiled by the engine that plays the scenario, Programs run in memory
+- Parameters: { join: commands.Join, kept: tooling.PreparationsKept, questions: tooling.QuestionsKept, runs: tooling.ProgramRunsKept, commits: repository.CommitsKept, data: scenarios.JoinScenarioData, onboarding: scenarios.OnboardingScenarioData, joining: scenarios.JoinScenarioSettings, propagation: scenarios.ScenarioData, say: commands.CommandWords, checks: scenarios.JoinChecks, exit: system.ExitStatus }
+- Verifies: Join, Preparations kept in memory, Questions asked in memory, The project the onboarding's scenario compiles, A project compiled by the engine that plays the scenario, Programs run in memory, Commits kept in memory, The joining of the scenarios
 - In: Test
-- Depends on: Join, The preparations a scenario keeps., The questions a scenario keeps., The programs a scenario keeps: the file it says a program writes is written when that program runs., Who joins, and what they lack, What the onboarding's scenario decides, What the library's scenarios are given, What the library's commands say, What the scenario of join checks, Exit status
+- Depends on: Join, The preparations a scenario keeps., The questions a scenario keeps., The programs a scenario keeps: the file it says a program writes is written when that program runs., The commits a scenario keeps., Who joins, and what they lack, What the onboarding's scenario decides, How the scenarios join a person, What the library's scenarios are given, What the library's commands say, What the scenario of join checks, Exit status
 
 ### The languages read by the engine
 

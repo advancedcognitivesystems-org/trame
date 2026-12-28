@@ -38,7 +38,30 @@ Source: Git manual: git (--version), git-rev-parse (--abbrev-ref), git-push (--s
 
 - Maintained by: trame
 - Serves: [A published value is cited, not copied](product.md#CitedNotCopied)
-- Used by: [Git's branches](#GitCliBranches), [Git's configuration of the workspace](#GitConfigOfTheWorkspace), [Git's configuration written in the repository](#GitConfigWrittenLocally)
+- Used by: [Git's branches](#GitCliBranches), [Commits by git's command line](#GitCliCommits), [Git's configuration of the workspace](#GitConfigOfTheWorkspace), [Git's configuration written in the repository](#GitConfigWrittenLocally)
+
+<a id="GitCommitting"></a>
+
+### Git's commits
+
+`GitCommitting` · `src/repository.ts:1539` · published
+
+The commands that make a branch and check it out, add every change and commit it with a message: signed as git's configuration says.
+
+Source: Git manual: git-switch (-c: a new branch, checked out), git-add (-A: every change), git-commit (-m: its message; signed as commit.gpgSign says) · `https://git-scm.com/docs/git-commit`
+
+| Constant | Value | Meaning |
+|---|---|---|
+| `switch` | `switch` | Checks a branch out |
+| `create` | `-c` | A new branch, from what is checked out |
+| `add` | `add` | Adds changes to what is committed next |
+| `all` | `-A` | Every change of the working tree |
+| `commit` | `commit` | Records what was added |
+| `message` | `-m` | The commit's message |
+
+- Maintained by: trame
+- Serves: [A published value is cited, not copied](product.md#CitedNotCopied)
+- Used by: [Commits by git's command line](#GitCliCommits)
 
 <a id="GitConfiguration"></a>
 
@@ -499,6 +522,26 @@ Decides 1 branch of the code:
 
 ## Architecture decisions
 
+<a id="CommittedOnTheirBranch"></a>
+
+### What a person declares, committed
+
+`CommittedOnTheirBranch` · `src/repository.ts:1610` · status: **held** · published
+
+A person's declarations are committed on a branch of their own, signed as git signs them there, and proposed by a pull request (std 0.66.0).
+
+Context: What trame join declares changes the sources of the project that declares the person, which reach main only by a pull request.
+
+Consequences: Commits makes the person's branch and commits every change on it (GitCliCommits by git's command line, CommitsInMemory in a scenario); the commit is signed as git's configuration signs it there, which join set.
+
+| Rejected | Why |
+|---|---|
+| Commits made on main | main is reached by pull requests only |
+
+- Decided by: trame
+- Serves: [Ports of the platform, realized once](product.md#RealizedOnce)
+- Applied by: [Commits by git's command line](#GitCliCommits), [Commits kept in memory](#CommitsInMemory), [The commits](#Commits)
+
 <a id="GitReadWhereThePersonWorks"></a>
 
 ### Git's settings, read where the person works
@@ -736,6 +779,65 @@ Decides 15 branches of the code:
 - Owner: trame
 - Implemented by: [Branches kept in memory](#BranchesInMemory)
 - Used by: [A pull request merged once it holds](scenarios.md#MergedOnceItHolds), [A pull request opened](scenarios.md#PullRequestOpened)
+
+<a id="Commits"></a>
+
+### The commits
+
+`Commits` · `src/repository.ts:1566`
+
+A branch made for a person's changes, and every change committed on it.
+
+| Method | What it may do |
+|---|---|
+| `branch` | process, write, asynchronous |
+| `commit` | process, write, asynchronous |
+
+| Environment | Answered by | Chosen by |
+|---|---|---|
+| [Served](../.trame/commands/docs/scenarios.md#Served) | none | — |
+| [Test](../.trame/commands/docs/scenarios.md#Test) | none | — |
+| [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
+| [Strict](../.trame/judgment/docs/scenarios.md#Strict) | none | — |
+| [Test](../.trame/judgment/docs/scenarios.md#Test) | none | — |
+| [Test](../.trame/npm/docs/scenarios.md#Test) | none | — |
+| [Merged by a person](scenarios.md#MergingByAPerson) | none | — |
+| [Test](scenarios.md#Test) | [Commits kept in memory](#CommitsInMemory) | [In memory](scenarios.md#InMemory) |
+| [Merged when it holds](scenarios.md#WhenItHolds) | none | — |
+| [Without formats](scenarios.md#WithoutFormats) | none | — |
+| [Browser](taken.md#Browser) | none | — |
+| [Local](taken.md#Local) | none | — |
+
+- Owner: trame
+- Effects: asynchronous, process, write
+- Used by: [Join](commands.md#Join)
+- Implemented by: [Commits kept in memory](#CommitsInMemory), [Commits by git's command line](#GitCliCommits)
+- Applies: [What a person declares, committed](#CommittedOnTheirBranch)
+
+<a id="CommitsKept"></a>
+
+### The commits a scenario keeps.
+
+`CommitsKept` · `src/repository.ts:1585`
+
+| Environment | Answered by | Chosen by |
+|---|---|---|
+| [Served](../.trame/commands/docs/scenarios.md#Served) | none | — |
+| [Test](../.trame/commands/docs/scenarios.md#Test) | none | — |
+| [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
+| [Strict](../.trame/judgment/docs/scenarios.md#Strict) | none | — |
+| [Test](../.trame/judgment/docs/scenarios.md#Test) | none | — |
+| [Test](../.trame/npm/docs/scenarios.md#Test) | none | — |
+| [Merged by a person](scenarios.md#MergingByAPerson) | none | — |
+| [Test](scenarios.md#Test) | [Commits kept in memory](#CommitsInMemory) | [In memory](scenarios.md#InMemory) |
+| [Merged when it holds](scenarios.md#WhenItHolds) | none | — |
+| [Without formats](scenarios.md#WithoutFormats) | none | — |
+| [Browser](taken.md#Browser) | none | — |
+| [Local](taken.md#Local) | none | — |
+
+- Owner: trame
+- Implemented by: [Commits kept in memory](#CommitsInMemory)
+- Used by: [Joined act by act](scenarios.md#JoinedActByActInMemory)
 
 <a id="GitSettings"></a>
 
@@ -1280,6 +1382,22 @@ In a scenario, the branch checked out and what it changes are as the scenario se
 - Chosen by: [In memory](scenarios.md#InMemory)
 - Verified by: [A pull request merged once it holds](scenarios.md#MergedOnceItHolds), [A pull request opened](scenarios.md#PullRequestOpened)
 
+<a id="CommitsInMemory"></a>
+
+### Commits kept in memory
+
+`CommitsInMemory` · `src/repository.ts:1591` · status: **held**
+
+In a scenario, each branch made and each message committed is kept, in its order (std 0.66.0).
+
+- Owner: trame
+- Body: inline, in the declaration
+- Serves: [Ports of the platform, realized once](product.md#RealizedOnce)
+- Implements: [The commits](#Commits), [The commits a scenario keeps.](#CommitsKept)
+- Applies: [What a person declares, committed](#CommittedOnTheirBranch)
+- Chosen by: [In memory](scenarios.md#InMemory)
+- Verified by: [Joined act by act](scenarios.md#JoinedActByActInMemory)
+
 <a id="EnvironmentCompared"></a>
 
 ### An environment compared with its settings
@@ -1586,6 +1704,24 @@ Asks Git, in the directory the program runs in: the branch checked out, pushed t
 - Parameters: `git` ← [Git's command line](#GitCommandLine) · `cli` ← [Node.js command line and child processes](system.md#NodeCli) · `events` ← [Node.js events](system.md#NodeEvents) · `exit` ← [Exit status](system.md#ExitStatus) · `texts` ← [Texts](algebra.md#Texts) · `file` ← [Text file](text.md#TextFile)
 - Body: `./code/tooling/git-cli-branches.ts` (typescript)
 - Implements: [The branches](#Branches)
+
+<a id="GitCliCommits"></a>
+
+### Commits by git's command line
+
+`GitCliCommits` · `src/repository.ts:1572`
+
+git switch -c, then git add -A and git commit -m where the command runs; signed as git's configuration says (std 0.66.0).
+
+1 branch:
+
+- Own workings: 1
+
+- Owner: trame
+- Parameters: `git` ← [Git's command line](#GitCommandLine) · `committing` ← [Git's commits](#GitCommitting) · `cli` ← [Node.js command line and child processes](system.md#NodeCli) · `exit` ← [Exit status](system.md#ExitStatus)
+- Body: `./code/platform/git-cli-commits.ts` (typescript)
+- Implements: [The commits](#Commits)
+- Applies: [What a person declares, committed](#CommittedOnTheirBranch)
 
 <a id="GitConfigOfTheWorkspace"></a>
 

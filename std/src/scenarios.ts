@@ -19,7 +19,7 @@ import type { Trigger } from "#trame/kinds/entry-point"
 import { fn } from "#trame/kinds/function"
 import {
   OpenPullRequest, MergePullRequest, Propagate, PullRequestSettings, PropagationSettings, CommandWords, BringBack, BringingBackSettings, MakeSite, SiteSettings,
-  Onboard, Join, OnboardingSettings, type Onboarding,
+  Onboard, Join, OnboardingSettings, JoinSettings, type Onboarding, type Joining,
   type PullRequestWay, type Propagation, type BringingBackWay, type SiteWay,
 } from "./commands"
 import { BranchesInMemory, BranchesKept, PullRequestsInMemory, PullRequestsKept, RunsInMemory, RunsKept, type PullRequestOpen, type RunKept } from "./repository"
@@ -34,7 +34,7 @@ import { HtmlMarkup, CssStyleSheets, TypeScript } from "./languages"
 import { Counts, Sequences } from "./algebra"
 import { ExitStatus, DetailedExitCodes, Posix } from "./system"
 import { RepositoryApi, RepositoryKept, RepositoryInMemory, RepositoryCompared, EnvironmentCompared } from "./repository"
-import { PlatformMembers, MembersKept, MembersInMemory, MembersCompared, AccessJudged, GitSettings, GitSettingsKept, GitSettingsInMemory, type MemberRight, type AccessAsked } from "./repository"
+import { PlatformMembers, MembersKept, MembersInMemory, MembersCompared, AccessJudged, GitSettings, GitSettingsKept, GitSettingsInMemory, CommitsInMemory, CommitsKept, type MemberRight, type AccessAsked } from "./repository"
 import { TheCaller, CallerInMemory } from "./access"
 import type { EnvironmentSettings, EnvironmentState, RepositorySettings, RepositoryState } from "./repository"
 import { PullRequests } from "./repository"
@@ -58,7 +58,7 @@ export const InMemory = binding({
   chooses: [
     MemoryPreferences, WrittenSpeech, AwakeInMemory, FramesByHand, FilesInMemory, GitSettingsInMemory, BrowserInMemory, RepositoryInMemory, BranchesInMemory, PullRequestsInMemory,
     ProgramRunsInMemory, ClockStopped, ServerInMemory, LinesInMemory, RunsInMemory, EvidenceInMemory, CallerInMemory, MergedUnlessDecided, QuestionsInMemory,
-    PreparationsInMemory,
+    PreparationsInMemory, CommitsInMemory,
   ],
   environments: [Test],
   follows: [Strategy],
@@ -395,6 +395,25 @@ export const ScenarioOnboarding = fn({
 })
 
 /**
+ * How the scenarios join a person
+ * The words of the lines join types, and the branch it proposes from (std 0.66.0).
+ */
+export const JoinScenarioSettings = decision<Joining>({
+  owner: "trame",
+  value: { amend: "amend", why: "--why", publish: "publish", pullRequest: "pull-request", options: ["--draft"], branch: "join/" },
+})
+
+/**
+ * The joining of the scenarios
+ * The words the scenario decides.
+ */
+export const ScenarioJoining = fn({
+  owner: "trame", implements: [JoinSettings], serves: [RealizedOnce],
+  deps: { data: JoinScenarioSettings },
+  body: ({ data }) => data,
+})
+
+/**
  * The project the onboarding's scenario compiles
  * The sample the scenario decides, at its day.
  */
@@ -440,7 +459,7 @@ export const ScenarioPlaceOnGitHub = fn({
  */
 export const ScenarioSettings = binding({
   owner: "trame",
-  chooses: [ScenarioPullRequests, ScenarioPropagation, ScenarioBringingBack, ScenarioSite, ScenarioPlaceOnGitHub, ScenarioOnboarding, TheOnboardedProject],
+  chooses: [ScenarioPullRequests, ScenarioPropagation, ScenarioBringingBack, ScenarioSite, ScenarioPlaceOnGitHub, ScenarioOnboarding, ScenarioJoining, TheOnboardedProject],
   environments: [Test],
   follows: [Strategy],
   serves: [RealizedOnce],
@@ -1583,9 +1602,12 @@ export const GitSettingsAsSet = scenario({
  * Who joins, and what they lack
  * Ada, of the onboarded project, who lacks two acts; a name no actor answers to.
  */
-export const JoinScenarioData = decision<{ person: string; stranger: string; acts: readonly string[] }>({
+export const JoinScenarioData = decision<{ person: string; stranger: string; acts: readonly string[]; declares: { path: string; value: string; why: string }; ref: string }>({
   owner: "trame",
-  value: { person: "ada", stranger: "nobody", acts: ["a signing key made", "git here signing with it"] },
+  value: {
+    person: "ada", stranger: "nobody", acts: ["a signing key made", "git here signing with it"],
+    declares: { path: "identities.github", value: "ada", why: "Ada declares her login on GitHub" }, ref: "product.Ada",
+  },
 })
 
 /**
@@ -1598,6 +1620,7 @@ export const JoinChecks = catalog({
     usage: () => "join without a person says how to name them",
     stranger: () => "join for a name no actor answers to fails, and says a maintainer declares them first",
     actByAct: () => "each act lacking is asked, made on a yes, left on a no, only said where nobody answers; then the machine is asked for the person",
+    declared: () => "what an act declares is amended on the actor where it is declared, frozen there, committed on the person's branch and proposed by their pull request",
   }),
 })
 
@@ -1609,13 +1632,13 @@ export const JoinChecks = catalog({
  */
 export const JoinedActByActInMemory = scenario({
   owner: "trame",
-  verifies: [Join, PreparationsInMemory, QuestionsInMemory, TheOnboardedProject, ProjectCompiledHere, ProgramRunsInMemory],
+  verifies: [Join, PreparationsInMemory, QuestionsInMemory, TheOnboardedProject, ProjectCompiledHere, ProgramRunsInMemory, CommitsInMemory, ScenarioJoining],
   env: Test,
   deps: {
-    join: Join, kept: PreparationsKept, questions: QuestionsKept, runs: ProgramRunsKept, data: JoinScenarioData, onboarding: OnboardingScenarioData,
-    propagation: ScenarioData, say: CommandWords, checks: JoinChecks, exit: ExitStatus,
+    join: Join, kept: PreparationsKept, questions: QuestionsKept, runs: ProgramRunsKept, commits: CommitsKept, data: JoinScenarioData,
+    onboarding: OnboardingScenarioData, joining: JoinScenarioSettings, propagation: ScenarioData, say: CommandWords, checks: JoinChecks, exit: ExitStatus,
   },
-  body: ({ join, kept, questions, runs, data, onboarding, propagation, say, checks, exit }) => async (check) => {
+  body: ({ join, kept, questions, runs, commits, data, onboarding, joining, propagation, say, checks, exit }) => async (check) => {
     const asked = (by?: string) => join({ params: {}, body: { args: [], ...(by === undefined ? {} : { options: { by } }) } })
     const nameless = await asked()
     check(checks.usage(), nameless.status === exit.failure && JSON.stringify(nameless.body) === JSON.stringify([say.joinUsage()]))
@@ -1623,7 +1646,7 @@ export const JoinedActByActInMemory = scenario({
     check(checks.stranger(), stranger.status === exit.failure && JSON.stringify(stranger.body) === JSON.stringify([say.joinNoActor(data.stranger)]))
     const [first, second] = data.acts
     if (first === undefined || second === undefined) return
-    kept.lack(data.acts)
+    kept.lack(data.acts.map((says) => ({ says })))
     questions.answer(true)
     questions.answer(false)
     const before = runs.runs().length
@@ -1636,5 +1659,21 @@ export const JoinedActByActInMemory = scenario({
       && JSON.stringify(kept.made()) === JSON.stringify([first])
       && JSON.stringify(doctor?.args) === JSON.stringify([...onboarding.settings.machine, engine.by, data.person])
       && JSON.stringify(nobody.body) === JSON.stringify([say.joined(data.person), say.joinLeft(first), say.joinLeft(second)]))
+
+    // An act that declares: amended on Ada's actor, frozen, committed on her branch, proposed.
+    kept.lack([{ says: first, declares: [data.declares] }])
+    questions.answer(true)
+    questions.answer(true)
+    const since = runs.runs().length
+    const declaring = await asked(data.person)
+    const [amend, publish, pullRequest] = runs.runs().slice(since).map((r) => r.args)
+    const branch = joining.branch + data.person
+    const [opened] = pullRequest ?? []
+    check(checks.declared(), declaring.status === exit.success
+      && JSON.stringify(amend) === JSON.stringify([joining.amend, data.ref, data.declares.path, JSON.stringify(data.declares.value), joining.why, data.declares.why, engine.by, data.person])
+      && JSON.stringify(publish) === JSON.stringify([joining.publish])
+      && opened === joining.pullRequest
+      && JSON.stringify(commits.branches()) === JSON.stringify([branch])
+      && (declaring.body as string[]).includes(say.joinProposed(branch)))
   },
 })
