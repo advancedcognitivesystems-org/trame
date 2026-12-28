@@ -1369,6 +1369,11 @@ export interface Compilation extends Graph {
    * library's team too, which the project's own nodes leave out (the prelude's answeringFor).
    */
   answering(owner: string | undefined): readonly string[]
+  /**
+   * The actors the graph declares, a library's too (since g186): who acts in the project, as libs/team declares the
+   * repository's people, which the project's own nodes leave out.
+   */
+  actors(): readonly View[]
 }
 
 /**

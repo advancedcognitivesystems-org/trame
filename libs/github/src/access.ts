@@ -6,7 +6,7 @@ import { implementation } from "#trame/kinds/implementation"
 import { catalog } from "#trame/kinds/catalog"
 import { decision } from "#trame/kinds/decision"
 import { adr } from "#trame/kinds/adr"
-import { IdentityPlaces, GitHubRepositoryApi, TokenPlaces, MembersDecided, AccessJudged } from "#std/repository"
+import { IdentityPlaces, GitHubRepositoryApi, TokenPlaces, MembersDecided, AccessJudged, GitSettings, GitConfiguration } from "#std/repository"
 import { PersonNeeds } from "#std/tooling"
 import { NodeCli, NodeEvents, ExitStatus } from "#std/system"
 import { Counts, Sequences, Texts, ValueTypes } from "#std/algebra"
@@ -57,6 +57,11 @@ export const GitHubAccessWords = catalog({
     noPlace: (handle: string, lives: string) => `nothing chosen reads the token of ${handle}, which lives in ${lives}`,
     unread: (handle: string, why: string) => `the token of ${handle} on GitHub cannot be read: ${why}`,
     noLogin: () => "gh holds no login on this machine: gh auth login",
+    noCommitsAsked: (handle: string) => `nothing is asked of the address of ${handle}'s commits: they sign none, or are known on GitHub by no login`,
+    accountUnread: (handle: string, login: string) => `GitHub cannot say which address it gives ${login}, and ${handle} declares none`,
+    otherAddress: (handle: string, carried: string | undefined, expected: string) =>
+      `the commits of ${handle} here carry ${carried ?? "no address"}, which GitHub verifies for none of their signatures: git config --local user.email ${expected}`,
+    addressVerified: (handle: string, address: string) => `the commits of ${handle} here carry ${address}, which GitHub verifies for their account`,
   }),
 })
 
@@ -104,4 +109,53 @@ export const AccessByGitHubsCommandLine = adr({
   },
   serves: [GitHubAProvider],
   appliedBy: [GitHubAccess, TokenOfGitHubsCommandLine],
+})
+
+
+/**
+ * The address GitHub gives an account
+ * The address GitHub gives each account for its commits, which it verifies for it: its id, a plus, its login, then its
+ * domain; and where its public API says an account's id.
+ */
+export const GitHubCommitAddresses = standard({
+  owner: "trame",
+  serves: [GitHubAProvider],
+  source: "GitHub Docs: Setting your commit email address (the noreply address, ID+USERNAME@users.noreply.github.com); Displaying verification statuses for all of your commits (the committer's address verified on the account that holds the key); REST API: Get a user (id), without a token",
+  url: "https://docs.github.com/en/account-and-profile/setting-up-and-managing-your-personal-account-on-github/managing-email-preferences/setting-your-commit-email-address",
+  constants: {
+    users: { value: "https://api.github.com/users/", meaning: "Before a login: the account, as anyone reads it" },
+    id: { value: "id", meaning: "The account's id" },
+    plus: { value: "+", meaning: "Between the id and the login" },
+    domain: { value: "@users.noreply.github.com", meaning: "After the login: GitHub's domain of the addresses it gives" },
+  },
+})
+
+/**
+ * The address of a person's commits, as GitHub verifies it
+ * An add-on of trame doctor --by (libs/github 0.3.0): the commits of someone who signs them, where they work, carry the
+ * address their actor declares (its identity email), or the one GitHub gives their account, without which GitHub shows
+ * none of their signatures verified. Nothing is asked of someone who declares no key, or no login on GitHub.
+ */
+export const CommitAddressOnGitHub = implementation({
+  owner: "trame",
+  implements: [PersonNeeds],
+  deps: { git: GitSettings, config: GitConfiguration, places: IdentityPlaces, addresses: GitHubCommitAddresses, values: ValueTypes, counts: Counts, texts: Texts, say: GitHubAccessWords },
+  body: code.file("./code/commit-address-on-github.ts"),
+})
+
+/**
+ * Commits that GitHub shows verified
+ * Decided by ghalaax on 28 December: the address of a person's commits is the one GitHub gives their account, unless
+ * their actor declares another.
+ */
+export const CommitsVerifiedByTheirAddress = adr({
+  owner: "trame",
+  context: "GitHub shows a commit signed by SSH verified only when the address it carries is one GitHub verifies for the account that holds the key: a commit carrying another address is shown unverified, whatever its signature.",
+  consequences: "CommitAddressOnGitHub reads the address git gives the person's commits where they work (std's GitSettings) and compares it with the one their actor declares (identities.email), or else the one GitHub gives their account (its id and login, read from its public API without a token); it says the line that corrects it.",
+  rejected: {
+    "Always declared on the actor": "decided by ghalaax on 28 December: GitHub's own address by default, which nobody has to write",
+    "The account's addresses read by its token": "a token that may read them is one more right a person grants, for what GitHub already gives everyone",
+  },
+  serves: [GitHubAProvider],
+  appliedBy: [CommitAddressOnGitHub],
 })

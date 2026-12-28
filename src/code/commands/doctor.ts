@@ -76,7 +76,9 @@ const body = (deps: Deps): Handler => async (req) => {
           const value = actor.field(field)
           return deps.values.isObject(value) ? (value as Readonly<Record<string, T>>) : {}
         }
-        const person = { handle, identities: record<string>(ActorField.identities), tokens: record<TokenDeclared>(ActorField.tokens), today: ctx.c.today }
+        const declared = actor.field(ActorField.keys)
+        const keys = Array.isArray(declared) ? declared.filter(deps.values.isText) : []
+        const person = { handle, identities: record<string>(ActorField.identities), keys, tokens: record<TokenDeclared>(ActorField.tokens), today: ctx.c.today }
         const asked = await deps.addOns.wired<PersonNeed>(ctx.c, o.root, KeptCommandPoints.person, o.envName)
         if (asked.refused) {
           terminal.write(asked.refused)

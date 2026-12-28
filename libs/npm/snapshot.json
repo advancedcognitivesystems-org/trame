@@ -34,9 +34,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "trame",
-        "version": "185",
+        "version": "186",
         "joins": "language",
-        "at": "../../generations/g185"
+        "at": "../../generations/g186"
       }
     },
     {
@@ -59,9 +59,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "std",
-        "version": "0.63.0",
+        "version": "0.64.0",
         "joins": "library",
-        "at": "../../std/releases/0.63.0"
+        "at": "../../std/releases/0.64.0"
       }
     },
     {

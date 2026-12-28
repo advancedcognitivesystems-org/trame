@@ -31,3 +31,16 @@ export const R0_2_0 = release({
   language: "shared",
   serves: [GitHubAProvider],
 })
+
+/**
+ * Version 0.3.0
+ */
+export const R0_3_0 = release({
+  owner: "trame",
+  version: "0.3.0",
+  date: "2026-12-28",
+  what: "The address of a person's commits, as GitHub verifies it, an add-on of trame doctor --by (CommitAddressOnGitHub): the address git gives them where they work, against the one their actor declares or the one GitHub gives their account (GitHubCommitAddresses), with the line that corrects it",
+  fingerprint: "e57b7ba6e0321fb8",
+  language: "shared",
+  serves: [GitHubAProvider],
+})

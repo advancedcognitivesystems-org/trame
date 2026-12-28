@@ -1029,7 +1029,7 @@ export const LibraryTeam = decision<{ team: string; member: string }>({
  * A library's team answers through the compilation
  * The compilation a command receives of examples/staged leaves libs/team's actors out of its own nodes, and still says
  * who answers for its team: the team and each of its members (since g184), by which trame onboard finds what awaits a
- * person's act.
+ * person's act; and gives its actors, the library's among them (since g186), whose keys trame keys reads.
  */
 export const TeamsAnswerTogether = scenario({
   owner: "trame",
@@ -1042,9 +1042,11 @@ export const TeamsAnswerTogether = scenario({
     const o = d.preparation.options(d.line.build, [], d.line.build)
     const given = d.preparation.api({ o, ctx: await d.preparation.prepare(o) }).prepared()
     const graph = given?.graph
-    const own = graph?.all(KindName.actor).nodes().some((a) => a.field(ActorField.handle) === sample.team)
+    const named = (a: { field(path: string): unknown }) => a.field(ActorField.handle) === sample.team
+    const own = graph?.all(KindName.actor).nodes().some(named)
     const answering = graph?.answering(sample.team) ?? []
     check(d.messages.libraryTeamAnswers(sample.team, sample.member), !own && answering.includes(sample.team) && answering.includes(sample.member))
+    check(d.messages.libraryActorsGiven(sample.team), graph?.actors().some(named) === true)
   },
 })
 

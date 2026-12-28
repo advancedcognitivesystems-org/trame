@@ -2,7 +2,7 @@
 
 *The releases of the components on 28 December 2026, newest first. A project runs the release its configuration pins.*
 
-> **185 releases of 1 component; 160 releases on a language of their own**
+> **186 releases of 1 component; 160 releases on a language of their own**
 
 ## Trame on the command line
 
@@ -10,6 +10,7 @@ Each release, newest first: what changed, the release that assembled it, and whe
 
 | Release | Released on | What changes | Assembled by | Language |
 |---|---|---|---|---|
+| [Generation 186](releases.md#G186) | 28 December 2026 | A command receives every actor the graph declares, a library's too (Compilation.actors), and trame doctor --by gives the person's declared keys with their tokens (PersonAsked.keys) | [Generation 185](releases.md#G185) | shared |
 | [Generation 185](releases.md#G185) | 27 December 2026 | trame doctor --by <handle> asks, after the machine, what the person needs on it: the add-ons of std's PersonNeeds, given their actor as declared that day; an actor declares its tokens, by platform, where each lives and its end | [Generation 184](releases.md#G184) | shared |
 | [Generation 184](releases.md#G184) | 27 December 2026 | Who answers for an owner, a team a library declares too, is one rule of the prelude (answeringFor), which the compilation gives the commands (answering): what trame onboard asks a person by | [Generation 183](releases.md#G183) | shared |
 | [Generation 183](releases.md#G183) | 27 December 2026 | An approval of an amendment or a removal is evidence its owner gives, sealed, tied to it as written, never by its author (trame evidence <node> approved); the page offers it on the card | [Generation 182](releases.md#G182) | shared |

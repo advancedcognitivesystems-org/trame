@@ -34,9 +34,9 @@ Package · `Language`
 
 - Owner: trame
 - Name: trame
-- Version: 185
+- Version: 186
 - How it joins the graph: language
-- Its path: ../../generations/g185
+- Its path: ../../generations/g186
 - Serves: Reached from npm
 
 ### The people of the repository
@@ -57,9 +57,9 @@ Package · `StandardLibrary`
 
 - Owner: trame
 - Name: std
-- Version: 0.63.0
+- Version: 0.64.0
 - How it joins the graph: library
-- Its path: ../../std/releases/0.63.0
+- Its path: ../../std/releases/0.64.0
 - Serves: Reached from npm
 
 ## npm · Product

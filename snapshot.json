@@ -5674,10 +5674,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "github",
-        "version": "0.2.0",
+        "version": "0.3.0",
         "joins": "library",
         "from": "path",
-        "at": "libs/github/releases/0.2.0"
+        "at": "libs/github/releases/0.3.0"
       }
     },
     {
@@ -5836,10 +5836,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "signatures",
-        "version": "0.3.0",
+        "version": "0.4.1",
         "joins": "library",
         "from": "path",
-        "at": "libs/signatures/releases/0.3.0"
+        "at": "libs/signatures/releases/0.4.1"
       }
     },
     {
@@ -5849,10 +5849,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "std",
-        "version": "0.63.0",
+        "version": "0.64.0",
         "joins": "library",
         "from": "path",
-        "at": "std/releases/0.63.0"
+        "at": "std/releases/0.64.0"
       }
     },
     {
@@ -9223,6 +9223,20 @@
       }
     },
     {
+      "id": "releases.G186",
+      "kind": "release",
+      "title": "Generation 186",
+      "fields": {
+        "owner": "trame",
+        "version": "g186",
+        "date": "2026-12-28",
+        "what": "A command receives every actor the graph declares, a library's too (Compilation.actors), and trame doctor --by gives the person's declared keys with their tokens (PersonAsked.keys)",
+        "fingerprint": "cc116f3dfe0b4224",
+        "language": "shared",
+        "archive": "d84f0593706b2288"
+      }
+    },
+    {
       "id": "releases.G19",
       "kind": "release",
       "title": "Generation 19",
@@ -11752,6 +11766,15 @@
       }
     },
     {
+      "id": "sdlc.GitOfTheWorkspace",
+      "kind": "binding",
+      "title": "Git, where the person works",
+      "status": "unknown",
+      "fields": {
+        "owner": "trame"
+      }
+    },
+    {
       "id": "sdlc.GiveThePeople",
       "kind": "entry",
       "title": "Give the roles the graph gives",
@@ -12067,7 +12090,7 @@
       "id": "sdlc.NpmWorkflow",
       "kind": "artifact",
       "title": "The npm workflow",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "path": ".github/workflows/trame-npm.yml",
@@ -12372,7 +12395,7 @@
       "id": "sdlc.PeopleAsTheRolesGive",
       "kind": "adr",
       "title": "Who may act, as the roles give it",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "context": "Who may act on Trame's repository was set by hand on GitHub, and changes with each contributor who joins; the graph already says who holds each role, and each actor's login there.",
@@ -12412,7 +12435,7 @@
       "id": "sdlc.PeopleOnTheMachine",
       "kind": "binding",
       "title": "GitHub's members, on the machine",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame"
       }
@@ -12421,7 +12444,7 @@
       "id": "sdlc.PeopleRead",
       "kind": "check",
       "title": "Who holds which role, read from GitHub",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame"
       }
@@ -12450,7 +12473,7 @@
       "id": "sdlc.PeopleSet",
       "kind": "shipment",
       "title": "Who holds which role, as the graph gives it",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "target": "github",
@@ -12516,7 +12539,7 @@
       "id": "sdlc.PullRequestWorkflow",
       "kind": "artifact",
       "title": "The pull requests' workflow",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "path": ".github/workflows/trame-pull-request.yml",
@@ -12805,7 +12828,7 @@
       "id": "sdlc.RunnersWritten",
       "kind": "shipment",
       "title": "The files that run it elsewhere",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "target": "repository"
@@ -12870,6 +12893,21 @@
           "messages": "messages.ScenarioMessages"
         },
         "body": "(function)"
+      }
+    },
+    {
+      "id": "sdlc.SignedAsTheirPerson",
+      "kind": "adr",
+      "title": "Each person's workspace signs as them",
+      "status": "unknown",
+      "fields": {
+        "owner": "trame",
+        "context": "On rtx2 git's own configuration signs with ghalaax's key, and only the repository's makes claude sign as claude: a workspace set otherwise signs with a key nobody declared, or carries an address GitHub verifies for nobody, and nothing says so until a record fails to count or a commit shows unverified.",
+        "consequences": "trame doctor --by asks whether git signs each commit by SSH where the person works, with a key their actor declares that GitHub publishes as theirs (libs/signatures' SignsAsTheirs), with the address GitHub gives their account or the one they declare (CommitAddressOnGitHub), reading git as it reads itself there (GitOfTheWorkspace); it says the line that corrects what is wrong, and AccessAsked proves it at each generation.",
+        "rejected": {
+          "doctor corrects git's configuration": "decided by ghalaax on 28 December: doctor asks and says the line; trame join will make what lacks",
+          "The address always declared": "decided by ghalaax on 28 December: GitHub's own address unless the actor declares another"
+        }
       }
     },
     {
@@ -12957,7 +12995,7 @@
       "id": "sdlc.SiteWorkflow",
       "kind": "artifact",
       "title": "The site's workflow",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "path": ".github/workflows/trame-site.yml",
@@ -13053,7 +13091,7 @@
     {
       "id": "sdlc.TokensOnTheMachine",
       "kind": "binding",
-      "title": "Each person's tokens, where they work",
+      "title": "Each person's tokens and signing, where they work",
       "status": "unknown",
       "fields": {
         "owner": "trame"
@@ -23887,6 +23925,16 @@
       "kind": "assembledBy"
     },
     {
+      "from": "releases.G186",
+      "to": "architecture.TrameCli",
+      "kind": "component"
+    },
+    {
+      "from": "releases.G186",
+      "to": "releases.G185",
+      "kind": "assembledBy"
+    },
+    {
       "from": "releases.G19",
       "to": "architecture.TrameCli",
       "kind": "component"
@@ -26182,6 +26230,11 @@
       "kind": "serves"
     },
     {
+      "from": "sdlc.GitOfTheWorkspace",
+      "to": "architecture.Local",
+      "kind": "environments"
+    },
+    {
       "from": "sdlc.GiveThePeople",
       "to": "product.ExecutableSpecification",
       "kind": "serves"
@@ -27240,6 +27293,21 @@
       "from": "sdlc.SettingTheRepository",
       "to": "messages.ScenarioMessages",
       "kind": "deps"
+    },
+    {
+      "from": "sdlc.SignedAsTheirPerson",
+      "to": "product.ExecutableSpecification",
+      "kind": "serves"
+    },
+    {
+      "from": "sdlc.SignedAsTheirPerson",
+      "to": "sdlc.GitOfTheWorkspace",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "sdlc.SignedAsTheirPerson",
+      "to": "sdlc.TokensOnTheMachine",
+      "kind": "appliedBy"
     },
     {
       "from": "sdlc.SiteMode",

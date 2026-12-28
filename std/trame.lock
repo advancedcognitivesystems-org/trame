@@ -231,6 +231,12 @@
       "source": "a1774bfa",
       "url": "31628432"
     },
+    "repository.GitConfiguration": {
+      "statement": "9e257739",
+      "constants": "62ff6efb",
+      "source": "556808b2",
+      "url": "8a56e655"
+    },
     "repository.GitHubAutoMerge": {
       "statement": "61349142",
       "constants": "35351c90",
@@ -272,6 +278,12 @@
       "constants": "94858331",
       "source": "666fe7bc",
       "url": "f076d068"
+    },
+    "repository.GitReadWhereThePersonWorks": {
+      "statement": "95d5a1b7",
+      "context": "8c383112",
+      "consequences": "4d969f6a",
+      "rejected": "07b2f91d"
     },
     "repository.HistoryWhereTheRepositoryKeepsIt": {
       "statement": "6c3ccf2c",
@@ -340,6 +352,10 @@
       "context": "a7b8f71c",
       "consequences": "e81e0799",
       "rejected": "e3911c14"
+    },
+    "scenarios.GitSettingsSamples": {
+      "statement": "3822b6ab",
+      "rejected": "6a09e667"
     },
     "scenarios.HowTheScenariosRun": {
       "statement": "7acfd134",

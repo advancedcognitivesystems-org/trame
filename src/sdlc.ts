@@ -62,9 +62,10 @@ import { TheOperators } from "#std/access"
 import { GitHubWorkflow, type WorkflowSettings } from "#ci/github"
 import { RepositoryApi, RepositoryKept, RepositoryCompared, GitHubCliRepository, RepositoryInMemory } from "#std/repository"
 import type { RepositorySettings, RepositoryState } from "#std/repository"
-import { PlatformMembers, MembersCompared, MembersInMemory, MembersKept, IdentityPlaces, MembersDecided, TokenInAFile, type MemberRight } from "#std/repository"
+import { PlatformMembers, MembersCompared, MembersInMemory, MembersKept, IdentityPlaces, MembersDecided, TokenInAFile, GitConfigOfTheWorkspace, type MemberRight } from "#std/repository"
 import { MembersOnGitHub } from "#github/members"
-import { GitHubAccess, TokenOfGitHubsCommandLine } from "#github/access"
+import { GitHubAccess, TokenOfGitHubsCommandLine, CommitAddressOnGitHub } from "#github/access"
+import { SignsAsTheirs } from "#signatures/workspace"
 import { amend } from "../kinds/amendment"
 import { removal } from "../kinds/removal"
 import { repeal } from "../kinds/repeal"
@@ -859,14 +860,15 @@ export const RightsOnItsRepository = fn({
 })
 
 /**
- * Each person's tokens, where they work
+ * Each person's tokens and signing, where they work
  * Where Trame's commands run, trame doctor --by asks GitHub of the person's token (libs/github's GitHubAccess), read in
  * a file only they read (std's TokenInAFile) or in gh's login (TokenOfGitHubsCommandLine), against the rights Trame's
- * roles give on its repository.
+ * roles give on its repository; then whether git signs as them there (libs/signatures' SignsAsTheirs), with an address
+ * GitHub verifies for them (CommitAddressOnGitHub).
  */
 export const TokensOnTheMachine = binding({
   owner: "trame",
-  chooses: [GitHubAccess, TokenInAFile, TokenOfGitHubsCommandLine, RightsOnItsRepository],
+  chooses: [GitHubAccess, SignsAsTheirs, CommitAddressOnGitHub, TokenInAFile, TokenOfGitHubsCommandLine, RightsOnItsRepository],
   environments: [Local],
   follows: [Plugin],
 })
@@ -895,7 +897,34 @@ export const TokensAskedWhereTheyWork = adr({
  * holds what Trame's roles give them on its repository, and is not past its end. It proves GitHubAccess, TokenInAFile
  * and the rights decided; gh's own login is proven by whoever keeps their token there.
  */
-export const AccessAsked = check({ owner: "trame", on: [], command: EngineCommand.doctor, by: Maintainers, verifies: [GitHubAccess, TokenInAFile, RightsOnItsRepository] })
+export const AccessAsked = check({
+  owner: "trame", on: [], command: EngineCommand.doctor, by: Maintainers,
+  verifies: [GitHubAccess, TokenInAFile, RightsOnItsRepository, SignsAsTheirs, CommitAddressOnGitHub, GitConfigOfTheWorkspace],
+})
+
+/**
+ * Git, where the person works
+ * Where Trame's commands run, git's configuration is read where the command runs: the repository's own over the
+ * person's (std's GitConfigOfTheWorkspace).
+ */
+export const GitOfTheWorkspace = binding({ owner: "trame", chooses: [GitConfigOfTheWorkspace], environments: [Local], follows: [Adapter] })
+
+/**
+ * Each person's workspace signs as them
+ * Decided by ghalaax on 28 December, with the onboarding: trame doctor --by says whether git signs as the person where
+ * they work, with an address GitHub verifies for them, and the line that corrects it.
+ */
+export const SignedAsTheirPerson = adr({
+  owner: "trame",
+  context: "On rtx2 git's own configuration signs with ghalaax's key, and only the repository's makes claude sign as claude: a workspace set otherwise signs with a key nobody declared, or carries an address GitHub verifies for nobody, and nothing says so until a record fails to count or a commit shows unverified.",
+  consequences: "trame doctor --by asks whether git signs each commit by SSH where the person works, with a key their actor declares that GitHub publishes as theirs (libs/signatures' SignsAsTheirs), with the address GitHub gives their account or the one they declare (CommitAddressOnGitHub), reading git as it reads itself there (GitOfTheWorkspace); it says the line that corrects what is wrong, and AccessAsked proves it at each generation.",
+  rejected: {
+    "doctor corrects git's configuration": "decided by ghalaax on 28 December: doctor asks and says the line; trame join will make what lacks",
+    "The address always declared": "decided by ghalaax on 28 December: GitHub's own address unless the actor declares another",
+  },
+  serves: [ExecutableSpecification],
+  appliedBy: [GitOfTheWorkspace, TokensOnTheMachine],
+})
 
 /**
  * Members kept in memory, in Trame's scenarios

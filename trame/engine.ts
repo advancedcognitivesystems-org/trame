@@ -430,11 +430,13 @@ export interface TokenDeclared {
 
 /**
  * A person as trame doctor --by asks what they need on the machine (since g185): their handle, their identities
- * elsewhere and the tokens their actor declares, as in force on the day the doctor runs.
+ * elsewhere, the keys (since g186) and the tokens their actor declares, as in force on the day the doctor runs.
  */
 export interface PersonAsked {
   readonly handle: string
   readonly identities: Readonly<Record<string, string>>
+  /** The public keys their actor declares, in OpenSSH's form (since g186). */
+  readonly keys: readonly string[]
   readonly tokens: Readonly<Record<string, TokenDeclared>>
   readonly today: string
 }

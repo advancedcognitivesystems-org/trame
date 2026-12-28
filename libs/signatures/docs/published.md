@@ -106,7 +106,7 @@ An extension point: every realization chosen in an environment answers it, in th
 - Effects: asynchronous, network
 - Implemented by: [Keys published in memory](keys.md#KeysPublishedHere), [Signing keys on GitHub](#SigningKeysOnGitHub)
 - Applies: [Keys checked where their people publish them](#KeysCheckedWherePublished)
-- Used by: [Keys](#KeysOfTheActors)
+- Used by: [Keys](#KeysOfTheActors), [The workspace signs as its person](workspace.md#SignsAsTheirs)
 
 ## Entry point
 

@@ -86,6 +86,22 @@
     "words.WordsLanguage": {
       "statement": "baadb1db",
       "rejected": "6a09e667"
+    },
+    "workspace.SignedCommits": {
+      "statement": "dc131dae",
+      "constants": "9c99d65e",
+      "source": "f162fceb",
+      "url": "3dc127af"
+    },
+    "workspace.SignedWhereTheyWork": {
+      "statement": "b025f2b0",
+      "context": "e30f8dc7",
+      "consequences": "99ffca20",
+      "rejected": "464bb0b1"
+    },
+    "workspace.WorkspaceSamples": {
+      "statement": "c59624ae",
+      "rejected": "6a09e667"
     }
   }
 }

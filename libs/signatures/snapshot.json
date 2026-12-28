@@ -202,9 +202,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "trame",
-        "version": "185",
+        "version": "186",
         "joins": "language",
-        "at": "../../generations/g185"
+        "at": "../../generations/g186"
       }
     },
     {
@@ -227,9 +227,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "std",
-        "version": "0.63.0",
+        "version": "0.64.0",
         "joins": "library",
-        "at": "../../std/releases/0.63.0"
+        "at": "../../std/releases/0.64.0"
       }
     },
     {
@@ -440,6 +440,32 @@
         "date": "2026-12-16",
         "what": "Its version leaves how it is made out: where its packages come from, its releases, its shipment, the commands it takes",
         "fingerprint": "7d8b550878f35f0f",
+        "language": "shared"
+      }
+    },
+    {
+      "id": "releases.R0_4_0",
+      "kind": "release",
+      "title": "Version 0.4.0",
+      "fields": {
+        "owner": "trame",
+        "version": "0.4.0",
+        "date": "2026-12-28",
+        "what": "Whether a person's workspace signs as them, an add-on of trame doctor --by (SignsAsTheirs): git signs each commit there by SSH, with a key their actor declares, published where they are known, or the line that corrects it; trame keys reads every actor the graph declares, a library's too (g186's actors)",
+        "fingerprint": "3e11729cbe5c8f14",
+        "language": "shared"
+      }
+    },
+    {
+      "id": "releases.R0_4_1",
+      "kind": "release",
+      "title": "Version 0.4.1",
+      "fields": {
+        "owner": "trame",
+        "version": "0.4.1",
+        "date": "2026-12-28",
+        "what": "The scenario of a person's workspace reaches SignsAsTheirs through PersonNeeds, as a project that takes it does: played again in Trame, it reached the add-on directly",
+        "fingerprint": "0c5e8312b5ec0dd7",
         "language": "shared"
       }
     },
@@ -657,7 +683,7 @@
       "id": "sdlc.NextVersion",
       "kind": "shipment",
       "title": "The next version",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "target": "version"
@@ -694,7 +720,7 @@
       "id": "sdlc.NpmWorkflow",
       "kind": "artifact",
       "title": "The npm workflow",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "path": "../../.github/workflows/signatures-npm.yml",
@@ -705,7 +731,7 @@
       "id": "sdlc.OnNpm",
       "kind": "shipment",
       "title": "On npm",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "target": "npm"
@@ -761,7 +787,7 @@
       "id": "sdlc.PullRequestWorkflow",
       "kind": "artifact",
       "title": "The pull requests' workflow",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "path": "../../.github/workflows/signatures-pull-request.yml",
@@ -780,7 +806,7 @@
       "id": "sdlc.RunnersWritten",
       "kind": "shipment",
       "title": "The files that run it elsewhere",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "target": "repository"
@@ -823,7 +849,7 @@
       "id": "sdlc.TheLibrary",
       "kind": "artifact",
       "title": "The library of signatures",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "path": "src",
@@ -1274,6 +1300,146 @@
           "tag": "en-GB"
         }
       }
+    },
+    {
+      "id": "workspace.GitOfTheScenarios",
+      "kind": "binding",
+      "title": "Git in the scenarios",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "context": "A person's git configuration is theirs, on their machine: the scenarios say what it holds."
+      }
+    },
+    {
+      "id": "workspace.NeedsOfTheScenarios",
+      "kind": "binding",
+      "title": "What the scenarios ask of a person",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "context": "A project that takes SignsAsTheirs chooses it as an add-on of PersonNeeds: the scenario reaches it as such a project does, through the extension point."
+      }
+    },
+    {
+      "id": "workspace.SignedCommits",
+      "kind": "standard",
+      "title": "Each commit signed",
+      "fields": {
+        "owner": "trame",
+        "source": "Git manual: git-config (commit.gpgSign: a boolean, whether every commit is signed)",
+        "url": "https://git-scm.com/docs/git-config#Documentation/git-config.txt-commitgpgSign",
+        "constants": {
+          "each": {
+            "value": "commit.gpgsign",
+            "meaning": "Whether git signs every commit"
+          },
+          "on": {
+            "value": "true",
+            "meaning": "It does"
+          }
+        }
+      }
+    },
+    {
+      "id": "workspace.SignedWhereTheyWork",
+      "kind": "adr",
+      "title": "A person's workspace signs as them",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "context": "A person's commits and evidence are signed by the key git signs with where they work: on rtx2, ghalaax's key in the machine's configuration and claude's in the repository's; a key their actor does not declare, or GitHub does not publish as theirs, signs nothing anyone counts.",
+        "consequences": "SignsAsTheirs, an add-on of trame doctor --by, reads the key at hand (SigningKeys) and git's settings (std's GitSettings): each commit signed by SSH, with a key the actor declares, which each place they are known at publishes (PublishedKeys); it changes nothing, and says the line that corrects what is wrong.",
+        "rejected": {
+          "doctor corrects git's configuration": "decided by ghalaax on 28 December: doctor asks, and says the line; trame join will make what lacks",
+          "Only the keys declared, checked at each merge (KeysAsPublished)": "a workspace that signs with another key, or not at all, is found only when its records fail to count"
+        }
+      }
+    },
+    {
+      "id": "workspace.SignsAsTheirs",
+      "kind": "function",
+      "title": "The workspace signs as its person",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "keys": "seals.SigningKeys",
+          "git": "std/repository.GitSettings",
+          "commits": "workspace.SignedCommits",
+          "published": "published.PublishedKeys",
+          "counts": "std/algebra.Counts",
+          "say": "workspace.WorkspaceWords"
+        },
+        "body": "(function)"
+      }
+    },
+    {
+      "id": "workspace.WorkspaceChecks",
+      "kind": "catalog",
+      "title": "What the scenario of the workspace checks",
+      "fields": {
+        "owner": "trame",
+        "messages": "(function)"
+      }
+    },
+    {
+      "id": "workspace.WorkspaceSamples",
+      "kind": "decision",
+      "title": "A workspace as a scenario sets it",
+      "fields": {
+        "owner": "trame",
+        "value": {
+          "person": {
+            "handle": "ada",
+            "identities": {
+              "github": "ada"
+            },
+            "keys": [
+              "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAdaAdaAdaAdaAdaAdaAdaAdaAdaAdaAdaAdaAdaAda"
+            ],
+            "tokens": {},
+            "today": "2026-12-28"
+          },
+          "key": {
+            "file": "/home/ada/.ssh/signing",
+            "public": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAdaAdaAdaAdaAdaAdaAdaAdaAdaAdaAdaAdaAdaAda"
+          },
+          "other": {
+            "file": "/home/ada/.ssh/id_ed25519",
+            "public": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOtherOtherOtherOtherOtherOtherOtherOther"
+          }
+        }
+      }
+    },
+    {
+      "id": "workspace.WorkspaceSignsAsItsPerson",
+      "kind": "scenario",
+      "title": "A workspace signs as its person, or says why not",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "needs": "std/tooling.PersonNeeds",
+          "keys": "seals.KeysKept",
+          "git": "std/repository.GitSettingsKept",
+          "published": "keys.KeysPublishedKept",
+          "commits": "workspace.SignedCommits",
+          "data": "workspace.WorkspaceSamples",
+          "say": "workspace.WorkspaceWords",
+          "checks": "workspace.WorkspaceChecks"
+        },
+        "body": "(function)"
+      }
+    },
+    {
+      "id": "workspace.WorkspaceWords",
+      "kind": "catalog",
+      "title": "What the library says of a person's workspace",
+      "fields": {
+        "owner": "trame",
+        "messages": "(function)"
+      }
     }
   ],
   "edges": [
@@ -1614,6 +1780,36 @@
     },
     {
       "from": "releases.R0_3_0",
+      "to": "product.VersionsThatHold",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_4_0",
+      "to": "product.KeysAsPublished",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_4_0",
+      "to": "product.SealedAsChosen",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_4_0",
+      "to": "product.VersionsThatHold",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_4_1",
+      "to": "product.KeysAsPublished",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_4_1",
+      "to": "product.SealedAsChosen",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_4_1",
       "to": "product.VersionsThatHold",
       "kind": "serves"
     },
@@ -2216,6 +2412,141 @@
       "from": "taken.TakenFromTheLibraries",
       "to": "taken.PublishedTaken",
       "kind": "appliedBy"
+    },
+    {
+      "from": "workspace.GitOfTheScenarios",
+      "to": "scenarios.Test",
+      "kind": "environments"
+    },
+    {
+      "from": "workspace.GitOfTheScenarios",
+      "to": "product.KeysAsPublished",
+      "kind": "serves"
+    },
+    {
+      "from": "workspace.NeedsOfTheScenarios",
+      "to": "workspace.SignsAsTheirs",
+      "kind": "chooses"
+    },
+    {
+      "from": "workspace.NeedsOfTheScenarios",
+      "to": "scenarios.Test",
+      "kind": "environments"
+    },
+    {
+      "from": "workspace.NeedsOfTheScenarios",
+      "to": "product.KeysAsPublished",
+      "kind": "serves"
+    },
+    {
+      "from": "workspace.SignedCommits",
+      "to": "product.KeysAsPublished",
+      "kind": "serves"
+    },
+    {
+      "from": "workspace.SignedWhereTheyWork",
+      "to": "product.KeysAsPublished",
+      "kind": "serves"
+    },
+    {
+      "from": "workspace.SignedWhereTheyWork",
+      "to": "workspace.SignsAsTheirs",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "workspace.SignedWhereTheyWork",
+      "to": "workspace.GitOfTheScenarios",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "workspace.SignedWhereTheyWork",
+      "to": "workspace.NeedsOfTheScenarios",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "workspace.SignsAsTheirs",
+      "to": "product.KeysAsPublished",
+      "kind": "serves"
+    },
+    {
+      "from": "workspace.SignsAsTheirs",
+      "to": "seals.SigningKeys",
+      "kind": "deps"
+    },
+    {
+      "from": "workspace.SignsAsTheirs",
+      "to": "workspace.SignedCommits",
+      "kind": "deps"
+    },
+    {
+      "from": "workspace.SignsAsTheirs",
+      "to": "published.PublishedKeys",
+      "kind": "deps"
+    },
+    {
+      "from": "workspace.SignsAsTheirs",
+      "to": "workspace.WorkspaceWords",
+      "kind": "deps"
+    },
+    {
+      "from": "workspace.WorkspaceChecks",
+      "to": "words.WordsLanguage",
+      "kind": "language"
+    },
+    {
+      "from": "workspace.WorkspaceSignsAsItsPerson",
+      "to": "workspace.SignsAsTheirs",
+      "kind": "verifies"
+    },
+    {
+      "from": "workspace.WorkspaceSignsAsItsPerson",
+      "to": "seals.KeyInMemory",
+      "kind": "verifies"
+    },
+    {
+      "from": "workspace.WorkspaceSignsAsItsPerson",
+      "to": "keys.KeysPublishedHere",
+      "kind": "verifies"
+    },
+    {
+      "from": "workspace.WorkspaceSignsAsItsPerson",
+      "to": "scenarios.Test",
+      "kind": "env"
+    },
+    {
+      "from": "workspace.WorkspaceSignsAsItsPerson",
+      "to": "seals.KeysKept",
+      "kind": "deps"
+    },
+    {
+      "from": "workspace.WorkspaceSignsAsItsPerson",
+      "to": "keys.KeysPublishedKept",
+      "kind": "deps"
+    },
+    {
+      "from": "workspace.WorkspaceSignsAsItsPerson",
+      "to": "workspace.SignedCommits",
+      "kind": "deps"
+    },
+    {
+      "from": "workspace.WorkspaceSignsAsItsPerson",
+      "to": "workspace.WorkspaceSamples",
+      "kind": "deps"
+    },
+    {
+      "from": "workspace.WorkspaceSignsAsItsPerson",
+      "to": "workspace.WorkspaceWords",
+      "kind": "deps"
+    },
+    {
+      "from": "workspace.WorkspaceSignsAsItsPerson",
+      "to": "workspace.WorkspaceChecks",
+      "kind": "deps"
+    },
+    {
+      "from": "workspace.WorkspaceWords",
+      "to": "words.WordsLanguage",
+      "kind": "language"
     }
   ],
   "open": []

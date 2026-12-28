@@ -82,7 +82,7 @@ Source: Node.js documentation: Command-line API (--import, NODE_NO_WARNINGS), ch
 
 - Maintained by: trame
 - Serves: [A published value is cited, not copied](product.md#CitedNotCopied)
-- Used by: [npm on the machine](../.trame/npm/docs/registry.md#NpmOnTheMachine), [The automatic merge, by GitHub's command line](repository.md#AutoMergeByGitHubCli), [The automatic merge, in a session of Claude Code](repository.md#AutoMergeInAClaudeSession), [Git's branches](repository.md#GitCliBranches), [GitHub's pull requests, by its command line](repository.md#GitHubCliPullRequests), [GitHub's command line](repository.md#GitHubCliRepository), [GitHub's command line, for runs](repository.md#GitHubCliRuns), [Programs run by Node](tooling.md#NodeProgramRuns)
+- Used by: [npm on the machine](../.trame/npm/docs/registry.md#NpmOnTheMachine), [The automatic merge, by GitHub's command line](repository.md#AutoMergeByGitHubCli), [The automatic merge, in a session of Claude Code](repository.md#AutoMergeInAClaudeSession), [Git's branches](repository.md#GitCliBranches), [Git's configuration of the workspace](repository.md#GitConfigOfTheWorkspace), [GitHub's pull requests, by its command line](repository.md#GitHubCliPullRequests), [GitHub's command line](repository.md#GitHubCliRepository), [GitHub's command line, for runs](repository.md#GitHubCliRuns), [Programs run by Node](tooling.md#NodeProgramRuns)
 
 <a id="NodeEncodings"></a>
 
@@ -101,7 +101,7 @@ Source: Node.js documentation, Buffer: buffers and character encodings · `https
 
 - Maintained by: trame
 - Serves: [A published value is cited, not copied](product.md#CitedNotCopied)
-- Used by: [Style sheets beside the library](../.trame/documents/docs/page.md#SheetsBesideTheLibrary), [npm on the machine](../.trame/npm/docs/registry.md#NpmOnTheMachine), [GitHub's command line, for runs](repository.md#GitHubCliRuns), [A token a file holds](repository.md#TokenInAFile), [The machine's files](tooling.md#MachineFiles)
+- Used by: [Style sheets beside the library](../.trame/documents/docs/page.md#SheetsBesideTheLibrary), [npm on the machine](../.trame/npm/docs/registry.md#NpmOnTheMachine), [Git's configuration of the workspace](repository.md#GitConfigOfTheWorkspace), [GitHub's command line, for runs](repository.md#GitHubCliRuns), [A token a file holds](repository.md#TokenInAFile), [The machine's files](tooling.md#MachineFiles)
 
 <a id="NodeEvents"></a>
 

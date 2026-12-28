@@ -2768,3 +2768,18 @@ export const G185 = release({
   archive: "041b04337ea0ec0c",
   assembledBy: G184,
 })
+
+/**
+ * Generation 186
+ */
+export const G186 = release({
+  owner: "trame",
+  component: TrameCli,
+  version: "g186",
+  date: "2026-12-28",
+  what: "A command receives every actor the graph declares, a library's too (Compilation.actors), and trame doctor --by gives the person's declared keys with their tokens (PersonAsked.keys)",
+  fingerprint: "cc116f3dfe0b4224",
+  language: "shared",
+  archive: "d84f0593706b2288",
+  assembledBy: G185,
+})

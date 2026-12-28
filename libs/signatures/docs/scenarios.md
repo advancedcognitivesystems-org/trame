@@ -219,8 +219,8 @@ Where the library's scenarios run, and its build evaluates.
 
 - Owner: trame
 - The build evaluates here: true
-- Scenarios: [Keys as their people publish them](keys.md#KeysAsTheirPeoplePublish), [Keys not as published](keys.md#KeysNotAsPublished), [Records sealed in the project's order](#SealedInTheProjectsOrder), [Signatures checked by Node.js](#SignaturesChecked)
-- Technical choices: [Compiled by the engine that plays them](keys.md#KeysCompiledByTheEngine), [Keys published in the scenarios](keys.md#KeysOfTheScenarios), [Played on the project whose people sign](keys.md#PlayedOnTheKeyedProject), [Every way checked](#EveryWayChecked), [The key at hand, in memory](#KeyOfTheScenarios), [Judged as the language says](#LanguageJudgment), [Sealed as a project would](#SealedInOrder)
+- Scenarios: [Keys as their people publish them](keys.md#KeysAsTheirPeoplePublish), [Keys not as published](keys.md#KeysNotAsPublished), [Records sealed in the project's order](#SealedInTheProjectsOrder), [Signatures checked by Node.js](#SignaturesChecked), [A workspace signs as its person, or says why not](workspace.md#WorkspaceSignsAsItsPerson)
+- Technical choices: [Compiled by the engine that plays them](keys.md#KeysCompiledByTheEngine), [Keys published in the scenarios](keys.md#KeysOfTheScenarios), [Played on the project whose people sign](keys.md#PlayedOnTheKeyedProject), [Every way checked](#EveryWayChecked), [The key at hand, in memory](#KeyOfTheScenarios), [Judged as the language says](#LanguageJudgment), [Sealed as a project would](#SealedInOrder), [Git in the scenarios](workspace.md#GitOfTheScenarios), [What the scenarios ask of a person](workspace.md#NeedsOfTheScenarios)
 
 ## Scenarios
 

@@ -69,3 +69,35 @@ Its version leaves how it is made out: where its packages come from, its release
 
 - Released by: trame
 - Serves: [Keys as their people publish them](product.md#KeysAsPublished), [Evidence sealed as its project chooses](product.md#SealedAsChosen), [Versions that hold](product.md#VersionsThatHold)
+
+<a id="R0_4_0"></a>
+
+### Version 0.4.0
+
+`R0_4_0` · `src/releases.ts:64`
+
+Whether a person's workspace signs as them, an add-on of trame doctor --by (SignsAsTheirs): git signs each commit there by SSH, with a key their actor declares, published where they are known, or the line that corrects it; trame keys reads every actor the graph declares, a library's too (g186's actors)
+
+- Version: `0.4.0`
+- Released on: 28 December 2026
+- Fingerprint: `3e11729cbe5c8f14`
+- Language: the repository's, shared
+
+- Released by: trame
+- Serves: [Keys as their people publish them](product.md#KeysAsPublished), [Evidence sealed as its project chooses](product.md#SealedAsChosen), [Versions that hold](product.md#VersionsThatHold)
+
+<a id="R0_4_1"></a>
+
+### Version 0.4.1
+
+`R0_4_1` · `src/releases.ts:77`
+
+The scenario of a person's workspace reaches SignsAsTheirs through PersonNeeds, as a project that takes it does: played again in Trame, it reached the add-on directly
+
+- Version: `0.4.1`
+- Released on: 28 December 2026
+- Fingerprint: `0c5e8312b5ec0dd7`
+- Language: the repository's, shared
+
+- Released by: trame
+- Serves: [Keys as their people publish them](product.md#KeysAsPublished), [Evidence sealed as its project chooses](product.md#SealedAsChosen), [Versions that hold](product.md#VersionsThatHold)

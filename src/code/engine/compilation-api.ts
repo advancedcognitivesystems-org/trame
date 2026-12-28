@@ -161,6 +161,8 @@ const body = (deps: Deps) => {
       all: (kind?: string) => g.all(kind).where((v) => v.library === undefined),
       // Who answers for an owner, on the whole graph: a library's team too (since g184).
       answering: (owner: string | undefined) => answeringFor(g, owner),
+      // The actors the graph declares, a library's too (since g186).
+      actors: () => g.all(KindName.actor).nodes(),
       modules: () => c.modules.map((id) => ({ id, title: c.moduleTitle.get(id) ?? id })),
       libraries: (): LibraryInfo[] => c.libraries.map((lib) => ({
         name: lib.name,

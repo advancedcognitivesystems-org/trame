@@ -264,7 +264,8 @@ How a version becomes available is declared in the graph, with the kinds `role`,
 - An extension point (`extensionPoint<C>`, g120) is answered by every realization one choice makes, in its order
   (pattern `Plugin`): `trame doctor` asks the add-ons of std's `MachineNeeds`, and with `--by <handle>` those of
   `PersonNeeds` for that person (g185: the tokens their actor declares, by platform, where each lives and its end,
-  never the token; GitHub says whose it is, what it holds, when it ends), `trame init` calls those of
+  never the token; GitHub says whose it is, what it holds, when it ends; g186: git signs each commit there with a key the
+  actor declares, published, with an address GitHub verifies), `trame init` calls those of
   `ProjectRepairs`. `trame init` in a project repairs it: only what lacks, never over a file, nothing the second time.
   A check with `command: EngineCommand.doctor` (g122) proves the project's add-ons to doctor; `trame ship` runs it.
   Questions of the machine without a provider (system, Node, Git) are in `libs/machine`, settings by the project's port

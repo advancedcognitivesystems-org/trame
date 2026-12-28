@@ -72,7 +72,7 @@ What a scenario says is published, by login.
 | [Local](taken.md#Local) | none | — |
 
 - Owner: trame
-- Used by: [Keys as their people publish them](#KeysAsTheirPeoplePublish), [Keys not as published](#KeysNotAsPublished)
+- Used by: [Keys as their people publish them](#KeysAsTheirPeoplePublish), [Keys not as published](#KeysNotAsPublished), [A workspace signs as its person, or says why not](workspace.md#WorkspaceSignsAsItsPerson)
 - Implemented by: [Keys published in memory](#KeysPublishedHere)
 
 ## Functions
@@ -90,7 +90,7 @@ On GitHub, as a scenario publishes them: a login it published nothing for is ans
 - Body: inline, in the declaration
 - Serves: [Keys as their people publish them](product.md#KeysAsPublished)
 - Implements: [Where keys are published](published.md#PublishedKeys), [The keys a scenario publishes](#KeysPublishedKept)
-- Verified by: [Keys as their people publish them](#KeysAsTheirPeoplePublish), [Keys not as published](#KeysNotAsPublished)
+- Verified by: [Keys as their people publish them](#KeysAsTheirPeoplePublish), [Keys not as published](#KeysNotAsPublished), [A workspace signs as its person, or says why not](workspace.md#WorkspaceSignsAsItsPerson)
 - Chosen by: [Keys published in the scenarios](#KeysOfTheScenarios)
 
 <a id="TheKeyedProject"></a>

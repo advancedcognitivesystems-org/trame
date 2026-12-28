@@ -2,15 +2,15 @@
 
 *Every branch of the product's code (each if, conditional expression, switch, logical operator outside a condition and catch), classed by what decides it, as of 28 December 2026. A word of a decision compared is a way of doing chosen inside a body: a strategy hidden there, refused until it is a strategy of a port that a binding chooses. The others are catalogued, the classes the product's scenarios must run both ways first.*
 
-> **259 branches in 48 bodies; 0 strategies hidden**
+> **261 branches in 49 bodies; 0 strategies hidden**
 
 | Class | What decides it | Branches |
 |---|---|---|
 | Word of a decision | A decided value compared with a word: a way of doing chosen inside the body, refused | 0 |
 | Rule | A decided value against what the body receives or is answered: a rule of the product | 46 |
-| Data | What the body receives, or what a port answers with it: the product's data | 161 |
+| Data | What the body receives, or what a port answers with it: the product's data | 162 |
 | Decided | A decided value alone: a flag, a threshold | 0 |
-| Answer | What a port answers alone, or a failure caught | 18 |
+| Answer | What a port answers alone, or a failure caught | 19 |
 | Own workings | Nothing the graph passes: the body's constants and its own values | 34 |
 
 <a id="rule"></a>
@@ -91,6 +91,7 @@ What the body receives, or what a port answers with it: the product's data
 | [Branches kept in memory](repository.md#BranchesInMemory) | 2 | 0 |
 | [An environment compared with its settings](repository.md#EnvironmentCompared) | 4 | 0 |
 | [Git's branches](repository.md#GitCliBranches) | 3 | 0 |
+| [Git's configuration of the workspace](repository.md#GitConfigOfTheWorkspace) | 1 | 0 |
 | [GitHub's pull requests, by its command line](repository.md#GitHubCliPullRequests) | 17 | 0 |
 | [GitHub's command line](repository.md#GitHubCliRepository) | 22 | 0 |
 | [GitHub's command line, for runs](repository.md#GitHubCliRuns) | 4 | 0 |
@@ -127,6 +128,7 @@ What a port answers alone, or a failure caught
 | [Propagate](commands.md#Propagate) | 4 | 0 |
 | [The browser keeps the preferences](platform.md#BrowserPreferences) | 2 | 0 |
 | [The browser keeps the screen awake](platform.md#BrowserWakeLock) | 1 | 0 |
+| [Git's configuration of the workspace](repository.md#GitConfigOfTheWorkspace) | 1 | 0 |
 | [A token a file holds](repository.md#TokenInAFile) | 1 | 0 |
 
 <a id="internal"></a>

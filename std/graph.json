@@ -3817,10 +3817,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "trame",
-        "version": "185",
+        "version": "186",
         "joins": "language",
         "from": "path",
-        "at": "../generations/g185"
+        "at": "../generations/g186"
       },
       "diagnostics": []
     },
@@ -5374,6 +5374,21 @@
       "diagnostics": []
     },
     {
+      "id": "releases.R0_64_0",
+      "kind": "release",
+      "title": "Version 0.64.0",
+      "source": "src/releases.ts:961",
+      "fields": {
+        "owner": "trame",
+        "version": "0.64.0",
+        "date": "2026-12-28",
+        "what": "Git's settings where a person works: GitSettings, read by git config --get where a command runs (GitConfigOfTheWorkspace) or kept in memory (GitSettingsInMemory), with git's variables (GitConfiguration); an identity's address (IdentityPlaces: email)",
+        "fingerprint": "3e6edfc0a782ade2",
+        "language": "shared"
+      },
+      "diagnostics": []
+    },
+    {
       "id": "releases.R0_7_0",
       "kind": "release",
       "title": "Version 0.7.0",
@@ -5710,6 +5725,56 @@
           "forwardOnly": {
             "value": "--ff-only",
             "meaning": "Only by moving the branch forward: refused if it would need a merge commit"
+          }
+        }
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "repository.GitConfigOfTheWorkspace",
+      "kind": "implementation",
+      "title": "Git's configuration of the workspace",
+      "source": "src/repository.ts:1461",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "git": "repository.GitCommandLine",
+          "config": "repository.GitConfiguration",
+          "cli": "system.NodeCli",
+          "encodings": "system.NodeEncodings"
+        },
+        "body": {
+          "file": "./code/platform/git-config-of-the-workspace.ts",
+          "language": "typescript"
+        }
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "repository.GitConfiguration",
+      "kind": "standard",
+      "title": "Git's configuration, read",
+      "source": "src/repository.ts:1430",
+      "fields": {
+        "owner": "trame",
+        "source": "Git manual: git-config (--get: the value of a variable, the repository's file over the global one; --local; user.email)",
+        "url": "https://git-scm.com/docs/git-config",
+        "constants": {
+          "config": {
+            "value": "config",
+            "meaning": "Reads and writes git's configuration"
+          },
+          "get": {
+            "value": "--get",
+            "meaning": "The value of one variable, as git reads it there"
+          },
+          "local": {
+            "value": "--local",
+            "meaning": "In the repository's own configuration"
+          },
+          "email": {
+            "value": "user.email",
+            "meaning": "The address a commit carries, its author's and its committer's"
           }
         }
       },
@@ -6390,6 +6455,61 @@
       "diagnostics": []
     },
     {
+      "id": "repository.GitReadWhereThePersonWorks",
+      "kind": "adr",
+      "title": "Git's settings, read where the person works",
+      "source": "src/repository.ts:1498",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "context": "Whether a person's commits are signed, by which key and with which address, git's configuration says where they work: the repository's own, over the person's (on rtx2, ghalaax's global configuration and claude's in the repository).",
+        "consequences": "GitSettings reads one variable as git reads it there: GitConfigOfTheWorkspace by git config --get where a command runs, GitSettingsInMemory in a scenario; what checks a person's workspace reads it, never a file of git's.",
+        "rejected": {
+          "git's files read by hand": "git's order of its files (the repository's, the person's, the system's, an include) is git's to say"
+        }
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "repository.GitSettings",
+      "kind": "port",
+      "title": "Git's settings where the person works",
+      "source": "src/repository.ts:1454",
+      "fields": {
+        "owner": "trame",
+        "declaredEffects": {
+          "get": [
+            "read",
+            "process"
+          ]
+        }
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "repository.GitSettingsInMemory",
+      "kind": "function",
+      "title": "Git's settings in memory",
+      "source": "src/repository.ts:1482",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "body": "(function)"
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "repository.GitSettingsKept",
+      "kind": "port",
+      "title": "Git's settings a scenario sets",
+      "source": "src/repository.ts:1476",
+      "fields": {
+        "owner": "trame",
+        "declaredEffects": []
+      },
+      "diagnostics": []
+    },
+    {
       "id": "repository.HistoryOnGitHub",
       "kind": "function",
       "title": "A project's history on GitHub",
@@ -6430,7 +6550,8 @@
       "fields": {
         "owner": "trame",
         "words": {
-          "github": "Its login on GitHub"
+          "github": "Its login on GitHub",
+          "email": "The address its commits carry, when it is not the one its platform gives it (std 0.64.0)"
         }
       },
       "diagnostics": []
@@ -7650,6 +7771,63 @@
       "fields": {
         "owner": "trame",
         "context": "The library offers one format of its own; Markdown and text are libs/documents', which projects choose beside it."
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "scenarios.GitSettingsAsSet",
+      "kind": "scenario",
+      "title": "Git's settings kept in memory",
+      "source": "src/scenarios.ts:1564",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "git": "repository.GitSettings",
+          "kept": "repository.GitSettingsKept",
+          "data": "scenarios.GitSettingsSamples",
+          "checks": "scenarios.GitSettingsChecks"
+        },
+        "body": "(function)"
+      },
+      "result": [
+        {
+          "name": "a variable nobody set is not there",
+          "status": "passed"
+        },
+        {
+          "name": "a variable set is read as set",
+          "status": "passed"
+        },
+        {
+          "name": "a variable unset is no longer there",
+          "status": "passed"
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "id": "scenarios.GitSettingsChecks",
+      "kind": "catalog",
+      "title": "What the scenario of git's settings checks",
+      "source": "src/scenarios.ts:1550",
+      "fields": {
+        "owner": "trame",
+        "messages": "(function)"
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "scenarios.GitSettingsSamples",
+      "kind": "decision",
+      "title": "A variable of git's configuration, as a scenario sets it",
+      "source": "src/scenarios.ts:1545",
+      "fields": {
+        "owner": "trame",
+        "value": {
+          "name": "user.email",
+          "value": "ada@example.org"
+        }
       },
       "diagnostics": []
     },
@@ -9413,6 +9591,11 @@
             "obligation": "sdlc.DecisionsApplied"
           },
           {
+            "node": "repository.GitReadWhereThePersonWorks",
+            "via": "repository.GitConfigOfTheWorkspace",
+            "obligation": "sdlc.DecisionsApplied"
+          },
+          {
             "node": "repository.HistoryWhereTheRepositoryKeepsIt",
             "via": "repository.HistoryOnGitHub",
             "obligation": "sdlc.DecisionsApplied"
@@ -9550,6 +9733,11 @@
           {
             "node": "scenarios.EnvironmentInMemoryKeeps",
             "via": "repository.EnvironmentCompared",
+            "obligation": "sdlc.FunctionsVerified"
+          },
+          {
+            "node": "scenarios.GitSettingsAsSet",
+            "via": "repository.GitSettingsInMemory",
             "obligation": "sdlc.FunctionsVerified"
           },
           {
@@ -9771,6 +9959,8 @@
           "repository.EvidenceArtefacts",
           "repository.GitCliBranches",
           "repository.GitCommandLine",
+          "repository.GitConfigOfTheWorkspace",
+          "repository.GitConfiguration",
           "repository.GitHubAutoMerge",
           "repository.GitHubCliPullRequests",
           "repository.GitHubCliRepository",
@@ -9781,6 +9971,10 @@
           "repository.GitHubRepositoryApi",
           "repository.GitHubRunsAgain",
           "repository.GitHubRunsCli",
+          "repository.GitReadWhereThePersonWorks",
+          "repository.GitSettings",
+          "repository.GitSettingsInMemory",
+          "repository.GitSettingsKept",
           "repository.HistoryOnGitHub",
           "repository.HistoryWhereTheRepositoryKeepsIt",
           "repository.IdentityPlaces",
@@ -9844,6 +10038,9 @@
           "scenarios.EachWayOfMergingPlayed",
           "scenarios.EnvironmentInMemoryKeeps",
           "scenarios.FormatsOfTheScenarios",
+          "scenarios.GitSettingsAsSet",
+          "scenarios.GitSettingsChecks",
+          "scenarios.GitSettingsSamples",
           "scenarios.HistoryOfTheScenarios",
           "scenarios.HistoryOnGitHubPlayed",
           "scenarios.HowTheScenariosRun",
@@ -10023,7 +10220,7 @@
       "kind": "artifact",
       "title": "The npm workflow",
       "source": "src/sdlc.ts:189",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "path": "../.github/workflows/std-npm.yml",
@@ -10033,7 +10230,9 @@
         "path": "../.github/workflows/std-npm.yml",
         "code": "b18e6ca5"
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
+      ]
     },
     {
       "id": "sdlc.OnNpm",
@@ -10175,6 +10374,8 @@
           "repository.EvidenceArtefacts",
           "repository.GitCliBranches",
           "repository.GitCommandLine",
+          "repository.GitConfigOfTheWorkspace",
+          "repository.GitConfiguration",
           "repository.GitHubAutoMerge",
           "repository.GitHubCliPullRequests",
           "repository.GitHubCliRepository",
@@ -10185,6 +10386,10 @@
           "repository.GitHubRepositoryApi",
           "repository.GitHubRunsAgain",
           "repository.GitHubRunsCli",
+          "repository.GitReadWhereThePersonWorks",
+          "repository.GitSettings",
+          "repository.GitSettingsInMemory",
+          "repository.GitSettingsKept",
           "repository.HistoryOnGitHub",
           "repository.HistoryWhereTheRepositoryKeepsIt",
           "repository.IdentityPlaces",
@@ -10248,6 +10453,9 @@
           "scenarios.EachWayOfMergingPlayed",
           "scenarios.EnvironmentInMemoryKeeps",
           "scenarios.FormatsOfTheScenarios",
+          "scenarios.GitSettingsAsSet",
+          "scenarios.GitSettingsChecks",
+          "scenarios.GitSettingsSamples",
           "scenarios.HistoryOfTheScenarios",
           "scenarios.HistoryOnGitHubPlayed",
           "scenarios.HowTheScenariosRun",
@@ -10450,7 +10658,7 @@
       "kind": "artifact",
       "title": "The pull requests' workflow",
       "source": "src/sdlc.ts:154",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "path": "../.github/workflows/std-pull-request.yml",
@@ -10460,7 +10668,9 @@
         "path": "../.github/workflows/std-pull-request.yml",
         "code": "e4cd9852"
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
+      ]
     },
     {
       "id": "sdlc.RequirementsServed",
@@ -10487,7 +10697,7 @@
       "kind": "shipment",
       "title": "The files that run it elsewhere",
       "source": "src/sdlc.ts:203",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "target": "repository"
@@ -10501,7 +10711,10 @@
           "sdlc.PullRequestWorkflow"
         ]
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: To ship: The npm workflow is unknown",
+        "warning: To ship: The pull requests' workflow is unknown"
+      ]
     },
     {
       "id": "sdlc.StatementsPublished",
@@ -10557,7 +10770,7 @@
       },
       "result": {
         "path": "src",
-        "code": "2caaae2e"
+        "code": "854292fe"
       },
       "diagnostics": []
     },
@@ -17367,6 +17580,46 @@
       "kind": "serves"
     },
     {
+      "from": "releases.R0_64_0",
+      "to": "product.CallersNamed",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_64_0",
+      "to": "product.ChosenCommands",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_64_0",
+      "to": "product.CitedNotCopied",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_64_0",
+      "to": "product.KnownDesigns",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_64_0",
+      "to": "product.RealizedOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_64_0",
+      "to": "product.SharedOperations",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_64_0",
+      "to": "product.SharedRules",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_64_0",
+      "to": "product.VersionsThatHold",
+      "kind": "serves"
+    },
+    {
       "from": "releases.R0_7_0",
       "to": "product.CitedNotCopied",
       "kind": "serves"
@@ -17607,6 +17860,36 @@
       "kind": "serves"
     },
     {
+      "from": "repository.GitConfigOfTheWorkspace",
+      "to": "repository.GitSettings",
+      "kind": "implements"
+    },
+    {
+      "from": "repository.GitConfigOfTheWorkspace",
+      "to": "repository.GitCommandLine",
+      "kind": "deps"
+    },
+    {
+      "from": "repository.GitConfigOfTheWorkspace",
+      "to": "repository.GitConfiguration",
+      "kind": "deps"
+    },
+    {
+      "from": "repository.GitConfigOfTheWorkspace",
+      "to": "system.NodeCli",
+      "kind": "deps"
+    },
+    {
+      "from": "repository.GitConfigOfTheWorkspace",
+      "to": "system.NodeEncodings",
+      "kind": "deps"
+    },
+    {
+      "from": "repository.GitConfiguration",
+      "to": "product.CitedNotCopied",
+      "kind": "serves"
+    },
+    {
       "from": "repository.GitHubAutoMerge",
       "to": "product.CitedNotCopied",
       "kind": "serves"
@@ -17795,6 +18078,41 @@
       "from": "repository.GitHubRunsCli",
       "to": "product.CitedNotCopied",
       "kind": "serves"
+    },
+    {
+      "from": "repository.GitReadWhereThePersonWorks",
+      "to": "product.RealizedOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "repository.GitReadWhereThePersonWorks",
+      "to": "repository.GitConfigOfTheWorkspace",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "repository.GitReadWhereThePersonWorks",
+      "to": "repository.GitSettingsInMemory",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "repository.GitReadWhereThePersonWorks",
+      "to": "repository.GitSettings",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "repository.GitSettingsInMemory",
+      "to": "product.RealizedOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "repository.GitSettingsInMemory",
+      "to": "repository.GitSettings",
+      "kind": "implements"
+    },
+    {
+      "from": "repository.GitSettingsInMemory",
+      "to": "repository.GitSettingsKept",
+      "kind": "implements"
     },
     {
       "from": "repository.HistoryOnGitHub",
@@ -18592,6 +18910,41 @@
       "kind": "serves"
     },
     {
+      "from": "scenarios.GitSettingsAsSet",
+      "to": "repository.GitSettingsInMemory",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.GitSettingsAsSet",
+      "to": "scenarios.Test",
+      "kind": "env"
+    },
+    {
+      "from": "scenarios.GitSettingsAsSet",
+      "to": "repository.GitSettings",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.GitSettingsAsSet",
+      "to": "repository.GitSettingsKept",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.GitSettingsAsSet",
+      "to": "scenarios.GitSettingsSamples",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.GitSettingsAsSet",
+      "to": "scenarios.GitSettingsChecks",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.GitSettingsChecks",
+      "to": "tooling.CommandLanguage",
+      "kind": "language"
+    },
+    {
       "from": "scenarios.HistoryOfTheScenarios",
       "to": "repository.HistoryOnGitHub",
       "kind": "chooses"
@@ -18704,6 +19057,11 @@
     {
       "from": "scenarios.InMemory",
       "to": "tooling.FilesInMemory",
+      "kind": "chooses"
+    },
+    {
+      "from": "scenarios.InMemory",
+      "to": "repository.GitSettingsInMemory",
       "kind": "chooses"
     },
     {

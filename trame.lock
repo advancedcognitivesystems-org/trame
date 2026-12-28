@@ -1131,6 +1131,12 @@
       "statement": "b9f8538c",
       "rejected": "b82044d6"
     },
+    "sdlc.SignedAsTheirPerson": {
+      "statement": "a07c48e2",
+      "context": "b285f2f8",
+      "consequences": "1a9cbd31",
+      "rejected": "8641ec75"
+    },
     "sdlc.SiteOnGitHub": {
       "statement": "459fe02f",
       "rejected": "e31d8fbc"

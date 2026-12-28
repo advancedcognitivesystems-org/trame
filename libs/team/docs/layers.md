@@ -45,13 +45,13 @@ flowchart TB
   end
   subgraph sdlc["Team · SDLC"]
     n29["What people decided is merged by a person<br/><small>Architecture decision</small>"]:::held
-    n30["The next version<br/><small>Shipment</small>"]:::held
+    n30["The next version<br/><small>Shipment</small>"]:::unknown
     n31["Merged once it holds, unless people decided<br/><small>Technical choice</small>"]:::held
     n32["How a pull request is checked on GitHub<br/><small>Decision</small>"]:::neutral
     n33["The pull requests' workflow<br/><small>Artefact</small>"]:::held
     n34["The files that run it elsewhere<br/><small>Shipment</small>"]:::held
     n35["What it states, published<br/><small>Obligation</small>"]:::neutral
-    n36["The people of the repository<br/><small>Artefact</small>"]:::held
+    n36["The people of the repository<br/><small>Artefact</small>"]:::unknown
     n37["How a version is made<br/><small>Policy</small>"]:::neutral
   end
   subgraph taken["Team · What it takes"]

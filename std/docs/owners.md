@@ -4,7 +4,7 @@
 
 | Owner | To decide or settle | Errors | To watch | Owns |
 |---|---|---|---|---|
-| trame | 0 | 0 | 2 | 444 |
+| trame | 0 | 0 | 6 | 454 |
 
 <a id="trame"></a>
 
@@ -13,6 +13,10 @@
 | Severity | Code | What | Where | Owner | Consequence |
 |---|---|---|---|---|---|
 | warning | `coverage-awaited` | 24 nodes of code a scenario or a rule's cases check, with branches they must run each way, and no measure of what they run that speaks of the code as it is: trame coverage measures it | evidence | trame |  |
+| warning | `artifact-stale` | Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again | [The npm workflow](sdlc.md#NpmWorkflow) | trame |  |
+| warning | `artifact-stale` | Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again | [The pull requests' workflow](sdlc.md#PullRequestWorkflow) | trame |  |
+| warning | `shipment-awaits` | To ship: The npm workflow is unknown | [The files that run it elsewhere](sdlc.md#RunnersWritten) | trame |  |
+| warning | `shipment-awaits` | To ship: The pull requests' workflow is unknown | [The files that run it elsewhere](sdlc.md#RunnersWritten) | trame |  |
 | warning | `port-unrealized` | No realization, in any environment | [Where a package comes from](tooling.md#PackageSources) | trame |  |
 
 ### Owns
@@ -203,6 +207,7 @@
 | [Version 0.61.0](releases.md#R0_61_0) | Release |  |
 | [Version 0.62.0](releases.md#R0_62_0) | Release |  |
 | [Version 0.63.0](releases.md#R0_63_0) | Release |  |
+| [Version 0.64.0](releases.md#R0_64_0) | Release |  |
 | [Version 0.7.0](releases.md#R0_7_0) | Release |  |
 | [Version 0.8.0](releases.md#R0_8_0) | Release |  |
 | [Version 0.9.0](releases.md#R0_9_0) | Release |  |
@@ -219,6 +224,8 @@
 | [The artefact that keeps a shipment's evidence](repository.md#EvidenceArtefacts) | Decision |  |
 | [Git's branches](repository.md#GitCliBranches) | Implementation |  |
 | [Git's command line](repository.md#GitCommandLine) | Standard |  |
+| [Git's configuration of the workspace](repository.md#GitConfigOfTheWorkspace) | Implementation |  |
+| [Git's configuration, read](repository.md#GitConfiguration) | Standard |  |
 | [GitHub's ways of asking a merge once it holds](repository.md#GitHubAutoMerge) | Standard |  |
 | [GitHub's pull requests, by its command line](repository.md#GitHubCliPullRequests) | Implementation |  |
 | [GitHub's command line](repository.md#GitHubCliRepository) | Implementation |  |
@@ -229,6 +236,10 @@
 | [GitHub's API for a repository](repository.md#GitHubRepositoryApi) | Standard |  |
 | [GitHub's runs, listed and run again](repository.md#GitHubRunsAgain) | Standard |  |
 | [GitHub's runs and attestations](repository.md#GitHubRunsCli) | Standard |  |
+| [Git's settings, read where the person works](repository.md#GitReadWhereThePersonWorks) | Architecture decision | **held** |
+| [Git's settings where the person works](repository.md#GitSettings) | Port |  |
+| [Git's settings in memory](repository.md#GitSettingsInMemory) | Function | **held** |
+| [Git's settings a scenario sets](repository.md#GitSettingsKept) | Port |  |
 | [A project's history on GitHub](repository.md#HistoryOnGitHub) | Function | **held** |
 | [A page carries its day; its history is where the repository keeps it](repository.md#HistoryWhereTheRepositoryKeepsIt) | Architecture decision | **held** |
 | [Where an identity is kept](repository.md#IdentityPlaces) | Vocabulary |  |
@@ -292,6 +303,9 @@
 | [Every way of merging is played](scenarios.md#EachWayOfMergingPlayed) | Architecture decision | **held** |
 | [An environment kept in memory](scenarios.md#EnvironmentInMemoryKeeps) | Scenario | **held** |
 | [The formats of the scenarios](scenarios.md#FormatsOfTheScenarios) | Technical choice | **held** |
+| [Git's settings kept in memory](scenarios.md#GitSettingsAsSet) | Scenario | **held** |
+| [What the scenario of git's settings checks](scenarios.md#GitSettingsChecks) | Message catalog |  |
+| [A variable of git's configuration, as a scenario sets it](scenarios.md#GitSettingsSamples) | Decision |  |
 | [The scenarios' history, on GitHub](scenarios.md#HistoryOfTheScenarios) | Technical choice | **held** |
 | [A project's history on GitHub](scenarios.md#HistoryOnGitHubPlayed) | Scenario | **held** |
 | [How the library's scenarios run](scenarios.md#HowTheScenariosRun) | Architecture decision | **held** |
@@ -345,15 +359,15 @@
 | [What people decided is merged by a person](sdlc.md#MergedByPeopleWhenTheyDecided) | Architecture decision | **held** |
 | [The next version](sdlc.md#NextVersion) | Shipment | **held** |
 | [How a version is published on npm](sdlc.md#NpmSettings) | Decision |  |
-| [The npm workflow](sdlc.md#NpmWorkflow) | Artefact | **held** |
+| [The npm workflow](sdlc.md#NpmWorkflow) | Artefact | **unknown** |
 | [On npm](sdlc.md#OnNpm) | Shipment | **held** |
 | [Merged once it holds, unless people decided](sdlc.md#OurWayOfMerging) | Technical choice | **held** |
 | [Its packages safe](sdlc.md#PackagesSafe) | Obligation |  |
 | [How a pull request is checked on GitHub](sdlc.md#PullRequestsOnGitHub) | Decision |  |
-| [The pull requests' workflow](sdlc.md#PullRequestWorkflow) | Artefact | **held** |
+| [The pull requests' workflow](sdlc.md#PullRequestWorkflow) | Artefact | **unknown** |
 | [Its requirements held](sdlc.md#RequirementsServed) | Obligation |  |
 | [Its rules held](sdlc.md#RulesHeld) | Obligation |  |
-| [The files that run it elsewhere](sdlc.md#RunnersWritten) | Shipment | **held** |
+| [The files that run it elsewhere](sdlc.md#RunnersWritten) | Shipment | **unknown** |
 | [What it states, published](sdlc.md#StatementsPublished) | Obligation |  |
 | [The standard library](sdlc.md#TheLibrary) | Artefact | **held** |
 | [How a version is made](sdlc.md#VersionMode) | Policy |  |

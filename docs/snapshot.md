@@ -2404,10 +2404,10 @@ Package · `GitHubLibrary`
 
 - Owner: trame
 - Name: github
-- Version: 0.2.0
+- Version: 0.3.0
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: libs/github/releases/0.2.0
+- Its path: libs/github/releases/0.3.0
 - Serves: A single source of truth
 
 ### Grammar of HCL
@@ -2496,10 +2496,10 @@ Package · `SignaturesLibrary`
 
 - Owner: trame
 - Name: signatures
-- Version: 0.3.0
+- Version: 0.4.1
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: libs/signatures/releases/0.3.0
+- Its path: libs/signatures/releases/0.4.1
 - Serves: A single source of truth
 
 ### The standard library
@@ -2508,10 +2508,10 @@ Package · `StandardLibrary`
 
 - Owner: trame
 - Name: std
-- Version: 0.63.0
+- Version: 0.64.0
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: std/releases/0.63.0
+- Its path: std/releases/0.64.0
 - Serves: A single source of truth
 
 ### tsx
@@ -5140,6 +5140,20 @@ Release · `G185`
 - Releases: Trame on the command line
 - Assembled by: Generation 184
 
+### Generation 186
+
+Release · `G186`
+
+- Released by: trame
+- Version: g186
+- Released on: 2026-12-28
+- What changes: A command receives every actor the graph declares, a library's too (Compilation.actors), and trame doctor --by gives the person's declared keys with their tokens (PersonAsked.keys)
+- Fingerprint: cc116f3dfe0b4224
+- Language: shared
+- Language archived: d84f0593706b2288
+- Releases: Trame on the command line
+- Assembled by: Generation 185
+
 ### Generation 19
 
 Release · `G19`
@@ -6939,7 +6953,7 @@ Architecture decision · `OurPageLinksItsHistory` · **held**
 
 ### Who may act, as the roles give it
 
-Architecture decision · `PeopleAsTheRolesGive` · **held**
+Architecture decision · `PeopleAsTheRolesGive` · **unknown**
 
 - Decided by: trame
 - Context: Who may act on Trame's repository was set by hand on GitHub, and changes with each contributor who joins; the graph already says who holds each role, and each actor's login there.
@@ -6970,6 +6984,17 @@ Architecture decision · `ReadsSaidOnce` · **held**
 - Serves: A single source of truth
 - Applied by: What a project reads, as the repository says
 
+### Each person's workspace signs as them
+
+Architecture decision · `SignedAsTheirPerson` · **unknown**
+
+- Decided by: trame
+- Context: On rtx2 git's own configuration signs with ghalaax's key, and only the repository's makes claude sign as claude: a workspace set otherwise signs with a key nobody declared, or carries an address GitHub verifies for nobody, and nothing says so until a record fails to count or a commit shows unverified.
+- Consequences: trame doctor --by asks whether git signs each commit by SSH where the person works, with a key their actor declares that GitHub publishes as theirs (libs/signatures' SignsAsTheirs), with the address GitHub gives their account or the one they declare (CommitAddressOnGitHub), reading git as it reads itself there (GitOfTheWorkspace); it says the line that corrects what is wrong, and AccessAsked proves it at each generation.
+- Rejected: doctor corrects git's configuration, decided by ghalaax on 28 December: doctor asks and says the line; trame join will make what lacks; The address always declared, decided by ghalaax on 28 December: GitHub's own address unless the actor declares another
+- Serves: A specification that runs
+- Applied by: Git, where the person works, Each person's tokens and signing, where they work
+
 ### The engine on npm
 
 Architecture decision · `TheEngineOnNpm` · **unknown**
@@ -6990,7 +7015,7 @@ Architecture decision · `TokensAskedWhereTheyWork` · **unknown**
 - Consequences: Each actor declares its tokens, by platform, where each lives and its end, never the token (g185); trame doctor --by, which trame onboard runs first, asks GitHub whose the token is, when it ends and what it holds on Trame's repository against what Trame's roles give (RightsOnItsRepository), said a month before its end. A generation ships once its people's access is asked (AccessAsked).
 - Rejected: The agents' tokens only, decided by ghalaax on 27 December: every actor who acts on a platform, a person's gh login as an agent's file; A step of trame onboard only, decided by ghalaax on 27 December: trame doctor --by, so that a person asks it whenever they want; Presence alone, decided by ghalaax on 27 December: whose it is, its rights and its end, which a token there may lack
 - Serves: A specification that runs
-- Applied by: Each person's tokens, where they work, The rights Trame's roles give on its repository
+- Applied by: Each person's tokens and signing, where they work, The rights Trame's roles give on its repository
 
 ### Trame's SDLC
 
@@ -7217,6 +7242,13 @@ Technical choice · `GenerationsPublished` · **unknown**
 - In: Local
 - Serves: A specification that runs
 
+### Git, where the person works
+
+Technical choice · `GitOfTheWorkspace` · **unknown**
+
+- Decided by: trame
+- In: Local
+
 ### The onboarding Trame takes from std
 
 Technical choice · `OnboardingOfStd` · **unknown**
@@ -7268,7 +7300,7 @@ Technical choice · `PeopleInMemory` · **held**
 
 ### GitHub's members, on the machine
 
-Technical choice · `PeopleOnTheMachine` · **held**
+Technical choice · `PeopleOnTheMachine` · **unknown**
 
 - Decided by: trame
 - In: Local
@@ -7317,7 +7349,7 @@ Technical choice · `SiteOfStd` · **held**
 - In: Local
 - Serves: A specification that runs
 
-### Each person's tokens, where they work
+### Each person's tokens and signing, where they work
 
 Technical choice · `TokensOnTheMachine` · **unknown**
 
@@ -7437,7 +7469,7 @@ Artefact · `GraphPage` · **held**
 
 ### The npm workflow
 
-Artefact · `NpmWorkflow` · **held**
+Artefact · `NpmWorkflow` · **unknown**
 
 - Owner: trame
 - Path: .github/workflows/trame-npm.yml
@@ -7447,7 +7479,7 @@ Artefact · `NpmWorkflow` · **held**
 
 ### The pull requests' workflow
 
-Artefact · `PullRequestWorkflow` · **held**
+Artefact · `PullRequestWorkflow` · **unknown**
 
 - Owner: trame
 - Path: .github/workflows/trame-pull-request.yml
@@ -7464,7 +7496,7 @@ Artefact · `SiteFiles` · **unknown**
 
 ### The site's workflow
 
-Artefact · `SiteWorkflow` · **held**
+Artefact · `SiteWorkflow` · **unknown**
 
 - Owner: trame
 - Path: .github/workflows/trame-site.yml
@@ -7543,7 +7575,7 @@ Check · `MachineAsked` · **unknown**
 
 ### Who holds which role, read from GitHub
 
-Check · `PeopleRead` · **held**
+Check · `PeopleRead` · **unknown**
 
 - Owner: trame
 - Run by: Read who holds which role
@@ -7609,7 +7641,7 @@ Shipment · `OnNpm` · **unknown**
 
 ### Who holds which role, as the graph gives it
 
-Shipment · `PeopleSet` · **held**
+Shipment · `PeopleSet` · **unknown**
 
 - Owner: trame
 - Target: github
@@ -7635,7 +7667,7 @@ Shipment · `RepositorySet` · **unknown**
 
 ### The files that run it elsewhere
 
-Shipment · `RunnersWritten` · **held**
+Shipment · `RunnersWritten` · **unknown**
 
 - Owner: trame
 - Target: repository

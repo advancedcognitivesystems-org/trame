@@ -2,11 +2,12 @@
 
 *The choices that shape the product without being values, in force on 28 December 2026: why each was taken, what was rejected, and the nodes that apply it.*
 
-> **4 architecture decisions, 1 held by the nodes that apply them**
+> **5 architecture decisions, 1 held by the nodes that apply them**
 
 | Decision | Status | Applied by |
 |---|---|---|
 | [A person's access, asked of GitHub by its command line](access.md#AccessByGitHubsCommandLine) | unknown | [A person's access on GitHub](access.md#GitHubAccess), [The token GitHub's command line holds](access.md#TokenOfGitHubsCommandLine) |
+| [Commits that GitHub shows verified](access.md#CommitsVerifiedByTheirAddress) | unknown | [The address of a person's commits, as GitHub verifies it](access.md#CommitAddressOnGitHub) |
 | [GitHub's members, by its command line](members.md#MembersByGitHubsCommandLine) | unknown | [Members on GitHub, by its command line](members.md#MembersOnGitHub) |
 | [What people decided is merged by a person](sdlc.md#MergedByPeopleWhenTheyDecided) | **held** | [Merged once it holds, unless people decided](sdlc.md#OurWayOfMerging) |
 | [Taken from the libraries](taken.md#TakenFromTheLibraries) | **unknown** | [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken), [What the libraries offer, taken: ThePageInABrowser](taken.md#PageTaken), [What libs/npm offers, taken: PublishedFromAMachine](taken.md#PublishedTaken) |
@@ -17,7 +18,7 @@
 
 ### A person's access, asked of GitHub by its command line
 
-`AccessByGitHubsCommandLine` · `src/access.ts:97` · published
+`AccessByGitHubsCommandLine` · `src/access.ts:102` · published
 
 What a person's token may do on GitHub is GitHub's to say: its command line asks it with the token, as std's adapters of GitHub do.
 
@@ -33,6 +34,27 @@ Consequences: GitHubAccess asks GitHub's API by gh, with the token read where th
 - Decided by: trame
 - Serves: [GitHub, a provider](product.md#GitHubAProvider)
 - Applied by: [A person's access on GitHub](access.md#GitHubAccess), [The token GitHub's command line holds](access.md#TokenOfGitHubsCommandLine)
+
+<a id="CommitsVerifiedByTheirAddress"></a>
+
+### Commits that GitHub shows verified
+
+`CommitsVerifiedByTheirAddress` · `src/access.ts:151` · published
+
+Decided by ghalaax on 28 December: the address of a person's commits is the one GitHub gives their account, unless their actor declares another.
+
+Context: GitHub shows a commit signed by SSH verified only when the address it carries is one GitHub verifies for the account that holds the key: a commit carrying another address is shown unverified, whatever its signature.
+
+Consequences: CommitAddressOnGitHub reads the address git gives the person's commits where they work (std's GitSettings) and compares it with the one their actor declares (identities.email), or else the one GitHub gives their account (its id and login, read from its public API without a token); it says the line that corrects it.
+
+| Rejected | Why |
+|---|---|
+| Always declared on the actor | decided by ghalaax on 28 December: GitHub's own address by default, which nobody has to write |
+| The account's addresses read by its token | a token that may read them is one more right a person grants, for what GitHub already gives everyone |
+
+- Decided by: trame
+- Serves: [GitHub, a provider](product.md#GitHubAProvider)
+- Applied by: [The address of a person's commits, as GitHub verifies it](access.md#CommitAddressOnGitHub)
 
 ## GitHub · Members
 
