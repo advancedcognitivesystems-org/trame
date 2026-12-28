@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-27",
+  "generated": "2026-12-28",
   "nodes": [
     {
       "id": "npm.NamesMovedToNpm",
@@ -101,7 +101,7 @@
       "id": "people.Claude",
       "kind": "actor",
       "title": "Claude",
-      "source": "src/people.ts:40",
+      "source": "src/people.ts:49",
       "fields": {
         "owner": "ghalaax",
         "handle": "claude",
@@ -148,7 +148,7 @@
       "id": "people.ClaudeOnGitHub",
       "kind": "amendment",
       "title": "Claude on GitHub",
-      "source": "src/people.ts:49",
+      "source": "src/people.ts:58",
       "fields": {
         "owner": "claude",
         "why": "Claude works on GitHub with its own account since 21 December",
@@ -165,7 +165,7 @@
       "id": "people.ClaudeOnGitHubApproved",
       "kind": "approval",
       "title": "Claude's login on GitHub, approved by ghalaax, who answers for Claude's actor.",
-      "source": "src/people.ts:52",
+      "source": "src/people.ts:61",
       "fields": {
         "owner": "ghalaax",
         "why": "approved by ghalaax on 23 December 2026, written at his word by claude"
@@ -176,7 +176,7 @@
       "id": "people.ClaudeSigningKey",
       "kind": "amendment",
       "title": "Claude's signing key",
-      "source": "src/people.ts:59",
+      "source": "src/people.ts:68",
       "fields": {
         "owner": "claude",
         "why": "Claude declares the key it signs with",
@@ -193,7 +193,7 @@
       "id": "people.ClaudeSigningKeyApproved",
       "kind": "approval",
       "title": "Claude's signing key, approved by ghalaax, who answers for Claude's actor.",
-      "source": "src/people.ts:71",
+      "source": "src/people.ts:80",
       "fields": {
         "owner": "ghalaax",
         "why": "approved by ghalaax on 24 December 2026, written at his word by claude"
@@ -204,7 +204,7 @@
       "id": "people.ClaudeTokenOnGitHub",
       "kind": "amendment",
       "title": "Claude's token on GitHub",
-      "source": "src/people.ts:66",
+      "source": "src/people.ts:75",
       "fields": {
         "owner": "claude",
         "why": "Claude declares where its token on GitHub lives and when it ends",
@@ -237,13 +237,24 @@
         },
         "keys": [
           "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIKEEgyk7vKap024NmuRCYuukgzECCLmTpdz/xt3my8pu"
-        ]
+        ],
+        "tokens": {
+          "github": {
+            "lives": "gh"
+          }
+        }
       },
       "amendedBy": [
         {
           "by": "people.GhalaaxSigningKeyAtEveryDate",
           "paths": [
             "keys"
+          ]
+        },
+        {
+          "by": "people.GhalaaxTokenOnGitHub",
+          "paths": [
+            "tokens.github.lives"
           ]
         }
       ],
@@ -285,10 +296,29 @@
       "diagnostics": []
     },
     {
+      "id": "people.GhalaaxTokenOnGitHub",
+      "kind": "amendment",
+      "title": "ghalaax's token on GitHub",
+      "source": "src/people.ts:41",
+      "fields": {
+        "owner": "ghalaax",
+        "why": "ghalaax declares where his token on GitHub lives; written at his word by claude on 28 December",
+        "patch": {
+          "tokens": {
+            "github": {
+              "lives": "gh"
+            }
+          }
+        }
+      },
+      "active": true,
+      "diagnostics": []
+    },
+    {
       "id": "people.GitHubRunner",
       "kind": "actor",
       "title": "The runner of GitHub Actions",
-      "source": "src/people.ts:77",
+      "source": "src/people.ts:86",
       "fields": {
         "owner": "ghalaax",
         "handle": "github-actions",
@@ -303,7 +333,7 @@
       "id": "people.Trame",
       "kind": "actor",
       "title": "Trame's team",
-      "source": "src/people.ts:83",
+      "source": "src/people.ts:92",
       "fields": {
         "owner": "ghalaax",
         "handle": "trame",
@@ -487,6 +517,21 @@
       "diagnostics": []
     },
     {
+      "id": "releases.R0_4_8",
+      "kind": "release",
+      "title": "Version 0.4.8",
+      "source": "src/releases.ts:155",
+      "fields": {
+        "owner": "trame",
+        "version": "0.4.8",
+        "date": "2026-12-28",
+        "what": "ghalaax declares his token on GitHub, kept by gh's login (g185), written at his word by claude on 28 December",
+        "fingerprint": "87b0f6426975f8f5",
+        "language": "shared"
+      },
+      "diagnostics": []
+    },
+    {
       "id": "sdlc.MergedByPeopleWhenTheyDecided",
       "kind": "adr",
       "title": "What people decided is merged by a person",
@@ -530,6 +575,7 @@
           "people.Ghalaax",
           "people.GhalaaxSigningKey",
           "people.GhalaaxSigningKeyAtEveryDate",
+          "people.GhalaaxTokenOnGitHub",
           "people.GitHubRunner",
           "people.Trame",
           "product.DeclaredOnce"
@@ -670,7 +716,7 @@
       },
       "result": {
         "path": "src",
-        "code": "0e11372f"
+        "code": "836b149e"
       },
       "diagnostics": []
     },
@@ -859,6 +905,11 @@
       "kind": "replaces"
     },
     {
+      "from": "people.GhalaaxTokenOnGitHub",
+      "to": "people.Ghalaax",
+      "kind": "amends"
+    },
+    {
       "from": "people.GitHubRunner",
       "to": "product.DeclaredOnce",
       "kind": "serves"
@@ -930,6 +981,11 @@
     },
     {
       "from": "releases.R0_4_7",
+      "to": "product.DeclaredOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_4_8",
       "to": "product.DeclaredOnce",
       "kind": "serves"
     },

@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-27",
+  "at": "2026-12-28",
   "nodes": [
     {
       "id": "packages.ContinuousIntegration",
@@ -76,7 +76,12 @@
         },
         "keys": [
           "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIKEEgyk7vKap024NmuRCYuukgzECCLmTpdz/xt3my8pu"
-        ]
+        ],
+        "tokens": {
+          "github": {
+            "lives": "gh"
+          }
+        }
       }
     },
     {
@@ -250,6 +255,19 @@
         "date": "2026-12-27",
         "what": "Claude declares its token on GitHub: in a file only rtx2's user reads, at .config/claude-github/token from its home, until 22 December 2027 (g185), awaiting the approval of ghalaax, who answers for Claude's actor",
         "fingerprint": "3c97891e3b712749",
+        "language": "shared"
+      }
+    },
+    {
+      "id": "releases.R0_4_8",
+      "kind": "release",
+      "title": "Version 0.4.8",
+      "fields": {
+        "owner": "trame",
+        "version": "0.4.8",
+        "date": "2026-12-28",
+        "what": "ghalaax declares his token on GitHub, kept by gh's login (g185), written at his word by claude on 28 December",
+        "fingerprint": "87b0f6426975f8f5",
         "language": "shared"
       }
     },
@@ -577,6 +595,11 @@
     },
     {
       "from": "releases.R0_4_7",
+      "to": "product.DeclaredOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_4_8",
       "to": "product.DeclaredOnce",
       "kind": "serves"
     },

@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-27",
+  "at": "2026-12-28",
   "nodes": [
     {
       "id": "access.Anyone",
@@ -2845,10 +2845,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "team",
-        "version": "0.4.7",
+        "version": "0.4.8",
         "joins": "library",
         "from": "path",
-        "at": "../libs/team/releases/0.4.7"
+        "at": "../libs/team/releases/0.4.8"
       }
     },
     {

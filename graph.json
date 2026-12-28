@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-27",
+  "generated": "2026-12-28",
   "nodes": [
     {
       "id": "approvals.ExampleShapeAmendmentApproval",
@@ -1173,7 +1173,7 @@
           "status": "passed"
         },
         {
-          "name": "A candidate that builds differently and breaks a law is refused, the differences written (  ✗ the generation in place, g185, archived no language that could be given to it | Differences with g185: differences.diff | Not accepted (requirement \"Accept a candidate\"): read the differences, then run again with --accept if they are wanted.)",
+          "name": "A candidate that builds differently and breaks a law is refused, the differences written (  ✓ g184 runs | Differences with g185: differences.diff | Not accepted (requirement \"Accept a candidate\"): read the differences, then run again with --accept if they are wanted.)",
           "status": "passed"
         },
         {
@@ -7574,10 +7574,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "team",
-        "version": "0.4.7",
+        "version": "0.4.8",
         "joins": "library",
         "from": "path",
-        "at": "libs/team/releases/0.4.7"
+        "at": "libs/team/releases/0.4.8"
       },
       "diagnostics": []
     },
@@ -17262,7 +17262,7 @@
       "kind": "artifact",
       "title": "The npm workflow",
       "source": "src/sdlc.ts:1268",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "path": ".github/workflows/trame-npm.yml",
@@ -17272,9 +17272,7 @@
         "path": ".github/workflows/trame-npm.yml",
         "code": "859e42a0"
       },
-      "diagnostics": [
-        "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.OnboardingOfStd",
@@ -18662,7 +18660,7 @@
       "kind": "artifact",
       "title": "The pull requests' workflow",
       "source": "src/sdlc.ts:526",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "path": ".github/workflows/trame-pull-request.yml",
@@ -18672,9 +18670,7 @@
         "path": ".github/workflows/trame-pull-request.yml",
         "code": "4b1fe7c6"
       },
-      "diagnostics": [
-        "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.ReadAsTheRepositorySays",
@@ -19758,7 +19754,7 @@
       "kind": "shipment",
       "title": "The files that run it elsewhere",
       "source": "src/sdlc.ts:1317",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "target": "repository"
@@ -19773,11 +19769,7 @@
           "sdlc.SiteWorkflow"
         ]
       },
-      "diagnostics": [
-        "warning: To ship: The npm workflow is unknown",
-        "warning: To ship: The pull requests' workflow is unknown",
-        "warning: To ship: The site's workflow is unknown"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.SdlcInMemory",
@@ -20151,7 +20143,7 @@
       "kind": "artifact",
       "title": "The site's workflow",
       "source": "src/sdlc.ts:1163",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "path": ".github/workflows/trame-site.yml",
@@ -20161,9 +20153,7 @@
         "path": ".github/workflows/trame-site.yml",
         "code": "9de069f4"
       },
-      "diagnostics": [
-        "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.StatementsPublished",
@@ -20213,7 +20203,7 @@
       },
       "result": {
         "path": "src",
-        "code": "dd748465"
+        "code": "4657681d"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"

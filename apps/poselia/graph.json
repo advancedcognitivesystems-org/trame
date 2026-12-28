@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-27",
+  "generated": "2026-12-28",
   "nodes": [
     {
       "id": "app.BrowserScreen",
@@ -4668,10 +4668,10 @@
       "fields": {
         "owner": "ghalaax",
         "packageName": "team",
-        "version": "0.4.7",
+        "version": "0.4.8",
         "joins": "library",
         "from": "path",
-        "at": "../../libs/team/releases/0.4.7"
+        "at": "../../libs/team/releases/0.4.8"
       },
       "diagnostics": []
     },
@@ -8534,7 +8534,7 @@
       },
       "result": {
         "path": "src",
-        "code": "674b5101"
+        "code": "f832fcf1"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"

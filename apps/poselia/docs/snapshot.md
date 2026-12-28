@@ -1,6 +1,6 @@
 # Snapshot
 
-*The exact state expected on 27 December 2026, without history: the values in force, without the amendments that produced them.*
+*The exact state expected on 28 December 2026, without history: the values in force, without the amendments that produced them.*
 
 ## Poselia · The app in a browser
 
@@ -951,10 +951,10 @@ Package · `People`
 
 - Owner: ghalaax
 - Name: team
-- Version: 0.4.7
+- Version: 0.4.8
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: ../../libs/team/releases/0.4.7
+- Its path: ../../libs/team/releases/0.4.8
 - Serves: Practise yoga on one's own, guided
 
 ### The standard library

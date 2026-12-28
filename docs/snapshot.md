@@ -1,6 +1,6 @@
 # Snapshot
 
-*The exact state expected on 27 December 2026, without history: the values in force, without the amendments that produced them.*
+*The exact state expected on 28 December 2026, without history: the values in force, without the amendments that produced them.*
 
 ## Trame · Architecture
 
@@ -2484,10 +2484,10 @@ Package · `People`
 
 - Owner: trame
 - Name: team
-- Version: 0.4.7
+- Version: 0.4.8
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: libs/team/releases/0.4.7
+- Its path: libs/team/releases/0.4.8
 - Serves: A single source of truth
 
 ### The signatures
@@ -7437,7 +7437,7 @@ Artefact · `GraphPage` · **held**
 
 ### The npm workflow
 
-Artefact · `NpmWorkflow` · **unknown**
+Artefact · `NpmWorkflow` · **held**
 
 - Owner: trame
 - Path: .github/workflows/trame-npm.yml
@@ -7447,7 +7447,7 @@ Artefact · `NpmWorkflow` · **unknown**
 
 ### The pull requests' workflow
 
-Artefact · `PullRequestWorkflow` · **unknown**
+Artefact · `PullRequestWorkflow` · **held**
 
 - Owner: trame
 - Path: .github/workflows/trame-pull-request.yml
@@ -7464,7 +7464,7 @@ Artefact · `SiteFiles` · **unknown**
 
 ### The site's workflow
 
-Artefact · `SiteWorkflow` · **unknown**
+Artefact · `SiteWorkflow` · **held**
 
 - Owner: trame
 - Path: .github/workflows/trame-site.yml
@@ -7635,7 +7635,7 @@ Shipment · `RepositorySet` · **unknown**
 
 ### The files that run it elsewhere
 
-Shipment · `RunnersWritten` · **unknown**
+Shipment · `RunnersWritten` · **held**
 
 - Owner: trame
 - Target: repository

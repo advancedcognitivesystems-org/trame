@@ -148,3 +148,16 @@ export const R0_4_7 = release({
   language: "shared",
   serves: [DeclaredOnce],
 })
+
+/**
+ * Version 0.4.8
+ */
+export const R0_4_8 = release({
+  owner: "trame",
+  version: "0.4.8",
+  date: "2026-12-28",
+  what: "ghalaax declares his token on GitHub, kept by gh's login (g185), written at his word by claude on 28 December",
+  fingerprint: "87b0f6426975f8f5",
+  language: "shared",
+  serves: [DeclaredOnce],
+})

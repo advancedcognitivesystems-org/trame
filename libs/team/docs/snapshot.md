@@ -1,6 +1,6 @@
 # Snapshot
 
-*The exact state expected on 27 December 2026, without history: the values in force, without the amendments that produced them.*
+*The exact state expected on 28 December 2026, without history: the values in force, without the amendments that produced them.*
 
 ## Team · Packages
 
@@ -63,6 +63,7 @@ Actor · `Ghalaax`
 - What it is: person
 - Identities: github, ghalaax
 - Public key: ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIKEEgyk7vKap024NmuRCYuukgzECCLmTpdz/xt3my8pu
+- Token: { github: { lives: gh } }
 - Serves: Who acts is declared once
 
 ### The runner of GitHub Actions
@@ -224,6 +225,18 @@ Release · `R0_4_7`
 - Released on: 2026-12-27
 - What changes: Claude declares its token on GitHub: in a file only rtx2's user reads, at .config/claude-github/token from its home, until 22 December 2027 (g185), awaiting the approval of ghalaax, who answers for Claude's actor
 - Fingerprint: 3c97891e3b712749
+- Language: shared
+- Serves: Who acts is declared once
+
+### Version 0.4.8
+
+Release · `R0_4_8`
+
+- Released by: trame
+- Version: 0.4.8
+- Released on: 2026-12-28
+- What changes: ghalaax declares his token on GitHub, kept by gh's login (g185), written at his word by claude on 28 December
+- Fingerprint: 87b0f6426975f8f5
 - Language: shared
 - Serves: Who acts is declared once
 
