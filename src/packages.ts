@@ -157,7 +157,7 @@ export const VersionOrder = fn({
  * repository, at the version it froze.
  */
 export const StandardLibrary = pkg({
-  owner: "trame", packageName: "std", version: "0.64.0", joins: "library", from: "path", at: "std/releases/0.64.0", serves: [SingleSource],
+  owner: "trame", packageName: "std", version: "0.65.0", joins: "library", from: "path", at: "std/releases/0.65.0", serves: [SingleSource],
 })
 
 /**
@@ -258,7 +258,7 @@ export const Judgment = pkg({
  * checks, every one; at the version Trame uses, by its path in the repository.
  */
 export const SignaturesLibrary = pkg({
-  owner: "trame", packageName: "signatures", version: "0.4.1", joins: "library", from: "path", at: "libs/signatures/releases/0.4.1",
+  owner: "trame", packageName: "signatures", version: "0.5.0", joins: "library", from: "path", at: "libs/signatures/releases/0.5.0",
   serves: [SingleSource],
 })
 
@@ -278,6 +278,6 @@ export const NpmLibrary = pkg({
  * GitHub's command line, at the version Trame uses, by its path in the repository.
  */
 export const GitHubLibrary = pkg({
-  owner: "trame", packageName: "github", version: "0.3.0", joins: "library", from: "path", at: "libs/github/releases/0.3.0",
+  owner: "trame", packageName: "github", version: "0.4.0", joins: "library", from: "path", at: "libs/github/releases/0.4.0",
   serves: [SingleSource],
 })

@@ -488,6 +488,59 @@
       }
     },
     {
+      "id": "commands.Join",
+      "kind": "entry",
+      "title": "Join",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "trigger": {
+          "type": "command",
+          "name": "join",
+          "help": "Prepares what the person who joins lacks where they work, each act asked first; then asks the machine for them",
+          "options": [
+            {
+              "name": "by",
+              "meaning": "Who joins: the person whose actor says what they need",
+              "takes": "a handle"
+            }
+          ]
+        },
+        "deps": {
+          "settings": "commands.OnboardingSettings",
+          "propagation": "commands.PropagationSettings",
+          "project": "engine.TheProject",
+          "preparations": "tooling.PersonPreparations",
+          "programs": "tooling.ProgramRuns",
+          "questions": "tooling.Questions",
+          "say": "commands.CommandWords",
+          "exit": "system.ExitStatus",
+          "posix": "system.Posix",
+          "texts": "algebra.Texts",
+          "values": "algebra.ValueTypes"
+        },
+        "body": {
+          "file": "./code/commands/join.ts",
+          "language": "typescript"
+        }
+      }
+    },
+    {
+      "id": "commands.JoinedActByAct",
+      "kind": "adr",
+      "title": "A person joins act by act",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "context": "doctor --by says what a person lacks where they work and the line that corrects it; each line is one more act a newcomer types, in an order only the guide says.",
+        "consequences": "trame join asks each add-on of PersonPreparations what the person lacks, in the choice's order, each act asked by its own question and made only on a yes, then asks the machine for them as doctor --by does; it changes nothing it was not told to, and run again asks only what still lacks.",
+        "rejected": {
+          "doctor corrects what it finds": "decided by ghalaax on 28 December: doctor asks, join makes",
+          "Every act made at once": "decided by ghalaax on 28 December: a question per act, as onboard asks for an approval"
+        }
+      }
+    },
+    {
       "id": "commands.LibraryCommands",
       "kind": "component",
       "title": "The library's commands",
@@ -2832,10 +2885,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "trame",
-        "version": "186",
+        "version": "187",
         "joins": "language",
         "from": "path",
-        "at": "../generations/g186"
+        "at": "../generations/g187"
       }
     },
     {
@@ -4187,6 +4240,19 @@
       }
     },
     {
+      "id": "releases.R0_65_0",
+      "kind": "release",
+      "title": "Version 0.65.0",
+      "fields": {
+        "owner": "trame",
+        "version": "0.65.0",
+        "date": "2026-12-28",
+        "what": "trame join --by <handle>: what the person lacks where they work, as the add-ons of PersonPreparations say it, each act asked by its own question and made only on a yes, then the machine asked for them (Join, PreparationsInMemory); git's configuration written in the repository (GitSettingsWritten, GitConfigWrittenLocally)",
+        "fingerprint": "7693fb2fffc5bdfe",
+        "language": "shared"
+      }
+    },
+    {
       "id": "releases.R0_7_0",
       "kind": "release",
       "title": "Version 0.7.0",
@@ -4539,6 +4605,24 @@
             "value": "user.email",
             "meaning": "The address a commit carries, its author's and its committer's"
           }
+        }
+      }
+    },
+    {
+      "id": "repository.GitConfigWrittenLocally",
+      "kind": "implementation",
+      "title": "Git's configuration written in the repository",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "git": "repository.GitCommandLine",
+          "config": "repository.GitConfiguration",
+          "cli": "system.NodeCli",
+          "exit": "system.ExitStatus"
+        },
+        "body": {
+          "file": "./code/platform/git-config-written-locally.ts",
+          "language": "typescript"
         }
       }
     },
@@ -5241,6 +5325,20 @@
       "fields": {
         "owner": "trame",
         "declaredEffects": []
+      }
+    },
+    {
+      "id": "repository.GitSettingsWritten",
+      "kind": "port",
+      "title": "Git's settings, given where the person works",
+      "fields": {
+        "owner": "trame",
+        "declaredEffects": {
+          "write": [
+            "write",
+            "process"
+          ]
+        }
       }
     },
     {
@@ -6353,6 +6451,53 @@
       "fields": {
         "owner": "trame",
         "context": "A realization kept in memory is what a project's scenarios run in place of the device: it must keep its port's promise."
+      }
+    },
+    {
+      "id": "scenarios.JoinChecks",
+      "kind": "catalog",
+      "title": "What the scenario of join checks",
+      "fields": {
+        "owner": "trame",
+        "messages": "(function)"
+      }
+    },
+    {
+      "id": "scenarios.JoinedActByActInMemory",
+      "kind": "scenario",
+      "title": "Joined act by act",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "join": "commands.Join",
+          "kept": "tooling.PreparationsKept",
+          "questions": "tooling.QuestionsKept",
+          "runs": "tooling.ProgramRunsKept",
+          "data": "scenarios.JoinScenarioData",
+          "onboarding": "scenarios.OnboardingScenarioData",
+          "propagation": "scenarios.ScenarioData",
+          "say": "commands.CommandWords",
+          "checks": "scenarios.JoinChecks",
+          "exit": "system.ExitStatus"
+        },
+        "body": "(function)"
+      }
+    },
+    {
+      "id": "scenarios.JoinScenarioData",
+      "kind": "decision",
+      "title": "Who joins, and what they lack",
+      "fields": {
+        "owner": "trame",
+        "value": {
+          "person": "ada",
+          "stranger": "nobody",
+          "acts": [
+            "a signing key made",
+            "git here signing with it"
+          ]
+        }
       }
     },
     {
@@ -8720,6 +8865,26 @@
       }
     },
     {
+      "id": "tooling.PersonPreparations",
+      "kind": "port",
+      "title": "What prepares a person's workspace",
+      "fields": {
+        "owner": "trame",
+        "declaredEffects": {
+          "lacks": [
+            "read",
+            "write",
+            "process",
+            "network",
+            "terminal",
+            "time",
+            "asynchronous"
+          ]
+        },
+        "extension": true
+      }
+    },
+    {
       "id": "tooling.PlaywrightApi",
       "kind": "standard",
       "title": "Playwright's API",
@@ -8786,6 +8951,25 @@
           "time",
           "asynchronous"
         ]
+      }
+    },
+    {
+      "id": "tooling.PreparationsInMemory",
+      "kind": "function",
+      "title": "Preparations kept in memory",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "body": "(function)"
+      }
+    },
+    {
+      "id": "tooling.PreparationsKept",
+      "kind": "port",
+      "title": "The preparations a scenario keeps.",
+      "fields": {
+        "owner": "trame",
+        "declaredEffects": []
       }
     },
     {
@@ -10562,6 +10746,91 @@
       "from": "commands.CommandWords",
       "to": "tooling.CommandLanguage",
       "kind": "language"
+    },
+    {
+      "from": "commands.Join",
+      "to": "product.ChosenCommands",
+      "kind": "serves"
+    },
+    {
+      "from": "commands.Join",
+      "to": "commands.LibraryCommands",
+      "kind": "in"
+    },
+    {
+      "from": "commands.Join",
+      "to": "access.TheOperators",
+      "kind": "for"
+    },
+    {
+      "from": "commands.Join",
+      "to": "commands.OnboardingSettings",
+      "kind": "deps"
+    },
+    {
+      "from": "commands.Join",
+      "to": "commands.PropagationSettings",
+      "kind": "deps"
+    },
+    {
+      "from": "commands.Join",
+      "to": "engine.TheProject",
+      "kind": "deps"
+    },
+    {
+      "from": "commands.Join",
+      "to": "tooling.PersonPreparations",
+      "kind": "deps"
+    },
+    {
+      "from": "commands.Join",
+      "to": "tooling.ProgramRuns",
+      "kind": "deps"
+    },
+    {
+      "from": "commands.Join",
+      "to": "tooling.Questions",
+      "kind": "deps"
+    },
+    {
+      "from": "commands.Join",
+      "to": "commands.CommandWords",
+      "kind": "deps"
+    },
+    {
+      "from": "commands.Join",
+      "to": "system.ExitStatus",
+      "kind": "deps"
+    },
+    {
+      "from": "commands.Join",
+      "to": "system.Posix",
+      "kind": "deps"
+    },
+    {
+      "from": "commands.Join",
+      "to": "algebra.Texts",
+      "kind": "deps"
+    },
+    {
+      "from": "commands.Join",
+      "to": "algebra.ValueTypes",
+      "kind": "deps"
+    },
+    {
+      "from": "commands.JoinedActByAct",
+      "to": "product.ChosenCommands",
+      "kind": "serves"
+    },
+    {
+      "from": "commands.JoinedActByAct",
+      "to": "commands.Join",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "commands.JoinedActByAct",
+      "to": "tooling.PersonPreparations",
+      "kind": "appliedBy"
     },
     {
       "from": "commands.LibraryCommands",
@@ -13934,6 +14203,46 @@
       "kind": "serves"
     },
     {
+      "from": "releases.R0_65_0",
+      "to": "product.CallersNamed",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_65_0",
+      "to": "product.ChosenCommands",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_65_0",
+      "to": "product.CitedNotCopied",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_65_0",
+      "to": "product.KnownDesigns",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_65_0",
+      "to": "product.RealizedOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_65_0",
+      "to": "product.SharedOperations",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_65_0",
+      "to": "product.SharedRules",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_65_0",
+      "to": "product.VersionsThatHold",
+      "kind": "serves"
+    },
+    {
       "from": "releases.R0_7_0",
       "to": "product.CitedNotCopied",
       "kind": "serves"
@@ -14204,6 +14513,31 @@
       "kind": "serves"
     },
     {
+      "from": "repository.GitConfigWrittenLocally",
+      "to": "repository.GitSettingsWritten",
+      "kind": "implements"
+    },
+    {
+      "from": "repository.GitConfigWrittenLocally",
+      "to": "repository.GitCommandLine",
+      "kind": "deps"
+    },
+    {
+      "from": "repository.GitConfigWrittenLocally",
+      "to": "repository.GitConfiguration",
+      "kind": "deps"
+    },
+    {
+      "from": "repository.GitConfigWrittenLocally",
+      "to": "system.NodeCli",
+      "kind": "deps"
+    },
+    {
+      "from": "repository.GitConfigWrittenLocally",
+      "to": "system.ExitStatus",
+      "kind": "deps"
+    },
+    {
       "from": "repository.GitHubAutoMerge",
       "to": "product.CitedNotCopied",
       "kind": "serves"
@@ -14414,6 +14748,16 @@
       "kind": "appliedBy"
     },
     {
+      "from": "repository.GitReadWhereThePersonWorks",
+      "to": "repository.GitConfigWrittenLocally",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "repository.GitReadWhereThePersonWorks",
+      "to": "repository.GitSettingsWritten",
+      "kind": "appliedBy"
+    },
+    {
       "from": "repository.GitSettingsInMemory",
       "to": "product.RealizedOnce",
       "kind": "serves"
@@ -14426,6 +14770,11 @@
     {
       "from": "repository.GitSettingsInMemory",
       "to": "repository.GitSettingsKept",
+      "kind": "implements"
+    },
+    {
+      "from": "repository.GitSettingsInMemory",
+      "to": "repository.GitSettingsWritten",
       "kind": "implements"
     },
     {
@@ -15445,6 +15794,11 @@
     },
     {
       "from": "scenarios.InMemory",
+      "to": "tooling.PreparationsInMemory",
+      "kind": "chooses"
+    },
+    {
+      "from": "scenarios.InMemory",
       "to": "scenarios.Test",
       "kind": "environments"
     },
@@ -15457,6 +15811,96 @@
       "from": "scenarios.InMemory",
       "to": "product.RealizedOnce",
       "kind": "serves"
+    },
+    {
+      "from": "scenarios.JoinChecks",
+      "to": "tooling.CommandLanguage",
+      "kind": "language"
+    },
+    {
+      "from": "scenarios.JoinedActByActInMemory",
+      "to": "commands.Join",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.JoinedActByActInMemory",
+      "to": "tooling.PreparationsInMemory",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.JoinedActByActInMemory",
+      "to": "tooling.QuestionsInMemory",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.JoinedActByActInMemory",
+      "to": "scenarios.TheOnboardedProject",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.JoinedActByActInMemory",
+      "to": "engine.ProjectCompiledHere",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.JoinedActByActInMemory",
+      "to": "tooling.ProgramRunsInMemory",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.JoinedActByActInMemory",
+      "to": "scenarios.Test",
+      "kind": "env"
+    },
+    {
+      "from": "scenarios.JoinedActByActInMemory",
+      "to": "commands.Join",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.JoinedActByActInMemory",
+      "to": "tooling.PreparationsKept",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.JoinedActByActInMemory",
+      "to": "tooling.QuestionsKept",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.JoinedActByActInMemory",
+      "to": "tooling.ProgramRunsKept",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.JoinedActByActInMemory",
+      "to": "scenarios.JoinScenarioData",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.JoinedActByActInMemory",
+      "to": "scenarios.OnboardingScenarioData",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.JoinedActByActInMemory",
+      "to": "scenarios.ScenarioData",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.JoinedActByActInMemory",
+      "to": "commands.CommandWords",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.JoinedActByActInMemory",
+      "to": "scenarios.JoinChecks",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.JoinedActByActInMemory",
+      "to": "system.ExitStatus",
+      "kind": "deps"
     },
     {
       "from": "scenarios.LanguagesRead",
@@ -17302,6 +17746,21 @@
       "from": "tooling.PlaywrightBrowserInstalled",
       "to": "tooling.ToolWords",
       "kind": "deps"
+    },
+    {
+      "from": "tooling.PreparationsInMemory",
+      "to": "product.RealizedOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "tooling.PreparationsInMemory",
+      "to": "tooling.PersonPreparations",
+      "kind": "implements"
+    },
+    {
+      "from": "tooling.PreparationsInMemory",
+      "to": "tooling.PreparationsKept",
+      "kind": "implements"
     },
     {
       "from": "tooling.ProgramRunsInMemory",

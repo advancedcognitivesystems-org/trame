@@ -2,7 +2,7 @@
 
 *The choices that shape the product without being values, in force on 28 December 2026: why each was taken, what was rejected, and the nodes that apply it.*
 
-> **72 architecture decisions, 58 held by the nodes that apply them**
+> **73 architecture decisions, 59 held by the nodes that apply them**
 
 | Decision | Status | Applied by |
 |---|---|---|
@@ -17,11 +17,11 @@
 | [What a writer writes is read back before it is written](languages.md#ReadBackWhatIsWritten) | **held** | [Page](../libs/documents/releases/0.9.1/docs/page.md#Page), [Drivers](languages.md#Drivers) |
 | [A catalog counts in its language](messages.md#CountsInTheLanguage) | **held** | [Lists](../libs/documents/releases/0.9.1/docs/language.md#Lists), [Messages of an advance](messages.md#AdvanceMessages), [Messages of the commands](messages.md#CommandMessages), [Messages of the compiler](messages.md#CompilerMessages), [Messages of the scenarios](messages.md#ScenarioMessages), [Messages of the views](messages.md#ViewMessages) |
 | [The page is the library's](page.md#ThePageIsTheLibrarys) | **held** | [How the engine makes a page](page.md#PageMadeOnTheMachine) |
-| [The sources of the origins are chosen](platform.md#OriginsChosen) | **held** | [Each origin its source](platform.md#EachOriginItsSource), [The origins of the scenarios](platform.md#OriginsOfTheScenarios), [Packages by their origin](platform.md#PackagesByOrigin), [The sources of each origin](../std/releases/0.64.0/docs/tooling.md#OriginSources) |
+| [The sources of the origins are chosen](platform.md#OriginsChosen) | **held** | [Each origin its source](platform.md#EachOriginItsSource), [The origins of the scenarios](platform.md#OriginsOfTheScenarios), [Packages by their origin](platform.md#PackagesByOrigin), [The sources of each origin](../std/releases/0.65.0/docs/tooling.md#OriginSources) |
 | [A project reaches Trame from npm](platform.md#ProjectsFromNpm) | **unknown** | [Each origin its source](platform.md#EachOriginItsSource), [npm on this machine](platform.md#NpmOnThisMachine), [Trame's names on npm](platform.md#TrameNamesOnNpm) |
 | [What the scenarios run is measured by V8](platform.md#MeasuredByV8OnTheMachine) | **held** | [What the scenarios run is measured by V8](platform.md#MeasuredByV8), [V8's coverage](platform.md#V8Coverage) |
-| [Every choice is a strategy of its domain](principles.md#EveryChoiceAStrategy) | **held** | [Abstract Factory](../std/releases/0.64.0/docs/patterns.md#AbstractFactory), [Adapter](../std/releases/0.64.0/docs/patterns.md#Adapter), [Bridge](../std/releases/0.64.0/docs/patterns.md#Bridge), [Repository](../std/releases/0.64.0/docs/patterns.md#Repository), [Strategy](../std/releases/0.64.0/docs/patterns.md#Strategy) |
-| [The graph is written in TypeScript](principles.md#GraphInTypeScript) | **held** | [TypeScript compiler](architecture.md#TypeScriptCompiler), [Documentation comment](conventions.md#DocComment), [Static reading](engine.md#StaticAnalysis), [TypeScript](../std/releases/0.64.0/docs/languages.md#TypeScript) |
+| [Every choice is a strategy of its domain](principles.md#EveryChoiceAStrategy) | **held** | [Abstract Factory](../std/releases/0.65.0/docs/patterns.md#AbstractFactory), [Adapter](../std/releases/0.65.0/docs/patterns.md#Adapter), [Bridge](../std/releases/0.65.0/docs/patterns.md#Bridge), [Repository](../std/releases/0.65.0/docs/patterns.md#Repository), [Strategy](../std/releases/0.65.0/docs/patterns.md#Strategy) |
+| [The graph is written in TypeScript](principles.md#GraphInTypeScript) | **held** | [TypeScript compiler](architecture.md#TypeScriptCompiler), [Documentation comment](conventions.md#DocComment), [Static reading](engine.md#StaticAnalysis), [TypeScript](../std/releases/0.65.0/docs/languages.md#TypeScript) |
 | [The prelude and the compiler know no kind of node](principles.md#NoKindInTheCore) | **held** | [Compiler](engine.md#Compiler), [Laws](engine.md#Laws), [Project](engine.md#Project) |
 | [The traversal API is the only way to read the graph](principles.md#OneWayToRead) | **held** | [Rendering does not read the graph](architecture.md#RenderingWithoutGraph), [Compilation API](engine.md#CompilationApi), [Graph](engine.md#GraphApi), [Views](engine.md#Views) |
 | [The source carries the history](principles.md#HistoryInTheSource) | **held** | [Publish](commands.md#Publish), [Lock](engine.md#Lock) |
@@ -38,7 +38,7 @@
 | [A literal in a kind or a view is an error](principles.md#NoLiteralInTheLanguage) | **held** | [Compiler](engine.md#Compiler), [Syntax reader](syntax.md#SyntaxReader) |
 | [A key is made of its parts](principles.md#KeysOfParts) | **held** | [Compilation API](engine.md#CompilationApi), [Compiler](engine.md#Compiler), [Laws](engine.md#Laws), [Payload](engine.md#PayloadBuilder), [Static reading](engine.md#StaticAnalysis) |
 | [Trame builds Trame](principles.md#TrameBuildsTrame) | **held** | [Advance](commands.md#Advance), [Accept a candidate](generations.md#AcceptCandidate), [The described engine compiles the example](scenarios.md#CompileExample), [The graph as before](scenarios.md#GraphLikeBefore), [The laws of the kinds hold](scenarios.md#KindLaws) |
-| [A technology is chosen in one node](principles.md#TechnologyInOneNode) | **unknown** | [The TypeScript compiler reads the declarations](platform.md#CompilerReadsDeclarations), [The engine's own files sit beside its code](platform.md#EngineFilesBesideCode), [esbuild bundles the page's program](platform.md#EsbuildBundles), [Scenarios run in memory](platform.md#InMemoryScenarios), [On a machine, Node.js reads, writes and runs](platform.md#NodeMachine), [NodePlatform](platform.md#NodePlatform), [tree-sitter reads the bodies](platform.md#TreeSitterReads), [tsx runs TypeScript](platform.md#TsxRuns), [Documents in Markdown](rendering.md#DocumentsInMarkdown), [Figures in Mermaid](rendering.md#FiguresInMermaid), [The page's figures in SVG](rendering.md#PageFiguresDrawn), [The page in HTML](rendering.md#PageInHtml), [Figures in the terminal, as text](rendering.md#TerminalFiguresAsText), [The terminal in plain text](rendering.md#TerminalInText), [Abstract Factory](../std/releases/0.64.0/docs/patterns.md#AbstractFactory), [Adapter](../std/releases/0.64.0/docs/patterns.md#Adapter), [Bridge](../std/releases/0.64.0/docs/patterns.md#Bridge), [Repository](../std/releases/0.64.0/docs/patterns.md#Repository), [Strategy](../std/releases/0.64.0/docs/patterns.md#Strategy) |
+| [A technology is chosen in one node](principles.md#TechnologyInOneNode) | **unknown** | [The TypeScript compiler reads the declarations](platform.md#CompilerReadsDeclarations), [The engine's own files sit beside its code](platform.md#EngineFilesBesideCode), [esbuild bundles the page's program](platform.md#EsbuildBundles), [Scenarios run in memory](platform.md#InMemoryScenarios), [On a machine, Node.js reads, writes and runs](platform.md#NodeMachine), [NodePlatform](platform.md#NodePlatform), [tree-sitter reads the bodies](platform.md#TreeSitterReads), [tsx runs TypeScript](platform.md#TsxRuns), [Documents in Markdown](rendering.md#DocumentsInMarkdown), [Figures in Mermaid](rendering.md#FiguresInMermaid), [The page's figures in SVG](rendering.md#PageFiguresDrawn), [The page in HTML](rendering.md#PageInHtml), [Figures in the terminal, as text](rendering.md#TerminalFiguresAsText), [The terminal in plain text](rendering.md#TerminalInText), [Abstract Factory](../std/releases/0.65.0/docs/patterns.md#AbstractFactory), [Adapter](../std/releases/0.65.0/docs/patterns.md#Adapter), [Bridge](../std/releases/0.65.0/docs/patterns.md#Bridge), [Repository](../std/releases/0.65.0/docs/patterns.md#Repository), [Strategy](../std/releases/0.65.0/docs/patterns.md#Strategy) |
 | [The prelude: the runtime of the language](principles.md#PreludeLayer) | **held** | [Prelude](architecture.md#Prelude), [The frozen API](conventions.md#FrozenApi), [The prelude's public API](conventions.md#PreludeApi), [Laws](engine.md#Laws) |
 | [Kinds and views: the vocabulary, as reviewed files](principles.md#VocabularyLayer) | **held** | [Laws](engine.md#Laws), [Project](engine.md#Project), [Views](engine.md#Views) |
 | [The graph: the description of a product](principles.md#GraphLayer) | **held** | [Compilation API](engine.md#CompilationApi), [Compiler](engine.md#Compiler) |
@@ -68,8 +68,9 @@
 | [Trame's documents, rendered by the library of documents](rendering.md#RenderedByTheLibrary) | **held** | [The formats of a command's documents](rendering.md#AnswersAsChosen), [Documents in Markdown](rendering.md#DocumentsInMarkdown), [Figures in Mermaid](rendering.md#FiguresInMermaid), [The page's figures in SVG](rendering.md#PageFiguresDrawn), [The page in HTML](rendering.md#PageInHtml), [Figures in the terminal, as text](rendering.md#TerminalFiguresAsText), [The terminal in plain text](rendering.md#TerminalInText) |
 | [What people decided is merged by a person](sdlc.md#MergedByPeopleWhenTheyDecided) | **held** | [Merged once it holds, unless people decided](sdlc.md#OurWayOfMerging) |
 | [Each person's tokens, declared and checked](sdlc.md#TokensAskedWhereTheyWork) | **unknown** | [The rights Trame's roles give on its repository](sdlc.md#RightsOnItsRepository), [Each person's tokens and signing, where they work](sdlc.md#TokensOnTheMachine) |
+| [A person joins where they work](sdlc.md#JoinedWhereTheyWork) | **unknown** | [Keys and accounts, where the person works](sdlc.md#KeysAndAccountsOnTheMachine), [What a person lacks, prepared where they work](sdlc.md#PreparedWhereTheyWork) |
 | [Each person's workspace signs as them](sdlc.md#SignedAsTheirPerson) | **unknown** | [Git, where the person works](sdlc.md#GitOfTheWorkspace), [Each person's tokens and signing, where they work](sdlc.md#TokensOnTheMachine) |
-| [Who may act, as the roles give it](sdlc.md#PeopleAsTheRolesGive) | **unknown** | [The roles, as the graph gives them on GitHub](sdlc.md#PeopleDecided), [Members kept in memory, in Trame's scenarios](sdlc.md#PeopleInMemory), [GitHub's members, on the machine](sdlc.md#PeopleOnTheMachine) |
+| [Who may act, as the roles give it](sdlc.md#PeopleAsTheRolesGive) | **held** | [The roles, as the graph gives them on GitHub](sdlc.md#PeopleDecided), [Members kept in memory, in Trame's scenarios](sdlc.md#PeopleInMemory), [GitHub's members, on the machine](sdlc.md#PeopleOnTheMachine) |
 | [What a project reads is said once](sdlc.md#ReadsSaidOnce) | **held** | [What a project reads, as the repository says](sdlc.md#ReadsOfTheRepository) |
 | [A project that uses Trame keeps its own workflows](sdlc.md#ApartFromTrame) | **held** | [How Trame's site is made](sdlc.md#OurSite), [What Trame's site holds](sdlc.md#TrameSiteParts) |
 | [One site, made from the graphs](sdlc.md#OneSiteFromTheGraphs) | **unknown** | [How Trame's site is made](sdlc.md#OurSite), [The site Trame takes from std](sdlc.md#SiteOfStd), [The site on GitHub Pages](sdlc.md#SiteOnPages), [The site's workflow](sdlc.md#SiteWorkflow) |
@@ -290,7 +291,7 @@ Consequences: Each language has its module (how Trame reads it, what Trame write
 
 ### A catalog counts in its language
 
-`CountsInTheLanguage` · `src/messages.ts:1003` · status: **held** · published
+`CountsInTheLanguage` · `src/messages.ts:1004` · status: **held** · published
 
 A count and its noun follow the plural rules of the language the catalog is written in, with the forms the catalog writes for each category; nothing below the catalogs presumes a language.
 
@@ -351,7 +352,7 @@ Consequences: Each strategy answers for its origin (a word of std's PackageOrigi
 
 - Decided by: trame
 - Serves: [A technology is changed in one node](product.md#ReplaceableTechnology)
-- Applied by: [The sources of each origin](../std/releases/0.64.0/docs/tooling.md#OriginSources), [Each origin its source](platform.md#EachOriginItsSource), [The origins of the scenarios](platform.md#OriginsOfTheScenarios), [Packages by their origin](platform.md#PackagesByOrigin)
+- Applied by: [The sources of each origin](../std/releases/0.65.0/docs/tooling.md#OriginSources), [Each origin its source](platform.md#EachOriginItsSource), [The origins of the scenarios](platform.md#OriginsOfTheScenarios), [Packages by their origin](platform.md#PackagesByOrigin)
 
 <a id="ProjectsFromNpm"></a>
 
@@ -416,7 +417,7 @@ Consequences: Whatever the domain, a choice is the same concept: the contract ab
 
 - Decided by: trame
 - Serves: [Every choice is a strategy of its domain](product.md#StrategiesOfTheirDomain)
-- Applied by: [Strategy](../std/releases/0.64.0/docs/patterns.md#Strategy), [Adapter](../std/releases/0.64.0/docs/patterns.md#Adapter), [Bridge](../std/releases/0.64.0/docs/patterns.md#Bridge), [Abstract Factory](../std/releases/0.64.0/docs/patterns.md#AbstractFactory), [Repository](../std/releases/0.64.0/docs/patterns.md#Repository)
+- Applied by: [Strategy](../std/releases/0.65.0/docs/patterns.md#Strategy), [Adapter](../std/releases/0.65.0/docs/patterns.md#Adapter), [Bridge](../std/releases/0.65.0/docs/patterns.md#Bridge), [Abstract Factory](../std/releases/0.65.0/docs/patterns.md#AbstractFactory), [Repository](../std/releases/0.65.0/docs/patterns.md#Repository)
 
 <a id="GraphInTypeScript"></a>
 
@@ -437,7 +438,7 @@ Consequences: The static reading takes titles, lines, references and type errors
 
 - Decided by: trame
 - Serves: [A specification that runs](product.md#ExecutableSpecification)
-- Applied by: [Static reading](engine.md#StaticAnalysis), [TypeScript compiler](architecture.md#TypeScriptCompiler), [TypeScript](../std/releases/0.64.0/docs/languages.md#TypeScript), [Documentation comment](conventions.md#DocComment)
+- Applied by: [Static reading](engine.md#StaticAnalysis), [TypeScript compiler](architecture.md#TypeScriptCompiler), [TypeScript](../std/releases/0.65.0/docs/languages.md#TypeScript), [Documentation comment](conventions.md#DocComment)
 
 <a id="NoKindInTheCore"></a>
 
@@ -780,7 +781,7 @@ Consequences: A binding chooses the realizations of one or more ports in some en
 
 - Decided by: trame
 - Serves: [A technology is changed in one node](product.md#ReplaceableTechnology)
-- Applied by: [NodePlatform](platform.md#NodePlatform), [On a machine, Node.js reads, writes and runs](platform.md#NodeMachine), [Scenarios run in memory](platform.md#InMemoryScenarios), [esbuild bundles the page's program](platform.md#EsbuildBundles), [tree-sitter reads the bodies](platform.md#TreeSitterReads), [tsx runs TypeScript](platform.md#TsxRuns), [The TypeScript compiler reads the declarations](platform.md#CompilerReadsDeclarations), [The engine's own files sit beside its code](platform.md#EngineFilesBesideCode), [Documents in Markdown](rendering.md#DocumentsInMarkdown), [Figures in Mermaid](rendering.md#FiguresInMermaid), [The terminal in plain text](rendering.md#TerminalInText), [Figures in the terminal, as text](rendering.md#TerminalFiguresAsText), [The page in HTML](rendering.md#PageInHtml), [The page's figures in SVG](rendering.md#PageFiguresDrawn), [Strategy](../std/releases/0.64.0/docs/patterns.md#Strategy), [Adapter](../std/releases/0.64.0/docs/patterns.md#Adapter), [Bridge](../std/releases/0.64.0/docs/patterns.md#Bridge), [Abstract Factory](../std/releases/0.64.0/docs/patterns.md#AbstractFactory), [Repository](../std/releases/0.64.0/docs/patterns.md#Repository)
+- Applied by: [NodePlatform](platform.md#NodePlatform), [On a machine, Node.js reads, writes and runs](platform.md#NodeMachine), [Scenarios run in memory](platform.md#InMemoryScenarios), [esbuild bundles the page's program](platform.md#EsbuildBundles), [tree-sitter reads the bodies](platform.md#TreeSitterReads), [tsx runs TypeScript](platform.md#TsxRuns), [The TypeScript compiler reads the declarations](platform.md#CompilerReadsDeclarations), [The engine's own files sit beside its code](platform.md#EngineFilesBesideCode), [Documents in Markdown](rendering.md#DocumentsInMarkdown), [Figures in Mermaid](rendering.md#FiguresInMermaid), [The terminal in plain text](rendering.md#TerminalInText), [Figures in the terminal, as text](rendering.md#TerminalFiguresAsText), [The page in HTML](rendering.md#PageInHtml), [The page's figures in SVG](rendering.md#PageFiguresDrawn), [Strategy](../std/releases/0.65.0/docs/patterns.md#Strategy), [Adapter](../std/releases/0.65.0/docs/patterns.md#Adapter), [Bridge](../std/releases/0.65.0/docs/patterns.md#Bridge), [Abstract Factory](../std/releases/0.65.0/docs/patterns.md#AbstractFactory), [Repository](../std/releases/0.65.0/docs/patterns.md#Repository)
 
 <a id="PreludeLayer"></a>
 
@@ -1149,7 +1150,7 @@ Consequences: A record that no longer holds its seal, or holds a key its signer 
 - Decided by: trame
 - Serves: [A specification that runs](product.md#ExecutableSpecification)
 - Applied by: [Trame's ways of sealing](shipping.md#OurWaysOfSealing), [The ways of sealing, in the scenarios](shipping.md#SealedInTheScenarios), [Every way, checked](shipping.md#EveryWayChecked), [The key git signs with](shipping.md#GitsKeyAtHand), [No key, in the scenarios](shipping.md#NoKeyInTheScenarios), [Our keys, read on GitHub](shipping.md#OurKeysOnGitHub)
-- Adopts: [Evidence sealed as its project chooses](../libs/signatures/releases/0.4.1/docs/seals.md#SealedByTheWaysChosen), [Keys checked where their people publish them](../libs/signatures/releases/0.4.1/docs/published.md#KeysCheckedWherePublished)
+- Adopts: [Evidence sealed as its project chooses](../libs/signatures/releases/0.5.0/docs/seals.md#SealedByTheWaysChosen), [Keys checked where their people publish them](../libs/signatures/releases/0.5.0/docs/published.md#KeysCheckedWherePublished)
 
 <a id="AmendmentsBesideTheirValue"></a>
 
@@ -1210,7 +1211,7 @@ Consequences: A session of Claude Code merges through its proxy (AutoMergeInASes
 - Decided by: trame
 - Serves: [What is generic is written once](product.md#WrittenOnce)
 - Applied by: [The SDLC on the machine](sdlc.md#SdlcOnTheMachine), [The repository's work on a machine](sdlc.md#RepositoryWorkOnAMachine), [GitHub merges once it holds, asked by its command line](sdlc.md#AutoMergeOnTheMachine), [GitHub merges once it holds, asked in a session](sdlc.md#AutoMergeInASession)
-- Adopts: [The SDLC's tooling is realized once](../std/releases/0.64.0/docs/tooling.md#ToolingAsPorts), [A repository is set by its project's graph](../std/releases/0.64.0/docs/repository.md#RepositoryThroughItsApi)
+- Adopts: [The SDLC's tooling is realized once](../std/releases/0.65.0/docs/tooling.md#ToolingAsPorts), [A repository is set by its project's graph](../std/releases/0.65.0/docs/repository.md#RepositoryThroughItsApi)
 
 <a id="CommandsFromLibraries"></a>
 
@@ -1231,7 +1232,7 @@ Consequences: A command a library offers changes with a release of the library; 
 - Decided by: trame
 - Serves: [What is generic is written once](product.md#WrittenOnce)
 - Applied by: [The commands Trame takes from std](sdlc.md#CommandsOfStd), [The onboarding Trame takes from std](sdlc.md#OnboardingOfStd), [The commands Trame takes from libs/commands](sdlc.md#CommandsWrittenOnce)
-- Adopts: [A library offers commands, a project chooses them](../std/releases/0.64.0/docs/commands.md#CommandsOfALibrary), [The commands, taken whole](../libs/commands/releases/0.10.0/docs/compositions.md#CommandsTakenWhole)
+- Adopts: [A library offers commands, a project chooses them](../std/releases/0.65.0/docs/commands.md#CommandsOfALibrary), [The commands, taken whole](../libs/commands/releases/0.10.0/docs/compositions.md#CommandsTakenWhole)
 
 <a id="EngineProvidesForTrame"></a>
 
@@ -1252,7 +1253,7 @@ Consequences: What Trame's commands and std's languages reach of the engine is w
 - Decided by: trame
 - Serves: [What is generic is written once](product.md#WrittenOnce)
 - Applied by: [The commands Trame takes from libs/commands](sdlc.md#CommandsWrittenOnce), [std's languages, read by the engine](syntax.md#StdLanguagesRead)
-- Adopts: [The engine is a provider](../std/releases/0.64.0/docs/engine.md#EngineAsAProvider)
+- Adopts: [The engine is a provider](../std/releases/0.65.0/docs/engine.md#EngineAsAProvider)
 
 <a id="RulesCasesMeasured"></a>
 
@@ -1385,11 +1386,32 @@ Consequences: Each actor declares its tokens, by platform, where each lives and 
 - Serves: [A specification that runs](product.md#ExecutableSpecification)
 - Applied by: [Each person's tokens and signing, where they work](sdlc.md#TokensOnTheMachine), [The rights Trame's roles give on its repository](sdlc.md#RightsOnItsRepository)
 
+<a id="JoinedWhereTheyWork"></a>
+
+### A person joins where they work
+
+`JoinedWhereTheyWork` · `src/sdlc.ts:931` · status: **unknown** · published
+
+Decided by ghalaax on 28 December, with the onboarding: trame join prepares what doctor finds lacking, a question per act, the actor's declaration written in its module and the person's pull request opened (the next steps).
+
+Context: doctor --by says what a person lacks where they work and the line that corrects it; on rtx2, git's own configuration is ghalaax's, and a newcomer's first commit would be signed with whatever key their machine holds.
+
+Consequences: trame join (std's, in Local) asks, act by act, what Trame's preparations say the person lacks: git here signing each commit with a key they declare, held in their SSH directory or made for them, never the one git signs with now; the address GitHub verifies for them. It writes only this repository's configuration of git, and a key in ~/.ssh when asked; then asks the machine for them.
+
+| Rejected | Why |
+|---|---|
+| doctor corrects what it finds | decided by ghalaax on 28 December: doctor asks, join makes |
+| The key git signs with now declared as theirs | on a shared machine it is another's (rtx2's is ghalaax's) |
+
+- Decided by: trame
+- Serves: [A specification that runs](product.md#ExecutableSpecification)
+- Applied by: [What a person lacks, prepared where they work](sdlc.md#PreparedWhereTheyWork), [Keys and accounts, where the person works](sdlc.md#KeysAndAccountsOnTheMachine)
+
 <a id="SignedAsTheirPerson"></a>
 
 ### Each person's workspace signs as them
 
-`SignedAsTheirPerson` · `src/sdlc.ts:917` · status: **unknown** · published
+`SignedAsTheirPerson` · `src/sdlc.ts:948` · status: **unknown** · published
 
 Decided by ghalaax on 28 December, with the onboarding: trame doctor --by says whether git signs as the person where they work, with an address GitHub verifies for them, and the line that corrects it.
 
@@ -1410,7 +1432,7 @@ Consequences: trame doctor --by asks whether git signs each commit by SSH where 
 
 ### Who may act, as the roles give it
 
-`PeopleAsTheRolesGive` · `src/sdlc.ts:940` · status: **unknown** · published
+`PeopleAsTheRolesGive` · `src/sdlc.ts:971` · status: **held** · published
 
 Decided by ghalaax on 26 December, with the onboarding: Trame's roles give their rights on GitHub through a shipment, rather than by hand.
 
@@ -1432,7 +1454,7 @@ Consequences: PeopleSet gives on GitHub the rights Trame's roles give (RightsOnG
 
 ### What a project reads is said once
 
-`ReadsSaidOnce` · `src/sdlc.ts:1057` · status: **held** · published
+`ReadsSaidOnce` · `src/sdlc.ts:1088` · status: **held** · published
 
 The repository's projects say what each one reads besides its libraries; a propagation carries those first, and the engine installs their packages with the project's, on a machine as on a runner.
 
@@ -1454,7 +1476,7 @@ Consequences: RepositoryProjects says what each project reads besides its librar
 
 ### A project that uses Trame keeps its own workflows
 
-`ApartFromTrame` · `src/sdlc.ts:1207` · status: **held** · published
+`ApartFromTrame` · `src/sdlc.ts:1238` · status: **held** · published
 
 Trame's site, its checks and its workflows read Trame's projects; a project of the repository that only uses Trame (Poselia) is apart: what it ships, and when, is its own, and nothing of Trame's waits for it (decided on 19 December).
 
@@ -1476,7 +1498,7 @@ Consequences: Trame's site shows Trame's graphs alone and installs nothing of Po
 
 ### One site, made from the graphs
 
-`OneSiteFromTheGraphs` · `src/sdlc.ts:1224` · status: **unknown** · published
+`OneSiteFromTheGraphs` · `src/sdlc.ts:1255` · status: **unknown** · published
 
 The repository's site on GitHub Pages is described by Trame's graph and made again at each push on main.
 
@@ -1497,7 +1519,7 @@ Consequences: Trame's graph says what the site holds; std's make-site exports ea
 
 ### The engine on npm
 
-`TheEngineOnNpm` · `src/sdlc.ts:1311` · status: **unknown** · published
+`TheEngineOnNpm` · `src/sdlc.ts:1342` · status: **unknown** · published
 
 Each generation is published on npm: its program, what the program reaches and the language, with the libraries as packages of their own (since g172).
 
@@ -1518,7 +1540,7 @@ Consequences: A generation records what its program reaches (engine.json, since 
 
 ### The repository brought onto npm by one command
 
-`PublishedFromTheRoot` · `src/sdlc.ts:1328` · status: **unknown** · published
+`PublishedFromTheRoot` · `src/sdlc.ts:1359` · status: **unknown** · published
 
 A person publishes the first version of every package of the repository, and attaches each one's workflow, with one command at its root (libs/npm 0.3.0).
 
@@ -1540,7 +1562,7 @@ Consequences: Trame takes libs/npm's npm-publish-all with its npm-publish (Gener
 
 ### Trame's page carries its day, and links to its history
 
-`OurPageLinksItsHistory` · `src/sdlc.ts:1585` · status: **held** · published
+`OurPageLinksItsHistory` · `src/sdlc.ts:1616` · status: **held** · published
 
 Trame's exported page (its artifact, the root of its site) carries the day it is exported; its days and versions before are the commits of its repository on GitHub, which the page links to.
 
@@ -1556,7 +1578,7 @@ Consequences: The page weighs what one day weighs. Each commit of main keeps Tra
 - Decided by: trame
 - Serves: [A specification that runs](product.md#ExecutableSpecification)
 - Applied by: [Trame's history, on GitHub](sdlc.md#OurHistoryOnGitHub), [Where Trame is, on the machine](sdlc.md#OurPlaceChosen)
-- Adopts: [A page carries its day; its history is where the repository keeps it](../std/releases/0.64.0/docs/repository.md#HistoryWhereTheRepositoryKeepsIt)
+- Adopts: [A page carries its day; its history is where the repository keeps it](../std/releases/0.65.0/docs/repository.md#HistoryWhereTheRepositoryKeepsIt)
 
 ## Trame · Syntax
 

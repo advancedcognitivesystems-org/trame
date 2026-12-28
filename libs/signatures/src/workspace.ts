@@ -8,11 +8,15 @@ import { binding } from "#trame/kinds/binding"
 import { scenario } from "#trame/kinds/scenario"
 import { adr } from "#trame/kinds/adr"
 import type { PersonAsked } from "#trame/kernel"
-import { PersonNeeds } from "#std/tooling"
-import { GitSettings, GitSettingsKept, GitSettingsInMemory } from "#std/repository"
+import { PersonNeeds, PersonPreparations } from "#std/tooling"
+import { GitSettings, GitSettingsKept, GitSettingsInMemory, GitSettingsWritten } from "#std/repository"
 import { Counts } from "#std/algebra"
+import { NodeEncodings, NodeCli, NodeEvents, ExitStatus } from "#std/system"
+import { code } from "#trame/kernel"
+import { port } from "#trame/kinds/port"
+import { implementation } from "#trame/kinds/implementation"
 import { Strategy, Plugin } from "#std/patterns"
-import { SigningKeys, KeysKept, KeyInMemory, GitSigning, type SigningKey } from "./seals"
+import { SigningKeys, KeysKept, KeyInMemory, GitSigning, SshSignatureFormat, type SigningKey } from "./seals"
 import { PublishedKeys } from "./published"
 import { KeysPublishedHere, KeysPublishedKept } from "./keys"
 import { Test } from "./scenarios"
@@ -193,4 +197,230 @@ export const SignedWhereTheyWork = adr({
   },
   serves: [KeysAsPublished],
   appliedBy: [SignsAsTheirs, GitOfTheScenarios, NeedsOfTheScenarios],
+})
+
+
+// What a person's workspace lacks to sign as them, prepared (signatures 0.5.0, an add-on of trame join) -----------------
+
+/**
+ * A key made by OpenSSH
+ * Where a person's SSH keys are, and how ssh-keygen makes one: its type, its file, its comment.
+ */
+export const SshKeyMaking = standard({
+  owner: "trame",
+  serves: [KeysAsPublished],
+  source: "OpenSSH manual: ssh-keygen (-t ed25519, -f its file, -C its comment); ssh (~/.ssh, a public key's file beside its private one)",
+  url: "https://man.openbsd.org/ssh-keygen",
+  constants: {
+    directory: { value: ".ssh", meaning: "Where a person's keys are, from their home" },
+    type: { value: "-t", meaning: "The type of the key made" },
+    ed25519: { value: "ed25519", meaning: "An Ed25519 key, the one evidence is signed with" },
+    file: { value: "-f", meaning: "Its file" },
+    comment: { value: "-C", meaning: "Its comment" },
+  },
+})
+
+/**
+ * Where a new signing key is made
+ * Decided on 28 December: a key of its own for signing, beside the person's others, so that none they use elsewhere
+ * signs their commits and evidence unawares.
+ */
+export const NewSigningKey = decision<{ at: string }>({
+  owner: "trame",
+  value: { at: ".ssh/trame-signing" },
+  rejected: { "The person's first key (id_ed25519)": "a key they log in with elsewhere would sign their commits and evidence" },
+})
+
+/** A person's key files on the machine (signatures 0.5.0). */
+export interface KeyFilesAtHand {
+  /** The file of the first of these public keys the person's keys hold on this machine; nothing when none. */
+  find(keys: readonly string[]): string | undefined
+  /** Makes a key at a path from the person's home, its passphrase theirs to type: its file and public key, or nothing. */
+  make(at: string, comment: string): Promise<SigningKey | undefined>
+}
+
+/**
+ * A person's key files
+ * Where the keys of the person who runs a command are on the machine, found by their public part, and a new one made.
+ */
+export const KeyFiles = port<KeyFilesAtHand>({ owner: "trame", declaredEffects: { find: ["read"], make: ["write", "process", "terminal", "asynchronous"] } })
+
+/**
+ * Keys in the person's SSH directory
+ * Finds a key by its public file in ~/.ssh (the private file beside it, when there is one); makes one by ssh-keygen,
+ * on the terminal, so that the person types its passphrase (signatures 0.5.0).
+ */
+export const KeysOfSshDirectory = implementation({
+  owner: "trame",
+  implements: [KeyFiles],
+  deps: { ssh: SshKeyMaking, keygen: SshSignatureFormat, git: GitSigning, encodings: NodeEncodings, cli: NodeCli, events: NodeEvents, exit: ExitStatus, counts: Counts },
+  body: code.file("./code/keys-of-ssh-directory.ts"),
+})
+
+/** What a scenario sets of the key files kept in memory: the keys found by their public part, and the key made. */
+export interface KeyFilesScript {
+  hold(key: SigningKey): void
+  makes(key: SigningKey | undefined): void
+}
+
+/** The key files a scenario keeps. */
+export const KeyFilesKept = port<KeyFilesScript>({ owner: "trame", declaredEffects: [] })
+
+/**
+ * Key files in memory
+ * In a scenario, the machine holds the keys the scenario says, and makes the one it says (signatures 0.5.0).
+ */
+export const KeyFilesInMemory = fn({
+  owner: "trame", implements: [KeyFiles, KeyFilesKept], serves: [KeysAsPublished],
+  body: () => {
+    const held: SigningKey[] = []
+    let made: SigningKey | undefined
+    return {
+      find: (keys: readonly string[]) => held.find((k) => keys.includes(k.public))?.file,
+      make: async () => made,
+      hold: (key: SigningKey) => void held.push(key),
+      makes: (key: SigningKey | undefined) => void (made = key),
+    }
+  },
+})
+
+/**
+ * What the library says of what a workspace lacks
+ */
+export const PreparationWords = catalog({
+  owner: "trame",
+  language: WordsLanguage,
+  messages: () => ({
+    setGit: (file: string) => `git here signs each commit with ${file}: gpg.format ssh, user.signingKey, commit.gpgsign true, in this repository's configuration`,
+    gitSet: (file: string) => `git here signs each commit with ${file}`,
+    gitNotSet: () => "git's configuration of this repository could not be written",
+    makeKey: (at: string) => `a signing key of your own made at ~/${at}, its passphrase yours, and git here signing each commit with it`,
+    keyMade: (file: string, key: string) => `${file} made, git here signs with it: declare ${key} on your actor, and publish it on GitHub as a signing key`,
+    keyNotMade: (at: string) => `no key was made at ~/${at}`,
+    comment: (handle: string) => `${handle}, signing`,
+  }),
+})
+
+/**
+ * What a workspace lacks to sign as its person
+ * An add-on of trame join (signatures 0.5.0): nothing when git signs each commit there with a key the person declares;
+ * else git set to sign with the file of a key they declare, when the machine holds one, or with a key of their own made
+ * for it, never the one git signs with now (on rtx2, another person's).
+ */
+export const SigningPrepared = fn({
+  owner: "trame",
+  implements: [PersonPreparations],
+  serves: [KeysAsPublished],
+  deps: {
+    keys: SigningKeys, files: KeyFiles, git: GitSettings, written: GitSettingsWritten, signing: GitSigning, commits: SignedCommits, place: NewSigningKey,
+    say: PreparationWords,
+  },
+  body: ({ keys, files, git, written, signing, commits, place, say }) => {
+    /** git here set to sign each commit with this file: whether every variable was set. */
+    const signWith = (file: string) => written.write(signing.format, signing.ssh) && written.write(signing.key, file) && written.write(commits.each, commits.on)
+    return {
+      lacks: async (person: PersonAsked) => {
+        const atHand = keys.key()
+        const declared = atHand !== undefined && person.keys.includes(atHand.public)
+        if (declared && git.get(commits.each) === commits.on) return []
+        const file = declared ? atHand.file : files.find(person.keys)
+        if (file !== undefined) return [{ says: say.setGit(file), act: async () => ({ done: signWith(file), says: say.gitSet(file) }) }]
+        return [{
+          says: say.makeKey(place.at),
+          act: async () => {
+            const made = await files.make(place.at, say.comment(person.handle))
+            if (made === undefined) return { done: false, says: say.keyNotMade(place.at) }
+            return signWith(made.file) ? { done: true, says: say.keyMade(made.file, made.public) } : { done: false, says: say.gitNotSet() }
+          },
+        }]
+      },
+    }
+  },
+})
+
+/**
+ * Key files in the scenarios
+ * In the scenarios, the machine holds the key files a scenario says.
+ */
+export const KeyFilesOfTheScenarios = binding({
+  owner: "trame", chooses: [KeyFilesInMemory], environments: [Test], follows: [Strategy], serves: [KeysAsPublished],
+  context: "A person's key files are theirs, on their machine, and ssh-keygen asks them their passphrase: the scenarios say what the machine holds.",
+})
+
+/**
+ * What prepares a person, in the scenarios
+ * In the scenarios, what trame join prepares is what a workspace lacks to sign as its person.
+ */
+export const PreparationsOfTheScenarios = binding({
+  owner: "trame", chooses: [SigningPrepared], environments: [Test], follows: [Plugin], serves: [KeysAsPublished],
+  context: "A project that takes SigningPrepared chooses it as an add-on of PersonPreparations: the scenario reaches it so.",
+})
+
+/**
+ * What the scenario of the preparation checks
+ */
+export const PreparationChecks = catalog({
+  owner: "trame",
+  language: WordsLanguage,
+  messages: () => ({
+    nothing: () => "a workspace that signs each commit with a key the person declares lacks nothing",
+    found: () => "where git signs otherwise, and the machine holds a key the person declares, git is set to sign with it",
+    made: () => "where the machine holds none of their keys, one is made and git signs with it, never the key git signed with",
+    notMade: () => "a key not made sets nothing",
+  }),
+})
+
+/**
+ * A workspace prepared to sign as its person
+ * In memory: Ada's git signs each commit with her key, nothing lacks; signing with another's key, her own file held is
+ * set; held nowhere, a key is made for her and git set to sign with it; a key that cannot be made sets nothing.
+ */
+export const WorkspacePreparedToSign = scenario({
+  owner: "trame",
+  verifies: [SigningPrepared, KeyFilesInMemory, KeyInMemory, GitSettingsInMemory],
+  env: Test,
+  deps: {
+    preparations: PersonPreparations, keys: KeysKept, files: KeyFilesKept, git: GitSettings, kept: GitSettingsKept, signing: GitSigning, commits: SignedCommits,
+    data: WorkspaceSamples, checks: PreparationChecks,
+  },
+  body: ({ preparations, keys, files, git, kept, signing, commits, data, checks }) => async (check) => {
+    const [prepared] = preparations
+    if (prepared === undefined) return
+    const { person, key, other } = data
+    keys.give(key)
+    kept.set(commits.each, commits.on)
+    check(checks.nothing(), !(await prepared.lacks(person)).length)
+    keys.give(other)
+    files.hold(key)
+    const [setting] = await prepared.lacks(person)
+    const set = await setting?.act()
+    check(checks.found(), set?.done === true && git.get(signing.key) === key.file && git.get(signing.format) === signing.ssh)
+    keys.give(undefined)
+    const elsewhere = { ...person, keys: [other.public] }
+    files.makes(undefined)
+    const [failing] = await prepared.lacks(elsewhere)
+    check(checks.notMade(), (await failing?.act())?.done === false)
+    files.makes(other)
+    kept.unset(signing.key)
+    const [making] = await prepared.lacks(elsewhere)
+    const made = await making?.act()
+    check(checks.made(), made?.done === true && git.get(signing.key) === other.file && git.get(commits.each) === commits.on)
+  },
+})
+
+/**
+ * A workspace prepared to sign as its person
+ * Decided by ghalaax on 28 December, with trame join: what doctor finds lacking to sign as the person is prepared, act
+ * by act.
+ */
+export const PreparedToSign = adr({
+  owner: "trame",
+  context: "doctor --by says that git does not sign as the person where they work, and the line that corrects it; a newcomer types each line, and on a shared machine git's own configuration signs with another's key.",
+  consequences: "SigningPrepared, an add-on of trame join, sets this repository's git to sign each commit with the file of a key the person declares, found in their SSH directory (KeyFiles: KeysOfSshDirectory), or with a key of their own made for it by ssh-keygen, their passphrase typed by them (NewSigningKey); never the key git signs with now, and nothing outside this repository's configuration and ~/.ssh.",
+  rejected: {
+    "The key git signs with now declared as theirs": "on a shared machine it is another's (rtx2's is ghalaax's)",
+    "A passphrase join chooses": "the key is theirs, and so is what protects it",
+  },
+  serves: [KeysAsPublished],
+  appliedBy: [SigningPrepared, KeysOfSshDirectory, KeyFilesOfTheScenarios, PreparationsOfTheScenarios],
 })

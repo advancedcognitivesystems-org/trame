@@ -2,7 +2,7 @@
 
 *The choices that shape the product without being values, in force on 28 December 2026: why each was taken, what was rejected, and the nodes that apply it.*
 
-> **7 architecture decisions, 6 held by the nodes that apply them**
+> **8 architecture decisions, 7 held by the nodes that apply them**
 
 | Decision | Status | Applied by |
 |---|---|---|
@@ -13,6 +13,7 @@
 | [Evidence sealed as its project chooses](seals.md#SealedByTheWaysChosen) | **held** | [Attribution](seals.md#Attribution), [Attribution, checked](seals.md#AttributionCheck), [Git's key for signing](seals.md#GitSigningKey), [The checks of seals](seals.md#SealChecks), [The ways of sealing](seals.md#SealWays), [Signatures](seals.md#Signatures), [The key at hand](seals.md#SigningKeys), [SSH signatures, checked](seals.md#SshSignatureCheck), [Signed by SSH key](seals.md#SshSignatures) |
 | [Taken from the libraries](taken.md#TakenFromTheLibraries) | **unknown** | [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken), [The library's keys command](taken.md#KeysCheckedHere), [What the libraries offer, taken: ThePageInABrowser](taken.md#PageTaken), [What libs/npm offers, taken: PublishedFromAMachine](taken.md#PublishedTaken) |
 | [A person's workspace signs as them](workspace.md#SignedWhereTheyWork) | **held** | [Git in the scenarios](workspace.md#GitOfTheScenarios), [What the scenarios ask of a person](workspace.md#NeedsOfTheScenarios), [The workspace signs as its person](workspace.md#SignsAsTheirs) |
+| [A workspace prepared to sign as its person](workspace.md#PreparedToSign) | **held** | [Key files in the scenarios](workspace.md#KeyFilesOfTheScenarios), [Keys in the person's SSH directory](workspace.md#KeysOfSshDirectory), [What prepares a person, in the scenarios](workspace.md#PreparationsOfTheScenarios), [What a workspace lacks to sign as its person](workspace.md#SigningPrepared) |
 
 ## Signatures · Scenarios of the keys
 
@@ -153,7 +154,7 @@ Consequences: The project takes each composition whole in its environments; what
 
 ### A person's workspace signs as them
 
-`SignedWhereTheyWork` · `src/workspace.ts:186` · status: **held** · published
+`SignedWhereTheyWork` · `src/workspace.ts:190` · status: **held** · published
 
 Decided by ghalaax on 28 December, with the onboarding: trame doctor --by says whether git signs as the person where they work, and the line that corrects it.
 
@@ -169,3 +170,24 @@ Consequences: SignsAsTheirs, an add-on of trame doctor --by, reads the key at ha
 - Decided by: trame
 - Serves: [Keys as their people publish them](product.md#KeysAsPublished)
 - Applied by: [The workspace signs as its person](workspace.md#SignsAsTheirs), [Git in the scenarios](workspace.md#GitOfTheScenarios), [What the scenarios ask of a person](workspace.md#NeedsOfTheScenarios)
+
+<a id="PreparedToSign"></a>
+
+### A workspace prepared to sign as its person
+
+`PreparedToSign` · `src/workspace.ts:416` · status: **held** · published
+
+Decided by ghalaax on 28 December, with trame join: what doctor finds lacking to sign as the person is prepared, act by act.
+
+Context: doctor --by says that git does not sign as the person where they work, and the line that corrects it; a newcomer types each line, and on a shared machine git's own configuration signs with another's key.
+
+Consequences: SigningPrepared, an add-on of trame join, sets this repository's git to sign each commit with the file of a key the person declares, found in their SSH directory (KeyFiles: KeysOfSshDirectory), or with a key of their own made for it by ssh-keygen, their passphrase typed by them (NewSigningKey); never the key git signs with now, and nothing outside this repository's configuration and ~/.ssh.
+
+| Rejected | Why |
+|---|---|
+| The key git signs with now declared as theirs | on a shared machine it is another's (rtx2's is ghalaax's) |
+| A passphrase join chooses | the key is theirs, and so is what protects it |
+
+- Decided by: trame
+- Serves: [Keys as their people publish them](product.md#KeysAsPublished)
+- Applied by: [What a workspace lacks to sign as its person](workspace.md#SigningPrepared), [Keys in the person's SSH directory](workspace.md#KeysOfSshDirectory), [Key files in the scenarios](workspace.md#KeyFilesOfTheScenarios), [What prepares a person, in the scenarios](workspace.md#PreparationsOfTheScenarios)

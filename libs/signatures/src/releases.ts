@@ -83,3 +83,16 @@ export const R0_4_1 = release({
   language: "shared",
   serves: [KeysAsPublished, SealedAsChosen, VersionsThatHold],
 })
+
+/**
+ * Version 0.5.0
+ */
+export const R0_5_0 = release({
+  owner: "trame",
+  version: "0.5.0",
+  date: "2026-12-28",
+  what: "What a workspace lacks to sign as its person, an add-on of trame join (SigningPrepared): git here set to sign each commit with the file of a key the person declares (KeyFiles: KeysOfSshDirectory), or a key of their own made for it by ssh-keygen (NewSigningKey), never the one git signs with now",
+  fingerprint: "46d8554384964184",
+  language: "shared",
+  serves: [KeysAsPublished, SealedAsChosen, VersionsThatHold],
+})

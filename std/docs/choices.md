@@ -2,7 +2,7 @@
 
 *What answers each port in each environment on 28 December 2026: a technical choice says what it chooses, where, the patterns it follows, why, and what it rejected. The code that uses a port never names what answers it.*
 
-> **15 technical choices for 70 ports, in 6 environments**
+> **15 technical choices for 73 ports, in 6 environments**
 
 | Port | Test | Without formats | Merged by a person | Merged when it holds | Local | Browser |
 |---|---|---|---|---|---|---|
@@ -38,6 +38,7 @@
 | [The runs a scenario keeps](repository.md#RunsKept) | [Runs kept in memory](repository.md#RunsInMemory) | — | — | — | — | — |
 | [Where a project is on GitHub](repository.md#PlaceOnGitHubSettings) | [Where the scenarios' project is on GitHub](scenarios.md#ScenarioPlaceOnGitHub) | — | — | — | — | — |
 | [Git's settings where the person works](repository.md#GitSettings) | [Git's settings in memory](repository.md#GitSettingsInMemory) | — | — | — | — | — |
+| [Git's settings, given where the person works](repository.md#GitSettingsWritten) | [Git's settings in memory](repository.md#GitSettingsInMemory) | — | — | — | — | — |
 | [Git's settings a scenario sets](repository.md#GitSettingsKept) | [Git's settings in memory](repository.md#GitSettingsInMemory) | — | — | — | — | — |
 | [The clock](running.md#TheClock) | [A clock stopped](running.md#ClockStopped) | — | — | — | [The machine's clock](running.md#MachineClock) | — |
 | [Timers](running.md#Waiting) | [The machine's timers](running.md#MachineTimers) | — | — | — | [The machine's timers](running.md#MachineTimers) | — |
@@ -47,6 +48,8 @@
 | [The lines printed](running.md#LinesKept) | [Lines kept](running.md#LinesInMemory) | — | — | — | — | — |
 | [Commands of a program](tooling.md#ProgramCommands) | — | — | — | — | [Commands run in the engine](tooling.md#CommandsInTheEngine) | — |
 | [Formats of an answer](tooling.md#AnswerFormats) | [Documents in JSON](tooling.md#AnswersInJson) | — | — | — | [Documents at a terminal](../.trame/documents/docs/rendering.md#AnswersAtATerminal), [Documents in Markdown](../.trame/documents/docs/rendering.md#AnswersInMarkdown), [Documents in JSON](tooling.md#AnswersInJson) | — |
+| [What prepares a person's workspace](tooling.md#PersonPreparations) | [Preparations kept in memory](tooling.md#PreparationsInMemory) | — | — | — | — | — |
+| [The preparations a scenario keeps.](tooling.md#PreparationsKept) | [Preparations kept in memory](tooling.md#PreparationsInMemory) | — | — | — | — | — |
 | [Where the earlier versions are read](tooling.md#EarlierVersions) | [A project's history on GitHub](repository.md#HistoryOnGitHub) | — | — | — | — | — |
 | [Project files](tooling.md#Files) | [Files kept in memory](tooling.md#FilesInMemory) | — | — | — | [The machine's files](tooling.md#MachineFiles) | — |
 | [Files written](tooling.md#FilesKept) | [Files kept in memory](tooling.md#FilesInMemory) | — | — | — | — | — |
@@ -108,7 +111,7 @@ In [Test](scenarios.md#Test):
 | [Preferences](platform.md#PreferencesStore) | [Preferences kept in memory](platform.md#MemoryPreferences) | a function |
 | [What was said](platform.md#SpeechHeard), [Speech](platform.md#SpeechVoice) | [A voice that writes down](platform.md#WrittenSpeech) | a function |
 | [The branches](repository.md#Branches), [The branches a scenario keeps](repository.md#BranchesKept) | [Branches kept in memory](repository.md#BranchesInMemory) | a function |
-| [Git's settings where the person works](repository.md#GitSettings), [Git's settings a scenario sets](repository.md#GitSettingsKept) | [Git's settings in memory](repository.md#GitSettingsInMemory) | a function |
+| [Git's settings where the person works](repository.md#GitSettings), [Git's settings a scenario sets](repository.md#GitSettingsKept), [Git's settings, given where the person works](repository.md#GitSettingsWritten) | [Git's settings in memory](repository.md#GitSettingsInMemory) | a function |
 | [How a pull request is merged](repository.md#Merging) | [Merged once it holds, unless people decided](repository.md#MergedUnlessDecided) | a function |
 | [Pull requests](repository.md#PullRequests), [The pull requests a scenario keeps](repository.md#PullRequestsKept) | [Pull requests kept in memory](repository.md#PullRequestsInMemory) | a function |
 | [A repository on GitHub](repository.md#RepositoryApi), [The repositories a scenario keeps](repository.md#RepositoryKept) | [A repository kept in memory](repository.md#RepositoryInMemory) | a function |
@@ -118,13 +121,14 @@ In [Test](scenarios.md#Test):
 | [Serving HTTP](running.md#HttpServing), [The server asked](running.md#ServerKept) | [A server in memory](running.md#ServerInMemory) | a function |
 | [Browser script](tooling.md#BrowserScripted), [Headless browser](tooling.md#HeadlessBrowser) | [A browser kept in memory](tooling.md#BrowserInMemory) | a function |
 | [Project files](tooling.md#Files), [Files written](tooling.md#FilesKept) | [Files kept in memory](tooling.md#FilesInMemory) | a function |
+| [What prepares a person's workspace](tooling.md#PersonPreparations), [The preparations a scenario keeps.](tooling.md#PreparationsKept) | [Preparations kept in memory](tooling.md#PreparationsInMemory) | a function |
 | [Programs run](tooling.md#ProgramRuns), [The programs a scenario keeps: the file it says a program writes is written when that program runs.](tooling.md#ProgramRunsKept) | [Programs run in memory](tooling.md#ProgramRunsInMemory) | a function |
 | [Questions asked](tooling.md#Questions), [The questions a scenario keeps.](tooling.md#QuestionsKept) | [Questions asked in memory](tooling.md#QuestionsInMemory) | a function |
 
 Context: A realization kept in memory is what a project's scenarios run in place of the device: it must keep its port's promise.
 
 - Decided by: trame
-- Chooses: [Preferences kept in memory](platform.md#MemoryPreferences), [A voice that writes down](platform.md#WrittenSpeech), [The screen kept awake, in memory](platform.md#AwakeInMemory), [Frames turned by hand](platform.md#FramesByHand), [Files kept in memory](tooling.md#FilesInMemory), [Git's settings in memory](repository.md#GitSettingsInMemory), [A browser kept in memory](tooling.md#BrowserInMemory), [A repository kept in memory](repository.md#RepositoryInMemory), [Branches kept in memory](repository.md#BranchesInMemory), [Pull requests kept in memory](repository.md#PullRequestsInMemory), [Programs run in memory](tooling.md#ProgramRunsInMemory), [A clock stopped](running.md#ClockStopped), [A server in memory](running.md#ServerInMemory), [Lines kept](running.md#LinesInMemory), [Runs kept in memory](repository.md#RunsInMemory), [Evidence kept in memory](engine.md#EvidenceInMemory), [The caller kept in memory](access.md#CallerInMemory), [Merged once it holds, unless people decided](repository.md#MergedUnlessDecided), [Questions asked in memory](tooling.md#QuestionsInMemory)
+- Chooses: [Preferences kept in memory](platform.md#MemoryPreferences), [A voice that writes down](platform.md#WrittenSpeech), [The screen kept awake, in memory](platform.md#AwakeInMemory), [Frames turned by hand](platform.md#FramesByHand), [Files kept in memory](tooling.md#FilesInMemory), [Git's settings in memory](repository.md#GitSettingsInMemory), [A browser kept in memory](tooling.md#BrowserInMemory), [A repository kept in memory](repository.md#RepositoryInMemory), [Branches kept in memory](repository.md#BranchesInMemory), [Pull requests kept in memory](repository.md#PullRequestsInMemory), [Programs run in memory](tooling.md#ProgramRunsInMemory), [A clock stopped](running.md#ClockStopped), [A server in memory](running.md#ServerInMemory), [Lines kept](running.md#LinesInMemory), [Runs kept in memory](repository.md#RunsInMemory), [Evidence kept in memory](engine.md#EvidenceInMemory), [The caller kept in memory](access.md#CallerInMemory), [Merged once it holds, unless people decided](repository.md#MergedUnlessDecided), [Questions asked in memory](tooling.md#QuestionsInMemory), [Preparations kept in memory](tooling.md#PreparationsInMemory)
 - In: [Test](scenarios.md#Test)
 - Follows: [Strategy](patterns.md#Strategy)
 - Serves: [Ports of the platform, realized once](product.md#RealizedOnce)
@@ -134,7 +138,7 @@ Context: A realization kept in memory is what a project's scenarios run in place
 
 ### The project of the onboarding's scenario, compiled by the engine that plays it
 
-`CompiledByTheEngine` · `src/scenarios.ts:73` · status: **held**
+`CompiledByTheEngine` · `src/scenarios.ts:74` · status: **held**
 
 In the library's scenarios, the project at hand is compiled by the engine that plays them, as on a machine it is compiled by the engine that runs the command: trame onboard reads its shipments there (std 0.60.0).
 
@@ -157,7 +161,7 @@ Context: A command computes from a graph the engine compiled: a graph a scenario
 
 ### Waiting on the machine
 
-`WaitingAsAPersonWould` · `src/scenarios.ts:86` · status: **held**
+`WaitingAsAPersonWould` · `src/scenarios.ts:87` · status: **held**
 
 In the library's scenarios, a function waited for is called by Node.js's timers: a scenario waits as a person would.
 
@@ -180,7 +184,7 @@ Context: A wait kept in memory would call at once what a person waits for: the s
 
 ### Read by the engine that builds
 
-`ReadInTheEngine` · `src/scenarios.ts:100` · status: **held**
+`ReadInTheEngine` · `src/scenarios.ts:101` · status: **held**
 
 Where the library's build evaluates, its languages (HTML, CSS) are read by the engine that compiles it: their examples, and what the syntax elements of a library write in them.
 
@@ -203,7 +207,7 @@ Context: Reading a language is the engine's: the grammar and its reader are the 
 
 ### The scenarios' settings
 
-`ScenarioSettings` · `src/scenarios.ts:440` · status: **held**
+`ScenarioSettings` · `src/scenarios.ts:441` · status: **held**
 
 Where the library's scenarios run, its commands read the settings the scenarios give.
 
@@ -232,7 +236,7 @@ Context: A command of the library reads its settings through its ports: a scenar
 
 ### The members of the scenarios
 
-`MembersOfTheScenarios` · `src/scenarios.ts:1130` · status: **held**
+`MembersOfTheScenarios` · `src/scenarios.ts:1131` · status: **held**
 
 In the library's scenarios, who holds which right on a platform is kept in memory, the platform's rights GitHub's.
 
@@ -255,7 +259,7 @@ Context: A platform's members are changed only by an administrator, with a token
 
 ### The formats of the scenarios
 
-`FormatsOfTheScenarios` · `src/scenarios.ts:1195` · status: **held**
+`FormatsOfTheScenarios` · `src/scenarios.ts:1196` · status: **held**
 
 In the library's scenarios, a command's documents are written in JSON, the format the library offers.
 
@@ -278,7 +282,7 @@ Context: The library offers one format of its own; Markdown and text are libs/do
 
 ### The scenarios' history, on GitHub
 
-`HistoryOfTheScenarios` · `src/scenarios.ts:1208` · status: **held**
+`HistoryOfTheScenarios` · `src/scenarios.ts:1209` · status: **held**
 
 In the library's scenarios, a project's earlier versions are read on GitHub, where the scenarios say it is.
 
@@ -301,7 +305,7 @@ Context: The library offers one place a project's history is read at, GitHub: it
 
 ### Each way of merging where it is played
 
-`ByAPersonPlayed` · `src/scenarios.ts:1415` · status: **held**
+`ByAPersonPlayed` · `src/scenarios.ts:1416` · status: **held**
 
 The ways of merging by a person and once it holds, each chosen in an environment of its own; the way unless people decided is chosen where the other scenarios run.
 
@@ -324,7 +328,7 @@ Context:
 
 ### Merged when it holds, where it is played
 
-`WhenItHoldsPlayed` · `src/scenarios.ts:1417` · status: **held**
+`WhenItHoldsPlayed` · `src/scenarios.ts:1418` · status: **held**
 
 In [Merged when it holds](scenarios.md#WhenItHolds):
 

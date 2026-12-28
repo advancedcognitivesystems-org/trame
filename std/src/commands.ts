@@ -9,7 +9,7 @@ import { decision } from "#trame/kinds/decision"
 import { adr } from "#trame/kinds/adr"
 import { ChosenCommands } from "./product"
 import { TheOperators } from "./access"
-import { ProgramCommands, Files, ProgramRuns, CommandLanguage, Questions } from "./tooling"
+import { ProgramCommands, Files, ProgramRuns, CommandLanguage, Questions, PersonPreparations } from "./tooling"
 import { Branches, PullRequests, Runs, GitHubPagesSite, Merging } from "./repository"
 import type { MergeMethod } from "./repository"
 import { ExitStatus, DetailedExitCodes, Posix } from "./system"
@@ -148,6 +148,14 @@ export const CommandWords = catalog({
     propagationStopped: (name: string, step: string) => `Propagation stopped in ${name}, when ${step}`,
     propagated: (names: readonly string[]) => `Propagated: ${names.join(", ")}`,
     onboardUsage: () => "Say who onboards, by their handle: trame onboard --by <handle>",
+    joinUsage: () => "Say who joins, by their handle: trame join --by <handle>",
+    joinNoActor: (handle: string) => `No actor of the graph is ${handle}: a maintainer declares them first`,
+    joinQuestion: (says: string) => `${says}?`,
+    joinDone: (says: string) => `  done: ${says}`,
+    joinFailed: (says: string) => `  failed: ${says}`,
+    joinDeclined: (says: string) => `  left as it is: ${says}`,
+    joinLeft: (says: string) => `  lacking (nobody to ask here: a terminal asks it): ${says}`,
+    joined: (handle: string) => `What ${handle} lacked here, asked act by act`,
     onboarding: (role: string, line: string) => `${role}: ${line}`,
     onboardingMachine: () => "The machine",
     onboardingStopped: (step: string) => `Onboarding stopped at ${step}: the steps after it wait for it`,
@@ -317,6 +325,44 @@ export const Onboard = entryPoint({
     say: CommandWords, exit: ExitStatus, detailed: DetailedExitCodes, posix: Posix, texts: Texts, values: ValueTypes,
   },
   body: code.file("./code/commands/onboard.ts"),
+})
+
+/**
+ * Join
+ * trame join --by <handle>, at the repository's root (std 0.65.0): what the person lacks where they work, as the add-ons
+ * of PersonPreparations the project chooses say it (a key, git signing as them, their commits' address), each act asked
+ * by its own question and made only on a yes, the add-ons in their order, each reading what the one before made; then
+ * the machine asked for them, as trame doctor --by answers it. Run again, it asks only what still lacks.
+ */
+export const Join = entryPoint({
+  owner: "trame",
+  in: LibraryCommands, for: TheOperators,
+  serves: [ChosenCommands],
+  trigger: command("join", {
+    help: "Prepares what the person who joins lacks where they work, each act asked first; then asks the machine for them",
+    options: [{ name: "by", meaning: "Who joins: the person whose actor says what they need", takes: "a handle" }],
+  }),
+  deps: {
+    settings: OnboardingSettings, propagation: PropagationSettings, project: TheProject, preparations: PersonPreparations, programs: ProgramRuns,
+    questions: Questions, say: CommandWords, exit: ExitStatus, posix: Posix, texts: Texts, values: ValueTypes,
+  },
+  body: code.file("./code/commands/join.ts"),
+})
+
+/**
+ * A person joins act by act
+ * Decided by ghalaax on 28 December: trame join prepares what doctor finds lacking, one question per act.
+ */
+export const JoinedActByAct = adr({
+  owner: "trame",
+  context: "doctor --by says what a person lacks where they work and the line that corrects it; each line is one more act a newcomer types, in an order only the guide says.",
+  consequences: "trame join asks each add-on of PersonPreparations what the person lacks, in the choice's order, each act asked by its own question and made only on a yes, then asks the machine for them as doctor --by does; it changes nothing it was not told to, and run again asks only what still lacks.",
+  rejected: {
+    "doctor corrects what it finds": "decided by ghalaax on 28 December: doctor asks, join makes",
+    "Every act made at once": "decided by ghalaax on 28 December: a question per act, as onboard asks for an approval",
+  },
+  serves: [ChosenCommands],
+  appliedBy: [Join, PersonPreparations],
 })
 
 /**

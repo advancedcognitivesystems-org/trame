@@ -4,7 +4,7 @@
 
 | Owner | To decide or settle | Errors | To watch | Owns |
 |---|---|---|---|---|
-| trame | 0 | 0 | 2 | 41 |
+| trame | 0 | 0 | 3 | 56 |
 
 <a id="trame"></a>
 
@@ -12,6 +12,7 @@
 
 | Severity | Code | What | Where | Owner | Consequence |
 |---|---|---|---|---|---|
+| warning | `coverage-awaited` | 3 nodes of code a scenario or a rule's cases check, with branches they must run each way, and no measure of what they run that speaks of the code as it is: trame coverage measures it | evidence | trame |  |
 | warning | `artifact-stale` | Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again | [The pull requests' workflow](sdlc.md#PullRequestWorkflow) | trame |  |
 | warning | `shipment-awaits` | To ship: The pull requests' workflow is unknown | [The files that run it elsewhere](sdlc.md#RunnersWritten) | trame |  |
 
@@ -20,13 +21,17 @@
 | Node | Kind | State |
 |---|---|---|
 | [A person's access, asked of GitHub by its command line](access.md#AccessByGitHubsCommandLine) | Architecture decision |  |
-| [The address of a person's commits, as GitHub verifies it](access.md#CommitAddressOnGitHub) | Implementation |  |
-| [Commits that GitHub shows verified](access.md#CommitsVerifiedByTheirAddress) | Architecture decision |  |
+| [The address a person's commits should carry](access.md#AddressExpected) | Function | **held** |
+| [The address of a person's commits, prepared](access.md#AddressPrepared) | Function | **held** |
+| [The address of a person's commits, as GitHub verifies it](access.md#CommitAddressOnGitHub) | Function | **held** |
+| [Commits that GitHub shows verified](access.md#CommitsVerifiedByTheirAddress) | Architecture decision | **held** |
 | [A person's access on GitHub](access.md#GitHubAccess) | Implementation |  |
 | [What the library says of a person's access on GitHub](access.md#GitHubAccessWords) | Message catalog |  |
 | [The address GitHub gives an account](access.md#GitHubCommitAddresses) | Standard |  |
 | [A token on GitHub's API](access.md#GitHubTokens) | Standard |  |
+| [GitHub's users](access.md#GitHubUsers) | Port |  |
 | [The token GitHub's command line holds](access.md#TokenOfGitHubsCommandLine) | Implementation |  |
+| [GitHub's users, by its public API](access.md#UsersOfGitHubsApi) | Implementation |  |
 | [The language the library's words are written in.](access.md#WordsLanguage) | Decision |  |
 | [A repository's collaborators on GitHub](members.md#GitHubCollaborators) | Standard |  |
 | [A repository's roles on GitHub](members.md#GitHubRoles) | Standard |  |
@@ -41,6 +46,17 @@
 | [Version 0.1.0](releases.md#R0_1_0) | Release |  |
 | [Version 0.2.0](releases.md#R0_2_0) | Release |  |
 | [Version 0.3.0](releases.md#R0_3_0) | Release |  |
+| [Version 0.4.0](releases.md#R0_4_0) | Release |  |
+| [The address of a person's commits, asked and prepared](scenarios.md#AddressAsGitHubVerifies) | Scenario | **held** |
+| [Asked and prepared, in the scenarios](scenarios.md#AddressAskedAndPrepared) | Technical choice | **held** |
+| [What the scenario of the address checks](scenarios.md#AddressChecks) | Message catalog |  |
+| [A person whose commits GitHub verifies](scenarios.md#AddressSamples) | Decision |  |
+| [In memory](scenarios.md#InMemory) | Technical choice | **held** |
+| [The language's judgment, in the scenarios](scenarios.md#JudgedAsTheLanguageSays) | Technical choice | **held** |
+| [Played in memory](scenarios.md#PlayedInMemory) | Architecture decision | **held** |
+| [Test](scenarios.md#Test) | Environment |  |
+| [GitHub's users in memory](scenarios.md#UsersInMemory) | Function | **held** |
+| [The accounts a scenario keeps.](scenarios.md#UsersKept) | Port |  |
 | [What people decided is merged by a person](sdlc.md#MergedByPeopleWhenTheyDecided) | Architecture decision | **held** |
 | [The next version](sdlc.md#NextVersion) | Shipment | **held** |
 | [Merged once it holds, unless people decided](sdlc.md#OurWayOfMerging) | Technical choice | **held** |

@@ -157,9 +157,9 @@ Package · `Language`
 
 - Owner: trame
 - Name: trame
-- Version: 186
+- Version: 187
 - How it joins the graph: language
-- Its path: ../../generations/g186
+- Its path: ../../generations/g187
 - Serves: Versions that hold
 
 ### The people of the repository
@@ -180,9 +180,9 @@ Package · `StandardLibrary`
 
 - Owner: trame
 - Name: std
-- Version: 0.64.0
+- Version: 0.65.0
 - How it joins the graph: library
-- Its path: ../../std/releases/0.64.0
+- Its path: ../../std/releases/0.65.0
 - Serves: Versions that hold
 
 ## Signatures · Product
@@ -353,6 +353,18 @@ Release · `R0_4_1`
 - Released on: 2026-12-28
 - What changes: The scenario of a person's workspace reaches SignsAsTheirs through PersonNeeds, as a project that takes it does: played again in Trame, it reached the add-on directly
 - Fingerprint: 0c5e8312b5ec0dd7
+- Language: shared
+- Serves: Keys as their people publish them, Evidence sealed as its project chooses, Versions that hold
+
+### Version 0.5.0
+
+Release · `R0_5_0`
+
+- Released by: trame
+- Version: 0.5.0
+- Released on: 2026-12-28
+- What changes: What a workspace lacks to sign as its person, an add-on of trame join (SigningPrepared): git here set to sign each commit with the file of a key the person declares (KeyFiles: KeysOfSshDirectory), or a key of their own made for it by ssh-keygen (NewSigningKey), never the one git signs with now
+- Fingerprint: 46d8554384964184
 - Language: shared
 - Serves: Keys as their people publish them, Evidence sealed as its project chooses, Versions that hold
 
@@ -852,12 +864,41 @@ Standard · `SignedCommits`
 - Constants: { each: { value: commit.gpgsign, meaning: Whether git signs every commit }, on: { value: true, meaning: It does } }
 - Serves: Keys as their people publish them
 
+### A key made by OpenSSH
+
+Standard · `SshKeyMaking`
+
+- Maintained by: trame
+- Source: OpenSSH manual: ssh-keygen (-t ed25519, -f its file, -C its comment); ssh (~/.ssh, a public key's file beside its private one)
+- Address: https://man.openbsd.org/ssh-keygen
+- Constants: { directory: { value: .ssh, meaning: Where a person's keys are, from their home }, type: { value: -t, meaning: The type of the key made }, ed25519: { value: ed25519, meaning: An Ed25519 key, the one evidence is signed with }, file: { value: -f, meaning: Its file }, comment: { value: -C, meaning: Its comment } }
+- Serves: Keys as their people publish them
+
+### Where a new signing key is made
+
+Decision · `NewSigningKey`
+
+- Decided by: trame
+- Value: { at: .ssh/trame-signing }
+- Rejected: The person's first key (id_ed25519), a key they log in with elsewhere would sign their commits and evidence
+
 ### A workspace as a scenario sets it
 
 Decision · `WorkspaceSamples`
 
 - Decided by: trame
 - Value: { person: { handle: ada, identities: { github: ada }, keys: ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAdaAdaAdaAdaAdaAdaAdaAdaAdaAdaAdaAdaAdaAda, tokens: {  }, today: 2026-12-28 }, key: { file: /home/ada/.ssh/signing, public: ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAdaAdaAdaAdaAdaAdaAdaAdaAdaAdaAdaAdaAdaAda }, other: { file: /home/ada/.ssh/id_ed25519, public: ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOtherOtherOtherOtherOtherOtherOtherOther } }
+
+### A workspace prepared to sign as its person
+
+Architecture decision · `PreparedToSign` · **held**
+
+- Decided by: trame
+- Context: doctor --by says that git does not sign as the person where they work, and the line that corrects it; a newcomer types each line, and on a shared machine git's own configuration signs with another's key.
+- Consequences: SigningPrepared, an add-on of trame join, sets this repository's git to sign each commit with the file of a key the person declares, found in their SSH directory (KeyFiles: KeysOfSshDirectory), or with a key of their own made for it by ssh-keygen, their passphrase typed by them (NewSigningKey); never the key git signs with now, and nothing outside this repository's configuration and ~/.ssh.
+- Rejected: The key git signs with now declared as theirs, on a shared machine it is another's (rtx2's is ghalaax's); A passphrase join chooses, the key is theirs, and so is what protects it
+- Serves: Keys as their people publish them
+- Applied by: What a workspace lacks to sign as its person, Keys in the person's SSH directory, Key files in the scenarios, What prepares a person, in the scenarios
 
 ### A person's workspace signs as them
 
@@ -870,6 +911,37 @@ Architecture decision · `SignedWhereTheyWork` · **held**
 - Serves: Keys as their people publish them
 - Applied by: The workspace signs as its person, Git in the scenarios, What the scenarios ask of a person
 
+### A person's key files
+
+Port · `KeyFiles`
+
+- Owner: trame
+- Declared effects: { find: read, make: write, process, terminal, asynchronous }
+
+### The key files a scenario keeps.
+
+Port · `KeyFilesKept`
+
+- Owner: trame
+- Declared effects: 
+
+### Key files in memory
+
+Function · `KeyFilesInMemory` · **held**
+
+- Owner: trame
+- Serves: Keys as their people publish them
+- Implements: A person's key files, The key files a scenario keeps.
+
+### What a workspace lacks to sign as its person
+
+Function · `SigningPrepared` · **held**
+
+- Owner: trame
+- Parameters: { keys: seals.SigningKeys, files: workspace.KeyFiles, git: std/repository.GitSettings, written: std/repository.GitSettingsWritten, signing: seals.GitSigning, commits: workspace.SignedCommits, place: workspace.NewSigningKey, say: workspace.PreparationWords }
+- Serves: Keys as their people publish them
+- Depends on: The key at hand, A person's key files, Git's signing of commits, Each commit signed, Where a new signing key is made, What the library says of what a workspace lacks
+
 ### The workspace signs as its person
 
 Function · `SignsAsTheirs` · **held**
@@ -878,6 +950,20 @@ Function · `SignsAsTheirs` · **held**
 - Parameters: { keys: seals.SigningKeys, git: std/repository.GitSettings, commits: workspace.SignedCommits, published: published.PublishedKeys, counts: std/algebra.Counts, say: workspace.WorkspaceWords }
 - Serves: Keys as their people publish them
 - Depends on: The key at hand, Each commit signed, Where keys are published, What the library says of a person's workspace
+
+### What the scenario of the preparation checks
+
+Message catalog · `PreparationChecks`
+
+- Owner: trame
+- Written in: The language of the library's words
+
+### What the library says of what a workspace lacks
+
+Message catalog · `PreparationWords`
+
+- Owner: trame
+- Written in: The language of the library's words
 
 ### What the scenario of the workspace checks
 
@@ -893,12 +979,31 @@ Message catalog · `WorkspaceWords`
 - Owner: trame
 - Written in: The language of the library's words
 
+### Keys in the person's SSH directory
+
+Implementation · `KeysOfSshDirectory`
+
+- Owner: trame
+- Parameters: { ssh: workspace.SshKeyMaking, keygen: seals.SshSignatureFormat, git: seals.GitSigning, encodings: std/system.NodeEncodings, cli: std/system.NodeCli, events: std/system.NodeEvents, exit: std/system.ExitStatus, counts: std/algebra.Counts }
+- Implements: A person's key files
+- Depends on: A key made by OpenSSH, SSH signatures, Git's signing of commits
+
 ### Git in the scenarios
 
 Technical choice · `GitOfTheScenarios` · **held**
 
 - Decided by: trame
 - Context: A person's git configuration is theirs, on their machine: the scenarios say what it holds.
+- In: Test
+- Serves: Keys as their people publish them
+
+### Key files in the scenarios
+
+Technical choice · `KeyFilesOfTheScenarios` · **held**
+
+- Decided by: trame
+- Context: A person's key files are theirs, on their machine, and ssh-keygen asks them their passphrase: the scenarios say what the machine holds.
+- Chooses: Key files in memory
 - In: Test
 - Serves: Keys as their people publish them
 
@@ -911,6 +1016,26 @@ Technical choice · `NeedsOfTheScenarios` · **held**
 - Chooses: The workspace signs as its person
 - In: Test
 - Serves: Keys as their people publish them
+
+### What prepares a person, in the scenarios
+
+Technical choice · `PreparationsOfTheScenarios` · **held**
+
+- Decided by: trame
+- Context: A project that takes SigningPrepared chooses it as an add-on of PersonPreparations: the scenario reaches it so.
+- Chooses: What a workspace lacks to sign as its person
+- In: Test
+- Serves: Keys as their people publish them
+
+### A workspace prepared to sign as its person
+
+Scenario · `WorkspacePreparedToSign` · **held**
+
+- Owner: trame
+- Parameters: { preparations: std/tooling.PersonPreparations, keys: seals.KeysKept, files: workspace.KeyFilesKept, git: std/repository.GitSettings, kept: std/repository.GitSettingsKept, signing: seals.GitSigning, commits: workspace.SignedCommits, data: workspace.WorkspaceSamples, checks: workspace.PreparationChecks }
+- Verifies: What a workspace lacks to sign as its person, Key files in memory, The key at hand, in memory
+- In: Test
+- Depends on: The key a scenario gives, The key files a scenario keeps., Git's signing of commits, Each commit signed, A workspace as a scenario sets it, What the scenario of the preparation checks
 
 ### A workspace signs as its person, or says why not
 

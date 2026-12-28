@@ -202,9 +202,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "trame",
-        "version": "186",
+        "version": "187",
         "joins": "language",
-        "at": "../../generations/g186"
+        "at": "../../generations/g187"
       }
     },
     {
@@ -227,9 +227,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "std",
-        "version": "0.64.0",
+        "version": "0.65.0",
         "joins": "library",
-        "at": "../../std/releases/0.64.0"
+        "at": "../../std/releases/0.65.0"
       }
     },
     {
@@ -466,6 +466,19 @@
         "date": "2026-12-28",
         "what": "The scenario of a person's workspace reaches SignsAsTheirs through PersonNeeds, as a project that takes it does: played again in Trame, it reached the add-on directly",
         "fingerprint": "0c5e8312b5ec0dd7",
+        "language": "shared"
+      }
+    },
+    {
+      "id": "releases.R0_5_0",
+      "kind": "release",
+      "title": "Version 0.5.0",
+      "fields": {
+        "owner": "trame",
+        "version": "0.5.0",
+        "date": "2026-12-28",
+        "what": "What a workspace lacks to sign as its person, an add-on of trame join (SigningPrepared): git here set to sign each commit with the file of a key the person declares (KeyFiles: KeysOfSshDirectory), or a key of their own made for it by ssh-keygen (NewSigningKey), never the one git signs with now",
+        "fingerprint": "46d8554384964184",
         "language": "shared"
       }
     },
@@ -1312,6 +1325,76 @@
       }
     },
     {
+      "id": "workspace.KeyFiles",
+      "kind": "port",
+      "title": "A person's key files",
+      "fields": {
+        "owner": "trame",
+        "declaredEffects": {
+          "find": [
+            "read"
+          ],
+          "make": [
+            "write",
+            "process",
+            "terminal",
+            "asynchronous"
+          ]
+        }
+      }
+    },
+    {
+      "id": "workspace.KeyFilesInMemory",
+      "kind": "function",
+      "title": "Key files in memory",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "body": "(function)"
+      }
+    },
+    {
+      "id": "workspace.KeyFilesKept",
+      "kind": "port",
+      "title": "The key files a scenario keeps.",
+      "fields": {
+        "owner": "trame",
+        "declaredEffects": []
+      }
+    },
+    {
+      "id": "workspace.KeyFilesOfTheScenarios",
+      "kind": "binding",
+      "title": "Key files in the scenarios",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "context": "A person's key files are theirs, on their machine, and ssh-keygen asks them their passphrase: the scenarios say what the machine holds."
+      }
+    },
+    {
+      "id": "workspace.KeysOfSshDirectory",
+      "kind": "implementation",
+      "title": "Keys in the person's SSH directory",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "ssh": "workspace.SshKeyMaking",
+          "keygen": "seals.SshSignatureFormat",
+          "git": "seals.GitSigning",
+          "encodings": "std/system.NodeEncodings",
+          "cli": "std/system.NodeCli",
+          "events": "std/system.NodeEvents",
+          "exit": "std/system.ExitStatus",
+          "counts": "std/algebra.Counts"
+        },
+        "body": {
+          "file": "./code/keys-of-ssh-directory.ts",
+          "language": "typescript"
+        }
+      }
+    },
+    {
       "id": "workspace.NeedsOfTheScenarios",
       "kind": "binding",
       "title": "What the scenarios ask of a person",
@@ -1319,6 +1402,63 @@
       "fields": {
         "owner": "trame",
         "context": "A project that takes SignsAsTheirs chooses it as an add-on of PersonNeeds: the scenario reaches it as such a project does, through the extension point."
+      }
+    },
+    {
+      "id": "workspace.NewSigningKey",
+      "kind": "decision",
+      "title": "Where a new signing key is made",
+      "fields": {
+        "owner": "trame",
+        "value": {
+          "at": ".ssh/trame-signing"
+        },
+        "rejected": {
+          "The person's first key (id_ed25519)": "a key they log in with elsewhere would sign their commits and evidence"
+        }
+      }
+    },
+    {
+      "id": "workspace.PreparationChecks",
+      "kind": "catalog",
+      "title": "What the scenario of the preparation checks",
+      "fields": {
+        "owner": "trame",
+        "messages": "(function)"
+      }
+    },
+    {
+      "id": "workspace.PreparationsOfTheScenarios",
+      "kind": "binding",
+      "title": "What prepares a person, in the scenarios",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "context": "A project that takes SigningPrepared chooses it as an add-on of PersonPreparations: the scenario reaches it so."
+      }
+    },
+    {
+      "id": "workspace.PreparationWords",
+      "kind": "catalog",
+      "title": "What the library says of what a workspace lacks",
+      "fields": {
+        "owner": "trame",
+        "messages": "(function)"
+      }
+    },
+    {
+      "id": "workspace.PreparedToSign",
+      "kind": "adr",
+      "title": "A workspace prepared to sign as its person",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "context": "doctor --by says that git does not sign as the person where they work, and the line that corrects it; a newcomer types each line, and on a shared machine git's own configuration signs with another's key.",
+        "consequences": "SigningPrepared, an add-on of trame join, sets this repository's git to sign each commit with the file of a key the person declares, found in their SSH directory (KeyFiles: KeysOfSshDirectory), or with a key of their own made for it by ssh-keygen, their passphrase typed by them (NewSigningKey); never the key git signs with now, and nothing outside this repository's configuration and ~/.ssh.",
+        "rejected": {
+          "The key git signs with now declared as theirs": "on a shared machine it is another's (rtx2's is ghalaax's)",
+          "A passphrase join chooses": "the key is theirs, and so is what protects it"
+        }
       }
     },
     {
@@ -1357,6 +1497,26 @@
       }
     },
     {
+      "id": "workspace.SigningPrepared",
+      "kind": "function",
+      "title": "What a workspace lacks to sign as its person",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "keys": "seals.SigningKeys",
+          "files": "workspace.KeyFiles",
+          "git": "std/repository.GitSettings",
+          "written": "std/repository.GitSettingsWritten",
+          "signing": "seals.GitSigning",
+          "commits": "workspace.SignedCommits",
+          "place": "workspace.NewSigningKey",
+          "say": "workspace.PreparationWords"
+        },
+        "body": "(function)"
+      }
+    },
+    {
       "id": "workspace.SignsAsTheirs",
       "kind": "function",
       "title": "The workspace signs as its person",
@@ -1375,12 +1535,65 @@
       }
     },
     {
+      "id": "workspace.SshKeyMaking",
+      "kind": "standard",
+      "title": "A key made by OpenSSH",
+      "fields": {
+        "owner": "trame",
+        "source": "OpenSSH manual: ssh-keygen (-t ed25519, -f its file, -C its comment); ssh (~/.ssh, a public key's file beside its private one)",
+        "url": "https://man.openbsd.org/ssh-keygen",
+        "constants": {
+          "directory": {
+            "value": ".ssh",
+            "meaning": "Where a person's keys are, from their home"
+          },
+          "type": {
+            "value": "-t",
+            "meaning": "The type of the key made"
+          },
+          "ed25519": {
+            "value": "ed25519",
+            "meaning": "An Ed25519 key, the one evidence is signed with"
+          },
+          "file": {
+            "value": "-f",
+            "meaning": "Its file"
+          },
+          "comment": {
+            "value": "-C",
+            "meaning": "Its comment"
+          }
+        }
+      }
+    },
+    {
       "id": "workspace.WorkspaceChecks",
       "kind": "catalog",
       "title": "What the scenario of the workspace checks",
       "fields": {
         "owner": "trame",
         "messages": "(function)"
+      }
+    },
+    {
+      "id": "workspace.WorkspacePreparedToSign",
+      "kind": "scenario",
+      "title": "A workspace prepared to sign as its person",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "preparations": "std/tooling.PersonPreparations",
+          "keys": "seals.KeysKept",
+          "files": "workspace.KeyFilesKept",
+          "git": "std/repository.GitSettings",
+          "kept": "std/repository.GitSettingsKept",
+          "signing": "seals.GitSigning",
+          "commits": "workspace.SignedCommits",
+          "data": "workspace.WorkspaceSamples",
+          "checks": "workspace.PreparationChecks"
+        },
+        "body": "(function)"
       }
     },
     {
@@ -1810,6 +2023,21 @@
     },
     {
       "from": "releases.R0_4_1",
+      "to": "product.VersionsThatHold",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_5_0",
+      "to": "product.KeysAsPublished",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_5_0",
+      "to": "product.SealedAsChosen",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_5_0",
       "to": "product.VersionsThatHold",
       "kind": "serves"
     },
@@ -2424,6 +2652,56 @@
       "kind": "serves"
     },
     {
+      "from": "workspace.KeyFilesInMemory",
+      "to": "product.KeysAsPublished",
+      "kind": "serves"
+    },
+    {
+      "from": "workspace.KeyFilesInMemory",
+      "to": "workspace.KeyFiles",
+      "kind": "implements"
+    },
+    {
+      "from": "workspace.KeyFilesInMemory",
+      "to": "workspace.KeyFilesKept",
+      "kind": "implements"
+    },
+    {
+      "from": "workspace.KeyFilesOfTheScenarios",
+      "to": "workspace.KeyFilesInMemory",
+      "kind": "chooses"
+    },
+    {
+      "from": "workspace.KeyFilesOfTheScenarios",
+      "to": "scenarios.Test",
+      "kind": "environments"
+    },
+    {
+      "from": "workspace.KeyFilesOfTheScenarios",
+      "to": "product.KeysAsPublished",
+      "kind": "serves"
+    },
+    {
+      "from": "workspace.KeysOfSshDirectory",
+      "to": "workspace.KeyFiles",
+      "kind": "implements"
+    },
+    {
+      "from": "workspace.KeysOfSshDirectory",
+      "to": "workspace.SshKeyMaking",
+      "kind": "deps"
+    },
+    {
+      "from": "workspace.KeysOfSshDirectory",
+      "to": "seals.SshSignatureFormat",
+      "kind": "deps"
+    },
+    {
+      "from": "workspace.KeysOfSshDirectory",
+      "to": "seals.GitSigning",
+      "kind": "deps"
+    },
+    {
       "from": "workspace.NeedsOfTheScenarios",
       "to": "workspace.SignsAsTheirs",
       "kind": "chooses"
@@ -2437,6 +2715,56 @@
       "from": "workspace.NeedsOfTheScenarios",
       "to": "product.KeysAsPublished",
       "kind": "serves"
+    },
+    {
+      "from": "workspace.PreparationChecks",
+      "to": "words.WordsLanguage",
+      "kind": "language"
+    },
+    {
+      "from": "workspace.PreparationsOfTheScenarios",
+      "to": "workspace.SigningPrepared",
+      "kind": "chooses"
+    },
+    {
+      "from": "workspace.PreparationsOfTheScenarios",
+      "to": "scenarios.Test",
+      "kind": "environments"
+    },
+    {
+      "from": "workspace.PreparationsOfTheScenarios",
+      "to": "product.KeysAsPublished",
+      "kind": "serves"
+    },
+    {
+      "from": "workspace.PreparationWords",
+      "to": "words.WordsLanguage",
+      "kind": "language"
+    },
+    {
+      "from": "workspace.PreparedToSign",
+      "to": "product.KeysAsPublished",
+      "kind": "serves"
+    },
+    {
+      "from": "workspace.PreparedToSign",
+      "to": "workspace.SigningPrepared",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "workspace.PreparedToSign",
+      "to": "workspace.KeysOfSshDirectory",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "workspace.PreparedToSign",
+      "to": "workspace.KeyFilesOfTheScenarios",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "workspace.PreparedToSign",
+      "to": "workspace.PreparationsOfTheScenarios",
+      "kind": "appliedBy"
     },
     {
       "from": "workspace.SignedCommits",
@@ -2464,6 +2792,41 @@
       "kind": "appliedBy"
     },
     {
+      "from": "workspace.SigningPrepared",
+      "to": "product.KeysAsPublished",
+      "kind": "serves"
+    },
+    {
+      "from": "workspace.SigningPrepared",
+      "to": "seals.SigningKeys",
+      "kind": "deps"
+    },
+    {
+      "from": "workspace.SigningPrepared",
+      "to": "workspace.KeyFiles",
+      "kind": "deps"
+    },
+    {
+      "from": "workspace.SigningPrepared",
+      "to": "seals.GitSigning",
+      "kind": "deps"
+    },
+    {
+      "from": "workspace.SigningPrepared",
+      "to": "workspace.SignedCommits",
+      "kind": "deps"
+    },
+    {
+      "from": "workspace.SigningPrepared",
+      "to": "workspace.NewSigningKey",
+      "kind": "deps"
+    },
+    {
+      "from": "workspace.SigningPrepared",
+      "to": "workspace.PreparationWords",
+      "kind": "deps"
+    },
+    {
       "from": "workspace.SignsAsTheirs",
       "to": "product.KeysAsPublished",
       "kind": "serves"
@@ -2489,9 +2852,64 @@
       "kind": "deps"
     },
     {
+      "from": "workspace.SshKeyMaking",
+      "to": "product.KeysAsPublished",
+      "kind": "serves"
+    },
+    {
       "from": "workspace.WorkspaceChecks",
       "to": "words.WordsLanguage",
       "kind": "language"
+    },
+    {
+      "from": "workspace.WorkspacePreparedToSign",
+      "to": "workspace.SigningPrepared",
+      "kind": "verifies"
+    },
+    {
+      "from": "workspace.WorkspacePreparedToSign",
+      "to": "workspace.KeyFilesInMemory",
+      "kind": "verifies"
+    },
+    {
+      "from": "workspace.WorkspacePreparedToSign",
+      "to": "seals.KeyInMemory",
+      "kind": "verifies"
+    },
+    {
+      "from": "workspace.WorkspacePreparedToSign",
+      "to": "scenarios.Test",
+      "kind": "env"
+    },
+    {
+      "from": "workspace.WorkspacePreparedToSign",
+      "to": "seals.KeysKept",
+      "kind": "deps"
+    },
+    {
+      "from": "workspace.WorkspacePreparedToSign",
+      "to": "workspace.KeyFilesKept",
+      "kind": "deps"
+    },
+    {
+      "from": "workspace.WorkspacePreparedToSign",
+      "to": "seals.GitSigning",
+      "kind": "deps"
+    },
+    {
+      "from": "workspace.WorkspacePreparedToSign",
+      "to": "workspace.SignedCommits",
+      "kind": "deps"
+    },
+    {
+      "from": "workspace.WorkspacePreparedToSign",
+      "to": "workspace.WorkspaceSamples",
+      "kind": "deps"
+    },
+    {
+      "from": "workspace.WorkspacePreparedToSign",
+      "to": "workspace.PreparationChecks",
+      "kind": "deps"
     },
     {
       "from": "workspace.WorkspaceSignsAsItsPerson",

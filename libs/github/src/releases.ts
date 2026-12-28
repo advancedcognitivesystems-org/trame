@@ -44,3 +44,16 @@ export const R0_3_0 = release({
   language: "shared",
   serves: [GitHubAProvider],
 })
+
+/**
+ * Version 0.4.0
+ */
+export const R0_4_0 = release({
+  owner: "trame",
+  version: "0.4.0",
+  date: "2026-12-28",
+  what: "The address of a person's commits, prepared by trame join (AddressPrepared), and asked by doctor --by as a function over GitHub's users (GitHubUsers: UsersOfGitHubsApi, UsersInMemory; AddressExpected), played in memory (AddressAsGitHubVerifies)",
+  fingerprint: "5458c9e20d7373dc",
+  language: "shared",
+  serves: [GitHubAProvider],
+})

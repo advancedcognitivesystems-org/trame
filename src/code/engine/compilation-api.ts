@@ -3,7 +3,7 @@
 // and the standard composition of a node's card from what its kind renders.
 
 import { BlockType, ChangeWay, ClaimOutcome, ClaimSide, DateRole, Direction, FieldType, JsonMark, Nature, OPEN_KEY, Origin, ResolutionOutcome, RuleState, Severity, Stage, Validity, ValueType, ViewName, ViewScope, doc,
-  KindName, AdrEdge, CheckEdge, CheckField, ReviewEdge, RoleField, ClaimEdge, isOwnCode, answeringFor,
+  KindName, AdrEdge, CheckEdge, CheckField, ReviewEdge, RoleField, ClaimEdge, isOwnCode, answeringFor, personAsked,
 } from "../../../trame/kernel"
 import type {
   ProvidedBy, AnyKind, AnyNode, Json, Block, Card, ClaimInfo, Compilation, DateInfo, Fact, FigureEdge, FigureNode, Inline, Issue,
@@ -163,6 +163,8 @@ const body = (deps: Deps) => {
       answering: (owner: string | undefined) => answeringFor(g, owner),
       // The actors the graph declares, a library's too (since g186).
       actors: () => g.all(KindName.actor).nodes(),
+      // The person of a handle, as what they need is asked (since g187).
+      person: (handle: string) => personAsked(g, handle),
       modules: () => c.modules.map((id) => ({ id, title: c.moduleTitle.get(id) ?? id })),
       libraries: (): LibraryInfo[] => c.libraries.map((lib) => ({
         name: lib.name,

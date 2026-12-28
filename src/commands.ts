@@ -317,7 +317,7 @@ export const Doctor = entryPoint({
   trigger: command(commandNames.doctor),
   deps: {
     exitStatus: ExitStatus, preparation: Preparation, engine: EngineNeeds, terminal: Terminal, messages: CommandMessages, addOns: AddOns,
-    named: ActorNamed, values: ValueTypes,
+    named: ActorNamed,
   },
   body: code.file<typeof import("./code/commands/doctor").default>("./code/commands/doctor.ts"),
 })

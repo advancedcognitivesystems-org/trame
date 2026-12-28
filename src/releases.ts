@@ -2783,3 +2783,18 @@ export const G186 = release({
   archive: "d84f0593706b2288",
   assembledBy: G185,
 })
+
+/**
+ * Generation 187
+ */
+export const G187 = release({
+  owner: "trame",
+  component: TrameCli,
+  version: "g187",
+  date: "2026-12-28",
+  what: "A person, as what they need is asked, is one rule of the prelude (personAsked: the actor of a handle, a library's too, its reference, library, identities, keys and tokens), which the compilation gives the commands (person) and trame doctor --by reads",
+  fingerprint: "e6c6a6f65c1d2258",
+  language: "shared",
+  archive: "3132c2bc7dc523fa",
+  assembledBy: G186,
+})

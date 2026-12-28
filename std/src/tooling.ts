@@ -4,7 +4,7 @@ import { code } from "#trame/kernel"
 import { standard } from "#trame/kinds/standard"
 import { port, extensionPoint } from "#trame/kinds/port"
 import { catalog } from "#trame/kinds/catalog"
-import type { Document, MachineNeed, PersonNeed, Places, ProjectRepair } from "#trame/kernel"
+import type { Document, MachineNeed, PersonAsked, PersonNeed, Places, ProjectRepair } from "#trame/kernel"
 import { implementation } from "#trame/kinds/implementation"
 import { fn } from "#trame/kinds/function"
 import { decision } from "#trame/kinds/decision"
@@ -171,6 +171,53 @@ export const MachineNeeds = extensionPoint<MachineNeed>({ owner: "trame", declar
  * token on a platform, where their declaration says it lives, theirs, able to do what their roles give, not near its end.
  */
 export const PersonNeeds = extensionPoint<PersonNeed>({ owner: "trame", declaredEffects: { ask: ["read", "process", "network", "time", "asynchronous"] } })
+
+/** An act that prepares what a person lacks: what it does, said before it is made, and making it (std 0.65.0). */
+export interface PreparedAct {
+  readonly says: string
+  act(): Promise<{ readonly done: boolean; readonly says: string }>
+}
+
+/** What prepares a person's workspace: the acts it would make for them, in their order; none when nothing lacks. */
+export interface PersonPreparation {
+  lacks(person: PersonAsked): Promise<readonly PreparedAct[]>
+}
+
+/**
+ * What prepares a person's workspace
+ * The extension point of trame join (std 0.65.0): what a project makes for the person who joins, each add-on its
+ * choice makes giving the acts it would make, in their order, each asked before it is made; the add-ons are asked in
+ * the choice's order, each once the acts of the one before are made, so that it reads what they made.
+ */
+export const PersonPreparations = extensionPoint<PersonPreparation>({
+  owner: "trame", declaredEffects: { lacks: ["read", "write", "process", "network", "terminal", "time", "asynchronous"] },
+})
+
+/** What a scenario sets of the preparations kept in memory: the acts lacking, and those made. */
+export interface PreparationScript {
+  lack(acts: readonly string[]): void
+  made(): readonly string[]
+}
+
+/** The preparations a scenario keeps. */
+export const PreparationsKept = port<PreparationScript>({ owner: "trame", declaredEffects: [] })
+
+/**
+ * Preparations kept in memory
+ * In a scenario, the person lacks the acts the scenario says; each one made is kept, in its order (std 0.65.0).
+ */
+export const PreparationsInMemory = fn({
+  owner: "trame", implements: [PersonPreparations, PreparationsKept], serves: [RealizedOnce],
+  body: () => {
+    let lacking: readonly string[] = []
+    const made: string[] = []
+    return {
+      lacks: async () => lacking.map((says) => ({ says, act: async () => ({ done: Boolean(made.push(says)), says }) })),
+      lack: (acts: readonly string[]) => void (lacking = acts),
+      made: () => [...made],
+    }
+  },
+})
 
 /**
  * What repairs a project

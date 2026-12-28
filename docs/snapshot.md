@@ -893,7 +893,7 @@ Scenario · `StagesShipped` · **held**
 Scenario · `TeamsAnswerTogether` · **held**
 
 - Owner: trame
-- Parameters: { preparation: commands.Preparation, processLog: architecture.ProcessLog, projects: command-scenarios.ScenarioProjects, sample: command-scenarios.LibraryTeam, line: conventions.TrameCommands, messages: messages.ScenarioMessages }
+- Parameters: { preparation: commands.Preparation, processLog: architecture.ProcessLog, projects: command-scenarios.ScenarioProjects, sample: command-scenarios.LibraryTeam, line: conventions.TrameCommands, counts: std/algebra.Counts, messages: messages.ScenarioMessages }
 - Verifies: Preparation, Compilation API
 - In: Test
 - Depends on: Preparation, Process log, The projects of the repository the scenarios enter, A team a library declares, Trame's commands, Messages of the scenarios
@@ -1147,7 +1147,7 @@ Entry point · `Doctor` · **held**
 
 - Owner: trame
 - Trigger: { type: command, name: doctor }
-- Parameters: { exitStatus: std/system.ExitStatus, preparation: commands.Preparation, engine: doctor.EngineNeeds, terminal: architecture.Terminal, messages: messages.CommandMessages, addOns: commands.AddOns, named: commands.ActorNamed, values: std/algebra.ValueTypes }
+- Parameters: { exitStatus: std/system.ExitStatus, preparation: commands.Preparation, engine: doctor.EngineNeeds, terminal: architecture.Terminal, messages: messages.CommandMessages, addOns: commands.AddOns, named: commands.ActorNamed }
 - Serves: A specification that runs
 - Part of: Trame on the command line
 - Depends on: Preparation, What the engine needs of the machine, Terminal, Messages of the commands, The add-ons of a command the engine keeps, The actor a name speaks for
@@ -2404,10 +2404,10 @@ Package · `GitHubLibrary`
 
 - Owner: trame
 - Name: github
-- Version: 0.3.0
+- Version: 0.4.0
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: libs/github/releases/0.3.0
+- Its path: libs/github/releases/0.4.0
 - Serves: A single source of truth
 
 ### Grammar of HCL
@@ -2496,10 +2496,10 @@ Package · `SignaturesLibrary`
 
 - Owner: trame
 - Name: signatures
-- Version: 0.4.1
+- Version: 0.5.0
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: libs/signatures/releases/0.4.1
+- Its path: libs/signatures/releases/0.5.0
 - Serves: A single source of truth
 
 ### The standard library
@@ -2508,10 +2508,10 @@ Package · `StandardLibrary`
 
 - Owner: trame
 - Name: std
-- Version: 0.64.0
+- Version: 0.65.0
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: std/releases/0.64.0
+- Its path: std/releases/0.65.0
 - Serves: A single source of truth
 
 ### tsx
@@ -5154,6 +5154,20 @@ Release · `G186`
 - Releases: Trame on the command line
 - Assembled by: Generation 185
 
+### Generation 187
+
+Release · `G187`
+
+- Released by: trame
+- Version: g187
+- Released on: 2026-12-28
+- What changes: A person, as what they need is asked, is one rule of the prelude (personAsked: the actor of a handle, a library's too, its reference, library, identities, keys and tokens), which the compilation gives the commands (person) and trame doctor --by reads
+- Fingerprint: e6c6a6f65c1d2258
+- Language: shared
+- Language archived: 3132c2bc7dc523fa
+- Releases: Trame on the command line
+- Assembled by: Generation 186
+
 ### Generation 19
 
 Release · `G19`
@@ -6918,6 +6932,17 @@ Architecture decision · `ApartFromTrame` · **held**
 - Serves: A specification that runs
 - Applied by: How Trame's site is made, What Trame's site holds
 
+### A person joins where they work
+
+Architecture decision · `JoinedWhereTheyWork` · **unknown**
+
+- Decided by: trame
+- Context: doctor --by says what a person lacks where they work and the line that corrects it; on rtx2, git's own configuration is ghalaax's, and a newcomer's first commit would be signed with whatever key their machine holds.
+- Consequences: trame join (std's, in Local) asks, act by act, what Trame's preparations say the person lacks: git here signing each commit with a key they declare, held in their SSH directory or made for them, never the one git signs with now; the address GitHub verifies for them. It writes only this repository's configuration of git, and a key in ~/.ssh when asked; then asks the machine for them.
+- Rejected: doctor corrects what it finds, decided by ghalaax on 28 December: doctor asks, join makes; The key git signs with now declared as theirs, on a shared machine it is another's (rtx2's is ghalaax's)
+- Serves: A specification that runs
+- Applied by: What a person lacks, prepared where they work, Keys and accounts, where the person works
+
 ### What people decided is merged by a person
 
 Architecture decision · `MergedByPeopleWhenTheyDecided` · **held**
@@ -6953,7 +6978,7 @@ Architecture decision · `OurPageLinksItsHistory` · **held**
 
 ### Who may act, as the roles give it
 
-Architecture decision · `PeopleAsTheRolesGive` · **unknown**
+Architecture decision · `PeopleAsTheRolesGive` · **held**
 
 - Decided by: trame
 - Context: Who may act on Trame's repository was set by hand on GitHub, and changes with each contributor who joins; the graph already says who holds each role, and each actor's login there.
@@ -7249,6 +7274,13 @@ Technical choice · `GitOfTheWorkspace` · **unknown**
 - Decided by: trame
 - In: Local
 
+### Keys and accounts, where the person works
+
+Technical choice · `KeysAndAccountsOnTheMachine` · **unknown**
+
+- Decided by: trame
+- In: Local
+
 ### The onboarding Trame takes from std
 
 Technical choice · `OnboardingOfStd` · **unknown**
@@ -7300,7 +7332,14 @@ Technical choice · `PeopleInMemory` · **held**
 
 ### GitHub's members, on the machine
 
-Technical choice · `PeopleOnTheMachine` · **unknown**
+Technical choice · `PeopleOnTheMachine` · **held**
+
+- Decided by: trame
+- In: Local
+
+### What a person lacks, prepared where they work
+
+Technical choice · `PreparedWhereTheyWork` · **held**
 
 - Decided by: trame
 - In: Local
@@ -7575,7 +7614,7 @@ Check · `MachineAsked` · **unknown**
 
 ### Who holds which role, read from GitHub
 
-Check · `PeopleRead` · **unknown**
+Check · `PeopleRead` · **held**
 
 - Owner: trame
 - Run by: Read who holds which role
@@ -7641,7 +7680,7 @@ Shipment · `OnNpm` · **unknown**
 
 ### Who holds which role, as the graph gives it
 
-Shipment · `PeopleSet` · **unknown**
+Shipment · `PeopleSet` · **held**
 
 - Owner: trame
 - Target: github

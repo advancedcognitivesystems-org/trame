@@ -1142,6 +1142,22 @@ Git's settings where a person works: GitSettings, read by git config --get where
 - Released by: trame
 - Serves: [Who calls, named once](product.md#CallersNamed), [Commands chosen, not written again](product.md#ChosenCommands), [A published value is cited, not copied](product.md#CitedNotCopied), [Known designs, named](product.md#KnownDesigns), [Ports of the platform, realized once](product.md#RealizedOnce), [Shared operations instead of literals](product.md#SharedOperations), [Rules applied, not written again](product.md#SharedRules), [Versions that hold](product.md#VersionsThatHold)
 
+<a id="R0_65_0"></a>
+
+### Version 0.65.0
+
+`R0_65_0` · `src/releases.ts:974`
+
+trame join --by <handle>: what the person lacks where they work, as the add-ons of PersonPreparations say it, each act asked by its own question and made only on a yes, then the machine asked for them (Join, PreparationsInMemory); git's configuration written in the repository (GitSettingsWritten, GitConfigWrittenLocally)
+
+- Version: `0.65.0`
+- Released on: 28 December 2026
+- Fingerprint: `7693fb2fffc5bdfe`
+- Language: the repository's, shared
+
+- Released by: trame
+- Serves: [Who calls, named once](product.md#CallersNamed), [Commands chosen, not written again](product.md#ChosenCommands), [A published value is cited, not copied](product.md#CitedNotCopied), [Known designs, named](product.md#KnownDesigns), [Ports of the platform, realized once](product.md#RealizedOnce), [Shared operations instead of literals](product.md#SharedOperations), [Rules applied, not written again](product.md#SharedRules), [Versions that hold](product.md#VersionsThatHold)
+
 <a id="R0_7_0"></a>
 
 ### Version 0.7.0

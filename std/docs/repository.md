@@ -38,7 +38,7 @@ Source: Git manual: git (--version), git-rev-parse (--abbrev-ref), git-push (--s
 
 - Maintained by: trame
 - Serves: [A published value is cited, not copied](product.md#CitedNotCopied)
-- Used by: [Git's branches](#GitCliBranches), [Git's configuration of the workspace](#GitConfigOfTheWorkspace)
+- Used by: [Git's branches](#GitCliBranches), [Git's configuration of the workspace](#GitConfigOfTheWorkspace), [Git's configuration written in the repository](#GitConfigWrittenLocally)
 
 <a id="GitConfiguration"></a>
 
@@ -59,7 +59,7 @@ Source: Git manual: git-config (--get: the value of a variable, the repository's
 
 - Maintained by: trame
 - Serves: [A published value is cited, not copied](product.md#CitedNotCopied)
-- Used by: [Git's configuration of the workspace](#GitConfigOfTheWorkspace)
+- Used by: [Git's configuration of the workspace](#GitConfigOfTheWorkspace), [Git's configuration written in the repository](#GitConfigWrittenLocally)
 
 <a id="GitHubAutoMerge"></a>
 
@@ -503,7 +503,7 @@ Decides 1 branch of the code:
 
 ### Git's settings, read where the person works
 
-`GitReadWhereThePersonWorks` · `src/repository.ts:1498` · status: **held** · published
+`GitReadWhereThePersonWorks` · `src/repository.ts:1522` · status: **held** · published
 
 What signs a person's commits, and with which address, is git's configuration where they work.
 
@@ -517,7 +517,7 @@ Consequences: GitSettings reads one variable as git reads it there: GitConfigOfT
 
 - Decided by: trame
 - Serves: [Ports of the platform, realized once](product.md#RealizedOnce)
-- Applied by: [Git's configuration of the workspace](#GitConfigOfTheWorkspace), [Git's settings in memory](#GitSettingsInMemory), [Git's settings where the person works](#GitSettings)
+- Applied by: [Git's configuration of the workspace](#GitConfigOfTheWorkspace), [Git's settings in memory](#GitSettingsInMemory), [Git's settings where the person works](#GitSettings), [Git's configuration written in the repository](#GitConfigWrittenLocally), [Git's settings, given where the person works](#GitSettingsWritten)
 
 <a id="HistoryWhereTheRepositoryKeepsIt"></a>
 
@@ -774,7 +774,7 @@ What git's configuration says of a variable in the repository a command runs in 
 
 ### Git's settings a scenario sets
 
-`GitSettingsKept` · `src/repository.ts:1476`
+`GitSettingsKept` · `src/repository.ts:1499`
 
 | Environment | Answered by | Chosen by |
 |---|---|---|
@@ -794,6 +794,38 @@ What git's configuration says of a variable in the repository a command runs in 
 - Owner: trame
 - Implemented by: [Git's settings in memory](#GitSettingsInMemory)
 - Used by: [Git's settings kept in memory](scenarios.md#GitSettingsAsSet)
+
+<a id="GitSettingsWritten"></a>
+
+### Git's settings, given where the person works
+
+`GitSettingsWritten` · `src/repository.ts:1477`
+
+What trame join sets of git's configuration in the repository it runs in, the repository's own (std 0.65.0).
+
+| Method | What it may do |
+|---|---|
+| `write` | write, process |
+
+| Environment | Answered by | Chosen by |
+|---|---|---|
+| [Served](../.trame/commands/docs/scenarios.md#Served) | none | — |
+| [Test](../.trame/commands/docs/scenarios.md#Test) | none | — |
+| [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
+| [Strict](../.trame/judgment/docs/scenarios.md#Strict) | none | — |
+| [Test](../.trame/judgment/docs/scenarios.md#Test) | none | — |
+| [Test](../.trame/npm/docs/scenarios.md#Test) | none | — |
+| [Merged by a person](scenarios.md#MergingByAPerson) | none | — |
+| [Test](scenarios.md#Test) | [Git's settings in memory](#GitSettingsInMemory) | [In memory](scenarios.md#InMemory) |
+| [Merged when it holds](scenarios.md#WhenItHolds) | none | — |
+| [Without formats](scenarios.md#WithoutFormats) | none | — |
+| [Browser](taken.md#Browser) | none | — |
+| [Local](taken.md#Local) | none | — |
+
+- Owner: trame
+- Effects: process, write
+- Implemented by: [Git's configuration written in the repository](#GitConfigWrittenLocally), [Git's settings in memory](#GitSettingsInMemory)
+- Applies: [Git's settings, read where the person works](#GitReadWhereThePersonWorks)
 
 <a id="MembersDecided"></a>
 
@@ -1272,14 +1304,14 @@ The parts of an environment read back that do not hold as decided: it exists, th
 
 ### Git's settings in memory
 
-`GitSettingsInMemory` · `src/repository.ts:1482` · status: **held**
+`GitSettingsInMemory` · `src/repository.ts:1505` · status: **held**
 
 In a scenario, git's configuration holds what the scenario sets, nothing else (std 0.64.0).
 
 - Owner: trame
 - Body: inline, in the declaration
 - Serves: [Ports of the platform, realized once](product.md#RealizedOnce)
-- Implements: [Git's settings where the person works](#GitSettings), [Git's settings a scenario sets](#GitSettingsKept)
+- Implements: [Git's settings where the person works](#GitSettings), [Git's settings a scenario sets](#GitSettingsKept), [Git's settings, given where the person works](#GitSettingsWritten)
 - Applies: [Git's settings, read where the person works](#GitReadWhereThePersonWorks)
 - Verified by: [Git's settings kept in memory](scenarios.md#GitSettingsAsSet)
 - Chosen by: [In memory](scenarios.md#InMemory)
@@ -1572,6 +1604,20 @@ Reads a variable by git config --get in the directory the command runs in: the r
 - Parameters: `git` ← [Git's command line](#GitCommandLine) · `config` ← [Git's configuration, read](#GitConfiguration) · `cli` ← [Node.js command line and child processes](system.md#NodeCli) · `encodings` ← [Node.js character encodings](system.md#NodeEncodings)
 - Body: `./code/platform/git-config-of-the-workspace.ts` (typescript)
 - Implements: [Git's settings where the person works](#GitSettings)
+- Applies: [Git's settings, read where the person works](#GitReadWhereThePersonWorks)
+
+<a id="GitConfigWrittenLocally"></a>
+
+### Git's configuration written in the repository
+
+`GitConfigWrittenLocally` · `src/repository.ts:1484`
+
+Sets a variable by git config --local, in the repository the command runs in, never the person's own configuration (std 0.65.0).
+
+- Owner: trame
+- Parameters: `git` ← [Git's command line](#GitCommandLine) · `config` ← [Git's configuration, read](#GitConfiguration) · `cli` ← [Node.js command line and child processes](system.md#NodeCli) · `exit` ← [Exit status](system.md#ExitStatus)
+- Body: `./code/platform/git-config-written-locally.ts` (typescript)
+- Implements: [Git's settings, given where the person works](#GitSettingsWritten)
 - Applies: [Git's settings, read where the person works](#GitReadWhereThePersonWorks)
 
 <a id="GitHubCliPullRequests"></a>

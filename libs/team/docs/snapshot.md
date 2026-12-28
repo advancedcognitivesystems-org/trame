@@ -34,10 +34,10 @@ Package · `Language`
 
 - Owner: trame
 - Name: trame
-- Version: 186
+- Version: 187
 - How it joins the graph: language
 - Where it comes from: path
-- Its path: ../../generations/g186
+- Its path: ../../generations/g187
 - Serves: Who acts is declared once
 
 ## Team · People
@@ -359,9 +359,9 @@ Package · `stdLibrary`
 
 - Owner: trame
 - Name: std
-- Version: 0.64.0
+- Version: 0.65.0
 - How it joins the graph: library
-- Its path: ../../std/releases/0.64.0
+- Its path: ../../std/releases/0.65.0
 - Serves: Who acts is declared once
 
 ### What the libraries offer, taken: CommandsOnAMachine

@@ -86,7 +86,7 @@ Two versions compared part by part, as numbers, from the major (a part one of th
 The scenarios run 2 of the 5 branches they measure each way.
 
 - Owner: trame
-- Parameters: `semver` ← [Semantic versioning](../std/releases/0.64.0/docs/measures.md#SemanticVersioning) · `counts` ← [Counts](../std/releases/0.64.0/docs/algebra.md#Counts)
+- Parameters: `semver` ← [Semantic versioning](../std/releases/0.65.0/docs/measures.md#SemanticVersioning) · `counts` ← [Counts](../std/releases/0.65.0/docs/algebra.md#Counts)
 - Body: inline, in the declaration
 - Serves: [A single source of truth](product.md#SingleSource)
 - Used by: [Audit the packages](commands.md#Audit), [Upgrade](commands.md#Upgrade), [Graph](engine.md#GraphApi), [The documents write in the decided language](scenarios.md#DocumentWords)
@@ -220,14 +220,14 @@ The commands written once on std's ports of the engine (plan, so far), which Tra
 GitHub as a provider (onboarding, 26 December): who holds which role on Trame's repository, read and given through GitHub's command line, at the version Trame uses, by its path in the repository.
 
 - Name: `github`
-- Version: `0.3.0`
+- Version: `0.4.0`
 - Installed: Not installed in the project: its lockfile lists no github
 - Vulnerabilities: No report yet: trame audit asks the registry
 - Latest version: No report yet: trame audit asks the registry
 - What it may do: not said: an implementation that imports it cannot promise anything
 - How it joins the graph: `library`
 - Where it comes from: `path`
-- Its path: `libs/github/releases/0.3.0`
+- Its path: `libs/github/releases/0.4.0`
 
 - Owner: trame
 - Serves: [A single source of truth](product.md#SingleSource)
@@ -380,14 +380,14 @@ Who works on Trame's repository, declared once as actors (C4): every owner of th
 How the evidence Trame writes is sealed (C4): the ways of libs/signatures, which a project orders and the engine checks, every one; at the version Trame uses, by its path in the repository.
 
 - Name: `signatures`
-- Version: `0.4.1`
+- Version: `0.5.0`
 - Installed: Not installed in the project: its lockfile lists no signatures
 - Vulnerabilities: none known (2026-12-11)
 - Latest version: this one (2026-12-11)
 - What it may do: not said: an implementation that imports it cannot promise anything
 - How it joins the graph: `library`
 - Where it comes from: `path`
-- Its path: `libs/signatures/releases/0.4.1`
+- Its path: `libs/signatures/releases/0.5.0`
 
 - Owner: trame
 - Serves: [A single source of truth](product.md#SingleSource)
@@ -401,14 +401,14 @@ How the evidence Trame writes is sealed (C4): the ways of libs/signatures, which
 The structures, standards, patterns and ports Trame's graph and its engine build on, at the version Trame pins: std ships its versions apart, and Trame moves to a new one once it is released (E1). Reached by its path in this repository, at the version it froze.
 
 - Name: `std`
-- Version: `0.64.0`
+- Version: `0.65.0`
 - Installed: Not installed in the project: its lockfile lists no std
 - Vulnerabilities: none known (2026-12-11)
 - Latest version: this one (2026-12-11)
 - What it may do: not said: an implementation that imports it cannot promise anything
 - How it joins the graph: `library`
 - Where it comes from: `path`
-- Its path: `std/releases/0.64.0`
+- Its path: `std/releases/0.65.0`
 
 - Owner: trame
 - Serves: [A single source of truth](product.md#SingleSource)

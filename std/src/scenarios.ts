@@ -12,14 +12,14 @@ import {
   PreferencesStore, MemoryPreferences, SpeechVoice, SpeechHeard, WrittenSpeech, ScreenAwake, ScreenKeptAwake, AwakeInMemory, AnimationFrames, TimeTurned,
   FramesByHand,
 } from "./platform"
-import { CommandLanguage, EarlierVersions, Files, FilesKept, FilesInMemory, HeadlessBrowser, BrowserScripted, BrowserInMemory, ProgramRunsInMemory, ProgramRunsKept, AnswersInJson, CommandLines, CommandLineRead, LongOptions, LineWords, StandardOptions, QuestionsInMemory, QuestionsKept } from "./tooling"
+import { CommandLanguage, PreparationsInMemory, PreparationsKept, EarlierVersions, Files, FilesKept, FilesInMemory, HeadlessBrowser, BrowserScripted, BrowserInMemory, ProgramRunsInMemory, ProgramRunsKept, AnswersInJson, CommandLines, CommandLineRead, LongOptions, LineWords, StandardOptions, QuestionsInMemory, QuestionsKept } from "./tooling"
 import { JsonFormatting } from "./text"
 import { foreign, type Document } from "#trame/kernel"
 import type { Trigger } from "#trame/kinds/entry-point"
 import { fn } from "#trame/kinds/function"
 import {
   OpenPullRequest, MergePullRequest, Propagate, PullRequestSettings, PropagationSettings, CommandWords, BringBack, BringingBackSettings, MakeSite, SiteSettings,
-  Onboard, OnboardingSettings, type Onboarding,
+  Onboard, Join, OnboardingSettings, type Onboarding,
   type PullRequestWay, type Propagation, type BringingBackWay, type SiteWay,
 } from "./commands"
 import { BranchesInMemory, BranchesKept, PullRequestsInMemory, PullRequestsKept, RunsInMemory, RunsKept, type PullRequestOpen, type RunKept } from "./repository"
@@ -58,6 +58,7 @@ export const InMemory = binding({
   chooses: [
     MemoryPreferences, WrittenSpeech, AwakeInMemory, FramesByHand, FilesInMemory, GitSettingsInMemory, BrowserInMemory, RepositoryInMemory, BranchesInMemory, PullRequestsInMemory,
     ProgramRunsInMemory, ClockStopped, ServerInMemory, LinesInMemory, RunsInMemory, EvidenceInMemory, CallerInMemory, MergedUnlessDecided, QuestionsInMemory,
+    PreparationsInMemory,
   ],
   environments: [Test],
   follows: [Strategy],
@@ -1572,5 +1573,68 @@ export const GitSettingsAsSet = scenario({
     check(checks.set(), git.get(data.name) === data.value)
     kept.unset(data.name)
     check(checks.unsetAgain(), git.get(data.name) === undefined)
+  },
+})
+
+
+// trame join (std 0.65.0) -------------------------------------------------------------------------------------------------
+
+/**
+ * Who joins, and what they lack
+ * Ada, of the onboarded project, who lacks two acts; a name no actor answers to.
+ */
+export const JoinScenarioData = decision<{ person: string; stranger: string; acts: readonly string[] }>({
+  owner: "trame",
+  value: { person: "ada", stranger: "nobody", acts: ["a signing key made", "git here signing with it"] },
+})
+
+/**
+ * What the scenario of join checks
+ */
+export const JoinChecks = catalog({
+  owner: "trame",
+  language: CommandLanguage,
+  messages: () => ({
+    usage: () => "join without a person says how to name them",
+    stranger: () => "join for a name no actor answers to fails, and says a maintainer declares them first",
+    actByAct: () => "each act lacking is asked, made on a yes, left on a no, only said where nobody answers; then the machine is asked for the person",
+  }),
+})
+
+/**
+ * Joined act by act
+ * trame join on the onboarded project: Ada lacks two acts; the first asked and made on a yes, the second left on a no,
+ * then the machine asked for her; nobody to ask, both only said; without a name, or for a name no actor answers to,
+ * nothing is made.
+ */
+export const JoinedActByActInMemory = scenario({
+  owner: "trame",
+  verifies: [Join, PreparationsInMemory, QuestionsInMemory, TheOnboardedProject, ProjectCompiledHere, ProgramRunsInMemory],
+  env: Test,
+  deps: {
+    join: Join, kept: PreparationsKept, questions: QuestionsKept, runs: ProgramRunsKept, data: JoinScenarioData, onboarding: OnboardingScenarioData,
+    propagation: ScenarioData, say: CommandWords, checks: JoinChecks, exit: ExitStatus,
+  },
+  body: ({ join, kept, questions, runs, data, onboarding, propagation, say, checks, exit }) => async (check) => {
+    const asked = (by?: string) => join({ params: {}, body: { args: [], ...(by === undefined ? {} : { options: { by } }) } })
+    const nameless = await asked()
+    check(checks.usage(), nameless.status === exit.failure && JSON.stringify(nameless.body) === JSON.stringify([say.joinUsage()]))
+    const stranger = await asked(data.stranger)
+    check(checks.stranger(), stranger.status === exit.failure && JSON.stringify(stranger.body) === JSON.stringify([say.joinNoActor(data.stranger)]))
+    const [first, second] = data.acts
+    if (first === undefined || second === undefined) return
+    kept.lack(data.acts)
+    questions.answer(true)
+    questions.answer(false)
+    const before = runs.runs().length
+    const joined = await asked(data.person)
+    const { engine } = propagation.propagation.settings
+    const [doctor] = runs.runs().slice(before)
+    const nobody = await asked(data.person)
+    check(checks.actByAct(), joined.status === exit.success
+      && JSON.stringify(joined.body) === JSON.stringify([say.joined(data.person), say.joinDone(first), say.joinDeclined(second)])
+      && JSON.stringify(kept.made()) === JSON.stringify([first])
+      && JSON.stringify(doctor?.args) === JSON.stringify([...onboarding.settings.machine, engine.by, data.person])
+      && JSON.stringify(nobody.body) === JSON.stringify([say.joined(data.person), say.joinLeft(first), say.joinLeft(second)]))
   },
 })

@@ -3,11 +3,14 @@
 import { code } from "#trame/kernel"
 import { standard } from "#trame/kinds/standard"
 import { implementation } from "#trame/kinds/implementation"
+import { fn } from "#trame/kinds/function"
+import { port } from "#trame/kinds/port"
+import type { PersonAsked } from "#trame/kernel"
 import { catalog } from "#trame/kinds/catalog"
 import { decision } from "#trame/kinds/decision"
 import { adr } from "#trame/kinds/adr"
-import { IdentityPlaces, GitHubRepositoryApi, TokenPlaces, MembersDecided, AccessJudged, GitSettings, GitConfiguration } from "#std/repository"
-import { PersonNeeds } from "#std/tooling"
+import { IdentityPlaces, GitHubRepositoryApi, TokenPlaces, MembersDecided, AccessJudged, GitSettings, GitSettingsWritten, GitConfiguration } from "#std/repository"
+import { PersonNeeds, PersonPreparations } from "#std/tooling"
 import { NodeCli, NodeEvents, ExitStatus } from "#std/system"
 import { Counts, Sequences, Texts, ValueTypes } from "#std/algebra"
 import { TextFile } from "#std/text"
@@ -62,6 +65,8 @@ export const GitHubAccessWords = catalog({
     otherAddress: (handle: string, carried: string | undefined, expected: string) =>
       `the commits of ${handle} here carry ${carried ?? "no address"}, which GitHub verifies for none of their signatures: git config --local user.email ${expected}`,
     addressVerified: (handle: string, address: string) => `the commits of ${handle} here carry ${address}, which GitHub verifies for their account`,
+    setAddress: (address: string) => `git here gives your commits ${address}, which GitHub verifies for your account: user.email, in this repository's configuration`,
+    addressSet: (address: string) => `git here gives your commits ${address}`,
   }),
 })
 
@@ -130,17 +135,94 @@ export const GitHubCommitAddresses = standard({
   },
 })
 
+/** GitHub's accounts, as anyone reads them (libs/github 0.4.0). */
+export interface GitHubAccounts {
+  /** The id of the account a login names; nothing when GitHub cannot say. */
+  id(login: string): Promise<number | undefined>
+}
+
+/**
+ * GitHub's users
+ * What GitHub says of an account a login names, without a token: its id.
+ */
+export const GitHubUsers = port<GitHubAccounts>({ owner: "trame", declaredEffects: { id: ["network", "asynchronous"] } })
+
+/**
+ * GitHub's users, by its public API
+ * An account's id, read by Node.js's fetch from GitHub's public API, without a token; nothing when GitHub cannot be
+ * reached or names no such account (libs/github 0.4.0).
+ */
+export const UsersOfGitHubsApi = implementation({
+  owner: "trame",
+  implements: [GitHubUsers],
+  deps: { addresses: GitHubCommitAddresses, values: ValueTypes, texts: Texts },
+  body: code.file("./code/users-of-githubs-api.ts"),
+})
+
+/**
+ * The address a person's commits should carry
+ * The one their actor declares (its identity email), or else the one GitHub gives their account: its id, a plus, its
+ * login, GitHub's domain; nothing when neither can be said (libs/github 0.4.0).
+ */
+export const AddressExpected = fn({
+  owner: "trame",
+  serves: [GitHubAProvider],
+  deps: { places: IdentityPlaces, users: GitHubUsers, addresses: GitHubCommitAddresses, texts: Texts },
+  body: ({ places, users, addresses, texts }) => async (person: PersonAsked, login: string): Promise<string | undefined> => {
+    const [, email] = places
+    const declared = person.identities[String(email)]
+    if (declared !== undefined) return declared
+    const id = await users.id(login)
+    return id === undefined ? undefined : texts.concat([String(id), addresses.plus, login, addresses.domain])
+  },
+})
+
 /**
  * The address of a person's commits, as GitHub verifies it
- * An add-on of trame doctor --by (libs/github 0.3.0): the commits of someone who signs them, where they work, carry the
- * address their actor declares (its identity email), or the one GitHub gives their account, without which GitHub shows
- * none of their signatures verified. Nothing is asked of someone who declares no key, or no login on GitHub.
+ * An add-on of trame doctor --by (libs/github 0.3.0; a function over GitHub's users since 0.4.0): the commits of someone
+ * who signs them, where they work, carry the address GitHub verifies for them (AddressExpected), without which GitHub
+ * shows none of their signatures verified. Nothing is asked of someone who declares no key, or no login on GitHub.
  */
-export const CommitAddressOnGitHub = implementation({
+export const CommitAddressOnGitHub = fn({
   owner: "trame",
   implements: [PersonNeeds],
-  deps: { git: GitSettings, config: GitConfiguration, places: IdentityPlaces, addresses: GitHubCommitAddresses, values: ValueTypes, counts: Counts, texts: Texts, say: GitHubAccessWords },
-  body: code.file("./code/commit-address-on-github.ts"),
+  serves: [GitHubAProvider],
+  deps: { git: GitSettings, config: GitConfiguration, places: IdentityPlaces, expected: AddressExpected, counts: Counts, say: GitHubAccessWords },
+  body: ({ git, config, places, expected, counts, say }) => ({
+    ask: async (person: PersonAsked) => {
+      const { handle } = person
+      const [github] = places
+      const login = person.identities[String(github)]
+      if (login === undefined || counts.isEmpty(person.keys)) return { holds: true, says: say.noCommitsAsked(handle) }
+      const address = await expected(person, login)
+      if (address === undefined) return { holds: false, says: say.accountUnread(handle, login) }
+      const carried = git.get(config.email)
+      if (carried?.toLowerCase() !== address.toLowerCase()) return { holds: false, says: say.otherAddress(handle, carried, address) }
+      return { holds: true, says: say.addressVerified(handle, address) }
+    },
+  }),
+})
+
+/**
+ * The address of a person's commits, prepared
+ * An add-on of trame join (libs/github 0.4.0): git here gives the commits of someone who signs them the address GitHub
+ * verifies for them, when it gives another; nothing otherwise.
+ */
+export const AddressPrepared = fn({
+  owner: "trame",
+  implements: [PersonPreparations],
+  serves: [GitHubAProvider],
+  deps: { git: GitSettings, written: GitSettingsWritten, config: GitConfiguration, places: IdentityPlaces, expected: AddressExpected, counts: Counts, say: GitHubAccessWords },
+  body: ({ git, written, config, places, expected, counts, say }) => ({
+    lacks: async (person: PersonAsked) => {
+      const [github] = places
+      const login = person.identities[String(github)]
+      if (login === undefined || counts.isEmpty(person.keys)) return []
+      const address = await expected(person, login)
+      if (address === undefined || git.get(config.email)?.toLowerCase() === address.toLowerCase()) return []
+      return [{ says: say.setAddress(address), act: async () => ({ done: written.write(config.email, address), says: say.addressSet(address) }) }]
+    },
+  }),
 })
 
 /**
@@ -157,5 +239,5 @@ export const CommitsVerifiedByTheirAddress = adr({
     "The account's addresses read by its token": "a token that may read them is one more right a person grants, for what GitHub already gives everyone",
   },
   serves: [GitHubAProvider],
-  appliedBy: [CommitAddressOnGitHub],
+  appliedBy: [CommitAddressOnGitHub, AddressPrepared, UsersOfGitHubsApi, AddressExpected],
 })

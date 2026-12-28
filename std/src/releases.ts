@@ -967,3 +967,16 @@ export const R0_64_0 = release({
   language: "shared",
   serves: [CallersNamed, ChosenCommands, CitedNotCopied, KnownDesigns, RealizedOnce, SharedOperations, SharedRules, VersionsThatHold],
 })
+
+/**
+ * Version 0.65.0
+ */
+export const R0_65_0 = release({
+  owner: "trame",
+  version: "0.65.0",
+  date: "2026-12-28",
+  what: "trame join --by <handle>: what the person lacks where they work, as the add-ons of PersonPreparations say it, each act asked by its own question and made only on a yes, then the machine asked for them (Join, PreparationsInMemory); git's configuration written in the repository (GitSettingsWritten, GitConfigWrittenLocally)",
+  fingerprint: "7693fb2fffc5bdfe",
+  language: "shared",
+  serves: [CallersNamed, ChosenCommands, CitedNotCopied, KnownDesigns, RealizedOnce, SharedOperations, SharedRules, VersionsThatHold],
+})

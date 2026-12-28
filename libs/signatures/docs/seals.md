@@ -35,7 +35,7 @@ Source: Git manual: git-config (--get; user.signingKey, gpg.format) · `https://
 
 - Maintained by: trame
 - Serves: [Evidence sealed as its project chooses](product.md#SealedAsChosen)
-- Used by: [Git's key for signing](#GitSigningKey)
+- Used by: [Git's key for signing](#GitSigningKey), [Keys in the person's SSH directory](workspace.md#KeysOfSshDirectory), [What a workspace lacks to sign as its person](workspace.md#SigningPrepared), [A workspace prepared to sign as its person](workspace.md#WorkspacePreparedToSign)
 
 <a id="SshSignatureFormat"></a>
 
@@ -71,7 +71,7 @@ Source: OpenSSH, PROTOCOL.sshsig (SSH signature format, version 1); ssh-keygen(1
 
 - Maintained by: trame
 - Serves: [Evidence sealed as its project chooses](product.md#SealedAsChosen)
-- Used by: [Signing keys on GitHub](published.md#SigningKeysOnGitHub), [Git's key, as the machine has it](scenarios.md#GitsKeyAsTheMachineHasIt), [Git's key for signing](#GitSigningKey), [SSH signatures, checked](#SshSignatureCheck), [Signed by SSH key](#SshSignatures)
+- Used by: [Signing keys on GitHub](published.md#SigningKeysOnGitHub), [Git's key, as the machine has it](scenarios.md#GitsKeyAsTheMachineHasIt), [Git's key for signing](#GitSigningKey), [SSH signatures, checked](#SshSignatureCheck), [Signed by SSH key](#SshSignatures), [Keys in the person's SSH directory](workspace.md#KeysOfSshDirectory)
 
 ## Vocabulary
 
@@ -165,7 +165,7 @@ What a scenario says of the key at hand.
 | [Local](taken.md#Local) | none | — |
 
 - Owner: trame
-- Used by: [Records sealed in the project's order](scenarios.md#SealedInTheProjectsOrder), [A workspace signs as its person, or says why not](workspace.md#WorkspaceSignsAsItsPerson)
+- Used by: [Records sealed in the project's order](scenarios.md#SealedInTheProjectsOrder), [A workspace prepared to sign as its person](workspace.md#WorkspacePreparedToSign), [A workspace signs as its person, or says why not](workspace.md#WorkspaceSignsAsItsPerson)
 - Implemented by: [The key at hand, in memory](#KeyInMemory)
 
 <a id="SealChecks"></a>
@@ -270,7 +270,7 @@ The SSH key the machine that writes a record signs with, if it has one.
 
 - Owner: trame
 - Effects: process, read
-- Used by: [Git's key, as the machine has it](scenarios.md#GitsKeyAsTheMachineHasIt), [Signed by SSH key](#SshSignatures), [The workspace signs as its person](workspace.md#SignsAsTheirs)
+- Used by: [Git's key, as the machine has it](scenarios.md#GitsKeyAsTheMachineHasIt), [Signed by SSH key](#SshSignatures), [What a workspace lacks to sign as its person](workspace.md#SigningPrepared), [The workspace signs as its person](workspace.md#SignsAsTheirs)
 - Implemented by: [Git's key for signing](#GitSigningKey), [The key at hand, in memory](#KeyInMemory)
 - Applies: [Evidence sealed as its project chooses](#SealedByTheWaysChosen)
 
@@ -310,7 +310,7 @@ None until a scenario gives one.
 - Serves: [Evidence sealed as its project chooses](product.md#SealedAsChosen)
 - Implements: [The key at hand](#SigningKeys), [The key a scenario gives](#KeysKept)
 - Chosen by: [The key at hand, in memory](scenarios.md#KeyOfTheScenarios)
-- Verified by: [Records sealed in the project's order](scenarios.md#SealedInTheProjectsOrder), [A workspace signs as its person, or says why not](workspace.md#WorkspaceSignsAsItsPerson)
+- Verified by: [Records sealed in the project's order](scenarios.md#SealedInTheProjectsOrder), [A workspace prepared to sign as its person](workspace.md#WorkspacePreparedToSign), [A workspace signs as its person, or says why not](workspace.md#WorkspaceSignsAsItsPerson)
 
 ## Implementations
 

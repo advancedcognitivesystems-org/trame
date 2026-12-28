@@ -434,6 +434,9 @@ export interface TokenDeclared {
  */
 export interface PersonAsked {
   readonly handle: string
+  /** Its actor's reference in the graph (since g187), and the library that declares it, when one does. */
+  readonly ref?: string
+  readonly library?: string
   readonly identities: Readonly<Record<string, string>>
   /** The public keys their actor declares, in OpenSSH's form (since g186). */
   readonly keys: readonly string[]

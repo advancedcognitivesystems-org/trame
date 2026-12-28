@@ -53,3 +53,19 @@ The address of a person's commits, as GitHub verifies it, an add-on of trame doc
 
 - Released by: trame
 - Serves: [GitHub, a provider](product.md#GitHubAProvider)
+
+<a id="R0_4_0"></a>
+
+### Version 0.4.0
+
+`R0_4_0` · `src/releases.ts:51`
+
+The address of a person's commits, prepared by trame join (AddressPrepared), and asked by doctor --by as a function over GitHub's users (GitHubUsers: UsersOfGitHubsApi, UsersInMemory; AddressExpected), played in memory (AddressAsGitHubVerifies)
+
+- Version: `0.4.0`
+- Released on: 28 December 2026
+- Fingerprint: `5458c9e20d7373dc`
+- Language: the repository's, shared
+
+- Released by: trame
+- Serves: [GitHub, a provider](product.md#GitHubAProvider)

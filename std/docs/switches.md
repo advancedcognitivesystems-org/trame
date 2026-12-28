@@ -2,13 +2,13 @@
 
 *Every branch of the product's code (each if, conditional expression, switch, logical operator outside a condition and catch), classed by what decides it, as of 28 December 2026. A word of a decision compared is a way of doing chosen inside a body: a strategy hidden there, refused until it is a strategy of a port that a binding chooses. The others are catalogued, the classes the product's scenarios must run both ways first.*
 
-> **261 branches in 49 bodies; 0 strategies hidden**
+> **268 branches in 50 bodies; 0 strategies hidden**
 
 | Class | What decides it | Branches |
 |---|---|---|
 | Word of a decision | A decided value compared with a word: a way of doing chosen inside the body, refused | 0 |
-| Rule | A decided value against what the body receives or is answered: a rule of the product | 46 |
-| Data | What the body receives, or what a port answers with it: the product's data | 162 |
+| Rule | A decided value against what the body receives or is answered: a rule of the product | 47 |
+| Data | What the body receives, or what a port answers with it: the product's data | 168 |
 | Decided | A decided value alone: a flag, a threshold | 0 |
 | Answer | What a port answers alone, or a failure caught | 19 |
 | Own workings | Nothing the graph passes: the body's constants and its own values | 34 |
@@ -23,6 +23,7 @@ A decided value against what the body receives or is answered: a rule of the pro
 |---|---|---|---|---|---|
 | [Bring a run back](commands.md#BringBack) | `src/code/commands/bring-back.ts:14` | a presence | `kept === undefined` | [The runs of a repository](repository.md#Runs), [How runs are brought back](commands.md#BringingBackSettings) | not measured |
 | [Bring a run back](commands.md#BringBack) | `src/code/commands/bring-back.ts:15` | a truth | `counts.isEmpty(kept)` | [The runs of a repository](repository.md#Runs), [How runs are brought back](commands.md#BringingBackSettings) | not measured |
+| [Join](commands.md#Join) | `src/code/commands/join.ts:35` | an equality | `status === exit.success` | [Programs run](tooling.md#ProgramRuns), [How a version is carried](commands.md#PropagationSettings), [How a project onboards](commands.md#OnboardingSettings) | not measured |
 | [Make the repository's site](commands.md#MakeSite) | `src/code/commands/make-site.ts:25` | an equality | `(await run(g.dir, exporting, [engine.export, path(back(g.dir), page(g.at))])) !== exit.success` | [Programs run](tooling.md#ProgramRuns), [How a site is made](commands.md#SiteSettings) | not measured |
 | [Make the repository's site](commands.md#MakeSite) | `src/code/commands/make-site.ts:31` | an equality | `(await run(a.dir, delivering, [engine.deliver])) !== exit.success` | [Programs run](tooling.md#ProgramRuns), [How a site is made](commands.md#SiteSettings) | not measured |
 | [Make the repository's site](commands.md#MakeSite) | `src/code/commands/make-site.ts:33` | an equality | `(await run(a.dir, shipping, [engine.ship, a.shipment, ...person])) !== exit.success` | [Programs run](tooling.md#ProgramRuns), [How a site is made](commands.md#SiteSettings) | not measured |
@@ -78,6 +79,7 @@ What the body receives, or what a port answers with it: the product's data
 |---|---|---|
 | [Seeded draws](algorithms.md#SeededDraws) | 3 | 0 |
 | [Bring a run back](commands.md#BringBack) | 6 | 0 |
+| [Join](commands.md#Join) | 6 | 0 |
 | [Make the repository's site](commands.md#MakeSite) | 5 | 0 |
 | [Merge a pull request](commands.md#MergePullRequest) | 6 | 0 |
 | [Onboard](commands.md#Onboard) | 4 | 0 |

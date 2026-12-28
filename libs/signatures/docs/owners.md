@@ -4,7 +4,7 @@
 
 | Owner | To decide or settle | Errors | To watch | Owns |
 |---|---|---|---|---|
-| trame | 0 | 0 | 4 | 98 |
+| trame | 0 | 0 | 5 | 112 |
 
 <a id="trame"></a>
 
@@ -12,6 +12,7 @@
 
 | Severity | Code | What | Where | Owner | Consequence |
 |---|---|---|---|---|---|
+| warning | `coverage-awaited` | 2 nodes of code a scenario or a rule's cases check, with branches they must run each way, and no measure of what they run that speaks of the code as it is: trame coverage measures it | evidence | trame |  |
 | warning | `artifact-stale` | Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again | [The npm workflow](sdlc.md#NpmWorkflow) | trame |  |
 | warning | `artifact-stale` | Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again | [The pull requests' workflow](sdlc.md#PullRequestWorkflow) | trame |  |
 | warning | `shipment-awaits` | To ship: The npm workflow is unknown | [The files that run it elsewhere](sdlc.md#RunnersWritten) | trame |  |
@@ -56,6 +57,7 @@
 | [Version 0.3.0](releases.md#R0_3_0) | Release |  |
 | [Version 0.4.0](releases.md#R0_4_0) | Release |  |
 | [Version 0.4.1](releases.md#R0_4_1) | Release |  |
+| [Version 0.5.0](releases.md#R0_5_0) | Release |  |
 | [Every way checked](scenarios.md#EveryWayChecked) | Technical choice | **held** |
 | [Git's key, as the machine has it](scenarios.md#GitsKeyAsTheMachineHasIt) | Scenario | **held** |
 | [Git's key, read on the machine](scenarios.md#GitsKeyRead) | Technical choice | **held** |
@@ -111,11 +113,24 @@
 | [Taken from the libraries](taken.md#TakenFromTheLibraries) | Architecture decision | **unknown** |
 | [The language of the library's words](words.md#WordsLanguage) | Decision |  |
 | [Git in the scenarios](workspace.md#GitOfTheScenarios) | Technical choice | **held** |
+| [A person's key files](workspace.md#KeyFiles) | Port |  |
+| [Key files in memory](workspace.md#KeyFilesInMemory) | Function | **held** |
+| [The key files a scenario keeps.](workspace.md#KeyFilesKept) | Port |  |
+| [Key files in the scenarios](workspace.md#KeyFilesOfTheScenarios) | Technical choice | **held** |
+| [Keys in the person's SSH directory](workspace.md#KeysOfSshDirectory) | Implementation |  |
 | [What the scenarios ask of a person](workspace.md#NeedsOfTheScenarios) | Technical choice | **held** |
+| [Where a new signing key is made](workspace.md#NewSigningKey) | Decision |  |
+| [What the scenario of the preparation checks](workspace.md#PreparationChecks) | Message catalog |  |
+| [What prepares a person, in the scenarios](workspace.md#PreparationsOfTheScenarios) | Technical choice | **held** |
+| [What the library says of what a workspace lacks](workspace.md#PreparationWords) | Message catalog |  |
+| [A workspace prepared to sign as its person](workspace.md#PreparedToSign) | Architecture decision | **held** |
 | [Each commit signed](workspace.md#SignedCommits) | Standard |  |
 | [A person's workspace signs as them](workspace.md#SignedWhereTheyWork) | Architecture decision | **held** |
+| [What a workspace lacks to sign as its person](workspace.md#SigningPrepared) | Function | **held** |
 | [The workspace signs as its person](workspace.md#SignsAsTheirs) | Function | **held** |
+| [A key made by OpenSSH](workspace.md#SshKeyMaking) | Standard |  |
 | [What the scenario of the workspace checks](workspace.md#WorkspaceChecks) | Message catalog |  |
+| [A workspace prepared to sign as its person](workspace.md#WorkspacePreparedToSign) | Scenario | **held** |
 | [A workspace as a scenario sets it](workspace.md#WorkspaceSamples) | Decision |  |
 | [A workspace signs as its person, or says why not](workspace.md#WorkspaceSignsAsItsPerson) | Scenario | **held** |
 | [What the library says of a person's workspace](workspace.md#WorkspaceWords) | Message catalog |  |

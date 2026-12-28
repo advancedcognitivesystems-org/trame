@@ -16,31 +16,63 @@
       }
     },
     {
+      "id": "access.AddressExpected",
+      "kind": "function",
+      "title": "The address a person's commits should carry",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "places": "std/repository.IdentityPlaces",
+          "users": "access.GitHubUsers",
+          "addresses": "access.GitHubCommitAddresses",
+          "texts": "std/algebra.Texts"
+        },
+        "body": "(function)"
+      }
+    },
+    {
+      "id": "access.AddressPrepared",
+      "kind": "function",
+      "title": "The address of a person's commits, prepared",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "git": "std/repository.GitSettings",
+          "written": "std/repository.GitSettingsWritten",
+          "config": "std/repository.GitConfiguration",
+          "places": "std/repository.IdentityPlaces",
+          "expected": "access.AddressExpected",
+          "counts": "std/algebra.Counts",
+          "say": "access.GitHubAccessWords"
+        },
+        "body": "(function)"
+      }
+    },
+    {
       "id": "access.CommitAddressOnGitHub",
-      "kind": "implementation",
+      "kind": "function",
       "title": "The address of a person's commits, as GitHub verifies it",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "deps": {
           "git": "std/repository.GitSettings",
           "config": "std/repository.GitConfiguration",
           "places": "std/repository.IdentityPlaces",
-          "addresses": "access.GitHubCommitAddresses",
-          "values": "std/algebra.ValueTypes",
+          "expected": "access.AddressExpected",
           "counts": "std/algebra.Counts",
-          "texts": "std/algebra.Texts",
           "say": "access.GitHubAccessWords"
         },
-        "body": {
-          "file": "./code/commit-address-on-github.ts",
-          "language": "typescript"
-        }
+        "body": "(function)"
       }
     },
     {
       "id": "access.CommitsVerifiedByTheirAddress",
       "kind": "adr",
       "title": "Commits that GitHub shows verified",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "context": "GitHub shows a commit signed by SSH verified only when the address it carries is one GitHub verifies for the account that holds the key: a commit carrying another address is shown unverified, whatever its signature.",
@@ -167,6 +199,20 @@
       }
     },
     {
+      "id": "access.GitHubUsers",
+      "kind": "port",
+      "title": "GitHub's users",
+      "fields": {
+        "owner": "trame",
+        "declaredEffects": {
+          "id": [
+            "network",
+            "asynchronous"
+          ]
+        }
+      }
+    },
+    {
       "id": "access.TokenOfGitHubsCommandLine",
       "kind": "implementation",
       "title": "The token GitHub's command line holds",
@@ -183,6 +229,23 @@
         },
         "body": {
           "file": "./code/token-of-githubs-command-line.ts",
+          "language": "typescript"
+        }
+      }
+    },
+    {
+      "id": "access.UsersOfGitHubsApi",
+      "kind": "implementation",
+      "title": "GitHub's users, by its public API",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "addresses": "access.GitHubCommitAddresses",
+          "values": "std/algebra.ValueTypes",
+          "texts": "std/algebra.Texts"
+        },
+        "body": {
+          "file": "./code/users-of-githubs-api.ts",
           "language": "typescript"
         }
       }
@@ -339,9 +402,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "trame",
-        "version": "186",
+        "version": "187",
         "joins": "language",
-        "at": "../../generations/g186"
+        "at": "../../generations/g187"
       }
     },
     {
@@ -364,9 +427,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "std",
-        "version": "0.64.0",
+        "version": "0.65.0",
         "joins": "library",
-        "at": "../../std/releases/0.64.0"
+        "at": "../../std/releases/0.65.0"
       }
     },
     {
@@ -414,6 +477,141 @@
         "what": "The address of a person's commits, as GitHub verifies it, an add-on of trame doctor --by (CommitAddressOnGitHub): the address git gives them where they work, against the one their actor declares or the one GitHub gives their account (GitHubCommitAddresses), with the line that corrects it",
         "fingerprint": "e57b7ba6e0321fb8",
         "language": "shared"
+      }
+    },
+    {
+      "id": "releases.R0_4_0",
+      "kind": "release",
+      "title": "Version 0.4.0",
+      "fields": {
+        "owner": "trame",
+        "version": "0.4.0",
+        "date": "2026-12-28",
+        "what": "The address of a person's commits, prepared by trame join (AddressPrepared), and asked by doctor --by as a function over GitHub's users (GitHubUsers: UsersOfGitHubsApi, UsersInMemory; AddressExpected), played in memory (AddressAsGitHubVerifies)",
+        "fingerprint": "5458c9e20d7373dc",
+        "language": "shared"
+      }
+    },
+    {
+      "id": "scenarios.AddressAsGitHubVerifies",
+      "kind": "scenario",
+      "title": "The address of a person's commits, asked and prepared",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "needs": "std/tooling.PersonNeeds",
+          "preparations": "std/tooling.PersonPreparations",
+          "users": "scenarios.UsersKept",
+          "git": "std/repository.GitSettings",
+          "kept": "std/repository.GitSettingsKept",
+          "config": "std/repository.GitConfiguration",
+          "data": "scenarios.AddressSamples",
+          "checks": "scenarios.AddressChecks"
+        },
+        "body": "(function)"
+      }
+    },
+    {
+      "id": "scenarios.AddressAskedAndPrepared",
+      "kind": "binding",
+      "title": "Asked and prepared, in the scenarios",
+      "status": "held",
+      "fields": {
+        "owner": "trame"
+      }
+    },
+    {
+      "id": "scenarios.AddressChecks",
+      "kind": "catalog",
+      "title": "What the scenario of the address checks",
+      "fields": {
+        "owner": "trame",
+        "messages": "(function)"
+      }
+    },
+    {
+      "id": "scenarios.AddressSamples",
+      "kind": "decision",
+      "title": "A person whose commits GitHub verifies",
+      "fields": {
+        "owner": "trame",
+        "value": {
+          "person": {
+            "handle": "ada",
+            "identities": {
+              "github": "ada"
+            },
+            "keys": [
+              "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAdaAdaAdaAdaAdaAdaAdaAdaAdaAdaAdaAdaAdaAda"
+            ],
+            "tokens": {},
+            "today": "2026-12-28"
+          },
+          "id": 7,
+          "given": "7+ada@users.noreply.github.com",
+          "other": "ada@example.org"
+        }
+      }
+    },
+    {
+      "id": "scenarios.InMemory",
+      "kind": "binding",
+      "title": "In memory",
+      "status": "held",
+      "fields": {
+        "owner": "trame"
+      }
+    },
+    {
+      "id": "scenarios.JudgedAsTheLanguageSays",
+      "kind": "binding",
+      "title": "The language's judgment, in the scenarios",
+      "status": "held",
+      "fields": {
+        "owner": "trame"
+      }
+    },
+    {
+      "id": "scenarios.PlayedInMemory",
+      "kind": "adr",
+      "title": "Played in memory",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "context": "GitHub's API answers only on the network, and its accounts are other people's; a person's git configuration is theirs, on their machine.",
+        "consequences": "The scenarios choose UsersInMemory and std's GitSettingsInMemory in Test, and reach doctor's and join's add-ons through their extension points, as a project that takes them does.",
+        "rejected": {
+          "GitHub's API in the scenarios": "a build would need the network, and its answers would change with GitHub"
+        }
+      }
+    },
+    {
+      "id": "scenarios.Test",
+      "kind": "environment",
+      "title": "Test",
+      "fields": {
+        "owner": "trame",
+        "evaluates": true
+      }
+    },
+    {
+      "id": "scenarios.UsersInMemory",
+      "kind": "function",
+      "title": "GitHub's users in memory",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "body": "(function)"
+      }
+    },
+    {
+      "id": "scenarios.UsersKept",
+      "kind": "port",
+      "title": "The accounts a scenario keeps.",
+      "fields": {
+        "owner": "trame",
+        "declaredEffects": []
       }
     },
     {
@@ -677,8 +875,43 @@
       "kind": "appliedBy"
     },
     {
-      "from": "access.CommitAddressOnGitHub",
+      "from": "access.AddressExpected",
+      "to": "product.GitHubAProvider",
+      "kind": "serves"
+    },
+    {
+      "from": "access.AddressExpected",
+      "to": "access.GitHubUsers",
+      "kind": "deps"
+    },
+    {
+      "from": "access.AddressExpected",
       "to": "access.GitHubCommitAddresses",
+      "kind": "deps"
+    },
+    {
+      "from": "access.AddressPrepared",
+      "to": "product.GitHubAProvider",
+      "kind": "serves"
+    },
+    {
+      "from": "access.AddressPrepared",
+      "to": "access.AddressExpected",
+      "kind": "deps"
+    },
+    {
+      "from": "access.AddressPrepared",
+      "to": "access.GitHubAccessWords",
+      "kind": "deps"
+    },
+    {
+      "from": "access.CommitAddressOnGitHub",
+      "to": "product.GitHubAProvider",
+      "kind": "serves"
+    },
+    {
+      "from": "access.CommitAddressOnGitHub",
+      "to": "access.AddressExpected",
       "kind": "deps"
     },
     {
@@ -694,6 +927,21 @@
     {
       "from": "access.CommitsVerifiedByTheirAddress",
       "to": "access.CommitAddressOnGitHub",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "access.CommitsVerifiedByTheirAddress",
+      "to": "access.AddressPrepared",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "access.CommitsVerifiedByTheirAddress",
+      "to": "access.UsersOfGitHubsApi",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "access.CommitsVerifiedByTheirAddress",
+      "to": "access.AddressExpected",
       "kind": "appliedBy"
     },
     {
@@ -734,6 +982,16 @@
     {
       "from": "access.TokenOfGitHubsCommandLine",
       "to": "access.GitHubAccessWords",
+      "kind": "deps"
+    },
+    {
+      "from": "access.UsersOfGitHubsApi",
+      "to": "access.GitHubUsers",
+      "kind": "implements"
+    },
+    {
+      "from": "access.UsersOfGitHubsApi",
+      "to": "access.GitHubCommitAddresses",
       "kind": "deps"
     },
     {
@@ -805,6 +1063,136 @@
       "from": "releases.R0_3_0",
       "to": "product.GitHubAProvider",
       "kind": "serves"
+    },
+    {
+      "from": "releases.R0_4_0",
+      "to": "product.GitHubAProvider",
+      "kind": "serves"
+    },
+    {
+      "from": "scenarios.AddressAsGitHubVerifies",
+      "to": "access.CommitAddressOnGitHub",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.AddressAsGitHubVerifies",
+      "to": "access.AddressPrepared",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.AddressAsGitHubVerifies",
+      "to": "access.AddressExpected",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.AddressAsGitHubVerifies",
+      "to": "scenarios.UsersInMemory",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.AddressAsGitHubVerifies",
+      "to": "scenarios.Test",
+      "kind": "env"
+    },
+    {
+      "from": "scenarios.AddressAsGitHubVerifies",
+      "to": "scenarios.UsersKept",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.AddressAsGitHubVerifies",
+      "to": "scenarios.AddressSamples",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.AddressAsGitHubVerifies",
+      "to": "scenarios.AddressChecks",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.AddressAskedAndPrepared",
+      "to": "access.CommitAddressOnGitHub",
+      "kind": "chooses"
+    },
+    {
+      "from": "scenarios.AddressAskedAndPrepared",
+      "to": "access.AddressPrepared",
+      "kind": "chooses"
+    },
+    {
+      "from": "scenarios.AddressAskedAndPrepared",
+      "to": "scenarios.Test",
+      "kind": "environments"
+    },
+    {
+      "from": "scenarios.AddressAskedAndPrepared",
+      "to": "product.GitHubAProvider",
+      "kind": "serves"
+    },
+    {
+      "from": "scenarios.AddressChecks",
+      "to": "access.WordsLanguage",
+      "kind": "language"
+    },
+    {
+      "from": "scenarios.InMemory",
+      "to": "scenarios.UsersInMemory",
+      "kind": "chooses"
+    },
+    {
+      "from": "scenarios.InMemory",
+      "to": "scenarios.Test",
+      "kind": "environments"
+    },
+    {
+      "from": "scenarios.InMemory",
+      "to": "product.GitHubAProvider",
+      "kind": "serves"
+    },
+    {
+      "from": "scenarios.JudgedAsTheLanguageSays",
+      "to": "scenarios.Test",
+      "kind": "environments"
+    },
+    {
+      "from": "scenarios.JudgedAsTheLanguageSays",
+      "to": "product.GitHubAProvider",
+      "kind": "serves"
+    },
+    {
+      "from": "scenarios.PlayedInMemory",
+      "to": "product.GitHubAProvider",
+      "kind": "serves"
+    },
+    {
+      "from": "scenarios.PlayedInMemory",
+      "to": "scenarios.JudgedAsTheLanguageSays",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "scenarios.PlayedInMemory",
+      "to": "scenarios.InMemory",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "scenarios.PlayedInMemory",
+      "to": "scenarios.AddressAskedAndPrepared",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "scenarios.UsersInMemory",
+      "to": "product.GitHubAProvider",
+      "kind": "serves"
+    },
+    {
+      "from": "scenarios.UsersInMemory",
+      "to": "access.GitHubUsers",
+      "kind": "implements"
+    },
+    {
+      "from": "scenarios.UsersInMemory",
+      "to": "scenarios.UsersKept",
+      "kind": "implements"
     },
     {
       "from": "sdlc.MergedByPeopleWhenTheyDecided",
