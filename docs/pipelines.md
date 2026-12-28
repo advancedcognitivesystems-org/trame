@@ -117,14 +117,14 @@ flowchart TB
 |---|---|---|---|---|---|---|
 | 1 | produce | [The candidate engine](sdlc.md#EngineCandidate) · `out/local/trame-cli.ts` | [Trame on the command line](architecture.md#TrameCli) | — | **held** | 28 December 2026 by claude  |
 | 2 | produce | [The engine](sdlc.md#TheEngine) · `src` | — | — | **unknown** | 10 December 2026 by claude  |
-| 3 | check | [The keys our people declare are those GitHub publishes](sdlc.md#KeysAsPublished) | [Keys](../libs/signatures/releases/0.4.1/docs/published.md#KeysOfTheActors), signed by [Trame's maintainers](sdlc.md#Maintainers) | — | **unknown** |  |
+| 3 | check | [The keys our people declare are those GitHub publishes](sdlc.md#KeysAsPublished) | [Keys](../libs/signatures/releases/0.5.0/docs/published.md#KeysOfTheActors), signed by [Trame's maintainers](sdlc.md#Maintainers) | — | **unknown** |  |
 | 4 | check | [The machine has what Trame needs](sdlc.md#MachineAsked) | `trame doctor`, signed by [Trame's maintainers](sdlc.md#Maintainers) | — | **unknown** | passed, 10 December 2026 by claude  |
 | 5 | check | [trame plan runs in the engine](sdlc.md#PlanRunsInTheEngine) | [Plan](../libs/commands/releases/0.10.0/docs/commands.md#Plan), signed by [Trame's maintainers](sdlc.md#Maintainers) | — | **unknown** | passed, 10 December 2026 by claude  |
 | 6 | check | [The candidate runs on the machine](sdlc.md#CandidateRunsOnTheMachine) | [Ask the machine](commands.md#Doctor), signed by [Trame's maintainers](sdlc.md#Maintainers) | — | **held** | passed, 28 December 2026 by claude  |
 | 7 | check | [The person's access is asked](sdlc.md#AccessAsked) | `trame doctor`, signed by [Trame's maintainers](sdlc.md#Maintainers) | — | **unknown** | passed, 28 December 2026 by claude  |
 | 8 | prove | The foundations | itself | every shipment: no literal in a body, a sound graph | **held** |  |
 | 9 | prove | [The engine](sdlc.md#TheEngine) | — | the shipment | **unknown** | 10 December 2026 by claude  |
-| 10 | prove | [The keys our people declare are those GitHub publishes](sdlc.md#KeysAsPublished) | [Keys](../libs/signatures/releases/0.4.1/docs/published.md#KeysOfTheActors), signed by [Trame's maintainers](sdlc.md#Maintainers) | the shipment | **unknown** |  |
+| 10 | prove | [The keys our people declare are those GitHub publishes](sdlc.md#KeysAsPublished) | [Keys](../libs/signatures/releases/0.5.0/docs/published.md#KeysOfTheActors), signed by [Trame's maintainers](sdlc.md#Maintainers) | the shipment | **unknown** |  |
 | 11 | prove | [The machine has what Trame needs](sdlc.md#MachineAsked) | `trame doctor`, signed by [Trame's maintainers](sdlc.md#Maintainers) | the shipment | **unknown** | passed, 10 December 2026 by claude  |
 | 12 | prove | [trame plan runs in the engine](sdlc.md#PlanRunsInTheEngine) | [Plan](../libs/commands/releases/0.10.0/docs/commands.md#Plan), signed by [Trame's maintainers](sdlc.md#Maintainers) | the shipment | **unknown** | passed, 10 December 2026 by claude  |
 | 13 | prove | [Effects come from the vocabulary](architecture.md#KnownEffects) | — | [The rules of the architecture hold](sdlc.md#ArchitectureRuled) | **held** |  |
@@ -203,7 +203,7 @@ flowchart TB
 
 ## The next generation
 
-> **The next generation does not ship yet: 142 of 145 obligations hold.**
+> **The next generation does not ship yet: 144 of 145 obligations hold.**
 
 For the target generation; its programs are assembled for [Local](architecture.md#Local).
 
@@ -216,7 +216,7 @@ flowchart TB
   n4["The person's access is asked<br/><small>Check</small>"]:::unknown
   n5["What the scenarios run is measured<br/><small>Check</small>"]:::held
   n6["Coverage<br/><small>Entry point</small>"]:::held
-  n7["Who holds which role, read from GitHub<br/><small>Check</small>"]:::unknown
+  n7["Who holds which role, read from GitHub<br/><small>Check</small>"]:::held
   n8["Read who holds which role<br/><small>Entry point</small>"]:::held
   n9["The candidate plays the laws<br/><small>Check</small>"]:::held
   n10["Test the laws<br/><small>Entry point</small>"]:::held
@@ -269,7 +269,7 @@ flowchart TB
   n57["An approval is its owner's signed act<br/><small>Architecture decision</small>"]:::held
   n58["A product is delivered by a node of the graph<br/><small>Architecture decision</small>"]:::held
   n59["A project's packages installed by the engine, from the graph<br/><small>Architecture decision</small>"]:::held
-  n60["Who may act, as the roles give it<br/><small>Architecture decision</small>"]:::unknown
+  n60["Who may act, as the roles give it<br/><small>Architecture decision</small>"]:::held
   n61["Effects come from the vocabulary<br/><small>Architecture rule</small>"]:::held
   n62["Only commands write<br/><small>Architecture rule</small>"]:::held
   n63["Rendering does not read the graph<br/><small>Architecture rule</small>"]:::held
@@ -435,7 +435,7 @@ flowchart TB
 | 2 | produce | [The graph page](sdlc.md#GraphPage) · `trame-page.html` | [Export](../libs/commands/releases/0.10.0/docs/commands.md#Export) | — | **held** | 28 December 2026 by claude  |
 | 3 | check | [The person's access is asked](sdlc.md#AccessAsked) | `trame doctor`, signed by [Trame's maintainers](sdlc.md#Maintainers) | — | **unknown** | passed, 28 December 2026 by claude  |
 | 4 | check | [What the scenarios run is measured](sdlc.md#CoverageMeasured) | [Coverage](../libs/commands/releases/0.10.0/docs/commands.md#Coverage), signed by [Trame's maintainers](sdlc.md#Maintainers) | — | **held** | passed, 28 December 2026 by claude  |
-| 5 | check | [Who holds which role, read from GitHub](sdlc.md#PeopleRead) | [Read who holds which role](sdlc.md#ReadThePeople), signed by [Trame's maintainers](sdlc.md#Maintainers) | — | **unknown** | passed, 28 December 2026 by claude  |
+| 5 | check | [Who holds which role, read from GitHub](sdlc.md#PeopleRead) | [Read who holds which role](sdlc.md#ReadThePeople), signed by [Trame's maintainers](sdlc.md#Maintainers) | — | **held** | passed, 28 December 2026 by claude  |
 | 6 | check | [The candidate plays the laws](sdlc.md#CandidateKeepsTheLaws) | [Test the laws](commands.md#TestKinds), signed by [Trame's maintainers](sdlc.md#Maintainers) | — | **held** | passed, 28 December 2026 by claude  |
 | 7 | check | [The candidate runs on the machine](sdlc.md#CandidateRunsOnTheMachine) | [Ask the machine](commands.md#Doctor), signed by [Trame's maintainers](sdlc.md#Maintainers) | — | **held** | passed, 28 December 2026 by claude  |
 | 8 | check | [The graph page opens](sdlc.md#GraphPageOpens) | [Open the graph page](sdlc.md#OpenTheGraphPage), signed by [Trame's maintainers](sdlc.md#Maintainers) | — | **held** | passed, 28 December 2026 by claude  |
@@ -444,7 +444,7 @@ flowchart TB
 | 11 | prove | [The graph page](sdlc.md#GraphPage) | — | the shipment | **held** | 28 December 2026 by claude  |
 | 12 | prove | [The person's access is asked](sdlc.md#AccessAsked) | `trame doctor`, signed by [Trame's maintainers](sdlc.md#Maintainers) | the shipment | **unknown** | passed, 28 December 2026 by claude  |
 | 13 | prove | [What the scenarios run is measured](sdlc.md#CoverageMeasured) | [Coverage](../libs/commands/releases/0.10.0/docs/commands.md#Coverage), signed by [Trame's maintainers](sdlc.md#Maintainers) | the shipment | **held** | passed, 28 December 2026 by claude  |
-| 14 | prove | [Who holds which role, read from GitHub](sdlc.md#PeopleRead) | [Read who holds which role](sdlc.md#ReadThePeople), signed by [Trame's maintainers](sdlc.md#Maintainers) | the shipment | **unknown** | passed, 28 December 2026 by claude  |
+| 14 | prove | [Who holds which role, read from GitHub](sdlc.md#PeopleRead) | [Read who holds which role](sdlc.md#ReadThePeople), signed by [Trame's maintainers](sdlc.md#Maintainers) | the shipment | **held** | passed, 28 December 2026 by claude  |
 | 15 | prove | [The engine: a graph like any product's](principles.md#EngineLayer) | — | [The decisions of the architecture hold](sdlc.md#ArchitectureApplied) via [Trame on the command line](architecture.md#TrameCli) | **held** |  |
 | 16 | prove | [The words are in catalogs](principles.md#WordsInCatalogs) | — | [The decisions of the architecture hold](sdlc.md#ArchitectureApplied) via [Messages of the platform](messages.md#PlatformMessages) | **held** |  |
 | 17 | prove | [A library is a Trame project, imported by path](principles.md#LibrariesAreProjects) | — | [The decisions of the architecture hold](sdlc.md#ArchitectureApplied) via [What belongs to a library](libraries.md#LibraryOfAModule) | **held** |  |
@@ -490,7 +490,7 @@ flowchart TB
 | 57 | prove | [An approval is its owner's signed act](principles.md#ApprovalsSigned) | — | [The decisions of the architecture hold](sdlc.md#ArchitectureApplied) via [Evidence given](commands.md#EvidenceGiving) | **held** |  |
 | 58 | prove | [A product is delivered by a node of the graph](principles.md#DeliveredByTheGraph) | — | [The decisions of the architecture hold](sdlc.md#ArchitectureApplied) via [Style of a delivered page](delivery.md#DeliveredStyle) | **held** |  |
 | 59 | prove | [A project's packages installed by the engine, from the graph](commands.md#InstalledByTheEngine) | — | [The decisions of the architecture hold](sdlc.md#ArchitectureApplied) via [Where the packages a project reads lie](engine.md#PackagesWhereTheyLie) | **held** |  |
-| 60 | prove | [Who may act, as the roles give it](sdlc.md#PeopleAsTheRolesGive) | — | [The decisions of the architecture hold](sdlc.md#ArchitectureApplied) via [The roles, as the graph gives them on GitHub](sdlc.md#PeopleDecided) | **unknown** |  |
+| 60 | prove | [Who may act, as the roles give it](sdlc.md#PeopleAsTheRolesGive) | — | [The decisions of the architecture hold](sdlc.md#ArchitectureApplied) via [The roles, as the graph gives them on GitHub](sdlc.md#PeopleDecided) | **held** |  |
 | 61 | prove | [Effects come from the vocabulary](architecture.md#KnownEffects) | — | [The rules of the architecture hold](sdlc.md#ArchitectureRuled) | **held** |  |
 | 62 | prove | [Only commands write](architecture.md#OnlyCommandsWrite) | — | [The rules of the architecture hold](sdlc.md#ArchitectureRuled) | **held** |  |
 | 63 | prove | [Rendering does not read the graph](architecture.md#RenderingWithoutGraph) | — | [The rules of the architecture hold](sdlc.md#ArchitectureRuled) | **held** |  |
@@ -585,7 +585,7 @@ flowchart TB
 | 152 | prove | [The resolution does not depend on the order](laws.md#OrderFree) | — | [The language serves what it says](sdlc.md#LanguageServed) via [Complete declaration](laws.md#CompleteDeclaration) | **held** |  |
 | 153 | prove | [Without evidence, the status is unknown](laws.md#UnknownWithoutEvidence) | — | [The language serves what it says](sdlc.md#LanguageServed) via [Complete declaration](laws.md#CompleteDeclaration) | **held** |  |
 | 154 | deploy | [Advance](commands.md#Advance) | itself | — | **held** | 28 December 2026 by claude  |
-| 155 | record | [The next generation](sdlc.md#NextGeneration) | — | — | **unknown** | 28 December 2026 by claude `evidence/shipments/NextGeneration-2026-12-28-497abd85.json` |
+| 155 | record | [The next generation](sdlc.md#NextGeneration) | — | — | **unknown** | 28 December 2026 by claude `evidence/shipments/NextGeneration-2026-12-28-0e2398f7.json` |
 
 `trame ship NextGeneration --by <name>`
 
@@ -688,7 +688,7 @@ flowchart TB
 
 ## Who holds which role, as the graph gives it
 
-> **Who holds which role, as the graph gives it does not ship yet: 9 of 10 obligations hold.**
+> **Who holds which role, as the graph gives it ships: every obligation holds.**
 
 For the target github; its programs are assembled for [Local](architecture.md#Local).
 
@@ -696,7 +696,7 @@ For the target github; its programs are assembled for [Local](architecture.md#Lo
 flowchart TB
   n0["The candidate engine<br/><small>Artefact</small>"]:::held
   n1["Trame on the command line<br/><small>Component</small>"]:::neutral
-  n2["Who holds which role, read from GitHub<br/><small>Check</small>"]:::unknown
+  n2["Who holds which role, read from GitHub<br/><small>Check</small>"]:::held
   n3["Read who holds which role<br/><small>Entry point</small>"]:::held
   n4["The candidate runs on the machine<br/><small>Check</small>"]:::held
   n5["Ask the machine<br/><small>Entry point</small>"]:::held
@@ -708,7 +708,7 @@ flowchart TB
   n11["The repository is set as the graph decides<br/><small>Scenario</small>"]:::held
   n12["The graph page is opened as a person would<br/><small>Scenario</small>"]:::held
   n13["Give the roles the graph gives<br/><small>Entry point</small>"]:::held
-  n14["Who holds which role, as the graph gives it<br/><small>Shipment</small>"]:::unknown
+  n14["Who holds which role, as the graph gives it<br/><small>Shipment</small>"]:::held
   n5 -->|Part of| n1
   n4 -->|Checks| n0
   n4 -->|Run by| n5
@@ -732,10 +732,10 @@ flowchart TB
 |  | Stage | Step | Run by | Why | Status | Latest evidence |
 |---|---|---|---|---|---|---|
 | 1 | produce | [The candidate engine](sdlc.md#EngineCandidate) · `out/local/trame-cli.ts` | [Trame on the command line](architecture.md#TrameCli) | — | **held** | 28 December 2026 by claude  |
-| 2 | check | [Who holds which role, read from GitHub](sdlc.md#PeopleRead) | [Read who holds which role](sdlc.md#ReadThePeople), signed by [Trame's maintainers](sdlc.md#Maintainers) | — | **unknown** | passed, 28 December 2026 by claude  |
+| 2 | check | [Who holds which role, read from GitHub](sdlc.md#PeopleRead) | [Read who holds which role](sdlc.md#ReadThePeople), signed by [Trame's maintainers](sdlc.md#Maintainers) | — | **held** | passed, 28 December 2026 by claude  |
 | 3 | check | [The candidate runs on the machine](sdlc.md#CandidateRunsOnTheMachine) | [Ask the machine](commands.md#Doctor), signed by [Trame's maintainers](sdlc.md#Maintainers) | — | **held** | passed, 28 December 2026 by claude  |
 | 4 | prove | The foundations | itself | every shipment: no literal in a body, a sound graph | **held** |  |
-| 5 | prove | [Who holds which role, read from GitHub](sdlc.md#PeopleRead) | [Read who holds which role](sdlc.md#ReadThePeople), signed by [Trame's maintainers](sdlc.md#Maintainers) | the shipment | **unknown** | passed, 28 December 2026 by claude  |
+| 5 | prove | [Who holds which role, read from GitHub](sdlc.md#PeopleRead) | [Read who holds which role](sdlc.md#ReadThePeople), signed by [Trame's maintainers](sdlc.md#Maintainers) | the shipment | **held** | passed, 28 December 2026 by claude  |
 | 6 | prove | [Effects come from the vocabulary](architecture.md#KnownEffects) | — | [The rules of the architecture hold](sdlc.md#ArchitectureRuled) | **held** |  |
 | 7 | prove | [Only commands write](architecture.md#OnlyCommandsWrite) | — | [The rules of the architecture hold](sdlc.md#ArchitectureRuled) | **held** |  |
 | 8 | prove | [Rendering does not read the graph](architecture.md#RenderingWithoutGraph) | — | [The rules of the architecture hold](sdlc.md#ArchitectureRuled) | **held** |  |
@@ -745,7 +745,7 @@ flowchart TB
 | 12 | prove | [The repository is set as the graph decides](sdlc.md#SettingTheRepository) | — | [The engine is verified](sdlc.md#EngineVerified) via [Set the repository's settings](sdlc.md#ApplyTheRepositorySettings) | **held** |  |
 | 13 | prove | [The graph page is opened as a person would](sdlc.md#OpeningTheGraphPage) | — | [The engine is verified](sdlc.md#EngineVerified) via [What the graph page is asked](sdlc.md#GraphPageSelectors) | **held** |  |
 | 14 | deploy | [Give the roles the graph gives](sdlc.md#GiveThePeople) | itself | — | **held** |  |
-| 15 | record | [Who holds which role, as the graph gives it](sdlc.md#PeopleSet) | — | — | **unknown** |  |
+| 15 | record | [Who holds which role, as the graph gives it](sdlc.md#PeopleSet) | — | — | **held** |  |
 
 `trame ship PeopleSet --by <name>`
 
@@ -888,7 +888,7 @@ flowchart TB
 
 |  | Stage | Step | Run by | Why | Status | Latest evidence |
 |---|---|---|---|---|---|---|
-| 1 | produce | [The repository's site](sdlc.md#SiteFiles) · `site` | [Make the repository's site](../std/releases/0.64.0/docs/commands.md#MakeSite) | — | **unknown** |  |
+| 1 | produce | [The repository's site](sdlc.md#SiteFiles) · `site` | [Make the repository's site](../std/releases/0.65.0/docs/commands.md#MakeSite) | — | **unknown** |  |
 | 2 | prove | The foundations | itself | every shipment: no literal in a body, a sound graph | **held** |  |
 | 3 | prove | [The repository's site](sdlc.md#SiteFiles) | — | the shipment | **unknown** |  |
 | 4 | prove | [Effects come from the vocabulary](architecture.md#KnownEffects) | — | [The rules of the architecture hold](sdlc.md#ArchitectureRuled) | **held** |  |

@@ -289,7 +289,7 @@ The library as its people write it: what a version freezes, and what projects im
 - Path: `src`
 - Leaves out the modules: `packages`, `releases`, `sdlc`, `taken`
 
-Built 28 December 2026 by claude, fingerprint `f048f23a8c63b619795ecf54539c710be394d3f92d249a5168bc4340f4f1ec7b`.
+Built 28 December 2026 by claude, fingerprint `f0cae8c68c3dd9b9f1af6edf6a5ca0754e72f6aa24fb876a2908384c7d87589f`.
 
 Shipped by [The next version](#NextVersion) 10 November 2026, fingerprint `899a945c8e6cedd8f5b631d42814486280ce02f0b93c4e2b7dac85775c2c8c9d`.
 
@@ -411,6 +411,8 @@ Shipped by [The next version](#NextVersion) 27 December 2026, fingerprint `0c6e3
 
 Shipped by [The next version](#NextVersion) 28 December 2026, fingerprint `f048f23a8c63b619795ecf54539c710be394d3f92d249a5168bc4340f4f1ec7b`.
 
+Shipped by [The next version](#NextVersion) 28 December 2026, fingerprint `f0cae8c68c3dd9b9f1af6edf6a5ca0754e72f6aa24fb876a2908384c7d87589f`.
+
 - Owner: trame
 - A version of the project: true
 - Leaves out the modules: packages, releases, sdlc, taken
@@ -432,6 +434,7 @@ A version of the standard library, for the projects that import it: shipped by t
 |---|---|---|
 | [The standard library](#TheLibrary) | **held** | shipped |
 | [Each caller is kept to their own records](access.md#KeptToTheirOwn) | **held** | [Its decisions applied](#DecisionsApplied), for [The caller kept in memory](access.md#CallerInMemory) |
+| [A person joins act by act](commands.md#JoinedActByAct) | **held** | [Its decisions applied](#DecisionsApplied), for [Join](commands.md#Join) |
 | [A library offers commands, a project chooses them](commands.md#CommandsOfALibrary) | **held** | [Its decisions applied](#DecisionsApplied), for [The library's commands](commands.md#LibraryCommands) |
 | [What awaits the owner's act, asked one by one](commands.md#ActsAskedOneByOne) | **held** | [Its decisions applied](#DecisionsApplied), for [Onboard](commands.md#Onboard) |
 | [The onboarding is the graph's](commands.md#OnboardingOfTheGraph) | **held** | [Its decisions applied](#DecisionsApplied), for [Onboard](commands.md#Onboard) |
@@ -451,6 +454,7 @@ A version of the standard library, for the projects that import it: shipped by t
 | [Who calls, kept in memory](scenarios.md#CallerKeptInMemory) | **held** | [Its functions verified](#FunctionsVerified), for [The caller kept in memory](access.md#CallerInMemory) |
 | [Seeded draws keep their promise](scenarios.md#DrawsKeepTheirPromise) | **held** | [Its functions verified](#FunctionsVerified), for [Seeded draws](algorithms.md#SeededDraws) |
 | [A run brought back only when GitHub attests it](scenarios.md#RunsBroughtBackWhenAttested) | **held** | [Its functions verified](#FunctionsVerified), for [Bring a run back](commands.md#BringBack) |
+| [Joined act by act](scenarios.md#JoinedActByActInMemory) | **held** | [Its functions verified](#FunctionsVerified), for [Join](commands.md#Join) |
 | [A site made from its projects](scenarios.md#SiteMadeFromItsProjects) | **held** | [Its functions verified](#FunctionsVerified), for [Make the repository's site](commands.md#MakeSite) |
 | [A pull request merged once it holds](scenarios.md#MergedOnceItHolds) | **held** | [Its functions verified](#FunctionsVerified), for [Merge a pull request](commands.md#MergePullRequest) |
 | [Onboarded by role](scenarios.md#OnboardedByRole) | **held** | [Its functions verified](#FunctionsVerified), for [Onboard](commands.md#Onboard) |
@@ -489,7 +493,7 @@ A version of the standard library, for the projects that import it: shipped by t
 | [The repository's workflows, trusted again](../.trame/npm/docs/scenarios.md#RepositoryTrusted) | **held** | [Its functions verified](#FunctionsVerified), for [Programs run in memory](tooling.md#ProgramRunsInMemory) |
 | [Playwright](tooling.md#PlaywrightPackage) | **held** | [Its packages safe](#PackagesSafe), for [Chromium, driven by Playwright](tooling.md#PlaywrightBrowser) |
 
-Shipped 28 December 2026 by claude; its dossier: `evidence/shipments/NextVersion-2026-12-28-62cf8e4a.json`.
+Shipped 28 December 2026 by claude; its dossier: `evidence/shipments/NextVersion-2026-12-28-7ad972cc.json`.
 
 - Owner: trame
 - Ships: [The standard library](#TheLibrary)

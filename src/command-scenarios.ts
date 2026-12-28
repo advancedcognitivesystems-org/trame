@@ -1029,13 +1029,14 @@ export const LibraryTeam = decision<{ team: string; member: string }>({
  * A library's team answers through the compilation
  * The compilation a command receives of examples/staged leaves libs/team's actors out of its own nodes, and still says
  * who answers for its team: the team and each of its members (since g184), by which trame onboard finds what awaits a
- * person's act; and gives its actors, the library's among them (since g186), whose keys trame keys reads.
+ * person's act; and gives its actors, the library's among them (since g186), whose keys trame keys reads, and a member
+ * as what they need is asked, with the library that declares them and their keys (since g187).
  */
 export const TeamsAnswerTogether = scenario({
   owner: "trame",
   verifies: [Preparation, CompilationApi],
   env: Test,
-  deps: { preparation: Preparation, processLog: ProcessLog, projects: ScenarioProjects, sample: LibraryTeam, line: TrameCommands, messages: ScenarioMessages },
+  deps: { preparation: Preparation, processLog: ProcessLog, projects: ScenarioProjects, sample: LibraryTeam, line: TrameCommands, counts: Counts, messages: ScenarioMessages },
   body: (d) => async (check) => {
     const { sample } = d
     d.processLog.enter(d.projects.application)
@@ -1047,6 +1048,8 @@ export const TeamsAnswerTogether = scenario({
     const answering = graph?.answering(sample.team) ?? []
     check(d.messages.libraryTeamAnswers(sample.team, sample.member), !own && answering.includes(sample.team) && answering.includes(sample.member))
     check(d.messages.libraryActorsGiven(sample.team), graph?.actors().some(named) === true)
+    const member = graph?.person(sample.member)
+    check(d.messages.libraryPersonGiven(sample.member), member !== undefined && member.library !== undefined && member.handle === sample.member && d.counts.any(member.keys))
   },
 })
 

@@ -175,6 +175,17 @@ Architecture decision · `CommandsOfALibrary` · **held**
 - Serves: Commands chosen, not written again
 - Applied by: The library's commands, Open a pull request, Merge a pull request, Propagate, Command
 
+### A person joins act by act
+
+Architecture decision · `JoinedActByAct` · **held**
+
+- Decided by: trame
+- Context: doctor --by says what a person lacks where they work and the line that corrects it; each line is one more act a newcomer types, in an order only the guide says.
+- Consequences: trame join asks each add-on of PersonPreparations what the person lacks, in the choice's order, each act asked by its own question and made only on a yes, then asks the machine for them as doctor --by does; it changes nothing it was not told to, and run again asks only what still lacks.
+- Rejected: doctor corrects what it finds, decided by ghalaax on 28 December: doctor asks, join makes; Every act made at once, decided by ghalaax on 28 December: a question per act, as onboard asks for an approval
+- Serves: Commands chosen, not written again
+- Applied by: Join, What prepares a person's workspace
+
 ### The onboarding is the graph's
 
 Architecture decision · `OnboardingOfTheGraph` · **held**
@@ -241,6 +252,18 @@ Entry point · `BringBack` · **held**
 - Part of: The library's commands
 - For: The operators
 - Depends on: How runs are brought back, The runs of a repository, The project's evidence, What the library's commands say, Exit status, Counts, Texts, POSIX signals and errors
+
+### Join
+
+Entry point · `Join` · **held**
+
+- Owner: trame
+- Trigger: { type: command, name: join, help: Prepares what the person who joins lacks where they work, each act asked first; then asks the machine for them, options: { name: by, meaning: Who joins: the person whose actor says what they need, takes: a handle } }
+- Parameters: { settings: commands.OnboardingSettings, propagation: commands.PropagationSettings, project: engine.TheProject, preparations: tooling.PersonPreparations, programs: tooling.ProgramRuns, questions: tooling.Questions, say: commands.CommandWords, exit: system.ExitStatus, posix: system.Posix, texts: algebra.Texts, values: algebra.ValueTypes }
+- Serves: Commands chosen, not written again
+- Part of: The library's commands
+- For: The operators
+- Depends on: How a project onboards, How a version is carried, The project at hand, What prepares a person's workspace, Programs run, Questions asked, What the library's commands say, Exit status, POSIX signals and errors, Texts, Types of values
 
 ### Make the repository's site
 
@@ -940,10 +963,10 @@ Package · `Language`
 
 - Owner: trame
 - Name: trame
-- Version: 186
+- Version: 187
 - How it joins the graph: language
 - Where it comes from: path
-- Its path: ../generations/g186
+- Its path: ../generations/g187
 - Serves: Ports of the platform, realized once
 
 ### The people of the repository
@@ -2097,6 +2120,18 @@ Release · `R0_64_0`
 - Language: shared
 - Serves: Who calls, named once, Commands chosen, not written again, A published value is cited, not copied, Known designs, named, Ports of the platform, realized once, Shared operations instead of literals, Rules applied, not written again, Versions that hold
 
+### Version 0.65.0
+
+Release · `R0_65_0`
+
+- Released by: trame
+- Version: 0.65.0
+- Released on: 2026-12-28
+- What changes: trame join --by <handle>: what the person lacks where they work, as the add-ons of PersonPreparations say it, each act asked by its own question and made only on a yes, then the machine asked for them (Join, PreparationsInMemory); git's configuration written in the repository (GitSettingsWritten, GitConfigWrittenLocally)
+- Fingerprint: 7693fb2fffc5bdfe
+- Language: shared
+- Serves: Who calls, named once, Commands chosen, not written again, A published value is cited, not copied, Known designs, named, Ports of the platform, realized once, Shared operations instead of literals, Rules applied, not written again, Versions that hold
+
 ### Version 0.7.0
 
 Release · `R0_7_0`
@@ -2315,7 +2350,7 @@ Architecture decision · `GitReadWhereThePersonWorks` · **held**
 - Consequences: GitSettings reads one variable as git reads it there: GitConfigOfTheWorkspace by git config --get where a command runs, GitSettingsInMemory in a scenario; what checks a person's workspace reads it, never a file of git's.
 - Rejected: git's files read by hand, git's order of its files (the repository's, the person's, the system's, an include) is git's to say
 - Serves: Ports of the platform, realized once
-- Applied by: Git's configuration of the workspace, Git's settings in memory, Git's settings where the person works
+- Applied by: Git's configuration of the workspace, Git's settings in memory, Git's settings where the person works, Git's configuration written in the repository, Git's settings, given where the person works
 
 ### A page carries its day; its history is where the repository keeps it
 
@@ -2406,6 +2441,13 @@ Port · `GitSettingsKept`
 
 - Owner: trame
 - Declared effects: 
+
+### Git's settings, given where the person works
+
+Port · `GitSettingsWritten`
+
+- Owner: trame
+- Declared effects: { write: write, process }
 
 ### The rights a project's roles give
 
@@ -2526,7 +2568,7 @@ Function · `GitSettingsInMemory` · **held**
 
 - Owner: trame
 - Serves: Ports of the platform, realized once
-- Implements: Git's settings where the person works, Git's settings a scenario sets
+- Implements: Git's settings where the person works, Git's settings a scenario sets, Git's settings, given where the person works
 
 ### A project's history on GitHub
 
@@ -2658,6 +2700,15 @@ Implementation · `GitConfigOfTheWorkspace`
 - Parameters: { git: repository.GitCommandLine, config: repository.GitConfiguration, cli: system.NodeCli, encodings: system.NodeEncodings }
 - Implements: Git's settings where the person works
 - Depends on: Git's command line, Git's configuration, read, Node.js command line and child processes, Node.js character encodings
+
+### Git's configuration written in the repository
+
+Implementation · `GitConfigWrittenLocally`
+
+- Owner: trame
+- Parameters: { git: repository.GitCommandLine, config: repository.GitConfiguration, cli: system.NodeCli, exit: system.ExitStatus }
+- Implements: Git's settings, given where the person works
+- Depends on: Git's command line, Git's configuration, read, Node.js command line and child processes, Exit status
 
 ### GitHub's pull requests, by its command line
 
@@ -2836,6 +2887,13 @@ Decision · `GitSettingsSamples`
 - Decided by: trame
 - Value: { name: user.email, value: ada@example.org }
 
+### Who joins, and what they lack
+
+Decision · `JoinScenarioData`
+
+- Decided by: trame
+- Value: { person: ada, stranger: nobody, acts: a signing key made, git here signing with it }
+
 ### What the members' scenario decides
 
 Decision · `MembersScenarioData`
@@ -2995,6 +3053,13 @@ Message catalog · `GitSettingsChecks`
 - Owner: trame
 - Written in: The language the library's commands and tools speak in.
 
+### What the scenario of join checks
+
+Message catalog · `JoinChecks`
+
+- Owner: trame
+- Written in: The language the library's commands and tools speak in.
+
 ### What the scenarios of merging check
 
 Message catalog · `MergingChecks`
@@ -3058,7 +3123,7 @@ Technical choice · `InMemory` · **held**
 
 - Decided by: trame
 - Context: A realization kept in memory is what a project's scenarios run in place of the device: it must keep its port's promise.
-- Chooses: Preferences kept in memory, A voice that writes down, The screen kept awake, in memory, Frames turned by hand, Files kept in memory, Git's settings in memory, A browser kept in memory, A repository kept in memory, Branches kept in memory, Pull requests kept in memory, Programs run in memory, A clock stopped, A server in memory, Lines kept, Runs kept in memory, Evidence kept in memory, The caller kept in memory, Merged once it holds, unless people decided, Questions asked in memory
+- Chooses: Preferences kept in memory, A voice that writes down, The screen kept awake, in memory, Frames turned by hand, Files kept in memory, Git's settings in memory, A browser kept in memory, A repository kept in memory, Branches kept in memory, Pull requests kept in memory, Programs run in memory, A clock stopped, A server in memory, Lines kept, Runs kept in memory, Evidence kept in memory, The caller kept in memory, Merged once it holds, unless people decided, Questions asked in memory, Preparations kept in memory
 - In: Test
 - Follows: Strategy
 - Serves: Ports of the platform, realized once
@@ -3211,6 +3276,16 @@ Scenario · `HistoryOnGitHubPlayed` · **held**
 - Verifies: A project's history on GitHub, Where the scenarios' project is on GitHub
 - In: Test
 - Depends on: Where the earlier versions are read, What the library's scenarios are given, What the library's scenarios check
+
+### Joined act by act
+
+Scenario · `JoinedActByActInMemory` · **held**
+
+- Owner: trame
+- Parameters: { join: commands.Join, kept: tooling.PreparationsKept, questions: tooling.QuestionsKept, runs: tooling.ProgramRunsKept, data: scenarios.JoinScenarioData, onboarding: scenarios.OnboardingScenarioData, propagation: scenarios.ScenarioData, say: commands.CommandWords, checks: scenarios.JoinChecks, exit: system.ExitStatus }
+- Verifies: Join, Preparations kept in memory, Questions asked in memory, The project the onboarding's scenario compiles, A project compiled by the engine that plays the scenario, Programs run in memory
+- In: Test
+- Depends on: Join, The preparations a scenario keeps., The questions a scenario keeps., The programs a scenario keeps: the file it says a program writes is written when that program runs., Who joins, and what they lack, What the onboarding's scenario decides, What the library's scenarios are given, What the library's commands say, What the scenario of join checks, Exit status
 
 ### The languages read by the engine
 
@@ -3955,6 +4030,21 @@ Port · `PersonNeeds`
 - Declared effects: { ask: read, process, network, time, asynchronous }
 - Extension point: true
 
+### What prepares a person's workspace
+
+Port · `PersonPreparations`
+
+- Owner: trame
+- Declared effects: { lacks: read, write, process, network, terminal, time, asynchronous }
+- Extension point: true
+
+### The preparations a scenario keeps.
+
+Port · `PreparationsKept`
+
+- Owner: trame
+- Declared effects: 
+
 ### Commands of a program
 
 Port · `ProgramCommands`
@@ -4044,6 +4134,14 @@ Function · `FilesInMemory` · **held**
 - Parameters: { draws: algorithms.SeededDraws, texts: algebra.Texts }
 - Implements: Project files, Files written
 - Depends on: Seeded draws, Texts
+
+### Preparations kept in memory
+
+Function · `PreparationsInMemory` · **held**
+
+- Owner: trame
+- Serves: Ports of the platform, realized once
+- Implements: What prepares a person's workspace, The preparations a scenario keeps.
 
 ### Programs run in memory
 

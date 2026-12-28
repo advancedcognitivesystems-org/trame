@@ -2,45 +2,123 @@
 
 *What answers each port in each environment on 28 December 2026: a technical choice says what it chooses, where, the patterns it follows, why, and what it rejected. The code that uses a port never names what answers it.*
 
-> **4 technical choices for 31 ports, in 2 environments**
+> **7 technical choices for 39 ports, in 3 environments**
 
-| Port | Local | Browser |
-|---|---|---|
-| [Window of the page](../.trame/documents/docs/browser.md#PageWindow) | — | [The browser's window](../.trame/documents/docs/browser.md#BrowserWindow) |
-| [Memory of the page](../.trame/documents/docs/browser.md#PageMemory) | — | [Local storage](../.trame/documents/docs/browser.md#BrowserMemory) |
-| [Feed of the graph](../.trame/documents/docs/browser.md#GraphFeed) | — | [The globals of the page, and trame dev](../.trame/documents/docs/browser.md#BrowserFeed) |
-| [Amendments from the page](../.trame/documents/docs/browser.md#PageAmendments) | — | [Amendments sent to trame dev](../.trame/documents/docs/browser.md#BrowserAmendments) |
-| [Evidence from the page](../.trame/documents/docs/browser.md#PageEvidence) | — | [Evidence sent to trame dev](../.trame/documents/docs/browser.md#BrowserEvidence) |
-| [Decompression](../.trame/documents/docs/browser.md#Decompression) | — | [The browser's gzip](../.trame/documents/docs/browser.md#BrowserDecompression) |
-| [The language of the documents](../.trame/documents/docs/language.md#DocumentLanguage) | [In the language decided](../.trame/documents/docs/language.md#InTheDecidedLanguage) | [In the language decided](../.trame/documents/docs/language.md#InTheDecidedLanguage) |
-| [Packing the graph](../.trame/documents/docs/page.md#GraphPacking) | [gzip, in base64](../.trame/documents/docs/page.md#GzipInBase64) | — |
-| [The page's style sheets](../.trame/documents/docs/page.md#PageSheets) | [Style sheets beside the library](../.trame/documents/docs/page.md#SheetsBesideTheLibrary) | — |
-| [Syntax of the documents written as files](../.trame/documents/docs/rendering.md#FileSyntax) | [Markdown writer](../.trame/documents/docs/rendering.md#MarkdownSyntax) | — |
-| [Syntax of the terminal](../.trame/documents/docs/rendering.md#TerminalSyntax) | [Plain text writer](../.trame/documents/docs/rendering.md#PlainTextSyntax) | — |
-| [Figures of the documents written as files](../.trame/documents/docs/rendering.md#FileFigures) | [Mermaid diagrams](../.trame/documents/docs/rendering.md#MermaidDiagrams) | — |
-| [Figures of the terminal](../.trame/documents/docs/rendering.md#TerminalFigures) | [Figures as text](../.trame/documents/docs/rendering.md#TextFigures) | — |
-| [Syntax of the page](../.trame/documents/docs/rendering.md#PageSyntax) | [HTML writer](../.trame/documents/docs/rendering.md#HtmlSyntax) | — |
-| [Figures of the page](../.trame/documents/docs/rendering.md#PageFigures) | [Figures in SVG](../.trame/documents/docs/rendering.md#SvgFigures) | — |
-| [The versions a project froze](../.trame/npm/docs/publication.md#FrozenVersions) | [A library's releases](../.trame/npm/docs/publication.md#ReleasesOfALibrary) | — |
-| [The names on npm](../.trame/npm/docs/registry.md#NpmNames) | [Trame's names](../.trame/npm/docs/registry.md#NamesOfTrame) | — |
-| [npm's command line](../.trame/npm/docs/registry.md#NpmCli) | [npm on the machine](../.trame/npm/docs/registry.md#NpmOnTheMachine) | — |
-| [The project at hand](../.trame/std/docs/engine.md#TheProject) | [The project the engine prepared](../.trame/std/docs/engine.md#ProjectInTheEngine) | — |
-| [Reading a language](../.trame/std/docs/engine.md#LanguageReading) | [Read by the engine](../.trame/std/docs/engine.md#ReadByTheEngine) | — |
-| [Loading of a page](../.trame/std/docs/platform.md#PageLoading) | — | [The browser loads the page](../.trame/std/docs/platform.md#BrowserLoading) |
-| [How a pull request is merged](../.trame/std/docs/repository.md#Merging) | [Merged once it holds, unless people decided](../.trame/std/docs/repository.md#MergedUnlessDecided) | — |
-| [The runs of a repository](../.trame/std/docs/repository.md#Runs) | [GitHub's command line, for runs](../.trame/std/docs/repository.md#GitHubCliRuns) | — |
-| [The clock](../.trame/std/docs/running.md#TheClock) | [The machine's clock](../.trame/std/docs/running.md#MachineClock) | — |
-| [Timers](../.trame/std/docs/running.md#Waiting) | [The machine's timers](../.trame/std/docs/running.md#MachineTimers) | — |
-| [Serving HTTP](../.trame/std/docs/running.md#HttpServing) | [A server of Node.js](../.trame/std/docs/running.md#NodeHttpServing) | — |
-| [Printing as it goes](../.trame/std/docs/running.md#LinesPrinted) | [The standard output](../.trame/std/docs/running.md#StandardOutput) | — |
-| [Commands of a program](../.trame/std/docs/tooling.md#ProgramCommands) | [Commands run in the engine](../.trame/std/docs/tooling.md#CommandsInTheEngine) | — |
-| [Formats of an answer](../.trame/std/docs/tooling.md#AnswerFormats) | [Documents at a terminal](../.trame/documents/docs/rendering.md#AnswersAtATerminal), [Documents in Markdown](../.trame/documents/docs/rendering.md#AnswersInMarkdown), [Documents in JSON](../.trame/std/docs/tooling.md#AnswersInJson) | — |
-| [Project files](../.trame/std/docs/tooling.md#Files) | [The machine's files](../.trame/std/docs/tooling.md#MachineFiles) | — |
-| [The sources of each origin](../.trame/std/docs/tooling.md#OriginSources) | [Packages from npm](../.trame/npm/docs/registry.md#NpmRegistry) | — |
+| Port | Test | Local | Browser |
+|---|---|---|---|
+| [GitHub's users](access.md#GitHubUsers) | [GitHub's users in memory](scenarios.md#UsersInMemory) | — | — |
+| [The accounts a scenario keeps.](scenarios.md#UsersKept) | [GitHub's users in memory](scenarios.md#UsersInMemory) | — | — |
+| [Window of the page](../.trame/documents/docs/browser.md#PageWindow) | — | — | [The browser's window](../.trame/documents/docs/browser.md#BrowserWindow) |
+| [Memory of the page](../.trame/documents/docs/browser.md#PageMemory) | — | — | [Local storage](../.trame/documents/docs/browser.md#BrowserMemory) |
+| [Feed of the graph](../.trame/documents/docs/browser.md#GraphFeed) | — | — | [The globals of the page, and trame dev](../.trame/documents/docs/browser.md#BrowserFeed) |
+| [Amendments from the page](../.trame/documents/docs/browser.md#PageAmendments) | — | — | [Amendments sent to trame dev](../.trame/documents/docs/browser.md#BrowserAmendments) |
+| [Evidence from the page](../.trame/documents/docs/browser.md#PageEvidence) | — | — | [Evidence sent to trame dev](../.trame/documents/docs/browser.md#BrowserEvidence) |
+| [Decompression](../.trame/documents/docs/browser.md#Decompression) | — | — | [The browser's gzip](../.trame/documents/docs/browser.md#BrowserDecompression) |
+| [The language of the documents](../.trame/documents/docs/language.md#DocumentLanguage) | — | [In the language decided](../.trame/documents/docs/language.md#InTheDecidedLanguage) | [In the language decided](../.trame/documents/docs/language.md#InTheDecidedLanguage) |
+| [Packing the graph](../.trame/documents/docs/page.md#GraphPacking) | — | [gzip, in base64](../.trame/documents/docs/page.md#GzipInBase64) | — |
+| [The page's style sheets](../.trame/documents/docs/page.md#PageSheets) | — | [Style sheets beside the library](../.trame/documents/docs/page.md#SheetsBesideTheLibrary) | — |
+| [Syntax of the documents written as files](../.trame/documents/docs/rendering.md#FileSyntax) | — | [Markdown writer](../.trame/documents/docs/rendering.md#MarkdownSyntax) | — |
+| [Syntax of the terminal](../.trame/documents/docs/rendering.md#TerminalSyntax) | — | [Plain text writer](../.trame/documents/docs/rendering.md#PlainTextSyntax) | — |
+| [Figures of the documents written as files](../.trame/documents/docs/rendering.md#FileFigures) | — | [Mermaid diagrams](../.trame/documents/docs/rendering.md#MermaidDiagrams) | — |
+| [Figures of the terminal](../.trame/documents/docs/rendering.md#TerminalFigures) | — | [Figures as text](../.trame/documents/docs/rendering.md#TextFigures) | — |
+| [Syntax of the page](../.trame/documents/docs/rendering.md#PageSyntax) | — | [HTML writer](../.trame/documents/docs/rendering.md#HtmlSyntax) | — |
+| [Figures of the page](../.trame/documents/docs/rendering.md#PageFigures) | — | [Figures in SVG](../.trame/documents/docs/rendering.md#SvgFigures) | — |
+| [Hardening](../.trame/judgment/docs/hardening.md#Hardening) | [As the language says](../.trame/judgment/docs/hardening.md#AsTheLanguageSays) | — | — |
+| [The versions a project froze](../.trame/npm/docs/publication.md#FrozenVersions) | — | [A library's releases](../.trame/npm/docs/publication.md#ReleasesOfALibrary) | — |
+| [The names on npm](../.trame/npm/docs/registry.md#NpmNames) | — | [Trame's names](../.trame/npm/docs/registry.md#NamesOfTrame) | — |
+| [npm's command line](../.trame/npm/docs/registry.md#NpmCli) | — | [npm on the machine](../.trame/npm/docs/registry.md#NpmOnTheMachine) | — |
+| [The project at hand](../.trame/std/docs/engine.md#TheProject) | — | [The project the engine prepared](../.trame/std/docs/engine.md#ProjectInTheEngine) | — |
+| [Reading a language](../.trame/std/docs/engine.md#LanguageReading) | — | [Read by the engine](../.trame/std/docs/engine.md#ReadByTheEngine) | — |
+| [Loading of a page](../.trame/std/docs/platform.md#PageLoading) | — | — | [The browser loads the page](../.trame/std/docs/platform.md#BrowserLoading) |
+| [How a pull request is merged](../.trame/std/docs/repository.md#Merging) | — | [Merged once it holds, unless people decided](../.trame/std/docs/repository.md#MergedUnlessDecided) | — |
+| [The runs of a repository](../.trame/std/docs/repository.md#Runs) | — | [GitHub's command line, for runs](../.trame/std/docs/repository.md#GitHubCliRuns) | — |
+| [Git's settings where the person works](../.trame/std/docs/repository.md#GitSettings) | [Git's settings in memory](../.trame/std/docs/repository.md#GitSettingsInMemory) | — | — |
+| [Git's settings, given where the person works](../.trame/std/docs/repository.md#GitSettingsWritten) | [Git's settings in memory](../.trame/std/docs/repository.md#GitSettingsInMemory) | — | — |
+| [Git's settings a scenario sets](../.trame/std/docs/repository.md#GitSettingsKept) | [Git's settings in memory](../.trame/std/docs/repository.md#GitSettingsInMemory) | — | — |
+| [The clock](../.trame/std/docs/running.md#TheClock) | — | [The machine's clock](../.trame/std/docs/running.md#MachineClock) | — |
+| [Timers](../.trame/std/docs/running.md#Waiting) | — | [The machine's timers](../.trame/std/docs/running.md#MachineTimers) | — |
+| [Serving HTTP](../.trame/std/docs/running.md#HttpServing) | — | [A server of Node.js](../.trame/std/docs/running.md#NodeHttpServing) | — |
+| [Printing as it goes](../.trame/std/docs/running.md#LinesPrinted) | — | [The standard output](../.trame/std/docs/running.md#StandardOutput) | — |
+| [Commands of a program](../.trame/std/docs/tooling.md#ProgramCommands) | — | [Commands run in the engine](../.trame/std/docs/tooling.md#CommandsInTheEngine) | — |
+| [Formats of an answer](../.trame/std/docs/tooling.md#AnswerFormats) | — | [Documents at a terminal](../.trame/documents/docs/rendering.md#AnswersAtATerminal), [Documents in Markdown](../.trame/documents/docs/rendering.md#AnswersInMarkdown), [Documents in JSON](../.trame/std/docs/tooling.md#AnswersInJson) | — |
+| [What a person needs on the machine](../.trame/std/docs/tooling.md#PersonNeeds) | [The address of a person's commits, as GitHub verifies it](access.md#CommitAddressOnGitHub) | — | — |
+| [What prepares a person's workspace](../.trame/std/docs/tooling.md#PersonPreparations) | [The address of a person's commits, prepared](access.md#AddressPrepared) | — | — |
+| [Project files](../.trame/std/docs/tooling.md#Files) | — | [The machine's files](../.trame/std/docs/tooling.md#MachineFiles) | — |
+| [The sources of each origin](../.trame/std/docs/tooling.md#OriginSources) | — | [Packages from npm](../.trame/npm/docs/registry.md#NpmRegistry) | — |
 
 | Pattern | Status | Followed by |
 |---|---|---|
-| [Strategy](../.trame/std/docs/patterns.md#Strategy) | **held** | [Merged once it holds, unless people decided](sdlc.md#OurWayOfMerging), [Played on a small project](../.trame/commands/docs/scenarios.md#PlayedOnASmallProject), [Files in Markdown, the terminal in text](../.trame/commands/docs/scenarios.md#DocumentsAsFiles), [Figures in Mermaid and in text](../.trame/commands/docs/scenarios.md#FiguresOfTheDocuments), [In the language libs/documents decided](../.trame/commands/docs/scenarios.md#DocumentsLanguage), [The page, as a project makes it](../.trame/commands/docs/scenarios.md#PageAsAProjectMakesIt), [Where the small project is, on GitHub](../.trame/commands/docs/scenarios.md#TheSmallProjectPlaced), [In the language decided](../.trame/documents/docs/compositions.md#DocumentsInTheirLanguage), [Documents in their syntaxes](../.trame/documents/docs/compositions.md#DocumentsInTheirSyntaxes), [The scenarios' language](../.trame/documents/docs/scenarios.md#InTheScenariosLanguage), [Files in Markdown](../.trame/documents/docs/scenarios.md#FilesInMarkdown), [Figures in Mermaid](../.trame/documents/docs/scenarios.md#FiguresInMermaid), [The terminal in text](../.trame/documents/docs/scenarios.md#TerminalInText), [Figures at a terminal, as text](../.trame/documents/docs/scenarios.md#TerminalFiguresAsText), [The page in HTML](../.trame/documents/docs/scenarios.md#PageInHtml), [The page's figures in SVG](../.trame/documents/docs/scenarios.md#PageFiguresDrawn), [Judged as the language says](../.trame/judgment/docs/scenarios.md#LanguageJudgment), [Judged strictly](../.trame/judgment/docs/scenarios.md#StrictJudgment), [npm, in memory](../.trame/npm/docs/scenarios.md#NpmOfTheScenarios), [Played on the small project](../.trame/npm/docs/scenarios.md#PlayedOnTheReleasedProject), [The repository's projects, run in memory](../.trame/npm/docs/scenarios.md#RepositoryInMemory), [In memory](../.trame/std/docs/scenarios.md#InMemory), [The scenarios' settings](../.trame/std/docs/scenarios.md#ScenarioSettings), [Each way of merging where it is played](../.trame/std/docs/scenarios.md#ByAPersonPlayed), [Merged when it holds, where it is played](../.trame/std/docs/scenarios.md#WhenItHoldsPlayed) |
+| [Strategy](../.trame/std/docs/patterns.md#Strategy) | **held** | [The language's judgment, in the scenarios](scenarios.md#JudgedAsTheLanguageSays), [In memory](scenarios.md#InMemory), [Merged once it holds, unless people decided](sdlc.md#OurWayOfMerging), [Played on a small project](../.trame/commands/docs/scenarios.md#PlayedOnASmallProject), [Files in Markdown, the terminal in text](../.trame/commands/docs/scenarios.md#DocumentsAsFiles), [Figures in Mermaid and in text](../.trame/commands/docs/scenarios.md#FiguresOfTheDocuments), [In the language libs/documents decided](../.trame/commands/docs/scenarios.md#DocumentsLanguage), [The page, as a project makes it](../.trame/commands/docs/scenarios.md#PageAsAProjectMakesIt), [Where the small project is, on GitHub](../.trame/commands/docs/scenarios.md#TheSmallProjectPlaced), [In the language decided](../.trame/documents/docs/compositions.md#DocumentsInTheirLanguage), [Documents in their syntaxes](../.trame/documents/docs/compositions.md#DocumentsInTheirSyntaxes), [The scenarios' language](../.trame/documents/docs/scenarios.md#InTheScenariosLanguage), [Files in Markdown](../.trame/documents/docs/scenarios.md#FilesInMarkdown), [Figures in Mermaid](../.trame/documents/docs/scenarios.md#FiguresInMermaid), [The terminal in text](../.trame/documents/docs/scenarios.md#TerminalInText), [Figures at a terminal, as text](../.trame/documents/docs/scenarios.md#TerminalFiguresAsText), [The page in HTML](../.trame/documents/docs/scenarios.md#PageInHtml), [The page's figures in SVG](../.trame/documents/docs/scenarios.md#PageFiguresDrawn), [Judged as the language says](../.trame/judgment/docs/scenarios.md#LanguageJudgment), [Judged strictly](../.trame/judgment/docs/scenarios.md#StrictJudgment), [npm, in memory](../.trame/npm/docs/scenarios.md#NpmOfTheScenarios), [Played on the small project](../.trame/npm/docs/scenarios.md#PlayedOnTheReleasedProject), [The repository's projects, run in memory](../.trame/npm/docs/scenarios.md#RepositoryInMemory), [In memory](../.trame/std/docs/scenarios.md#InMemory), [The scenarios' settings](../.trame/std/docs/scenarios.md#ScenarioSettings), [Each way of merging where it is played](../.trame/std/docs/scenarios.md#ByAPersonPlayed), [Merged when it holds, where it is played](../.trame/std/docs/scenarios.md#WhenItHoldsPlayed) |
+| [Plugin](../.trame/std/docs/patterns.md#Plugin) | **held** | [Asked and prepared, in the scenarios](scenarios.md#AddressAskedAndPrepared), [The small project's history, on GitHub](../.trame/commands/docs/scenarios.md#HistoryOfTheSmallProject), [Answers in every format](../.trame/documents/docs/compositions.md#AnswersInEveryFormat), [The formats of the answers](../.trame/documents/docs/scenarios.md#FormatsOfTheAnswers), [npm's source, the one origin of the scenarios](../.trame/npm/docs/scenarios.md#NpmSourceOfTheScenarios), [The members of the scenarios](../.trame/std/docs/scenarios.md#MembersOfTheScenarios), [The formats of the scenarios](../.trame/std/docs/scenarios.md#FormatsOfTheScenarios), [The scenarios' history, on GitHub](../.trame/std/docs/scenarios.md#HistoryOfTheScenarios) |
+
+## GitHub · Scenarios
+
+<a id="JudgedAsTheLanguageSays"></a>
+
+### The language's judgment, in the scenarios
+
+`JudgedAsTheLanguageSays` · `src/scenarios.ts:31` · status: **held**
+
+In [Test](scenarios.md#Test):
+
+| Port | Answered by | Which is |
+|---|---|---|
+| [Hardening](../.trame/judgment/docs/hardening.md#Hardening) | [As the language says](../.trame/judgment/docs/hardening.md#AsTheLanguageSays) | a function |
+
+Context: 
+
+- Decided by: trame
+- Chooses: [As the language says](../.trame/judgment/docs/hardening.md#AsTheLanguageSays)
+- In: [Test](scenarios.md#Test)
+- Follows: [Strategy](../.trame/std/docs/patterns.md#Strategy)
+- Serves: [GitHub, a provider](product.md#GitHubAProvider)
+- Applies: [Played in memory](scenarios.md#PlayedInMemory)
+
+<a id="InMemory"></a>
+
+### In memory
+
+`InMemory` · `src/scenarios.ts:58` · status: **held**
+
+In the scenarios, GitHub's accounts and git's configuration are what a scenario says; doctor asks the address of the commits, join prepares it.
+
+In [Test](scenarios.md#Test):
+
+| Port | Answered by | Which is |
+|---|---|---|
+| [GitHub's users](access.md#GitHubUsers), [The accounts a scenario keeps.](scenarios.md#UsersKept) | [GitHub's users in memory](scenarios.md#UsersInMemory) | a function |
+| [Git's settings where the person works](../.trame/std/docs/repository.md#GitSettings), [Git's settings a scenario sets](../.trame/std/docs/repository.md#GitSettingsKept), [Git's settings, given where the person works](../.trame/std/docs/repository.md#GitSettingsWritten) | [Git's settings in memory](../.trame/std/docs/repository.md#GitSettingsInMemory) | a function |
+
+Context: 
+
+- Decided by: trame
+- Chooses: [GitHub's users in memory](scenarios.md#UsersInMemory), [Git's settings in memory](../.trame/std/docs/repository.md#GitSettingsInMemory)
+- In: [Test](scenarios.md#Test)
+- Follows: [Strategy](../.trame/std/docs/patterns.md#Strategy)
+- Serves: [GitHub, a provider](product.md#GitHubAProvider)
+- Applies: [Played in memory](scenarios.md#PlayedInMemory)
+
+<a id="AddressAskedAndPrepared"></a>
+
+### Asked and prepared, in the scenarios
+
+`AddressAskedAndPrepared` · `src/scenarios.ts:63` · status: **held**
+
+In [Test](scenarios.md#Test):
+
+| Port | Answered by | Which is |
+|---|---|---|
+| [What prepares a person's workspace](../.trame/std/docs/tooling.md#PersonPreparations) | [The address of a person's commits, prepared](access.md#AddressPrepared) | a function |
+| [What a person needs on the machine](../.trame/std/docs/tooling.md#PersonNeeds) | [The address of a person's commits, as GitHub verifies it](access.md#CommitAddressOnGitHub) | a function |
+
+Context: 
+
+- Decided by: trame
+- Chooses: [The address of a person's commits, as GitHub verifies it](access.md#CommitAddressOnGitHub), [The address of a person's commits, prepared](access.md#AddressPrepared)
+- In: [Test](scenarios.md#Test)
+- Follows: [Plugin](../.trame/std/docs/patterns.md#Plugin)
+- Serves: [GitHub, a provider](product.md#GitHubAProvider)
+- Applies: [Played in memory](scenarios.md#PlayedInMemory)
 
 ## GitHub · SDLC
 

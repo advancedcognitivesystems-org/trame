@@ -253,7 +253,7 @@ The library as its people write it: what a version freezes, and what projects im
 - Path: `src`
 - Leaves out the modules: `packages`, `releases`, `sdlc`, `taken`
 
-Built 28 December 2026 by claude, fingerprint `0e066eeee5e7c3f056d96c076eda3523ffe3052465575141687deb3a53af6341`.
+Built 28 December 2026 by claude, fingerprint `d11a77c2c10b530f769bff3d2566c51c97002f9648c39abf6f8b031158674f3b`.
 
 Shipped by [The next version](#NextVersion) 10 December 2026, fingerprint `d6eec78382244b62d04d43422a2b2e3c0b01e32da2c87e948fd3d8cdc6db8dd8`.
 
@@ -266,6 +266,8 @@ Shipped by [The next version](#NextVersion) 16 December 2026, fingerprint `5a312
 Shipped by [The next version](#NextVersion) 28 December 2026, fingerprint `a9ab80e6b61641a189d4aec847feda0537b673e7724d3a083c53503787fcf57e`.
 
 Shipped by [The next version](#NextVersion) 28 December 2026, fingerprint `0e066eeee5e7c3f056d96c076eda3523ffe3052465575141687deb3a53af6341`.
+
+Shipped by [The next version](#NextVersion) 28 December 2026, fingerprint `d11a77c2c10b530f769bff3d2566c51c97002f9648c39abf6f8b031158674f3b`.
 
 - Owner: trame
 - A version of the project: true
@@ -293,13 +295,15 @@ A version of the library of signatures, for the projects that import it: shipped
 | [Records sealed in the project's order](scenarios.md#SealedInTheProjectsOrder) | **held** | [Its code verified](#CodeVerified), for [Attribution](seals.md#Attribution) |
 | [Signatures checked by Node.js](scenarios.md#SignaturesChecked) | **held** | [Its code verified](#CodeVerified), for [What a seal covers](seals.md#CanonicalRecord) |
 | [Git's key, as the machine has it](scenarios.md#GitsKeyAsTheMachineHasIt) | **held** | [Its code verified](#CodeVerified), for [Git's key for signing](seals.md#GitSigningKey) |
+| [A workspace prepared to sign as its person](workspace.md#WorkspacePreparedToSign) | **held** | [Its code verified](#CodeVerified), for [The key at hand, in memory](seals.md#KeyInMemory) |
 | [Played on a graph, published in memory](keys.md#KeysPlayedOnAGraph) | **held** | [Its decisions applied](#DecisionsApplied), for [Compiled by the engine that plays them](keys.md#KeysCompiledByTheEngine) |
 | [Keys checked where their people publish them](published.md#KeysCheckedWherePublished) | **held** | [Its decisions applied](#DecisionsApplied), for [Keys checked on a machine](published.md#KeysCheckedOnAMachine) |
 | [Played on what a project runs](scenarios.md#PlayedAsAProjectRuns) | **held** | [Its decisions applied](#DecisionsApplied), for [Every way checked](scenarios.md#EveryWayChecked) |
 | [Evidence sealed as its project chooses](seals.md#SealedByTheWaysChosen) | **held** | [Its decisions applied](#DecisionsApplied), for [Attribution](seals.md#Attribution) |
 | [A person's workspace signs as them](workspace.md#SignedWhereTheyWork) | **held** | [Its decisions applied](#DecisionsApplied), for [Git in the scenarios](workspace.md#GitOfTheScenarios) |
+| [A workspace prepared to sign as its person](workspace.md#PreparedToSign) | **held** | [Its decisions applied](#DecisionsApplied), for [Key files in the scenarios](workspace.md#KeyFilesOfTheScenarios) |
 
-Shipped 28 December 2026 by claude; its dossier: `evidence/shipments/NextVersion-2026-12-28-54ce7e51.json`.
+Shipped 28 December 2026 by claude; its dossier: `evidence/shipments/NextVersion-2026-12-28-a31e5f40.json`.
 
 - Owner: trame
 - Ships: [The library of signatures](#TheLibrary)

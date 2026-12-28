@@ -4,7 +4,7 @@
 
 | Owner | To decide or settle | Errors | To watch | Owns |
 |---|---|---|---|---|
-| trame | 0 | 0 | 6 | 454 |
+| trame | 0 | 0 | 6 | 465 |
 
 <a id="trame"></a>
 
@@ -12,7 +12,7 @@
 
 | Severity | Code | What | Where | Owner | Consequence |
 |---|---|---|---|---|---|
-| warning | `coverage-awaited` | 24 nodes of code a scenario or a rule's cases check, with branches they must run each way, and no measure of what they run that speaks of the code as it is: trame coverage measures it | evidence | trame |  |
+| warning | `coverage-awaited` | 25 nodes of code a scenario or a rule's cases check, with branches they must run each way, and no measure of what they run that speaks of the code as it is: trame coverage measures it | evidence | trame |  |
 | warning | `artifact-stale` | Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again | [The npm workflow](sdlc.md#NpmWorkflow) | trame |  |
 | warning | `artifact-stale` | Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again | [The pull requests' workflow](sdlc.md#PullRequestWorkflow) | trame |  |
 | warning | `shipment-awaits` | To ship: The npm workflow is unknown | [The files that run it elsewhere](sdlc.md#RunnersWritten) | trame |  |
@@ -45,6 +45,8 @@
 | [How runs are brought back](commands.md#BringingBackSettings) | Port |  |
 | [A library offers commands, a project chooses them](commands.md#CommandsOfALibrary) | Architecture decision | **held** |
 | [What the library's commands say](commands.md#CommandWords) | Message catalog |  |
+| [Join](commands.md#Join) | Entry point | **held** |
+| [A person joins act by act](commands.md#JoinedActByAct) | Architecture decision | **held** |
 | [The library's commands](commands.md#LibraryCommands) | Component |  |
 | [Make the repository's site](commands.md#MakeSite) | Entry point | **held** |
 | [Merge a pull request](commands.md#MergePullRequest) | Entry point | **held** |
@@ -208,6 +210,7 @@
 | [Version 0.62.0](releases.md#R0_62_0) | Release |  |
 | [Version 0.63.0](releases.md#R0_63_0) | Release |  |
 | [Version 0.64.0](releases.md#R0_64_0) | Release |  |
+| [Version 0.65.0](releases.md#R0_65_0) | Release |  |
 | [Version 0.7.0](releases.md#R0_7_0) | Release |  |
 | [Version 0.8.0](releases.md#R0_8_0) | Release |  |
 | [Version 0.9.0](releases.md#R0_9_0) | Release |  |
@@ -226,6 +229,7 @@
 | [Git's command line](repository.md#GitCommandLine) | Standard |  |
 | [Git's configuration of the workspace](repository.md#GitConfigOfTheWorkspace) | Implementation |  |
 | [Git's configuration, read](repository.md#GitConfiguration) | Standard |  |
+| [Git's configuration written in the repository](repository.md#GitConfigWrittenLocally) | Implementation |  |
 | [GitHub's ways of asking a merge once it holds](repository.md#GitHubAutoMerge) | Standard |  |
 | [GitHub's pull requests, by its command line](repository.md#GitHubCliPullRequests) | Implementation |  |
 | [GitHub's command line](repository.md#GitHubCliRepository) | Implementation |  |
@@ -240,6 +244,7 @@
 | [Git's settings where the person works](repository.md#GitSettings) | Port |  |
 | [Git's settings in memory](repository.md#GitSettingsInMemory) | Function | **held** |
 | [Git's settings a scenario sets](repository.md#GitSettingsKept) | Port |  |
+| [Git's settings, given where the person works](repository.md#GitSettingsWritten) | Port |  |
 | [A project's history on GitHub](repository.md#HistoryOnGitHub) | Function | **held** |
 | [A page carries its day; its history is where the repository keeps it](repository.md#HistoryWhereTheRepositoryKeepsIt) | Architecture decision | **held** |
 | [Where an identity is kept](repository.md#IdentityPlaces) | Vocabulary |  |
@@ -310,6 +315,9 @@
 | [A project's history on GitHub](scenarios.md#HistoryOnGitHubPlayed) | Scenario | **held** |
 | [How the library's scenarios run](scenarios.md#HowTheScenariosRun) | Architecture decision | **held** |
 | [In memory](scenarios.md#InMemory) | Technical choice | **held** |
+| [What the scenario of join checks](scenarios.md#JoinChecks) | Message catalog |  |
+| [Joined act by act](scenarios.md#JoinedActByActInMemory) | Scenario | **held** |
+| [Who joins, and what they lack](scenarios.md#JoinScenarioData) | Decision |  |
 | [The languages read by the engine](scenarios.md#LanguagesRead) | Scenario | **held** |
 | [A command's line read, its answer written](scenarios.md#LinesReadAnswersWritten) | Scenario | **held** |
 | [Members given as decided](scenarios.md#MembersGivenAsDecided) | Scenario | **held** |
@@ -422,10 +430,13 @@
 | [Where a package comes from](tooling.md#PackageOrigins) | Vocabulary |  |
 | [Where a package comes from](tooling.md#PackageSources) | Port |  |
 | [What a person needs on the machine](tooling.md#PersonNeeds) | Port |  |
+| [What prepares a person's workspace](tooling.md#PersonPreparations) | Port |  |
 | [Playwright's API](tooling.md#PlaywrightApi) | Standard |  |
 | [Chromium, driven by Playwright](tooling.md#PlaywrightBrowser) | Implementation |  |
 | [Playwright's browser, installed](tooling.md#PlaywrightBrowserInstalled) | Implementation |  |
 | [Playwright](tooling.md#PlaywrightPackage) | Package | **held** |
+| [Preparations kept in memory](tooling.md#PreparationsInMemory) | Function | **held** |
+| [The preparations a scenario keeps.](tooling.md#PreparationsKept) | Port |  |
 | [Commands of a program](tooling.md#ProgramCommands) | Port |  |
 | [Programs run](tooling.md#ProgramRuns) | Port |  |
 | [Programs run in memory](tooling.md#ProgramRunsInMemory) | Function | **held** |

@@ -930,6 +930,12 @@
       "statement": "fe7cea94",
       "rejected": "2bd69ceb"
     },
+    "sdlc.JoinedWhereTheyWork": {
+      "statement": "85210130",
+      "context": "f80e300f",
+      "consequences": "e8a9034e",
+      "rejected": "0da6bf83"
+    },
     "sdlc.MainBranch": {
       "statement": "168ca53d",
       "rejected": "480baba9"

@@ -21,13 +21,15 @@ flowchart TB
   n4["Records sealed in the project's order<br/><small>Scenario</small>"]:::held
   n5["Signatures checked by Node.js<br/><small>Scenario</small>"]:::held
   n6["Git's key, as the machine has it<br/><small>Scenario</small>"]:::held
-  n7["Played on a graph, published in memory<br/><small>Architecture decision</small>"]:::held
-  n8["Keys checked where their people publish them<br/><small>Architecture decision</small>"]:::held
-  n9["Played on what a project runs<br/><small>Architecture decision</small>"]:::held
-  n10["Evidence sealed as its project chooses<br/><small>Architecture decision</small>"]:::held
-  n11["A person's workspace signs as them<br/><small>Architecture decision</small>"]:::held
-  n12["The next version<br/><small>Shipment</small>"]:::held
-  n12 -->|Ships| n0
+  n7["A workspace prepared to sign as its person<br/><small>Scenario</small>"]:::held
+  n8["Played on a graph, published in memory<br/><small>Architecture decision</small>"]:::held
+  n9["Keys checked where their people publish them<br/><small>Architecture decision</small>"]:::held
+  n10["Played on what a project runs<br/><small>Architecture decision</small>"]:::held
+  n11["Evidence sealed as its project chooses<br/><small>Architecture decision</small>"]:::held
+  n12["A person's workspace signs as them<br/><small>Architecture decision</small>"]:::held
+  n13["A workspace prepared to sign as its person<br/><small>Architecture decision</small>"]:::held
+  n14["The next version<br/><small>Shipment</small>"]:::held
+  n14 -->|Ships| n0
   classDef held fill:#e1f1e7,stroke:#26734a,color:#17202a
   classDef blocked fill:#fbf0d9,stroke:#9a6200,color:#17202a
   classDef violated fill:#f9e3e1,stroke:#ad2a22,color:#17202a
@@ -48,12 +50,14 @@ flowchart TB
 | 7 | prove | [Records sealed in the project's order](scenarios.md#SealedInTheProjectsOrder) | — | [Its code verified](sdlc.md#CodeVerified) via [Attribution](seals.md#Attribution) | **held** |  |
 | 8 | prove | [Signatures checked by Node.js](scenarios.md#SignaturesChecked) | — | [Its code verified](sdlc.md#CodeVerified) via [What a seal covers](seals.md#CanonicalRecord) | **held** |  |
 | 9 | prove | [Git's key, as the machine has it](scenarios.md#GitsKeyAsTheMachineHasIt) | — | [Its code verified](sdlc.md#CodeVerified) via [Git's key for signing](seals.md#GitSigningKey) | **held** |  |
-| 10 | prove | [Played on a graph, published in memory](keys.md#KeysPlayedOnAGraph) | — | [Its decisions applied](sdlc.md#DecisionsApplied) via [Compiled by the engine that plays them](keys.md#KeysCompiledByTheEngine) | **held** |  |
-| 11 | prove | [Keys checked where their people publish them](published.md#KeysCheckedWherePublished) | — | [Its decisions applied](sdlc.md#DecisionsApplied) via [Keys checked on a machine](published.md#KeysCheckedOnAMachine) | **held** |  |
-| 12 | prove | [Played on what a project runs](scenarios.md#PlayedAsAProjectRuns) | — | [Its decisions applied](sdlc.md#DecisionsApplied) via [Every way checked](scenarios.md#EveryWayChecked) | **held** |  |
-| 13 | prove | [Evidence sealed as its project chooses](seals.md#SealedByTheWaysChosen) | — | [Its decisions applied](sdlc.md#DecisionsApplied) via [Attribution](seals.md#Attribution) | **held** |  |
-| 14 | prove | [A person's workspace signs as them](workspace.md#SignedWhereTheyWork) | — | [Its decisions applied](sdlc.md#DecisionsApplied) via [Git in the scenarios](workspace.md#GitOfTheScenarios) | **held** |  |
-| 15 | record | [The next version](sdlc.md#NextVersion) | — | — | **held** | 28 December 2026 by claude `evidence/shipments/NextVersion-2026-12-28-54ce7e51.json` |
+| 10 | prove | [A workspace prepared to sign as its person](workspace.md#WorkspacePreparedToSign) | — | [Its code verified](sdlc.md#CodeVerified) via [The key at hand, in memory](seals.md#KeyInMemory) | **held** |  |
+| 11 | prove | [Played on a graph, published in memory](keys.md#KeysPlayedOnAGraph) | — | [Its decisions applied](sdlc.md#DecisionsApplied) via [Compiled by the engine that plays them](keys.md#KeysCompiledByTheEngine) | **held** |  |
+| 12 | prove | [Keys checked where their people publish them](published.md#KeysCheckedWherePublished) | — | [Its decisions applied](sdlc.md#DecisionsApplied) via [Keys checked on a machine](published.md#KeysCheckedOnAMachine) | **held** |  |
+| 13 | prove | [Played on what a project runs](scenarios.md#PlayedAsAProjectRuns) | — | [Its decisions applied](sdlc.md#DecisionsApplied) via [Every way checked](scenarios.md#EveryWayChecked) | **held** |  |
+| 14 | prove | [Evidence sealed as its project chooses](seals.md#SealedByTheWaysChosen) | — | [Its decisions applied](sdlc.md#DecisionsApplied) via [Attribution](seals.md#Attribution) | **held** |  |
+| 15 | prove | [A person's workspace signs as them](workspace.md#SignedWhereTheyWork) | — | [Its decisions applied](sdlc.md#DecisionsApplied) via [Git in the scenarios](workspace.md#GitOfTheScenarios) | **held** |  |
+| 16 | prove | [A workspace prepared to sign as its person](workspace.md#PreparedToSign) | — | [Its decisions applied](sdlc.md#DecisionsApplied) via [Key files in the scenarios](workspace.md#KeyFilesOfTheScenarios) | **held** |  |
+| 17 | record | [The next version](sdlc.md#NextVersion) | — | — | **held** | 28 December 2026 by claude `evidence/shipments/NextVersion-2026-12-28-a31e5f40.json` |
 
 `trame ship NextVersion --by <name>`
 

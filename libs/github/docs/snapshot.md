@@ -44,14 +44,48 @@ Architecture decision · `AccessByGitHubsCommandLine`
 
 ### Commits that GitHub shows verified
 
-Architecture decision · `CommitsVerifiedByTheirAddress`
+Architecture decision · `CommitsVerifiedByTheirAddress` · **held**
 
 - Decided by: trame
 - Context: GitHub shows a commit signed by SSH verified only when the address it carries is one GitHub verifies for the account that holds the key: a commit carrying another address is shown unverified, whatever its signature.
 - Consequences: CommitAddressOnGitHub reads the address git gives the person's commits where they work (std's GitSettings) and compares it with the one their actor declares (identities.email), or else the one GitHub gives their account (its id and login, read from its public API without a token); it says the line that corrects it.
 - Rejected: Always declared on the actor, decided by ghalaax on 28 December: GitHub's own address by default, which nobody has to write; The account's addresses read by its token, a token that may read them is one more right a person grants, for what GitHub already gives everyone
 - Serves: GitHub, a provider
-- Applied by: The address of a person's commits, as GitHub verifies it
+- Applied by: The address of a person's commits, as GitHub verifies it, The address of a person's commits, prepared, GitHub's users, by its public API, The address a person's commits should carry
+
+### GitHub's users
+
+Port · `GitHubUsers`
+
+- Owner: trame
+- Declared effects: { id: network, asynchronous }
+
+### The address a person's commits should carry
+
+Function · `AddressExpected` · **held**
+
+- Owner: trame
+- Parameters: { places: std/repository.IdentityPlaces, users: access.GitHubUsers, addresses: access.GitHubCommitAddresses, texts: std/algebra.Texts }
+- Serves: GitHub, a provider
+- Depends on: GitHub's users, The address GitHub gives an account
+
+### The address of a person's commits, prepared
+
+Function · `AddressPrepared` · **held**
+
+- Owner: trame
+- Parameters: { git: std/repository.GitSettings, written: std/repository.GitSettingsWritten, config: std/repository.GitConfiguration, places: std/repository.IdentityPlaces, expected: access.AddressExpected, counts: std/algebra.Counts, say: access.GitHubAccessWords }
+- Serves: GitHub, a provider
+- Depends on: The address a person's commits should carry, What the library says of a person's access on GitHub
+
+### The address of a person's commits, as GitHub verifies it
+
+Function · `CommitAddressOnGitHub` · **held**
+
+- Owner: trame
+- Parameters: { git: std/repository.GitSettings, config: std/repository.GitConfiguration, places: std/repository.IdentityPlaces, expected: access.AddressExpected, counts: std/algebra.Counts, say: access.GitHubAccessWords }
+- Serves: GitHub, a provider
+- Depends on: The address a person's commits should carry, What the library says of a person's access on GitHub
 
 ### What the library says of a person's access on GitHub
 
@@ -59,14 +93,6 @@ Message catalog · `GitHubAccessWords`
 
 - Owner: trame
 - Written in: The language the library's words are written in.
-
-### The address of a person's commits, as GitHub verifies it
-
-Implementation · `CommitAddressOnGitHub`
-
-- Owner: trame
-- Parameters: { git: std/repository.GitSettings, config: std/repository.GitConfiguration, places: std/repository.IdentityPlaces, addresses: access.GitHubCommitAddresses, values: std/algebra.ValueTypes, counts: std/algebra.Counts, texts: std/algebra.Texts, say: access.GitHubAccessWords }
-- Depends on: The address GitHub gives an account, What the library says of a person's access on GitHub
 
 ### A person's access on GitHub
 
@@ -83,6 +109,15 @@ Implementation · `TokenOfGitHubsCommandLine`
 - Owner: trame
 - Parameters: { api: std/repository.GitHubRepositoryApi, tokens: access.GitHubTokens, cli: std/system.NodeCli, events: std/system.NodeEvents, exit: std/system.ExitStatus, texts: std/algebra.Texts, say: access.GitHubAccessWords }
 - Depends on: A token on GitHub's API, What the library says of a person's access on GitHub
+
+### GitHub's users, by its public API
+
+Implementation · `UsersOfGitHubsApi`
+
+- Owner: trame
+- Parameters: { addresses: access.GitHubCommitAddresses, values: std/algebra.ValueTypes, texts: std/algebra.Texts }
+- Implements: GitHub's users
+- Depends on: The address GitHub gives an account
 
 ## GitHub · Members
 
@@ -157,9 +192,9 @@ Package · `Language`
 
 - Owner: trame
 - Name: trame
-- Version: 186
+- Version: 187
 - How it joins the graph: language
-- Its path: ../../generations/g186
+- Its path: ../../generations/g187
 - Serves: GitHub, a provider
 
 ### The people of the repository
@@ -180,9 +215,9 @@ Package · `StandardLibrary`
 
 - Owner: trame
 - Name: std
-- Version: 0.64.0
+- Version: 0.65.0
 - How it joins the graph: library
-- Its path: ../../std/releases/0.64.0
+- Its path: ../../std/releases/0.65.0
 - Serves: GitHub, a provider
 
 ## GitHub · Product
@@ -230,6 +265,103 @@ Release · `R0_3_0`
 - Fingerprint: e57b7ba6e0321fb8
 - Language: shared
 - Serves: GitHub, a provider
+
+### Version 0.4.0
+
+Release · `R0_4_0`
+
+- Released by: trame
+- Version: 0.4.0
+- Released on: 2026-12-28
+- What changes: The address of a person's commits, prepared by trame join (AddressPrepared), and asked by doctor --by as a function over GitHub's users (GitHubUsers: UsersOfGitHubsApi, UsersInMemory; AddressExpected), played in memory (AddressAsGitHubVerifies)
+- Fingerprint: 5458c9e20d7373dc
+- Language: shared
+- Serves: GitHub, a provider
+
+## GitHub · Scenarios
+
+### A person whose commits GitHub verifies
+
+Decision · `AddressSamples`
+
+- Decided by: trame
+- Value: { person: { handle: ada, identities: { github: ada }, keys: ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAdaAdaAdaAdaAdaAdaAdaAdaAdaAdaAdaAdaAdaAda, tokens: {  }, today: 2026-12-28 }, id: 7, given: 7+ada@users.noreply.github.com, other: ada@example.org }
+
+### Played in memory
+
+Architecture decision · `PlayedInMemory` · **held**
+
+- Decided by: trame
+- Context: GitHub's API answers only on the network, and its accounts are other people's; a person's git configuration is theirs, on their machine.
+- Consequences: The scenarios choose UsersInMemory and std's GitSettingsInMemory in Test, and reach doctor's and join's add-ons through their extension points, as a project that takes them does.
+- Rejected: GitHub's API in the scenarios, a build would need the network, and its answers would change with GitHub
+- Serves: GitHub, a provider
+- Applied by: The language's judgment, in the scenarios, In memory, Asked and prepared, in the scenarios
+
+### The accounts a scenario keeps.
+
+Port · `UsersKept`
+
+- Owner: trame
+- Declared effects: 
+
+### GitHub's users in memory
+
+Function · `UsersInMemory` · **held**
+
+- Owner: trame
+- Serves: GitHub, a provider
+- Implements: GitHub's users, The accounts a scenario keeps.
+
+### What the scenario of the address checks
+
+Message catalog · `AddressChecks`
+
+- Owner: trame
+- Written in: The language the library's words are written in.
+
+### Asked and prepared, in the scenarios
+
+Technical choice · `AddressAskedAndPrepared` · **held**
+
+- Decided by: trame
+- Chooses: The address of a person's commits, as GitHub verifies it, The address of a person's commits, prepared
+- In: Test
+- Serves: GitHub, a provider
+
+### In memory
+
+Technical choice · `InMemory` · **held**
+
+- Decided by: trame
+- Chooses: GitHub's users in memory
+- In: Test
+- Serves: GitHub, a provider
+
+### The language's judgment, in the scenarios
+
+Technical choice · `JudgedAsTheLanguageSays` · **held**
+
+- Decided by: trame
+- In: Test
+- Serves: GitHub, a provider
+
+### Test
+
+Environment · `Test`
+
+- Owner: trame
+- The build evaluates here: true
+
+### The address of a person's commits, asked and prepared
+
+Scenario · `AddressAsGitHubVerifies` · **held**
+
+- Owner: trame
+- Parameters: { needs: std/tooling.PersonNeeds, preparations: std/tooling.PersonPreparations, users: scenarios.UsersKept, git: std/repository.GitSettings, kept: std/repository.GitSettingsKept, config: std/repository.GitConfiguration, data: scenarios.AddressSamples, checks: scenarios.AddressChecks }
+- Verifies: The address of a person's commits, as GitHub verifies it, The address of a person's commits, prepared, The address a person's commits should carry, GitHub's users in memory
+- In: Test
+- Depends on: The accounts a scenario keeps., A person whose commits GitHub verifies, What the scenario of the address checks
 
 ## GitHub · SDLC
 

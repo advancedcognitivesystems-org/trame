@@ -2043,6 +2043,27 @@ Releases [Trame on the command line](architecture.md#TrameCli), assembled by [Ge
 - Released by: trame
 - Releases: [Trame on the command line](architecture.md#TrameCli)
 - Assembled by: [Generation 185](#G185)
+- Assembled: [Generation 187](#G187)
+
+<a id="G187"></a>
+
+### Generation 187
+
+`G187` · `src/releases.ts:2790`
+
+A person, as what they need is asked, is one rule of the prelude (personAsked: the actor of a handle, a library's too, its reference, library, identities, keys and tokens), which the compilation gives the commands (person) and trame doctor --by reads
+
+Releases [Trame on the command line](architecture.md#TrameCli), assembled by [Generation 186](#G186).
+
+- Version: `g187`
+- Released on: 28 December 2026
+- Fingerprint: `e6c6a6f65c1d2258`
+- Language: the repository's, shared
+- Language archived: `3132c2bc7dc523fa`
+
+- Released by: trame
+- Releases: [Trame on the command line](architecture.md#TrameCli)
+- Assembled by: [Generation 186](#G186)
 
 <a id="G19"></a>
 

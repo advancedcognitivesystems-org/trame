@@ -7,6 +7,7 @@ import {
   HOLE, REMOVE as REMOVE_SYMBOL, isHole as isHoleImpl, isNode, isPlain, refOf, Hole, kinds, views,
   instantiate, patchLeaves, getPath, fileBody, isFileBody, meta, linkMark, foreignMark, type FileBody,
 } from "./internal"
+import type { PersonAsked, TokenDeclared } from "./engine"
 import type {
   Block, Card, Document, FigureEdge, FigureNode, Figure, Inline, IssueItem, Json, NodeRef, ResolutionBlock, ViewScope,
 } from "./ir"
@@ -771,6 +772,26 @@ export interface Graph {
 }
 
 /**
+ * A person as what they need is asked (since g187): the actor of that handle, a library's too, as declared on the graph's
+ * day: its reference and library, its identities, keys and tokens. What trame doctor --by and trame join ask by.
+ */
+export const personAsked = (g: Graph, handle: string): PersonAsked | undefined => {
+  const actor = g.all(KindName.actor).nodes().find((a) => a.field(ActorField.handle) === handle)
+  if (actor === undefined) return undefined
+  const { values } = g.lib
+  const record = <T>(field: string): Readonly<Record<string, T>> => {
+    const value = actor.field(field)
+    return values.isObject(value) ? (value as Readonly<Record<string, T>>) : {}
+  }
+  const keys = actor.field(ActorField.keys)
+  return {
+    handle, ref: actor.ref, ...(actor.library === undefined ? {} : { library: actor.library }),
+    identities: record<string>(ActorField.identities), keys: Array.isArray(keys) ? keys.filter(values.isText) : [],
+    tokens: record<TokenDeclared>(ActorField.tokens), today: g.today,
+  }
+}
+
+/**
  * Who answers for an owner (since g184): the owner, and each member of the team it is, a team a library declares too
  * (libs/team's). One rule for what approves an amendment, adopts a library's decision, signs from the page, and what
  * trame onboard asks a person; a compilation's own nodes leave a library's actors out, so it is read on the whole graph.
@@ -1374,6 +1395,8 @@ export interface Compilation extends Graph {
    * repository's people, which the project's own nodes leave out.
    */
   actors(): readonly View[]
+  /** The person of a handle, as what they need is asked (since g187): the prelude's personAsked, on the whole graph. */
+  person(handle: string): PersonAsked | undefined
 }
 
 /**

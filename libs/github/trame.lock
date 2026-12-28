@@ -49,6 +49,16 @@
     "product.GitHubAProvider": {
       "statement": "8648ed72"
     },
+    "scenarios.AddressSamples": {
+      "statement": "1700eb35",
+      "rejected": "6a09e667"
+    },
+    "scenarios.PlayedInMemory": {
+      "statement": "a8de89ca",
+      "context": "e81c8343",
+      "consequences": "0778e571",
+      "rejected": "7b37aa5c"
+    },
     "sdlc.MergedByPeopleWhenTheyDecided": {
       "statement": "a4ca42de",
       "context": "abc042af",

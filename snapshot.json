@@ -1943,6 +1943,7 @@
           "projects": "command-scenarios.ScenarioProjects",
           "sample": "command-scenarios.LibraryTeam",
           "line": "conventions.TrameCommands",
+          "counts": "std/algebra.Counts",
           "messages": "messages.ScenarioMessages"
         },
         "body": "(function)"
@@ -2372,8 +2373,7 @@
           "terminal": "architecture.Terminal",
           "messages": "messages.CommandMessages",
           "addOns": "commands.AddOns",
-          "named": "commands.ActorNamed",
-          "values": "std/algebra.ValueTypes"
+          "named": "commands.ActorNamed"
         },
         "body": {
           "file": "./code/commands/doctor.ts",
@@ -5674,10 +5674,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "github",
-        "version": "0.3.0",
+        "version": "0.4.0",
         "joins": "library",
         "from": "path",
-        "at": "libs/github/releases/0.3.0"
+        "at": "libs/github/releases/0.4.0"
       }
     },
     {
@@ -5836,10 +5836,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "signatures",
-        "version": "0.4.1",
+        "version": "0.5.0",
         "joins": "library",
         "from": "path",
-        "at": "libs/signatures/releases/0.4.1"
+        "at": "libs/signatures/releases/0.5.0"
       }
     },
     {
@@ -5849,10 +5849,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "std",
-        "version": "0.64.0",
+        "version": "0.65.0",
         "joins": "library",
         "from": "path",
-        "at": "std/releases/0.64.0"
+        "at": "std/releases/0.65.0"
       }
     },
     {
@@ -9237,6 +9237,20 @@
       }
     },
     {
+      "id": "releases.G187",
+      "kind": "release",
+      "title": "Generation 187",
+      "fields": {
+        "owner": "trame",
+        "version": "g187",
+        "date": "2026-12-28",
+        "what": "A person, as what they need is asked, is one rule of the prelude (personAsked: the actor of a handle, a library's too, its reference, library, identities, keys and tokens), which the compilation gives the commands (person) and trame doctor --by reads",
+        "fingerprint": "e6c6a6f65c1d2258",
+        "language": "shared",
+        "archive": "3132c2bc7dc523fa"
+      }
+    },
+    {
       "id": "releases.G19",
       "kind": "release",
       "title": "Generation 19",
@@ -11925,6 +11939,30 @@
       }
     },
     {
+      "id": "sdlc.JoinedWhereTheyWork",
+      "kind": "adr",
+      "title": "A person joins where they work",
+      "status": "unknown",
+      "fields": {
+        "owner": "trame",
+        "context": "doctor --by says what a person lacks where they work and the line that corrects it; on rtx2, git's own configuration is ghalaax's, and a newcomer's first commit would be signed with whatever key their machine holds.",
+        "consequences": "trame join (std's, in Local) asks, act by act, what Trame's preparations say the person lacks: git here signing each commit with a key they declare, held in their SSH directory or made for them, never the one git signs with now; the address GitHub verifies for them. It writes only this repository's configuration of git, and a key in ~/.ssh when asked; then asks the machine for them.",
+        "rejected": {
+          "doctor corrects what it finds": "decided by ghalaax on 28 December: doctor asks, join makes",
+          "The key git signs with now declared as theirs": "on a shared machine it is another's (rtx2's is ghalaax's)"
+        }
+      }
+    },
+    {
+      "id": "sdlc.KeysAndAccountsOnTheMachine",
+      "kind": "binding",
+      "title": "Keys and accounts, where the person works",
+      "status": "unknown",
+      "fields": {
+        "owner": "trame"
+      }
+    },
+    {
       "id": "sdlc.KeysAsPublished",
       "kind": "check",
       "title": "The keys our people declare are those GitHub publishes",
@@ -12395,7 +12433,7 @@
       "id": "sdlc.PeopleAsTheRolesGive",
       "kind": "adr",
       "title": "Who may act, as the roles give it",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "context": "Who may act on Trame's repository was set by hand on GitHub, and changes with each contributor who joins; the graph already says who holds each role, and each actor's login there.",
@@ -12435,7 +12473,7 @@
       "id": "sdlc.PeopleOnTheMachine",
       "kind": "binding",
       "title": "GitHub's members, on the machine",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame"
       }
@@ -12444,7 +12482,7 @@
       "id": "sdlc.PeopleRead",
       "kind": "check",
       "title": "Who holds which role, read from GitHub",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame"
       }
@@ -12473,7 +12511,7 @@
       "id": "sdlc.PeopleSet",
       "kind": "shipment",
       "title": "Who holds which role, as the graph gives it",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "target": "github",
@@ -12485,6 +12523,15 @@
       "kind": "check",
       "title": "trame plan runs in the engine",
       "status": "unknown",
+      "fields": {
+        "owner": "trame"
+      }
+    },
+    {
+      "id": "sdlc.PreparedWhereTheyWork",
+      "kind": "binding",
+      "title": "What a person lacks, prepared where they work",
+      "status": "held",
       "fields": {
         "owner": "trame"
       }
@@ -23935,6 +23982,16 @@
       "kind": "assembledBy"
     },
     {
+      "from": "releases.G187",
+      "to": "architecture.TrameCli",
+      "kind": "component"
+    },
+    {
+      "from": "releases.G187",
+      "to": "releases.G186",
+      "kind": "assembledBy"
+    },
+    {
       "from": "releases.G19",
       "to": "architecture.TrameCli",
       "kind": "component"
@@ -26375,6 +26432,26 @@
       "kind": "policy"
     },
     {
+      "from": "sdlc.JoinedWhereTheyWork",
+      "to": "product.ExecutableSpecification",
+      "kind": "serves"
+    },
+    {
+      "from": "sdlc.JoinedWhereTheyWork",
+      "to": "sdlc.PreparedWhereTheyWork",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "sdlc.JoinedWhereTheyWork",
+      "to": "sdlc.KeysAndAccountsOnTheMachine",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "sdlc.KeysAndAccountsOnTheMachine",
+      "to": "architecture.Local",
+      "kind": "environments"
+    },
+    {
       "from": "sdlc.KeysAsPublished",
       "to": "sdlc.Maintainers",
       "kind": "by"
@@ -27008,6 +27085,11 @@
       "from": "sdlc.PlanRunsInTheEngine",
       "to": "sdlc.Maintainers",
       "kind": "by"
+    },
+    {
+      "from": "sdlc.PreparedWhereTheyWork",
+      "to": "architecture.Local",
+      "kind": "environments"
     },
     {
       "from": "sdlc.PublishedFromTheRoot",

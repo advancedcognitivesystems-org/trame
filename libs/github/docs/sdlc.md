@@ -149,13 +149,15 @@ The library as its people write it: what a version freezes, and what projects im
 - Path: `src`
 - Leaves out the modules: `packages`, `releases`, `sdlc`, `taken`
 
-Built 28 December 2026 by claude, fingerprint `25b582eea584ca8b2bf812382ac90c436f422ccd5159ee026b8c0b0d2484f94b`.
+Built 28 December 2026 by claude, fingerprint `e3eb01b2cdd33ce782b01d398a5119d1b8dc2f01e7227d4b093eeb9bdd8037cc`.
 
 Shipped by [The next version](#NextVersion) 26 December 2026, fingerprint `abd0bcfc7b60b0057dec739346e8df4b0416916b9523e4f5425f36417fffb5a2`.
 
 Shipped by [The next version](#NextVersion) 27 December 2026, fingerprint `8e7736ebf5c887fdc21f577e3fb0048b39e9cbceb061254e7034ba7cfb22e8ce`.
 
 Shipped by [The next version](#NextVersion) 28 December 2026, fingerprint `25b582eea584ca8b2bf812382ac90c436f422ccd5159ee026b8c0b0d2484f94b`.
+
+Shipped by [The next version](#NextVersion) 28 December 2026, fingerprint `e3eb01b2cdd33ce782b01d398a5119d1b8dc2f01e7227d4b093eeb9bdd8037cc`.
 
 - Owner: trame
 - A version of the project: true
@@ -178,7 +180,7 @@ A version of the strategies of GitHub, for the projects that import it: shipped 
 |---|---|---|
 | [The strategies of GitHub](#TheLibrary) | **held** | shipped |
 
-Shipped 28 December 2026 by claude; its dossier: `evidence/shipments/NextVersion-2026-12-28-cfee6679.json`.
+Shipped 28 December 2026 by claude; its dossier: `evidence/shipments/NextVersion-2026-12-28-fab5af2f.json`.
 
 - Owner: trame
 - Ships: [The strategies of GitHub](#TheLibrary)

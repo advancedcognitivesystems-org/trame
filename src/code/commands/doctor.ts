@@ -8,14 +8,13 @@
 // g185): what the project's add-ons to std's PersonNeeds ask of their actor as declared that day, its tokens first; a
 // name no actor answers to fails, and a runner a workflow starts is asked like anyone.
 
-import { ActorField, KeptCommandPoints, KindName, type MachineNeed, type PersonNeed, type ProvidedBy, type TokenDeclared } from "../../../trame/kernel"
+import { KeptCommandPoints, personAsked, type MachineNeed, type PersonNeed, type ProvidedBy } from "../../../trame/kernel"
 import type { Handler } from "../../../kinds/entry-point"
 import type { Terminal } from "../../architecture"
 import type { CommandMessages } from "../../messages"
 import type { Api as PreparationApi } from "./preparation"
 import type { Api as AddOnsApi } from "./add-ons"
 import type { Api as ActorNamedApi } from "./actor-named"
-import type { ValueTypes } from "#std/algebra"
 
 export interface Deps {
   /** The status the command returns to the system (POSIX). */
@@ -29,7 +28,6 @@ export interface Deps {
   addOns: AddOnsApi
   /** The actor --by names, by its handle or an identity (since g185). */
   named: ActorNamedApi
-  values: ProvidedBy<typeof ValueTypes>
 }
 
 const body = (deps: Deps): Handler => async (req) => {
@@ -66,19 +64,11 @@ const body = (deps: Deps): Handler => async (req) => {
     // The person who runs it, when the line names them (since g185): their actor as declared that day, the libraries' too.
     if (o.by !== undefined) {
       const g = ctx.c.graph
-      const handle = deps.named.handleOf(g, o.by)
-      const actor = g.all(KindName.actor).nodes().find((a) => a.field(ActorField.handle) === handle)
-      if (actor === undefined) {
+      const person = personAsked(g, deps.named.handleOf(g, o.by))
+      if (person === undefined) {
         terminal.write(messages.doctorFails(messages.doctorNoActor(o.by)))
         results.push(false)
       } else {
-        const record = <T>(field: string): Readonly<Record<string, T>> => {
-          const value = actor.field(field)
-          return deps.values.isObject(value) ? (value as Readonly<Record<string, T>>) : {}
-        }
-        const declared = actor.field(ActorField.keys)
-        const keys = Array.isArray(declared) ? declared.filter(deps.values.isText) : []
-        const person = { handle, identities: record<string>(ActorField.identities), keys, tokens: record<TokenDeclared>(ActorField.tokens), today: ctx.c.today }
         const asked = await deps.addOns.wired<PersonNeed>(ctx.c, o.root, KeptCommandPoints.person, o.envName)
         if (asked.refused) {
           terminal.write(asked.refused)

@@ -1464,6 +1464,29 @@ export const GitConfigOfTheWorkspace = implementation({
   body: code.file("./code/platform/git-config-of-the-workspace.ts"),
 })
 
+/** What a person's git configuration is given where they work (std 0.65.0). */
+export interface GitSettingsWriting {
+  /** Sets a variable in the repository's own configuration: whether git set it. */
+  write(name: string, value: string): boolean
+}
+
+/**
+ * Git's settings, given where the person works
+ * What trame join sets of git's configuration in the repository it runs in, the repository's own (std 0.65.0).
+ */
+export const GitSettingsWritten = port<GitSettingsWriting>({ owner: "trame", declaredEffects: { write: ["write", "process"] } })
+
+/**
+ * Git's configuration written in the repository
+ * Sets a variable by git config --local, in the repository the command runs in, never the person's own configuration
+ * (std 0.65.0).
+ */
+export const GitConfigWrittenLocally = implementation({
+  owner: "trame", implements: [GitSettingsWritten],
+  deps: { git: GitCommandLine, config: GitConfiguration, cli: NodeCli, exit: ExitStatus },
+  body: code.file("./code/platform/git-config-written-locally.ts"),
+})
+
 /** What a scenario sets of git's settings kept in memory. */
 export interface GitSettingsScript {
   set(name: string, value: string): void
@@ -1480,11 +1503,12 @@ export const GitSettingsKept = port<GitSettingsScript>({ owner: "trame", declare
  * In a scenario, git's configuration holds what the scenario sets, nothing else (std 0.64.0).
  */
 export const GitSettingsInMemory = fn({
-  owner: "trame", implements: [GitSettings, GitSettingsKept], serves: [RealizedOnce],
+  owner: "trame", implements: [GitSettings, GitSettingsKept, GitSettingsWritten], serves: [RealizedOnce],
   body: () => {
     const values = new Map<string, string>()
     return {
       get: (name: string) => values.get(name),
+      write: (name: string, value: string) => values.set(name, value).has(name),
       set: (name: string, value: string) => void values.set(name, value),
       unset: (name: string) => void values.delete(name),
     }
@@ -1501,5 +1525,5 @@ export const GitReadWhereThePersonWorks = adr({
   consequences: "GitSettings reads one variable as git reads it there: GitConfigOfTheWorkspace by git config --get where a command runs, GitSettingsInMemory in a scenario; what checks a person's workspace reads it, never a file of git's.",
   rejected: { "git's files read by hand": "git's order of its files (the repository's, the person's, the system's, an include) is git's to say" },
   serves: [RealizedOnce],
-  appliedBy: [GitConfigOfTheWorkspace, GitSettingsInMemory, GitSettings],
+  appliedBy: [GitConfigOfTheWorkspace, GitSettingsInMemory, GitSettings, GitConfigWrittenLocally, GitSettingsWritten],
 })

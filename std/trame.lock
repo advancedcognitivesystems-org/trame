@@ -55,6 +55,12 @@
       "consequences": "9ed1d3bd",
       "rejected": "d93bcf0e"
     },
+    "commands.JoinedActByAct": {
+      "statement": "b3c70acc",
+      "context": "191e9b08",
+      "consequences": "7be8ad5a",
+      "rejected": "39575412"
+    },
     "commands.OnboardingOfTheGraph": {
       "statement": "33f2463f",
       "context": "cd9ef03c",
@@ -362,6 +368,10 @@
       "context": "2fddd3d8",
       "consequences": "3e2c5cdd",
       "rejected": "3ceed182"
+    },
+    "scenarios.JoinScenarioData": {
+      "statement": "0d1d751d",
+      "rejected": "6a09e667"
     },
     "scenarios.MembersPlayedInMemory": {
       "statement": "9a8c2ba2",

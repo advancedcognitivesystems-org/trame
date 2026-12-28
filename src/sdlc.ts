@@ -25,7 +25,7 @@ import {
 } from "#std/tooling"
 import { Adapter, Strategy, Command, Plugin } from "#std/patterns"
 import { SystemSupported, NodeRecentEnough, GitInstalled, WhatTheMachineRuns, type MachineRequired } from "#machine/machine"
-import { OpenPullRequest, MergePullRequest, Propagate, PullRequestSettings, PropagationSettings, MakeSite, SiteSettings, Onboard, OnboardingSettings } from "#std/commands"
+import { OpenPullRequest, MergePullRequest, Propagate, PullRequestSettings, PropagationSettings, MakeSite, SiteSettings, Onboard, Join, OnboardingSettings } from "#std/commands"
 import { ProjectInTheEngine, TheProject, EvidenceInTheEngine } from "#std/engine"
 import { PublishOnNpm, PublishAllOnNpm, TrustOnNpm, TrustAllOnNpm, OntoNpm, FrozenVersions } from "#npm/publication"
 import { implementation } from "../kinds/implementation"
@@ -62,10 +62,10 @@ import { TheOperators } from "#std/access"
 import { GitHubWorkflow, type WorkflowSettings } from "#ci/github"
 import { RepositoryApi, RepositoryKept, RepositoryCompared, GitHubCliRepository, RepositoryInMemory } from "#std/repository"
 import type { RepositorySettings, RepositoryState } from "#std/repository"
-import { PlatformMembers, MembersCompared, MembersInMemory, MembersKept, IdentityPlaces, MembersDecided, TokenInAFile, GitConfigOfTheWorkspace, type MemberRight } from "#std/repository"
+import { PlatformMembers, MembersCompared, MembersInMemory, MembersKept, IdentityPlaces, MembersDecided, TokenInAFile, GitConfigOfTheWorkspace, GitConfigWrittenLocally, type MemberRight } from "#std/repository"
 import { MembersOnGitHub } from "#github/members"
-import { GitHubAccess, TokenOfGitHubsCommandLine, CommitAddressOnGitHub } from "#github/access"
-import { SignsAsTheirs } from "#signatures/workspace"
+import { GitHubAccess, TokenOfGitHubsCommandLine, CommitAddressOnGitHub, AddressPrepared, UsersOfGitHubsApi } from "#github/access"
+import { SignsAsTheirs, SigningPrepared, KeysOfSshDirectory } from "#signatures/workspace"
 import { amend } from "../kinds/amendment"
 import { removal } from "../kinds/removal"
 import { repeal } from "../kinds/repeal"
@@ -899,7 +899,7 @@ export const TokensAskedWhereTheyWork = adr({
  */
 export const AccessAsked = check({
   owner: "trame", on: [], command: EngineCommand.doctor, by: Maintainers,
-  verifies: [GitHubAccess, TokenInAFile, RightsOnItsRepository, SignsAsTheirs, CommitAddressOnGitHub, GitConfigOfTheWorkspace],
+  verifies: [GitHubAccess, TokenInAFile, RightsOnItsRepository, SignsAsTheirs, CommitAddressOnGitHub, GitConfigOfTheWorkspace, UsersOfGitHubsApi],
 })
 
 /**
@@ -907,7 +907,38 @@ export const AccessAsked = check({
  * Where Trame's commands run, git's configuration is read where the command runs: the repository's own over the
  * person's (std's GitConfigOfTheWorkspace).
  */
-export const GitOfTheWorkspace = binding({ owner: "trame", chooses: [GitConfigOfTheWorkspace], environments: [Local], follows: [Adapter] })
+export const GitOfTheWorkspace = binding({ owner: "trame", chooses: [GitConfigOfTheWorkspace, GitConfigWrittenLocally], environments: [Local], follows: [Adapter] })
+
+/**
+ * Keys and accounts, where the person works
+ * Where Trame's commands run, a person's keys are those of their SSH directory (libs/signatures' KeysOfSshDirectory),
+ * and GitHub's accounts are read from its public API (libs/github's UsersOfGitHubsApi).
+ */
+export const KeysAndAccountsOnTheMachine = binding({ owner: "trame", chooses: [KeysOfSshDirectory, UsersOfGitHubsApi], environments: [Local], follows: [Adapter] })
+
+/**
+ * What a person lacks, prepared where they work
+ * Where Trame's commands run, trame join prepares what the person's workspace lacks to sign as them
+ * (libs/signatures' SigningPrepared), then the address of their commits (libs/github's AddressPrepared).
+ */
+export const PreparedWhereTheyWork = binding({ owner: "trame", chooses: [SigningPrepared, AddressPrepared], environments: [Local], follows: [Plugin] })
+
+/**
+ * A person joins where they work
+ * Decided by ghalaax on 28 December, with the onboarding: trame join prepares what doctor finds lacking, a question per
+ * act, the actor's declaration written in its module and the person's pull request opened (the next steps).
+ */
+export const JoinedWhereTheyWork = adr({
+  owner: "trame",
+  context: "doctor --by says what a person lacks where they work and the line that corrects it; on rtx2, git's own configuration is ghalaax's, and a newcomer's first commit would be signed with whatever key their machine holds.",
+  consequences: "trame join (std's, in Local) asks, act by act, what Trame's preparations say the person lacks: git here signing each commit with a key they declare, held in their SSH directory or made for them, never the one git signs with now; the address GitHub verifies for them. It writes only this repository's configuration of git, and a key in ~/.ssh when asked; then asks the machine for them.",
+  rejected: {
+    "doctor corrects what it finds": "decided by ghalaax on 28 December: doctor asks, join makes",
+    "The key git signs with now declared as theirs": "on a shared machine it is another's (rtx2's is ghalaax's)",
+  },
+  serves: [ExecutableSpecification],
+  appliedBy: [PreparedWhereTheyWork, KeysAndAccountsOnTheMachine],
+})
 
 /**
  * Each person's workspace signs as them
@@ -1478,11 +1509,11 @@ export const CommandsOfStd = binding({
  * onboard (std 0.58.0, its steps the graph's since 0.60.0), where Trame's commands run on a person's machine: it is typed
  * without naming an environment (since g182). A session of Claude Code onboards nobody: it holds no person's
  * credentials on GitHub or npm. What awaits a person's act is asked at their terminal and given through the engine
- * (std 0.61.0).
+ * (std 0.61.0); and join (std 0.65.0), which prepares what the person lacks there, act by act.
  */
 export const OnboardingOfStd = binding({
   owner: "trame",
-  chooses: [Onboard, OurOnboarding, QuestionsAtTheTerminal, EvidenceInTheEngine],
+  chooses: [Onboard, Join, OurOnboarding, QuestionsAtTheTerminal, EvidenceInTheEngine],
   environments: [Local],
   follows: [Command],
   serves: [ExecutableSpecification],

@@ -2,13 +2,14 @@
 
 *The choices that shape the product without being values, in force on 28 December 2026: why each was taken, what was rejected, and the nodes that apply it.*
 
-> **5 architecture decisions, 1 held by the nodes that apply them**
+> **6 architecture decisions, 3 held by the nodes that apply them**
 
 | Decision | Status | Applied by |
 |---|---|---|
 | [A person's access, asked of GitHub by its command line](access.md#AccessByGitHubsCommandLine) | unknown | [A person's access on GitHub](access.md#GitHubAccess), [The token GitHub's command line holds](access.md#TokenOfGitHubsCommandLine) |
-| [Commits that GitHub shows verified](access.md#CommitsVerifiedByTheirAddress) | unknown | [The address of a person's commits, as GitHub verifies it](access.md#CommitAddressOnGitHub) |
+| [Commits that GitHub shows verified](access.md#CommitsVerifiedByTheirAddress) | **held** | [The address a person's commits should carry](access.md#AddressExpected), [The address of a person's commits, prepared](access.md#AddressPrepared), [The address of a person's commits, as GitHub verifies it](access.md#CommitAddressOnGitHub), [GitHub's users, by its public API](access.md#UsersOfGitHubsApi) |
 | [GitHub's members, by its command line](members.md#MembersByGitHubsCommandLine) | unknown | [Members on GitHub, by its command line](members.md#MembersOnGitHub) |
+| [Played in memory](scenarios.md#PlayedInMemory) | **held** | [Asked and prepared, in the scenarios](scenarios.md#AddressAskedAndPrepared), [In memory](scenarios.md#InMemory), [The language's judgment, in the scenarios](scenarios.md#JudgedAsTheLanguageSays) |
 | [What people decided is merged by a person](sdlc.md#MergedByPeopleWhenTheyDecided) | **held** | [Merged once it holds, unless people decided](sdlc.md#OurWayOfMerging) |
 | [Taken from the libraries](taken.md#TakenFromTheLibraries) | **unknown** | [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken), [What the libraries offer, taken: ThePageInABrowser](taken.md#PageTaken), [What libs/npm offers, taken: PublishedFromAMachine](taken.md#PublishedTaken) |
 
@@ -18,7 +19,7 @@
 
 ### A person's access, asked of GitHub by its command line
 
-`AccessByGitHubsCommandLine` · `src/access.ts:102` · published
+`AccessByGitHubsCommandLine` · `src/access.ts:107` · published
 
 What a person's token may do on GitHub is GitHub's to say: its command line asks it with the token, as std's adapters of GitHub do.
 
@@ -39,7 +40,7 @@ Consequences: GitHubAccess asks GitHub's API by gh, with the token read where th
 
 ### Commits that GitHub shows verified
 
-`CommitsVerifiedByTheirAddress` · `src/access.ts:151` · published
+`CommitsVerifiedByTheirAddress` · `src/access.ts:233` · status: **held** · published
 
 Decided by ghalaax on 28 December: the address of a person's commits is the one GitHub gives their account, unless their actor declares another.
 
@@ -54,7 +55,7 @@ Consequences: CommitAddressOnGitHub reads the address git gives the person's com
 
 - Decided by: trame
 - Serves: [GitHub, a provider](product.md#GitHubAProvider)
-- Applied by: [The address of a person's commits, as GitHub verifies it](access.md#CommitAddressOnGitHub)
+- Applied by: [The address of a person's commits, as GitHub verifies it](access.md#CommitAddressOnGitHub), [The address of a person's commits, prepared](access.md#AddressPrepared), [GitHub's users, by its public API](access.md#UsersOfGitHubsApi), [The address a person's commits should carry](access.md#AddressExpected)
 
 ## GitHub · Members
 
@@ -78,6 +79,28 @@ Consequences: MembersOnGitHub reads a repository's collaborators and gives a rol
 - Decided by: trame
 - Serves: [GitHub, a provider](product.md#GitHubAProvider)
 - Applied by: [Members on GitHub, by its command line](members.md#MembersOnGitHub)
+
+## GitHub · Scenarios
+
+<a id="PlayedInMemory"></a>
+
+### Played in memory
+
+`PlayedInMemory` · `src/scenarios.ts:69` · status: **held** · published
+
+GitHub answers only on the network, and a person's git is theirs: the scenarios say both.
+
+Context: GitHub's API answers only on the network, and its accounts are other people's; a person's git configuration is theirs, on their machine.
+
+Consequences: The scenarios choose UsersInMemory and std's GitSettingsInMemory in Test, and reach doctor's and join's add-ons through their extension points, as a project that takes them does.
+
+| Rejected | Why |
+|---|---|
+| GitHub's API in the scenarios | a build would need the network, and its answers would change with GitHub |
+
+- Decided by: trame
+- Serves: [GitHub, a provider](product.md#GitHubAProvider)
+- Applied by: [The language's judgment, in the scenarios](scenarios.md#JudgedAsTheLanguageSays), [In memory](scenarios.md#InMemory), [Asked and prepared, in the scenarios](scenarios.md#AddressAskedAndPrepared)
 
 ## GitHub · SDLC
 

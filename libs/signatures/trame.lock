@@ -87,6 +87,16 @@
       "statement": "baadb1db",
       "rejected": "6a09e667"
     },
+    "workspace.NewSigningKey": {
+      "statement": "d1afffd2",
+      "rejected": "7bbaed3d"
+    },
+    "workspace.PreparedToSign": {
+      "statement": "9e154e37",
+      "context": "e98a30eb",
+      "consequences": "8438f216",
+      "rejected": "f1f31951"
+    },
     "workspace.SignedCommits": {
       "statement": "dc131dae",
       "constants": "9c99d65e",
@@ -98,6 +108,12 @@
       "context": "e30f8dc7",
       "consequences": "99ffca20",
       "rejected": "464bb0b1"
+    },
+    "workspace.SshKeyMaking": {
+      "statement": "a9a11d0d",
+      "constants": "fae76f3e",
+      "source": "f72dad01",
+      "url": "aa9cf8ce"
     },
     "workspace.WorkspaceSamples": {
       "statement": "c59624ae",
