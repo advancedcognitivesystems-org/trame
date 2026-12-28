@@ -1,12 +1,12 @@
 # Owners
 
-*What each person must decide, settle or watch on 27 December 2026, and what they own.*
+*What each person must decide, settle or watch on 28 December 2026, and what they own.*
 
 | Owner | To decide or settle | Errors | To watch | Owns |
 |---|---|---|---|---|
 | Trame's maintainers | 0 | 0 | 5 | 0 |
 | claude | 0 | 0 | 0 | 18 |
-| trame | 0 | 0 | 21 | 819 |
+| trame | 0 | 0 | 15 | 819 |
 
 <a id="Trame's maintainers"></a>
 
@@ -67,18 +67,12 @@ Nothing to decide or watch.
 | warning | `shipment-awaits` | To ship: trame plan runs in the engine is unknown | [Into the main branch](sdlc.md#IntoMain) | trame |  |
 | warning | `shipment-awaits` | To ship: The person's access is asked is unknown | [Into the main branch](sdlc.md#IntoMain) | trame |  |
 | warning | `shipment-awaits` | To ship: The person's access is asked is unknown | [The next generation](sdlc.md#NextGeneration) | trame |  |
-| warning | `artifact-stale` | Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again | [The npm workflow](sdlc.md#NpmWorkflow) | trame |  |
 | warning | `shipment-awaits` | To ship: The engine is unknown | [On npm](sdlc.md#OnNpm) | trame |  |
-| warning | `artifact-stale` | Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again | [The pull requests' workflow](sdlc.md#PullRequestWorkflow) | trame |  |
 | warning | `amendment-awaits-approval` | Awaits the approval of trame, who answers for “The repository's projects” | [libs/github joins the repository's projects](sdlc.md#RepositoryProjectsAmendment6) | trame |  |
 | warning | `amendment-awaits-approval` | Awaits the approval of trame, who answers for “The repository's projects” | [The workflows' shipments, named as nodes](sdlc.md#RepositoryProjectsAmendment7) | trame |  |
 | warning | `shipment-awaits` | To ship: The repository is read from GitHub is unknown | [The repository as decided](sdlc.md#RepositorySet) | trame |  |
-| warning | `shipment-awaits` | To ship: The npm workflow is unknown | [The files that run it elsewhere](sdlc.md#RunnersWritten) | trame |  |
-| warning | `shipment-awaits` | To ship: The pull requests' workflow is unknown | [The files that run it elsewhere](sdlc.md#RunnersWritten) | trame |  |
-| warning | `shipment-awaits` | To ship: The site's workflow is unknown | [The files that run it elsewhere](sdlc.md#RunnersWritten) | trame |  |
 | warning | `artifact-not-built` | Not built yet: trame ship builds it | [The repository's site](sdlc.md#SiteFiles) | trame |  |
 | warning | `shipment-awaits` | To ship: The repository's site is unknown | [The site on GitHub Pages](sdlc.md#SiteOnPages) | trame |  |
-| warning | `artifact-stale` | Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again | [The site's workflow](sdlc.md#SiteWorkflow) | trame |  |
 | warning | `artifact-stale` | Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again | [The engine](sdlc.md#TheEngine) | trame |  |
 
 ### Owns
@@ -791,7 +785,7 @@ Nothing to decide or watch.
 | [The next generation](sdlc.md#NextGeneration) | Shipment | **unknown** |
 | [The repository on npm](sdlc.md#NpmSet) | Shipment | **held** |
 | [How a generation is published on npm](sdlc.md#NpmSettings) | Decision |  |
-| [The npm workflow](sdlc.md#NpmWorkflow) | Artefact | **unknown** |
+| [The npm workflow](sdlc.md#NpmWorkflow) | Artefact | **held** |
 | [The onboarding Trame takes from std](sdlc.md#OnboardingOfStd) | Technical choice | **unknown** |
 | [One site, made from the graphs](sdlc.md#OneSiteFromTheGraphs) | Architecture decision | **unknown** |
 | [On npm](sdlc.md#OnNpm) | Shipment | **unknown** |
@@ -822,7 +816,7 @@ Nothing to decide or watch.
 | [trame plan runs in the engine](sdlc.md#PlanRunsInTheEngine) | Check | **unknown** |
 | [The repository brought onto npm by one command](sdlc.md#PublishedFromTheRoot) | Architecture decision | **unknown** |
 | [How a pull request is checked on GitHub](sdlc.md#PullRequestsOnGitHub) | Decision |  |
-| [The pull requests' workflow](sdlc.md#PullRequestWorkflow) | Artefact | **unknown** |
+| [The pull requests' workflow](sdlc.md#PullRequestWorkflow) | Artefact | **held** |
 | [What a project of Trame's repository reads](sdlc.md#ReadAsTheRepositorySays) | Function | **held** |
 | [What a project reads, as the repository says](sdlc.md#ReadsOfTheRepository) | Technical choice | **held** |
 | [What a project reads is said once](sdlc.md#ReadsSaidOnce) | Architecture decision | **held** |
@@ -835,7 +829,7 @@ Nothing to decide or watch.
 | [The repository's work on a machine](sdlc.md#RepositoryWorkOnAMachine) | Technical choice | **unknown** |
 | [The rights Trame's roles give on GitHub](sdlc.md#RightsOnGitHub) | Decision |  |
 | [The rights Trame's roles give on its repository](sdlc.md#RightsOnItsRepository) | Function | **unknown** |
-| [The files that run it elsewhere](sdlc.md#RunnersWritten) | Shipment | **unknown** |
+| [The files that run it elsewhere](sdlc.md#RunnersWritten) | Shipment | **held** |
 | [The SDLC in memory](sdlc.md#SdlcInMemory) | Technical choice | **held** |
 | [The SDLC on the machine](sdlc.md#SdlcOnTheMachine) | Technical choice | **unknown** |
 | [What the programs of Trame's SDLC say](sdlc.md#SdlcWords) | Message catalog |  |
@@ -848,7 +842,7 @@ Nothing to decide or watch.
 | [The site's workflow installs nothing of Poselia's](sdlc.md#SiteOnGitHubAmendment3) | Amendment | in force |
 | [The site on GitHub Pages](sdlc.md#SiteOnPages) | Shipment | **unknown** |
 | [Poselia apart from the site](sdlc.md#SitePartsRepealed) | Repeal | in force |
-| [The site's workflow](sdlc.md#SiteWorkflow) | Artefact | **unknown** |
+| [The site's workflow](sdlc.md#SiteWorkflow) | Artefact | **held** |
 | [What it states, published](sdlc.md#StatementsPublished) | Obligation |  |
 | [The engine](sdlc.md#TheEngine) | Artefact | **unknown** |
 | [The engine on npm](sdlc.md#TheEngineOnNpm) | Architecture decision | **unknown** |

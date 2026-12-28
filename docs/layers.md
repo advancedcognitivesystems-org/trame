@@ -1,6 +1,6 @@
 # Layers
 
-*The graph in force on 27 December 2026, ordered by distance to the goals.*
+*The graph in force on 28 December 2026, ordered by distance to the goals.*
 
 ```mermaid
 flowchart TB
@@ -766,7 +766,7 @@ flowchart TB
     n710["The next generation<br/><small>Shipment</small>"]:::unknown
     n711["The repository on npm<br/><small>Shipment</small>"]:::held
     n712["How a generation is published on npm<br/><small>Decision</small>"]:::neutral
-    n713["The npm workflow<br/><small>Artefact</small>"]:::unknown
+    n713["The npm workflow<br/><small>Artefact</small>"]:::held
     n714["The onboarding Trame takes from std<br/><small>Technical choice</small>"]:::unknown
     n715["One site, made from the graphs<br/><small>Architecture decision</small>"]:::unknown
     n716["On npm<br/><small>Shipment</small>"]:::unknown
@@ -799,7 +799,7 @@ flowchart TB
     n743["The pull requests' workflow installs nothing besides<br/><small>Removal</small>"]:::neutral
     n744["The repository brought onto npm by one command<br/><small>Architecture decision</small>"]:::unknown
     n745["How a pull request is checked on GitHub<br/><small>Decision</small>"]:::neutral
-    n746["The pull requests' workflow<br/><small>Artefact</small>"]:::unknown
+    n746["The pull requests' workflow<br/><small>Artefact</small>"]:::held
     n747["What a project of Trame's repository reads<br/><small>Function</small>"]:::held
     n748["What a project reads, as the repository says<br/><small>Technical choice</small>"]:::held
     n749["What a project reads is said once<br/><small>Architecture decision</small>"]:::held
@@ -819,7 +819,7 @@ flowchart TB
     n763["The repository's work on a machine<br/><small>Technical choice</small>"]:::unknown
     n764["The rights Trame's roles give on GitHub<br/><small>Decision</small>"]:::neutral
     n765["The rights Trame's roles give on its repository<br/><small>Function</small>"]:::unknown
-    n766["The files that run it elsewhere<br/><small>Shipment</small>"]:::unknown
+    n766["The files that run it elsewhere<br/><small>Shipment</small>"]:::held
     n767["The SDLC in memory<br/><small>Technical choice</small>"]:::held
     n768["The SDLC on the machine<br/><small>Technical choice</small>"]:::unknown
     n769["What the programs of Trame's SDLC say<br/><small>Message catalog</small>"]:::neutral
@@ -834,7 +834,7 @@ flowchart TB
     n778["The site's workflow installs nothing of Poselia's<br/><small>Amendment</small>"]:::neutral
     n779["The site on GitHub Pages<br/><small>Shipment</small>"]:::unknown
     n780["Poselia apart from the site<br/><small>Repeal</small>"]:::neutral
-    n781["The site's workflow<br/><small>Artefact</small>"]:::unknown
+    n781["The site's workflow<br/><small>Artefact</small>"]:::held
     n782["What it states, published<br/><small>Obligation</small>"]:::neutral
     n783["The engine<br/><small>Artefact</small>"]:::unknown
     n784["The engine on npm<br/><small>Architecture decision</small>"]:::unknown

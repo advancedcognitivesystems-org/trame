@@ -34,6 +34,15 @@ export const GhalaaxSigningKeyAtEveryDate = amend(Ghalaax, { keys: ["ssh-ed25519
 })
 
 /**
+ * ghalaax's token on GitHub
+ * The token ghalaax acts with on GitHub, which its command line keeps for his login (gh auth login): what trame doctor
+ * --by ghalaax asks GitHub of (g185). Without an end, as gh's login has none; without a date, as his key.
+ */
+export const GhalaaxTokenOnGitHub = amend(Ghalaax, { tokens: { github: { lives: "gh" } } }, {
+  owner: "ghalaax", why: "ghalaax declares where his token on GitHub lives; written at his word by claude on 28 December",
+})
+
+/**
  * Claude
  * An agent, Anthropic's model, who writes Trame with ghalaax and gives the evidence of what it runs, in its own name.
  */

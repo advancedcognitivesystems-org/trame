@@ -953,5 +953,62 @@
     "by": "claude",
     "signature": "attribution",
     "seal": "30af8f55781c89c7bec6cab4fb2a53108e3f2b111dad7d8183f61ded5fc2d0f1"
+  },
+  {
+    "node": "sdlc.NpmWorkflow",
+    "at": "2026-12-28",
+    "source": "built",
+    "value": 1,
+    "fingerprint": "6ab7f6d529095ff31b6477cfaff3a5cad7f569b0973bc571387f074cd0ba4372",
+    "code": "94498fe8",
+    "by": "claude",
+    "engine": "261e75b9002892a2",
+    "signature": "attribution",
+    "seal": "848362d4d37fe97cbbd7799a6d21b9fe56cf19b8c372ed46d1801f8f8b02e507"
+  },
+  {
+    "node": "sdlc.NpmWorkflow",
+    "at": "2026-12-28",
+    "source": "shipped",
+    "value": 1,
+    "fingerprint": "6ab7f6d529095ff31b6477cfaff3a5cad7f569b0973bc571387f074cd0ba4372",
+    "subject": "sdlc.RunnersWritten",
+    "by": "claude",
+    "signature": "attribution",
+    "seal": "f50815865dda1342df48e1ba231952ad6dc3e9738476897fd80ab83e41be9bf6"
+  },
+  {
+    "node": "sdlc.PullRequestWorkflow",
+    "at": "2026-12-28",
+    "source": "built",
+    "value": 1,
+    "fingerprint": "234348e08923972a349778cf5dd6727fddaa6d249cc1636378cefd1437aa8c4c",
+    "code": "ab34748c",
+    "by": "claude",
+    "engine": "261e75b9002892a2",
+    "signature": "attribution",
+    "seal": "337ca3f9a2f09eb5736400bdbd7c635e95c493803052728720744ddd8f17ce3c"
+  },
+  {
+    "node": "sdlc.PullRequestWorkflow",
+    "at": "2026-12-28",
+    "source": "shipped",
+    "value": 1,
+    "fingerprint": "234348e08923972a349778cf5dd6727fddaa6d249cc1636378cefd1437aa8c4c",
+    "subject": "sdlc.RunnersWritten",
+    "by": "claude",
+    "signature": "attribution",
+    "seal": "b3f69aa14b23f027e34c041ae081ce497a0f685115b26fc4133b0b6d893e8fe4"
+  },
+  {
+    "node": "sdlc.RunnersWritten",
+    "at": "2026-12-28",
+    "source": "shipped",
+    "value": 1,
+    "fingerprint": "ac9d552e",
+    "url": "evidence/shipments/RunnersWritten-2026-12-28-ac9d552e.json",
+    "by": "claude",
+    "signature": "attribution",
+    "seal": "8a71f94f463006dcdbdb5bdd311017819ababd4ad342ac0f32604c50d43d1228"
   }
 ]

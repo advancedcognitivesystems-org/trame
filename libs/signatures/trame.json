@@ -19,7 +19,7 @@
     },
     "team": {
       "at": ".trame/team",
-      "version": "0.4.7"
+      "version": "0.4.8"
     },
     "std": {
       "at": ".trame/std",

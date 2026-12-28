@@ -1,12 +1,12 @@
 # Owners
 
-*What each person must decide, settle or watch on 27 December 2026, and what they own.*
+*What each person must decide, settle or watch on 28 December 2026, and what they own.*
 
 | Owner | To decide or settle | Errors | To watch | Owns |
 |---|---|---|---|---|
 | claude | 0 | 0 | 0 | 3 |
-| ghalaax | 0 | 0 | 1 | 9 |
-| trame | 0 | 0 | 0 | 32 |
+| ghalaax | 0 | 0 | 1 | 10 |
+| trame | 0 | 0 | 0 | 33 |
 
 <a id="claude"></a>
 
@@ -41,6 +41,7 @@ Nothing to decide or watch.
 | [ghalaax](people.md#Ghalaax) | Actor |  |
 | [ghalaax's signing key](people.md#GhalaaxSigningKey) | Amendment | in force |
 | [ghalaax's signing key, at every date](people.md#GhalaaxSigningKeyAtEveryDate) | Amendment | in force |
+| [ghalaax's token on GitHub](people.md#GhalaaxTokenOnGitHub) | Amendment | in force |
 | [The runner of GitHub Actions](people.md#GitHubRunner) | Actor |  |
 | [Trame's team](people.md#Trame) | Actor |  |
 
@@ -69,6 +70,7 @@ Nothing to decide or watch.
 | [Version 0.4.5](releases.md#R0_4_5) | Release |  |
 | [Version 0.4.6](releases.md#R0_4_6) | Release |  |
 | [Version 0.4.7](releases.md#R0_4_7) | Release |  |
+| [Version 0.4.8](releases.md#R0_4_8) | Release |  |
 | [What people decided is merged by a person](sdlc.md#MergedByPeopleWhenTheyDecided) | Architecture decision | **held** |
 | [The next version](sdlc.md#NextVersion) | Shipment | **held** |
 | [Merged once it holds, unless people decided](sdlc.md#OurWayOfMerging) | Technical choice | **held** |
