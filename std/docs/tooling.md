@@ -81,7 +81,7 @@ The origins a reference to a package names: by its path (a directory on the mach
 | tag | en-GB |
 
 - Decided by: trame
-- Language of: [What the library's commands say](commands.md#CommandWords), [What the engine's adapters say](engine.md#EngineWords), [What std says of a person's tokens](repository.md#AccessWords), [What a realization of this module says](running.md#RunningWords), [What the judgement of a token is checked by](scenarios.md#AccessChecks), [What std's exposures say of a line](#LineWords), [What a question says](#QuestionWords), [What the library's tools say](#ToolWords)
+- Language of: [What the library's commands say](commands.md#CommandWords), [What the engine's adapters say](engine.md#EngineWords), [What std says of a person's tokens](repository.md#AccessWords), [What a realization of this module says](running.md#RunningWords), [What the judgement of a token is checked by](scenarios.md#AccessChecks), [What the scenario of git's settings checks](scenarios.md#GitSettingsChecks), [What std's exposures say of a line](#LineWords), [What a question says](#QuestionWords), [What the library's tools say](#ToolWords)
 
 <a id="HeadlessChromium"></a>
 

@@ -2,7 +2,7 @@
 
 *The choices that shape the product without being values, in force on 28 December 2026: why each was taken, what was rejected, and the nodes that apply it.*
 
-> **6 architecture decisions, 5 held by the nodes that apply them**
+> **7 architecture decisions, 6 held by the nodes that apply them**
 
 | Decision | Status | Applied by |
 |---|---|---|
@@ -12,6 +12,7 @@
 | [What people decided is merged by a person](sdlc.md#MergedByPeopleWhenTheyDecided) | **held** | [Merged once it holds, unless people decided](sdlc.md#OurWayOfMerging) |
 | [Evidence sealed as its project chooses](seals.md#SealedByTheWaysChosen) | **held** | [Attribution](seals.md#Attribution), [Attribution, checked](seals.md#AttributionCheck), [Git's key for signing](seals.md#GitSigningKey), [The checks of seals](seals.md#SealChecks), [The ways of sealing](seals.md#SealWays), [Signatures](seals.md#Signatures), [The key at hand](seals.md#SigningKeys), [SSH signatures, checked](seals.md#SshSignatureCheck), [Signed by SSH key](seals.md#SshSignatures) |
 | [Taken from the libraries](taken.md#TakenFromTheLibraries) | **unknown** | [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken), [The library's keys command](taken.md#KeysCheckedHere), [What the libraries offer, taken: ThePageInABrowser](taken.md#PageTaken), [What libs/npm offers, taken: PublishedFromAMachine](taken.md#PublishedTaken) |
+| [A person's workspace signs as them](workspace.md#SignedWhereTheyWork) | **held** | [Git in the scenarios](workspace.md#GitOfTheScenarios), [What the scenarios ask of a person](workspace.md#NeedsOfTheScenarios), [The workspace signs as its person](workspace.md#SignsAsTheirs) |
 
 ## Signatures · Scenarios of the keys
 
@@ -145,3 +146,26 @@ Consequences: The project takes each composition whole in its environments; what
 - Serves: [Versions that hold](product.md#VersionsThatHold)
 - Applied by: [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken), [What the libraries offer, taken: ThePageInABrowser](taken.md#PageTaken), [The library's keys command](taken.md#KeysCheckedHere), [What libs/npm offers, taken: PublishedFromAMachine](taken.md#PublishedTaken)
 - Adopts: [The commands, taken whole](../.trame/commands/docs/compositions.md#CommandsTakenWhole), [The documents' choices, taken whole](../.trame/documents/docs/compositions.md#DocumentsTakenWhole), [Published from a machine, taken whole, under Trame's names](../.trame/npm/docs/publication.md#PublishedUnderTrameNames)
+
+## Signatures · Workspace
+
+<a id="SignedWhereTheyWork"></a>
+
+### A person's workspace signs as them
+
+`SignedWhereTheyWork` · `src/workspace.ts:186` · status: **held** · published
+
+Decided by ghalaax on 28 December, with the onboarding: trame doctor --by says whether git signs as the person where they work, and the line that corrects it.
+
+Context: A person's commits and evidence are signed by the key git signs with where they work: on rtx2, ghalaax's key in the machine's configuration and claude's in the repository's; a key their actor does not declare, or GitHub does not publish as theirs, signs nothing anyone counts.
+
+Consequences: SignsAsTheirs, an add-on of trame doctor --by, reads the key at hand (SigningKeys) and git's settings (std's GitSettings): each commit signed by SSH, with a key the actor declares, which each place they are known at publishes (PublishedKeys); it changes nothing, and says the line that corrects what is wrong.
+
+| Rejected | Why |
+|---|---|
+| doctor corrects git's configuration | decided by ghalaax on 28 December: doctor asks, and says the line; trame join will make what lacks |
+| Only the keys declared, checked at each merge (KeysAsPublished) | a workspace that signs with another key, or not at all, is found only when its records fail to count |
+
+- Decided by: trame
+- Serves: [Keys as their people publish them](product.md#KeysAsPublished)
+- Applied by: [The workspace signs as its person](workspace.md#SignsAsTheirs), [Git in the scenarios](workspace.md#GitOfTheScenarios), [What the scenarios ask of a person](workspace.md#NeedsOfTheScenarios)

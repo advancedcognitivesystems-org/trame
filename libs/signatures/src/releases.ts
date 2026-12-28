@@ -57,3 +57,29 @@ export const R0_3_0 = release({
   language: "shared",
   serves: [KeysAsPublished, SealedAsChosen, VersionsThatHold],
 })
+
+/**
+ * Version 0.4.0
+ */
+export const R0_4_0 = release({
+  owner: "trame",
+  version: "0.4.0",
+  date: "2026-12-28",
+  what: "Whether a person's workspace signs as them, an add-on of trame doctor --by (SignsAsTheirs): git signs each commit there by SSH, with a key their actor declares, published where they are known, or the line that corrects it; trame keys reads every actor the graph declares, a library's too (g186's actors)",
+  fingerprint: "3e11729cbe5c8f14",
+  language: "shared",
+  serves: [KeysAsPublished, SealedAsChosen, VersionsThatHold],
+})
+
+/**
+ * Version 0.4.1
+ */
+export const R0_4_1 = release({
+  owner: "trame",
+  version: "0.4.1",
+  date: "2026-12-28",
+  what: "The scenario of a person's workspace reaches SignsAsTheirs through PersonNeeds, as a project that takes it does: played again in Trame, it reached the add-on directly",
+  fingerprint: "0c5e8312b5ec0dd7",
+  language: "shared",
+  serves: [KeysAsPublished, SealedAsChosen, VersionsThatHold],
+})

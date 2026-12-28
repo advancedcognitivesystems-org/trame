@@ -528,7 +528,9 @@ written, refused to its author; `trame onboard` asks each owner, one question ea
 of the team that owns it too, libs/team's included (g184: the compilation says who answers for an owner). Since g185
 the machine is asked for the person who onboards: `trame doctor --by <handle>` reads each token their actor declares
 where it lives (a file only they read, gh's login) and asks the platform whose it is, what it holds and when it ends,
-against what their roles give; the graph holds where a token lives and its end, never the token. `trame
+against what their roles give; the graph holds where a token lives and its end, never the token. Since g186 it asks
+too whether git signs as the person there: each commit, by a key their actor declares that GitHub publishes, with an
+address GitHub verifies for them, and says the line that corrects what is wrong. `trame
 evidence <node> passed|failed --by <name>`
 records what a person gives (a check by hand, a review, where an artefact was deployed), refused to someone who is not
 of the role, or to the author when the role reviews only others' work. In `trame dev` the page gives it too (g146): a

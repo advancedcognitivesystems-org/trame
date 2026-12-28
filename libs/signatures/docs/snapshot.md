@@ -157,9 +157,9 @@ Package · `Language`
 
 - Owner: trame
 - Name: trame
-- Version: 185
+- Version: 186
 - How it joins the graph: language
-- Its path: ../../generations/g185
+- Its path: ../../generations/g186
 - Serves: Versions that hold
 
 ### The people of the repository
@@ -180,9 +180,9 @@ Package · `StandardLibrary`
 
 - Owner: trame
 - Name: std
-- Version: 0.63.0
+- Version: 0.64.0
 - How it joins the graph: library
-- Its path: ../../std/releases/0.63.0
+- Its path: ../../std/releases/0.64.0
 - Serves: Versions that hold
 
 ## Signatures · Product
@@ -329,6 +329,30 @@ Release · `R0_3_0`
 - Released on: 2026-12-16
 - What changes: Its version leaves how it is made out: where its packages come from, its releases, its shipment, the commands it takes
 - Fingerprint: 7d8b550878f35f0f
+- Language: shared
+- Serves: Keys as their people publish them, Evidence sealed as its project chooses, Versions that hold
+
+### Version 0.4.0
+
+Release · `R0_4_0`
+
+- Released by: trame
+- Version: 0.4.0
+- Released on: 2026-12-28
+- What changes: Whether a person's workspace signs as them, an add-on of trame doctor --by (SignsAsTheirs): git signs each commit there by SSH, with a key their actor declares, published where they are known, or the line that corrects it; trame keys reads every actor the graph declares, a library's too (g186's actors)
+- Fingerprint: 3e11729cbe5c8f14
+- Language: shared
+- Serves: Keys as their people publish them, Evidence sealed as its project chooses, Versions that hold
+
+### Version 0.4.1
+
+Release · `R0_4_1`
+
+- Released by: trame
+- Version: 0.4.1
+- Released on: 2026-12-28
+- What changes: The scenario of a person's workspace reaches SignsAsTheirs through PersonNeeds, as a project that takes it does: played again in Trame, it reached the add-on directly
+- Fingerprint: 0c5e8312b5ec0dd7
 - Language: shared
 - Serves: Keys as their people publish them, Evidence sealed as its project chooses, Versions that hold
 
@@ -499,7 +523,7 @@ Technical choice · `OurWayOfMerging` · **held**
 
 ### The npm workflow
 
-Artefact · `NpmWorkflow` · **held**
+Artefact · `NpmWorkflow` · **unknown**
 
 - Owner: trame
 - Path: ../../.github/workflows/signatures-npm.yml
@@ -509,7 +533,7 @@ Artefact · `NpmWorkflow` · **held**
 
 ### The pull requests' workflow
 
-Artefact · `PullRequestWorkflow` · **held**
+Artefact · `PullRequestWorkflow` · **unknown**
 
 - Owner: trame
 - Path: ../../.github/workflows/signatures-pull-request.yml
@@ -519,7 +543,7 @@ Artefact · `PullRequestWorkflow` · **held**
 
 ### The library of signatures
 
-Artefact · `TheLibrary` · **unknown**
+Artefact · `TheLibrary` · **held**
 
 - Owner: trame
 - Path: src
@@ -528,7 +552,7 @@ Artefact · `TheLibrary` · **unknown**
 
 ### The next version
 
-Shipment · `NextVersion` · **unknown**
+Shipment · `NextVersion` · **held**
 
 - Owner: trame
 - Target: version
@@ -537,7 +561,7 @@ Shipment · `NextVersion` · **unknown**
 
 ### On npm
 
-Shipment · `OnNpm` · **unknown**
+Shipment · `OnNpm` · **held**
 
 - Owner: trame
 - Target: npm
@@ -546,7 +570,7 @@ Shipment · `OnNpm` · **unknown**
 
 ### The files that run it elsewhere
 
-Shipment · `RunnersWritten` · **held**
+Shipment · `RunnersWritten` · **unknown**
 
 - Owner: trame
 - Target: repository
@@ -815,3 +839,85 @@ Decision · `WordsLanguage`
 
 - Decided by: trame
 - Value: { tag: en-GB }
+
+## Signatures · Workspace
+
+### Each commit signed
+
+Standard · `SignedCommits`
+
+- Maintained by: trame
+- Source: Git manual: git-config (commit.gpgSign: a boolean, whether every commit is signed)
+- Address: https://git-scm.com/docs/git-config#Documentation/git-config.txt-commitgpgSign
+- Constants: { each: { value: commit.gpgsign, meaning: Whether git signs every commit }, on: { value: true, meaning: It does } }
+- Serves: Keys as their people publish them
+
+### A workspace as a scenario sets it
+
+Decision · `WorkspaceSamples`
+
+- Decided by: trame
+- Value: { person: { handle: ada, identities: { github: ada }, keys: ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAdaAdaAdaAdaAdaAdaAdaAdaAdaAdaAdaAdaAdaAda, tokens: {  }, today: 2026-12-28 }, key: { file: /home/ada/.ssh/signing, public: ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAdaAdaAdaAdaAdaAdaAdaAdaAdaAdaAdaAdaAdaAda }, other: { file: /home/ada/.ssh/id_ed25519, public: ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOtherOtherOtherOtherOtherOtherOtherOther } }
+
+### A person's workspace signs as them
+
+Architecture decision · `SignedWhereTheyWork` · **held**
+
+- Decided by: trame
+- Context: A person's commits and evidence are signed by the key git signs with where they work: on rtx2, ghalaax's key in the machine's configuration and claude's in the repository's; a key their actor does not declare, or GitHub does not publish as theirs, signs nothing anyone counts.
+- Consequences: SignsAsTheirs, an add-on of trame doctor --by, reads the key at hand (SigningKeys) and git's settings (std's GitSettings): each commit signed by SSH, with a key the actor declares, which each place they are known at publishes (PublishedKeys); it changes nothing, and says the line that corrects what is wrong.
+- Rejected: doctor corrects git's configuration, decided by ghalaax on 28 December: doctor asks, and says the line; trame join will make what lacks; Only the keys declared, checked at each merge (KeysAsPublished), a workspace that signs with another key, or not at all, is found only when its records fail to count
+- Serves: Keys as their people publish them
+- Applied by: The workspace signs as its person, Git in the scenarios, What the scenarios ask of a person
+
+### The workspace signs as its person
+
+Function · `SignsAsTheirs` · **held**
+
+- Owner: trame
+- Parameters: { keys: seals.SigningKeys, git: std/repository.GitSettings, commits: workspace.SignedCommits, published: published.PublishedKeys, counts: std/algebra.Counts, say: workspace.WorkspaceWords }
+- Serves: Keys as their people publish them
+- Depends on: The key at hand, Each commit signed, Where keys are published, What the library says of a person's workspace
+
+### What the scenario of the workspace checks
+
+Message catalog · `WorkspaceChecks`
+
+- Owner: trame
+- Written in: The language of the library's words
+
+### What the library says of a person's workspace
+
+Message catalog · `WorkspaceWords`
+
+- Owner: trame
+- Written in: The language of the library's words
+
+### Git in the scenarios
+
+Technical choice · `GitOfTheScenarios` · **held**
+
+- Decided by: trame
+- Context: A person's git configuration is theirs, on their machine: the scenarios say what it holds.
+- In: Test
+- Serves: Keys as their people publish them
+
+### What the scenarios ask of a person
+
+Technical choice · `NeedsOfTheScenarios` · **held**
+
+- Decided by: trame
+- Context: A project that takes SignsAsTheirs chooses it as an add-on of PersonNeeds: the scenario reaches it as such a project does, through the extension point.
+- Chooses: The workspace signs as its person
+- In: Test
+- Serves: Keys as their people publish them
+
+### A workspace signs as its person, or says why not
+
+Scenario · `WorkspaceSignsAsItsPerson` · **held**
+
+- Owner: trame
+- Parameters: { needs: std/tooling.PersonNeeds, keys: seals.KeysKept, git: std/repository.GitSettingsKept, published: keys.KeysPublishedKept, commits: workspace.SignedCommits, data: workspace.WorkspaceSamples, say: workspace.WorkspaceWords, checks: workspace.WorkspaceChecks }
+- Verifies: The workspace signs as its person, The key at hand, in memory, Keys published in memory
+- In: Test
+- Depends on: The key a scenario gives, The keys a scenario publishes, Each commit signed, A workspace as a scenario sets it, What the library says of a person's workspace, What the scenario of the workspace checks

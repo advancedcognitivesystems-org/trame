@@ -2022,6 +2022,27 @@ Releases [Trame on the command line](architecture.md#TrameCli), assembled by [Ge
 - Released by: trame
 - Releases: [Trame on the command line](architecture.md#TrameCli)
 - Assembled by: [Generation 184](#G184)
+- Assembled: [Generation 186](#G186)
+
+<a id="G186"></a>
+
+### Generation 186
+
+`G186` · `src/releases.ts:2775`
+
+A command receives every actor the graph declares, a library's too (Compilation.actors), and trame doctor --by gives the person's declared keys with their tokens (PersonAsked.keys)
+
+Releases [Trame on the command line](architecture.md#TrameCli), assembled by [Generation 185](#G185).
+
+- Version: `g186`
+- Released on: 28 December 2026
+- Fingerprint: `cc116f3dfe0b4224`
+- Language: the repository's, shared
+- Language archived: `d84f0593706b2288`
+
+- Released by: trame
+- Releases: [Trame on the command line](architecture.md#TrameCli)
+- Assembled by: [Generation 185](#G185)
 
 <a id="G19"></a>
 

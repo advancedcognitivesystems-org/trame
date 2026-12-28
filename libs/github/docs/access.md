@@ -4,7 +4,28 @@
 
 > **Nothing to report**
 
-## Standard
+## Standards
+
+<a id="GitHubCommitAddresses"></a>
+
+### The address GitHub gives an account
+
+`GitHubCommitAddresses` · `src/access.ts:120` · published
+
+The address GitHub gives each account for its commits, which it verifies for it: its id, a plus, its login, then its domain; and where its public API says an account's id.
+
+Source: GitHub Docs: Setting your commit email address (the noreply address, ID+USERNAME@users.noreply.github.com); Displaying verification statuses for all of your commits (the committer's address verified on the account that holds the key); REST API: Get a user (id), without a token · `https://docs.github.com/en/account-and-profile/setting-up-and-managing-your-personal-account-on-github/managing-email-preferences/setting-your-commit-email-address`
+
+| Constant | Value | Meaning |
+|---|---|---|
+| `users` | `https://api.github.com/users/` | Before a login: the account, as anyone reads it |
+| `id` | `id` | The account's id |
+| `plus` | `+` | Between the id and the login |
+| `domain` | `@users.noreply.github.com` | After the login: GitHub's domain of the addresses it gives |
+
+- Maintained by: trame
+- Serves: [GitHub, a provider](product.md#GitHubAProvider)
+- Used by: [The address of a person's commits, as GitHub verifies it](#CommitAddressOnGitHub)
 
 <a id="GitHubTokens"></a>
 
@@ -47,13 +68,13 @@ Source: GitHub REST API: Users (Get the authenticated user: login), Repositories
 - Decided by: trame
 - Language of: [What the library says of a person's access on GitHub](#GitHubAccessWords)
 
-## Architecture decision
+## Architecture decisions
 
 <a id="AccessByGitHubsCommandLine"></a>
 
 ### A person's access, asked of GitHub by its command line
 
-`AccessByGitHubsCommandLine` · `src/access.ts:97` · published
+`AccessByGitHubsCommandLine` · `src/access.ts:102` · published
 
 What a person's token may do on GitHub is GitHub's to say: its command line asks it with the token, as std's adapters of GitHub do.
 
@@ -69,6 +90,27 @@ Consequences: GitHubAccess asks GitHub's API by gh, with the token read where th
 - Decided by: trame
 - Serves: [GitHub, a provider](product.md#GitHubAProvider)
 - Applied by: [A person's access on GitHub](#GitHubAccess), [The token GitHub's command line holds](#TokenOfGitHubsCommandLine)
+
+<a id="CommitsVerifiedByTheirAddress"></a>
+
+### Commits that GitHub shows verified
+
+`CommitsVerifiedByTheirAddress` · `src/access.ts:151` · published
+
+Decided by ghalaax on 28 December: the address of a person's commits is the one GitHub gives their account, unless their actor declares another.
+
+Context: GitHub shows a commit signed by SSH verified only when the address it carries is one GitHub verifies for the account that holds the key: a commit carrying another address is shown unverified, whatever its signature.
+
+Consequences: CommitAddressOnGitHub reads the address git gives the person's commits where they work (std's GitSettings) and compares it with the one their actor declares (identities.email), or else the one GitHub gives their account (its id and login, read from its public API without a token); it says the line that corrects it.
+
+| Rejected | Why |
+|---|---|
+| Always declared on the actor | decided by ghalaax on 28 December: GitHub's own address by default, which nobody has to write |
+| The account's addresses read by its token | a token that may read them is one more right a person grants, for what GitHub already gives everyone |
+
+- Decided by: trame
+- Serves: [GitHub, a provider](product.md#GitHubAProvider)
+- Applied by: [The address of a person's commits, as GitHub verifies it](#CommitAddressOnGitHub)
 
 ## Message catalog
 
@@ -88,6 +130,11 @@ Consequences: GitHubAccess asks GitHub's API by gh, with the token read where th
     noPlace: (handle: string, lives: string) => `nothing chosen reads the token of ${handle}, which lives in ${lives}`,
     unread: (handle: string, why: string) => `the token of ${handle} on GitHub cannot be read: ${why}`,
     noLogin: () => "gh holds no login on this machine: gh auth login",
+    noCommitsAsked: (handle: string) => `nothing is asked of the address of ${handle}'s commits: they sign none, or are known on GitHub by no login`,
+    accountUnread: (handle: string, login: string) => `GitHub cannot say which address it gives ${login}, and ${handle} declares none`,
+    otherAddress: (handle: string, carried: string | undefined, expected: string) =>
+      `the commits of ${handle} here carry ${carried ?? "no address"}, which GitHub verifies for none of their signatures: git config --local user.email ${expected}`,
+    addressVerified: (handle: string, address: string) => `the commits of ${handle} here carry ${address}, which GitHub verifies for their account`,
   })
 ```
 
@@ -95,15 +142,35 @@ Consequences: GitHubAccess asks GitHub's API by gh, with the token read where th
 
 - Owner: trame
 - Written in: [The language the library's words are written in.](#WordsLanguage)
-- Used by: [A person's access on GitHub](#GitHubAccess), [The token GitHub's command line holds](#TokenOfGitHubsCommandLine)
+- Used by: [The address of a person's commits, as GitHub verifies it](#CommitAddressOnGitHub), [A person's access on GitHub](#GitHubAccess), [The token GitHub's command line holds](#TokenOfGitHubsCommandLine)
 
 ## Implementations
+
+<a id="CommitAddressOnGitHub"></a>
+
+### The address of a person's commits, as GitHub verifies it
+
+`CommitAddressOnGitHub` · `src/access.ts:139`
+
+An add-on of trame doctor --by (libs/github 0.3.0): the commits of someone who signs them, where they work, carry the address their actor declares (its identity email), or the one GitHub gives their account, without which GitHub shows none of their signatures verified. Nothing is asked of someone who declares no key, or no login on GitHub.
+
+8 branches:
+
+- Data: 7
+- Answer: 1
+
+- Owner: trame
+- Parameters: `git` ← [Git's settings where the person works](../.trame/std/docs/repository.md#GitSettings) · `config` ← [Git's configuration, read](../.trame/std/docs/repository.md#GitConfiguration) · `places` ← [Where an identity is kept](../.trame/std/docs/repository.md#IdentityPlaces) · `addresses` ← [The address GitHub gives an account](#GitHubCommitAddresses) · `values` ← [Types of values](../.trame/std/docs/algebra.md#ValueTypes) · `counts` ← [Counts](../.trame/std/docs/algebra.md#Counts) · `texts` ← [Texts](../.trame/std/docs/algebra.md#Texts) · `say` ← [What the library says of a person's access on GitHub](#GitHubAccessWords)
+- Body: `./code/commit-address-on-github.ts` (typescript)
+- Effects: process, read
+- Implements: [What a person needs on the machine](../.trame/std/docs/tooling.md#PersonNeeds)
+- Applies: [Commits that GitHub shows verified](#CommitsVerifiedByTheirAddress)
 
 <a id="GitHubAccess"></a>
 
 ### A person's access on GitHub
 
-`GitHubAccess` · `src/access.ts:81`
+`GitHubAccess` · `src/access.ts:86`
 
 An add-on of trame doctor --by: the token the person's actor declares on GitHub, read where it lives, is asked of GitHub (whose it is, when it ends, what it holds on the repository their roles give a right on) and judged; nothing is asked of someone who declares none and whom no role gives a right on GitHub.
 
@@ -123,7 +190,7 @@ An add-on of trame doctor --by: the token the person's actor declares on GitHub,
 
 ### The token GitHub's command line holds
 
-`TokenOfGitHubsCommandLine` · `src/access.ts:68`
+`TokenOfGitHubsCommandLine` · `src/access.ts:73`
 
 Where a token lives, named gh: the login GitHub's command line keeps for whoever runs it (gh auth token), whatever keeps it for gh (the system's keychain, its configuration).
 

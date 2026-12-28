@@ -68,7 +68,7 @@ the repository, `npx trame` runs the same launcher, installed from npm):
 ./trame.sh assemble <component> --env <environment>
 ./trame.sh audit                       # the registry's reports on the packages, kept as evidence
 ./trame.sh coverage --by <name> [--at <date>]   # what the scenarios run, measured in a process of its own, recorded as your evidence (libs/commands', g158)
-./trame.sh doctor [--by <handle>]       # the machine runs the project; with --by, what the person needs on it: their tokens, whose, what they hold, their end (g185)
+./trame.sh doctor [--by <handle>]       # the machine runs the project; with --by, what the person needs on it: their tokens (g185), git signing as them (g186)
 ./trame.sh install                     # the packages the project reads, installed from their lockfiles where they lie (with those of the projects it reads, g175), as a run plan installs them on a runner; kept by the engine, asked by the launcher when they are missing (g174)
 ./trame.sh manifest                    # the packages of the graph and the import map of the language and its libraries, written into package.json; installs them when the lockfile disagrees (g100); the project's tsconfig.json, as the engine reads it (g162)
 ./trame.sh upgrade [package…]          # each package of Trame the project references to the newest version its origin holds, then the manifest (g100)
@@ -240,7 +240,13 @@ line keeps) and its end, never the token (`tokens: { github: { lives: "file", at
 until: "2027-12-22" } }`); `trame doctor --by <handle>` reads it where it lives and asks GitHub whose it is, when it
 ends and what it holds on the repository against what the roles give (libs/github's `GitHubAccess`, std's
 `AccessJudged`, Trame's `RightsOnItsRepository`), said a month before its end (`TokenEndNear`); `trame ship` gives
-doctor `--by` too, and a generation ships once its shipper's access is asked (`AccessAsked`). Whether the keys declared are those GitHub publishes is libs/signatures'
+doctor `--by` too, and a generation ships once its shipper's access is asked (`AccessAsked`). Doctor `--by` asks too
+whether the workspace signs as its person (g186, signatures 0.4.0, github 0.3.0, ADR `SignedAsTheirPerson`, decided by
+ghalaax on 28 December): git, as it reads itself where the command runs (std's `GitSettings`: the repository's own
+configuration over the person's; on rtx2 the global one is ghalaax's, the repository's claude's), signs each commit by
+SSH with a key the actor declares that GitHub publishes as theirs (libs/signatures' `SignsAsTheirs`), with the address
+GitHub gives their account (`<id>+<login>@users.noreply.github.com`) or the one their actor declares
+(`identities: { email }`, libs/github's `CommitAddressOnGitHub`); it changes nothing, and says the line that corrects it. Whether the keys declared are those GitHub publishes is libs/signatures'
 command `keys` (`PublishedKeys`, `SigningKeysOnGitHub`), which Trame's check `KeysAsPublished` runs at each merge. Never write `evidence/`
 by hand, and never record evidence in someone else's name: attribute what you run to yourself. An agent gives
 evidence for one of a role's people only under a delegation of that role still in force (C4, g115): `trame evidence
@@ -1343,7 +1349,8 @@ elements), a port answered differently in several environments is answered as in
   the page people read is the site's, and its earlier days are the commits of `docs/`.
 - The compilation a command receives (`TheProject.compiled().graph`) gives only the project's own nodes by `all(kind)`:
   std 0.61.0's onboard looked Trame's team up so, found none (it is libs/team's) and asked nobody what awaited their
-  act. A library's nodes are reached through the edges, or by what the compilation says of them (`answering`, g184).
+  act. A library's nodes are reached through the edges, or by what the compilation says of them (`answering`, g184;
+  `actors()`, g186: libs/signatures' `trame keys` read no key of Trame's people until then, 0 keys checked at each merge).
 
 ## 10. Reading further
 

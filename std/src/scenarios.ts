@@ -34,7 +34,7 @@ import { HtmlMarkup, CssStyleSheets, TypeScript } from "./languages"
 import { Counts, Sequences } from "./algebra"
 import { ExitStatus, DetailedExitCodes, Posix } from "./system"
 import { RepositoryApi, RepositoryKept, RepositoryInMemory, RepositoryCompared, EnvironmentCompared } from "./repository"
-import { PlatformMembers, MembersKept, MembersInMemory, MembersCompared, AccessJudged, type MemberRight, type AccessAsked } from "./repository"
+import { PlatformMembers, MembersKept, MembersInMemory, MembersCompared, AccessJudged, GitSettings, GitSettingsKept, GitSettingsInMemory, type MemberRight, type AccessAsked } from "./repository"
 import { TheCaller, CallerInMemory } from "./access"
 import type { EnvironmentSettings, EnvironmentState, RepositorySettings, RepositoryState } from "./repository"
 import { PullRequests } from "./repository"
@@ -56,7 +56,7 @@ export const Test = environment({ owner: "trame", evaluates: true })
 export const InMemory = binding({
   owner: "trame",
   chooses: [
-    MemoryPreferences, WrittenSpeech, AwakeInMemory, FramesByHand, FilesInMemory, BrowserInMemory, RepositoryInMemory, BranchesInMemory, PullRequestsInMemory,
+    MemoryPreferences, WrittenSpeech, AwakeInMemory, FramesByHand, FilesInMemory, GitSettingsInMemory, BrowserInMemory, RepositoryInMemory, BranchesInMemory, PullRequestsInMemory,
     ProgramRunsInMemory, ClockStopped, ServerInMemory, LinesInMemory, RunsInMemory, EvidenceInMemory, CallerInMemory, MergedUnlessDecided, QuestionsInMemory,
   ],
   environments: [Test],
@@ -1533,5 +1533,44 @@ export const AccessJudgedOnItsCases = scenario({
     for (const [name, { expected, found, holds }] of Object.entries(data.cases)) {
       check(checks.judged(name, holds), judged({ platform, handle, order, expected, found, today }).holds === holds)
     }
+  },
+})
+
+
+// Git's settings in memory (std 0.64.0) ----------------------------------------------------------------------------------
+
+/**
+ * A variable of git's configuration, as a scenario sets it
+ */
+export const GitSettingsSamples = decision<{ name: string; value: string }>({ owner: "trame", value: { name: "user.email", value: "ada@example.org" } })
+
+/**
+ * What the scenario of git's settings checks
+ */
+export const GitSettingsChecks = catalog({
+  owner: "trame",
+  language: CommandLanguage,
+  messages: () => ({
+    unset: () => "a variable nobody set is not there",
+    set: () => "a variable set is read as set",
+    unsetAgain: () => "a variable unset is no longer there",
+  }),
+})
+
+/**
+ * Git's settings kept in memory
+ * A variable a scenario sets is read as set, and is not there before nor once unset (std 0.64.0).
+ */
+export const GitSettingsAsSet = scenario({
+  owner: "trame",
+  verifies: [GitSettingsInMemory],
+  env: Test,
+  deps: { git: GitSettings, kept: GitSettingsKept, data: GitSettingsSamples, checks: GitSettingsChecks },
+  body: ({ git, kept, data, checks }) => async (check) => {
+    check(checks.unset(), git.get(data.name) === undefined)
+    kept.set(data.name, data.value)
+    check(checks.set(), git.get(data.name) === data.value)
+    kept.unset(data.name)
+    check(checks.unsetAgain(), git.get(data.name) === undefined)
   },
 })

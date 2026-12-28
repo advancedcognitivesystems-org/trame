@@ -4,21 +4,27 @@
 
 | Owner | To decide or settle | Errors | To watch | Owns |
 |---|---|---|---|---|
-| trame | 0 | 0 | 0 | 37 |
+| trame | 0 | 0 | 2 | 41 |
 
 <a id="trame"></a>
 
 ## trame
 
-Nothing to decide or watch.
+| Severity | Code | What | Where | Owner | Consequence |
+|---|---|---|---|---|---|
+| warning | `artifact-stale` | Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again | [The pull requests' workflow](sdlc.md#PullRequestWorkflow) | trame |  |
+| warning | `shipment-awaits` | To ship: The pull requests' workflow is unknown | [The files that run it elsewhere](sdlc.md#RunnersWritten) | trame |  |
 
 ### Owns
 
 | Node | Kind | State |
 |---|---|---|
 | [A person's access, asked of GitHub by its command line](access.md#AccessByGitHubsCommandLine) | Architecture decision |  |
+| [The address of a person's commits, as GitHub verifies it](access.md#CommitAddressOnGitHub) | Implementation |  |
+| [Commits that GitHub shows verified](access.md#CommitsVerifiedByTheirAddress) | Architecture decision |  |
 | [A person's access on GitHub](access.md#GitHubAccess) | Implementation |  |
 | [What the library says of a person's access on GitHub](access.md#GitHubAccessWords) | Message catalog |  |
+| [The address GitHub gives an account](access.md#GitHubCommitAddresses) | Standard |  |
 | [A token on GitHub's API](access.md#GitHubTokens) | Standard |  |
 | [The token GitHub's command line holds](access.md#TokenOfGitHubsCommandLine) | Implementation |  |
 | [The language the library's words are written in.](access.md#WordsLanguage) | Decision |  |
@@ -34,13 +40,14 @@ Nothing to decide or watch.
 | [GitHub, a provider](product.md#GitHubAProvider) | Goal |  |
 | [Version 0.1.0](releases.md#R0_1_0) | Release |  |
 | [Version 0.2.0](releases.md#R0_2_0) | Release |  |
+| [Version 0.3.0](releases.md#R0_3_0) | Release |  |
 | [What people decided is merged by a person](sdlc.md#MergedByPeopleWhenTheyDecided) | Architecture decision | **held** |
 | [The next version](sdlc.md#NextVersion) | Shipment | **held** |
 | [Merged once it holds, unless people decided](sdlc.md#OurWayOfMerging) | Technical choice | **held** |
 | [Its packages safe](sdlc.md#PackagesSafe) | Obligation |  |
 | [How a pull request is checked on GitHub](sdlc.md#PullRequestsOnGitHub) | Decision |  |
-| [The pull requests' workflow](sdlc.md#PullRequestWorkflow) | Artefact | **held** |
-| [The files that run it elsewhere](sdlc.md#RunnersWritten) | Shipment | **held** |
+| [The pull requests' workflow](sdlc.md#PullRequestWorkflow) | Artefact | **unknown** |
+| [The files that run it elsewhere](sdlc.md#RunnersWritten) | Shipment | **unknown** |
 | [What it states, published](sdlc.md#StatementsPublished) | Obligation |  |
 | [The strategies of GitHub](sdlc.md#TheLibrary) | Artefact | **held** |
 | [How a version is made](sdlc.md#VersionMode) | Policy |  |

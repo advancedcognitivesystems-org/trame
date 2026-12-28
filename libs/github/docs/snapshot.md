@@ -4,6 +4,16 @@
 
 ## GitHub · Access
 
+### The address GitHub gives an account
+
+Standard · `GitHubCommitAddresses`
+
+- Maintained by: trame
+- Source: GitHub Docs: Setting your commit email address (the noreply address, ID+USERNAME@users.noreply.github.com); Displaying verification statuses for all of your commits (the committer's address verified on the account that holds the key); REST API: Get a user (id), without a token
+- Address: https://docs.github.com/en/account-and-profile/setting-up-and-managing-your-personal-account-on-github/managing-email-preferences/setting-your-commit-email-address
+- Constants: { users: { value: https://api.github.com/users/, meaning: Before a login: the account, as anyone reads it }, id: { value: id, meaning: The account's id }, plus: { value: +, meaning: Between the id and the login }, domain: { value: @users.noreply.github.com, meaning: After the login: GitHub's domain of the addresses it gives } }
+- Serves: GitHub, a provider
+
 ### A token on GitHub's API
 
 Standard · `GitHubTokens`
@@ -32,12 +42,31 @@ Architecture decision · `AccessByGitHubsCommandLine`
 - Serves: GitHub, a provider
 - Applied by: A person's access on GitHub, The token GitHub's command line holds
 
+### Commits that GitHub shows verified
+
+Architecture decision · `CommitsVerifiedByTheirAddress`
+
+- Decided by: trame
+- Context: GitHub shows a commit signed by SSH verified only when the address it carries is one GitHub verifies for the account that holds the key: a commit carrying another address is shown unverified, whatever its signature.
+- Consequences: CommitAddressOnGitHub reads the address git gives the person's commits where they work (std's GitSettings) and compares it with the one their actor declares (identities.email), or else the one GitHub gives their account (its id and login, read from its public API without a token); it says the line that corrects it.
+- Rejected: Always declared on the actor, decided by ghalaax on 28 December: GitHub's own address by default, which nobody has to write; The account's addresses read by its token, a token that may read them is one more right a person grants, for what GitHub already gives everyone
+- Serves: GitHub, a provider
+- Applied by: The address of a person's commits, as GitHub verifies it
+
 ### What the library says of a person's access on GitHub
 
 Message catalog · `GitHubAccessWords`
 
 - Owner: trame
 - Written in: The language the library's words are written in.
+
+### The address of a person's commits, as GitHub verifies it
+
+Implementation · `CommitAddressOnGitHub`
+
+- Owner: trame
+- Parameters: { git: std/repository.GitSettings, config: std/repository.GitConfiguration, places: std/repository.IdentityPlaces, addresses: access.GitHubCommitAddresses, values: std/algebra.ValueTypes, counts: std/algebra.Counts, texts: std/algebra.Texts, say: access.GitHubAccessWords }
+- Depends on: The address GitHub gives an account, What the library says of a person's access on GitHub
 
 ### A person's access on GitHub
 
@@ -128,9 +157,9 @@ Package · `Language`
 
 - Owner: trame
 - Name: trame
-- Version: 185
+- Version: 186
 - How it joins the graph: language
-- Its path: ../../generations/g185
+- Its path: ../../generations/g186
 - Serves: GitHub, a provider
 
 ### The people of the repository
@@ -151,9 +180,9 @@ Package · `StandardLibrary`
 
 - Owner: trame
 - Name: std
-- Version: 0.63.0
+- Version: 0.64.0
 - How it joins the graph: library
-- Its path: ../../std/releases/0.63.0
+- Its path: ../../std/releases/0.64.0
 - Serves: GitHub, a provider
 
 ## GitHub · Product
@@ -190,6 +219,18 @@ Release · `R0_2_0`
 - Language: shared
 - Serves: GitHub, a provider
 
+### Version 0.3.0
+
+Release · `R0_3_0`
+
+- Released by: trame
+- Version: 0.3.0
+- Released on: 2026-12-28
+- What changes: The address of a person's commits, as GitHub verifies it, an add-on of trame doctor --by (CommitAddressOnGitHub): the address git gives them where they work, against the one their actor declares or the one GitHub gives their account (GitHubCommitAddresses), with the line that corrects it
+- Fingerprint: e57b7ba6e0321fb8
+- Language: shared
+- Serves: GitHub, a provider
+
 ## GitHub · SDLC
 
 ### How a pull request is checked on GitHub
@@ -220,7 +261,7 @@ Technical choice · `OurWayOfMerging` · **held**
 
 ### The pull requests' workflow
 
-Artefact · `PullRequestWorkflow` · **held**
+Artefact · `PullRequestWorkflow` · **unknown**
 
 - Owner: trame
 - Path: ../../.github/workflows/github-pull-request.yml
@@ -248,7 +289,7 @@ Shipment · `NextVersion` · **held**
 
 ### The files that run it elsewhere
 
-Shipment · `RunnersWritten` · **held**
+Shipment · `RunnersWritten` · **unknown**
 
 - Owner: trame
 - Target: repository

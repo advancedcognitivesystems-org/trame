@@ -6,6 +6,18 @@
       "consequences": "eea9c0ae",
       "rejected": "6cc033b1"
     },
+    "access.CommitsVerifiedByTheirAddress": {
+      "statement": "ac8f4646",
+      "context": "e029ee78",
+      "consequences": "450e28ab",
+      "rejected": "47c2f094"
+    },
+    "access.GitHubCommitAddresses": {
+      "statement": "ae5b2ab0",
+      "constants": "e08434db",
+      "source": "285cd82a",
+      "url": "3f8003e0"
+    },
     "access.GitHubTokens": {
       "statement": "e6e9bf8f",
       "constants": "ea3098f8",

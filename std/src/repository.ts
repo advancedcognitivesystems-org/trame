@@ -261,7 +261,7 @@ export const EnvironmentCompared = fn({
 export const IdentityPlaces = vocabulary({
   owner: "trame",
   serves: [RealizedOnce],
-  words: { github: "Its login on GitHub" },
+  words: { github: "Its login on GitHub", email: "The address its commits carry, when it is not the one its platform gives it (std 0.64.0)" },
 })
 
 // Who holds a right where a role gives one (std 0.57.0) ------------------------------------------------------------------
@@ -1417,4 +1417,89 @@ export const TokensDeclaredAndChecked = adr({
   },
   serves: [RealizedOnce],
   appliedBy: [TokenInAFile, AccessJudged, TokenPlaces, MembersDecided, PersonNeeds],
+})
+
+
+// Git's settings where a person works (std 0.64.0) ---------------------------------------------------------------------
+
+/**
+ * Git's configuration, read
+ * What git's configuration says of one variable where a command runs, the repository's own over the person's, and the
+ * variable a commit takes its author's address from.
+ */
+export const GitConfiguration = standard({
+  owner: "trame",
+  serves: [CitedNotCopied],
+  source: "Git manual: git-config (--get: the value of a variable, the repository's file over the global one; --local; user.email)",
+  url: "https://git-scm.com/docs/git-config",
+  constants: {
+    config: { value: "config", meaning: "Reads and writes git's configuration" },
+    get: { value: "--get", meaning: "The value of one variable, as git reads it there" },
+    local: { value: "--local", meaning: "In the repository's own configuration" },
+    email: { value: "user.email", meaning: "The address a commit carries, its author's and its committer's" },
+  },
+})
+
+/** What git's configuration says where a command runs (std 0.64.0). */
+export interface GitSettingsRead {
+  /** The value of a variable, as git reads it there; nothing when it is not set, or git cannot be run. */
+  get(name: string): string | undefined
+}
+
+/**
+ * Git's settings where the person works
+ * What git's configuration says of a variable in the repository a command runs in (std 0.64.0): what signs a person's
+ * commits, and with which address.
+ */
+export const GitSettings = port<GitSettingsRead>({ owner: "trame", declaredEffects: { get: ["read", "process"] } })
+
+/**
+ * Git's configuration of the workspace
+ * Reads a variable by git config --get in the directory the command runs in: the repository's own configuration over
+ * the person's; nothing when it is not set, or git cannot be run (std 0.64.0).
+ */
+export const GitConfigOfTheWorkspace = implementation({
+  owner: "trame", implements: [GitSettings],
+  deps: { git: GitCommandLine, config: GitConfiguration, cli: NodeCli, encodings: NodeEncodings },
+  body: code.file("./code/platform/git-config-of-the-workspace.ts"),
+})
+
+/** What a scenario sets of git's settings kept in memory. */
+export interface GitSettingsScript {
+  set(name: string, value: string): void
+  unset(name: string): void
+}
+
+/**
+ * Git's settings a scenario sets
+ */
+export const GitSettingsKept = port<GitSettingsScript>({ owner: "trame", declaredEffects: [] })
+
+/**
+ * Git's settings in memory
+ * In a scenario, git's configuration holds what the scenario sets, nothing else (std 0.64.0).
+ */
+export const GitSettingsInMemory = fn({
+  owner: "trame", implements: [GitSettings, GitSettingsKept], serves: [RealizedOnce],
+  body: () => {
+    const values = new Map<string, string>()
+    return {
+      get: (name: string) => values.get(name),
+      set: (name: string, value: string) => void values.set(name, value),
+      unset: (name: string) => void values.delete(name),
+    }
+  },
+})
+
+/**
+ * Git's settings, read where the person works
+ * What signs a person's commits, and with which address, is git's configuration where they work.
+ */
+export const GitReadWhereThePersonWorks = adr({
+  owner: "trame",
+  context: "Whether a person's commits are signed, by which key and with which address, git's configuration says where they work: the repository's own, over the person's (on rtx2, ghalaax's global configuration and claude's in the repository).",
+  consequences: "GitSettings reads one variable as git reads it there: GitConfigOfTheWorkspace by git config --get where a command runs, GitSettingsInMemory in a scenario; what checks a person's workspace reads it, never a file of git's.",
+  rejected: { "git's files read by hand": "git's order of its files (the repository's, the person's, the system's, an include) is git's to say" },
+  serves: [RealizedOnce],
+  appliedBy: [GitConfigOfTheWorkspace, GitSettingsInMemory, GitSettings],
 })

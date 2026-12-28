@@ -37,3 +37,19 @@ A person's access on GitHub, an add-on of trame doctor --by (std 0.63.0's Person
 
 - Released by: trame
 - Serves: [GitHub, a provider](product.md#GitHubAProvider)
+
+<a id="R0_3_0"></a>
+
+### Version 0.3.0
+
+`R0_3_0` · `src/releases.ts:38`
+
+The address of a person's commits, as GitHub verifies it, an add-on of trame doctor --by (CommitAddressOnGitHub): the address git gives them where they work, against the one their actor declares or the one GitHub gives their account (GitHubCommitAddresses), with the line that corrects it
+
+- Version: `0.3.0`
+- Released on: 28 December 2026
+- Fingerprint: `e57b7ba6e0321fb8`
+- Language: the repository's, shared
+
+- Released by: trame
+- Serves: [GitHub, a provider](product.md#GitHubAProvider)

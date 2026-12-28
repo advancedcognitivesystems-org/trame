@@ -2,7 +2,7 @@
 
 *The choices that shape the product without being values, in force on 28 December 2026: why each was taken, what was rejected, and the nodes that apply it.*
 
-> **20 architecture decisions, 18 held by the nodes that apply them**
+> **21 architecture decisions, 19 held by the nodes that apply them**
 
 | Decision | Status | Applied by |
 |---|---|---|
@@ -18,6 +18,7 @@
 | [What a run kept comes back by a pull request](repository.md#RunsBroughtBack) | **held** | [The artefact that keeps a shipment's evidence](repository.md#EvidenceArtefacts), [GitHub's command line, for runs](repository.md#GitHubCliRuns), [The runs of a repository](repository.md#Runs), [Runs kept in memory](repository.md#RunsInMemory), [The runs a scenario keeps](repository.md#RunsKept) |
 | [A page carries its day; its history is where the repository keeps it](repository.md#HistoryWhereTheRepositoryKeepsIt) | **held** | [A project's history on GitHub](repository.md#HistoryOnGitHub), [Where a project is on GitHub](repository.md#PlaceOnGitHubSettings), [Where the earlier versions are read](tooling.md#EarlierVersions) |
 | [A person's tokens, declared and checked](repository.md#TokensDeclaredAndChecked) | **held** | [A person's access judged](repository.md#AccessJudged), [The rights a project's roles give](repository.md#MembersDecided), [A token a file holds](repository.md#TokenInAFile), [Where a token lives](repository.md#TokenPlaces), [What a person needs on the machine](tooling.md#PersonNeeds) |
+| [Git's settings, read where the person works](repository.md#GitReadWhereThePersonWorks) | **held** | [Git's configuration of the workspace](repository.md#GitConfigOfTheWorkspace), [Git's settings where the person works](repository.md#GitSettings), [Git's settings in memory](repository.md#GitSettingsInMemory) |
 | [A command that keeps running asks the machine through ports](running.md#RunningThroughPorts) | **held** | [A clock stopped](running.md#ClockStopped), [Serving HTTP](running.md#HttpServing), [Lines kept](running.md#LinesInMemory), [Printing as it goes](running.md#LinesPrinted), [The machine's clock](running.md#MachineClock), [The machine's timers](running.md#MachineTimers), [A server of Node.js](running.md#NodeHttpServing), [A server in memory](running.md#ServerInMemory), [The standard output](running.md#StandardOutput), [The clock](running.md#TheClock), [Timers](running.md#Waiting) |
 | [Members kept in memory, in the scenarios](scenarios.md#MembersPlayedInMemory) | **held** | [The members of the scenarios](scenarios.md#MembersOfTheScenarios) |
 | [How the library's scenarios run](scenarios.md#HowTheScenariosRun) | **held** | [The project of the onboarding's scenario, compiled by the engine that plays it](scenarios.md#CompiledByTheEngine), [The formats of the scenarios](scenarios.md#FormatsOfTheScenarios), [The scenarios' history, on GitHub](scenarios.md#HistoryOfTheScenarios), [In memory](scenarios.md#InMemory), [Read by the engine that builds](scenarios.md#ReadInTheEngine), [The scenarios' settings](scenarios.md#ScenarioSettings), [Waiting on the machine](scenarios.md#WaitingAsAPersonWould) |
@@ -290,6 +291,26 @@ Consequences: An actor declares each token, by platform, where it lives and its 
 - Decided by: trame
 - Serves: [Ports of the platform, realized once](product.md#RealizedOnce)
 - Applied by: [A token a file holds](repository.md#TokenInAFile), [A person's access judged](repository.md#AccessJudged), [Where a token lives](repository.md#TokenPlaces), [The rights a project's roles give](repository.md#MembersDecided), [What a person needs on the machine](tooling.md#PersonNeeds)
+
+<a id="GitReadWhereThePersonWorks"></a>
+
+### Git's settings, read where the person works
+
+`GitReadWhereThePersonWorks` · `src/repository.ts:1498` · status: **held** · published
+
+What signs a person's commits, and with which address, is git's configuration where they work.
+
+Context: Whether a person's commits are signed, by which key and with which address, git's configuration says where they work: the repository's own, over the person's (on rtx2, ghalaax's global configuration and claude's in the repository).
+
+Consequences: GitSettings reads one variable as git reads it there: GitConfigOfTheWorkspace by git config --get where a command runs, GitSettingsInMemory in a scenario; what checks a person's workspace reads it, never a file of git's.
+
+| Rejected | Why |
+|---|---|
+| git's files read by hand | git's order of its files (the repository's, the person's, the system's, an include) is git's to say |
+
+- Decided by: trame
+- Serves: [Ports of the platform, realized once](product.md#RealizedOnce)
+- Applied by: [Git's configuration of the workspace](repository.md#GitConfigOfTheWorkspace), [Git's settings in memory](repository.md#GitSettingsInMemory), [Git's settings where the person works](repository.md#GitSettings)
 
 ## Standard library · Running
 

@@ -1,15 +1,16 @@
-// trame keys: each public key an actor of the project at hand declares (C4), looked for at each place where its actor
+// trame keys: each public key an actor of the project at hand declares (C4), a library's actors too (signatures 0.4.0,
+// the compilation's actors: libs/team's, which Trame's own nodes leave out), looked for at each place where its actor
 // is known, an identity whose place an add-on of PublishedKeys answers for. A key found at one of them is published;
 // one every place read and none holds is not; one no place could read (no place knows its actor, or none answered) is
 // unread. The command succeeds when every key declared is published, and says each one.
 
-import { ActorField, KindName } from "#trame/kernel"
+import { ActorField } from "#trame/kernel"
 import type { BodyOf } from "#trame/kernel"
 import type { KeysOfTheActors } from "../published"
 
 const body: BodyOf<typeof KeysOfTheActors> = ({ project, places, lines, say, exit, values, counts, texts }) => async () => {
   const { graph } = await project.compiled()
-  const said = await Promise.all(graph.all(KindName.actor).nodes().flatMap((actor) => {
+  const said = await Promise.all(graph.actors().flatMap((actor) => {
     const declared = actor.field(ActorField.keys)
     const identities = actor.field(ActorField.identities)
     const logins = values.isObject(identities) ? (identities as Readonly<Record<string, unknown>>) : {}

@@ -192,9 +192,9 @@ The place of a kind or a view that does not declare one, in documents and lists.
 
 Decides 4 branches of the code:
 
-- [Compilation API](engine.md#CompilationApi), `src/code/engine/compilation-api.ts:378`, Rule, `v.kind === k.name`
-- [Compilation API](engine.md#CompilationApi), `src/code/engine/compilation-api.ts:379`, Rule, `!k.summary || !mine.length`
-- [Compilation API](engine.md#CompilationApi), `src/code/engine/compilation-api.ts:381`, Rule, `s`
+- [Compilation API](engine.md#CompilationApi), `src/code/engine/compilation-api.ts:380`, Rule, `v.kind === k.name`
+- [Compilation API](engine.md#CompilationApi), `src/code/engine/compilation-api.ts:381`, Rule, `!k.summary || !mine.length`
+- [Compilation API](engine.md#CompilationApi), `src/code/engine/compilation-api.ts:383`, Rule, `s`
 - [Views](engine.md#Views), `src/code/engine/views.ts:81`, Decided, `groupRank(a.group) - groupRank(b.group) || (a.order ?? deps.rank) - (b.order ?? deps.rank)`
 
 - Decided by: trame

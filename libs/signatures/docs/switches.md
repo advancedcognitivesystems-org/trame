@@ -2,15 +2,15 @@
 
 *Every branch of the product's code (each if, conditional expression, switch, logical operator outside a condition and catch), classed by what decides it, as of 28 December 2026. A word of a decision compared is a way of doing chosen inside a body: a strategy hidden there, refused until it is a strategy of a port that a binding chooses. The others are catalogued, the classes the product's scenarios must run both ways first.*
 
-> **23 branches in 6 bodies; 0 strategies hidden**
+> **30 branches in 7 bodies; 0 strategies hidden**
 
 | Class | What decides it | Branches |
 |---|---|---|
 | Word of a decision | A decided value compared with a word: a way of doing chosen inside the body, refused | 0 |
 | Rule | A decided value against what the body receives or is answered: a rule of the product | 1 |
-| Data | What the body receives, or what a port answers with it: the product's data | 8 |
+| Data | What the body receives, or what a port answers with it: the product's data | 11 |
 | Decided | A decided value alone: a flag, a threshold | 0 |
-| Answer | What a port answers alone, or a failure caught | 9 |
+| Answer | What a port answers alone, or a failure caught | 13 |
 | Own workings | Nothing the graph passes: the body's constants and its own values | 5 |
 
 <a id="rule"></a>
@@ -35,6 +35,7 @@ What the body receives, or what a port answers with it: the product's data
 | [What a seal covers](seals.md#CanonicalRecord) | 2 | 2 |
 | [SSH signatures, checked](seals.md#SshSignatureCheck) | 2 | 2 |
 | [Signed by SSH key](seals.md#SshSignatures) | 1 | 0 |
+| [The workspace signs as its person](workspace.md#SignsAsTheirs) | 3 | 0 |
 
 <a id="answer"></a>
 
@@ -48,6 +49,7 @@ What a port answers alone, or a failure caught
 | [Signing keys on GitHub](published.md#SigningKeysOnGitHub) | 1 | 0 |
 | [Git's key for signing](seals.md#GitSigningKey) | 1 | 0 |
 | [SSH signatures, checked](seals.md#SshSignatureCheck) | 1 | 0 |
+| [The workspace signs as its person](workspace.md#SignsAsTheirs) | 4 | 0 |
 
 <a id="internal"></a>
 

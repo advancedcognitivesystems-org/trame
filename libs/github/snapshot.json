@@ -16,6 +16,42 @@
       }
     },
     {
+      "id": "access.CommitAddressOnGitHub",
+      "kind": "implementation",
+      "title": "The address of a person's commits, as GitHub verifies it",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "git": "std/repository.GitSettings",
+          "config": "std/repository.GitConfiguration",
+          "places": "std/repository.IdentityPlaces",
+          "addresses": "access.GitHubCommitAddresses",
+          "values": "std/algebra.ValueTypes",
+          "counts": "std/algebra.Counts",
+          "texts": "std/algebra.Texts",
+          "say": "access.GitHubAccessWords"
+        },
+        "body": {
+          "file": "./code/commit-address-on-github.ts",
+          "language": "typescript"
+        }
+      }
+    },
+    {
+      "id": "access.CommitsVerifiedByTheirAddress",
+      "kind": "adr",
+      "title": "Commits that GitHub shows verified",
+      "fields": {
+        "owner": "trame",
+        "context": "GitHub shows a commit signed by SSH verified only when the address it carries is one GitHub verifies for the account that holds the key: a commit carrying another address is shown unverified, whatever its signature.",
+        "consequences": "CommitAddressOnGitHub reads the address git gives the person's commits where they work (std's GitSettings) and compares it with the one their actor declares (identities.email), or else the one GitHub gives their account (its id and login, read from its public API without a token); it says the line that corrects it.",
+        "rejected": {
+          "Always declared on the actor": "decided by ghalaax on 28 December: GitHub's own address by default, which nobody has to write",
+          "The account's addresses read by its token": "a token that may read them is one more right a person grants, for what GitHub already gives everyone"
+        }
+      }
+    },
+    {
       "id": "access.GitHubAccess",
       "kind": "implementation",
       "title": "A person's access on GitHub",
@@ -52,6 +88,34 @@
       "fields": {
         "owner": "trame",
         "messages": "(function)"
+      }
+    },
+    {
+      "id": "access.GitHubCommitAddresses",
+      "kind": "standard",
+      "title": "The address GitHub gives an account",
+      "fields": {
+        "owner": "trame",
+        "source": "GitHub Docs: Setting your commit email address (the noreply address, ID+USERNAME@users.noreply.github.com); Displaying verification statuses for all of your commits (the committer's address verified on the account that holds the key); REST API: Get a user (id), without a token",
+        "url": "https://docs.github.com/en/account-and-profile/setting-up-and-managing-your-personal-account-on-github/managing-email-preferences/setting-your-commit-email-address",
+        "constants": {
+          "users": {
+            "value": "https://api.github.com/users/",
+            "meaning": "Before a login: the account, as anyone reads it"
+          },
+          "id": {
+            "value": "id",
+            "meaning": "The account's id"
+          },
+          "plus": {
+            "value": "+",
+            "meaning": "Between the id and the login"
+          },
+          "domain": {
+            "value": "@users.noreply.github.com",
+            "meaning": "After the login: GitHub's domain of the addresses it gives"
+          }
+        }
       }
     },
     {
@@ -275,9 +339,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "trame",
-        "version": "185",
+        "version": "186",
         "joins": "language",
-        "at": "../../generations/g185"
+        "at": "../../generations/g186"
       }
     },
     {
@@ -300,9 +364,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "std",
-        "version": "0.63.0",
+        "version": "0.64.0",
         "joins": "library",
-        "at": "../../std/releases/0.63.0"
+        "at": "../../std/releases/0.64.0"
       }
     },
     {
@@ -336,6 +400,19 @@
         "date": "2026-12-27",
         "what": "A person's access on GitHub, an add-on of trame doctor --by (std 0.63.0's PersonNeeds): the token their actor declares there, read where it lives, asked of GitHub by gh api (whose it is, when it ends, what it holds on the repository their roles give a right on) and judged by std's AccessJudged; and the token gh's own login holds, a place a token lives in (TokenOfGitHubsCommandLine)",
         "fingerprint": "96a00d72382c7af8",
+        "language": "shared"
+      }
+    },
+    {
+      "id": "releases.R0_3_0",
+      "kind": "release",
+      "title": "Version 0.3.0",
+      "fields": {
+        "owner": "trame",
+        "version": "0.3.0",
+        "date": "2026-12-28",
+        "what": "The address of a person's commits, as GitHub verifies it, an add-on of trame doctor --by (CommitAddressOnGitHub): the address git gives them where they work, against the one their actor declares or the one GitHub gives their account (GitHubCommitAddresses), with the line that corrects it",
+        "fingerprint": "e57b7ba6e0321fb8",
         "language": "shared"
       }
     },
@@ -414,7 +491,7 @@
       "id": "sdlc.PullRequestWorkflow",
       "kind": "artifact",
       "title": "The pull requests' workflow",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "path": "../../.github/workflows/github-pull-request.yml",
@@ -425,7 +502,7 @@
       "id": "sdlc.RunnersWritten",
       "kind": "shipment",
       "title": "The files that run it elsewhere",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "target": "repository"
@@ -600,6 +677,26 @@
       "kind": "appliedBy"
     },
     {
+      "from": "access.CommitAddressOnGitHub",
+      "to": "access.GitHubCommitAddresses",
+      "kind": "deps"
+    },
+    {
+      "from": "access.CommitAddressOnGitHub",
+      "to": "access.GitHubAccessWords",
+      "kind": "deps"
+    },
+    {
+      "from": "access.CommitsVerifiedByTheirAddress",
+      "to": "product.GitHubAProvider",
+      "kind": "serves"
+    },
+    {
+      "from": "access.CommitsVerifiedByTheirAddress",
+      "to": "access.CommitAddressOnGitHub",
+      "kind": "appliedBy"
+    },
+    {
       "from": "access.GitHubAccess",
       "to": "access.GitHubTokens",
       "kind": "deps"
@@ -618,6 +715,11 @@
       "from": "access.GitHubAccessWords",
       "to": "access.WordsLanguage",
       "kind": "language"
+    },
+    {
+      "from": "access.GitHubCommitAddresses",
+      "to": "product.GitHubAProvider",
+      "kind": "serves"
     },
     {
       "from": "access.GitHubTokens",
@@ -696,6 +798,11 @@
     },
     {
       "from": "releases.R0_2_0",
+      "to": "product.GitHubAProvider",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_3_0",
       "to": "product.GitHubAProvider",
       "kind": "serves"
     },

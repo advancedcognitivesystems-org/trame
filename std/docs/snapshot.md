@@ -940,10 +940,10 @@ Package · `Language`
 
 - Owner: trame
 - Name: trame
-- Version: 185
+- Version: 186
 - How it joins the graph: language
 - Where it comes from: path
-- Its path: ../generations/g185
+- Its path: ../generations/g186
 - Serves: Ports of the platform, realized once
 
 ### The people of the repository
@@ -2085,6 +2085,18 @@ Release · `R0_63_0`
 - Language: shared
 - Serves: Who calls, named once, Commands chosen, not written again, A published value is cited, not copied, Known designs, named, Ports of the platform, realized once, Shared operations instead of literals, Rules applied, not written again, Versions that hold
 
+### Version 0.64.0
+
+Release · `R0_64_0`
+
+- Released by: trame
+- Version: 0.64.0
+- Released on: 2026-12-28
+- What changes: Git's settings where a person works: GitSettings, read by git config --get where a command runs (GitConfigOfTheWorkspace) or kept in memory (GitSettingsInMemory), with git's variables (GitConfiguration); an identity's address (IdentityPlaces: email)
+- Fingerprint: 3e6edfc0a782ade2
+- Language: shared
+- Serves: Who calls, named once, Commands chosen, not written again, A published value is cited, not copied, Known designs, named, Ports of the platform, realized once, Shared operations instead of literals, Rules applied, not written again, Versions that hold
+
 ### Version 0.7.0
 
 Release · `R0_7_0`
@@ -2131,6 +2143,16 @@ Standard · `GitCommandLine`
 - Source: Git manual: git (--version), git-rev-parse (--abbrev-ref), git-push (--set-upstream), git-fetch, git-diff (--name-only, A...B: since the merge base), git-checkout, git-merge (--ff-only)
 - Address: https://git-scm.com/docs/git-diff
 - Constants: { program: { value: git, meaning: Git's command line }, version: { value: --version, meaning: Says which Git this is: it answers when Git is installed }, revParse: { value: rev-parse, meaning: Says what a name stands for }, abbreviated: { value: --abbrev-ref, meaning: The short name of a reference: the branch's }, head: { value: HEAD, meaning: What is checked out }, detached: { value: HEAD, meaning: What rev-parse --abbrev-ref says when no branch is checked out }, push: { value: push, meaning: Sends a branch to a remote }, upstream: { value: --set-upstream, meaning: The branch follows the one it was sent to }, remote: { value: origin, meaning: The remote the repository came from }, fetch: { value: fetch, meaning: Brings a branch of a remote }, fetched: { value: FETCH_HEAD, meaning: What was just fetched }, diff: { value: diff, meaning: Shows what differs }, names: { value: --name-only, meaning: Only the paths of the files that differ }, since: { value: ..., meaning: Between two names: what the second changes since it parted from the first }, checkout: { value: checkout, meaning: Checks a branch out }, merge: { value: merge, meaning: Joins another history into the branch checked out }, forwardOnly: { value: --ff-only, meaning: Only by moving the branch forward: refused if it would need a merge commit } }
+- Serves: A published value is cited, not copied
+
+### Git's configuration, read
+
+Standard · `GitConfiguration`
+
+- Maintained by: trame
+- Source: Git manual: git-config (--get: the value of a variable, the repository's file over the global one; --local; user.email)
+- Address: https://git-scm.com/docs/git-config
+- Constants: { config: { value: config, meaning: Reads and writes git's configuration }, get: { value: --get, meaning: The value of one variable, as git reads it there }, local: { value: --local, meaning: In the repository's own configuration }, email: { value: user.email, meaning: The address a commit carries, its author's and its committer's } }
 - Serves: A published value is cited, not copied
 
 ### GitHub's ways of asking a merge once it holds
@@ -2226,7 +2248,7 @@ Vocabulary · `EnvironmentParts`
 Vocabulary · `IdentityPlaces`
 
 - Owner: trame
-- Words: { github: Its login on GitHub }
+- Words: { github: Its login on GitHub, email: The address its commits carry, when it is not the one its platform gives it (std 0.64.0) }
 - Serves: Ports of the platform, realized once
 
 ### How GitHub merges a pull request
@@ -2283,6 +2305,17 @@ Decision · `TokenEndNear`
 - Decided by: trame
 - Value: { days: 30 }
 - Rejected: A week, a token renewed by an administrator, an organization's settings changed, take longer than a week to come back
+
+### Git's settings, read where the person works
+
+Architecture decision · `GitReadWhereThePersonWorks` · **held**
+
+- Decided by: trame
+- Context: Whether a person's commits are signed, by which key and with which address, git's configuration says where they work: the repository's own, over the person's (on rtx2, ghalaax's global configuration and claude's in the repository).
+- Consequences: GitSettings reads one variable as git reads it there: GitConfigOfTheWorkspace by git config --get where a command runs, GitSettingsInMemory in a scenario; what checks a person's workspace reads it, never a file of git's.
+- Rejected: git's files read by hand, git's order of its files (the repository's, the person's, the system's, an include) is git's to say
+- Serves: Ports of the platform, realized once
+- Applied by: Git's configuration of the workspace, Git's settings in memory, Git's settings where the person works
 
 ### A page carries its day; its history is where the repository keeps it
 
@@ -2356,6 +2389,20 @@ Port · `Branches`
 ### The branches a scenario keeps
 
 Port · `BranchesKept`
+
+- Owner: trame
+- Declared effects: 
+
+### Git's settings where the person works
+
+Port · `GitSettings`
+
+- Owner: trame
+- Declared effects: { get: read, process }
+
+### Git's settings a scenario sets
+
+Port · `GitSettingsKept`
 
 - Owner: trame
 - Declared effects: 
@@ -2472,6 +2519,14 @@ Function · `EnvironmentCompared` · **held**
 - Parameters: { parts: repository.EnvironmentParts }
 - Serves: Ports of the platform, realized once
 - Depends on: The parts of an environment
+
+### Git's settings in memory
+
+Function · `GitSettingsInMemory` · **held**
+
+- Owner: trame
+- Serves: Ports of the platform, realized once
+- Implements: Git's settings where the person works, Git's settings a scenario sets
 
 ### A project's history on GitHub
 
@@ -2594,6 +2649,15 @@ Implementation · `GitCliBranches`
 - Parameters: { git: repository.GitCommandLine, cli: system.NodeCli, events: system.NodeEvents, exit: system.ExitStatus, texts: algebra.Texts, file: text.TextFile }
 - Implements: The branches
 - Depends on: Git's command line, Node.js command line and child processes, Node.js events, Exit status, Texts, Text file
+
+### Git's configuration of the workspace
+
+Implementation · `GitConfigOfTheWorkspace`
+
+- Owner: trame
+- Parameters: { git: repository.GitCommandLine, config: repository.GitConfiguration, cli: system.NodeCli, encodings: system.NodeEncodings }
+- Implements: Git's settings where the person works
+- Depends on: Git's command line, Git's configuration, read, Node.js command line and child processes, Node.js character encodings
 
 ### GitHub's pull requests, by its command line
 
@@ -2765,6 +2829,13 @@ Decision · `AccessScenarioData`
 - Decided by: trame
 - Value: { platform: github, handle: ada, today: 2026-12-27, order: read, triage, write, maintain, admin, cases: { a greater right, her login written otherwise: { expected: { login: ada, given: { right: write, place: ada/garden }, until: 2027-12-22 }, found: { login: Ada, right: admin, until: 2027-12-22 }, holds: true }, refused by the platform: { expected: { login: ada, until: 2027-12-22 }, found: {  }, holds: false }, no login declared: { expected: { until: 2027-12-22 }, found: { login: ada, until: 2027-12-22 }, holds: false }, someone else's: { expected: { login: ada, until: 2027-12-22 }, found: { login: bea, until: 2027-12-22 }, holds: false }, an end the platform does not give: { expected: { login: ada, until: 2027-12-22 }, found: { login: ada }, holds: false }, an end the actor does not declare: { expected: { login: ada }, found: { login: ada, until: 2027-12-22 }, holds: false }, another end: { expected: { login: ada, until: 2027-12-22 }, found: { login: ada, until: 2027-06-01 }, holds: false }, ended: { expected: { login: ada, until: 2026-12-01 }, found: { login: ada, until: 2026-12-01 }, holds: false }, a lesser right: { expected: { login: ada, given: { right: write, place: ada/garden } }, found: { login: ada, right: read }, holds: false }, no right: { expected: { login: ada, given: { right: write, place: ada/garden } }, found: { login: ada }, holds: false }, near its end: { expected: { login: ada, until: 2027-01-10 }, found: { login: ada, until: 2027-01-10 }, holds: true }, without end nor role: { expected: { login: ada }, found: { login: ada }, holds: true } } }
 
+### A variable of git's configuration, as a scenario sets it
+
+Decision · `GitSettingsSamples`
+
+- Decided by: trame
+- Value: { name: user.email, value: ada@example.org }
+
 ### What the members' scenario decides
 
 Decision · `MembersScenarioData`
@@ -2917,6 +2988,13 @@ Message catalog · `AccessChecks`
 - Owner: trame
 - Written in: The language the library's commands and tools speak in.
 
+### What the scenario of git's settings checks
+
+Message catalog · `GitSettingsChecks`
+
+- Owner: trame
+- Written in: The language the library's commands and tools speak in.
+
 ### What the scenarios of merging check
 
 Message catalog · `MergingChecks`
@@ -2980,7 +3058,7 @@ Technical choice · `InMemory` · **held**
 
 - Decided by: trame
 - Context: A realization kept in memory is what a project's scenarios run in place of the device: it must keep its port's promise.
-- Chooses: Preferences kept in memory, A voice that writes down, The screen kept awake, in memory, Frames turned by hand, Files kept in memory, A browser kept in memory, A repository kept in memory, Branches kept in memory, Pull requests kept in memory, Programs run in memory, A clock stopped, A server in memory, Lines kept, Runs kept in memory, Evidence kept in memory, The caller kept in memory, Merged once it holds, unless people decided, Questions asked in memory
+- Chooses: Preferences kept in memory, A voice that writes down, The screen kept awake, in memory, Frames turned by hand, Files kept in memory, Git's settings in memory, A browser kept in memory, A repository kept in memory, Branches kept in memory, Pull requests kept in memory, Programs run in memory, A clock stopped, A server in memory, Lines kept, Runs kept in memory, Evidence kept in memory, The caller kept in memory, Merged once it holds, unless people decided, Questions asked in memory
 - In: Test
 - Follows: Strategy
 - Serves: Ports of the platform, realized once
@@ -3113,6 +3191,16 @@ Scenario · `EnvironmentInMemoryKeeps` · **held**
 - Verifies: A repository kept in memory, An environment compared with its settings
 - In: Test
 - Depends on: A repository on GitHub, The repositories a scenario keeps, An environment compared with its settings, What the library's scenarios are given, What the library's scenarios check, Counts
+
+### Git's settings kept in memory
+
+Scenario · `GitSettingsAsSet` · **held**
+
+- Owner: trame
+- Parameters: { git: repository.GitSettings, kept: repository.GitSettingsKept, data: scenarios.GitSettingsSamples, checks: scenarios.GitSettingsChecks }
+- Verifies: Git's settings in memory
+- In: Test
+- Depends on: Git's settings where the person works, Git's settings a scenario sets, A variable of git's configuration, as a scenario sets it, What the scenario of git's settings checks
 
 ### A project's history on GitHub
 
@@ -3334,7 +3422,7 @@ Technical choice · `OurWayOfMerging` · **held**
 
 ### The npm workflow
 
-Artefact · `NpmWorkflow` · **held**
+Artefact · `NpmWorkflow` · **unknown**
 
 - Owner: trame
 - Path: ../.github/workflows/std-npm.yml
@@ -3344,7 +3432,7 @@ Artefact · `NpmWorkflow` · **held**
 
 ### The pull requests' workflow
 
-Artefact · `PullRequestWorkflow` · **held**
+Artefact · `PullRequestWorkflow` · **unknown**
 
 - Owner: trame
 - Path: ../.github/workflows/std-pull-request.yml
@@ -3381,7 +3469,7 @@ Shipment · `OnNpm` · **held**
 
 ### The files that run it elsewhere
 
-Shipment · `RunnersWritten` · **held**
+Shipment · `RunnersWritten` · **unknown**
 
 - Owner: trame
 - Target: repository

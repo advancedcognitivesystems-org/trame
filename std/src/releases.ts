@@ -954,3 +954,16 @@ export const R0_63_0 = release({
   language: "shared",
   serves: [CallersNamed, ChosenCommands, CitedNotCopied, KnownDesigns, RealizedOnce, SharedOperations, SharedRules, VersionsThatHold],
 })
+
+/**
+ * Version 0.64.0
+ */
+export const R0_64_0 = release({
+  owner: "trame",
+  version: "0.64.0",
+  date: "2026-12-28",
+  what: "Git's settings where a person works: GitSettings, read by git config --get where a command runs (GitConfigOfTheWorkspace) or kept in memory (GitSettingsInMemory), with git's variables (GitConfiguration); an identity's address (IdentityPlaces: email)",
+  fingerprint: "3e6edfc0a782ade2",
+  language: "shared",
+  serves: [CallersNamed, ChosenCommands, CitedNotCopied, KnownDesigns, RealizedOnce, SharedOperations, SharedRules, VersionsThatHold],
+})
