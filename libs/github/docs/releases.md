@@ -85,3 +85,19 @@ trame join on GitHub: LoginPrepared declares the login gh holds and that the tok
 
 - Released by: trame
 - Serves: [GitHub, a provider](product.md#GitHubAProvider)
+
+<a id="R0_6_0"></a>
+
+### Version 0.6.0
+
+`R0_6_0` · `src/releases.ts:77`
+
+GitHub's adapters, moved from std: its API and command line for a repository (GitHubCliRepository), its pull requests and their automatic merge (GitHubCliPullRequests, AutoMergeByGitHubCli, AutoMergeInAClaudeSession), the runs of its workflows (GitHubCliRuns), a project's history on its site (HistoryOnGitHub, PlaceOnGitHubSettings), with the standards they cite; the composition GitHubFromAMachine (ADR AdaptersOfGitHub, GitHubTakenWhole)
+
+- Version: `0.6.0`
+- Released on: 29 December 2026
+- Fingerprint: `de176cb51dc57b3d`
+- Language: the repository's, shared
+
+- Released by: trame
+- Serves: [GitHub, a provider](product.md#GitHubAProvider)

@@ -70,7 +70,7 @@ Source: libs/npm, its command line (the entry points npm-trust and npm-trust-all
 
 ### Published from a machine, taken whole (repealed)
 
-`PublishedTakenWhole` · `src/publication.ts:386` · published
+`PublishedTakenWhole` · `src/publication.ts:387` · published
 
 A project takes the command with npm's source and npm's command line, as the library composes them.
 
@@ -87,7 +87,7 @@ A project takes the command with npm's source and npm's command line, as the lib
 
 ### Published from a machine, taken whole, under Trame's names
 
-`PublishedUnderTrameNames` · `src/publication.ts:400` · published
+`PublishedUnderTrameNames` · `src/publication.ts:401` · published
 
 A project takes the command with npm's source, npm's command line, Trame's names on npm and a library's releases, as the library composes them (since 0.2.0).
 
@@ -110,7 +110,7 @@ Consequences: A project takes PublishedFromAMachine by a choice of its own and a
 
 ### Taken whole, under Trame's names
 
-`PublishedTakenWholeRepealed` · `src/publication.ts:416` · published
+`PublishedTakenWholeRepealed` · `src/publication.ts:417` · published
 
 The names a project publishes under are Trame's, chosen with the command (libs/npm 0.2.0).
 
@@ -158,9 +158,12 @@ Which versions a project froze, and what each publishes, depend on how the proje
 | [Served](../.trame/commands/docs/scenarios.md#Served) | none | — |
 | [Test](../.trame/commands/docs/scenarios.md#Test) | none | — |
 | [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
+| [Test](../.trame/github/docs/scenarios.md#Test) | none | — |
 | [Strict](../.trame/judgment/docs/scenarios.md#Strict) | none | — |
 | [Test](../.trame/judgment/docs/scenarios.md#Test) | none | — |
 | [Test](scenarios.md#Test) | [A library's releases](#ReleasesOfALibrary) | [npm, in memory](scenarios.md#NpmOfTheScenarios) |
+| [On the machine](../.trame/signatures/docs/scenarios.md#OnTheMachine) | none | — |
+| [Test](../.trame/signatures/docs/scenarios.md#Test) | none | — |
 | [Merged by a person](../.trame/std/docs/scenarios.md#MergingByAPerson) | none | — |
 | [Test](../.trame/std/docs/scenarios.md#Test) | none | — |
 | [Merged when it holds](../.trame/std/docs/scenarios.md#WhenItHolds) | none | — |
@@ -523,9 +526,9 @@ Triggered by `command npm-trust`
 
 ### Published on npm, from a machine
 
-`PublishedFromAMachine` · `src/publication.ts:372`
+`PublishedFromAMachine` · `src/publication.ts:373`
 
-The command, with npm's source of the packages: a project takes it where its commands run, with npm's command line there (NpmOnTheMachine), Trame's names on npm and a library's releases (since 0.2.0); the command that attaches its workflow again, with GitHub's command line for its runs (since 0.5.0).
+The command, with npm's source of the packages: a project takes it where its commands run, with npm's command line there (NpmOnTheMachine), Trame's names on npm and a library's releases (since 0.2.0); the command that attaches its workflow again (since 0.5.0), whose runs the project reads through std's Runs, as it chooses (libs/github's composition, since 0.7.0).
 
 A composition offered: it names no environment, and holds where a choice takes it.
 
@@ -537,7 +540,6 @@ A composition offered: it names no environment, and holds where a choice takes i
 | [The names on npm](registry.md#NpmNames) | [Trame's names](registry.md#NamesOfTrame) | a function |
 | [npm's command line](registry.md#NpmCli) | [npm on the machine](registry.md#NpmOnTheMachine) | an implementation |
 | [The sources of each origin](../.trame/std/docs/tooling.md#OriginSources) | [Packages from npm](registry.md#NpmRegistry) | an implementation |
-| [The runs of a repository](../.trame/std/docs/repository.md#Runs) | [GitHub's command line, for runs](../.trame/std/docs/repository.md#GitHubCliRuns) | an implementation |
 
 Context: Each project publishes its own versions: the command reads the project at hand, and asks npm through the source of its origin, npm itself on a machine.
 
@@ -548,7 +550,7 @@ Consequences: A project takes it where its commands run, beside libs/commands' C
 | The choices written by each project | the same list everywhere, copied, to keep in step with the library by hand |
 
 - Decided by: trame
-- Chooses: [Published on npm](#PublishOnNpm), [A package's workflow, trusted again](#TrustOnNpm), [Packages from npm](registry.md#NpmRegistry), [npm on the machine](registry.md#NpmOnTheMachine), [Trame's names](registry.md#NamesOfTrame), [A library's releases](#ReleasesOfALibrary), [GitHub's command line, for runs](../.trame/std/docs/repository.md#GitHubCliRuns)
+- Chooses: [Published on npm](#PublishOnNpm), [A package's workflow, trusted again](#TrustOnNpm), [Packages from npm](registry.md#NpmRegistry), [npm on the machine](registry.md#NpmOnTheMachine), [Trame's names](registry.md#NamesOfTrame), [A library's releases](#ReleasesOfALibrary)
 - Follows: [Command](../.trame/std/docs/patterns.md#Command)
 - Serves: [Reached from npm](product.md#ReachedFromNpm)
 - Applies: [Published from a machine, taken whole, under Trame's names](#PublishedUnderTrameNames)

@@ -34,7 +34,7 @@ Source: The GNU C Library, Program Arguments, Argument Syntax (long options); PO
 
 ### Playwright's API
 
-`PlaywrightApi` · `src/tooling.ts:578` · published
+`PlaywrightApi` · `src/tooling.ts:595` · published
 
 The names Playwright gives to what a page tells: the event of an error the page raised.
 
@@ -52,7 +52,7 @@ Source: Playwright documentation, class Page, event "pageerror" · `https://play
 
 ### What a terminal sends as keys are typed
 
-`TerminalKeys` · `src/tooling.ts:474` · published
+`TerminalKeys` · `src/tooling.ts:491` · published
 
 A terminal in raw mode sends each key as it is typed, unseen (std 0.68.0): Enter as a carriage return or a line feed, Ctrl-C and Ctrl-D as their control characters, Backspace as DEL.
 
@@ -76,7 +76,7 @@ Source: ECMA-48 (ISO/IEC 6429), 8.3: the C0 control characters CR (0/13), LF (0/
 
 ### Where a package comes from
 
-`PackageOrigins` · `src/tooling.ts:800`
+`PackageOrigins` · `src/tooling.ts:817`
 
 The origins a reference to a package names: by its path (a directory on the machine, the package as it is or a version it froze), from the registry of the machine (a version published there), from npm's (a version the shipment that releases it published there, since std 0.50.0).
 
@@ -109,7 +109,7 @@ The origins a reference to a package names: by its path (a directory on the mach
 
 ### Chromium without a screen
 
-`HeadlessChromium` · `src/tooling.ts:593` · published
+`HeadlessChromium` · `src/tooling.ts:610` · published
 
 How Chromium starts without a screen: WebGL drawn by software (ANGLE on SwiftShader), so that a page drawing in three dimensions runs on a machine without a graphics card; the window's size, in pixels.
 
@@ -159,7 +159,7 @@ Decides 8 branches of the code:
 
 ### The answers that say yes
 
-`YesAnswers` · `src/tooling.ts:451` · published
+`YesAnswers` · `src/tooling.ts:468` · published
 
 What a person types at the terminal to answer yes, in the language of the commands' words; anything else is a no.
 
@@ -178,7 +178,7 @@ What a person types at the terminal to answer yes, in the language of the comman
 
 ### The SDLC's tooling is realized once
 
-`ToolingAsPorts` · `src/tooling.ts:816` · status: **held** · published
+`ToolingAsPorts` · `src/tooling.ts:833` · status: **held** · published
 
 The files of a project and a headless browser are ports of the library, each realized for a machine and in memory: every project's checks and deployments use them, and play them in scenarios, rather than calling the machine itself.
 
@@ -207,6 +207,7 @@ An extension point: every realization chosen in an environment answers it, in th
 | [Served](../.trame/commands/docs/scenarios.md#Served) | none | — |
 | [Test](../.trame/commands/docs/scenarios.md#Test) | none | — |
 | [Test](../.trame/documents/docs/scenarios.md#Test) | [Documents at a terminal](../.trame/documents/docs/rendering.md#AnswersAtATerminal), [Documents in Markdown](../.trame/documents/docs/rendering.md#AnswersInMarkdown) | [The formats of the answers](../.trame/documents/docs/scenarios.md#FormatsOfTheAnswers), [The formats of the answers](../.trame/documents/docs/scenarios.md#FormatsOfTheAnswers) |
+| [Test](../.trame/github/docs/scenarios.md#Test) | none | — |
 | [Strict](../.trame/judgment/docs/scenarios.md#Strict) | none | — |
 | [Test](../.trame/judgment/docs/scenarios.md#Test) | none | — |
 | [Test](../.trame/npm/docs/scenarios.md#Test) | none | — |
@@ -214,6 +215,8 @@ An extension point: every realization chosen in an environment answers it, in th
 | [Test](scenarios.md#Test) | [Documents in JSON](#AnswersInJson) | [The formats of the scenarios](scenarios.md#FormatsOfTheScenarios) |
 | [Merged when it holds](scenarios.md#WhenItHolds) | none | — |
 | [Without formats](scenarios.md#WithoutFormats) | none | — |
+| [On the machine](../.trame/signatures/docs/scenarios.md#OnTheMachine) | none | — |
+| [Test](../.trame/signatures/docs/scenarios.md#Test) | none | — |
 | [Browser](taken.md#Browser) | none | — |
 | [Local](taken.md#Local) | [Documents at a terminal](../.trame/documents/docs/rendering.md#AnswersAtATerminal), [Documents in Markdown](../.trame/documents/docs/rendering.md#AnswersInMarkdown), [Documents in JSON](#AnswersInJson) | [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken), [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken), [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken) |
 
@@ -231,7 +234,7 @@ Decides 1 branch of the code:
 
 ### Browser script
 
-`BrowserScripted` · `src/tooling.ts:657`
+`BrowserScripted` · `src/tooling.ts:674`
 
 The pages the browser kept in memory shows, as a scenario writes them, and what was clicked on them.
 
@@ -240,6 +243,7 @@ The pages the browser kept in memory shows, as a scenario writes them, and what 
 | [Served](../.trame/commands/docs/scenarios.md#Served) | none | — |
 | [Test](../.trame/commands/docs/scenarios.md#Test) | none | — |
 | [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
+| [Test](../.trame/github/docs/scenarios.md#Test) | none | — |
 | [Strict](../.trame/judgment/docs/scenarios.md#Strict) | none | — |
 | [Test](../.trame/judgment/docs/scenarios.md#Test) | none | — |
 | [Test](../.trame/npm/docs/scenarios.md#Test) | none | — |
@@ -247,6 +251,8 @@ The pages the browser kept in memory shows, as a scenario writes them, and what 
 | [Test](scenarios.md#Test) | [A browser kept in memory](#BrowserInMemory) | [In memory](scenarios.md#InMemory) |
 | [Merged when it holds](scenarios.md#WhenItHolds) | none | — |
 | [Without formats](scenarios.md#WithoutFormats) | none | — |
+| [On the machine](../.trame/signatures/docs/scenarios.md#OnTheMachine) | none | — |
+| [Test](../.trame/signatures/docs/scenarios.md#Test) | none | — |
 | [Browser](taken.md#Browser) | none | — |
 | [Local](taken.md#Local) | none | — |
 
@@ -254,6 +260,37 @@ The pages the browser kept in memory shows, as a scenario writes them, and what 
 - Used by: [The tooling, in memory](scenarios.md#ToolingInMemory)
 - Implemented by: [A browser kept in memory](#BrowserInMemory)
 - Applies: [The SDLC's tooling is realized once](#ToolingAsPorts)
+
+<a id="EarlierPlace"></a>
+
+### A place of earlier versions, decided
+
+`EarlierPlace` · `src/tooling.ts:263`
+
+The settings of EarlierVersionsDecided (std 0.68.1): the address and the name of a place a project decides itself.
+
+| Environment | Answered by | Chosen by |
+|---|---|---|
+| [Served](../.trame/commands/docs/scenarios.md#Served) | [Where the small project's history is](../.trame/commands/docs/scenarios.md#SmallProjectOnGitHub) | [Where the small project is, on GitHub](../.trame/commands/docs/scenarios.md#TheSmallProjectPlaced) |
+| [Test](../.trame/commands/docs/scenarios.md#Test) | none | — |
+| [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
+| [Test](../.trame/github/docs/scenarios.md#Test) | none | — |
+| [Strict](../.trame/judgment/docs/scenarios.md#Strict) | none | — |
+| [Test](../.trame/judgment/docs/scenarios.md#Test) | none | — |
+| [Test](../.trame/npm/docs/scenarios.md#Test) | none | — |
+| [Merged by a person](scenarios.md#MergingByAPerson) | none | — |
+| [Test](scenarios.md#Test) | [Where the scenarios' project decides its history is](scenarios.md#ScenarioEarlierPlace) | [The scenarios' settings](scenarios.md#ScenarioSettings) |
+| [Merged when it holds](scenarios.md#WhenItHolds) | none | — |
+| [Without formats](scenarios.md#WithoutFormats) | none | — |
+| [On the machine](../.trame/signatures/docs/scenarios.md#OnTheMachine) | none | — |
+| [Test](../.trame/signatures/docs/scenarios.md#Test) | none | — |
+| [Browser](taken.md#Browser) | none | — |
+| [Local](taken.md#Local) | none | — |
+
+- Owner: trame
+- Implemented by: [Where the small project's history is](../.trame/commands/docs/scenarios.md#SmallProjectOnGitHub), [Where the scenarios' project decides its history is](scenarios.md#ScenarioEarlierPlace)
+- Applies: [A page carries its day; its history is where the repository keeps it](repository.md#HistoryWhereTheRepositoryKeepsIt)
+- Used by: [Earlier versions where the project decides](#EarlierVersionsDecided)
 
 <a id="EarlierVersions"></a>
 
@@ -271,30 +308,33 @@ An extension point: every realization chosen in an environment answers it, in th
 
 | Environment | Answered by | Chosen by |
 |---|---|---|
-| [Served](../.trame/commands/docs/scenarios.md#Served) | [A project's history on GitHub](repository.md#HistoryOnGitHub) | [The small project's history, on GitHub](../.trame/commands/docs/scenarios.md#HistoryOfTheSmallProject) |
+| [Served](../.trame/commands/docs/scenarios.md#Served) | [Earlier versions where the project decides](#EarlierVersionsDecided) | [The small project's history](../.trame/commands/docs/scenarios.md#HistoryOfTheSmallProject) |
 | [Test](../.trame/commands/docs/scenarios.md#Test) | none | — |
 | [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
+| [Test](../.trame/github/docs/scenarios.md#Test) | [A project's history on GitHub](../.trame/github/docs/repository.md#HistoryOnGitHub) | [The history, on GitHub, in the scenarios](../.trame/github/docs/scenarios.md#HistoryHere) |
 | [Strict](../.trame/judgment/docs/scenarios.md#Strict) | none | — |
 | [Test](../.trame/judgment/docs/scenarios.md#Test) | none | — |
 | [Test](../.trame/npm/docs/scenarios.md#Test) | none | — |
 | [Merged by a person](scenarios.md#MergingByAPerson) | none | — |
-| [Test](scenarios.md#Test) | [A project's history on GitHub](repository.md#HistoryOnGitHub) | [The scenarios' history, on GitHub](scenarios.md#HistoryOfTheScenarios) |
+| [Test](scenarios.md#Test) | [Earlier versions where the project decides](#EarlierVersionsDecided) | [The scenarios' history](scenarios.md#HistoryOfTheScenarios) |
 | [Merged when it holds](scenarios.md#WhenItHolds) | none | — |
 | [Without formats](scenarios.md#WithoutFormats) | none | — |
+| [On the machine](../.trame/signatures/docs/scenarios.md#OnTheMachine) | none | — |
+| [Test](../.trame/signatures/docs/scenarios.md#Test) | none | — |
 | [Browser](taken.md#Browser) | none | — |
 | [Local](taken.md#Local) | none | — |
 
 - Owner: trame
 - Extension point: true
-- Used by: [Dev](../.trame/commands/docs/commands.md#Dev), [Export](../.trame/commands/docs/commands.md#Export), [A project's history on GitHub](scenarios.md#HistoryOnGitHubPlayed)
-- Implemented by: [A project's history on GitHub](repository.md#HistoryOnGitHub)
+- Used by: [Dev](../.trame/commands/docs/commands.md#Dev), [Export](../.trame/commands/docs/commands.md#Export), [A project's history on GitHub](../.trame/github/docs/scenarios.md#HistoryOnGitHubPlayed), [A project's history, where it decides](scenarios.md#HistoryOnGitHubPlayed)
+- Implemented by: [A project's history on GitHub](../.trame/github/docs/repository.md#HistoryOnGitHub), [Earlier versions where the project decides](#EarlierVersionsDecided)
 - Applies: [A page carries its day; its history is where the repository keeps it](repository.md#HistoryWhereTheRepositoryKeepsIt)
 
 <a id="Files"></a>
 
 ### Project files
 
-`Files` · `src/tooling.ts:298`
+`Files` · `src/tooling.ts:315`
 
 Reads, writes and copies the files of the project, and gives a file's fingerprint.
 
@@ -311,6 +351,7 @@ Reads, writes and copies the files of the project, and gives a file's fingerprin
 | [Served](../.trame/commands/docs/scenarios.md#Served) | [Files kept in memory](#FilesInMemory) | [Played on a small project](../.trame/commands/docs/scenarios.md#PlayedOnASmallProject) |
 | [Test](../.trame/commands/docs/scenarios.md#Test) | [Files kept in memory](#FilesInMemory) | [Played on a small project](../.trame/commands/docs/scenarios.md#PlayedOnASmallProject) |
 | [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
+| [Test](../.trame/github/docs/scenarios.md#Test) | none | — |
 | [Strict](../.trame/judgment/docs/scenarios.md#Strict) | none | — |
 | [Test](../.trame/judgment/docs/scenarios.md#Test) | none | — |
 | [Test](../.trame/npm/docs/scenarios.md#Test) | [Files kept in memory](#FilesInMemory) | [The repository's projects, run in memory](../.trame/npm/docs/scenarios.md#RepositoryInMemory) |
@@ -318,6 +359,8 @@ Reads, writes and copies the files of the project, and gives a file's fingerprin
 | [Test](scenarios.md#Test) | [Files kept in memory](#FilesInMemory) | [In memory](scenarios.md#InMemory) |
 | [Merged when it holds](scenarios.md#WhenItHolds) | none | — |
 | [Without formats](scenarios.md#WithoutFormats) | none | — |
+| [On the machine](../.trame/signatures/docs/scenarios.md#OnTheMachine) | none | — |
+| [Test](../.trame/signatures/docs/scenarios.md#Test) | none | — |
 | [Browser](taken.md#Browser) | none | — |
 | [Local](taken.md#Local) | [The machine's files](#MachineFiles) | [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken) |
 
@@ -336,7 +379,7 @@ Decides 2 branches of the code:
 
 ### Files written
 
-`FilesKept` · `src/tooling.ts:312`
+`FilesKept` · `src/tooling.ts:329`
 
 The files a check or a deployment wrote, for a scenario to read: realized together with the files kept in memory.
 
@@ -345,6 +388,7 @@ The files a check or a deployment wrote, for a scenario to read: realized togeth
 | [Served](../.trame/commands/docs/scenarios.md#Served) | [Files kept in memory](#FilesInMemory) | [Played on a small project](../.trame/commands/docs/scenarios.md#PlayedOnASmallProject) |
 | [Test](../.trame/commands/docs/scenarios.md#Test) | [Files kept in memory](#FilesInMemory) | [Played on a small project](../.trame/commands/docs/scenarios.md#PlayedOnASmallProject) |
 | [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
+| [Test](../.trame/github/docs/scenarios.md#Test) | none | — |
 | [Strict](../.trame/judgment/docs/scenarios.md#Strict) | none | — |
 | [Test](../.trame/judgment/docs/scenarios.md#Test) | none | — |
 | [Test](../.trame/npm/docs/scenarios.md#Test) | [Files kept in memory](#FilesInMemory) | [The repository's projects, run in memory](../.trame/npm/docs/scenarios.md#RepositoryInMemory) |
@@ -352,6 +396,8 @@ The files a check or a deployment wrote, for a scenario to read: realized togeth
 | [Test](scenarios.md#Test) | [Files kept in memory](#FilesInMemory) | [In memory](scenarios.md#InMemory) |
 | [Merged when it holds](scenarios.md#WhenItHolds) | none | — |
 | [Without formats](scenarios.md#WithoutFormats) | none | — |
+| [On the machine](../.trame/signatures/docs/scenarios.md#OnTheMachine) | none | — |
+| [Test](../.trame/signatures/docs/scenarios.md#Test) | none | — |
 | [Browser](taken.md#Browser) | none | — |
 | [Local](taken.md#Local) | none | — |
 
@@ -364,7 +410,7 @@ The files a check or a deployment wrote, for a scenario to read: realized togeth
 
 ### Headless browser
 
-`HeadlessBrowser` · `src/tooling.ts:561`
+`HeadlessBrowser` · `src/tooling.ts:578`
 
 Opens a page the project delivered, without a screen, and answers what it shows.
 
@@ -373,6 +419,7 @@ Opens a page the project delivered, without a screen, and answers what it shows.
 | [Served](../.trame/commands/docs/scenarios.md#Served) | none | — |
 | [Test](../.trame/commands/docs/scenarios.md#Test) | none | — |
 | [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
+| [Test](../.trame/github/docs/scenarios.md#Test) | none | — |
 | [Strict](../.trame/judgment/docs/scenarios.md#Strict) | none | — |
 | [Test](../.trame/judgment/docs/scenarios.md#Test) | none | — |
 | [Test](../.trame/npm/docs/scenarios.md#Test) | none | — |
@@ -380,6 +427,8 @@ Opens a page the project delivered, without a screen, and answers what it shows.
 | [Test](scenarios.md#Test) | [A browser kept in memory](#BrowserInMemory) | [In memory](scenarios.md#InMemory) |
 | [Merged when it holds](scenarios.md#WhenItHolds) | none | — |
 | [Without formats](scenarios.md#WithoutFormats) | none | — |
+| [On the machine](../.trame/signatures/docs/scenarios.md#OnTheMachine) | none | — |
+| [Test](../.trame/signatures/docs/scenarios.md#Test) | none | — |
 | [Browser](taken.md#Browser) | none | — |
 | [Local](taken.md#Local) | none | — |
 
@@ -408,6 +457,7 @@ An extension point: every realization chosen in an environment answers it, in th
 | [Served](../.trame/commands/docs/scenarios.md#Served) | none | — |
 | [Test](../.trame/commands/docs/scenarios.md#Test) | none | — |
 | [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
+| [Test](../.trame/github/docs/scenarios.md#Test) | none | — |
 | [Strict](../.trame/judgment/docs/scenarios.md#Strict) | none | — |
 | [Test](../.trame/judgment/docs/scenarios.md#Test) | none | — |
 | [Test](../.trame/npm/docs/scenarios.md#Test) | none | — |
@@ -415,6 +465,8 @@ An extension point: every realization chosen in an environment answers it, in th
 | [Test](scenarios.md#Test) | none | — |
 | [Merged when it holds](scenarios.md#WhenItHolds) | none | — |
 | [Without formats](scenarios.md#WithoutFormats) | none | — |
+| [On the machine](../.trame/signatures/docs/scenarios.md#OnTheMachine) | none | — |
+| [Test](../.trame/signatures/docs/scenarios.md#Test) | none | — |
 | [Browser](taken.md#Browser) | none | — |
 | [Local](taken.md#Local) | none | — |
 
@@ -428,7 +480,7 @@ An extension point: every realization chosen in an environment answers it, in th
 
 ### The sources of each origin
 
-`OriginSources` · `src/tooling.ts:789`
+`OriginSources` · `src/tooling.ts:806`
 
 Where a package comes from, origin by origin: each strategy answers for one word of PackageOrigins (by its path, from a registry), and every one a choice makes is asked by the origin a reference names. Declared in Trame's graph until std 0.50.0, beside the port it answers for since, so that a library offers the source of an origin (npm's): a source may run a program for it (npm's command line, since std 0.52.0).
 
@@ -447,6 +499,7 @@ An extension point: every realization chosen in an environment answers it, in th
 | [Served](../.trame/commands/docs/scenarios.md#Served) | none | — |
 | [Test](../.trame/commands/docs/scenarios.md#Test) | none | — |
 | [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
+| [Test](../.trame/github/docs/scenarios.md#Test) | none | — |
 | [Strict](../.trame/judgment/docs/scenarios.md#Strict) | none | — |
 | [Test](../.trame/judgment/docs/scenarios.md#Test) | none | — |
 | [Test](../.trame/npm/docs/scenarios.md#Test) | [Packages from npm](../.trame/npm/docs/registry.md#NpmRegistry) | [npm's source, the one origin of the scenarios](../.trame/npm/docs/scenarios.md#NpmSourceOfTheScenarios) |
@@ -454,6 +507,8 @@ An extension point: every realization chosen in an environment answers it, in th
 | [Test](scenarios.md#Test) | none | — |
 | [Merged when it holds](scenarios.md#WhenItHolds) | none | — |
 | [Without formats](scenarios.md#WithoutFormats) | none | — |
+| [On the machine](../.trame/signatures/docs/scenarios.md#OnTheMachine) | none | — |
+| [Test](../.trame/signatures/docs/scenarios.md#Test) | none | — |
 | [Browser](taken.md#Browser) | none | — |
 | [Local](taken.md#Local) | [Packages from npm](../.trame/npm/docs/registry.md#NpmRegistry) | [What libs/npm offers, taken: PublishedFromAMachine](taken.md#PublishedTaken) |
 
@@ -471,7 +526,7 @@ Decides 1 branch of the code:
 
 ### Where a package comes from
 
-`PackageSources` · `src/tooling.ts:770`
+`PackageSources` · `src/tooling.ts:787`
 
 A project uses packages (the language of the generation it pins, its libraries) by their name only, each at its version; where the package's files come from is a choice with its strategies: a local path (a directory on the machine, reached through a link under the project), a registry (a package fetched at its version). The project's import map leads to where the strategy placed the package; moving a package elsewhere changes only its source.
 
@@ -487,6 +542,7 @@ A project uses packages (the language of the generation it pins, its libraries) 
 | [Served](../.trame/commands/docs/scenarios.md#Served) | none | — |
 | [Test](../.trame/commands/docs/scenarios.md#Test) | none | — |
 | [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
+| [Test](../.trame/github/docs/scenarios.md#Test) | none | — |
 | [Strict](../.trame/judgment/docs/scenarios.md#Strict) | none | — |
 | [Test](../.trame/judgment/docs/scenarios.md#Test) | none | — |
 | [Test](../.trame/npm/docs/scenarios.md#Test) | none | — |
@@ -494,6 +550,8 @@ A project uses packages (the language of the generation it pins, its libraries) 
 | [Test](scenarios.md#Test) | none | — |
 | [Merged when it holds](scenarios.md#WhenItHolds) | none | — |
 | [Without formats](scenarios.md#WithoutFormats) | none | — |
+| [On the machine](../.trame/signatures/docs/scenarios.md#OnTheMachine) | none | — |
+| [Test](../.trame/signatures/docs/scenarios.md#Test) | none | — |
 | [Browser](taken.md#Browser) | none | — |
 | [Local](taken.md#Local) | none | — |
 
@@ -520,6 +578,7 @@ An extension point: every realization chosen in an environment answers it, in th
 | [Served](../.trame/commands/docs/scenarios.md#Served) | none | — |
 | [Test](../.trame/commands/docs/scenarios.md#Test) | none | — |
 | [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
+| [Test](../.trame/github/docs/scenarios.md#Test) | [The address of a person's commits, as GitHub verifies it](../.trame/github/docs/access.md#CommitAddressOnGitHub) | [Asked and prepared, in the scenarios](../.trame/github/docs/scenarios.md#AddressAskedAndPrepared) |
 | [Strict](../.trame/judgment/docs/scenarios.md#Strict) | none | — |
 | [Test](../.trame/judgment/docs/scenarios.md#Test) | none | — |
 | [Test](../.trame/npm/docs/scenarios.md#Test) | none | — |
@@ -527,12 +586,16 @@ An extension point: every realization chosen in an environment answers it, in th
 | [Test](scenarios.md#Test) | none | — |
 | [Merged when it holds](scenarios.md#WhenItHolds) | none | — |
 | [Without formats](scenarios.md#WithoutFormats) | none | — |
+| [On the machine](../.trame/signatures/docs/scenarios.md#OnTheMachine) | none | — |
+| [Test](../.trame/signatures/docs/scenarios.md#Test) | [The workspace signs as its person](../.trame/signatures/docs/workspace.md#SignsAsTheirs) | [What the scenarios ask of a person](../.trame/signatures/docs/workspace.md#NeedsOfTheScenarios) |
 | [Browser](taken.md#Browser) | none | — |
 | [Local](taken.md#Local) | none | — |
 
 - Owner: trame
 - Extension point: true
 - Effects: asynchronous, network, process, read, time
+- Implemented by: [The address of a person's commits, as GitHub verifies it](../.trame/github/docs/access.md#CommitAddressOnGitHub), [A person's access on GitHub](../.trame/github/docs/access.md#GitHubAccess), [The workspace signs as its person](../.trame/signatures/docs/workspace.md#SignsAsTheirs)
+- Used by: [The address of a person's commits, asked and prepared](../.trame/github/docs/scenarios.md#AddressAsGitHubVerifies), [A workspace signs as its person, or says why not](../.trame/signatures/docs/workspace.md#WorkspaceSignsAsItsPerson)
 - Applies: [A person's tokens, declared and checked](repository.md#TokensDeclaredAndChecked)
 
 <a id="PersonPreparations"></a>
@@ -554,6 +617,7 @@ An extension point: every realization chosen in an environment answers it, in th
 | [Served](../.trame/commands/docs/scenarios.md#Served) | none | — |
 | [Test](../.trame/commands/docs/scenarios.md#Test) | none | — |
 | [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
+| [Test](../.trame/github/docs/scenarios.md#Test) | [The address of a person's commits, prepared](../.trame/github/docs/access.md#AddressPrepared), [A person's login and token on GitHub, prepared](../.trame/github/docs/access.md#LoginPrepared), [A person's signing key, published on GitHub](../.trame/github/docs/access.md#KeyPublishedOnGitHub) | [Asked and prepared, in the scenarios](../.trame/github/docs/scenarios.md#AddressAskedAndPrepared), [Asked and prepared, in the scenarios](../.trame/github/docs/scenarios.md#AddressAskedAndPrepared), [Asked and prepared, in the scenarios](../.trame/github/docs/scenarios.md#AddressAskedAndPrepared) |
 | [Strict](../.trame/judgment/docs/scenarios.md#Strict) | none | — |
 | [Test](../.trame/judgment/docs/scenarios.md#Test) | none | — |
 | [Test](../.trame/npm/docs/scenarios.md#Test) | none | — |
@@ -561,15 +625,17 @@ An extension point: every realization chosen in an environment answers it, in th
 | [Test](scenarios.md#Test) | [Preparations kept in memory](#PreparationsInMemory), [A token's file, prepared](repository.md#TokenFilePrepared) | [What join prepares, in the scenarios](scenarios.md#PreparedInTheScenarios), [What join prepares, in the scenarios](scenarios.md#PreparedInTheScenarios) |
 | [Merged when it holds](scenarios.md#WhenItHolds) | none | — |
 | [Without formats](scenarios.md#WithoutFormats) | none | — |
+| [On the machine](../.trame/signatures/docs/scenarios.md#OnTheMachine) | none | — |
+| [Test](../.trame/signatures/docs/scenarios.md#Test) | [What a workspace lacks to sign as its person](../.trame/signatures/docs/workspace.md#SigningPrepared) | [What prepares a person, in the scenarios](../.trame/signatures/docs/workspace.md#PreparationsOfTheScenarios) |
 | [Browser](taken.md#Browser) | none | — |
 | [Local](taken.md#Local) | none | — |
 
 - Owner: trame
 - Extension point: true
 - Effects: asynchronous, network, process, read, terminal, time, write
-- Used by: [Join](commands.md#Join), [A token typed where it lives](scenarios.md#TokenTypedAndWritten)
+- Used by: [Join](commands.md#Join), [The address of a person's commits, asked and prepared](../.trame/github/docs/scenarios.md#AddressAsGitHubVerifies), [Joined on GitHub, in memory](../.trame/github/docs/scenarios.md#JoinedOnGitHubInMemory), [A token typed where it lives](scenarios.md#TokenTypedAndWritten), [A workspace prepared to sign as its person](../.trame/signatures/docs/workspace.md#WorkspacePreparedToSign)
 - Applies: [A person joins act by act](commands.md#JoinedActByAct)
-- Implemented by: [A token's file, prepared](repository.md#TokenFilePrepared), [Preparations kept in memory](#PreparationsInMemory)
+- Implemented by: [The address of a person's commits, prepared](../.trame/github/docs/access.md#AddressPrepared), [A person's signing key, published on GitHub](../.trame/github/docs/access.md#KeyPublishedOnGitHub), [A person's login and token on GitHub, prepared](../.trame/github/docs/access.md#LoginPrepared), [A token's file, prepared](repository.md#TokenFilePrepared), [What a workspace lacks to sign as its person](../.trame/signatures/docs/workspace.md#SigningPrepared), [Preparations kept in memory](#PreparationsInMemory)
 
 <a id="PreparationsKept"></a>
 
@@ -582,6 +648,7 @@ An extension point: every realization chosen in an environment answers it, in th
 | [Served](../.trame/commands/docs/scenarios.md#Served) | none | — |
 | [Test](../.trame/commands/docs/scenarios.md#Test) | none | — |
 | [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
+| [Test](../.trame/github/docs/scenarios.md#Test) | none | — |
 | [Strict](../.trame/judgment/docs/scenarios.md#Strict) | none | — |
 | [Test](../.trame/judgment/docs/scenarios.md#Test) | none | — |
 | [Test](../.trame/npm/docs/scenarios.md#Test) | none | — |
@@ -589,6 +656,8 @@ An extension point: every realization chosen in an environment answers it, in th
 | [Test](scenarios.md#Test) | [Preparations kept in memory](#PreparationsInMemory) | [What join prepares, in the scenarios](scenarios.md#PreparedInTheScenarios) |
 | [Merged when it holds](scenarios.md#WhenItHolds) | none | — |
 | [Without formats](scenarios.md#WithoutFormats) | none | — |
+| [On the machine](../.trame/signatures/docs/scenarios.md#OnTheMachine) | none | — |
+| [Test](../.trame/signatures/docs/scenarios.md#Test) | none | — |
 | [Browser](taken.md#Browser) | none | — |
 | [Local](taken.md#Local) | none | — |
 
@@ -609,6 +678,7 @@ A program of the SDLC (a check, a deployment), run by a person or by trame ship:
 | [Served](../.trame/commands/docs/scenarios.md#Served) | none | — |
 | [Test](../.trame/commands/docs/scenarios.md#Test) | none | — |
 | [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
+| [Test](../.trame/github/docs/scenarios.md#Test) | none | — |
 | [Strict](../.trame/judgment/docs/scenarios.md#Strict) | none | — |
 | [Test](../.trame/judgment/docs/scenarios.md#Test) | none | — |
 | [Test](../.trame/npm/docs/scenarios.md#Test) | none | — |
@@ -616,12 +686,14 @@ A program of the SDLC (a check, a deployment), run by a person or by trame ship:
 | [Test](scenarios.md#Test) | none | — |
 | [Merged when it holds](scenarios.md#WhenItHolds) | none | — |
 | [Without formats](scenarios.md#WithoutFormats) | none | — |
+| [On the machine](../.trame/signatures/docs/scenarios.md#OnTheMachine) | none | — |
+| [Test](../.trame/signatures/docs/scenarios.md#Test) | none | — |
 | [Browser](taken.md#Browser) | none | — |
 | [Local](taken.md#Local) | [Commands run in the engine](#CommandsInTheEngine) | [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken) |
 
 - Owner: trame
 - Effects: asynchronous, terminal
-- Used by: [The library's commands](commands.md#LibraryCommands), [The library's commands](../.trame/commands/docs/commands.md#Commands), [The library's commands](../.trame/npm/docs/publication.md#NpmPublication)
+- Used by: [The library's commands](commands.md#LibraryCommands), [The library's commands](../.trame/commands/docs/commands.md#Commands), [The library's commands](../.trame/npm/docs/publication.md#NpmPublication), [The library's commands](../.trame/signatures/docs/published.md#SignatureCommands)
 - Implemented by: [Commands run in the engine](#CommandsInTheEngine), [Node's command line](#NodeProgramCommands)
 - Applies: [The SDLC's tooling is realized once](#ToolingAsPorts)
 
@@ -629,7 +701,7 @@ A program of the SDLC (a check, a deployment), run by a person or by trame ship:
 
 ### Programs run
 
-`ProgramRuns` · `src/tooling.ts:369`
+`ProgramRuns` · `src/tooling.ts:386`
 
 The programs a command of the library runs for a project, one after the other: trame itself, in each project of the repository, say.
 
@@ -642,6 +714,7 @@ The programs a command of the library runs for a project, one after the other: t
 | [Served](../.trame/commands/docs/scenarios.md#Served) | none | — |
 | [Test](../.trame/commands/docs/scenarios.md#Test) | none | — |
 | [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
+| [Test](../.trame/github/docs/scenarios.md#Test) | none | — |
 | [Strict](../.trame/judgment/docs/scenarios.md#Strict) | none | — |
 | [Test](../.trame/judgment/docs/scenarios.md#Test) | none | — |
 | [Test](../.trame/npm/docs/scenarios.md#Test) | [Programs run in memory](#ProgramRunsInMemory) | [The repository's projects, run in memory](../.trame/npm/docs/scenarios.md#RepositoryInMemory) |
@@ -649,6 +722,8 @@ The programs a command of the library runs for a project, one after the other: t
 | [Test](scenarios.md#Test) | [Programs run in memory](#ProgramRunsInMemory) | [In memory](scenarios.md#InMemory) |
 | [Merged when it holds](scenarios.md#WhenItHolds) | none | — |
 | [Without formats](scenarios.md#WithoutFormats) | none | — |
+| [On the machine](../.trame/signatures/docs/scenarios.md#OnTheMachine) | none | — |
+| [Test](../.trame/signatures/docs/scenarios.md#Test) | none | — |
 | [Browser](taken.md#Browser) | none | — |
 | [Local](taken.md#Local) | none | — |
 
@@ -673,7 +748,7 @@ Decides 9 branches of the code:
 
 ### The programs a scenario keeps: the file it says a program writes is written when that program runs.
 
-`ProgramRunsKept` · `src/tooling.ts:397`
+`ProgramRunsKept` · `src/tooling.ts:414`
 
 | Method | What it may do |
 |---|---|
@@ -688,6 +763,7 @@ Decides 9 branches of the code:
 | [Served](../.trame/commands/docs/scenarios.md#Served) | none | — |
 | [Test](../.trame/commands/docs/scenarios.md#Test) | none | — |
 | [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
+| [Test](../.trame/github/docs/scenarios.md#Test) | none | — |
 | [Strict](../.trame/judgment/docs/scenarios.md#Strict) | none | — |
 | [Test](../.trame/judgment/docs/scenarios.md#Test) | none | — |
 | [Test](../.trame/npm/docs/scenarios.md#Test) | [Programs run in memory](#ProgramRunsInMemory) | [The repository's projects, run in memory](../.trame/npm/docs/scenarios.md#RepositoryInMemory) |
@@ -695,6 +771,8 @@ Decides 9 branches of the code:
 | [Test](scenarios.md#Test) | [Programs run in memory](#ProgramRunsInMemory) | [In memory](scenarios.md#InMemory) |
 | [Merged when it holds](scenarios.md#WhenItHolds) | none | — |
 | [Without formats](scenarios.md#WithoutFormats) | none | — |
+| [On the machine](../.trame/signatures/docs/scenarios.md#OnTheMachine) | none | — |
+| [Test](../.trame/signatures/docs/scenarios.md#Test) | none | — |
 | [Browser](taken.md#Browser) | none | — |
 | [Local](taken.md#Local) | none | — |
 
@@ -722,6 +800,7 @@ An extension point: every realization chosen in an environment answers it, in th
 | [Served](../.trame/commands/docs/scenarios.md#Served) | none | — |
 | [Test](../.trame/commands/docs/scenarios.md#Test) | none | — |
 | [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
+| [Test](../.trame/github/docs/scenarios.md#Test) | none | — |
 | [Strict](../.trame/judgment/docs/scenarios.md#Strict) | none | — |
 | [Test](../.trame/judgment/docs/scenarios.md#Test) | none | — |
 | [Test](../.trame/npm/docs/scenarios.md#Test) | none | — |
@@ -729,6 +808,8 @@ An extension point: every realization chosen in an environment answers it, in th
 | [Test](scenarios.md#Test) | none | — |
 | [Merged when it holds](scenarios.md#WhenItHolds) | none | — |
 | [Without formats](scenarios.md#WithoutFormats) | none | — |
+| [On the machine](../.trame/signatures/docs/scenarios.md#OnTheMachine) | none | — |
+| [Test](../.trame/signatures/docs/scenarios.md#Test) | none | — |
 | [Browser](taken.md#Browser) | none | — |
 | [Local](taken.md#Local) | none | — |
 
@@ -741,7 +822,7 @@ An extension point: every realization chosen in an environment answers it, in th
 
 ### Questions asked
 
-`Questions` · `src/tooling.ts:445`
+`Questions` · `src/tooling.ts:462`
 
 What a command asks the person who runs it, to answer by yes or no, before it acts for them (std 0.61.0): nothing is done without a yes; where nobody can answer, it is only said.
 
@@ -755,6 +836,7 @@ What a command asks the person who runs it, to answer by yes or no, before it ac
 | [Served](../.trame/commands/docs/scenarios.md#Served) | none | — |
 | [Test](../.trame/commands/docs/scenarios.md#Test) | none | — |
 | [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
+| [Test](../.trame/github/docs/scenarios.md#Test) | none | — |
 | [Strict](../.trame/judgment/docs/scenarios.md#Strict) | none | — |
 | [Test](../.trame/judgment/docs/scenarios.md#Test) | none | — |
 | [Test](../.trame/npm/docs/scenarios.md#Test) | none | — |
@@ -762,6 +844,8 @@ What a command asks the person who runs it, to answer by yes or no, before it ac
 | [Test](scenarios.md#Test) | [Questions asked in memory](#QuestionsInMemory) | [In memory](scenarios.md#InMemory) |
 | [Merged when it holds](scenarios.md#WhenItHolds) | none | — |
 | [Without formats](scenarios.md#WithoutFormats) | none | — |
+| [On the machine](../.trame/signatures/docs/scenarios.md#OnTheMachine) | none | — |
+| [Test](../.trame/signatures/docs/scenarios.md#Test) | none | — |
 | [Browser](taken.md#Browser) | none | — |
 | [Local](taken.md#Local) | none | — |
 
@@ -780,13 +864,14 @@ Decides 2 branches of the code:
 
 ### The questions a scenario keeps.
 
-`QuestionsKept` · `src/tooling.ts:511`
+`QuestionsKept` · `src/tooling.ts:528`
 
 | Environment | Answered by | Chosen by |
 |---|---|---|
 | [Served](../.trame/commands/docs/scenarios.md#Served) | none | — |
 | [Test](../.trame/commands/docs/scenarios.md#Test) | none | — |
 | [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
+| [Test](../.trame/github/docs/scenarios.md#Test) | none | — |
 | [Strict](../.trame/judgment/docs/scenarios.md#Strict) | none | — |
 | [Test](../.trame/judgment/docs/scenarios.md#Test) | none | — |
 | [Test](../.trame/npm/docs/scenarios.md#Test) | none | — |
@@ -794,6 +879,8 @@ Decides 2 branches of the code:
 | [Test](scenarios.md#Test) | [Questions asked in memory](#QuestionsInMemory) | [In memory](scenarios.md#InMemory) |
 | [Merged when it holds](scenarios.md#WhenItHolds) | none | — |
 | [Without formats](scenarios.md#WithoutFormats) | none | — |
+| [On the machine](../.trame/signatures/docs/scenarios.md#OnTheMachine) | none | — |
+| [Test](../.trame/signatures/docs/scenarios.md#Test) | none | — |
 | [Browser](taken.md#Browser) | none | — |
 | [Local](taken.md#Local) | none | — |
 
@@ -831,7 +918,7 @@ A format of an answer: the documents as the intermediate format gives them, in J
 
 ### A browser kept in memory
 
-`BrowserInMemory` · `src/tooling.ts:664` · status: **held**
+`BrowserInMemory` · `src/tooling.ts:681` · status: **held**
 
 In a scenario, a page opened shows what the scenario wrote for its file (nothing found, no error, when it wrote nothing); clicks are recorded; waiting takes no time.
 
@@ -889,11 +976,28 @@ What std's exposures do with each command: its line read by what it declares (re
 - Verified by: [A command's line read, its answer written](scenarios.md#LinesReadAnswersWritten), [Documents without a format](scenarios.md#NoFormatChosen)
 - Used by: [A command's line read, its answer written](scenarios.md#LinesReadAnswersWritten), [Documents without a format](scenarios.md#NoFormatChosen), [Commands run in the engine](#CommandsInTheEngine), [Node's command line](#NodeProgramCommands)
 
+<a id="EarlierVersionsDecided"></a>
+
+### Earlier versions where the project decides
+
+`EarlierVersionsDecided` · `src/tooling.ts:270` · status: **held**
+
+An add-on of EarlierVersions (std 0.68.1): the place the project's settings give, as they give it; what a project whose history is kept where no add-on of a provider reads it chooses, and what a library's scenarios play.
+
+- Owner: trame
+- Parameters: `place` ← [A place of earlier versions, decided](#EarlierPlace)
+- Body: inline, in the declaration
+- Serves: [Ports of the platform, realized once](product.md#RealizedOnce)
+- Implements: [Where the earlier versions are read](#EarlierVersions)
+- Chosen by: [The small project's history](../.trame/commands/docs/scenarios.md#HistoryOfTheSmallProject), [The scenarios' history](scenarios.md#HistoryOfTheScenarios)
+- Verified by: [A page exported](../.trame/commands/docs/scenarios.md#PageExported), [A project's history, where it decides](scenarios.md#HistoryOnGitHubPlayed)
+- Applies: [A page carries its day; its history is where the repository keeps it](repository.md#HistoryWhereTheRepositoryKeepsIt)
+
 <a id="FilesInMemory"></a>
 
 ### Files kept in memory
 
-`FilesInMemory` · `src/tooling.ts:329` · status: **held**
+`FilesInMemory` · `src/tooling.ts:346` · status: **held**
 
 In a scenario, the project's files are kept in memory, empty at first; a fingerprint is the hash of the text.
 
@@ -932,7 +1036,7 @@ In a scenario, the person lacks the acts the scenario says; each one made is kep
 
 ### Programs run in memory
 
-`ProgramRunsInMemory` · `src/tooling.ts:404` · status: **held**
+`ProgramRunsInMemory` · `src/tooling.ts:421` · status: **held**
 
 In a scenario, a program run is kept, writes the file the scenario said it would, and succeeds unless the scenario made those of its directory fail, or those of its directory that hold a word.
 
@@ -953,7 +1057,7 @@ In a scenario, a program run is kept, writes the file the scenario said it would
 
 ### Questions asked in memory
 
-`QuestionsInMemory` · `src/tooling.ts:518` · status: **held**
+`QuestionsInMemory` · `src/tooling.ts:535` · status: **held**
 
 In a scenario, a question is kept, and answered as the scenario says, in its order; once its answers are spent, nobody answers.
 
@@ -993,7 +1097,7 @@ In a scenario, a question is kept, and answered as the scenario says, in its ord
 
 ### What a question says
 
-`QuestionWords` · `src/tooling.ts:460`
+`QuestionWords` · `src/tooling.ts:477`
 
 <details><summary>The messages, in code</summary>
 
@@ -1014,7 +1118,7 @@ In a scenario, a question is kept, and answered as the scenario says, in its ord
 
 ### What the library's tools say
 
-`ToolWords` · `src/tooling.ts:617`
+`ToolWords` · `src/tooling.ts:634`
 
 <details><summary>The messages, in code</summary>
 
@@ -1037,7 +1141,7 @@ In a scenario, a question is kept, and answered as the scenario says, in its ord
 
 ### Commands run in the engine
 
-`CommandsInTheEngine` · `src/tooling.ts:278`
+`CommandsInTheEngine` · `src/tooling.ts:295`
 
 The program's commands are offered to the engine that imports it, in its own process (E3, since g119): trame <name> runs the one named there, and trame ship the checks and deployments it runs, with the engine's modules at hand (compilation, views, laws, lock, assembly, evidence) rather than a second engine. Run alone, by its path, the program runs nothing and fails: its commands are typed through trame.
 
@@ -1057,7 +1161,7 @@ The program's commands are offered to the engine that imports it, in its own pro
 
 ### The machine's files
 
-`MachineFiles` · `src/tooling.ts:319`
+`MachineFiles` · `src/tooling.ts:336`
 
 The files of the project on the machine, from the directory the program runs in; a fingerprint is the SHA-256 digest of the file, in hexadecimal.
 
@@ -1072,7 +1176,7 @@ The files of the project on the machine, from the directory the program runs in;
 
 ### Node's command line
 
-`NodeProgramCommands` · `src/tooling.ts:265`
+`NodeProgramCommands` · `src/tooling.ts:282`
 
 The first argument given to the program chooses the entry point whose command it names, which receives the others; what it answers, when it is lines of text, is written on the standard output; the program ends with the status the entry point answers, or fails when no command has that name.
 
@@ -1091,7 +1195,7 @@ The first argument given to the program chooses the entry point whose command it
 
 ### Programs run by Node
 
-`NodeProgramRuns` · `src/tooling.ts:376`
+`NodeProgramRuns` · `src/tooling.ts:393`
 
 Starts the program in its directory (a path found from where the command runs), with its variables added to those of the command, on the same terminal; says first what it runs. A program that cannot start fails.
 
@@ -1108,7 +1212,7 @@ Starts the program in its directory (a path found from where the command runs), 
 
 ### Chromium, driven by Playwright
 
-`PlaywrightBrowser` · `src/tooling.ts:607`
+`PlaywrightBrowser` · `src/tooling.ts:624`
 
 The headless browser of a machine: Chromium started by Playwright as decided, a page opened from the file's address, its errors kept as they come.
 
@@ -1128,7 +1232,7 @@ The headless browser of a machine: Chromium started by Playwright as decided, a 
 
 ### Playwright's browser, installed
 
-`PlaywrightBrowserInstalled` · `src/tooling.ts:632`
+`PlaywrightBrowserInstalled` · `src/tooling.ts:649`
 
 An add-on of trame doctor (since g120): the Chromium the version of Playwright the project uses drives is where Playwright looks for it. A machine whose browsers moved refuses a check run by another version, which the engine's own questions do not see.
 
@@ -1147,7 +1251,7 @@ An add-on of trame doctor (since g120): the Chromium the version of Playwright t
 
 ### Questions at the terminal
 
-`QuestionsAtTheTerminal` · `src/tooling.ts:494`
+`QuestionsAtTheTerminal` · `src/tooling.ts:511`
 
 On a machine, a question is asked at the terminal the command runs in, and read from it: yes as the answers that say so, anything else no; a secret is read unseen, key by key (std 0.68.0); without a terminal (a runner, a pipe), nobody answers, and nothing is asked.
 
@@ -1167,7 +1271,7 @@ On a machine, a question is asked at the terminal the command runs in, and read 
 
 ### Playwright
 
-`PlaywrightPackage` · `src/tooling.ts:568` · status: **held**
+`PlaywrightPackage` · `src/tooling.ts:585` · status: **held**
 
 Drives Chromium without a screen: the version whose browser the machine has. Once installed, it installs the Chromium it drives, with what the system needs to run it: a machine that runs a check of the page does it first.
 

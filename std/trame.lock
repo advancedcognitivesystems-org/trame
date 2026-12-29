@@ -267,11 +267,25 @@
       "source": "81c45874",
       "url": "087096ab"
     },
+    "repository.GitHubAutoMergeRepealed": {
+      "statement": "126ba9b8",
+      "owner": "6ee01ae8",
+      "why": "79c8bddb",
+      "from": "6a09e667",
+      "repeals": "a3435619"
+    },
     "repository.GitHubCommitsOfAPath": {
       "statement": "d41d4370",
       "constants": "38af21e1",
       "source": "e09592cf",
       "url": "ee671c8f"
+    },
+    "repository.GitHubCommitsOfAPathRepealed": {
+      "statement": "c8c30cd8",
+      "owner": "6ee01ae8",
+      "why": "79c8bddb",
+      "from": "6a09e667",
+      "repeals": "1cb2e4a9"
     },
     "repository.GitHubPagesSite": {
       "statement": "1a5e5e60",
@@ -285,11 +299,25 @@
       "source": "d2bd8f6f",
       "url": "08a1ce42"
     },
+    "repository.GitHubPullRequestsApiRepealed": {
+      "statement": "dedef780",
+      "owner": "6ee01ae8",
+      "why": "79c8bddb",
+      "from": "6a09e667",
+      "repeals": "5fcee381"
+    },
     "repository.GitHubRepositoryApi": {
       "statement": "12ad6e49",
       "constants": "568c56a8",
       "source": "7b49950b",
       "url": "a1100864"
+    },
+    "repository.GitHubRepositoryApiRepealed": {
+      "statement": "147f2885",
+      "owner": "6ee01ae8",
+      "why": "79c8bddb",
+      "from": "6a09e667",
+      "repeals": "4f745284"
     },
     "repository.GitHubRunsAgain": {
       "statement": "c578af18",
@@ -297,11 +325,25 @@
       "source": "d668f3ad",
       "url": "f871ba16"
     },
+    "repository.GitHubRunsAgainRepealed": {
+      "statement": "b3482c95",
+      "owner": "6ee01ae8",
+      "why": "79c8bddb",
+      "from": "6a09e667",
+      "repeals": "69f00c54"
+    },
     "repository.GitHubRunsCli": {
       "statement": "41f668c2",
       "constants": "94858331",
       "source": "666fe7bc",
       "url": "f076d068"
+    },
+    "repository.GitHubRunsCliRepealed": {
+      "statement": "ee490893",
+      "owner": "6ee01ae8",
+      "why": "79c8bddb",
+      "from": "6a09e667",
+      "repeals": "2266ad32"
     },
     "repository.GitReadWhereThePersonWorks": {
       "statement": "95d5a1b7",
@@ -520,6 +562,12 @@
       "constants": "94abd624",
       "source": "81dc89b3",
       "url": "4ea6de8b"
+    },
+    "taken.GitHubTakenFromItsLibrary": {
+      "statement": "bac2584b",
+      "context": "6d8cf409",
+      "consequences": "836009aa",
+      "rejected": "6a09e667"
     },
     "taken.JudgedWhereItIsMade": {
       "statement": "e2310271",

@@ -148,3 +148,16 @@ export const R0_6_0 = release({
   language: "shared",
   serves: [ReachedFromNpm],
 })
+
+/**
+ * Version 0.7.0
+ */
+export const R0_7_0 = release({
+  owner: "trame",
+  version: "0.7.0",
+  date: "2026-12-29",
+  what: "Published from a machine without GitHub: the composition leaves the runs npm-trust reads to the project, which chooses them (libs/github 0.6.0's GitHubFromAMachine, taken here too)",
+  fingerprint: "9efee9ede4de6115",
+  language: "shared",
+  serves: [ReachedFromNpm],
+})

@@ -2,7 +2,7 @@
 
 *What answers each port in each environment on 29 December 2026: a technical choice says what it chooses, where, the patterns it follows, why, and what it rejected. The code that uses a port never names what answers it.*
 
-> **11 technical choices for 39 ports, in 3 environments**
+> **12 technical choices for 39 ports, in 3 environments**
 
 | Port | Test | Local | Browser |
 |---|---|---|---|
@@ -32,7 +32,7 @@
 | [Reading a language](../.trame/std/docs/engine.md#LanguageReading) | — | [Read by the engine](../.trame/std/docs/engine.md#ReadByTheEngine) | — |
 | [Loading of a page](../.trame/std/docs/platform.md#PageLoading) | — | — | [The browser loads the page](../.trame/std/docs/platform.md#BrowserLoading) |
 | [How a pull request is merged](../.trame/std/docs/repository.md#Merging) | — | [Merged once it holds, unless people decided](../.trame/std/docs/repository.md#MergedUnlessDecided) | — |
-| [The runs of a repository](../.trame/std/docs/repository.md#Runs) | [Runs kept in memory](../.trame/std/docs/repository.md#RunsInMemory) | [GitHub's command line, for runs](../.trame/std/docs/repository.md#GitHubCliRuns) | — |
+| [The runs of a repository](../.trame/std/docs/repository.md#Runs) | [Runs kept in memory](../.trame/std/docs/repository.md#RunsInMemory) | [GitHub's command line, for runs](../.trame/github/docs/repository.md#GitHubCliRuns) | — |
 | [The runs a scenario keeps](../.trame/std/docs/repository.md#RunsKept) | [Runs kept in memory](../.trame/std/docs/repository.md#RunsInMemory) | — | — |
 | [The clock](../.trame/std/docs/running.md#TheClock) | — | [The machine's clock](../.trame/std/docs/running.md#MachineClock) | — |
 | [Timers](../.trame/std/docs/running.md#Waiting) | — | [The machine's timers](../.trame/std/docs/running.md#MachineTimers) | — |
@@ -48,10 +48,10 @@
 
 | Pattern | Status | Followed by |
 |---|---|---|
-| [Strategy](../.trame/std/docs/patterns.md#Strategy) | **held** | [npm, in memory](scenarios.md#NpmOfTheScenarios), [Played on the small project](scenarios.md#PlayedOnTheReleasedProject), [The repository's projects, run in memory](scenarios.md#RepositoryInMemory), [Merged once it holds, unless people decided](sdlc.md#OurWayOfMerging), [Judged as the language says](taken.md#LanguageJudgment), [Played on a small project](../.trame/commands/docs/scenarios.md#PlayedOnASmallProject), [Files in Markdown, the terminal in text](../.trame/commands/docs/scenarios.md#DocumentsAsFiles), [Figures in Mermaid and in text](../.trame/commands/docs/scenarios.md#FiguresOfTheDocuments), [In the language libs/documents decided](../.trame/commands/docs/scenarios.md#DocumentsLanguage), [The page, as a project makes it](../.trame/commands/docs/scenarios.md#PageAsAProjectMakesIt), [Where the small project is, on GitHub](../.trame/commands/docs/scenarios.md#TheSmallProjectPlaced), [In the language decided](../.trame/documents/docs/compositions.md#DocumentsInTheirLanguage), [Documents in their syntaxes](../.trame/documents/docs/compositions.md#DocumentsInTheirSyntaxes), [The scenarios' language](../.trame/documents/docs/scenarios.md#InTheScenariosLanguage), [Files in Markdown](../.trame/documents/docs/scenarios.md#FilesInMarkdown), [Figures in Mermaid](../.trame/documents/docs/scenarios.md#FiguresInMermaid), [The terminal in text](../.trame/documents/docs/scenarios.md#TerminalInText), [Figures at a terminal, as text](../.trame/documents/docs/scenarios.md#TerminalFiguresAsText), [The page in HTML](../.trame/documents/docs/scenarios.md#PageInHtml), [The page's figures in SVG](../.trame/documents/docs/scenarios.md#PageFiguresDrawn), [Judged as the language says](../.trame/judgment/docs/scenarios.md#LanguageJudgment), [Judged strictly](../.trame/judgment/docs/scenarios.md#StrictJudgment), [In memory](../.trame/std/docs/scenarios.md#InMemory), [The scenarios' settings](../.trame/std/docs/scenarios.md#ScenarioSettings), [Each way of merging where it is played](../.trame/std/docs/scenarios.md#ByAPersonPlayed), [Merged when it holds, where it is played](../.trame/std/docs/scenarios.md#WhenItHoldsPlayed) |
-| [Adapter](../.trame/std/docs/patterns.md#Adapter) | **held** | [The command, on a real graph](scenarios.md#CompiledByTheEngine), [Compiled by the engine that plays them](../.trame/commands/docs/scenarios.md#CompiledByTheEngine), [The page's files and its reading, as on a machine](../.trame/commands/docs/scenarios.md#PageFilesAsOnAMachine), [Waiting as a person would](../.trame/commands/docs/scenarios.md#WaitingOnTheMachine), [The small project, served](../.trame/commands/docs/scenarios.md#ServedFromTheSmallProject), [The page made on a machine](../.trame/documents/docs/compositions.md#ThePageOnAMachine), [The page in a browser](../.trame/documents/docs/compositions.md#ThePageInABrowser), [Read by the engine](../.trame/documents/docs/scenarios.md#LanguagesRead), [Style sheets read beside the library](../.trame/documents/docs/scenarios.md#SheetsRead), [The project of the onboarding's scenario, compiled by the engine that plays it](../.trame/std/docs/scenarios.md#CompiledByTheEngine), [Waiting on the machine](../.trame/std/docs/scenarios.md#WaitingAsAPersonWould), [Read by the engine that builds](../.trame/std/docs/scenarios.md#ReadInTheEngine) |
-| [Command](../.trame/std/docs/patterns.md#Command) | **held** | [Published on npm, from a machine](publication.md#PublishedFromAMachine), [The commands on a machine](../.trame/commands/docs/compositions.md#CommandsOnAMachine) |
-| [Plugin](../.trame/std/docs/patterns.md#Plugin) | **held** | [npm's source, the one origin of the scenarios](scenarios.md#NpmSourceOfTheScenarios), [The small project's history, on GitHub](../.trame/commands/docs/scenarios.md#HistoryOfTheSmallProject), [Answers in every format](../.trame/documents/docs/compositions.md#AnswersInEveryFormat), [The formats of the answers](../.trame/documents/docs/scenarios.md#FormatsOfTheAnswers), [What join prepares, in the scenarios](../.trame/std/docs/scenarios.md#PreparedInTheScenarios), [The members of the scenarios](../.trame/std/docs/scenarios.md#MembersOfTheScenarios), [The formats of the scenarios](../.trame/std/docs/scenarios.md#FormatsOfTheScenarios), [The scenarios' history, on GitHub](../.trame/std/docs/scenarios.md#HistoryOfTheScenarios) |
+| [Strategy](../.trame/std/docs/patterns.md#Strategy) | **held** | [npm, in memory](scenarios.md#NpmOfTheScenarios), [Played on the small project](scenarios.md#PlayedOnTheReleasedProject), [The repository's projects, run in memory](scenarios.md#RepositoryInMemory), [Merged once it holds, unless people decided](sdlc.md#OurWayOfMerging), [Judged as the language says](taken.md#LanguageJudgment), [Played on a small project](../.trame/commands/docs/scenarios.md#PlayedOnASmallProject), [Files in Markdown, the terminal in text](../.trame/commands/docs/scenarios.md#DocumentsAsFiles), [Figures in Mermaid and in text](../.trame/commands/docs/scenarios.md#FiguresOfTheDocuments), [In the language libs/documents decided](../.trame/commands/docs/scenarios.md#DocumentsLanguage), [The page, as a project makes it](../.trame/commands/docs/scenarios.md#PageAsAProjectMakesIt), [Where the small project is, on GitHub](../.trame/commands/docs/scenarios.md#TheSmallProjectPlaced), [In the language decided](../.trame/documents/docs/compositions.md#DocumentsInTheirLanguage), [Documents in their syntaxes](../.trame/documents/docs/compositions.md#DocumentsInTheirSyntaxes), [The scenarios' language](../.trame/documents/docs/scenarios.md#InTheScenariosLanguage), [Files in Markdown](../.trame/documents/docs/scenarios.md#FilesInMarkdown), [Figures in Mermaid](../.trame/documents/docs/scenarios.md#FiguresInMermaid), [The terminal in text](../.trame/documents/docs/scenarios.md#TerminalInText), [Figures at a terminal, as text](../.trame/documents/docs/scenarios.md#TerminalFiguresAsText), [The page in HTML](../.trame/documents/docs/scenarios.md#PageInHtml), [The page's figures in SVG](../.trame/documents/docs/scenarios.md#PageFiguresDrawn), [The language's judgment, in the scenarios](../.trame/github/docs/scenarios.md#JudgedAsTheLanguageSays), [In memory](../.trame/github/docs/scenarios.md#InMemory), [Judged as the language says](../.trame/judgment/docs/scenarios.md#LanguageJudgment), [Judged strictly](../.trame/judgment/docs/scenarios.md#StrictJudgment), [Played on the project whose people sign](../.trame/signatures/docs/keys.md#PlayedOnTheKeyedProject), [Judged as the language says](../.trame/signatures/docs/scenarios.md#LanguageJudgment), [The key at hand, in memory](../.trame/signatures/docs/scenarios.md#KeyOfTheScenarios), [Git in the scenarios](../.trame/signatures/docs/workspace.md#GitOfTheScenarios), [Key files in the scenarios](../.trame/signatures/docs/workspace.md#KeyFilesOfTheScenarios), [In memory](../.trame/std/docs/scenarios.md#InMemory), [The scenarios' settings](../.trame/std/docs/scenarios.md#ScenarioSettings), [Each way of merging where it is played](../.trame/std/docs/scenarios.md#ByAPersonPlayed), [Merged when it holds, where it is played](../.trame/std/docs/scenarios.md#WhenItHoldsPlayed) |
+| [Adapter](../.trame/std/docs/patterns.md#Adapter) | **held** | [The command, on a real graph](scenarios.md#CompiledByTheEngine), [Compiled by the engine that plays them](../.trame/commands/docs/scenarios.md#CompiledByTheEngine), [The page's files and its reading, as on a machine](../.trame/commands/docs/scenarios.md#PageFilesAsOnAMachine), [Waiting as a person would](../.trame/commands/docs/scenarios.md#WaitingOnTheMachine), [The small project, served](../.trame/commands/docs/scenarios.md#ServedFromTheSmallProject), [The page made on a machine](../.trame/documents/docs/compositions.md#ThePageOnAMachine), [The page in a browser](../.trame/documents/docs/compositions.md#ThePageInABrowser), [Read by the engine](../.trame/documents/docs/scenarios.md#LanguagesRead), [Style sheets read beside the library](../.trame/documents/docs/scenarios.md#SheetsRead), [GitHub, from a machine](../.trame/github/docs/repository.md#GitHubFromAMachine), [Compiled by the engine that plays them](../.trame/signatures/docs/keys.md#KeysCompiledByTheEngine), [Git's key, read on the machine](../.trame/signatures/docs/scenarios.md#GitsKeyRead), [The project of the onboarding's scenario, compiled by the engine that plays it](../.trame/std/docs/scenarios.md#CompiledByTheEngine), [Waiting on the machine](../.trame/std/docs/scenarios.md#WaitingAsAPersonWould), [Read by the engine that builds](../.trame/std/docs/scenarios.md#ReadInTheEngine) |
+| [Command](../.trame/std/docs/patterns.md#Command) | **held** | [Published on npm, from a machine](publication.md#PublishedFromAMachine), [The commands on a machine](../.trame/commands/docs/compositions.md#CommandsOnAMachine), [Keys checked on a machine](../.trame/signatures/docs/published.md#KeysCheckedOnAMachine) |
+| [Plugin](../.trame/std/docs/patterns.md#Plugin) | **held** | [npm's source, the one origin of the scenarios](scenarios.md#NpmSourceOfTheScenarios), [The small project's history](../.trame/commands/docs/scenarios.md#HistoryOfTheSmallProject), [Answers in every format](../.trame/documents/docs/compositions.md#AnswersInEveryFormat), [The formats of the answers](../.trame/documents/docs/scenarios.md#FormatsOfTheAnswers), [The history, on GitHub, in the scenarios](../.trame/github/docs/scenarios.md#HistoryHere), [Asked and prepared, in the scenarios](../.trame/github/docs/scenarios.md#AddressAskedAndPrepared), [gh's login and the keys published, in the scenarios](../.trame/github/docs/scenarios.md#TokenOfGhHere), [Keys published in the scenarios](../.trame/signatures/docs/keys.md#KeysOfTheScenarios), [Sealed as a project would](../.trame/signatures/docs/scenarios.md#SealedInOrder), [Every way checked](../.trame/signatures/docs/scenarios.md#EveryWayChecked), [What the scenarios ask of a person](../.trame/signatures/docs/workspace.md#NeedsOfTheScenarios), [What prepares a person, in the scenarios](../.trame/signatures/docs/workspace.md#PreparationsOfTheScenarios), [What join prepares, in the scenarios](../.trame/std/docs/scenarios.md#PreparedInTheScenarios), [The members of the scenarios](../.trame/std/docs/scenarios.md#MembersOfTheScenarios), [The formats of the scenarios](../.trame/std/docs/scenarios.md#FormatsOfTheScenarios), [The scenarios' history](../.trame/std/docs/scenarios.md#HistoryOfTheScenarios) |
 
 ## npm · Publication
 
@@ -59,9 +59,9 @@
 
 ### Published on npm, from a machine
 
-`PublishedFromAMachine` · `src/publication.ts:372`
+`PublishedFromAMachine` · `src/publication.ts:373`
 
-The command, with npm's source of the packages: a project takes it where its commands run, with npm's command line there (NpmOnTheMachine), Trame's names on npm and a library's releases (since 0.2.0); the command that attaches its workflow again, with GitHub's command line for its runs (since 0.5.0).
+The command, with npm's source of the packages: a project takes it where its commands run, with npm's command line there (NpmOnTheMachine), Trame's names on npm and a library's releases (since 0.2.0); the command that attaches its workflow again (since 0.5.0), whose runs the project reads through std's Runs, as it chooses (libs/github's composition, since 0.7.0).
 
 A composition offered: it names no environment, and holds where a choice takes it.
 
@@ -73,7 +73,6 @@ A composition offered: it names no environment, and holds where a choice takes i
 | [The names on npm](registry.md#NpmNames) | [Trame's names](registry.md#NamesOfTrame) | a function |
 | [npm's command line](registry.md#NpmCli) | [npm on the machine](registry.md#NpmOnTheMachine) | an implementation |
 | [The sources of each origin](../.trame/std/docs/tooling.md#OriginSources) | [Packages from npm](registry.md#NpmRegistry) | an implementation |
-| [The runs of a repository](../.trame/std/docs/repository.md#Runs) | [GitHub's command line, for runs](../.trame/std/docs/repository.md#GitHubCliRuns) | an implementation |
 
 Context: Each project publishes its own versions: the command reads the project at hand, and asks npm through the source of its origin, npm itself on a machine.
 
@@ -84,7 +83,7 @@ Consequences: A project takes it where its commands run, beside libs/commands' C
 | The choices written by each project | the same list everywhere, copied, to keep in step with the library by hand |
 
 - Decided by: trame
-- Chooses: [Published on npm](publication.md#PublishOnNpm), [A package's workflow, trusted again](publication.md#TrustOnNpm), [Packages from npm](registry.md#NpmRegistry), [npm on the machine](registry.md#NpmOnTheMachine), [Trame's names](registry.md#NamesOfTrame), [A library's releases](publication.md#ReleasesOfALibrary), [GitHub's command line, for runs](../.trame/std/docs/repository.md#GitHubCliRuns)
+- Chooses: [Published on npm](publication.md#PublishOnNpm), [A package's workflow, trusted again](publication.md#TrustOnNpm), [Packages from npm](registry.md#NpmRegistry), [npm on the machine](registry.md#NpmOnTheMachine), [Trame's names](registry.md#NamesOfTrame), [A library's releases](publication.md#ReleasesOfALibrary)
 - Follows: [Command](../.trame/std/docs/patterns.md#Command)
 - Serves: [Reached from npm](product.md#ReachedFromNpm)
 - Applies: [Published from a machine, taken whole, under Trame's names](publication.md#PublishedUnderTrameNames)
@@ -238,7 +237,7 @@ Context:
 
 ### What the libraries offer, taken: CommandsOnAMachine
 
-`CommandsTaken` · `src/taken.ts:43` · status: **held**
+`CommandsTaken` · `src/taken.ts:44` · status: **held**
 
 Taken whole in Local, written by trame init.
 
@@ -289,7 +288,7 @@ Context: Every project runs the same commands on its own graph: the engine's own
 
 ### What the libraries offer, taken: ThePageInABrowser
 
-`PageTaken` · `src/taken.ts:49` · status: **held**
+`PageTaken` · `src/taken.ts:50` · status: **held**
 
 Taken whole in Browser, written by trame init.
 
@@ -320,7 +319,7 @@ Context: A project assembles the library's page for its own environment of a bro
 
 ### What libs/npm offers, taken: PublishedFromAMachine
 
-`PublishedTaken` · `src/taken.ts:55` · status: **unknown**
+`PublishedTaken` · `src/taken.ts:56` · status: **unknown**
 
 Taken whole where the commands run: trame npm-publish publishes the newest version the project froze.
 
@@ -336,21 +335,44 @@ Takes [Published on npm, from a machine](publication.md#PublishedFromAMachine), 
 | [The names on npm](registry.md#NpmNames) | [Trame's names](registry.md#NamesOfTrame) | a function |
 | [npm's command line](registry.md#NpmCli) | [npm on the machine](registry.md#NpmOnTheMachine) | an implementation |
 | [The sources of each origin](../.trame/std/docs/tooling.md#OriginSources) | [Packages from npm](registry.md#NpmRegistry) | an implementation |
-| [The runs of a repository](../.trame/std/docs/repository.md#Runs) | [GitHub's command line, for runs](../.trame/std/docs/repository.md#GitHubCliRuns) | an implementation |
 
 Context: Each project publishes its own versions: the command reads the project at hand, and asks npm through the source of its origin, npm itself on a machine.
 
 - Decided by: trame
-- Chooses: [Published on npm](publication.md#PublishOnNpm), [A package's workflow, trusted again](publication.md#TrustOnNpm), [Packages from npm](registry.md#NpmRegistry), [npm on the machine](registry.md#NpmOnTheMachine), [Trame's names](registry.md#NamesOfTrame), [A library's releases](publication.md#ReleasesOfALibrary), [GitHub's command line, for runs](../.trame/std/docs/repository.md#GitHubCliRuns)
+- Chooses: [Published on npm](publication.md#PublishOnNpm), [A package's workflow, trusted again](publication.md#TrustOnNpm), [Packages from npm](registry.md#NpmRegistry), [npm on the machine](registry.md#NpmOnTheMachine), [Trame's names](registry.md#NamesOfTrame), [A library's releases](publication.md#ReleasesOfALibrary)
 - Takes: [Published on npm, from a machine](publication.md#PublishedFromAMachine)
 - In: [Local](taken.md#Local)
 - Applies: [Taken from the libraries](taken.md#TakenFromTheLibraries)
+
+<a id="GitHubTaken"></a>
+
+### What libs/github offers, taken: GitHubFromAMachine
+
+`GitHubTaken` · `src/taken.ts:62`
+
+Taken whole where the commands run: npm-trust reads the runs of the project's workflows on GitHub.
+
+In [Local](taken.md#Local):
+
+Takes [GitHub, from a machine](../.trame/github/docs/repository.md#GitHubFromAMachine), and what it chooses:
+
+| Port | Answered by | Which is |
+|---|---|---|
+| [The runs of a repository](../.trame/std/docs/repository.md#Runs) | [GitHub's command line, for runs](../.trame/github/docs/repository.md#GitHubCliRuns) | an implementation |
+
+Context: Every library publishes on npm with libs/npm's command, whose npm-trust reads the runs of the library's workflows: on GitHub, by its command line.
+
+- Decided by: trame
+- Chooses: [GitHub's command line, for runs](../.trame/github/docs/repository.md#GitHubCliRuns)
+- Takes: [GitHub, from a machine](../.trame/github/docs/repository.md#GitHubFromAMachine)
+- In: [Local](taken.md#Local)
+- Applies: [GitHub taken from its library](taken.md#GitHubTakenFromItsLibrary)
 
 <a id="LanguageJudgment"></a>
 
 ### Judged as the language says
 
-`LanguageJudgment` · `src/taken.ts:74` · status: **held**
+`LanguageJudgment` · `src/taken.ts:106` · status: **held**
 
 Where the library's build evaluates, it raises nothing: each problem as the language judges it.
 

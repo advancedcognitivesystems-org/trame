@@ -53,10 +53,10 @@ Package · `Language`
 
 - Owner: trame
 - Name: trame
-- Version: 188
+- Version: 189
 - How it joins the graph: language
 - Where it comes from: path
-- Its path: ../../generations/g188
+- Its path: ../../generations/g189
 - Serves: Geometry written once
 
 ### The people of the repository
@@ -77,10 +77,10 @@ Package · `StandardLibrary`
 
 - Owner: trame
 - Name: std
-- Version: 0.68.0
+- Version: 0.69.0
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: ../../std/releases/0.68.0
+- Its path: ../../std/releases/0.69.0
 - Serves: Geometry written once
 
 ## Geometry · Product
@@ -204,6 +204,16 @@ Policy · `VersionMode`
 
 ## Geometry · What it takes
 
+### GitHub taken from its library
+
+Architecture decision · `GitHubTakenFromItsLibrary`
+
+- Decided by: trame
+- Context: libs/npm's command reads the runs of the project's workflows through std's port Runs, and chooses no provider (libs/npm 0.7.0).
+- Consequences: The project takes libs/github's GitHubFromAMachine where its commands run, and adopts its decision.
+- Serves: Geometry written once
+- Applied by: What libs/github offers, taken: GitHubFromAMachine
+
 ### Taken from the libraries
 
 Architecture decision · `TakenFromTheLibraries` · **unknown**
@@ -220,10 +230,10 @@ Package · `commandsLibrary`
 
 - Owner: trame
 - Name: commands
-- Version: 0.10.0
+- Version: 0.11.0
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: ../commands/releases/0.10.0
+- Its path: ../commands/releases/0.11.0
 - Serves: Geometry written once
 
 ### documents
@@ -238,16 +248,38 @@ Package · `documentsLibrary`
 - Its path: ../documents/releases/0.9.1
 - Serves: Geometry written once
 
+### github
+
+Package · `githubLibrary`
+
+- Owner: trame
+- Name: github
+- Version: 0.6.0
+- How it joins the graph: library
+- Its path: ../github/releases/0.6.0
+- Serves: Geometry written once
+
 ### npm
 
 Package · `npmLibrary`
 
 - Owner: trame
 - Name: npm
-- Version: 0.6.0
+- Version: 0.7.0
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: ../npm/releases/0.6.0
+- Its path: ../npm/releases/0.7.0
+- Serves: Geometry written once
+
+### signatures
+
+Package · `signaturesLibrary`
+
+- Owner: trame
+- Name: signatures
+- Version: 0.7.0
+- How it joins the graph: library
+- Its path: ../signatures/releases/0.7.0
 - Serves: Geometry written once
 
 ### What the libraries offer, taken: CommandsOnAMachine
@@ -256,6 +288,14 @@ Technical choice · `CommandsTaken` · **held**
 
 - Decided by: trame
 - Context: Every project runs the same commands on its own graph: the engine's own reached its modules, out of reach of any project's choice.
+- In: Local
+
+### What libs/github offers, taken: GitHubFromAMachine
+
+Technical choice · `GitHubTaken`
+
+- Decided by: trame
+- Context: Every library publishes on npm with libs/npm's command, whose npm-trust reads the runs of the library's workflows: on GitHub, by its command line.
 - In: Local
 
 ### What the libraries offer, taken: ThePageInABrowser

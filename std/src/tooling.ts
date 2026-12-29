@@ -257,6 +257,23 @@ export interface EarlierVersionsWhere {
 export const EarlierVersions = extensionPoint<EarlierVersionsWhere>({ owner: "trame", declaredEffects: { where: [] } })
 
 /**
+ * A place of earlier versions, decided
+ * The settings of EarlierVersionsDecided (std 0.68.1): the address and the name of a place a project decides itself.
+ */
+export const EarlierPlace = port<EarlierVersionsPlace>({ owner: "trame", declaredEffects: [] })
+
+/**
+ * Earlier versions where the project decides
+ * An add-on of EarlierVersions (std 0.68.1): the place the project's settings give, as they give it; what a project
+ * whose history is kept where no add-on of a provider reads it chooses, and what a library's scenarios play.
+ */
+export const EarlierVersionsDecided = fn({
+  owner: "trame", implements: [EarlierVersions], serves: [RealizedOnce],
+  deps: { place: EarlierPlace },
+  body: ({ place }) => ({ where: () => ({ url: place.url, name: place.name }) }),
+})
+
+/**
  * Node's command line
  * The first argument given to the program chooses the entry point whose command it names, which receives the others;
  * what it answers, when it is lines of text, is written on the standard output; the program ends with the status the

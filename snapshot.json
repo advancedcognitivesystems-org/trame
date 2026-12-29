@@ -5788,10 +5788,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "commands",
-        "version": "0.10.0",
+        "version": "0.11.0",
         "joins": "library",
         "from": "path",
-        "at": "libs/commands/releases/0.10.0"
+        "at": "libs/commands/releases/0.11.0"
       }
     },
     {
@@ -5801,10 +5801,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "github",
-        "version": "0.5.0",
+        "version": "0.6.0",
         "joins": "library",
         "from": "path",
-        "at": "libs/github/releases/0.5.0"
+        "at": "libs/github/releases/0.6.0"
       }
     },
     {
@@ -5897,10 +5897,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "npm",
-        "version": "0.6.0",
+        "version": "0.7.0",
         "joins": "library",
         "from": "path",
-        "at": "libs/npm/releases/0.6.0"
+        "at": "libs/npm/releases/0.7.0"
       }
     },
     {
@@ -5976,10 +5976,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "std",
-        "version": "0.68.0",
+        "version": "0.69.0",
         "joins": "library",
         "from": "path",
-        "at": "std/releases/0.68.0"
+        "at": "std/releases/0.69.0"
       }
     },
     {
@@ -7704,7 +7704,7 @@
       "id": "principles.ShippedThroughTheGraph",
       "kind": "adr",
       "title": "A version ships through the graph",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "context": "Two products ship differently (a page placed where it is served, an engine frozen into a generation) and their pipelines lived in scripts and in their authors' heads: nothing said what had been checked, by whom, on which version, nor why a version could go.",
@@ -9404,6 +9404,20 @@
         "fingerprint": "c56eb63d913dff4a",
         "language": "shared",
         "archive": "3132c2bc7dc523fa"
+      }
+    },
+    {
+      "id": "releases.G189",
+      "kind": "release",
+      "title": "Generation 189",
+      "fields": {
+        "owner": "trame",
+        "version": "g189",
+        "date": "2026-12-29",
+        "what": "The engine reads GitHub's adapters from libs/github 0.6.0 (GitHubCliRepository, GitHubCliPullRequests, AutoMergeByGitHubCli, AutoMergeInAClaudeSession, GitHubCliRuns, HistoryOnGitHub), which std held until then",
+        "fingerprint": "3623659b4d640005",
+        "language": "shared",
+        "archive": "c6397b8c9cb444e1"
       }
     },
     {
@@ -11618,7 +11632,7 @@
       "id": "sdlc.AccessAsked",
       "kind": "check",
       "title": "The person's access is asked",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "command": "doctor"
@@ -12266,7 +12280,7 @@
       "id": "sdlc.NextGeneration",
       "kind": "shipment",
       "title": "The next generation",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "target": "generation"
@@ -12314,7 +12328,7 @@
       "id": "sdlc.NpmWorkflow",
       "kind": "artifact",
       "title": "The npm workflow",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "path": ".github/workflows/trame-npm.yml",
@@ -12811,7 +12825,7 @@
       "id": "sdlc.PullRequestWorkflow",
       "kind": "artifact",
       "title": "The pull requests' workflow",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "path": ".github/workflows/trame-pull-request.yml",
@@ -13085,7 +13099,7 @@
       "id": "sdlc.RightsOnItsRepository",
       "kind": "function",
       "title": "The rights Trame's roles give on its repository",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -13100,7 +13114,7 @@
       "id": "sdlc.RunnersWritten",
       "kind": "shipment",
       "title": "The files that run it elsewhere",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "target": "repository"
@@ -13267,7 +13281,7 @@
       "id": "sdlc.SiteWorkflow",
       "kind": "artifact",
       "title": "The site's workflow",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "path": ".github/workflows/trame-site.yml",
@@ -24391,6 +24405,16 @@
     {
       "from": "releases.G188",
       "to": "releases.G187",
+      "kind": "assembledBy"
+    },
+    {
+      "from": "releases.G189",
+      "to": "architecture.TrameCli",
+      "kind": "component"
+    },
+    {
+      "from": "releases.G189",
+      "to": "releases.G188",
       "kind": "assembledBy"
     },
     {

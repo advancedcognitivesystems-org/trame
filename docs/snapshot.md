@@ -2444,10 +2444,10 @@ Package · `GenericCommands`
 
 - Owner: trame
 - Name: commands
-- Version: 0.10.0
+- Version: 0.11.0
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: libs/commands/releases/0.10.0
+- Its path: libs/commands/releases/0.11.0
 - Serves: A single source of truth
 
 ### GitHub
@@ -2456,10 +2456,10 @@ Package · `GitHubLibrary`
 
 - Owner: trame
 - Name: github
-- Version: 0.5.0
+- Version: 0.6.0
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: libs/github/releases/0.5.0
+- Its path: libs/github/releases/0.6.0
 - Serves: A single source of truth
 
 ### Grammar of HCL
@@ -2524,10 +2524,10 @@ Package · `NpmLibrary`
 
 - Owner: trame
 - Name: npm
-- Version: 0.6.0
+- Version: 0.7.0
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: libs/npm/releases/0.6.0
+- Its path: libs/npm/releases/0.7.0
 - Serves: A single source of truth
 
 ### The people of the repository
@@ -2560,10 +2560,10 @@ Package · `StandardLibrary`
 
 - Owner: trame
 - Name: std
-- Version: 0.68.0
+- Version: 0.69.0
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: std/releases/0.68.0
+- Its path: std/releases/0.69.0
 - Serves: A single source of truth
 
 ### tsx
@@ -3681,7 +3681,7 @@ Architecture decision · `SdlcWithStdTooling` · **unknown**
 
 ### A version ships through the graph
 
-Architecture decision · `ShippedThroughTheGraph` · **unknown**
+Architecture decision · `ShippedThroughTheGraph` · **held**
 
 - Decided by: trame
 - Context: Two products ship differently (a page placed where it is served, an engine frozen into a generation) and their pipelines lived in scripts and in their authors' heads: nothing said what had been checked, by whom, on which version, nor why a version could go.
@@ -5244,6 +5244,20 @@ Release · `G188`
 - Language archived: 3132c2bc7dc523fa
 - Releases: Trame on the command line
 - Assembled by: Generation 187
+
+### Generation 189
+
+Release · `G189`
+
+- Released by: trame
+- Version: g189
+- Released on: 2026-12-29
+- What changes: The engine reads GitHub's adapters from libs/github 0.6.0 (GitHubCliRepository, GitHubCliPullRequests, AutoMergeByGitHubCli, AutoMergeInAClaudeSession, GitHubCliRuns, HistoryOnGitHub), which std held until then
+- Fingerprint: 3623659b4d640005
+- Language: shared
+- Language archived: c6397b8c9cb444e1
+- Releases: Trame on the command line
+- Assembled by: Generation 188
 
 ### Generation 19
 
@@ -7250,7 +7264,7 @@ Function · `ReadAsTheRepositorySays` · **held**
 
 ### The rights Trame's roles give on its repository
 
-Function · `RightsOnItsRepository` · **unknown**
+Function · `RightsOnItsRepository` · **held**
 
 - Owner: trame
 - Parameters: { decided: sdlc.PeopleDecided, repository: sdlc.TheRepository, places: std/repository.IdentityPlaces }
@@ -7635,7 +7649,7 @@ Artefact · `GraphPage` · **held**
 
 ### The npm workflow
 
-Artefact · `NpmWorkflow` · **unknown**
+Artefact · `NpmWorkflow` · **held**
 
 - Owner: trame
 - Path: .github/workflows/trame-npm.yml
@@ -7645,7 +7659,7 @@ Artefact · `NpmWorkflow` · **unknown**
 
 ### The pull requests' workflow
 
-Artefact · `PullRequestWorkflow` · **unknown**
+Artefact · `PullRequestWorkflow` · **held**
 
 - Owner: trame
 - Path: .github/workflows/trame-pull-request.yml
@@ -7662,7 +7676,7 @@ Artefact · `SiteFiles` · **unknown**
 
 ### The site's workflow
 
-Artefact · `SiteWorkflow` · **unknown**
+Artefact · `SiteWorkflow` · **held**
 
 - Owner: trame
 - Path: .github/workflows/trame-site.yml
@@ -7681,7 +7695,7 @@ Artefact · `TheEngine` · **unknown**
 
 ### The person's access is asked
 
-Check · `AccessAsked` · **unknown**
+Check · `AccessAsked` · **held**
 
 - Owner: trame
 - Run by the engine's command: doctor
@@ -7775,7 +7789,7 @@ Shipment · `IntoMain` · **unknown**
 
 ### The next generation
 
-Shipment · `NextGeneration` · **unknown**
+Shipment · `NextGeneration` · **held**
 
 - Owner: trame
 - Target: generation
@@ -7833,7 +7847,7 @@ Shipment · `RepositorySet` · **unknown**
 
 ### The files that run it elsewhere
 
-Shipment · `RunnersWritten` · **unknown**
+Shipment · `RunnersWritten` · **held**
 
 - Owner: trame
 - Target: repository

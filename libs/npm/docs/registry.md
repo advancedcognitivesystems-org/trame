@@ -349,9 +349,12 @@ What the library asks of npm: the versions its registry holds, a version install
 | [Served](../.trame/commands/docs/scenarios.md#Served) | none | — |
 | [Test](../.trame/commands/docs/scenarios.md#Test) | none | — |
 | [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
+| [Test](../.trame/github/docs/scenarios.md#Test) | none | — |
 | [Strict](../.trame/judgment/docs/scenarios.md#Strict) | none | — |
 | [Test](../.trame/judgment/docs/scenarios.md#Test) | none | — |
 | [Test](scenarios.md#Test) | [npm in memory](scenarios.md#NpmInMemory) | [npm, in memory](scenarios.md#NpmOfTheScenarios) |
+| [On the machine](../.trame/signatures/docs/scenarios.md#OnTheMachine) | none | — |
+| [Test](../.trame/signatures/docs/scenarios.md#Test) | none | — |
 | [Merged by a person](../.trame/std/docs/scenarios.md#MergingByAPerson) | none | — |
 | [Test](../.trame/std/docs/scenarios.md#Test) | none | — |
 | [Merged when it holds](../.trame/std/docs/scenarios.md#WhenItHolds) | none | — |
@@ -389,9 +392,12 @@ How the packages of Trame a project knows are called on npm, how a generation is
 | [Served](../.trame/commands/docs/scenarios.md#Served) | none | — |
 | [Test](../.trame/commands/docs/scenarios.md#Test) | none | — |
 | [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
+| [Test](../.trame/github/docs/scenarios.md#Test) | none | — |
 | [Strict](../.trame/judgment/docs/scenarios.md#Strict) | none | — |
 | [Test](../.trame/judgment/docs/scenarios.md#Test) | none | — |
 | [Test](scenarios.md#Test) | [Names, as the scenarios decide them](scenarios.md#NamesOfTheScenarios) | [npm, in memory](scenarios.md#NpmOfTheScenarios) |
+| [On the machine](../.trame/signatures/docs/scenarios.md#OnTheMachine) | none | — |
+| [Test](../.trame/signatures/docs/scenarios.md#Test) | none | — |
 | [Merged by a person](../.trame/std/docs/scenarios.md#MergingByAPerson) | none | — |
 | [Test](../.trame/std/docs/scenarios.md#Test) | none | — |
 | [Merged when it holds](../.trame/std/docs/scenarios.md#WhenItHolds) | none | — |

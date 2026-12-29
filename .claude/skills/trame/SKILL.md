@@ -130,7 +130,8 @@ on a decision's word in a body.
   the engine bundles it (`TheProject.page()`). `trame payload`, `export` and `dev` are libs/commands' (0.5.0), on the
   engine's API (g136–g137) and std's `running` ports. Change the page in libs/documents, never in Trame. An exported
   page carries its day only (commands 0.9.0); it links to where its earlier days are read, each add-on of std's
-  `EarlierVersions` the project chooses (`HistoryOnGitHub`, with its `PlaceOnGitHubSettings`).
+  `EarlierVersions` the project chooses (libs/github's `HistoryOnGitHub`, with its `PlaceOnGitHubSettings`, or std's
+  `EarlierVersionsDecided`). GitHub's adapters of std's ports are libs/github's (0.6.0): std keeps the ports.
 - A command declares its line in its trigger (`command("view", { help, arguments, options })`): std reads it, hands
   the body `arguments` and `options` by name, and writes an answer of documents (`{ documents, places? }`) in the format
   `--format` names (std's option of every command, formats chosen on `AnswerFormats`). Never declare `--format` again.

@@ -35,7 +35,7 @@ Source: Git manual: git-config (--get; user.signingKey, gpg.format) · `https://
 
 - Maintained by: trame
 - Serves: [Evidence sealed as its project chooses](product.md#SealedAsChosen)
-- Used by: [Git's key for signing](#GitSigningKey), [Keys in the person's SSH directory](workspace.md#KeysOfSshDirectory), [What a workspace lacks to sign as its person](workspace.md#SigningPrepared), [A workspace prepared to sign as its person](workspace.md#WorkspacePreparedToSign)
+- Used by: [A person's signing key, published on GitHub](../.trame/github/docs/access.md#KeyPublishedOnGitHub), [Git's key for signing](#GitSigningKey), [Keys in the person's SSH directory](workspace.md#KeysOfSshDirectory), [What a workspace lacks to sign as its person](workspace.md#SigningPrepared), [A workspace prepared to sign as its person](workspace.md#WorkspacePreparedToSign)
 
 <a id="SshSignatureFormat"></a>
 
@@ -152,6 +152,7 @@ What a scenario says of the key at hand.
 | [Served](../.trame/commands/docs/scenarios.md#Served) | none | — |
 | [Test](../.trame/commands/docs/scenarios.md#Test) | none | — |
 | [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
+| [Test](../.trame/github/docs/scenarios.md#Test) | [The key at hand, in memory](#KeyInMemory) | [In memory](../.trame/github/docs/scenarios.md#InMemory) |
 | [Strict](../.trame/judgment/docs/scenarios.md#Strict) | none | — |
 | [Test](../.trame/judgment/docs/scenarios.md#Test) | none | — |
 | [Test](../.trame/npm/docs/scenarios.md#Test) | none | — |
@@ -165,7 +166,7 @@ What a scenario says of the key at hand.
 | [Local](taken.md#Local) | none | — |
 
 - Owner: trame
-- Used by: [Records sealed in the project's order](scenarios.md#SealedInTheProjectsOrder), [A workspace prepared to sign as its person](workspace.md#WorkspacePreparedToSign), [A workspace signs as its person, or says why not](workspace.md#WorkspaceSignsAsItsPerson)
+- Used by: [Joined on GitHub, in memory](../.trame/github/docs/scenarios.md#JoinedOnGitHubInMemory), [Records sealed in the project's order](scenarios.md#SealedInTheProjectsOrder), [A workspace prepared to sign as its person](workspace.md#WorkspacePreparedToSign), [A workspace signs as its person, or says why not](workspace.md#WorkspaceSignsAsItsPerson)
 - Implemented by: [The key at hand, in memory](#KeyInMemory)
 
 <a id="SealChecks"></a>
@@ -183,6 +184,7 @@ An extension point: every realization chosen in an environment answers it, in th
 | [Served](../.trame/commands/docs/scenarios.md#Served) | none | — |
 | [Test](../.trame/commands/docs/scenarios.md#Test) | none | — |
 | [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
+| [Test](../.trame/github/docs/scenarios.md#Test) | none | — |
 | [Strict](../.trame/judgment/docs/scenarios.md#Strict) | none | — |
 | [Test](../.trame/judgment/docs/scenarios.md#Test) | none | — |
 | [Test](../.trame/npm/docs/scenarios.md#Test) | none | — |
@@ -220,6 +222,7 @@ An extension point: every realization chosen in an environment answers it, in th
 | [Served](../.trame/commands/docs/scenarios.md#Served) | none | — |
 | [Test](../.trame/commands/docs/scenarios.md#Test) | none | — |
 | [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
+| [Test](../.trame/github/docs/scenarios.md#Test) | none | — |
 | [Strict](../.trame/judgment/docs/scenarios.md#Strict) | none | — |
 | [Test](../.trame/judgment/docs/scenarios.md#Test) | none | — |
 | [Test](../.trame/npm/docs/scenarios.md#Test) | none | — |
@@ -256,6 +259,7 @@ The SSH key the machine that writes a record signs with, if it has one.
 | [Served](../.trame/commands/docs/scenarios.md#Served) | none | — |
 | [Test](../.trame/commands/docs/scenarios.md#Test) | none | — |
 | [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
+| [Test](../.trame/github/docs/scenarios.md#Test) | [The key at hand, in memory](#KeyInMemory) | [In memory](../.trame/github/docs/scenarios.md#InMemory) |
 | [Strict](../.trame/judgment/docs/scenarios.md#Strict) | none | — |
 | [Test](../.trame/judgment/docs/scenarios.md#Test) | none | — |
 | [Test](../.trame/npm/docs/scenarios.md#Test) | none | — |
@@ -268,9 +272,13 @@ The SSH key the machine that writes a record signs with, if it has one.
 | [Browser](taken.md#Browser) | none | — |
 | [Local](taken.md#Local) | none | — |
 
+Decides 1 branch of the code:
+
+- [A person's signing key, published on GitHub](../.trame/github/docs/access.md#KeyPublishedOnGitHub), `.trame/github/src/access.ts:390`, Rule, `(await github.addSigningKey(read.token, publicFile, title.title))`
+
 - Owner: trame
 - Effects: process, read
-- Used by: [Git's key, as the machine has it](scenarios.md#GitsKeyAsTheMachineHasIt), [Signed by SSH key](#SshSignatures), [What a workspace lacks to sign as its person](workspace.md#SigningPrepared), [The workspace signs as its person](workspace.md#SignsAsTheirs)
+- Used by: [A person's signing key, published on GitHub](../.trame/github/docs/access.md#KeyPublishedOnGitHub), [Git's key, as the machine has it](scenarios.md#GitsKeyAsTheMachineHasIt), [Signed by SSH key](#SshSignatures), [What a workspace lacks to sign as its person](workspace.md#SigningPrepared), [The workspace signs as its person](workspace.md#SignsAsTheirs)
 - Implemented by: [Git's key for signing](#GitSigningKey), [The key at hand, in memory](#KeyInMemory)
 - Applies: [Evidence sealed as its project chooses](#SealedByTheWaysChosen)
 
@@ -309,7 +317,7 @@ None until a scenario gives one.
 - Body: inline, in the declaration
 - Serves: [Evidence sealed as its project chooses](product.md#SealedAsChosen)
 - Implements: [The key at hand](#SigningKeys), [The key a scenario gives](#KeysKept)
-- Chosen by: [The key at hand, in memory](scenarios.md#KeyOfTheScenarios)
+- Chosen by: [In memory](../.trame/github/docs/scenarios.md#InMemory), [The key at hand, in memory](scenarios.md#KeyOfTheScenarios)
 - Verified by: [Records sealed in the project's order](scenarios.md#SealedInTheProjectsOrder), [A workspace prepared to sign as its person](workspace.md#WorkspacePreparedToSign), [A workspace signs as its person, or says why not](workspace.md#WorkspaceSignsAsItsPerson)
 
 ## Implementations

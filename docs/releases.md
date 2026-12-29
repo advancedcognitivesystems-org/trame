@@ -2085,6 +2085,27 @@ Releases [Trame on the command line](architecture.md#TrameCli), assembled by [Ge
 - Released by: trame
 - Releases: [Trame on the command line](architecture.md#TrameCli)
 - Assembled by: [Generation 187](#G187)
+- Assembled: [Generation 189](#G189)
+
+<a id="G189"></a>
+
+### Generation 189
+
+`G189` · `src/releases.ts:2820`
+
+The engine reads GitHub's adapters from libs/github 0.6.0 (GitHubCliRepository, GitHubCliPullRequests, AutoMergeByGitHubCli, AutoMergeInAClaudeSession, GitHubCliRuns, HistoryOnGitHub), which std held until then
+
+Releases [Trame on the command line](architecture.md#TrameCli), assembled by [Generation 188](#G188).
+
+- Version: `g189`
+- Released on: 29 December 2026
+- Fingerprint: `3623659b4d640005`
+- Language: the repository's, shared
+- Language archived: `c6397b8c9cb444e1`
+
+- Released by: trame
+- Releases: [Trame on the command line](architecture.md#TrameCli)
+- Assembled by: [Generation 188](#G188)
 
 <a id="G19"></a>
 

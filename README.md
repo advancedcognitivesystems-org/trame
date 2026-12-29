@@ -717,7 +717,7 @@ its documents and figures, not the views of each node, the snapshot nor the outp
 graph went from 7.7 MB for two dates to about 6 for seven, then reached 20 MB with Trame's history. Since commands
 0.9.0 (10 December) an exported page carries its day only, about 6 MB: each commit of main keeps the documents and the
 graph as they were, and the page links to the commits that changed them (std's extension point `EarlierVersions`,
-`HistoryOnGitHub` with the place a project decides); `trame dev` still offers every date. The view **journal** (`docs/journal.md`) tells the project's history day by day: the versions
+libs/github's `HistoryOnGitHub` with the place a project decides); `trame dev` still offers every date. The view **journal** (`docs/journal.md`) tells the project's history day by day: the versions
 released, and each piece of evidence with the node it is about and who gave it.
 
 The programs of the SDLC are code like the product's: a component of the project whose entry points use the ports of

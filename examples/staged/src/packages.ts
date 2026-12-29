@@ -15,7 +15,7 @@ export const Language = pkg({ owner: "trame", packageName: "trame", version: "tr
  * The standard library
  * The structures, the standards, the ports of the browser and of the SDLC the page and its programs build on.
  */
-export const StandardLibrary = pkg({ owner: "trame", packageName: "std", version: "0.68.0", joins: "library", at: "../../std/releases/0.68.0", serves: [PageInStages] })
+export const StandardLibrary = pkg({ owner: "trame", packageName: "std", version: "0.69.0", joins: "library", at: "../../std/releases/0.69.0", serves: [PageInStages] })
 
 /**
  * Continuous integration
@@ -45,7 +45,7 @@ export const Judgment = pkg({ owner: "trame", packageName: "judgment", version: 
  * The commands
  * The commands every project runs, taken whole where its commands run.
  */
-export const Commands = pkg({ owner: "trame", packageName: "commands", version: "0.10.0", joins: "library", at: "../../libs/commands/releases/0.10.0", serves: [PageInStages] })
+export const Commands = pkg({ owner: "trame", packageName: "commands", version: "0.11.0", joins: "library", at: "../../libs/commands/releases/0.11.0", serves: [PageInStages] })
 
 /**
  * The documents

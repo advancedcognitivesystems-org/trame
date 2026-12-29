@@ -909,6 +909,18 @@ Package · `Geometry`
 - Its path: ../../libs/geometry/releases/0.4.0
 - Serves: Practise yoga on one's own, guided
 
+### GitHub
+
+Package · `GitHubLibrary`
+
+- Owner: trame
+- Name: github
+- Version: 0.6.0
+- How it joins the graph: library
+- Where it comes from: path
+- Its path: ../../libs/github/releases/0.6.0
+- Serves: Practise yoga on one's own, guided
+
 ### The judgment
 
 Package · `Judgment`
@@ -927,10 +939,10 @@ Package · `Language`
 
 - Owner: ghalaax
 - Name: trame
-- Version: 188
+- Version: 189
 - How it joins the graph: language
 - Where it comes from: path
-- Its path: ../../generations/g188
+- Its path: ../../generations/g189
 - Serves: Practise yoga on one's own, guided
 
 ### The questions of the machine
@@ -957,16 +969,28 @@ Package · `People`
 - Its path: ../../libs/team/releases/0.4.8
 - Serves: Practise yoga on one's own, guided
 
+### Signatures
+
+Package · `SignaturesLibrary`
+
+- Owner: trame
+- Name: signatures
+- Version: 0.7.0
+- How it joins the graph: library
+- Where it comes from: path
+- Its path: ../../libs/signatures/releases/0.7.0
+- Serves: Practise yoga on one's own, guided
+
 ### The standard library
 
 Package · `StandardLibrary`
 
 - Owner: ghalaax
 - Name: std
-- Version: 0.68.0
+- Version: 0.69.0
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: ../../std/releases/0.68.0
+- Its path: ../../std/releases/0.69.0
 - Serves: Practise yoga on one's own, guided
 
 ## Poselia · Practice
@@ -2337,9 +2361,9 @@ Package · `commandsLibrary`
 
 - Owner: ghalaax
 - Name: commands
-- Version: 0.10.0
+- Version: 0.11.0
 - How it joins the graph: library
-- Its path: ../../libs/commands/releases/0.10.0
+- Its path: ../../libs/commands/releases/0.11.0
 - Serves: Practise yoga on one's own, guided
 
 ### documents

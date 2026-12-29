@@ -15,7 +15,9 @@
     "documents": "../../libs/documents",
     "judgment": "../../libs/judgment",
     "access": "../../libs/access",
-    "npm": "../../libs/npm"
+    "npm": "../../libs/npm",
+    "github": "../../libs/github",
+    "signatures": "../../libs/signatures"
   },
-  "engine": "../../generations/g188"
+  "engine": "../../generations/g189"
 }

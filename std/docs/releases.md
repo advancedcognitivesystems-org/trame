@@ -1206,6 +1206,38 @@ trame join on a new machine: a secret asked unseen at the terminal (Questions.se
 - Released by: trame
 - Serves: [Who calls, named once](product.md#CallersNamed), [Commands chosen, not written again](product.md#ChosenCommands), [A published value is cited, not copied](product.md#CitedNotCopied), [Known designs, named](product.md#KnownDesigns), [Ports of the platform, realized once](product.md#RealizedOnce), [Shared operations instead of literals](product.md#SharedOperations), [Rules applied, not written again](product.md#SharedRules), [Versions that hold](product.md#VersionsThatHold)
 
+<a id="R0_68_1"></a>
+
+### Version 0.68.1
+
+`R0_68_1` · `src/releases.ts:1026`
+
+Earlier versions where the project decides: EarlierVersionsDecided, an add-on of EarlierVersions over the settings EarlierPlace, for a history no provider reads and for a library's scenarios
+
+- Version: `0.68.1`
+- Released on: 29 December 2026
+- Fingerprint: `d9d6617152a50b57`
+- Language: the repository's, shared
+
+- Released by: trame
+- Serves: [Who calls, named once](product.md#CallersNamed), [Commands chosen, not written again](product.md#ChosenCommands), [A published value is cited, not copied](product.md#CitedNotCopied), [Known designs, named](product.md#KnownDesigns), [Ports of the platform, realized once](product.md#RealizedOnce), [Shared operations instead of literals](product.md#SharedOperations), [Rules applied, not written again](product.md#SharedRules), [Versions that hold](product.md#VersionsThatHold)
+
+<a id="R0_69_0"></a>
+
+### Version 0.69.0
+
+`R0_69_0` · `src/releases.ts:1039`
+
+GitHub's adapters leave std for libs/github 0.6.0 (GitHubCliRepository, GitHubCliPullRequests, AutoMergeByGitHubCli, AutoMergeInAClaudeSession, GitHubCliRuns, HistoryOnGitHub, PlaceOnGitHubSettings); the standards they cite are repealed here; std keeps the ports and their realizations in memory, which speak no provider's words
+
+- Version: `0.69.0`
+- Released on: 29 December 2026
+- Fingerprint: `a71aaab2441b19cf`
+- Language: the repository's, shared
+
+- Released by: trame
+- Serves: [Who calls, named once](product.md#CallersNamed), [Commands chosen, not written again](product.md#ChosenCommands), [A published value is cited, not copied](product.md#CitedNotCopied), [Known designs, named](product.md#KnownDesigns), [Ports of the platform, realized once](product.md#RealizedOnce), [Shared operations instead of literals](product.md#SharedOperations), [Rules applied, not written again](product.md#SharedRules), [Versions that hold](product.md#VersionsThatHold)
+
 <a id="R0_7_0"></a>
 
 ### Version 0.7.0

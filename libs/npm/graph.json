@@ -39,9 +39,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "trame",
-        "version": "188",
+        "version": "189",
         "joins": "language",
-        "at": "../../generations/g188"
+        "at": "../../generations/g189"
       },
       "diagnostics": []
     },
@@ -68,9 +68,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "std",
-        "version": "0.68.0",
+        "version": "0.69.0",
         "joins": "library",
-        "at": "../../std/releases/0.68.0"
+        "at": "../../std/releases/0.69.0"
       },
       "diagnostics": []
     },
@@ -303,7 +303,7 @@
       "id": "publication.PublishedFromAMachine",
       "kind": "binding",
       "title": "Published on npm, from a machine",
-      "source": "src/publication.ts:372",
+      "source": "src/publication.ts:373",
       "fields": {
         "owner": "trame",
         "context": "Each project publishes its own versions: the command reads the project at hand, and asks npm through the source of its origin, npm itself on a machine.",
@@ -318,7 +318,7 @@
       "id": "publication.PublishedTakenWhole",
       "kind": "adr",
       "title": "Published from a machine, taken whole",
-      "source": "src/publication.ts:386",
+      "source": "src/publication.ts:387",
       "fields": {
         "owner": "trame",
         "context": "Every project that publishes on npm chooses the same command and the same realizations for it: written in each, the list would be copied.",
@@ -334,7 +334,7 @@
       "id": "publication.PublishedTakenWholeRepealed",
       "kind": "repeal",
       "title": "Taken whole, under Trame's names",
-      "source": "src/publication.ts:416",
+      "source": "src/publication.ts:417",
       "fields": {
         "owner": "trame",
         "why": "A project's names on npm are no longer its own: the composition chooses Trame's, published with libs/npm (PublishedUnderTrameNames)"
@@ -346,7 +346,7 @@
       "id": "publication.PublishedUnderTrameNames",
       "kind": "adr",
       "title": "Published from a machine, taken whole, under Trame's names",
-      "source": "src/publication.ts:400",
+      "source": "src/publication.ts:401",
       "fields": {
         "owner": "trame",
         "context": "Every project of Trame that publishes on npm chooses the same command, the same realizations and the same names: written in each, the list would be copied, and the names kept where no engine installed from npm reads them.",
@@ -1253,6 +1253,21 @@
         "date": "2026-12-26",
         "what": "trame npm-onboard, at the repository's root: in each project npm names, npm-publish --first then npm-trust, each doing only what is left; --dry-run on all three says what they would do and does nothing, a change waiting said by std's DetailedExitCodes",
         "fingerprint": "355b6dfbd739264f",
+        "language": "shared"
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "releases.R0_7_0",
+      "kind": "release",
+      "title": "Version 0.7.0",
+      "source": "src/releases.ts:155",
+      "fields": {
+        "owner": "trame",
+        "version": "0.7.0",
+        "date": "2026-12-29",
+        "what": "Published from a machine without GitHub: the composition leaves the runs npm-trust reads to the project, which chooses them (libs/github 0.6.0's GitHubFromAMachine, taken here too)",
+        "fingerprint": "9efee9ede4de6115",
         "language": "shared"
       },
       "diagnostics": []
@@ -2505,7 +2520,7 @@
       },
       "result": {
         "path": "src",
-        "code": "528dc86b"
+        "code": "b8604413"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
@@ -2525,7 +2540,7 @@
       "id": "taken.Browser",
       "kind": "environment",
       "title": "Browser",
-      "source": "src/taken.ts:37",
+      "source": "src/taken.ts:38",
       "fields": {
         "owner": "trame"
       },
@@ -2535,13 +2550,13 @@
       "id": "taken.commandsLibrary",
       "kind": "package",
       "title": "commands",
-      "source": "src/taken.ts:19",
+      "source": "src/taken.ts:20",
       "fields": {
         "owner": "trame",
         "packageName": "commands",
-        "version": "0.10.0",
+        "version": "0.11.0",
         "joins": "library",
-        "at": "../commands/releases/0.10.0"
+        "at": "../commands/releases/0.11.0"
       },
       "diagnostics": []
     },
@@ -2549,7 +2564,7 @@
       "id": "taken.CommandsTaken",
       "kind": "binding",
       "title": "What the libraries offer, taken: CommandsOnAMachine",
-      "source": "src/taken.ts:43",
+      "source": "src/taken.ts:44",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -2561,7 +2576,7 @@
       "id": "taken.documentsLibrary",
       "kind": "package",
       "title": "documents",
-      "source": "src/taken.ts:25",
+      "source": "src/taken.ts:26",
       "fields": {
         "owner": "trame",
         "packageName": "documents",
@@ -2572,10 +2587,50 @@
       "diagnostics": []
     },
     {
+      "id": "taken.githubLibrary",
+      "kind": "package",
+      "title": "github",
+      "source": "src/taken.ts:81",
+      "fields": {
+        "owner": "trame",
+        "packageName": "github",
+        "version": "0.6.0",
+        "joins": "library",
+        "at": "../github/releases/0.6.0"
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "taken.GitHubTaken",
+      "kind": "binding",
+      "title": "What libs/github offers, taken: GitHubFromAMachine",
+      "source": "src/taken.ts:62",
+      "fields": {
+        "owner": "trame",
+        "context": "Every library publishes on npm with libs/npm's command, whose npm-trust reads the runs of the library's workflows: on GitHub, by its command line."
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "taken.GitHubTakenFromItsLibrary",
+      "kind": "adr",
+      "title": "GitHub taken from its library",
+      "source": "src/taken.ts:68",
+      "fields": {
+        "owner": "trame",
+        "context": "libs/npm's command reads the runs of the project's workflows through std's port Runs, and chooses no provider (libs/npm 0.7.0).",
+        "consequences": "The project takes libs/github's GitHubFromAMachine where its commands run, and adopts its decision."
+      },
+      "result": {
+        "adopted": "ef48e574"
+      },
+      "diagnostics": []
+    },
+    {
       "id": "taken.JudgedWhereItIsMade",
       "kind": "adr",
       "title": "The library judges its own build",
-      "source": "src/taken.ts:83",
+      "source": "src/taken.ts:115",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -2591,7 +2646,7 @@
       "id": "taken.LanguageJudgment",
       "kind": "binding",
       "title": "Judged as the language says",
-      "source": "src/taken.ts:74",
+      "source": "src/taken.ts:106",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -2603,7 +2658,7 @@
       "id": "taken.Local",
       "kind": "environment",
       "title": "Local",
-      "source": "src/taken.ts:31",
+      "source": "src/taken.ts:32",
       "fields": {
         "owner": "trame"
       },
@@ -2613,7 +2668,7 @@
       "id": "taken.PageTaken",
       "kind": "binding",
       "title": "What the libraries offer, taken: ThePageInABrowser",
-      "source": "src/taken.ts:49",
+      "source": "src/taken.ts:50",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -2625,7 +2680,7 @@
       "id": "taken.PublishedTaken",
       "kind": "binding",
       "title": "What libs/npm offers, taken: PublishedFromAMachine",
-      "source": "src/taken.ts:55",
+      "source": "src/taken.ts:56",
       "status": "unknown",
       "fields": {
         "owner": "trame",
@@ -2634,10 +2689,24 @@
       "diagnostics": []
     },
     {
+      "id": "taken.signaturesLibrary",
+      "kind": "package",
+      "title": "signatures",
+      "source": "src/taken.ts:87",
+      "fields": {
+        "owner": "trame",
+        "packageName": "signatures",
+        "version": "0.7.0",
+        "joins": "library",
+        "at": "../signatures/releases/0.7.0"
+      },
+      "diagnostics": []
+    },
+    {
       "id": "taken.TakenFromTheLibraries",
       "kind": "adr",
       "title": "Taken from the libraries",
-      "source": "src/taken.ts:61",
+      "source": "src/taken.ts:93",
       "status": "unknown",
       "fields": {
         "owner": "trame",
@@ -2892,11 +2961,6 @@
     {
       "from": "publication.PublishedFromAMachine",
       "to": "publication.ReleasesOfALibrary",
-      "kind": "chooses"
-    },
-    {
-      "from": "publication.PublishedFromAMachine",
-      "to": "std/repository.GitHubCliRuns",
       "kind": "chooses"
     },
     {
@@ -3456,6 +3520,11 @@
     },
     {
       "from": "releases.R0_6_0",
+      "to": "product.ReachedFromNpm",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_7_0",
       "to": "product.ReachedFromNpm",
       "kind": "serves"
     },
@@ -4780,6 +4849,41 @@
       "kind": "serves"
     },
     {
+      "from": "taken.githubLibrary",
+      "to": "product.ReachedFromNpm",
+      "kind": "serves"
+    },
+    {
+      "from": "taken.GitHubTaken",
+      "to": "github/repository.GitHubCliRuns",
+      "kind": "chooses"
+    },
+    {
+      "from": "taken.GitHubTaken",
+      "to": "github/repository.GitHubFromAMachine",
+      "kind": "takes"
+    },
+    {
+      "from": "taken.GitHubTaken",
+      "to": "taken.Local",
+      "kind": "environments"
+    },
+    {
+      "from": "taken.GitHubTakenFromItsLibrary",
+      "to": "product.ReachedFromNpm",
+      "kind": "serves"
+    },
+    {
+      "from": "taken.GitHubTakenFromItsLibrary",
+      "to": "taken.GitHubTaken",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "taken.GitHubTakenFromItsLibrary",
+      "to": "github/repository.GitHubTakenWhole",
+      "kind": "adopts"
+    },
+    {
       "from": "taken.JudgedWhereItIsMade",
       "to": "product.ReachedFromNpm",
       "kind": "serves"
@@ -4891,11 +4995,6 @@
     },
     {
       "from": "taken.PublishedTaken",
-      "to": "std/repository.GitHubCliRuns",
-      "kind": "chooses"
-    },
-    {
-      "from": "taken.PublishedTaken",
       "to": "publication.PublishedFromAMachine",
       "kind": "takes"
     },
@@ -4903,6 +5002,11 @@
       "from": "taken.PublishedTaken",
       "to": "taken.Local",
       "kind": "environments"
+    },
+    {
+      "from": "taken.signaturesLibrary",
+      "to": "product.ReachedFromNpm",
+      "kind": "serves"
     },
     {
       "from": "taken.TakenFromTheLibraries",

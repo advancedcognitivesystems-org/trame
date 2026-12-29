@@ -102,6 +102,7 @@ Whether a user (type:id, or a set of users) is related to an object by a relatio
 | [Seeded tables](../.trame/data/docs/scenarios.md#SeededTables) | none | — |
 | [Test](../.trame/data/docs/scenarios.md#Test) | none | — |
 | [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
+| [Test](../.trame/github/docs/scenarios.md#Test) | none | — |
 | [Strict](../.trame/judgment/docs/scenarios.md#Strict) | none | — |
 | [Test](../.trame/judgment/docs/scenarios.md#Test) | none | — |
 | [Test](../.trame/npm/docs/scenarios.md#Test) | none | — |
@@ -113,6 +114,8 @@ Whether a user (type:id, or a set of users) is related to an object by a relatio
 | [A provider](scenarios.md#ProviderTest) | none | — |
 | [A provider trusted for its people alone](scenarios.md#ProviderUnroled) | none | — |
 | [Test](scenarios.md#Test) | [Relations checked here](#RelationsHere) | [Accounts on a database in memory](scenarios.md#AccountsInMemory) |
+| [On the machine](../.trame/signatures/docs/scenarios.md#OnTheMachine) | none | — |
+| [Test](../.trame/signatures/docs/scenarios.md#Test) | none | — |
 | [Merged by a person](../.trame/std/docs/scenarios.md#MergingByAPerson) | none | — |
 | [Test](../.trame/std/docs/scenarios.md#Test) | none | — |
 | [Merged when it holds](../.trame/std/docs/scenarios.md#WhenItHolds) | none | — |
@@ -142,6 +145,7 @@ The settings of the relations: a product answers them with its decision, its mod
 | [Seeded tables](../.trame/data/docs/scenarios.md#SeededTables) | none | — |
 | [Test](../.trame/data/docs/scenarios.md#Test) | none | — |
 | [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
+| [Test](../.trame/github/docs/scenarios.md#Test) | none | — |
 | [Strict](../.trame/judgment/docs/scenarios.md#Strict) | none | — |
 | [Test](../.trame/judgment/docs/scenarios.md#Test) | none | — |
 | [Test](../.trame/npm/docs/scenarios.md#Test) | none | — |
@@ -153,6 +157,8 @@ The settings of the relations: a product answers them with its decision, its mod
 | [A provider](scenarios.md#ProviderTest) | none | — |
 | [A provider trusted for its people alone](scenarios.md#ProviderUnroled) | none | — |
 | [Test](scenarios.md#Test) | [The model the scenarios follow](scenarios.md#ScenarioModel) | [The scenarios' settings](scenarios.md#ScenarioSettings) |
+| [On the machine](../.trame/signatures/docs/scenarios.md#OnTheMachine) | none | — |
+| [Test](../.trame/signatures/docs/scenarios.md#Test) | none | — |
 | [Merged by a person](../.trame/std/docs/scenarios.md#MergingByAPerson) | none | — |
 | [Test](../.trame/std/docs/scenarios.md#Test) | none | — |
 | [Merged when it holds](../.trame/std/docs/scenarios.md#WhenItHolds) | none | — |

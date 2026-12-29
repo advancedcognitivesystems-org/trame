@@ -28,10 +28,10 @@ flowchart TB
 
 |  | Stage | Step | Run by | Why | Status | Latest evidence |
 |---|---|---|---|---|---|---|
-| 1 | produce | [The library of npm](sdlc.md#TheLibrary) · `src` | — | — | **unknown** | 26 December 2026 by claude  |
+| 1 | produce | [The library of npm](sdlc.md#TheLibrary) · `src` | — | — | **unknown** | 29 December 2026 by claude  |
 | 2 | prove | The foundations | itself | every shipment: no literal in a body, a sound graph | **held** |  |
-| 3 | prove | [The library of npm](sdlc.md#TheLibrary) | — | the shipment | **unknown** | 26 December 2026 by claude  |
-| 4 | record | [The next version](sdlc.md#NextVersion) | — | — | **unknown** | 26 December 2026 by claude `evidence/shipments/NextVersion-2026-12-26-cd7d6aff.json` |
+| 3 | prove | [The library of npm](sdlc.md#TheLibrary) | — | the shipment | **unknown** | 29 December 2026 by claude  |
+| 4 | record | [The next version](sdlc.md#NextVersion) | — | — | **unknown** | 29 December 2026 by claude `evidence/shipments/NextVersion-2026-12-29-194d95bf.json` |
 
 `trame ship NextVersion --by <name>`
 
@@ -63,9 +63,9 @@ flowchart TB
 
 |  | Stage | Step | Run by | Why | Status | Latest evidence |
 |---|---|---|---|---|---|---|
-| 1 | produce | [The library of npm](sdlc.md#TheLibrary) · `src` | — | — | **unknown** | 26 December 2026 by claude  |
+| 1 | produce | [The library of npm](sdlc.md#TheLibrary) · `src` | — | — | **unknown** | 29 December 2026 by claude  |
 | 2 | prove | The foundations | itself | every shipment: no literal in a body, a sound graph | **held** |  |
-| 3 | prove | [The library of npm](sdlc.md#TheLibrary) | — | the shipment | **unknown** | 26 December 2026 by claude  |
+| 3 | prove | [The library of npm](sdlc.md#TheLibrary) | — | the shipment | **unknown** | 29 December 2026 by claude  |
 | 4 | deploy | [Published on npm](publication.md#PublishOnNpm) | itself | — | **held** |  |
 | 5 | record | [On npm](sdlc.md#OnNpm) | — | — | **unknown** |  |
 
@@ -105,6 +105,6 @@ flowchart TB
 | 3 | prove | The foundations | itself | every shipment: no literal in a body, a sound graph | **held** |  |
 | 4 | prove | [The npm workflow](sdlc.md#NpmWorkflow) | — | the shipment | **held** | 29 December 2026 by claude  |
 | 5 | prove | [The pull requests' workflow](sdlc.md#PullRequestWorkflow) | — | the shipment | **held** | 29 December 2026 by claude  |
-| 6 | record | [The files that run it elsewhere](sdlc.md#RunnersWritten) | — | — | **held** | 29 December 2026 by claude `evidence/shipments/RunnersWritten-2026-12-29-1db61dd7.json` |
+| 6 | record | [The files that run it elsewhere](sdlc.md#RunnersWritten) | — | — | **held** | 29 December 2026 by claude `evidence/shipments/RunnersWritten-2026-12-29-68a15ed3.json` |
 
 `trame ship RunnersWritten --by <name>`

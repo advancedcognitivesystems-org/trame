@@ -48,11 +48,15 @@ flowchart TB
     n30["commands<br/><small>Package</small>"]:::neutral
     n31["What the libraries offer, taken: CommandsOnAMachine<br/><small>Technical choice</small>"]:::held
     n32["documents<br/><small>Package</small>"]:::neutral
-    n33["Local<br/><small>Environment</small>"]:::neutral
-    n34["npm<br/><small>Package</small>"]:::neutral
-    n35["What the libraries offer, taken: ThePageInABrowser<br/><small>Technical choice</small>"]:::held
-    n36["What libs/npm offers, taken: PublishedFromAMachine<br/><small>Technical choice</small>"]:::unknown
-    n37["Taken from the libraries<br/><small>Architecture decision</small>"]:::unknown
+    n33["github<br/><small>Package</small>"]:::neutral
+    n34["What libs/github offers, taken: GitHubFromAMachine<br/><small>Technical choice</small>"]:::neutral
+    n35["GitHub taken from its library<br/><small>Architecture decision</small>"]:::neutral
+    n36["Local<br/><small>Environment</small>"]:::neutral
+    n37["npm<br/><small>Package</small>"]:::neutral
+    n38["What the libraries offer, taken: ThePageInABrowser<br/><small>Technical choice</small>"]:::held
+    n39["What libs/npm offers, taken: PublishedFromAMachine<br/><small>Technical choice</small>"]:::unknown
+    n40["signatures<br/><small>Package</small>"]:::neutral
+    n41["Taken from the libraries<br/><small>Architecture decision</small>"]:::unknown
   end
   n0 -->|Depends on| n2
   n2 -->|Written in| n1
@@ -76,8 +80,8 @@ flowchart TB
   n19 -->|Runs elsewhere| n20
   n19 -->|Its writer's settings| n18
   n20 -->|Ships| n27
-  n20 -->|Programs assembled for| n33
-  n21 -->|In| n33
+  n20 -->|Programs assembled for| n36
+  n21 -->|In| n36
   n22 -->|Serves| n12
   n24 -->|Runs elsewhere| n17
   n24 -->|Its writer's settings| n23
@@ -87,15 +91,20 @@ flowchart TB
   n28 -->|Its obligations| n22
   n28 -->|Its obligations| n26
   n30 -->|Serves| n12
-  n31 -->|In| n33
+  n31 -->|In| n36
   n32 -->|Serves| n12
-  n34 -->|Serves| n12
-  n35 -->|In| n29
-  n36 -->|In| n33
+  n33 -->|Serves| n12
+  n34 -->|In| n36
+  n35 -->|Serves| n12
+  n35 -->|Applied by| n34
   n37 -->|Serves| n12
-  n37 -->|Applied by| n31
-  n37 -->|Applied by| n35
-  n37 -->|Applied by| n36
+  n38 -->|In| n29
+  n39 -->|In| n36
+  n40 -->|Serves| n12
+  n41 -->|Serves| n12
+  n41 -->|Applied by| n31
+  n41 -->|Applied by| n38
+  n41 -->|Applied by| n39
   classDef held fill:#e1f1e7,stroke:#26734a,color:#17202a
   classDef blocked fill:#fbf0d9,stroke:#9a6200,color:#17202a
   classDef violated fill:#f9e3e1,stroke:#ad2a22,color:#17202a

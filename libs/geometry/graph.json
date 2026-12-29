@@ -67,10 +67,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "trame",
-        "version": "188",
+        "version": "189",
         "joins": "language",
         "from": "path",
-        "at": "../../generations/g188"
+        "at": "../../generations/g189"
       },
       "diagnostics": []
     },
@@ -97,10 +97,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "std",
-        "version": "0.68.0",
+        "version": "0.69.0",
         "joins": "library",
         "from": "path",
-        "at": "../../std/releases/0.68.0"
+        "at": "../../std/releases/0.69.0"
       },
       "diagnostics": []
     },
@@ -318,7 +318,7 @@
       "id": "taken.Browser",
       "kind": "environment",
       "title": "Browser",
-      "source": "src/taken.ts:41",
+      "source": "src/taken.ts:42",
       "fields": {
         "owner": "trame"
       },
@@ -328,14 +328,14 @@
       "id": "taken.commandsLibrary",
       "kind": "package",
       "title": "commands",
-      "source": "src/taken.ts:16",
+      "source": "src/taken.ts:17",
       "fields": {
         "owner": "trame",
         "packageName": "commands",
-        "version": "0.10.0",
+        "version": "0.11.0",
         "joins": "library",
         "from": "path",
-        "at": "../commands/releases/0.10.0"
+        "at": "../commands/releases/0.11.0"
       },
       "diagnostics": []
     },
@@ -343,7 +343,7 @@
       "id": "taken.CommandsTaken",
       "kind": "binding",
       "title": "What the libraries offer, taken: CommandsOnAMachine",
-      "source": "src/taken.ts:47",
+      "source": "src/taken.ts:48",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -355,7 +355,7 @@
       "id": "taken.documentsLibrary",
       "kind": "package",
       "title": "documents",
-      "source": "src/taken.ts:22",
+      "source": "src/taken.ts:23",
       "fields": {
         "owner": "trame",
         "packageName": "documents",
@@ -367,10 +367,50 @@
       "diagnostics": []
     },
     {
+      "id": "taken.githubLibrary",
+      "kind": "package",
+      "title": "github",
+      "source": "src/taken.ts:86",
+      "fields": {
+        "owner": "trame",
+        "packageName": "github",
+        "version": "0.6.0",
+        "joins": "library",
+        "at": "../github/releases/0.6.0"
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "taken.GitHubTaken",
+      "kind": "binding",
+      "title": "What libs/github offers, taken: GitHubFromAMachine",
+      "source": "src/taken.ts:67",
+      "fields": {
+        "owner": "trame",
+        "context": "Every library publishes on npm with libs/npm's command, whose npm-trust reads the runs of the library's workflows: on GitHub, by its command line."
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "taken.GitHubTakenFromItsLibrary",
+      "kind": "adr",
+      "title": "GitHub taken from its library",
+      "source": "src/taken.ts:73",
+      "fields": {
+        "owner": "trame",
+        "context": "libs/npm's command reads the runs of the project's workflows through std's port Runs, and chooses no provider (libs/npm 0.7.0).",
+        "consequences": "The project takes libs/github's GitHubFromAMachine where its commands run, and adopts its decision."
+      },
+      "result": {
+        "adopted": "ef48e574"
+      },
+      "diagnostics": []
+    },
+    {
       "id": "taken.Local",
       "kind": "environment",
       "title": "Local",
-      "source": "src/taken.ts:35",
+      "source": "src/taken.ts:36",
       "fields": {
         "owner": "trame"
       },
@@ -380,14 +420,14 @@
       "id": "taken.npmLibrary",
       "kind": "package",
       "title": "npm",
-      "source": "src/taken.ts:29",
+      "source": "src/taken.ts:30",
       "fields": {
         "owner": "trame",
         "packageName": "npm",
-        "version": "0.6.0",
+        "version": "0.7.0",
         "joins": "library",
         "from": "path",
-        "at": "../npm/releases/0.6.0"
+        "at": "../npm/releases/0.7.0"
       },
       "diagnostics": []
     },
@@ -395,7 +435,7 @@
       "id": "taken.PageTaken",
       "kind": "binding",
       "title": "What the libraries offer, taken: ThePageInABrowser",
-      "source": "src/taken.ts:53",
+      "source": "src/taken.ts:54",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -407,7 +447,7 @@
       "id": "taken.PublishedTaken",
       "kind": "binding",
       "title": "What libs/npm offers, taken: PublishedFromAMachine",
-      "source": "src/taken.ts:60",
+      "source": "src/taken.ts:61",
       "status": "unknown",
       "fields": {
         "owner": "trame",
@@ -416,10 +456,24 @@
       "diagnostics": []
     },
     {
+      "id": "taken.signaturesLibrary",
+      "kind": "package",
+      "title": "signatures",
+      "source": "src/taken.ts:92",
+      "fields": {
+        "owner": "trame",
+        "packageName": "signatures",
+        "version": "0.7.0",
+        "joins": "library",
+        "at": "../signatures/releases/0.7.0"
+      },
+      "diagnostics": []
+    },
+    {
       "id": "taken.TakenFromTheLibraries",
       "kind": "adr",
       "title": "Taken from the libraries",
-      "source": "src/taken.ts:66",
+      "source": "src/taken.ts:98",
       "status": "unknown",
       "fields": {
         "owner": "trame",
@@ -866,6 +920,41 @@
       "kind": "serves"
     },
     {
+      "from": "taken.githubLibrary",
+      "to": "product.GeometryWrittenOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "taken.GitHubTaken",
+      "to": "github/repository.GitHubCliRuns",
+      "kind": "chooses"
+    },
+    {
+      "from": "taken.GitHubTaken",
+      "to": "github/repository.GitHubFromAMachine",
+      "kind": "takes"
+    },
+    {
+      "from": "taken.GitHubTaken",
+      "to": "taken.Local",
+      "kind": "environments"
+    },
+    {
+      "from": "taken.GitHubTakenFromItsLibrary",
+      "to": "product.GeometryWrittenOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "taken.GitHubTakenFromItsLibrary",
+      "to": "taken.GitHubTaken",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "taken.GitHubTakenFromItsLibrary",
+      "to": "github/repository.GitHubTakenWhole",
+      "kind": "adopts"
+    },
+    {
       "from": "taken.npmLibrary",
       "to": "product.GeometryWrittenOnce",
       "kind": "serves"
@@ -952,11 +1041,6 @@
     },
     {
       "from": "taken.PublishedTaken",
-      "to": "std/repository.GitHubCliRuns",
-      "kind": "chooses"
-    },
-    {
-      "from": "taken.PublishedTaken",
       "to": "npm/publication.PublishedFromAMachine",
       "kind": "takes"
     },
@@ -964,6 +1048,11 @@
       "from": "taken.PublishedTaken",
       "to": "taken.Local",
       "kind": "environments"
+    },
+    {
+      "from": "taken.signaturesLibrary",
+      "to": "product.GeometryWrittenOnce",
+      "kind": "serves"
     },
     {
       "from": "taken.TakenFromTheLibraries",

@@ -2,7 +2,7 @@
 
 *The choices that shape the product without being values, in force on 29 December 2026: why each was taken, what was rejected, and the nodes that apply it.*
 
-> **8 architecture decisions, 5 held by the nodes that apply them**
+> **10 architecture decisions, 6 held by the nodes that apply them**
 
 | Decision | Status | Applied by |
 |---|---|---|
@@ -10,10 +10,12 @@
 | [Commits that GitHub shows verified](access.md#CommitsVerifiedByTheirAddress) | **held** | [The address a person's commits should carry](access.md#AddressExpected), [The address of a person's commits, prepared](access.md#AddressPrepared), [The address of a person's commits, as GitHub verifies it](access.md#CommitAddressOnGitHub), [GitHub's users, by its public API](access.md#UsersOfGitHubsApi) |
 | [Joined on GitHub](access.md#JoinedOnGitHub) | **held** | [GitHub, for a person who joins, by its command line](access.md#JoiningByGitHubsCommandLine), [A person's signing key, published on GitHub](access.md#KeyPublishedOnGitHub), [A person's login and token on GitHub, prepared](access.md#LoginPrepared) |
 | [GitHub's members, by its command line](members.md#MembersByGitHubsCommandLine) | unknown | [Members on GitHub, by its command line](members.md#MembersOnGitHub) |
-| [Played in memory](scenarios.md#PlayedInMemory) | **held** | [Asked and prepared, in the scenarios](scenarios.md#AddressAskedAndPrepared), [In memory](scenarios.md#InMemory), [The language's judgment, in the scenarios](scenarios.md#JudgedAsTheLanguageSays), [gh's login and the keys published, in the scenarios](scenarios.md#TokenOfGhHere) |
+| [GitHub, taken whole](repository.md#GitHubTakenWhole) | unknown | [GitHub, from a machine](repository.md#GitHubFromAMachine) |
+| [GitHub's adapters, in GitHub's library](repository.md#AdaptersOfGitHub) | **held** | [The automatic merge, by GitHub's command line](repository.md#AutoMergeByGitHubCli), [The automatic merge, in a session of Claude Code](repository.md#AutoMergeInAClaudeSession), [GitHub's pull requests, by its command line](repository.md#GitHubCliPullRequests), [GitHub's command line](repository.md#GitHubCliRepository), [GitHub's command line, for runs](repository.md#GitHubCliRuns), [GitHub, from a machine](repository.md#GitHubFromAMachine), [A project's history on GitHub](repository.md#HistoryOnGitHub), [Where a project is on GitHub](repository.md#PlaceOnGitHubSettings) |
+| [Played in memory](scenarios.md#PlayedInMemory) | **held** | [Asked and prepared, in the scenarios](scenarios.md#AddressAskedAndPrepared), [The history, on GitHub, in the scenarios](scenarios.md#HistoryHere), [In memory](scenarios.md#InMemory), [The language's judgment, in the scenarios](scenarios.md#JudgedAsTheLanguageSays), [gh's login and the keys published, in the scenarios](scenarios.md#TokenOfGhHere) |
 | [Joined on GitHub, played in memory](scenarios.md#JoiningPlayedInMemory) | **held** | [gh's login and the keys published, in the scenarios](scenarios.md#TokenOfGhHere) |
 | [What people decided is merged by a person](sdlc.md#MergedByPeopleWhenTheyDecided) | **held** | [Merged once it holds, unless people decided](sdlc.md#OurWayOfMerging) |
-| [Taken from the libraries](taken.md#TakenFromTheLibraries) | **unknown** | [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken), [What the libraries offer, taken: ThePageInABrowser](taken.md#PageTaken), [What libs/npm offers, taken: PublishedFromAMachine](taken.md#PublishedTaken) |
+| [Taken from the libraries](taken.md#TakenFromTheLibraries) | **unknown** | [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken), [What libs/github offers itself, taken: GitHubFromAMachine](taken.md#GitHubTaken), [What the libraries offer, taken: ThePageInABrowser](taken.md#PageTaken), [What libs/npm offers, taken: PublishedFromAMachine](taken.md#PublishedTaken) |
 
 ## GitHub · Access
 
@@ -21,7 +23,7 @@
 
 ### A person's access, asked of GitHub by its command line
 
-`AccessByGitHubsCommandLine` · `src/access.ts:120` · published
+`AccessByGitHubsCommandLine` · `src/access.ts:121` · published
 
 What a person's token may do on GitHub is GitHub's to say: its command line asks it with the token, as std's adapters of GitHub do.
 
@@ -42,7 +44,7 @@ Consequences: GitHubAccess asks GitHub's API by gh, with the token read where th
 
 ### Commits that GitHub shows verified
 
-`CommitsVerifiedByTheirAddress` · `src/access.ts:246` · status: **held** · published
+`CommitsVerifiedByTheirAddress` · `src/access.ts:247` · status: **held** · published
 
 Decided by ghalaax on 28 December: the address of a person's commits is the one GitHub gives their account, unless their actor declares another.
 
@@ -63,7 +65,7 @@ Consequences: CommitAddressOnGitHub reads the address git gives the person's com
 
 ### Joined on GitHub
 
-`JoinedOnGitHub` · `src/access.ts:401` · status: **held** · published
+`JoinedOnGitHub` · `src/access.ts:402` · status: **held** · published
 
 Decided by ghalaax on 28 December, with trame join: a person's login, token and signing key on GitHub are declared and published as they join.
 
@@ -86,7 +88,7 @@ Consequences: LoginPrepared declares the login gh holds and that the token lives
 
 ### GitHub's members, by its command line
 
-`MembersByGitHubsCommandLine` · `src/members.ts:78` · published
+`MembersByGitHubsCommandLine` · `src/members.ts:79` · published
 
 Who holds which role on a repository is read and given through GitHub's command line, with the token of whoever runs it, as std's adapters of GitHub do.
 
@@ -103,13 +105,56 @@ Consequences: MembersOnGitHub reads a repository's collaborators and gives a rol
 - Serves: [GitHub, a provider](product.md#GitHubAProvider)
 - Applied by: [Members on GitHub, by its command line](members.md#MembersOnGitHub)
 
+## GitHub · Repository
+
+<a id="GitHubTakenWhole"></a>
+
+### GitHub, taken whole
+
+`GitHubTakenWhole` · `src/repository.ts:340` · published
+
+A project that runs on GitHub takes GitHubFromAMachine where its commands run, and adopts this decision.
+
+Context: libs/npm's composition reads the runs of a project's workflows through std's port Runs and chooses no provider: each project says where its workflows run.
+
+Consequences: A project whose workflows run on GitHub takes GitHubFromAMachine where its commands run, by a choice of its own, and adopts this decision.
+
+| Rejected | Why |
+|---|---|
+| libs/npm choosing GitHub's runs | libs/npm would depend on libs/github, which takes libs/npm's composition to publish itself |
+
+- Decided by: trame
+- Serves: [GitHub, a provider](product.md#GitHubAProvider)
+- Applied by: [GitHub, from a machine](repository.md#GitHubFromAMachine)
+
+<a id="AdaptersOfGitHub"></a>
+
+### GitHub's adapters, in GitHub's library
+
+`AdaptersOfGitHub` · `src/repository.ts:353` · status: **held** · published
+
+Decided by ghalaax on 29 December: std's adapters of GitHub moved here, std keeping the ports.
+
+Context: std held GitHub's API and command line beside its ports: every project read GitHub's words through std, and another forge would have been a second provider in the same library.
+
+Consequences: libs/github holds GitHub's adapters of std's ports (GitHubCliRepository, GitHubCliPullRequests, AutoMergeByGitHubCli, AutoMergeInAClaudeSession, GitHubCliRuns, HistoryOnGitHub) and the standards they cite; std keeps the ports and their realizations in memory, and a project chooses the adapters from libs/github where it runs.
+
+| Rejected | Why |
+|---|---|
+| std re-exporting them for a version | decided by ghalaax on 29 December: every project of the repository moved at once |
+| The pure ones left in std | decided by ghalaax on 29 December: what speaks GitHub's words is GitHub's library's |
+
+- Decided by: trame
+- Serves: [GitHub, a provider](product.md#GitHubAProvider)
+- Applied by: [GitHub's command line](repository.md#GitHubCliRepository), [GitHub's pull requests, by its command line](repository.md#GitHubCliPullRequests), [The automatic merge, by GitHub's command line](repository.md#AutoMergeByGitHubCli), [The automatic merge, in a session of Claude Code](repository.md#AutoMergeInAClaudeSession), [GitHub's command line, for runs](repository.md#GitHubCliRuns), [A project's history on GitHub](repository.md#HistoryOnGitHub), [Where a project is on GitHub](repository.md#PlaceOnGitHubSettings), [GitHub, from a machine](repository.md#GitHubFromAMachine)
+
 ## GitHub · Scenarios
 
 <a id="PlayedInMemory"></a>
 
 ### Played in memory
 
-`PlayedInMemory` · `src/scenarios.ts:123` · status: **held** · published
+`PlayedInMemory` · `src/scenarios.ts:152` · status: **held** · published
 
 GitHub answers only on the network, and a person's git is theirs: the scenarios say both.
 
@@ -123,13 +168,13 @@ Consequences: The scenarios choose UsersInMemory and std's GitSettingsInMemory i
 
 - Decided by: trame
 - Serves: [GitHub, a provider](product.md#GitHubAProvider)
-- Applied by: [The language's judgment, in the scenarios](scenarios.md#JudgedAsTheLanguageSays), [In memory](scenarios.md#InMemory), [Asked and prepared, in the scenarios](scenarios.md#AddressAskedAndPrepared), [gh's login and the keys published, in the scenarios](scenarios.md#TokenOfGhHere)
+- Applied by: [The language's judgment, in the scenarios](scenarios.md#JudgedAsTheLanguageSays), [In memory](scenarios.md#InMemory), [Asked and prepared, in the scenarios](scenarios.md#AddressAskedAndPrepared), [gh's login and the keys published, in the scenarios](scenarios.md#TokenOfGhHere), [The history, on GitHub, in the scenarios](scenarios.md#HistoryHere)
 
 <a id="JoiningPlayedInMemory"></a>
 
 ### Joined on GitHub, played in memory
 
-`JoiningPlayedInMemory` · `src/scenarios.ts:307` · status: **held** · published
+`JoiningPlayedInMemory` · `src/scenarios.ts:336` · status: **held** · published
 
 Decided on 28 December: what join prepares on GitHub is played on gh as a scenario keeps it.
 
@@ -174,7 +219,7 @@ Consequences: The project chooses std's way MergedUnlessDecided: GitHub merges a
 
 ### Taken from the libraries
 
-`TakenFromTheLibraries` · `src/taken.ts:65` · status: **unknown** · published
+`TakenFromTheLibraries` · `src/taken.ts:72` · status: **unknown** · published
 
 The commands every project runs and its page, as the libraries compose them, taken whole.
 
@@ -184,5 +229,5 @@ Consequences: The project takes each composition whole in its environments; what
 
 - Decided by: trame
 - Serves: [GitHub, a provider](product.md#GitHubAProvider)
-- Applied by: [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken), [What the libraries offer, taken: ThePageInABrowser](taken.md#PageTaken), [What libs/npm offers, taken: PublishedFromAMachine](taken.md#PublishedTaken)
+- Applied by: [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken), [What the libraries offer, taken: ThePageInABrowser](taken.md#PageTaken), [What libs/npm offers, taken: PublishedFromAMachine](taken.md#PublishedTaken), [What libs/github offers itself, taken: GitHubFromAMachine](taken.md#GitHubTaken)
 - Adopts: [The commands, taken whole](../.trame/commands/docs/compositions.md#CommandsTakenWhole), [The documents' choices, taken whole](../.trame/documents/docs/compositions.md#DocumentsTakenWhole), [Published from a machine, taken whole, under Trame's names](../.trame/npm/docs/publication.md#PublishedUnderTrameNames)

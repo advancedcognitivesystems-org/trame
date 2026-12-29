@@ -61,6 +61,7 @@ The public keys a provider signs its tokens with.
 | [Seeded tables](../.trame/data/docs/scenarios.md#SeededTables) | none | — |
 | [Test](../.trame/data/docs/scenarios.md#Test) | none | — |
 | [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
+| [Test](../.trame/github/docs/scenarios.md#Test) | none | — |
 | [Strict](../.trame/judgment/docs/scenarios.md#Strict) | none | — |
 | [Test](../.trame/judgment/docs/scenarios.md#Test) | none | — |
 | [Test](../.trame/npm/docs/scenarios.md#Test) | none | — |
@@ -72,6 +73,8 @@ The public keys a provider signs its tokens with.
 | [A provider](scenarios.md#ProviderTest) | [The provider's keys, in memory](scenarios.md#KeysInMemory) | [A provider in memory](scenarios.md#ProviderInMemory) |
 | [A provider trusted for its people alone](scenarios.md#ProviderUnroled) | [The provider's keys, in memory](scenarios.md#KeysInMemory) | [A provider in memory](scenarios.md#ProviderInMemory) |
 | [Test](scenarios.md#Test) | none | — |
+| [On the machine](../.trame/signatures/docs/scenarios.md#OnTheMachine) | none | — |
+| [Test](../.trame/signatures/docs/scenarios.md#Test) | none | — |
 | [Merged by a person](../.trame/std/docs/scenarios.md#MergingByAPerson) | none | — |
 | [Test](../.trame/std/docs/scenarios.md#Test) | none | — |
 | [Merged when it holds](../.trame/std/docs/scenarios.md#WhenItHolds) | none | — |
@@ -104,6 +107,7 @@ The settings of identification by a provider: a product answers them with its ow
 | [Seeded tables](../.trame/data/docs/scenarios.md#SeededTables) | none | — |
 | [Test](../.trame/data/docs/scenarios.md#Test) | none | — |
 | [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
+| [Test](../.trame/github/docs/scenarios.md#Test) | none | — |
 | [Strict](../.trame/judgment/docs/scenarios.md#Strict) | none | — |
 | [Test](../.trame/judgment/docs/scenarios.md#Test) | none | — |
 | [Test](../.trame/npm/docs/scenarios.md#Test) | none | — |
@@ -115,6 +119,8 @@ The settings of identification by a provider: a product answers them with its ow
 | [A provider](scenarios.md#ProviderTest) | [The provider of the scenarios](scenarios.md#ScenarioProvider) | [Each way of trusting the provider where it is played](scenarios.md#ProviderAsSampled) |
 | [A provider trusted for its people alone](scenarios.md#ProviderUnroled) | [The provider of the scenarios, for its people alone](scenarios.md#BareProvider) | [The provider for its people alone, where it is played](scenarios.md#ProviderForItsPeople) |
 | [Test](scenarios.md#Test) | none | — |
+| [On the machine](../.trame/signatures/docs/scenarios.md#OnTheMachine) | none | — |
+| [Test](../.trame/signatures/docs/scenarios.md#Test) | none | — |
 | [Merged by a person](../.trame/std/docs/scenarios.md#MergingByAPerson) | none | — |
 | [Test](../.trame/std/docs/scenarios.md#Test) | none | — |
 | [Merged when it holds](../.trame/std/docs/scenarios.md#WhenItHolds) | none | — |

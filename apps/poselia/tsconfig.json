@@ -25,11 +25,17 @@
       "#geometry/*": [
         "./.trame/geometry/src/*"
       ],
+      "#github/*": [
+        "./.trame/github/src/*"
+      ],
       "#judgment/*": [
         "./.trame/judgment/src/*"
       ],
       "#machine/*": [
         "./.trame/machine/src/*"
+      ],
+      "#signatures/*": [
+        "./.trame/signatures/src/*"
       ],
       "#std/*": [
         "./.trame/std/src/*"

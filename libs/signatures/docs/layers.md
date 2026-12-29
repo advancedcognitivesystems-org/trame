@@ -71,10 +71,10 @@ flowchart TB
     n51["Its code verified<br/><small>Obligation</small>"]:::neutral
     n52["Its decisions applied<br/><small>Obligation</small>"]:::neutral
     n53["What people decided is merged by a person<br/><small>Architecture decision</small>"]:::held
-    n54["The next version<br/><small>Shipment</small>"]:::held
+    n54["The next version<br/><small>Shipment</small>"]:::unknown
     n55["How a version is published on npm<br/><small>Decision</small>"]:::neutral
     n56["The npm workflow<br/><small>Artefact</small>"]:::held
-    n57["On npm<br/><small>Shipment</small>"]:::held
+    n57["On npm<br/><small>Shipment</small>"]:::unknown
     n58["Merged once it holds, unless people decided<br/><small>Technical choice</small>"]:::held
     n59["Its packages safe<br/><small>Obligation</small>"]:::neutral
     n60["How a pull request is checked on GitHub<br/><small>Decision</small>"]:::neutral
@@ -82,7 +82,7 @@ flowchart TB
     n62["Its requirements held<br/><small>Obligation</small>"]:::neutral
     n63["The files that run it elsewhere<br/><small>Shipment</small>"]:::held
     n64["What it states, published<br/><small>Obligation</small>"]:::neutral
-    n65["The library of signatures<br/><small>Artefact</small>"]:::held
+    n65["The library of signatures<br/><small>Artefact</small>"]:::unknown
     n66["How a version is made<br/><small>Policy</small>"]:::neutral
   end
   subgraph seals["Signatures · Seals"]
@@ -106,39 +106,42 @@ flowchart TB
   subgraph taken["Signatures · What it takes"]
     n83["Browser<br/><small>Environment</small>"]:::neutral
     n84["What the libraries offer, taken: CommandsOnAMachine<br/><small>Technical choice</small>"]:::held
-    n85["The library's keys command<br/><small>Technical choice</small>"]:::held
-    n86["Local<br/><small>Environment</small>"]:::neutral
-    n87["npm<br/><small>Package</small>"]:::neutral
-    n88["What the libraries offer, taken: ThePageInABrowser<br/><small>Technical choice</small>"]:::held
-    n89["What libs/npm offers, taken: PublishedFromAMachine<br/><small>Technical choice</small>"]:::unknown
-    n90["Taken from the libraries<br/><small>Architecture decision</small>"]:::unknown
+    n85["github<br/><small>Package</small>"]:::neutral
+    n86["What libs/github offers, taken: GitHubFromAMachine<br/><small>Technical choice</small>"]:::neutral
+    n87["GitHub taken from its library<br/><small>Architecture decision</small>"]:::neutral
+    n88["The library's keys command<br/><small>Technical choice</small>"]:::held
+    n89["Local<br/><small>Environment</small>"]:::neutral
+    n90["npm<br/><small>Package</small>"]:::neutral
+    n91["What the libraries offer, taken: ThePageInABrowser<br/><small>Technical choice</small>"]:::held
+    n92["What libs/npm offers, taken: PublishedFromAMachine<br/><small>Technical choice</small>"]:::unknown
+    n93["Taken from the libraries<br/><small>Architecture decision</small>"]:::unknown
   end
   subgraph words["Signatures · Words"]
-    n91["The language of the library's words<br/><small>Decision</small>"]:::neutral
+    n94["The language of the library's words<br/><small>Decision</small>"]:::neutral
   end
   subgraph workspace["Signatures · Workspace"]
-    n92["Git in the scenarios<br/><small>Technical choice</small>"]:::held
-    n93["A person's key files<br/><small>Port</small>"]:::neutral
-    n94["Key files in memory<br/><small>Function</small>"]:::held
-    n95["The key files a scenario keeps.<br/><small>Port</small>"]:::neutral
-    n96["Key files in the scenarios<br/><small>Technical choice</small>"]:::held
-    n97["Keys in the person's SSH directory<br/><small>Implementation</small>"]:::neutral
-    n98["What the scenarios ask of a person<br/><small>Technical choice</small>"]:::held
-    n99["Where a new signing key is made<br/><small>Decision</small>"]:::neutral
-    n100["What the scenario of the preparation checks<br/><small>Message catalog</small>"]:::neutral
-    n101["What prepares a person, in the scenarios<br/><small>Technical choice</small>"]:::held
-    n102["What the library says of what a workspace lacks<br/><small>Message catalog</small>"]:::neutral
-    n103["A workspace prepared to sign as its person<br/><small>Architecture decision</small>"]:::held
-    n104["Each commit signed<br/><small>Standard</small>"]:::neutral
-    n105["A person's workspace signs as them<br/><small>Architecture decision</small>"]:::held
-    n106["What a workspace lacks to sign as its person<br/><small>Function</small>"]:::held
-    n107["The workspace signs as its person<br/><small>Function</small>"]:::held
-    n108["A key made by OpenSSH<br/><small>Standard</small>"]:::neutral
-    n109["What the scenario of the workspace checks<br/><small>Message catalog</small>"]:::neutral
-    n110["A workspace prepared to sign as its person<br/><small>Scenario</small>"]:::held
-    n111["A workspace as a scenario sets it<br/><small>Decision</small>"]:::neutral
-    n112["A workspace signs as its person, or says why not<br/><small>Scenario</small>"]:::held
-    n113["What the library says of a person's workspace<br/><small>Message catalog</small>"]:::neutral
+    n95["Git in the scenarios<br/><small>Technical choice</small>"]:::held
+    n96["A person's key files<br/><small>Port</small>"]:::neutral
+    n97["Key files in memory<br/><small>Function</small>"]:::held
+    n98["The key files a scenario keeps.<br/><small>Port</small>"]:::neutral
+    n99["Key files in the scenarios<br/><small>Technical choice</small>"]:::held
+    n100["Keys in the person's SSH directory<br/><small>Implementation</small>"]:::neutral
+    n101["What the scenarios ask of a person<br/><small>Technical choice</small>"]:::held
+    n102["Where a new signing key is made<br/><small>Decision</small>"]:::neutral
+    n103["What the scenario of the preparation checks<br/><small>Message catalog</small>"]:::neutral
+    n104["What prepares a person, in the scenarios<br/><small>Technical choice</small>"]:::held
+    n105["What the library says of what a workspace lacks<br/><small>Message catalog</small>"]:::neutral
+    n106["A workspace prepared to sign as its person<br/><small>Architecture decision</small>"]:::held
+    n107["Each commit signed<br/><small>Standard</small>"]:::neutral
+    n108["A person's workspace signs as them<br/><small>Architecture decision</small>"]:::held
+    n109["What a workspace lacks to sign as its person<br/><small>Function</small>"]:::held
+    n110["The workspace signs as its person<br/><small>Function</small>"]:::held
+    n111["A key made by OpenSSH<br/><small>Standard</small>"]:::neutral
+    n112["What the scenario of the workspace checks<br/><small>Message catalog</small>"]:::neutral
+    n113["A workspace prepared to sign as its person<br/><small>Scenario</small>"]:::held
+    n114["A workspace as a scenario sets it<br/><small>Decision</small>"]:::neutral
+    n115["A workspace signs as its person, or says why not<br/><small>Scenario</small>"]:::held
+    n116["What the library says of a person's workspace<br/><small>Message catalog</small>"]:::neutral
   end
   n1 -->|Verifies| n24
   n1 -->|Verifies| n7
@@ -148,7 +151,7 @@ flowchart TB
   n1 -->|Depends on| n8
   n1 -->|Depends on| n25
   n1 -->|Depends on| n2
-  n2 -->|Written in| n91
+  n2 -->|Written in| n94
   n3 -->|In| n50
   n3 -->|Serves| n18
   n4 -->|Verifies| n24
@@ -193,8 +196,8 @@ flowchart TB
   n24 -->|Part of| n27
   n24 -->|Depends on| n26
   n24 -->|Depends on| n25
-  n25 -->|Written in| n91
-  n25 -->|Depends on| n91
+  n25 -->|Written in| n94
+  n25 -->|Depends on| n94
   n28 -->|Implements| n26
   n28 -->|Depends on| n21
   n28 -->|Depends on| n81
@@ -246,7 +249,7 @@ flowchart TB
   n44 -->|Applied by| n38
   n44 -->|Applied by| n41
   n44 -->|Applied by| n40
-  n45 -->|Written in| n91
+  n45 -->|Written in| n94
   n46 -->|Chooses| n82
   n46 -->|Chooses| n67
   n46 -->|In| n50
@@ -279,8 +282,8 @@ flowchart TB
   n56 -->|Runs elsewhere| n57
   n56 -->|Its writer's settings| n55
   n57 -->|Ships| n65
-  n57 -->|Programs assembled for| n86
-  n58 -->|In| n86
+  n57 -->|Programs assembled for| n89
+  n58 -->|In| n89
   n59 -->|Serves| n20
   n61 -->|Runs elsewhere| n54
   n61 -->|Its writer's settings| n60
@@ -330,84 +333,88 @@ flowchart TB
   n82 -->|Depends on| n81
   n82 -->|Depends on| n70
   n82 -->|Depends on| n77
-  n84 -->|In| n86
-  n85 -->|Chooses| n24
-  n85 -->|Takes| n22
-  n85 -->|In| n86
-  n85 -->|Serves| n18
+  n84 -->|In| n89
+  n85 -->|Serves| n20
+  n86 -->|In| n89
   n87 -->|Serves| n20
-  n88 -->|In| n83
-  n89 -->|In| n86
+  n87 -->|Applied by| n86
+  n88 -->|Chooses| n24
+  n88 -->|Takes| n22
+  n88 -->|In| n89
+  n88 -->|Serves| n18
   n90 -->|Serves| n20
-  n90 -->|Applied by| n84
-  n90 -->|Applied by| n88
-  n90 -->|Applied by| n85
-  n90 -->|Applied by| n89
-  n92 -->|In| n50
-  n92 -->|Serves| n18
-  n94 -->|Serves| n18
-  n94 -->|Implements| n93
-  n94 -->|Implements| n95
-  n96 -->|Chooses| n94
-  n96 -->|In| n50
-  n96 -->|Serves| n18
-  n97 -->|Implements| n93
-  n97 -->|Depends on| n108
-  n97 -->|Depends on| n81
-  n97 -->|Depends on| n71
-  n98 -->|Chooses| n107
-  n98 -->|In| n50
-  n98 -->|Serves| n18
-  n100 -->|Written in| n91
-  n101 -->|Chooses| n106
+  n91 -->|In| n83
+  n92 -->|In| n89
+  n93 -->|Serves| n20
+  n93 -->|Applied by| n84
+  n93 -->|Applied by| n91
+  n93 -->|Applied by| n88
+  n93 -->|Applied by| n92
+  n95 -->|In| n50
+  n95 -->|Serves| n18
+  n97 -->|Serves| n18
+  n97 -->|Implements| n96
+  n97 -->|Implements| n98
+  n99 -->|Chooses| n97
+  n99 -->|In| n50
+  n99 -->|Serves| n18
+  n100 -->|Implements| n96
+  n100 -->|Depends on| n111
+  n100 -->|Depends on| n81
+  n100 -->|Depends on| n71
+  n101 -->|Chooses| n110
   n101 -->|In| n50
   n101 -->|Serves| n18
-  n102 -->|Written in| n91
-  n103 -->|Serves| n18
-  n103 -->|Applied by| n106
-  n103 -->|Applied by| n97
-  n103 -->|Applied by| n96
-  n103 -->|Applied by| n101
+  n103 -->|Written in| n94
+  n104 -->|Chooses| n109
+  n104 -->|In| n50
   n104 -->|Serves| n18
-  n105 -->|Serves| n18
-  n105 -->|Applied by| n107
-  n105 -->|Applied by| n92
-  n105 -->|Applied by| n98
+  n105 -->|Written in| n94
   n106 -->|Serves| n18
-  n106 -->|Depends on| n79
-  n106 -->|Depends on| n93
-  n106 -->|Depends on| n71
-  n106 -->|Depends on| n104
-  n106 -->|Depends on| n99
-  n106 -->|Depends on| n102
+  n106 -->|Applied by| n109
+  n106 -->|Applied by| n100
+  n106 -->|Applied by| n99
+  n106 -->|Applied by| n104
   n107 -->|Serves| n18
-  n107 -->|Depends on| n79
-  n107 -->|Depends on| n104
-  n107 -->|Depends on| n26
-  n107 -->|Depends on| n113
   n108 -->|Serves| n18
-  n109 -->|Written in| n91
-  n110 -->|Verifies| n106
-  n110 -->|Verifies| n94
-  n110 -->|Verifies| n73
-  n110 -->|In| n50
-  n110 -->|Depends on| n74
-  n110 -->|Depends on| n95
-  n110 -->|Depends on| n71
-  n110 -->|Depends on| n104
-  n110 -->|Depends on| n111
-  n110 -->|Depends on| n100
-  n112 -->|Verifies| n107
-  n112 -->|Verifies| n73
-  n112 -->|Verifies| n7
-  n112 -->|In| n50
-  n112 -->|Depends on| n74
-  n112 -->|Depends on| n8
-  n112 -->|Depends on| n104
-  n112 -->|Depends on| n111
-  n112 -->|Depends on| n113
-  n112 -->|Depends on| n109
-  n113 -->|Written in| n91
+  n108 -->|Applied by| n110
+  n108 -->|Applied by| n95
+  n108 -->|Applied by| n101
+  n109 -->|Serves| n18
+  n109 -->|Depends on| n79
+  n109 -->|Depends on| n96
+  n109 -->|Depends on| n71
+  n109 -->|Depends on| n107
+  n109 -->|Depends on| n102
+  n109 -->|Depends on| n105
+  n110 -->|Serves| n18
+  n110 -->|Depends on| n79
+  n110 -->|Depends on| n107
+  n110 -->|Depends on| n26
+  n110 -->|Depends on| n116
+  n111 -->|Serves| n18
+  n112 -->|Written in| n94
+  n113 -->|Verifies| n109
+  n113 -->|Verifies| n97
+  n113 -->|Verifies| n73
+  n113 -->|In| n50
+  n113 -->|Depends on| n74
+  n113 -->|Depends on| n98
+  n113 -->|Depends on| n71
+  n113 -->|Depends on| n107
+  n113 -->|Depends on| n114
+  n113 -->|Depends on| n103
+  n115 -->|Verifies| n110
+  n115 -->|Verifies| n73
+  n115 -->|Verifies| n7
+  n115 -->|In| n50
+  n115 -->|Depends on| n74
+  n115 -->|Depends on| n8
+  n115 -->|Depends on| n107
+  n115 -->|Depends on| n114
+  n115 -->|Depends on| n116
+  n115 -->|Depends on| n112
+  n116 -->|Written in| n94
   classDef held fill:#e1f1e7,stroke:#26734a,color:#17202a
   classDef blocked fill:#fbf0d9,stroke:#9a6200,color:#17202a
   classDef violated fill:#f9e3e1,stroke:#ad2a22,color:#17202a

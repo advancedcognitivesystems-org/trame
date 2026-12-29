@@ -181,3 +181,19 @@ trame npm-onboard, at the repository's root: in each project npm names, npm-publ
 
 - Released by: trame
 - Serves: [Reached from npm](product.md#ReachedFromNpm)
+
+<a id="R0_7_0"></a>
+
+### Version 0.7.0
+
+`R0_7_0` · `src/releases.ts:155`
+
+Published from a machine without GitHub: the composition leaves the runs npm-trust reads to the project, which chooses them (libs/github 0.6.0's GitHubFromAMachine, taken here too)
+
+- Version: `0.7.0`
+- Released on: 29 December 2026
+- Fingerprint: `9efee9ede4de6115`
+- Language: the repository's, shared
+
+- Released by: trame
+- Serves: [Reached from npm](product.md#ReachedFromNpm)

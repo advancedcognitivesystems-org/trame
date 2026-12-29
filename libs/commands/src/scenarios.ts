@@ -10,11 +10,10 @@ import { scenario } from "#trame/kinds/scenario"
 import { adr } from "#trame/kinds/adr"
 import { fn } from "#trame/kinds/function"
 import { TheProject, ProjectOfTheScenario, ProjectCompiledHere, EngineAsAProvider, ReadByTheEngine, EngineWords, type ProjectChosen } from "#std/engine"
-import { Files, FilesKept, FilesInMemory } from "#std/tooling"
+import { Files, FilesKept, FilesInMemory, EarlierVersionsDecided, EarlierPlace } from "#std/tooling"
 import { ServerKept, LinesKept, ClockStopped, ServerInMemory, LinesInMemory, MachineTimers } from "#std/running"
 import { Http } from "#std/web"
 import { Strategy, Adapter, Bridge, Plugin } from "#std/patterns"
-import { PlaceOnGitHubSettings, HistoryOnGitHub, type PlaceOnGitHub } from "#std/repository"
 import { ExitStatus } from "#std/system"
 import { Counts } from "#std/algebra"
 import { DocumentName, ViewGroup, ViewName } from "#trame/kernel"
@@ -314,13 +313,13 @@ export const WaitingOnTheMachine = binding({
  */
 export const PageSample = decision<{
   program: string; script: string; instant: string; watched: readonly string[]; refused: string; unrecorded: string; port: string
-  place: PlaceOnGitHub; history: string
+  history: string; historyName: string
 }>({
   owner: "trame",
   value: {
     program: "trame", script: "start()", instant: "2026-11-26T08:00:00.000Z", watched: ["src/", "trame.lock"], refused: "amended nowhere in a scenario",
     unrecorded: "recorded nowhere in a scenario", port: "4171",
-    place: { repository: "owner/small", branch: "main", path: "docs" }, history: "https://github.com/owner/small/commits/main/docs",
+    history: "https://example.org/small/history", historyName: "The small project's history",
   },
 })
 
@@ -337,23 +336,23 @@ export const TheSmallProjectServed = implementation({
 })
 
 /**
- * Where the small project is on GitHub
- * In the scenarios of the page's commands, the small project's documents in a repository on GitHub.
+ * Where the small project's history is
+ * In the scenarios of the page's commands, the place the sample decides (commands 0.11.0: no provider's).
  */
 export const SmallProjectOnGitHub = fn({
-  owner: "trame", implements: [PlaceOnGitHubSettings], serves: [WrittenOnce],
+  owner: "trame", implements: [EarlierPlace], serves: [WrittenOnce],
   deps: { sample: PageSample },
-  body: ({ sample }) => sample.place,
+  body: ({ sample }) => ({ url: sample.history, name: sample.historyName }),
 })
 
 /**
- * The small project's history, on GitHub
- * In the scenarios of the page's commands, the small project's earlier days and versions are read on GitHub, where the
- * sample says it is.
+ * The small project's history
+ * In the scenarios of the page's commands, the small project's earlier days and versions are read where the sample
+ * decides (std 0.68.1's EarlierVersionsDecided: commands 0.11.0 reads no provider's).
  */
 export const HistoryOfTheSmallProject = binding({
   owner: "trame",
-  chooses: [HistoryOnGitHub],
+  chooses: [EarlierVersionsDecided],
   environments: [Served],
   follows: [Plugin],
   serves: [WrittenOnce],
@@ -486,7 +485,7 @@ export const HandWritten = decision<{ before: Build; now: Build; prev: unknown; 
  */
 export const PageExported = scenario({
   owner: "trame",
-  verifies: [Export, RenderedPayload, TheSmallProjectServed, TheSmallProject, SmallProjectOnGitHub, HistoryOnGitHub, SheetsBesideTheLibrary, GzipInBase64, ReadByTheEngine],
+  verifies: [Export, RenderedPayload, TheSmallProjectServed, TheSmallProject, SmallProjectOnGitHub, EarlierVersionsDecided, SheetsBesideTheLibrary, GzipInBase64, ReadByTheEngine],
   env: Served,
   deps: {
     exported: Export, project: TheProject, kept: FilesKept, words: PageWords, sample: PageSample, say: CommandWords, exit: ExitStatus, checks: ScenarioWords,

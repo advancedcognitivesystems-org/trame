@@ -59,6 +59,7 @@ What a scenario says is published, by login.
 | [Served](../.trame/commands/docs/scenarios.md#Served) | none | — |
 | [Test](../.trame/commands/docs/scenarios.md#Test) | none | — |
 | [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
+| [Test](../.trame/github/docs/scenarios.md#Test) | [Keys published in memory](#KeysPublishedHere) | [gh's login and the keys published, in the scenarios](../.trame/github/docs/scenarios.md#TokenOfGhHere) |
 | [Strict](../.trame/judgment/docs/scenarios.md#Strict) | none | — |
 | [Test](../.trame/judgment/docs/scenarios.md#Test) | none | — |
 | [Test](../.trame/npm/docs/scenarios.md#Test) | none | — |
@@ -72,7 +73,7 @@ What a scenario says is published, by login.
 | [Local](taken.md#Local) | none | — |
 
 - Owner: trame
-- Used by: [Keys as their people publish them](#KeysAsTheirPeoplePublish), [Keys not as published](#KeysNotAsPublished), [A workspace signs as its person, or says why not](workspace.md#WorkspaceSignsAsItsPerson)
+- Used by: [Joined on GitHub, in memory](../.trame/github/docs/scenarios.md#JoinedOnGitHubInMemory), [Keys as their people publish them](#KeysAsTheirPeoplePublish), [Keys not as published](#KeysNotAsPublished), [A workspace signs as its person, or says why not](workspace.md#WorkspaceSignsAsItsPerson)
 - Implemented by: [Keys published in memory](#KeysPublishedHere)
 
 ## Functions
@@ -90,8 +91,8 @@ On GitHub, as a scenario publishes them: a login it published nothing for is ans
 - Body: inline, in the declaration
 - Serves: [Keys as their people publish them](product.md#KeysAsPublished)
 - Implements: [Where keys are published](published.md#PublishedKeys), [The keys a scenario publishes](#KeysPublishedKept)
+- Chosen by: [gh's login and the keys published, in the scenarios](../.trame/github/docs/scenarios.md#TokenOfGhHere), [Keys published in the scenarios](#KeysOfTheScenarios)
 - Verified by: [Keys as their people publish them](#KeysAsTheirPeoplePublish), [Keys not as published](#KeysNotAsPublished), [A workspace signs as its person, or says why not](workspace.md#WorkspaceSignsAsItsPerson)
-- Chosen by: [Keys published in the scenarios](#KeysOfTheScenarios)
 
 <a id="TheKeyedProject"></a>
 

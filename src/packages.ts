@@ -157,7 +157,7 @@ export const VersionOrder = fn({
  * repository, at the version it froze.
  */
 export const StandardLibrary = pkg({
-  owner: "trame", packageName: "std", version: "0.68.0", joins: "library", from: "path", at: "std/releases/0.68.0", serves: [SingleSource],
+  owner: "trame", packageName: "std", version: "0.69.0", joins: "library", from: "path", at: "std/releases/0.69.0", serves: [SingleSource],
 })
 
 /**
@@ -226,7 +226,7 @@ export const Machine = pkg({
  * at the version it uses, by its path in the repository.
  */
 export const GenericCommands = pkg({
-  owner: "trame", packageName: "commands", version: "0.10.0", joins: "library", from: "path", at: "libs/commands/releases/0.10.0",
+  owner: "trame", packageName: "commands", version: "0.11.0", joins: "library", from: "path", at: "libs/commands/releases/0.11.0",
   serves: [SingleSource],
 })
 
@@ -268,7 +268,7 @@ export const SignaturesLibrary = pkg({
  * the engine installs a project's packages from npm (since g172), at the version it uses, by its path in the repository.
  */
 export const NpmLibrary = pkg({
-  owner: "trame", packageName: "npm", version: "0.6.0", joins: "library", from: "path", at: "libs/npm/releases/0.6.0",
+  owner: "trame", packageName: "npm", version: "0.7.0", joins: "library", from: "path", at: "libs/npm/releases/0.7.0",
   serves: [SingleSource],
 })
 
@@ -278,6 +278,6 @@ export const NpmLibrary = pkg({
  * GitHub's command line, at the version Trame uses, by its path in the repository.
  */
 export const GitHubLibrary = pkg({
-  owner: "trame", packageName: "github", version: "0.5.0", joins: "library", from: "path", at: "libs/github/releases/0.5.0",
+  owner: "trame", packageName: "github", version: "0.6.0", joins: "library", from: "path", at: "libs/github/releases/0.6.0",
   serves: [SingleSource],
 })

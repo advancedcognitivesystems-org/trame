@@ -15,13 +15,13 @@
 The commands every project runs, which the library takes.
 
 - Name: `commands`
-- Version: `0.10.0`
+- Version: `0.11.0`
 - Installed: Not installed in the project: its lockfile lists no commands
 - Vulnerabilities: No report yet: trame audit asks the registry
 - Latest version: No report yet: trame audit asks the registry
 - What it may do: not said: an implementation that imports it cannot promise anything
 - How it joins the graph: `library`
-- Its path: `../commands/releases/0.10.0`
+- Its path: `../commands/releases/0.11.0`
 
 - Owner: trame
 - Serves: [Versions that hold](product.md#VersionsThatHold)
@@ -97,13 +97,13 @@ The families of obligations a version of the library proves.
 The language the library is written in, at the generation the repository runs, by its path.
 
 - Name: `trame`
-- Version: `188`
+- Version: `189`
 - Installed: Not installed in the project: its lockfile lists no trame
 - Vulnerabilities: No report yet: trame audit asks the registry
 - Latest version: No report yet: trame audit asks the registry
 - What it may do: not said: an implementation that imports it cannot promise anything
 - How it joins the graph: `language`
-- Its path: `../../generations/g188`
+- Its path: `../../generations/g189`
 
 - Owner: trame
 - Serves: [Versions that hold](product.md#VersionsThatHold)
@@ -138,13 +138,13 @@ Who works on Trame's repository, declared once as actors (C4): every owner of th
 The library the signatures are written with: the operations their bodies share, the patterns their choices follow, the standards they cite.
 
 - Name: `std`
-- Version: `0.68.0`
+- Version: `0.69.0`
 - Installed: Not installed in the project: its lockfile lists no std
 - Vulnerabilities: No report yet: trame audit asks the registry
 - Latest version: No report yet: trame audit asks the registry
 - What it may do: not said: an implementation that imports it cannot promise anything
 - How it joins the graph: `library`
-- Its path: `../../std/releases/0.68.0`
+- Its path: `../../std/releases/0.69.0`
 
 - Owner: trame
 - Serves: [Versions that hold](product.md#VersionsThatHold)

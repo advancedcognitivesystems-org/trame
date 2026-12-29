@@ -2,7 +2,7 @@
 
 *The choices that shape the product without being values, in force on 29 December 2026: why each was taken, what was rejected, and the nodes that apply it.*
 
-> **5 architecture decisions, 4 held by the nodes that apply them**
+> **6 architecture decisions, 4 held by the nodes that apply them**
 
 | Decision | Status | Applied by |
 |---|---|---|
@@ -10,6 +10,7 @@
 | [An entry point says who may call it](obligations.md#SaysItsAudience) | **held** | [Who calls a shipment's programs is identified](obligations.md#Identified) |
 | [How the library's scenarios run](scenarios.md#HowTheScenariosRun) | **held** | [Judged as the language says](scenarios.md#LanguageJudgment), [Judged strictly](scenarios.md#StrictJudgment) |
 | [What people decided is merged by a person](sdlc.md#MergedByPeopleWhenTheyDecided) | **held** | [Merged once it holds, unless people decided](sdlc.md#OurWayOfMerging) |
+| [GitHub taken from its library](taken.md#GitHubTakenFromItsLibrary) | unknown | [What libs/github offers, taken: GitHubFromAMachine](taken.md#GitHubTaken) |
 | [Taken from the libraries](taken.md#TakenFromTheLibraries) | **unknown** | [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken), [What the libraries offer, taken: ThePageInABrowser](taken.md#PageTaken), [What libs/npm offers, taken: PublishedFromAMachine](taken.md#PublishedTaken) |
 
 ## Judgment · Hardening
@@ -106,11 +107,28 @@ Consequences: The project chooses std's way MergedUnlessDecided: GitHub merges a
 
 ## Judgment · What it takes
 
+<a id="GitHubTakenFromItsLibrary"></a>
+
+### GitHub taken from its library
+
+`GitHubTakenFromItsLibrary` · `src/taken.ts:59` · published
+
+The project's workflows run on GitHub: the runs npm-trust reads are GitHub's, as libs/github composes them.
+
+Context: libs/npm's command reads the runs of the project's workflows through std's port Runs, and chooses no provider (libs/npm 0.7.0).
+
+Consequences: The project takes libs/github's GitHubFromAMachine where its commands run, and adopts its decision.
+
+- Decided by: trame
+- Serves: [Versions that hold](product.md#VersionsThatHold)
+- Applied by: [What libs/github offers, taken: GitHubFromAMachine](taken.md#GitHubTaken)
+- Adopts: [GitHub, taken whole](../.trame/github/docs/repository.md#GitHubTakenWhole)
+
 <a id="TakenFromTheLibraries"></a>
 
 ### Taken from the libraries
 
-`TakenFromTheLibraries` · `src/taken.ts:52` · status: **unknown** · published
+`TakenFromTheLibraries` · `src/taken.ts:84` · status: **unknown** · published
 
 The commands every project runs and its page, as the libraries compose them, taken whole.
 

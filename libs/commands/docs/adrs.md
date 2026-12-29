@@ -2,15 +2,16 @@
 
 *The choices that shape the product without being values, in force on 29 December 2026: why each was taken, what was rejected, and the nodes that apply it.*
 
-> **6 architecture decisions, 4 held by the nodes that apply them**
+> **7 architecture decisions, 4 held by the nodes that apply them**
 
 | Decision | Status | Applied by |
 |---|---|---|
 | [An exported page carries its day](commands.md#ExportedForItsDay) | **held** | [Export](commands.md#Export), [The graph rendered for a page](commands.md#RenderedPayload) |
 | [The commands, taken whole](compositions.md#CommandsTakenWhole) | unknown | [The commands on a machine](compositions.md#CommandsOnAMachine) |
 | [A command is played on a real graph](scenarios.md#PlayedOnARealGraph) | **held** | [Compiled by the engine that plays them](scenarios.md#CompiledByTheEngine), [Played on a small project](scenarios.md#PlayedOnASmallProject) |
-| [A command writes documents as a project does](scenarios.md#WrittenAsAProjectDoes) | **held** | [Files in Markdown, the terminal in text](scenarios.md#DocumentsAsFiles), [In the language libs/documents decided](scenarios.md#DocumentsLanguage), [Figures in Mermaid and in text](scenarios.md#FiguresOfTheDocuments), [The small project's history, on GitHub](scenarios.md#HistoryOfTheSmallProject), [The page, as a project makes it](scenarios.md#PageAsAProjectMakesIt), [The page's files and its reading, as on a machine](scenarios.md#PageFilesAsOnAMachine), [The small project, served](scenarios.md#ServedFromTheSmallProject), [Where the small project is, on GitHub](scenarios.md#TheSmallProjectPlaced), [Waiting as a person would](scenarios.md#WaitingOnTheMachine) |
+| [A command writes documents as a project does](scenarios.md#WrittenAsAProjectDoes) | **held** | [Files in Markdown, the terminal in text](scenarios.md#DocumentsAsFiles), [In the language libs/documents decided](scenarios.md#DocumentsLanguage), [Figures in Mermaid and in text](scenarios.md#FiguresOfTheDocuments), [The small project's history](scenarios.md#HistoryOfTheSmallProject), [The page, as a project makes it](scenarios.md#PageAsAProjectMakesIt), [The page's files and its reading, as on a machine](scenarios.md#PageFilesAsOnAMachine), [The small project, served](scenarios.md#ServedFromTheSmallProject), [Where the small project is, on GitHub](scenarios.md#TheSmallProjectPlaced), [Waiting as a person would](scenarios.md#WaitingOnTheMachine) |
 | [What people decided is merged by a person](sdlc.md#MergedByPeopleWhenTheyDecided) | **held** | [Merged once it holds, unless people decided](sdlc.md#OurWayOfMerging) |
+| [GitHub taken from its library](taken.md#GitHubTakenFromItsLibrary) | unknown | [What libs/github offers, taken: GitHubFromAMachine](taken.md#GitHubTaken) |
 | [Taken from the libraries](taken.md#TakenFromTheLibraries) | **unknown** | [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken), [What the libraries offer, taken: ThePageInABrowser](taken.md#PageTaken), [What libs/npm offers, taken: PublishedFromAMachine](taken.md#PublishedTaken) |
 
 ## Commands · Commands
@@ -65,7 +66,7 @@ Consequences: A project takes the composition by a choice of its own and adopts 
 
 ### A command is played on a real graph
 
-`PlayedOnARealGraph` · `src/scenarios.ts:213` · status: **held** · published
+`PlayedOnARealGraph` · `src/scenarios.ts:212` · status: **held** · published
 
 What a command computes from a graph is played on one the engine compiles: a small project the library carries in its sources, compiled by the engine that plays the scenarios, only the platform kept in memory. The library adopts std's decision that the engine is a provider, reached through std's ports.
 
@@ -86,7 +87,7 @@ Consequences: The small project travels with each version, named by the library'
 
 ### A command writes documents as a project does
 
-`WrittenAsAProjectDoes` · `src/scenarios.ts:552` · status: **held** · published
+`WrittenAsAProjectDoes` · `src/scenarios.ts:551` · status: **held** · published
 
 The library's commands write the documents the views give with the renderers of libs/documents: one renderer, its syntax a choice per audience. Its scenarios choose the syntaxes a project chooses, and where its history is read.
 
@@ -100,7 +101,7 @@ Consequences: What a build writes is what the engine's build wrote, character fo
 
 - Decided by: trame
 - Serves: [Commands every project runs, written once](product.md#WrittenOnce)
-- Applied by: [Files in Markdown, the terminal in text](scenarios.md#DocumentsAsFiles), [Figures in Mermaid and in text](scenarios.md#FiguresOfTheDocuments), [In the language libs/documents decided](scenarios.md#DocumentsLanguage), [The page, as a project makes it](scenarios.md#PageAsAProjectMakesIt), [The page's files and its reading, as on a machine](scenarios.md#PageFilesAsOnAMachine), [Waiting as a person would](scenarios.md#WaitingOnTheMachine), [The small project, served](scenarios.md#ServedFromTheSmallProject), [The small project's history, on GitHub](scenarios.md#HistoryOfTheSmallProject), [Where the small project is, on GitHub](scenarios.md#TheSmallProjectPlaced)
+- Applied by: [Files in Markdown, the terminal in text](scenarios.md#DocumentsAsFiles), [Figures in Mermaid and in text](scenarios.md#FiguresOfTheDocuments), [In the language libs/documents decided](scenarios.md#DocumentsLanguage), [The page, as a project makes it](scenarios.md#PageAsAProjectMakesIt), [The page's files and its reading, as on a machine](scenarios.md#PageFilesAsOnAMachine), [Waiting as a person would](scenarios.md#WaitingOnTheMachine), [The small project, served](scenarios.md#ServedFromTheSmallProject), [The small project's history](scenarios.md#HistoryOfTheSmallProject), [Where the small project is, on GitHub](scenarios.md#TheSmallProjectPlaced)
 - Adopts: [One renderer, its syntax a choice](../.trame/documents/docs/rendering.md#OneRendererManySyntaxes)
 
 ## Commands · SDLC
@@ -128,11 +129,28 @@ Consequences: The project chooses std's way MergedUnlessDecided: GitHub merges a
 
 ## Commands · What it takes
 
+<a id="GitHubTakenFromItsLibrary"></a>
+
+### GitHub taken from its library
+
+`GitHubTakenFromItsLibrary` · `src/taken.ts:59` · published
+
+The project's workflows run on GitHub: the runs npm-trust reads are GitHub's, as libs/github composes them.
+
+Context: libs/npm's command reads the runs of the project's workflows through std's port Runs, and chooses no provider (libs/npm 0.7.0).
+
+Consequences: The project takes libs/github's GitHubFromAMachine where its commands run, and adopts its decision.
+
+- Decided by: trame
+- Serves: [Commands every project runs, written once](product.md#WrittenOnce)
+- Applied by: [What libs/github offers, taken: GitHubFromAMachine](taken.md#GitHubTaken)
+- Adopts: [GitHub, taken whole](../.trame/github/docs/repository.md#GitHubTakenWhole)
+
 <a id="TakenFromTheLibraries"></a>
 
 ### Taken from the libraries
 
-`TakenFromTheLibraries` · `src/taken.ts:52` · status: **unknown** · published
+`TakenFromTheLibraries` · `src/taken.ts:84` · status: **unknown** · published
 
 The commands every project runs and its page, as the libraries compose them, taken whole.
 

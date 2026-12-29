@@ -25,11 +25,17 @@
       "#documents/*": [
         "../../libs/documents/src/*"
       ],
+      "#github/*": [
+        "../../libs/github/src/*"
+      ],
       "#judgment/*": [
         "../../libs/judgment/src/*"
       ],
       "#npm/*": [
         "../../libs/npm/src/*"
+      ],
+      "#signatures/*": [
+        "../../libs/signatures/src/*"
       ],
       "#std/*": [
         "../../std/src/*"

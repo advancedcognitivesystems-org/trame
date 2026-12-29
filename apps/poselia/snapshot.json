@@ -3819,6 +3819,19 @@
       }
     },
     {
+      "id": "packages.GitHubLibrary",
+      "kind": "package",
+      "title": "GitHub",
+      "fields": {
+        "owner": "trame",
+        "packageName": "github",
+        "version": "0.6.0",
+        "joins": "library",
+        "from": "path",
+        "at": "../../libs/github/releases/0.6.0"
+      }
+    },
+    {
       "id": "packages.Judgment",
       "kind": "package",
       "title": "The judgment",
@@ -3838,10 +3851,10 @@
       "fields": {
         "owner": "ghalaax",
         "packageName": "trame",
-        "version": "188",
+        "version": "189",
         "joins": "language",
         "from": "path",
-        "at": "../../generations/g188"
+        "at": "../../generations/g189"
       }
     },
     {
@@ -3871,16 +3884,29 @@
       }
     },
     {
+      "id": "packages.SignaturesLibrary",
+      "kind": "package",
+      "title": "Signatures",
+      "fields": {
+        "owner": "trame",
+        "packageName": "signatures",
+        "version": "0.7.0",
+        "joins": "library",
+        "from": "path",
+        "at": "../../libs/signatures/releases/0.7.0"
+      }
+    },
+    {
       "id": "packages.StandardLibrary",
       "kind": "package",
       "title": "The standard library",
       "fields": {
         "owner": "ghalaax",
         "packageName": "std",
-        "version": "0.68.0",
+        "version": "0.69.0",
         "joins": "library",
         "from": "path",
-        "at": "../../std/releases/0.68.0"
+        "at": "../../std/releases/0.69.0"
       }
     },
     {
@@ -6376,9 +6402,9 @@
       "fields": {
         "owner": "ghalaax",
         "packageName": "commands",
-        "version": "0.10.0",
+        "version": "0.11.0",
         "joins": "library",
-        "at": "../../libs/commands/releases/0.10.0"
+        "at": "../../libs/commands/releases/0.11.0"
       }
     },
     {
@@ -7512,6 +7538,11 @@
       "kind": "serves"
     },
     {
+      "from": "packages.GitHubLibrary",
+      "to": "product.PractiseGuided",
+      "kind": "serves"
+    },
+    {
       "from": "packages.Judgment",
       "to": "product.PractiseGuided",
       "kind": "serves"
@@ -7528,6 +7559,11 @@
     },
     {
       "from": "packages.People",
+      "to": "product.PractiseGuided",
+      "kind": "serves"
+    },
+    {
+      "from": "packages.SignaturesLibrary",
       "to": "product.PractiseGuided",
       "kind": "serves"
     },

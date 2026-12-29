@@ -43,9 +43,9 @@
 | [Animation frames](../.trame/std/docs/platform.md#AnimationFrames) | [The browser's frames](../.trame/std/docs/platform.md#BrowserFrames) | [Frames turned by hand](../.trame/std/docs/platform.md#FramesByHand) | — |
 | [Time turned by hand](../.trame/std/docs/platform.md#TimeTurned) | — | [Frames turned by hand](../.trame/std/docs/platform.md#FramesByHand) | — |
 | [How a pull request is merged](../.trame/std/docs/repository.md#Merging) | — | — | [Merged once it holds, unless people decided](../.trame/std/docs/repository.md#MergedUnlessDecided) |
-| [A repository on GitHub](../.trame/std/docs/repository.md#RepositoryApi) | — | [A repository kept in memory](../.trame/std/docs/repository.md#RepositoryInMemory) | [GitHub's command line](../.trame/std/docs/repository.md#GitHubCliRepository) |
+| [A repository on GitHub](../.trame/std/docs/repository.md#RepositoryApi) | — | [A repository kept in memory](../.trame/std/docs/repository.md#RepositoryInMemory) | [GitHub's command line](../.trame/github/docs/repository.md#GitHubCliRepository) |
 | [The repositories a scenario keeps](../.trame/std/docs/repository.md#RepositoryKept) | — | [A repository kept in memory](../.trame/std/docs/repository.md#RepositoryInMemory) | — |
-| [The runs of a repository](../.trame/std/docs/repository.md#Runs) | — | — | [GitHub's command line, for runs](../.trame/std/docs/repository.md#GitHubCliRuns) |
+| [The runs of a repository](../.trame/std/docs/repository.md#Runs) | — | — | [GitHub's command line, for runs](../.trame/github/docs/repository.md#GitHubCliRuns) |
 | [The clock](../.trame/std/docs/running.md#TheClock) | — | — | [The machine's clock](../.trame/std/docs/running.md#MachineClock) |
 | [Timers](../.trame/std/docs/running.md#Waiting) | — | — | [The machine's timers](../.trame/std/docs/running.md#MachineTimers) |
 | [Serving HTTP](../.trame/std/docs/running.md#HttpServing) | — | — | [A server of Node.js](../.trame/std/docs/running.md#NodeHttpServing) |
@@ -60,11 +60,11 @@
 
 | Pattern | Status | Followed by |
 |---|---|---|
-| [Strategy](../.trame/std/docs/patterns.md#Strategy) | **held** | [Content carried by the app](app.md#ContentCarried), [The app in memory](scenarios.md#InMemory), [The SDLC in memory](sdlc.md#SdlcInMemory), [Merged once it holds, unless people decided](sdlc.md#OurWayOfMerging), [Kept in the preferences of the device](settings.md#KeptOnTheDevice), [Played on a small project](../.trame/commands/docs/scenarios.md#PlayedOnASmallProject), [Files in Markdown, the terminal in text](../.trame/commands/docs/scenarios.md#DocumentsAsFiles), [Figures in Mermaid and in text](../.trame/commands/docs/scenarios.md#FiguresOfTheDocuments), [In the language libs/documents decided](../.trame/commands/docs/scenarios.md#DocumentsLanguage), [The page, as a project makes it](../.trame/commands/docs/scenarios.md#PageAsAProjectMakesIt), [Where the small project is, on GitHub](../.trame/commands/docs/scenarios.md#TheSmallProjectPlaced), [Documents, in memory](../.trame/data/docs/scenarios.md#InMemory), [Tables seeded, in memory](../.trame/data/docs/scenarios.md#SeededForScenarios), [PostgreSQL's dialect, read](../.trame/data/docs/scenarios.md#PostgresForScenarios), [In the language decided](../.trame/documents/docs/compositions.md#DocumentsInTheirLanguage), [Documents in their syntaxes](../.trame/documents/docs/compositions.md#DocumentsInTheirSyntaxes), [The scenarios' language](../.trame/documents/docs/scenarios.md#InTheScenariosLanguage), [Files in Markdown](../.trame/documents/docs/scenarios.md#FilesInMarkdown), [Figures in Mermaid](../.trame/documents/docs/scenarios.md#FiguresInMermaid), [The terminal in text](../.trame/documents/docs/scenarios.md#TerminalInText), [Figures at a terminal, as text](../.trame/documents/docs/scenarios.md#TerminalFiguresAsText), [The page in HTML](../.trame/documents/docs/scenarios.md#PageInHtml), [The page's figures in SVG](../.trame/documents/docs/scenarios.md#PageFiguresDrawn), [Judged as the language says](../.trame/judgment/docs/scenarios.md#LanguageJudgment), [Judged strictly](../.trame/judgment/docs/scenarios.md#StrictJudgment), [In memory](../.trame/std/docs/scenarios.md#InMemory), [The scenarios' settings](../.trame/std/docs/scenarios.md#ScenarioSettings), [Each way of merging where it is played](../.trame/std/docs/scenarios.md#ByAPersonPlayed), [Merged when it holds, where it is played](../.trame/std/docs/scenarios.md#WhenItHoldsPlayed) |
-| [Adapter](../.trame/std/docs/patterns.md#Adapter) | **held** | [The browser's realizations](app.md#InTheBrowser), [On the machine](sdlc.md#OnTheMachine), [Compiled by the engine that plays them](../.trame/commands/docs/scenarios.md#CompiledByTheEngine), [The page's files and its reading, as on a machine](../.trame/commands/docs/scenarios.md#PageFilesAsOnAMachine), [Waiting as a person would](../.trame/commands/docs/scenarios.md#WaitingOnTheMachine), [The small project, served](../.trame/commands/docs/scenarios.md#ServedFromTheSmallProject), [SQLite, in memory](../.trame/data/docs/scenarios.md#SqliteForScenarios), [The page made on a machine](../.trame/documents/docs/compositions.md#ThePageOnAMachine), [The page in a browser](../.trame/documents/docs/compositions.md#ThePageInABrowser), [Read by the engine](../.trame/documents/docs/scenarios.md#LanguagesRead), [Style sheets read beside the library](../.trame/documents/docs/scenarios.md#SheetsRead), [The project of the onboarding's scenario, compiled by the engine that plays it](../.trame/std/docs/scenarios.md#CompiledByTheEngine), [Waiting on the machine](../.trame/std/docs/scenarios.md#WaitingAsAPersonWould), [Read by the engine that builds](../.trame/std/docs/scenarios.md#ReadInTheEngine) |
+| [Strategy](../.trame/std/docs/patterns.md#Strategy) | **held** | [Content carried by the app](app.md#ContentCarried), [The app in memory](scenarios.md#InMemory), [The SDLC in memory](sdlc.md#SdlcInMemory), [Merged once it holds, unless people decided](sdlc.md#OurWayOfMerging), [Kept in the preferences of the device](settings.md#KeptOnTheDevice), [Played on a small project](../.trame/commands/docs/scenarios.md#PlayedOnASmallProject), [Files in Markdown, the terminal in text](../.trame/commands/docs/scenarios.md#DocumentsAsFiles), [Figures in Mermaid and in text](../.trame/commands/docs/scenarios.md#FiguresOfTheDocuments), [In the language libs/documents decided](../.trame/commands/docs/scenarios.md#DocumentsLanguage), [The page, as a project makes it](../.trame/commands/docs/scenarios.md#PageAsAProjectMakesIt), [Where the small project is, on GitHub](../.trame/commands/docs/scenarios.md#TheSmallProjectPlaced), [Documents, in memory](../.trame/data/docs/scenarios.md#InMemory), [Tables seeded, in memory](../.trame/data/docs/scenarios.md#SeededForScenarios), [PostgreSQL's dialect, read](../.trame/data/docs/scenarios.md#PostgresForScenarios), [In the language decided](../.trame/documents/docs/compositions.md#DocumentsInTheirLanguage), [Documents in their syntaxes](../.trame/documents/docs/compositions.md#DocumentsInTheirSyntaxes), [The scenarios' language](../.trame/documents/docs/scenarios.md#InTheScenariosLanguage), [Files in Markdown](../.trame/documents/docs/scenarios.md#FilesInMarkdown), [Figures in Mermaid](../.trame/documents/docs/scenarios.md#FiguresInMermaid), [The terminal in text](../.trame/documents/docs/scenarios.md#TerminalInText), [Figures at a terminal, as text](../.trame/documents/docs/scenarios.md#TerminalFiguresAsText), [The page in HTML](../.trame/documents/docs/scenarios.md#PageInHtml), [The page's figures in SVG](../.trame/documents/docs/scenarios.md#PageFiguresDrawn), [The language's judgment, in the scenarios](../.trame/github/docs/scenarios.md#JudgedAsTheLanguageSays), [In memory](../.trame/github/docs/scenarios.md#InMemory), [Judged as the language says](../.trame/judgment/docs/scenarios.md#LanguageJudgment), [Judged strictly](../.trame/judgment/docs/scenarios.md#StrictJudgment), [Played on the project whose people sign](../.trame/signatures/docs/keys.md#PlayedOnTheKeyedProject), [Judged as the language says](../.trame/signatures/docs/scenarios.md#LanguageJudgment), [The key at hand, in memory](../.trame/signatures/docs/scenarios.md#KeyOfTheScenarios), [Git in the scenarios](../.trame/signatures/docs/workspace.md#GitOfTheScenarios), [Key files in the scenarios](../.trame/signatures/docs/workspace.md#KeyFilesOfTheScenarios), [In memory](../.trame/std/docs/scenarios.md#InMemory), [The scenarios' settings](../.trame/std/docs/scenarios.md#ScenarioSettings), [Each way of merging where it is played](../.trame/std/docs/scenarios.md#ByAPersonPlayed), [Merged when it holds, where it is played](../.trame/std/docs/scenarios.md#WhenItHoldsPlayed) |
+| [Adapter](../.trame/std/docs/patterns.md#Adapter) | **held** | [The browser's realizations](app.md#InTheBrowser), [On the machine](sdlc.md#OnTheMachine), [Compiled by the engine that plays them](../.trame/commands/docs/scenarios.md#CompiledByTheEngine), [The page's files and its reading, as on a machine](../.trame/commands/docs/scenarios.md#PageFilesAsOnAMachine), [Waiting as a person would](../.trame/commands/docs/scenarios.md#WaitingOnTheMachine), [The small project, served](../.trame/commands/docs/scenarios.md#ServedFromTheSmallProject), [SQLite, in memory](../.trame/data/docs/scenarios.md#SqliteForScenarios), [The page made on a machine](../.trame/documents/docs/compositions.md#ThePageOnAMachine), [The page in a browser](../.trame/documents/docs/compositions.md#ThePageInABrowser), [Read by the engine](../.trame/documents/docs/scenarios.md#LanguagesRead), [Style sheets read beside the library](../.trame/documents/docs/scenarios.md#SheetsRead), [GitHub, from a machine](../.trame/github/docs/repository.md#GitHubFromAMachine), [Compiled by the engine that plays them](../.trame/signatures/docs/keys.md#KeysCompiledByTheEngine), [Git's key, read on the machine](../.trame/signatures/docs/scenarios.md#GitsKeyRead), [The project of the onboarding's scenario, compiled by the engine that plays it](../.trame/std/docs/scenarios.md#CompiledByTheEngine), [Waiting on the machine](../.trame/std/docs/scenarios.md#WaitingAsAPersonWould), [Read by the engine that builds](../.trame/std/docs/scenarios.md#ReadInTheEngine) |
 | [Abstract Factory](../.trame/std/docs/patterns.md#AbstractFactory) | **held** | [The app in memory](scenarios.md#InMemory) |
-| [Command](../.trame/std/docs/patterns.md#Command) | **held** | [What a run on GitHub recorded, brought back](sdlc.md#BringingBackOnTheMachine), [The commands on a machine](../.trame/commands/docs/compositions.md#CommandsOnAMachine) |
-| [Plugin](../.trame/std/docs/patterns.md#Plugin) | **held** | [What the machine must have](sdlc.md#WhatTheMachineMustHave), [The small project's history, on GitHub](../.trame/commands/docs/scenarios.md#HistoryOfTheSmallProject), [Answers in every format](../.trame/documents/docs/compositions.md#AnswersInEveryFormat), [The formats of the answers](../.trame/documents/docs/scenarios.md#FormatsOfTheAnswers), [What join prepares, in the scenarios](../.trame/std/docs/scenarios.md#PreparedInTheScenarios), [The members of the scenarios](../.trame/std/docs/scenarios.md#MembersOfTheScenarios), [The formats of the scenarios](../.trame/std/docs/scenarios.md#FormatsOfTheScenarios), [The scenarios' history, on GitHub](../.trame/std/docs/scenarios.md#HistoryOfTheScenarios) |
+| [Command](../.trame/std/docs/patterns.md#Command) | **held** | [What a run on GitHub recorded, brought back](sdlc.md#BringingBackOnTheMachine), [The commands on a machine](../.trame/commands/docs/compositions.md#CommandsOnAMachine), [Keys checked on a machine](../.trame/signatures/docs/published.md#KeysCheckedOnAMachine) |
+| [Plugin](../.trame/std/docs/patterns.md#Plugin) | **held** | [What the machine must have](sdlc.md#WhatTheMachineMustHave), [The small project's history](../.trame/commands/docs/scenarios.md#HistoryOfTheSmallProject), [Answers in every format](../.trame/documents/docs/compositions.md#AnswersInEveryFormat), [The formats of the answers](../.trame/documents/docs/scenarios.md#FormatsOfTheAnswers), [The history, on GitHub, in the scenarios](../.trame/github/docs/scenarios.md#HistoryHere), [Asked and prepared, in the scenarios](../.trame/github/docs/scenarios.md#AddressAskedAndPrepared), [gh's login and the keys published, in the scenarios](../.trame/github/docs/scenarios.md#TokenOfGhHere), [Keys published in the scenarios](../.trame/signatures/docs/keys.md#KeysOfTheScenarios), [Sealed as a project would](../.trame/signatures/docs/scenarios.md#SealedInOrder), [Every way checked](../.trame/signatures/docs/scenarios.md#EveryWayChecked), [What the scenarios ask of a person](../.trame/signatures/docs/workspace.md#NeedsOfTheScenarios), [What prepares a person, in the scenarios](../.trame/signatures/docs/workspace.md#PreparationsOfTheScenarios), [What join prepares, in the scenarios](../.trame/std/docs/scenarios.md#PreparedInTheScenarios), [The members of the scenarios](../.trame/std/docs/scenarios.md#MembersOfTheScenarios), [The formats of the scenarios](../.trame/std/docs/scenarios.md#FormatsOfTheScenarios), [The scenarios' history](../.trame/std/docs/scenarios.md#HistoryOfTheScenarios) |
 
 ## Poselia · The app in a browser
 
@@ -162,7 +162,7 @@ Consequences: The screen and what records it are chosen together: a scenario rea
 
 ### On the machine
 
-`OnTheMachine` · `src/sdlc.ts:106` · status: **unknown**
+`OnTheMachine` · `src/sdlc.ts:107` · status: **unknown**
 
 On a machine, the programs of the SDLC run in the engine's process (std's CommandsInTheEngine, beside the commands every project runs), read the project's files from the disk, open the page in Chromium driven by Playwright, and set the repository's environment with GitHub's command line, as the standard library realizes them.
 
@@ -170,7 +170,7 @@ In [A machine](sdlc.md#Machine):
 
 | Port | Answered by | Which is |
 |---|---|---|
-| [A repository on GitHub](../.trame/std/docs/repository.md#RepositoryApi) | [GitHub's command line](../.trame/std/docs/repository.md#GitHubCliRepository) | an implementation |
+| [A repository on GitHub](../.trame/std/docs/repository.md#RepositoryApi) | [GitHub's command line](../.trame/github/docs/repository.md#GitHubCliRepository) | an implementation |
 | [Commands of a program](../.trame/std/docs/tooling.md#ProgramCommands) | [Commands run in the engine](../.trame/std/docs/tooling.md#CommandsInTheEngine) | an implementation |
 | [Project files](../.trame/std/docs/tooling.md#Files) | [The machine's files](../.trame/std/docs/tooling.md#MachineFiles) | an implementation |
 | [Headless browser](../.trame/std/docs/tooling.md#HeadlessBrowser) | [Chromium, driven by Playwright](../.trame/std/docs/tooling.md#PlaywrightBrowser) | an implementation |
@@ -178,7 +178,7 @@ In [A machine](sdlc.md#Machine):
 Context: A check must open the page a person opens: the file delivered, in a real browser; the environment the public version waits behind is set on GitHub as it is, with the token of whoever sets it.
 
 - Decided by: ghalaax
-- Chooses: [Commands run in the engine](../.trame/std/docs/tooling.md#CommandsInTheEngine), [The machine's files](../.trame/std/docs/tooling.md#MachineFiles), [Chromium, driven by Playwright](../.trame/std/docs/tooling.md#PlaywrightBrowser), [GitHub's command line](../.trame/std/docs/repository.md#GitHubCliRepository)
+- Chooses: [Commands run in the engine](../.trame/std/docs/tooling.md#CommandsInTheEngine), [The machine's files](../.trame/std/docs/tooling.md#MachineFiles), [Chromium, driven by Playwright](../.trame/std/docs/tooling.md#PlaywrightBrowser), [GitHub's command line](../.trame/github/docs/repository.md#GitHubCliRepository)
 - In: [A machine](sdlc.md#Machine)
 - Follows: [Adapter](../.trame/std/docs/patterns.md#Adapter)
 - Applies: [The SDLC is in the graph](sdlc.md#SdlcInTheGraph)
@@ -187,7 +187,7 @@ Context: A check must open the page a person opens: the file delivered, in a rea
 
 ### The SDLC in memory
 
-`SdlcInMemory` · `src/sdlc.ts:119` · status: **held**
+`SdlcInMemory` · `src/sdlc.ts:120` · status: **held**
 
 In the scenarios, the files are kept in memory, the browser shows the page a scenario writes, and the repository's environments are kept in memory.
 
@@ -211,7 +211,7 @@ Context: A program of the SDLC is code like the app's: its scenarios play it bef
 
 ### What the machine must have
 
-`WhatTheMachineMustHave` · `src/sdlc.ts:158` · status: **unknown**
+`WhatTheMachineMustHave` · `src/sdlc.ts:159` · status: **unknown**
 
 trame doctor asks, besides what the engine asks, what Poselia needs of the machine it ships from: the browser the version of Playwright std uses drives, installed (std's add-on, with its adapter); a system Poselia runs on, Node recent enough and Git installed (libs/machine), as Poselia's decision about its machines says.
 
@@ -237,7 +237,7 @@ Context: The check of the page opens it in Chromium, which Playwright must find 
 
 ### Merged once it holds, unless people decided
 
-`OurWayOfMerging` · `src/sdlc.ts:722` · status: **held**
+`OurWayOfMerging` · `src/sdlc.ts:723` · status: **held**
 
 GitHub merges a pull request once its checks hold, unless it changes what people decided (a lock of the repository's projects): a person merges it then. std's way of merging, chosen where the project's commands run and its workflows are written (std 0.44.0, ci 0.13.0).
 
@@ -259,7 +259,7 @@ Context:
 
 ### What a run on GitHub recorded, brought back
 
-`BringingBackOnTheMachine` · `src/sdlc.ts:807` · status: **unknown**
+`BringingBackOnTheMachine` · `src/sdlc.ts:808` · status: **unknown**
 
 std's bring-back, on the machine: the evidence a run of Poselia's workflow kept, each file attested by GitHub, recorded by the engine in Poselia's evidence; a pull request brings it into main.
 
@@ -267,15 +267,15 @@ In [A machine](sdlc.md#Machine):
 
 | Port | Answered by | Which is |
 |---|---|---|
+| [The runs of a repository](../.trame/std/docs/repository.md#Runs) | [GitHub's command line, for runs](../.trame/github/docs/repository.md#GitHubCliRuns) | an implementation |
 | [How runs are brought back](../.trame/std/docs/commands.md#BringingBackSettings) | [Where Poselia's runs are brought back from](sdlc.md#OurBringingBack) | a function |
 | the command bring-back | [Bring a run back](../.trame/std/docs/commands.md#BringBack) | a command of a library |
 | [The project's evidence](../.trame/std/docs/engine.md#ProjectEvidence) | [Recorded by the engine](../.trame/std/docs/engine.md#EvidenceInTheEngine) | an implementation |
-| [The runs of a repository](../.trame/std/docs/repository.md#Runs) | [GitHub's command line, for runs](../.trame/std/docs/repository.md#GitHubCliRuns) | an implementation |
 
 Context: The public version is approved and shipped on GitHub, by a runner Poselia's graph never sees.
 
 - Decided by: ghalaax
-- Chooses: [Bring a run back](../.trame/std/docs/commands.md#BringBack), [Where Poselia's runs are brought back from](sdlc.md#OurBringingBack), [GitHub's command line, for runs](../.trame/std/docs/repository.md#GitHubCliRuns), [Recorded by the engine](../.trame/std/docs/engine.md#EvidenceInTheEngine)
+- Chooses: [Bring a run back](../.trame/std/docs/commands.md#BringBack), [Where Poselia's runs are brought back from](sdlc.md#OurBringingBack), [GitHub's command line, for runs](../.trame/github/docs/repository.md#GitHubCliRuns), [Recorded by the engine](../.trame/std/docs/engine.md#EvidenceInTheEngine)
 - In: [A machine](sdlc.md#Machine)
 - Follows: [Command](../.trame/std/docs/patterns.md#Command)
 - Applies: [The evidence of a run on GitHub comes back](sdlc.md#RunsComeBack)

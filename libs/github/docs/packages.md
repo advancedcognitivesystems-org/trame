@@ -57,13 +57,13 @@ The families of obligations the project's versions are judged by, its rules and 
 The language the library is written in, at the generation the repository runs, by its path.
 
 - Name: `trame`
-- Version: `188`
+- Version: `189`
 - Installed: Not installed in the project: its lockfile lists no trame
 - Vulnerabilities: No report yet: trame audit asks the registry
 - Latest version: No report yet: trame audit asks the registry
 - What it may do: not said: an implementation that imports it cannot promise anything
 - How it joins the graph: `language`
-- Its path: `../../generations/g188`
+- Its path: `../../generations/g189`
 
 - Owner: trame
 - Serves: [GitHub, a provider](product.md#GitHubAProvider)
@@ -119,13 +119,13 @@ How evidence is sealed and the keys a person signs with: what joining a person r
 The library whose ports the strategies answer: its extension point PlatformMembers, and what it says of GitHub's command line and API.
 
 - Name: `std`
-- Version: `0.68.0`
+- Version: `0.69.0`
 - Installed: Not installed in the project: its lockfile lists no std
 - Vulnerabilities: No report yet: trame audit asks the registry
 - Latest version: No report yet: trame audit asks the registry
 - What it may do: not said: an implementation that imports it cannot promise anything
 - How it joins the graph: `library`
-- Its path: `../../std/releases/0.68.0`
+- Its path: `../../std/releases/0.69.0`
 
 - Owner: trame
 - Serves: [GitHub, a provider](product.md#GitHubAProvider)

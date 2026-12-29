@@ -496,10 +496,10 @@ Package · `Language`
 
 - Owner: trame
 - Name: trame
-- Version: 188
+- Version: 189
 - How it joins the graph: language
 - Where it comes from: path
-- Its path: ../generations/g188
+- Its path: ../generations/g189
 - Serves: A shipment runs elsewhere as it runs here
 
 ### The people of the repository
@@ -871,6 +871,16 @@ cd "apps/poselia"
 
 ## Continuous integration · What it takes
 
+### GitHub taken from its library
+
+Architecture decision · `GitHubTakenFromItsLibrary`
+
+- Decided by: trame
+- Context: libs/npm's command reads the runs of the project's workflows through std's port Runs, and chooses no provider (libs/npm 0.7.0).
+- Consequences: The project takes libs/github's GitHubFromAMachine where its commands run, and adopts its decision.
+- Serves: A shipment runs elsewhere as it runs here
+- Applied by: What libs/github offers, taken: GitHubFromAMachine
+
 ### Taken from the libraries
 
 Architecture decision · `TakenFromTheLibraries` · **unknown**
@@ -887,9 +897,9 @@ Package · `commandsLibrary`
 
 - Owner: trame
 - Name: commands
-- Version: 0.10.0
+- Version: 0.11.0
 - How it joins the graph: library
-- Its path: ../libs/commands/releases/0.10.0
+- Its path: ../libs/commands/releases/0.11.0
 - Serves: A shipment runs elsewhere as it runs here
 
 ### documents
@@ -903,15 +913,37 @@ Package · `documentsLibrary`
 - Its path: ../libs/documents/releases/0.9.1
 - Serves: A shipment runs elsewhere as it runs here
 
+### github
+
+Package · `githubLibrary`
+
+- Owner: trame
+- Name: github
+- Version: 0.6.0
+- How it joins the graph: library
+- Its path: ../libs/github/releases/0.6.0
+- Serves: A shipment runs elsewhere as it runs here
+
 ### npm
 
 Package · `npmLibrary`
 
 - Owner: trame
 - Name: npm
-- Version: 0.6.0
+- Version: 0.7.0
 - How it joins the graph: library
-- Its path: ../libs/npm/releases/0.6.0
+- Its path: ../libs/npm/releases/0.7.0
+- Serves: A shipment runs elsewhere as it runs here
+
+### signatures
+
+Package · `signaturesLibrary`
+
+- Owner: trame
+- Name: signatures
+- Version: 0.7.0
+- How it joins the graph: library
+- Its path: ../libs/signatures/releases/0.7.0
 - Serves: A shipment runs elsewhere as it runs here
 
 ### std
@@ -920,9 +952,9 @@ Package · `stdLibrary`
 
 - Owner: trame
 - Name: std
-- Version: 0.68.0
+- Version: 0.69.0
 - How it joins the graph: library
-- Its path: ../std/releases/0.68.0
+- Its path: ../std/releases/0.69.0
 - Serves: A shipment runs elsewhere as it runs here
 
 ### What the libraries offer, taken: CommandsOnAMachine
@@ -931,6 +963,14 @@ Technical choice · `CommandsTaken` · **held**
 
 - Decided by: trame
 - Context: Every project runs the same commands on its own graph: the engine's own reached its modules, out of reach of any project's choice.
+- In: Local
+
+### What libs/github offers, taken: GitHubFromAMachine
+
+Technical choice · `GitHubTaken`
+
+- Decided by: trame
+- Context: Every library publishes on npm with libs/npm's command, whose npm-trust reads the runs of the library's workflows: on GitHub, by its command line.
 - In: Local
 
 ### What the libraries offer, taken: ThePageInABrowser

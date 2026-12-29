@@ -116,11 +116,15 @@ flowchart TB
   subgraph taken["Judgment · What it takes"]
     n91["Browser<br/><small>Environment</small>"]:::neutral
     n92["What the libraries offer, taken: CommandsOnAMachine<br/><small>Technical choice</small>"]:::held
-    n93["Local<br/><small>Environment</small>"]:::neutral
-    n94["npm<br/><small>Package</small>"]:::neutral
-    n95["What the libraries offer, taken: ThePageInABrowser<br/><small>Technical choice</small>"]:::held
-    n96["What libs/npm offers, taken: PublishedFromAMachine<br/><small>Technical choice</small>"]:::unknown
-    n97["Taken from the libraries<br/><small>Architecture decision</small>"]:::unknown
+    n93["github<br/><small>Package</small>"]:::neutral
+    n94["What libs/github offers, taken: GitHubFromAMachine<br/><small>Technical choice</small>"]:::neutral
+    n95["GitHub taken from its library<br/><small>Architecture decision</small>"]:::neutral
+    n96["Local<br/><small>Environment</small>"]:::neutral
+    n97["npm<br/><small>Package</small>"]:::neutral
+    n98["What the libraries offer, taken: ThePageInABrowser<br/><small>Technical choice</small>"]:::held
+    n99["What libs/npm offers, taken: PublishedFromAMachine<br/><small>Technical choice</small>"]:::unknown
+    n100["signatures<br/><small>Package</small>"]:::neutral
+    n101["Taken from the libraries<br/><small>Architecture decision</small>"]:::unknown
   end
   n0 -->|Serves| n38
   n0 -->|Depends on| n1
@@ -265,8 +269,8 @@ flowchart TB
   n80 -->|Runs elsewhere| n81
   n80 -->|Its writer's settings| n79
   n81 -->|Ships| n89
-  n81 -->|Programs assembled for| n93
-  n82 -->|In| n93
+  n81 -->|Programs assembled for| n96
+  n82 -->|In| n96
   n83 -->|Applies the family| n25
   n83 -->|Serves| n42
   n85 -->|Runs elsewhere| n78
@@ -282,14 +286,19 @@ flowchart TB
   n90 -->|Its obligations| n76
   n90 -->|Its obligations| n83
   n90 -->|Its obligations| n88
-  n92 -->|In| n93
-  n94 -->|Serves| n42
-  n95 -->|In| n91
-  n96 -->|In| n93
+  n92 -->|In| n96
+  n93 -->|Serves| n42
+  n94 -->|In| n96
+  n95 -->|Serves| n42
+  n95 -->|Applied by| n94
   n97 -->|Serves| n42
-  n97 -->|Applied by| n92
-  n97 -->|Applied by| n95
-  n97 -->|Applied by| n96
+  n98 -->|In| n91
+  n99 -->|In| n96
+  n100 -->|Serves| n42
+  n101 -->|Serves| n42
+  n101 -->|Applied by| n92
+  n101 -->|Applied by| n98
+  n101 -->|Applied by| n99
   classDef held fill:#e1f1e7,stroke:#26734a,color:#17202a
   classDef blocked fill:#fbf0d9,stroke:#9a6200,color:#17202a
   classDef violated fill:#f9e3e1,stroke:#ad2a22,color:#17202a

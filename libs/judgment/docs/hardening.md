@@ -67,9 +67,12 @@ How a project judges the problems the language raises: the severity it gives eac
 | [Served](../.trame/commands/docs/scenarios.md#Served) | none | — |
 | [Test](../.trame/commands/docs/scenarios.md#Test) | none | — |
 | [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
+| [Test](../.trame/github/docs/scenarios.md#Test) | [As the language says](#AsTheLanguageSays) | [The language's judgment, in the scenarios](../.trame/github/docs/scenarios.md#JudgedAsTheLanguageSays) |
 | [Test](../.trame/npm/docs/scenarios.md#Test) | none | — |
 | [Strict](scenarios.md#Strict) | [Every warning an error](#EveryWarning) | [Judged strictly](scenarios.md#StrictJudgment) |
 | [Test](scenarios.md#Test) | [As the language says](#AsTheLanguageSays) | [Judged as the language says](scenarios.md#LanguageJudgment) |
+| [On the machine](../.trame/signatures/docs/scenarios.md#OnTheMachine) | none | — |
+| [Test](../.trame/signatures/docs/scenarios.md#Test) | [As the language says](#AsTheLanguageSays) | [Judged as the language says](../.trame/signatures/docs/scenarios.md#LanguageJudgment) |
 | [Merged by a person](../.trame/std/docs/scenarios.md#MergingByAPerson) | none | — |
 | [Test](../.trame/std/docs/scenarios.md#Test) | none | — |
 | [Merged when it holds](../.trame/std/docs/scenarios.md#WhenItHolds) | none | — |
@@ -97,9 +100,9 @@ Nothing raised: each problem as the language judged it. A project chooses it to 
 - Body: inline, in the declaration
 - Serves: [Each project judges as hard as it wants](product.md#JudgedAsAProjectWants)
 - Implements: [Hardening](#Hardening)
+- Chosen by: [The language's judgment, in the scenarios](../.trame/github/docs/scenarios.md#JudgedAsTheLanguageSays), [Judged as the language says](scenarios.md#LanguageJudgment), [Judged as the language says](../.trame/signatures/docs/scenarios.md#LanguageJudgment)
 - Applies: [A project judges harder than the language, never softer](#HarderNeverSofter)
 - Verified by: [Judged as the language says](scenarios.md#JudgedAsTheLanguage)
-- Chosen by: [Judged as the language says](scenarios.md#LanguageJudgment)
 
 <a id="EveryWarning"></a>
 

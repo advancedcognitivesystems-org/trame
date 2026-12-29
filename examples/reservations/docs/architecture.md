@@ -107,6 +107,9 @@ Tells whether a reservation is already cancelled, and records a cancellation wit
 | [Test](../../../libs/documents/docs/scenarios.md#Test) | none | — |
 | [Browser](../../../libs/documents/docs/taken.md#Browser) | none | — |
 | [Local](../../../libs/documents/docs/taken.md#Local) | none | — |
+| [Test](../../../libs/github/docs/scenarios.md#Test) | none | — |
+| [Browser](../../../libs/github/docs/taken.md#Browser) | none | — |
+| [Local](../../../libs/github/docs/taken.md#Local) | none | — |
 | [Local](infra.md#Local) | [Cancellations as records](infra.md#CancellationRecords) | [Reservations and cancellations as repositories over the records](infra.md#RecordRepositories) |
 | [Production](infra.md#Production) | [Cancellations as records](infra.md#CancellationRecords) | [Reservations and cancellations as repositories over the records](infra.md#RecordRepositories) |
 | [Test](infra.md#Test) | [Cancellations as records](infra.md#CancellationRecords) | [Reservations and cancellations as repositories over the records](infra.md#RecordRepositories) |
@@ -117,6 +120,10 @@ Tells whether a reservation is already cancelled, and records a cancellation wit
 | [Test](../../../libs/npm/docs/scenarios.md#Test) | none | — |
 | [Browser](../../../libs/npm/docs/taken.md#Browser) | none | — |
 | [Local](../../../libs/npm/docs/taken.md#Local) | none | — |
+| [On the machine](../../../libs/signatures/docs/scenarios.md#OnTheMachine) | none | — |
+| [Test](../../../libs/signatures/docs/scenarios.md#Test) | none | — |
+| [Browser](../../../libs/signatures/docs/taken.md#Browser) | none | — |
+| [Local](../../../libs/signatures/docs/taken.md#Local) | none | — |
 | [Merged by a person](../../../std/docs/scenarios.md#MergingByAPerson) | none | — |
 | [Test](../../../std/docs/scenarios.md#Test) | none | — |
 | [Merged when it holds](../../../std/docs/scenarios.md#WhenItHolds) | none | — |
@@ -162,6 +169,9 @@ The current time.
 | [Test](../../../libs/documents/docs/scenarios.md#Test) | none | — |
 | [Browser](../../../libs/documents/docs/taken.md#Browser) | none | — |
 | [Local](../../../libs/documents/docs/taken.md#Local) | none | — |
+| [Test](../../../libs/github/docs/scenarios.md#Test) | none | — |
+| [Browser](../../../libs/github/docs/taken.md#Browser) | none | — |
+| [Local](../../../libs/github/docs/taken.md#Local) | none | — |
 | [Local](infra.md#Local) | [System clock](infra.md#SystemClock) | [The system clock elsewhere](infra.md#RealClock) |
 | [Production](infra.md#Production) | [System clock](infra.md#SystemClock) | [The system clock elsewhere](infra.md#RealClock) |
 | [Test](infra.md#Test) | [Stopped clock](infra.md#StoppedClock) | [A stopped clock in the scenarios](infra.md#ScenarioClock) |
@@ -172,6 +182,10 @@ The current time.
 | [Test](../../../libs/npm/docs/scenarios.md#Test) | none | — |
 | [Browser](../../../libs/npm/docs/taken.md#Browser) | none | — |
 | [Local](../../../libs/npm/docs/taken.md#Local) | none | — |
+| [On the machine](../../../libs/signatures/docs/scenarios.md#OnTheMachine) | none | — |
+| [Test](../../../libs/signatures/docs/scenarios.md#Test) | none | — |
+| [Browser](../../../libs/signatures/docs/taken.md#Browser) | none | — |
+| [Local](../../../libs/signatures/docs/taken.md#Local) | none | — |
 | [Merged by a person](../../../std/docs/scenarios.md#MergingByAPerson) | none | — |
 | [Test](../../../std/docs/scenarios.md#Test) | none | — |
 | [Merged when it holds](../../../std/docs/scenarios.md#WhenItHolds) | none | — |
@@ -217,6 +231,9 @@ Serves entry points on a port.
 | [Test](../../../libs/documents/docs/scenarios.md#Test) | none | — |
 | [Browser](../../../libs/documents/docs/taken.md#Browser) | none | — |
 | [Local](../../../libs/documents/docs/taken.md#Local) | none | — |
+| [Test](../../../libs/github/docs/scenarios.md#Test) | none | — |
+| [Browser](../../../libs/github/docs/taken.md#Browser) | none | — |
+| [Local](../../../libs/github/docs/taken.md#Local) | none | — |
 | [Local](infra.md#Local) | [Node HTTP server](infra.md#NodeServer) | [Node's HTTP server](infra.md#HttpServerChoice) |
 | [Production](infra.md#Production) | [Node HTTP server](infra.md#NodeServer) | [Node's HTTP server](infra.md#HttpServerChoice) |
 | [Test](infra.md#Test) | [Node HTTP server](infra.md#NodeServer) | [Node's HTTP server](infra.md#HttpServerChoice) |
@@ -227,6 +244,10 @@ Serves entry points on a port.
 | [Test](../../../libs/npm/docs/scenarios.md#Test) | none | — |
 | [Browser](../../../libs/npm/docs/taken.md#Browser) | none | — |
 | [Local](../../../libs/npm/docs/taken.md#Local) | none | — |
+| [On the machine](../../../libs/signatures/docs/scenarios.md#OnTheMachine) | none | — |
+| [Test](../../../libs/signatures/docs/scenarios.md#Test) | none | — |
+| [Browser](../../../libs/signatures/docs/taken.md#Browser) | none | — |
+| [Local](../../../libs/signatures/docs/taken.md#Local) | none | — |
 | [Merged by a person](../../../std/docs/scenarios.md#MergingByAPerson) | none | — |
 | [Test](../../../std/docs/scenarios.md#Test) | none | — |
 | [Merged when it holds](../../../std/docs/scenarios.md#WhenItHolds) | none | — |
@@ -272,6 +293,9 @@ Refunds a driver. One call per idempotency key.
 | [Test](../../../libs/documents/docs/scenarios.md#Test) | none | — |
 | [Browser](../../../libs/documents/docs/taken.md#Browser) | none | — |
 | [Local](../../../libs/documents/docs/taken.md#Local) | none | — |
+| [Test](../../../libs/github/docs/scenarios.md#Test) | none | — |
+| [Browser](../../../libs/github/docs/taken.md#Browser) | none | — |
+| [Local](../../../libs/github/docs/taken.md#Local) | none | — |
 | [Local](infra.md#Local) | [Simulated payment provider](infra.md#SimulatedPayment) | [A simulated payment provider outside production](infra.md#SimulatedProvider) |
 | [Production](infra.md#Production) | [Real payment provider](infra.md#HttpPayment) | [The provider's API in production](infra.md#ProviderApi) |
 | [Test](infra.md#Test) | [Simulated payment provider](infra.md#SimulatedPayment) | [A simulated payment provider outside production](infra.md#SimulatedProvider) |
@@ -282,6 +306,10 @@ Refunds a driver. One call per idempotency key.
 | [Test](../../../libs/npm/docs/scenarios.md#Test) | none | — |
 | [Browser](../../../libs/npm/docs/taken.md#Browser) | none | — |
 | [Local](../../../libs/npm/docs/taken.md#Local) | none | — |
+| [On the machine](../../../libs/signatures/docs/scenarios.md#OnTheMachine) | none | — |
+| [Test](../../../libs/signatures/docs/scenarios.md#Test) | none | — |
+| [Browser](../../../libs/signatures/docs/taken.md#Browser) | none | — |
+| [Local](../../../libs/signatures/docs/taken.md#Local) | none | — |
 | [Merged by a person](../../../std/docs/scenarios.md#MergingByAPerson) | none | — |
 | [Test](../../../std/docs/scenarios.md#Test) | none | — |
 | [Merged when it holds](../../../std/docs/scenarios.md#WhenItHolds) | none | — |
@@ -327,6 +355,9 @@ The calls made to the provider. It exists only where the provider is simulated.
 | [Test](../../../libs/documents/docs/scenarios.md#Test) | none | — |
 | [Browser](../../../libs/documents/docs/taken.md#Browser) | none | — |
 | [Local](../../../libs/documents/docs/taken.md#Local) | none | — |
+| [Test](../../../libs/github/docs/scenarios.md#Test) | none | — |
+| [Browser](../../../libs/github/docs/taken.md#Browser) | none | — |
+| [Local](../../../libs/github/docs/taken.md#Local) | none | — |
 | [Local](infra.md#Local) | [Simulated payment provider](infra.md#SimulatedPayment) | [A simulated payment provider outside production](infra.md#SimulatedProvider) |
 | [Production](infra.md#Production) | none | — |
 | [Test](infra.md#Test) | [Simulated payment provider](infra.md#SimulatedPayment) | [A simulated payment provider outside production](infra.md#SimulatedProvider) |
@@ -337,6 +368,10 @@ The calls made to the provider. It exists only where the provider is simulated.
 | [Test](../../../libs/npm/docs/scenarios.md#Test) | none | — |
 | [Browser](../../../libs/npm/docs/taken.md#Browser) | none | — |
 | [Local](../../../libs/npm/docs/taken.md#Local) | none | — |
+| [On the machine](../../../libs/signatures/docs/scenarios.md#OnTheMachine) | none | — |
+| [Test](../../../libs/signatures/docs/scenarios.md#Test) | none | — |
+| [Browser](../../../libs/signatures/docs/taken.md#Browser) | none | — |
+| [Local](../../../libs/signatures/docs/taken.md#Local) | none | — |
 | [Merged by a person](../../../std/docs/scenarios.md#MergingByAPerson) | none | — |
 | [Test](../../../std/docs/scenarios.md#Test) | none | — |
 | [Merged when it holds](../../../std/docs/scenarios.md#WhenItHolds) | none | — |
@@ -381,6 +416,9 @@ Finds a reservation by its identifier.
 | [Test](../../../libs/documents/docs/scenarios.md#Test) | none | — |
 | [Browser](../../../libs/documents/docs/taken.md#Browser) | none | — |
 | [Local](../../../libs/documents/docs/taken.md#Local) | none | — |
+| [Test](../../../libs/github/docs/scenarios.md#Test) | none | — |
+| [Browser](../../../libs/github/docs/taken.md#Browser) | none | — |
+| [Local](../../../libs/github/docs/taken.md#Local) | none | — |
 | [Local](infra.md#Local) | [Reservations as records](infra.md#ReservationRecords) | [Reservations and cancellations as repositories over the records](infra.md#RecordRepositories) |
 | [Production](infra.md#Production) | [Reservations as records](infra.md#ReservationRecords) | [Reservations and cancellations as repositories over the records](infra.md#RecordRepositories) |
 | [Test](infra.md#Test) | [Reservations as records](infra.md#ReservationRecords) | [Reservations and cancellations as repositories over the records](infra.md#RecordRepositories) |
@@ -391,6 +429,10 @@ Finds a reservation by its identifier.
 | [Test](../../../libs/npm/docs/scenarios.md#Test) | none | — |
 | [Browser](../../../libs/npm/docs/taken.md#Browser) | none | — |
 | [Local](../../../libs/npm/docs/taken.md#Local) | none | — |
+| [On the machine](../../../libs/signatures/docs/scenarios.md#OnTheMachine) | none | — |
+| [Test](../../../libs/signatures/docs/scenarios.md#Test) | none | — |
+| [Browser](../../../libs/signatures/docs/taken.md#Browser) | none | — |
+| [Local](../../../libs/signatures/docs/taken.md#Local) | none | — |
 | [Merged by a person](../../../std/docs/scenarios.md#MergingByAPerson) | none | — |
 | [Test](../../../std/docs/scenarios.md#Test) | none | — |
 | [Merged when it holds](../../../std/docs/scenarios.md#WhenItHolds) | none | — |

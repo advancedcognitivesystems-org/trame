@@ -70,6 +70,7 @@ A rule-combining algorithm of XACML 3.0: the decisions of an entry point's rules
 | [Seeded tables](../.trame/data/docs/scenarios.md#SeededTables) | none | — |
 | [Test](../.trame/data/docs/scenarios.md#Test) | none | — |
 | [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
+| [Test](../.trame/github/docs/scenarios.md#Test) | none | — |
 | [Strict](../.trame/judgment/docs/scenarios.md#Strict) | none | — |
 | [Test](../.trame/judgment/docs/scenarios.md#Test) | none | — |
 | [Test](../.trame/npm/docs/scenarios.md#Test) | none | — |
@@ -81,6 +82,8 @@ A rule-combining algorithm of XACML 3.0: the decisions of an entry point's rules
 | [A provider](scenarios.md#ProviderTest) | [Deny overrides](#DenyOverrides) | [A provider in memory](scenarios.md#ProviderInMemory) |
 | [A provider trusted for its people alone](scenarios.md#ProviderUnroled) | [Deny overrides](#DenyOverrides) | [A provider in memory](scenarios.md#ProviderInMemory) |
 | [Test](scenarios.md#Test) | [Deny overrides](#DenyOverrides) | [Accounts on a database in memory](scenarios.md#AccountsInMemory) |
+| [On the machine](../.trame/signatures/docs/scenarios.md#OnTheMachine) | none | — |
+| [Test](../.trame/signatures/docs/scenarios.md#Test) | none | — |
 | [Merged by a person](../.trame/std/docs/scenarios.md#MergingByAPerson) | none | — |
 | [Test](../.trame/std/docs/scenarios.md#Test) | none | — |
 | [Merged when it holds](../.trame/std/docs/scenarios.md#WhenItHolds) | none | — |

@@ -129,14 +129,18 @@ flowchart TB
     n99["commands<br/><small>Package</small>"]:::neutral
     n100["What the libraries offer, taken: CommandsOnAMachine<br/><small>Technical choice</small>"]:::held
     n101["documents<br/><small>Package</small>"]:::neutral
-    n102["Local<br/><small>Environment</small>"]:::neutral
-    n103["npm<br/><small>Package</small>"]:::neutral
-    n104["What the libraries offer, taken: ThePageInABrowser<br/><small>Technical choice</small>"]:::held
-    n105["What libs/npm offers, taken: PublishedFromAMachine<br/><small>Technical choice</small>"]:::unknown
-    n106["Taken from the libraries<br/><small>Architecture decision</small>"]:::unknown
+    n102["github<br/><small>Package</small>"]:::neutral
+    n103["What libs/github offers, taken: GitHubFromAMachine<br/><small>Technical choice</small>"]:::neutral
+    n104["GitHub taken from its library<br/><small>Architecture decision</small>"]:::neutral
+    n105["Local<br/><small>Environment</small>"]:::neutral
+    n106["npm<br/><small>Package</small>"]:::neutral
+    n107["What the libraries offer, taken: ThePageInABrowser<br/><small>Technical choice</small>"]:::held
+    n108["What libs/npm offers, taken: PublishedFromAMachine<br/><small>Technical choice</small>"]:::unknown
+    n109["signatures<br/><small>Package</small>"]:::neutral
+    n110["Taken from the libraries<br/><small>Architecture decision</small>"]:::unknown
   end
   subgraph words["Data · Words"]
-    n107["Words of the kinds of data<br/><small>Message catalog</small>"]:::neutral
+    n111["Words of the kinds of data<br/><small>Message catalog</small>"]:::neutral
   end
   n0 -->|Serves| n15
   n3 -->|Serves| n15
@@ -325,8 +329,8 @@ flowchart TB
   n62 -->|Runs elsewhere| n63
   n62 -->|Its writer's settings| n61
   n63 -->|Ships| n71
-  n63 -->|Programs assembled for| n102
-  n64 -->|In| n102
+  n63 -->|Programs assembled for| n105
+  n64 -->|In| n105
   n65 -->|Serves| n15
   n67 -->|Runs elsewhere| n60
   n67 -->|Its writer's settings| n66
@@ -386,15 +390,20 @@ flowchart TB
   n97 -->|Depends on| n92
   n97 -->|Depends on| n96
   n99 -->|Serves| n15
-  n100 -->|In| n102
+  n100 -->|In| n105
   n101 -->|Serves| n15
-  n103 -->|Serves| n15
-  n104 -->|In| n98
-  n105 -->|In| n102
+  n102 -->|Serves| n15
+  n103 -->|In| n105
+  n104 -->|Serves| n15
+  n104 -->|Applied by| n103
   n106 -->|Serves| n15
-  n106 -->|Applied by| n100
-  n106 -->|Applied by| n104
-  n106 -->|Applied by| n105
+  n107 -->|In| n98
+  n108 -->|In| n105
+  n109 -->|Serves| n15
+  n110 -->|Serves| n15
+  n110 -->|Applied by| n100
+  n110 -->|Applied by| n107
+  n110 -->|Applied by| n108
   n73 -.->|Depends on| n76
   n74 -.->|Depends on| n73
   classDef held fill:#e1f1e7,stroke:#26734a,color:#17202a

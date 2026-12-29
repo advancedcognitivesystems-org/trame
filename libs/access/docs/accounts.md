@@ -147,6 +147,7 @@ An account made (refused when the person has one), a session opened by the right
 | [Seeded tables](../.trame/data/docs/scenarios.md#SeededTables) | none | — |
 | [Test](../.trame/data/docs/scenarios.md#Test) | none | — |
 | [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
+| [Test](../.trame/github/docs/scenarios.md#Test) | none | — |
 | [Strict](../.trame/judgment/docs/scenarios.md#Strict) | none | — |
 | [Test](../.trame/judgment/docs/scenarios.md#Test) | none | — |
 | [Test](../.trame/npm/docs/scenarios.md#Test) | none | — |
@@ -158,6 +159,8 @@ An account made (refused when the person has one), a session opened by the right
 | [A provider](scenarios.md#ProviderTest) | none | — |
 | [A provider trusted for its people alone](scenarios.md#ProviderUnroled) | none | — |
 | [Test](scenarios.md#Test) | [Accounts as records](#AccountsAsRecords) | [Accounts on a database in memory](scenarios.md#AccountsInMemory) |
+| [On the machine](../.trame/signatures/docs/scenarios.md#OnTheMachine) | none | — |
+| [Test](../.trame/signatures/docs/scenarios.md#Test) | none | — |
 | [Merged by a person](../.trame/std/docs/scenarios.md#MergingByAPerson) | none | — |
 | [Test](../.trame/std/docs/scenarios.md#Test) | none | — |
 | [Merged when it holds](../.trame/std/docs/scenarios.md#WhenItHolds) | none | — |
@@ -195,6 +198,7 @@ What the place a product is deployed to gives it and the graph never holds: a pa
 | [Seeded tables](../.trame/data/docs/scenarios.md#SeededTables) | none | — |
 | [Test](../.trame/data/docs/scenarios.md#Test) | none | — |
 | [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
+| [Test](../.trame/github/docs/scenarios.md#Test) | none | — |
 | [Strict](../.trame/judgment/docs/scenarios.md#Strict) | none | — |
 | [Test](../.trame/judgment/docs/scenarios.md#Test) | none | — |
 | [Test](../.trame/npm/docs/scenarios.md#Test) | none | — |
@@ -206,6 +210,8 @@ What the place a product is deployed to gives it and the graph never holds: a pa
 | [A provider](scenarios.md#ProviderTest) | none | — |
 | [A provider trusted for its people alone](scenarios.md#ProviderUnroled) | none | — |
 | [Test](scenarios.md#Test) | [Secrets in memory](#SecretsInMemory) | [The scenarios' settings](scenarios.md#ScenarioSettings) |
+| [On the machine](../.trame/signatures/docs/scenarios.md#OnTheMachine) | none | — |
+| [Test](../.trame/signatures/docs/scenarios.md#Test) | none | — |
 | [Merged by a person](../.trame/std/docs/scenarios.md#MergingByAPerson) | none | — |
 | [Test](../.trame/std/docs/scenarios.md#Test) | none | — |
 | [Merged when it holds](../.trame/std/docs/scenarios.md#WhenItHolds) | none | — |
@@ -245,6 +251,7 @@ Hashes a password as it is kept, and checks a password given against what was ke
 | [Seeded tables](../.trame/data/docs/scenarios.md#SeededTables) | none | — |
 | [Test](../.trame/data/docs/scenarios.md#Test) | none | — |
 | [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
+| [Test](../.trame/github/docs/scenarios.md#Test) | none | — |
 | [Strict](../.trame/judgment/docs/scenarios.md#Strict) | none | — |
 | [Test](../.trame/judgment/docs/scenarios.md#Test) | none | — |
 | [Test](../.trame/npm/docs/scenarios.md#Test) | none | — |
@@ -256,6 +263,8 @@ Hashes a password as it is kept, and checks a password given against what was ke
 | [A provider](scenarios.md#ProviderTest) | none | — |
 | [A provider trusted for its people alone](scenarios.md#ProviderUnroled) | none | — |
 | [Test](scenarios.md#Test) | [Scrypt in Node.js](#ScryptPasswords) | [Hashed and drawn for real](scenarios.md#HashedForReal) |
+| [On the machine](../.trame/signatures/docs/scenarios.md#OnTheMachine) | none | — |
+| [Test](../.trame/signatures/docs/scenarios.md#Test) | none | — |
 | [Merged by a person](../.trame/std/docs/scenarios.md#MergingByAPerson) | none | — |
 | [Test](../.trame/std/docs/scenarios.md#Test) | none | — |
 | [Merged when it holds](../.trame/std/docs/scenarios.md#WhenItHolds) | none | — |
@@ -284,6 +293,7 @@ The settings of the root account: a product answers them with its own decisions.
 | [Seeded tables](../.trame/data/docs/scenarios.md#SeededTables) | none | — |
 | [Test](../.trame/data/docs/scenarios.md#Test) | none | — |
 | [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
+| [Test](../.trame/github/docs/scenarios.md#Test) | none | — |
 | [Strict](../.trame/judgment/docs/scenarios.md#Strict) | none | — |
 | [Test](../.trame/judgment/docs/scenarios.md#Test) | none | — |
 | [Test](../.trame/npm/docs/scenarios.md#Test) | none | — |
@@ -295,6 +305,8 @@ The settings of the root account: a product answers them with its own decisions.
 | [A provider](scenarios.md#ProviderTest) | none | — |
 | [A provider trusted for its people alone](scenarios.md#ProviderUnroled) | none | — |
 | [Test](scenarios.md#Test) | [The scenarios' first administrator](scenarios.md#ScenarioRoot) | [The scenarios' settings](scenarios.md#ScenarioSettings) |
+| [On the machine](../.trame/signatures/docs/scenarios.md#OnTheMachine) | none | — |
+| [Test](../.trame/signatures/docs/scenarios.md#Test) | none | — |
 | [Merged by a person](../.trame/std/docs/scenarios.md#MergingByAPerson) | none | — |
 | [Test](../.trame/std/docs/scenarios.md#Test) | none | — |
 | [Merged when it holds](../.trame/std/docs/scenarios.md#WhenItHolds) | none | — |
@@ -329,6 +341,7 @@ What a scenario gives a deployment, by name.
 | [Seeded tables](../.trame/data/docs/scenarios.md#SeededTables) | none | — |
 | [Test](../.trame/data/docs/scenarios.md#Test) | none | — |
 | [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
+| [Test](../.trame/github/docs/scenarios.md#Test) | none | — |
 | [Strict](../.trame/judgment/docs/scenarios.md#Strict) | none | — |
 | [Test](../.trame/judgment/docs/scenarios.md#Test) | none | — |
 | [Test](../.trame/npm/docs/scenarios.md#Test) | none | — |
@@ -340,6 +353,8 @@ What a scenario gives a deployment, by name.
 | [A provider](scenarios.md#ProviderTest) | none | — |
 | [A provider trusted for its people alone](scenarios.md#ProviderUnroled) | none | — |
 | [Test](scenarios.md#Test) | [Secrets in memory](#SecretsInMemory) | [The scenarios' settings](scenarios.md#ScenarioSettings) |
+| [On the machine](../.trame/signatures/docs/scenarios.md#OnTheMachine) | none | — |
+| [Test](../.trame/signatures/docs/scenarios.md#Test) | none | — |
 | [Merged by a person](../.trame/std/docs/scenarios.md#MergingByAPerson) | none | — |
 | [Test](../.trame/std/docs/scenarios.md#Test) | none | — |
 | [Merged when it holds](../.trame/std/docs/scenarios.md#WhenItHolds) | none | — |
@@ -368,6 +383,7 @@ The settings of the accounts a product keeps: a product answers them with its ow
 | [Seeded tables](../.trame/data/docs/scenarios.md#SeededTables) | none | — |
 | [Test](../.trame/data/docs/scenarios.md#Test) | none | — |
 | [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
+| [Test](../.trame/github/docs/scenarios.md#Test) | none | — |
 | [Strict](../.trame/judgment/docs/scenarios.md#Strict) | none | — |
 | [Test](../.trame/judgment/docs/scenarios.md#Test) | none | — |
 | [Test](../.trame/npm/docs/scenarios.md#Test) | none | — |
@@ -379,6 +395,8 @@ The settings of the accounts a product keeps: a product answers them with its ow
 | [A provider](scenarios.md#ProviderTest) | none | — |
 | [A provider trusted for its people alone](scenarios.md#ProviderUnroled) | none | — |
 | [Test](scenarios.md#Test) | [Sessions of the scenarios](scenarios.md#ScenarioSessions) | [The scenarios' settings](scenarios.md#ScenarioSettings) |
+| [On the machine](../.trame/signatures/docs/scenarios.md#OnTheMachine) | none | — |
+| [Test](../.trame/signatures/docs/scenarios.md#Test) | none | — |
 | [Merged by a person](../.trame/std/docs/scenarios.md#MergingByAPerson) | none | — |
 | [Test](../.trame/std/docs/scenarios.md#Test) | none | — |
 | [Merged when it holds](../.trame/std/docs/scenarios.md#WhenItHolds) | none | — |
@@ -411,6 +429,7 @@ Draws a token nobody can foresee, and gives the digest it is kept under: a token
 | [Seeded tables](../.trame/data/docs/scenarios.md#SeededTables) | none | — |
 | [Test](../.trame/data/docs/scenarios.md#Test) | none | — |
 | [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
+| [Test](../.trame/github/docs/scenarios.md#Test) | none | — |
 | [Strict](../.trame/judgment/docs/scenarios.md#Strict) | none | — |
 | [Test](../.trame/judgment/docs/scenarios.md#Test) | none | — |
 | [Test](../.trame/npm/docs/scenarios.md#Test) | none | — |
@@ -422,6 +441,8 @@ Draws a token nobody can foresee, and gives the digest it is kept under: a token
 | [A provider](scenarios.md#ProviderTest) | none | — |
 | [A provider trusted for its people alone](scenarios.md#ProviderUnroled) | none | — |
 | [Test](scenarios.md#Test) | [Tokens drawn by Node.js](#RandomTokens) | [Hashed and drawn for real](scenarios.md#HashedForReal) |
+| [On the machine](../.trame/signatures/docs/scenarios.md#OnTheMachine) | none | — |
+| [Test](../.trame/signatures/docs/scenarios.md#Test) | none | — |
 | [Merged by a person](../.trame/std/docs/scenarios.md#MergingByAPerson) | none | — |
 | [Test](../.trame/std/docs/scenarios.md#Test) | none | — |
 | [Merged when it holds](../.trame/std/docs/scenarios.md#WhenItHolds) | none | — |

@@ -15,13 +15,13 @@
 The commands every project runs, which the library takes.
 
 - Name: `commands`
-- Version: `0.10.0`
+- Version: `0.11.0`
 - Installed: Not installed in the project: its lockfile lists no commands
 - Vulnerabilities: none known (2026-12-01)
 - Latest version: this one (2026-12-01)
 - What it may do: not said: an implementation that imports it cannot promise anything
 - How it joins the graph: `library`
-- Its path: `../commands/releases/0.10.0`
+- Its path: `../commands/releases/0.11.0`
 
 - Owner: trame
 - Serves: [Versions that hold](product.md#VersionsThatHold)
@@ -76,13 +76,13 @@ The documents' renderers and page, which the library takes.
 The language the library is written in, at the generation the repository runs, by its path.
 
 - Name: `trame`
-- Version: `188`
+- Version: `189`
 - Installed: Not installed in the project: its lockfile lists no trame
 - Vulnerabilities: none known (2026-12-01)
 - Latest version: this one (2026-12-01)
 - What it may do: not said: an implementation that imports it cannot promise anything
 - How it joins the graph: `language`
-- Its path: `../../generations/g188`
+- Its path: `../../generations/g189`
 
 - Owner: trame
 - Serves: [Versions that hold](product.md#VersionsThatHold)
@@ -117,13 +117,13 @@ Who works on Trame's repository, declared once as actors (C4): every owner of th
 The library the judgment is written with: the operations its bodies share, the patterns its choices follow, the standards it cites.
 
 - Name: `std`
-- Version: `0.68.0`
+- Version: `0.69.0`
 - Installed: Not installed in the project: its lockfile lists no std
 - Vulnerabilities: none known (2026-12-01)
 - Latest version: this one (2026-12-01)
 - What it may do: not said: an implementation that imports it cannot promise anything
 - How it joins the graph: `library`
-- Its path: `../../std/releases/0.68.0`
+- Its path: `../../std/releases/0.69.0`
 
 - Owner: trame
 - Serves: [Versions that hold](product.md#VersionsThatHold)

@@ -29,7 +29,7 @@ classed") says how, and section 5e how to write code that keeps it.
 | `trame.json` | The project: its libraries (`"libraries"`), the generation it pins (`"engine"`), the kinds and views it carries besides the language's | you |
 | `package.json` | The project as a package: the import map of the language (`#trame/*`) and of its libraries (`#std/*`), the packages of the graph | `trame manifest` |
 | `libs/` | Libraries of a domain (`libs/geometry`: vectors, angles; `libs/data`: the data a product keeps, and its kind `entity`; `libs/team`: the repository's people; `libs/machine`: the questions a project asks of its machine; `libs/access`: who
-calls a product and what each may do, C7; `libs/commands`: the commands every project runs, on std's ports of the engine; `libs/documents`: what renders a graph's documents, in the language the views speak, and the page that shows them; `libs/judgment`: what judges a graph beside the language, P4; `libs/signatures`: how evidence is sealed, a project's choice, and whether the keys its actors declare are those their people publish, C4; `libs/npm`: how Trame's packages reach npm and come back from it, "Trame in public"; `libs/github`: GitHub as a provider,
+calls a product and what each may do, C7; `libs/github`: GitHub's adapters of std's ports (its API and command line for a repository, its pull requests and their merge, its workflows' runs, a project's history on its site; std held them until 0.69.0), what doctor and join ask of a person there, and the composition `GitHubFromAMachine` every library takes for npm-trust's runs; `libs/commands`: the commands every project runs, on std's ports of the engine; `libs/documents`: what renders a graph's documents, in the language the views speak, and the page that shows them; `libs/judgment`: what judges a graph beside the language, P4; `libs/signatures`: how evidence is sealed, a project's choice, and whether the keys its actors declare are those their people publish, C4; `libs/npm`: how Trame's packages reach npm and come back from it, "Trame in public"; `libs/github`: GitHub as a provider,
 who holds which role on a repository, std's adapters of GitHub to come), each a project of its own | you |
 | `std/` | The standard library: a Trame project of its own (structures, standards, patterns) that Trame and the example import | you |
 | `ci/` | The library of writers that run a shipment elsewhere (GitHub Actions, Bash), from the plan the engine computes | you |
@@ -193,7 +193,7 @@ logins on GitHub, which a role gives wired since g148) are set by a shipment an 
 std's command `bring-back <run>` (g149, std 0.39.0, ci 0.11.0): the workflow keeps each stage's evidence as an artefact
 named as std's decision `EvidenceArtefacts` says (`<shipment>-evidence`, which ci's writer reads), attested by GitHub
 (`attest: true`); a project that takes the command (Poselia's `BringingBackOnTheMachine`: std's `BringBack`, its
-`BringingBackSettings` answered with its repository, `GitHubCliRuns`, `EvidenceInTheEngine`) downloads them, checks
+`BringingBackSettings` answered with its repository, libs/github's `GitHubCliRuns`, `EvidenceInTheEngine`) downloads them, checks
 each distinct content once against GitHub's attestations for the repository, leaves (and says) an artefact one of whose
 files is not attested (a stage that stopped before its attestation, std 0.41.0), and hands each other artefact to the
 engine (std's port `ProjectEvidence`, the API's `bringBack`), which leaves what the project holds (since g152 records
@@ -337,7 +337,7 @@ writer never decides it. Never write such a file by hand; a new place to run is 
 
 The programs of the SDLC are a component of the project (its exposure `ProgramCommands` from `#std/tooling`, the first
 argument naming the command), whose entry points use the ports `Files`, `HeadlessBrowser` and `RepositoryApi`; a binding
-chooses their machine realizations (`CommandsInTheEngine`, `MachineFiles`, `PlaywrightBrowser`, `GitHubCliRepository`)
+chooses their machine realizations (`CommandsInTheEngine`, `MachineFiles`, `PlaywrightBrowser`, libs/github's `GitHubCliRepository`)
 for the shipment's environment, and another their memory realizations for the scenarios that test them. They are the
 project's commands (E3, g116): `./trame.sh <command>` runs one, its component assembled for its environment (`--env`
 when it has several), then its program run with the rest of the line, as `trame ship` runs a check; `./trame.sh help`
@@ -408,9 +408,9 @@ commands (`CommandsWrittenOnce`); the engine's own are gone since g140. Since co
 the day of its line only, rendered once (`RenderedPayload`, which `payload` uses too; ADR `ExportedForItsDay`): its
 earlier days and versions are where the repository keeps them (std 0.46.0's ADR `HistoryWhereTheRepositoryKeepsIt`),
 and the page links to each place an add-on of std's extension point `EarlierVersions` gives, as the project chooses:
-`HistoryOnGitHub` gives the commits of its branch that changed its documents, from the place it decides
-(`PlaceOnGitHubSettings`; Trame's `OurPlaceOnGitHub`, chosen by `OurHistoryOnGitHub` and `OurPlaceChosen`). None
-chosen, no link. `trame dev` offers every date the graph changes at, on a machine.
+libs/github's `HistoryOnGitHub` gives the commits of its branch that changed its documents, from the place it decides
+(`PlaceOnGitHubSettings`; Trame's `OurPlaceOnGitHub`, chosen by `OurHistoryOnGitHub` and `OurPlaceChosen`), std's
+`EarlierVersionsDecided` a place the project decides itself (`EarlierPlace`, std 0.68.1). None chosen, no link. `trame dev` offers every date the graph changes at, on a machine.
 
 **A command declares its line** (g135, std 0.31.0). Its trigger says its help, its arguments in their order and its
 options: `command("view", { help, arguments: [{ name, meaning, optional }], options: [{ name, meaning, takes }] })`;

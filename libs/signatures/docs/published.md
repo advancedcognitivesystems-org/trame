@@ -89,6 +89,7 @@ An extension point: every realization chosen in an environment answers it, in th
 | [Served](../.trame/commands/docs/scenarios.md#Served) | none | — |
 | [Test](../.trame/commands/docs/scenarios.md#Test) | none | — |
 | [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
+| [Test](../.trame/github/docs/scenarios.md#Test) | [Keys published in memory](keys.md#KeysPublishedHere) | [gh's login and the keys published, in the scenarios](../.trame/github/docs/scenarios.md#TokenOfGhHere) |
 | [Strict](../.trame/judgment/docs/scenarios.md#Strict) | none | — |
 | [Test](../.trame/judgment/docs/scenarios.md#Test) | none | — |
 | [Test](../.trame/npm/docs/scenarios.md#Test) | none | — |
@@ -104,9 +105,9 @@ An extension point: every realization chosen in an environment answers it, in th
 - Owner: trame
 - Extension point: true
 - Effects: asynchronous, network
+- Used by: [A person's signing key, published on GitHub](../.trame/github/docs/access.md#KeyPublishedOnGitHub), [Keys](#KeysOfTheActors), [The workspace signs as its person](workspace.md#SignsAsTheirs)
 - Implemented by: [Keys published in memory](keys.md#KeysPublishedHere), [Signing keys on GitHub](#SigningKeysOnGitHub)
 - Applies: [Keys checked where their people publish them](#KeysCheckedWherePublished)
-- Used by: [Keys](#KeysOfTheActors), [The workspace signs as its person](workspace.md#SignsAsTheirs)
 
 ## Entry point
 

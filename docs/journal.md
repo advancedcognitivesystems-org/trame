@@ -2,25 +2,45 @@
 
 *What happened to the project, day by day, the latest first, up to the date of the graph (29 December 2026): the versions released, and the evidence given, each with the node it is about and who gave it.*
 
-> **56 days · 188 versions released · 1666 pieces of evidence**
+> **56 days · 189 versions released · 1685 pieces of evidence**
 
 ## 29 December 2026
 
 | What | Node | By |
 |---|---|---|
 | Released as g188 | [Generation 188](releases.md#G188) | trame |
+| Released as g189 | [Generation 189](releases.md#G189) | trame |
+| Deployed | [Advance](commands.md#Advance) | claude |
 | Deployed | [Advance](commands.md#Advance) | claude |
 | Check passed | [The person's access is asked](sdlc.md#AccessAsked) | claude |
+| Check passed | [The person's access is asked](sdlc.md#AccessAsked) | claude |
+| Check passed | [The candidate plays the laws](sdlc.md#CandidateKeepsTheLaws) | claude |
 | Check passed | [The candidate plays the laws](sdlc.md#CandidateKeepsTheLaws) | claude |
 | Check passed | [The candidate runs on the machine](sdlc.md#CandidateRunsOnTheMachine) | claude |
+| Check passed | [The candidate runs on the machine](sdlc.md#CandidateRunsOnTheMachine) | claude |
 | Check passed | [What the scenarios run is measured](sdlc.md#CoverageMeasured) | claude |
+| Check passed | [What the scenarios run is measured](sdlc.md#CoverageMeasured) | claude |
+| Built | [The candidate engine](sdlc.md#EngineCandidate) | claude |
+| Shipped | [The candidate engine](sdlc.md#EngineCandidate) | claude |
 | Built | [The candidate engine](sdlc.md#EngineCandidate) | claude |
 | Shipped | [The candidate engine](sdlc.md#EngineCandidate) | claude |
 | Built | [The graph page](sdlc.md#GraphPage) | claude |
 | Shipped | [The graph page](sdlc.md#GraphPage) | claude |
+| Built | [The graph page](sdlc.md#GraphPage) | claude |
+| Shipped | [The graph page](sdlc.md#GraphPage) | claude |
+| Check passed | [The graph page opens](sdlc.md#GraphPageOpens) | claude |
 | Check passed | [The graph page opens](sdlc.md#GraphPageOpens) | claude |
 | Shipped | [The next generation](sdlc.md#NextGeneration) | claude |
+| Shipped | [The next generation](sdlc.md#NextGeneration) | claude |
+| Built | [The npm workflow](sdlc.md#NpmWorkflow) | claude |
+| Shipped | [The npm workflow](sdlc.md#NpmWorkflow) | claude |
 | Check passed | [Who holds which role, read from GitHub](sdlc.md#PeopleRead) | claude |
+| Check passed | [Who holds which role, read from GitHub](sdlc.md#PeopleRead) | claude |
+| Built | [The pull requests' workflow](sdlc.md#PullRequestWorkflow) | claude |
+| Shipped | [The pull requests' workflow](sdlc.md#PullRequestWorkflow) | claude |
+| Shipped | [The files that run it elsewhere](sdlc.md#RunnersWritten) | claude |
+| Built | [The site's workflow](sdlc.md#SiteWorkflow) | claude |
+| Shipped | [The site's workflow](sdlc.md#SiteWorkflow) | claude |
 
 ## 28 December 2026
 

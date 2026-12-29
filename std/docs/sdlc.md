@@ -284,7 +284,7 @@ The library as its people write it: what a version freezes, and what projects im
 - Path: `src`
 - Leaves out the modules: `packages`, `releases`, `sdlc`, `taken`
 
-Built 29 December 2026 by claude, fingerprint `68baf95036ef5b43288b4d7e8fbdf4542ceb87d7b41299e515deb1ba8d49849e`.
+Built 29 December 2026 by claude, fingerprint `7cddbd7b4920db121d488f376db4017b1c3bd20fa84c939443dce3fcfbd9fb23`.
 
 Shipped by [The next version](#NextVersion) 10 November 2026, fingerprint `899a945c8e6cedd8f5b631d42814486280ce02f0b93c4e2b7dac85775c2c8c9d`.
 
@@ -414,6 +414,10 @@ Shipped by [The next version](#NextVersion) 29 December 2026, fingerprint `6ac53
 
 Shipped by [The next version](#NextVersion) 29 December 2026, fingerprint `68baf95036ef5b43288b4d7e8fbdf4542ceb87d7b41299e515deb1ba8d49849e`.
 
+Shipped by [The next version](#NextVersion) 29 December 2026, fingerprint `3f5247f4e6461e544ec007cf40603207bb24b7b278f7e99c353081055a358384`.
+
+Shipped by [The next version](#NextVersion) 29 December 2026, fingerprint `7cddbd7b4920db121d488f376db4017b1c3bd20fa84c939443dce3fcfbd9fb23`.
+
 - Owner: trame
 - A version of the project: true
 - Leaves out the modules: packages, releases, sdlc, taken
@@ -446,7 +450,6 @@ A version of the standard library, for the projects that import it: shipped by t
 | [A repository is set by its project's graph](repository.md#RepositoryThroughItsApi) | **held** | [Its decisions applied](#DecisionsApplied), for [An environment compared with its settings](repository.md#EnvironmentCompared) |
 | [What a run kept comes back by a pull request](repository.md#RunsBroughtBack) | **held** | [Its decisions applied](#DecisionsApplied), for [The artefact that keeps a shipment's evidence](repository.md#EvidenceArtefacts) |
 | [Git's settings, read where the person works](repository.md#GitReadWhereThePersonWorks) | **held** | [Its decisions applied](#DecisionsApplied), for [Git's configuration of the workspace](repository.md#GitConfigOfTheWorkspace) |
-| [A page carries its day; its history is where the repository keeps it](repository.md#HistoryWhereTheRepositoryKeepsIt) | **held** | [Its decisions applied](#DecisionsApplied), for [A project's history on GitHub](repository.md#HistoryOnGitHub) |
 | [How a pull request merges is a strategy](repository.md#MergingAsStrategies) | **held** | [Its decisions applied](#DecisionsApplied), for [Merged by a person](repository.md#MergedByAPerson) |
 | [A token typed where it lives](repository.md#TokenTypedWhereItLives) | **held** | [Its decisions applied](#DecisionsApplied), for [The files tokens live in, on the machine](repository.md#TokenFileOnTheMachine) |
 | [A command that keeps running asks the machine through ports](running.md#RunningThroughPorts) | **held** | [Its decisions applied](#DecisionsApplied), for [A clock stopped](running.md#ClockStopped) |
@@ -454,6 +457,7 @@ A version of the standard library, for the projects that import it: shipped by t
 | [How the library's scenarios run](scenarios.md#HowTheScenariosRun) | **held** | [Its decisions applied](#DecisionsApplied), for [The project of the onboarding's scenario, compiled by the engine that plays it](scenarios.md#CompiledByTheEngine) |
 | [Members kept in memory, in the scenarios](scenarios.md#MembersPlayedInMemory) | **held** | [Its decisions applied](#DecisionsApplied), for [The members of the scenarios](scenarios.md#MembersOfTheScenarios) |
 | [The SDLC's tooling is realized once](tooling.md#ToolingAsPorts) | **held** | [Its decisions applied](#DecisionsApplied), for [A browser kept in memory](tooling.md#BrowserInMemory) |
+| [A page carries its day; its history is where the repository keeps it](repository.md#HistoryWhereTheRepositoryKeepsIt) | **held** | [Its decisions applied](#DecisionsApplied), for [A place of earlier versions, decided](tooling.md#EarlierPlace) |
 | [Who calls, kept in memory](scenarios.md#CallerKeptInMemory) | **held** | [Its functions verified](#FunctionsVerified), for [The caller kept in memory](access.md#CallerInMemory) |
 | [Seeded draws keep their promise](scenarios.md#DrawsKeepTheirPromise) | **held** | [Its functions verified](#FunctionsVerified), for [Seeded draws](algorithms.md#SeededDraws) |
 | [A run brought back only when GitHub attests it](scenarios.md#RunsBroughtBackWhenAttested) | **held** | [Its functions verified](#FunctionsVerified), for [Bring a run back](commands.md#BringBack) |
@@ -471,13 +475,17 @@ A version of the standard library, for the projects that import it: shipped by t
 | [Without a build, a plan says so](../.trame/commands/docs/scenarios.md#PlanWithoutABuild) | **held** | [Its functions verified](#FunctionsVerified), for [A project compiled by the engine that plays the scenario](engine.md#ProjectCompiledHere) |
 | [A snapshot writes the graph in force](../.trame/commands/docs/scenarios.md#SnapshotTaken) | **held** | [Its functions verified](#FunctionsVerified), for [A project compiled by the engine that plays the scenario](engine.md#ProjectCompiledHere) |
 | [A view answers its document](../.trame/commands/docs/scenarios.md#ViewAnswersItsDocument) | **held** | [Its functions verified](#FunctionsVerified), for [A project compiled by the engine that plays the scenario](engine.md#ProjectCompiledHere) |
+| [Keys as their people publish them](../.trame/signatures/docs/keys.md#KeysAsTheirPeoplePublish) | **held** | [Its functions verified](#FunctionsVerified), for [A project compiled by the engine that plays the scenario](engine.md#ProjectCompiledHere) |
+| [Keys not as published](../.trame/signatures/docs/keys.md#KeysNotAsPublished) | **held** | [Its functions verified](#FunctionsVerified), for [A project compiled by the engine that plays the scenario](engine.md#ProjectCompiledHere) |
 | [A page exported](../.trame/commands/docs/scenarios.md#PageExported) | **held** | [Its functions verified](#FunctionsVerified), for [Read by the engine](engine.md#ReadByTheEngine) |
 | [The languages read by the engine](scenarios.md#LanguagesRead) | **held** | [Its functions verified](#FunctionsVerified), for [Read by the engine](engine.md#ReadByTheEngine) |
 | [The device, in memory](scenarios.md#DeviceInMemory) | **held** | [Its functions verified](#FunctionsVerified), for [The screen kept awake, in memory](platform.md#AwakeInMemory) |
 | [A person's tokens judged as decided](scenarios.md#AccessJudgedOnItsCases) | **held** | [Its functions verified](#FunctionsVerified), for [A person's access judged](repository.md#AccessJudged) |
 | [An environment kept in memory](scenarios.md#EnvironmentInMemoryKeeps) | **held** | [Its functions verified](#FunctionsVerified), for [An environment compared with its settings](repository.md#EnvironmentCompared) |
+| [The address of a person's commits, asked and prepared](../.trame/github/docs/scenarios.md#AddressAsGitHubVerifies) | **held** | [Its functions verified](#FunctionsVerified), for [Git's settings in memory](repository.md#GitSettingsInMemory) |
 | [Git's settings kept in memory](scenarios.md#GitSettingsAsSet) | **held** | [Its functions verified](#FunctionsVerified), for [Git's settings in memory](repository.md#GitSettingsInMemory) |
-| [A project's history on GitHub](scenarios.md#HistoryOnGitHubPlayed) | **held** | [Its functions verified](#FunctionsVerified), for [A project's history on GitHub](repository.md#HistoryOnGitHub) |
+| [A workspace prepared to sign as its person](../.trame/signatures/docs/workspace.md#WorkspacePreparedToSign) | **held** | [Its functions verified](#FunctionsVerified), for [Git's settings in memory](repository.md#GitSettingsInMemory) |
+| [A workspace signs as its person, or says why not](../.trame/signatures/docs/workspace.md#WorkspaceSignsAsItsPerson) | **held** | [Its functions verified](#FunctionsVerified), for [Git's settings in memory](repository.md#GitSettingsInMemory) |
 | [Members given as decided](scenarios.md#MembersGivenAsDecided) | **held** | [Its functions verified](#FunctionsVerified), for [Members compared with what the roles give](repository.md#MembersCompared) |
 | [Merged by a person, played](scenarios.md#MergedByAPersonPlayed) | **held** | [Its functions verified](#FunctionsVerified), for [Merged by a person](repository.md#MergedByAPerson) |
 | [Merged unless people decided, played](scenarios.md#MergedUnlessDecidedPlayed) | **held** | [Its functions verified](#FunctionsVerified), for [Merged once it holds, unless people decided](repository.md#MergedUnlessDecided) |
@@ -489,6 +497,7 @@ A version of the standard library, for the projects that import it: shipped by t
 | [A token typed where it lives](scenarios.md#TokenTypedAndWritten) | **held** | [Its functions verified](#FunctionsVerified), for [A token's file, prepared](repository.md#TokenFilePrepared) |
 | [trame dev serves the page](../.trame/commands/docs/scenarios.md#DevServesThePage) | **held** | [Its functions verified](#FunctionsVerified), for [A clock stopped](running.md#ClockStopped) |
 | [Running, in memory](scenarios.md#RunningInMemory) | **held** | [Its functions verified](#FunctionsVerified), for [A clock stopped](running.md#ClockStopped) |
+| [A project's history, where it decides](scenarios.md#HistoryOnGitHubPlayed) | **held** | [Its functions verified](#FunctionsVerified), for [Where the scenarios' project decides its history is](scenarios.md#ScenarioEarlierPlace) |
 | [A command's line read, its answer written](scenarios.md#LinesReadAnswersWritten) | **held** | [Its functions verified](#FunctionsVerified), for [Documents in JSON](tooling.md#AnswersInJson) |
 | [The tooling, in memory](scenarios.md#ToolingInMemory) | **held** | [Its functions verified](#FunctionsVerified), for [A browser kept in memory](tooling.md#BrowserInMemory) |
 | [Documents without a format](scenarios.md#NoFormatChosen) | **held** | [Its functions verified](#FunctionsVerified), for [A command's line, read](tooling.md#CommandLineRead) |
@@ -497,7 +506,7 @@ A version of the standard library, for the projects that import it: shipped by t
 | [The repository's workflows, trusted again](../.trame/npm/docs/scenarios.md#RepositoryTrusted) | **held** | [Its functions verified](#FunctionsVerified), for [Programs run in memory](tooling.md#ProgramRunsInMemory) |
 | [Playwright](tooling.md#PlaywrightPackage) | **held** | [Its packages safe](#PackagesSafe), for [Chromium, driven by Playwright](tooling.md#PlaywrightBrowser) |
 
-Shipped 29 December 2026 by claude; its dossier: `evidence/shipments/NextVersion-2026-12-29-5339d8a0.json`.
+Shipped 29 December 2026 by claude; its dossier: `evidence/shipments/NextVersion-2026-12-29-6f081273.json`.
 
 - Owner: trame
 - Ships: [The standard library](#TheLibrary)
@@ -541,7 +550,7 @@ The workflow that checks each pull request, written by trame ship from the graph
 | [The npm workflow](#NpmWorkflow) | **held** | shipped |
 | [The pull requests' workflow](#PullRequestWorkflow) | **held** | shipped |
 
-Shipped 29 December 2026 by claude; its dossier: `evidence/shipments/RunnersWritten-2026-12-29-f156c0db.json`.
+Shipped 29 December 2026 by claude; its dossier: `evidence/shipments/RunnersWritten-2026-12-29-c6997f79.json`.
 
 - Owner: trame
 - Ships: [The pull requests' workflow](#PullRequestWorkflow), [The npm workflow](#NpmWorkflow)

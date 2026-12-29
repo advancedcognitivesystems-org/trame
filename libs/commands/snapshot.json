@@ -501,9 +501,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "trame",
-        "version": "188",
+        "version": "189",
         "joins": "language",
-        "at": "../../generations/g188"
+        "at": "../../generations/g189"
       }
     },
     {
@@ -526,9 +526,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "std",
-        "version": "0.68.0",
+        "version": "0.69.0",
         "joins": "library",
-        "at": "../../std/releases/0.68.0"
+        "at": "../../std/releases/0.69.0"
       }
     },
     {
@@ -588,6 +588,19 @@
         "date": "2026-12-16",
         "what": "Its version leaves how it is made out: where its packages come from, its releases, its shipment, the commands it takes",
         "fingerprint": "b84467d35eaa5cb6",
+        "language": "shared"
+      }
+    },
+    {
+      "id": "releases.R0_11_0",
+      "kind": "release",
+      "title": "Version 0.11.0",
+      "fields": {
+        "owner": "trame",
+        "version": "0.11.0",
+        "date": "2026-12-29",
+        "what": "The page's scenarios read no provider: the small project's history where the sample decides, by std 0.68.1's EarlierVersionsDecided",
+        "fingerprint": "b1d8ab21aa7fb9e0",
         "language": "shared"
       }
     },
@@ -1165,7 +1178,7 @@
     {
       "id": "scenarios.HistoryOfTheSmallProject",
       "kind": "binding",
-      "title": "The small project's history, on GitHub",
+      "title": "The small project's history",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1230,12 +1243,8 @@
           "refused": "amended nowhere in a scenario",
           "unrecorded": "recorded nowhere in a scenario",
           "port": "4171",
-          "place": {
-            "repository": "owner/small",
-            "branch": "main",
-            "path": "docs"
-          },
-          "history": "https://github.com/owner/small/commits/main/docs"
+          "history": "https://example.org/small/history",
+          "historyName": "The small project's history"
         }
       }
     },
@@ -1399,7 +1408,7 @@
     {
       "id": "scenarios.SmallProjectOnGitHub",
       "kind": "function",
-      "title": "Where the small project is on GitHub",
+      "title": "Where the small project's history is",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1776,6 +1785,37 @@
       }
     },
     {
+      "id": "taken.githubLibrary",
+      "kind": "package",
+      "title": "github",
+      "fields": {
+        "owner": "trame",
+        "packageName": "github",
+        "version": "0.6.0",
+        "joins": "library",
+        "at": "../github/releases/0.6.0"
+      }
+    },
+    {
+      "id": "taken.GitHubTaken",
+      "kind": "binding",
+      "title": "What libs/github offers, taken: GitHubFromAMachine",
+      "fields": {
+        "owner": "trame",
+        "context": "Every library publishes on npm with libs/npm's command, whose npm-trust reads the runs of the library's workflows: on GitHub, by its command line."
+      }
+    },
+    {
+      "id": "taken.GitHubTakenFromItsLibrary",
+      "kind": "adr",
+      "title": "GitHub taken from its library",
+      "fields": {
+        "owner": "trame",
+        "context": "libs/npm's command reads the runs of the project's workflows through std's port Runs, and chooses no provider (libs/npm 0.7.0).",
+        "consequences": "The project takes libs/github's GitHubFromAMachine where its commands run, and adopts its decision."
+      }
+    },
+    {
       "id": "taken.Local",
       "kind": "environment",
       "title": "Local",
@@ -1790,9 +1830,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "npm",
-        "version": "0.6.0",
+        "version": "0.7.0",
         "joins": "library",
-        "at": "../npm/releases/0.6.0"
+        "at": "../npm/releases/0.7.0"
       }
     },
     {
@@ -1813,6 +1853,18 @@
       "fields": {
         "owner": "trame",
         "context": "Each project publishes its own versions: the command reads the project at hand, and asks npm through the source of its origin, npm itself on a machine."
+      }
+    },
+    {
+      "id": "taken.signaturesLibrary",
+      "kind": "package",
+      "title": "signatures",
+      "fields": {
+        "owner": "trame",
+        "packageName": "signatures",
+        "version": "0.7.0",
+        "joins": "library",
+        "at": "../signatures/releases/0.7.0"
       }
     },
     {
@@ -2145,6 +2197,11 @@
     },
     {
       "from": "releases.R0_10_0",
+      "to": "product.WrittenOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_11_0",
       "to": "product.WrittenOnce",
       "kind": "serves"
     },
@@ -3059,6 +3116,26 @@
       "kind": "environments"
     },
     {
+      "from": "taken.githubLibrary",
+      "to": "product.WrittenOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "taken.GitHubTaken",
+      "to": "taken.Local",
+      "kind": "environments"
+    },
+    {
+      "from": "taken.GitHubTakenFromItsLibrary",
+      "to": "product.WrittenOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "taken.GitHubTakenFromItsLibrary",
+      "to": "taken.GitHubTaken",
+      "kind": "appliedBy"
+    },
+    {
       "from": "taken.npmLibrary",
       "to": "product.WrittenOnce",
       "kind": "serves"
@@ -3072,6 +3149,11 @@
       "from": "taken.PublishedTaken",
       "to": "taken.Local",
       "kind": "environments"
+    },
+    {
+      "from": "taken.signaturesLibrary",
+      "to": "product.WrittenOnce",
+      "kind": "serves"
     },
     {
       "from": "taken.TakenFromTheLibraries",

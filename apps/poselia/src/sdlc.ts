@@ -30,7 +30,7 @@ import { Verified, Served, Applied, Reviewed, Checked, Ruled, Safe, Preceded, Pu
 import { GitHubWorkflow, type WorkflowSettings } from "#ci/github"
 import { ShellScript } from "#ci/shell"
 import { Adapter, Plugin, Strategy, Command } from "#std/patterns"
-import { RepositoryApi, RepositoryKept, GitHubCliRepository, RepositoryInMemory, EnvironmentCompared, IdentityPlaces, GitHubCliRuns, type EnvironmentSettings, MergedUnlessDecided } from "#std/repository"
+import { RepositoryApi, RepositoryKept, RepositoryInMemory, EnvironmentCompared, IdentityPlaces, type EnvironmentSettings, MergedUnlessDecided } from "#std/repository"
 import { BringBack, BringingBackSettings } from "#std/commands"
 import { EvidenceInTheEngine } from "#std/engine"
 import { Html, Css } from "#std/html"
@@ -48,6 +48,7 @@ import { ComposerNames } from "./composing"
 import { English } from "./language"
 import { TheOperators } from "#std/access"
 import { amend } from "#trame/kinds/amendment"
+import { GitHubCliRepository, GitHubCliRuns } from "#github/repository"
 
 // How a version of Poselia reaches people, in its graph: the page is an artefact its delivery produces; a program of
 // the SDLC opens it in a browser without a screen, another places it where it is served; a person checks it on a phone;

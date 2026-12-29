@@ -27,6 +27,12 @@
       "statement": "d267c8dd",
       "rejected": "20a27e26"
     },
+    "taken.GitHubTakenFromItsLibrary": {
+      "statement": "bac2584b",
+      "context": "6d8cf409",
+      "consequences": "836009aa",
+      "rejected": "6a09e667"
+    },
     "taken.TakenFromTheLibraries": {
       "statement": "6056c3db",
       "context": "0eccf6bb",

@@ -27,14 +27,14 @@ flowchart TB
   n10["A repository is set by its project's graph<br/><small>Architecture decision</small>"]:::held
   n11["What a run kept comes back by a pull request<br/><small>Architecture decision</small>"]:::held
   n12["Git's settings, read where the person works<br/><small>Architecture decision</small>"]:::held
-  n13["A page carries its day; its history is where the repository keeps it<br/><small>Architecture decision</small>"]:::held
-  n14["How a pull request merges is a strategy<br/><small>Architecture decision</small>"]:::held
-  n15["A token typed where it lives<br/><small>Architecture decision</small>"]:::held
-  n16["A command that keeps running asks the machine through ports<br/><small>Architecture decision</small>"]:::held
-  n17["Every way of merging is played<br/><small>Architecture decision</small>"]:::held
-  n18["How the library's scenarios run<br/><small>Architecture decision</small>"]:::held
-  n19["Members kept in memory, in the scenarios<br/><small>Architecture decision</small>"]:::held
-  n20["The SDLC's tooling is realized once<br/><small>Architecture decision</small>"]:::held
+  n13["How a pull request merges is a strategy<br/><small>Architecture decision</small>"]:::held
+  n14["A token typed where it lives<br/><small>Architecture decision</small>"]:::held
+  n15["A command that keeps running asks the machine through ports<br/><small>Architecture decision</small>"]:::held
+  n16["Every way of merging is played<br/><small>Architecture decision</small>"]:::held
+  n17["How the library's scenarios run<br/><small>Architecture decision</small>"]:::held
+  n18["Members kept in memory, in the scenarios<br/><small>Architecture decision</small>"]:::held
+  n19["The SDLC's tooling is realized once<br/><small>Architecture decision</small>"]:::held
+  n20["A page carries its day; its history is where the repository keeps it<br/><small>Architecture decision</small>"]:::held
   n21["Who calls, kept in memory<br/><small>Scenario</small>"]:::held
   n22["Seeded draws keep their promise<br/><small>Scenario</small>"]:::held
   n23["A run brought back only when GitHub attests it<br/><small>Scenario</small>"]:::held
@@ -52,33 +52,38 @@ flowchart TB
   n35["Without a build, a plan says so<br/><small>Scenario</small>"]:::held
   n36["A snapshot writes the graph in force<br/><small>Scenario</small>"]:::held
   n37["A view answers its document<br/><small>Scenario</small>"]:::held
-  n38["A page exported<br/><small>Scenario</small>"]:::held
-  n39["The languages read by the engine<br/><small>Scenario</small>"]:::held
-  n40["The device, in memory<br/><small>Scenario</small>"]:::held
-  n41["A person's tokens judged as decided<br/><small>Scenario</small>"]:::held
-  n42["An environment kept in memory<br/><small>Scenario</small>"]:::held
-  n43["Git's settings kept in memory<br/><small>Scenario</small>"]:::held
-  n44["A project's history on GitHub<br/><small>Scenario</small>"]:::held
-  n45["Members given as decided<br/><small>Scenario</small>"]:::held
-  n46["Merged by a person, played<br/><small>Scenario</small>"]:::held
-  n47["Merged unless people decided, played<br/><small>Scenario</small>"]:::held
-  n48["Merged when it holds, played<br/><small>Scenario</small>"]:::held
-  n49["A repository kept in memory<br/><small>Scenario</small>"]:::held
-  n50["What a dry run says it would do<br/><small>Scenario</small>"]:::held
-  n51["Runs that cannot be read<br/><small>Scenario</small>"]:::held
-  n52["The workflow, trusted again once refused<br/><small>Scenario</small>"]:::held
-  n53["A token typed where it lives<br/><small>Scenario</small>"]:::held
-  n54["trame dev serves the page<br/><small>Scenario</small>"]:::held
-  n55["Running, in memory<br/><small>Scenario</small>"]:::held
-  n56["A command's line read, its answer written<br/><small>Scenario</small>"]:::held
-  n57["The tooling, in memory<br/><small>Scenario</small>"]:::held
-  n58["Documents without a format<br/><small>Scenario</small>"]:::held
-  n59["The repository, brought onto npm<br/><small>Scenario</small>"]:::held
-  n60["The repository, published<br/><small>Scenario</small>"]:::held
-  n61["The repository's workflows, trusted again<br/><small>Scenario</small>"]:::held
-  n62["Playwright<br/><small>Package</small>"]:::held
-  n63["The next version<br/><small>Shipment</small>"]:::held
-  n63 -->|Ships| n0
+  n38["Keys as their people publish them<br/><small>Scenario</small>"]:::held
+  n39["Keys not as published<br/><small>Scenario</small>"]:::held
+  n40["A page exported<br/><small>Scenario</small>"]:::held
+  n41["The languages read by the engine<br/><small>Scenario</small>"]:::held
+  n42["The device, in memory<br/><small>Scenario</small>"]:::held
+  n43["A person's tokens judged as decided<br/><small>Scenario</small>"]:::held
+  n44["An environment kept in memory<br/><small>Scenario</small>"]:::held
+  n45["The address of a person's commits, asked and prepared<br/><small>Scenario</small>"]:::held
+  n46["Git's settings kept in memory<br/><small>Scenario</small>"]:::held
+  n47["A workspace prepared to sign as its person<br/><small>Scenario</small>"]:::held
+  n48["A workspace signs as its person, or says why not<br/><small>Scenario</small>"]:::held
+  n49["Members given as decided<br/><small>Scenario</small>"]:::held
+  n50["Merged by a person, played<br/><small>Scenario</small>"]:::held
+  n51["Merged unless people decided, played<br/><small>Scenario</small>"]:::held
+  n52["Merged when it holds, played<br/><small>Scenario</small>"]:::held
+  n53["A repository kept in memory<br/><small>Scenario</small>"]:::held
+  n54["What a dry run says it would do<br/><small>Scenario</small>"]:::held
+  n55["Runs that cannot be read<br/><small>Scenario</small>"]:::held
+  n56["The workflow, trusted again once refused<br/><small>Scenario</small>"]:::held
+  n57["A token typed where it lives<br/><small>Scenario</small>"]:::held
+  n58["trame dev serves the page<br/><small>Scenario</small>"]:::held
+  n59["Running, in memory<br/><small>Scenario</small>"]:::held
+  n60["A project's history, where it decides<br/><small>Scenario</small>"]:::held
+  n61["A command's line read, its answer written<br/><small>Scenario</small>"]:::held
+  n62["The tooling, in memory<br/><small>Scenario</small>"]:::held
+  n63["Documents without a format<br/><small>Scenario</small>"]:::held
+  n64["The repository, brought onto npm<br/><small>Scenario</small>"]:::held
+  n65["The repository, published<br/><small>Scenario</small>"]:::held
+  n66["The repository's workflows, trusted again<br/><small>Scenario</small>"]:::held
+  n67["Playwright<br/><small>Package</small>"]:::held
+  n68["The next version<br/><small>Shipment</small>"]:::held
+  n68 -->|Ships| n0
   classDef held fill:#e1f1e7,stroke:#26734a,color:#17202a
   classDef blocked fill:#fbf0d9,stroke:#9a6200,color:#17202a
   classDef violated fill:#f9e3e1,stroke:#ad2a22,color:#17202a
@@ -105,14 +110,14 @@ flowchart TB
 | 13 | prove | [A repository is set by its project's graph](repository.md#RepositoryThroughItsApi) | — | [Its decisions applied](sdlc.md#DecisionsApplied) via [An environment compared with its settings](repository.md#EnvironmentCompared) | **held** |  |
 | 14 | prove | [What a run kept comes back by a pull request](repository.md#RunsBroughtBack) | — | [Its decisions applied](sdlc.md#DecisionsApplied) via [The artefact that keeps a shipment's evidence](repository.md#EvidenceArtefacts) | **held** |  |
 | 15 | prove | [Git's settings, read where the person works](repository.md#GitReadWhereThePersonWorks) | — | [Its decisions applied](sdlc.md#DecisionsApplied) via [Git's configuration of the workspace](repository.md#GitConfigOfTheWorkspace) | **held** |  |
-| 16 | prove | [A page carries its day; its history is where the repository keeps it](repository.md#HistoryWhereTheRepositoryKeepsIt) | — | [Its decisions applied](sdlc.md#DecisionsApplied) via [A project's history on GitHub](repository.md#HistoryOnGitHub) | **held** |  |
-| 17 | prove | [How a pull request merges is a strategy](repository.md#MergingAsStrategies) | — | [Its decisions applied](sdlc.md#DecisionsApplied) via [Merged by a person](repository.md#MergedByAPerson) | **held** |  |
-| 18 | prove | [A token typed where it lives](repository.md#TokenTypedWhereItLives) | — | [Its decisions applied](sdlc.md#DecisionsApplied) via [The files tokens live in, on the machine](repository.md#TokenFileOnTheMachine) | **held** |  |
-| 19 | prove | [A command that keeps running asks the machine through ports](running.md#RunningThroughPorts) | — | [Its decisions applied](sdlc.md#DecisionsApplied) via [A clock stopped](running.md#ClockStopped) | **held** |  |
-| 20 | prove | [Every way of merging is played](scenarios.md#EachWayOfMergingPlayed) | — | [Its decisions applied](sdlc.md#DecisionsApplied) via [Each way of merging where it is played](scenarios.md#ByAPersonPlayed) | **held** |  |
-| 21 | prove | [How the library's scenarios run](scenarios.md#HowTheScenariosRun) | — | [Its decisions applied](sdlc.md#DecisionsApplied) via [The project of the onboarding's scenario, compiled by the engine that plays it](scenarios.md#CompiledByTheEngine) | **held** |  |
-| 22 | prove | [Members kept in memory, in the scenarios](scenarios.md#MembersPlayedInMemory) | — | [Its decisions applied](sdlc.md#DecisionsApplied) via [The members of the scenarios](scenarios.md#MembersOfTheScenarios) | **held** |  |
-| 23 | prove | [The SDLC's tooling is realized once](tooling.md#ToolingAsPorts) | — | [Its decisions applied](sdlc.md#DecisionsApplied) via [A browser kept in memory](tooling.md#BrowserInMemory) | **held** |  |
+| 16 | prove | [How a pull request merges is a strategy](repository.md#MergingAsStrategies) | — | [Its decisions applied](sdlc.md#DecisionsApplied) via [Merged by a person](repository.md#MergedByAPerson) | **held** |  |
+| 17 | prove | [A token typed where it lives](repository.md#TokenTypedWhereItLives) | — | [Its decisions applied](sdlc.md#DecisionsApplied) via [The files tokens live in, on the machine](repository.md#TokenFileOnTheMachine) | **held** |  |
+| 18 | prove | [A command that keeps running asks the machine through ports](running.md#RunningThroughPorts) | — | [Its decisions applied](sdlc.md#DecisionsApplied) via [A clock stopped](running.md#ClockStopped) | **held** |  |
+| 19 | prove | [Every way of merging is played](scenarios.md#EachWayOfMergingPlayed) | — | [Its decisions applied](sdlc.md#DecisionsApplied) via [Each way of merging where it is played](scenarios.md#ByAPersonPlayed) | **held** |  |
+| 20 | prove | [How the library's scenarios run](scenarios.md#HowTheScenariosRun) | — | [Its decisions applied](sdlc.md#DecisionsApplied) via [The project of the onboarding's scenario, compiled by the engine that plays it](scenarios.md#CompiledByTheEngine) | **held** |  |
+| 21 | prove | [Members kept in memory, in the scenarios](scenarios.md#MembersPlayedInMemory) | — | [Its decisions applied](sdlc.md#DecisionsApplied) via [The members of the scenarios](scenarios.md#MembersOfTheScenarios) | **held** |  |
+| 22 | prove | [The SDLC's tooling is realized once](tooling.md#ToolingAsPorts) | — | [Its decisions applied](sdlc.md#DecisionsApplied) via [A browser kept in memory](tooling.md#BrowserInMemory) | **held** |  |
+| 23 | prove | [A page carries its day; its history is where the repository keeps it](repository.md#HistoryWhereTheRepositoryKeepsIt) | — | [Its decisions applied](sdlc.md#DecisionsApplied) via [A place of earlier versions, decided](tooling.md#EarlierPlace) | **held** |  |
 | 24 | prove | [Who calls, kept in memory](scenarios.md#CallerKeptInMemory) | — | [Its functions verified](sdlc.md#FunctionsVerified) via [The caller kept in memory](access.md#CallerInMemory) | **held** |  |
 | 25 | prove | [Seeded draws keep their promise](scenarios.md#DrawsKeepTheirPromise) | — | [Its functions verified](sdlc.md#FunctionsVerified) via [Seeded draws](algorithms.md#SeededDraws) | **held** |  |
 | 26 | prove | [A run brought back only when GitHub attests it](scenarios.md#RunsBroughtBackWhenAttested) | — | [Its functions verified](sdlc.md#FunctionsVerified) via [Bring a run back](commands.md#BringBack) | **held** |  |
@@ -130,32 +135,37 @@ flowchart TB
 | 38 | prove | [Without a build, a plan says so](../.trame/commands/docs/scenarios.md#PlanWithoutABuild) | — | [Its functions verified](sdlc.md#FunctionsVerified) via [A project compiled by the engine that plays the scenario](engine.md#ProjectCompiledHere) | **held** |  |
 | 39 | prove | [A snapshot writes the graph in force](../.trame/commands/docs/scenarios.md#SnapshotTaken) | — | [Its functions verified](sdlc.md#FunctionsVerified) via [A project compiled by the engine that plays the scenario](engine.md#ProjectCompiledHere) | **held** |  |
 | 40 | prove | [A view answers its document](../.trame/commands/docs/scenarios.md#ViewAnswersItsDocument) | — | [Its functions verified](sdlc.md#FunctionsVerified) via [A project compiled by the engine that plays the scenario](engine.md#ProjectCompiledHere) | **held** |  |
-| 41 | prove | [A page exported](../.trame/commands/docs/scenarios.md#PageExported) | — | [Its functions verified](sdlc.md#FunctionsVerified) via [Read by the engine](engine.md#ReadByTheEngine) | **held** |  |
-| 42 | prove | [The languages read by the engine](scenarios.md#LanguagesRead) | — | [Its functions verified](sdlc.md#FunctionsVerified) via [Read by the engine](engine.md#ReadByTheEngine) | **held** |  |
-| 43 | prove | [The device, in memory](scenarios.md#DeviceInMemory) | — | [Its functions verified](sdlc.md#FunctionsVerified) via [The screen kept awake, in memory](platform.md#AwakeInMemory) | **held** |  |
-| 44 | prove | [A person's tokens judged as decided](scenarios.md#AccessJudgedOnItsCases) | — | [Its functions verified](sdlc.md#FunctionsVerified) via [A person's access judged](repository.md#AccessJudged) | **held** |  |
-| 45 | prove | [An environment kept in memory](scenarios.md#EnvironmentInMemoryKeeps) | — | [Its functions verified](sdlc.md#FunctionsVerified) via [An environment compared with its settings](repository.md#EnvironmentCompared) | **held** |  |
-| 46 | prove | [Git's settings kept in memory](scenarios.md#GitSettingsAsSet) | — | [Its functions verified](sdlc.md#FunctionsVerified) via [Git's settings in memory](repository.md#GitSettingsInMemory) | **held** |  |
-| 47 | prove | [A project's history on GitHub](scenarios.md#HistoryOnGitHubPlayed) | — | [Its functions verified](sdlc.md#FunctionsVerified) via [A project's history on GitHub](repository.md#HistoryOnGitHub) | **held** |  |
-| 48 | prove | [Members given as decided](scenarios.md#MembersGivenAsDecided) | — | [Its functions verified](sdlc.md#FunctionsVerified) via [Members compared with what the roles give](repository.md#MembersCompared) | **held** |  |
-| 49 | prove | [Merged by a person, played](scenarios.md#MergedByAPersonPlayed) | — | [Its functions verified](sdlc.md#FunctionsVerified) via [Merged by a person](repository.md#MergedByAPerson) | **held** |  |
-| 50 | prove | [Merged unless people decided, played](scenarios.md#MergedUnlessDecidedPlayed) | — | [Its functions verified](sdlc.md#FunctionsVerified) via [Merged once it holds, unless people decided](repository.md#MergedUnlessDecided) | **held** |  |
-| 51 | prove | [Merged when it holds, played](scenarios.md#MergedWhenItHoldsPlayed) | — | [Its functions verified](sdlc.md#FunctionsVerified) via [Merged when it holds](repository.md#MergedWhenItHolds) | **held** |  |
-| 52 | prove | [A repository kept in memory](scenarios.md#RepositoryInMemoryKeeps) | — | [Its functions verified](sdlc.md#FunctionsVerified) via [A repository compared with its settings](repository.md#RepositoryCompared) | **held** |  |
-| 53 | prove | [What a dry run says it would do](../.trame/npm/docs/scenarios.md#DryRunsSayWhatTheyWould) | — | [Its functions verified](sdlc.md#FunctionsVerified) via [Runs kept in memory](repository.md#RunsInMemory) | **held** |  |
-| 54 | prove | [Runs that cannot be read](../.trame/npm/docs/scenarios.md#RunsUnreadSaid) | — | [Its functions verified](sdlc.md#FunctionsVerified) via [Runs kept in memory](repository.md#RunsInMemory) | **held** |  |
-| 55 | prove | [The workflow, trusted again once refused](../.trame/npm/docs/scenarios.md#TrustedAgainOnceRefused) | — | [Its functions verified](sdlc.md#FunctionsVerified) via [Runs kept in memory](repository.md#RunsInMemory) | **held** |  |
-| 56 | prove | [A token typed where it lives](scenarios.md#TokenTypedAndWritten) | — | [Its functions verified](sdlc.md#FunctionsVerified) via [A token's file, prepared](repository.md#TokenFilePrepared) | **held** |  |
-| 57 | prove | [trame dev serves the page](../.trame/commands/docs/scenarios.md#DevServesThePage) | — | [Its functions verified](sdlc.md#FunctionsVerified) via [A clock stopped](running.md#ClockStopped) | **held** |  |
-| 58 | prove | [Running, in memory](scenarios.md#RunningInMemory) | — | [Its functions verified](sdlc.md#FunctionsVerified) via [A clock stopped](running.md#ClockStopped) | **held** |  |
-| 59 | prove | [A command's line read, its answer written](scenarios.md#LinesReadAnswersWritten) | — | [Its functions verified](sdlc.md#FunctionsVerified) via [Documents in JSON](tooling.md#AnswersInJson) | **held** |  |
-| 60 | prove | [The tooling, in memory](scenarios.md#ToolingInMemory) | — | [Its functions verified](sdlc.md#FunctionsVerified) via [A browser kept in memory](tooling.md#BrowserInMemory) | **held** |  |
-| 61 | prove | [Documents without a format](scenarios.md#NoFormatChosen) | — | [Its functions verified](sdlc.md#FunctionsVerified) via [A command's line, read](tooling.md#CommandLineRead) | **held** |  |
-| 62 | prove | [The repository, brought onto npm](../.trame/npm/docs/scenarios.md#RepositoryOntoNpm) | — | [Its functions verified](sdlc.md#FunctionsVerified) via [Programs run in memory](tooling.md#ProgramRunsInMemory) | **held** |  |
-| 63 | prove | [The repository, published](../.trame/npm/docs/scenarios.md#RepositoryPublished) | — | [Its functions verified](sdlc.md#FunctionsVerified) via [Programs run in memory](tooling.md#ProgramRunsInMemory) | **held** |  |
-| 64 | prove | [The repository's workflows, trusted again](../.trame/npm/docs/scenarios.md#RepositoryTrusted) | — | [Its functions verified](sdlc.md#FunctionsVerified) via [Programs run in memory](tooling.md#ProgramRunsInMemory) | **held** |  |
-| 65 | prove | [Playwright](tooling.md#PlaywrightPackage) | — | [Its packages safe](sdlc.md#PackagesSafe) via [Chromium, driven by Playwright](tooling.md#PlaywrightBrowser) | **held** | 1 December 2026 by   |
-| 66 | record | [The next version](sdlc.md#NextVersion) | — | — | **held** | 29 December 2026 by claude `evidence/shipments/NextVersion-2026-12-29-5339d8a0.json` |
+| 41 | prove | [Keys as their people publish them](../.trame/signatures/docs/keys.md#KeysAsTheirPeoplePublish) | — | [Its functions verified](sdlc.md#FunctionsVerified) via [A project compiled by the engine that plays the scenario](engine.md#ProjectCompiledHere) | **held** |  |
+| 42 | prove | [Keys not as published](../.trame/signatures/docs/keys.md#KeysNotAsPublished) | — | [Its functions verified](sdlc.md#FunctionsVerified) via [A project compiled by the engine that plays the scenario](engine.md#ProjectCompiledHere) | **held** |  |
+| 43 | prove | [A page exported](../.trame/commands/docs/scenarios.md#PageExported) | — | [Its functions verified](sdlc.md#FunctionsVerified) via [Read by the engine](engine.md#ReadByTheEngine) | **held** |  |
+| 44 | prove | [The languages read by the engine](scenarios.md#LanguagesRead) | — | [Its functions verified](sdlc.md#FunctionsVerified) via [Read by the engine](engine.md#ReadByTheEngine) | **held** |  |
+| 45 | prove | [The device, in memory](scenarios.md#DeviceInMemory) | — | [Its functions verified](sdlc.md#FunctionsVerified) via [The screen kept awake, in memory](platform.md#AwakeInMemory) | **held** |  |
+| 46 | prove | [A person's tokens judged as decided](scenarios.md#AccessJudgedOnItsCases) | — | [Its functions verified](sdlc.md#FunctionsVerified) via [A person's access judged](repository.md#AccessJudged) | **held** |  |
+| 47 | prove | [An environment kept in memory](scenarios.md#EnvironmentInMemoryKeeps) | — | [Its functions verified](sdlc.md#FunctionsVerified) via [An environment compared with its settings](repository.md#EnvironmentCompared) | **held** |  |
+| 48 | prove | [The address of a person's commits, asked and prepared](../.trame/github/docs/scenarios.md#AddressAsGitHubVerifies) | — | [Its functions verified](sdlc.md#FunctionsVerified) via [Git's settings in memory](repository.md#GitSettingsInMemory) | **held** |  |
+| 49 | prove | [Git's settings kept in memory](scenarios.md#GitSettingsAsSet) | — | [Its functions verified](sdlc.md#FunctionsVerified) via [Git's settings in memory](repository.md#GitSettingsInMemory) | **held** |  |
+| 50 | prove | [A workspace prepared to sign as its person](../.trame/signatures/docs/workspace.md#WorkspacePreparedToSign) | — | [Its functions verified](sdlc.md#FunctionsVerified) via [Git's settings in memory](repository.md#GitSettingsInMemory) | **held** |  |
+| 51 | prove | [A workspace signs as its person, or says why not](../.trame/signatures/docs/workspace.md#WorkspaceSignsAsItsPerson) | — | [Its functions verified](sdlc.md#FunctionsVerified) via [Git's settings in memory](repository.md#GitSettingsInMemory) | **held** |  |
+| 52 | prove | [Members given as decided](scenarios.md#MembersGivenAsDecided) | — | [Its functions verified](sdlc.md#FunctionsVerified) via [Members compared with what the roles give](repository.md#MembersCompared) | **held** |  |
+| 53 | prove | [Merged by a person, played](scenarios.md#MergedByAPersonPlayed) | — | [Its functions verified](sdlc.md#FunctionsVerified) via [Merged by a person](repository.md#MergedByAPerson) | **held** |  |
+| 54 | prove | [Merged unless people decided, played](scenarios.md#MergedUnlessDecidedPlayed) | — | [Its functions verified](sdlc.md#FunctionsVerified) via [Merged once it holds, unless people decided](repository.md#MergedUnlessDecided) | **held** |  |
+| 55 | prove | [Merged when it holds, played](scenarios.md#MergedWhenItHoldsPlayed) | — | [Its functions verified](sdlc.md#FunctionsVerified) via [Merged when it holds](repository.md#MergedWhenItHolds) | **held** |  |
+| 56 | prove | [A repository kept in memory](scenarios.md#RepositoryInMemoryKeeps) | — | [Its functions verified](sdlc.md#FunctionsVerified) via [A repository compared with its settings](repository.md#RepositoryCompared) | **held** |  |
+| 57 | prove | [What a dry run says it would do](../.trame/npm/docs/scenarios.md#DryRunsSayWhatTheyWould) | — | [Its functions verified](sdlc.md#FunctionsVerified) via [Runs kept in memory](repository.md#RunsInMemory) | **held** |  |
+| 58 | prove | [Runs that cannot be read](../.trame/npm/docs/scenarios.md#RunsUnreadSaid) | — | [Its functions verified](sdlc.md#FunctionsVerified) via [Runs kept in memory](repository.md#RunsInMemory) | **held** |  |
+| 59 | prove | [The workflow, trusted again once refused](../.trame/npm/docs/scenarios.md#TrustedAgainOnceRefused) | — | [Its functions verified](sdlc.md#FunctionsVerified) via [Runs kept in memory](repository.md#RunsInMemory) | **held** |  |
+| 60 | prove | [A token typed where it lives](scenarios.md#TokenTypedAndWritten) | — | [Its functions verified](sdlc.md#FunctionsVerified) via [A token's file, prepared](repository.md#TokenFilePrepared) | **held** |  |
+| 61 | prove | [trame dev serves the page](../.trame/commands/docs/scenarios.md#DevServesThePage) | — | [Its functions verified](sdlc.md#FunctionsVerified) via [A clock stopped](running.md#ClockStopped) | **held** |  |
+| 62 | prove | [Running, in memory](scenarios.md#RunningInMemory) | — | [Its functions verified](sdlc.md#FunctionsVerified) via [A clock stopped](running.md#ClockStopped) | **held** |  |
+| 63 | prove | [A project's history, where it decides](scenarios.md#HistoryOnGitHubPlayed) | — | [Its functions verified](sdlc.md#FunctionsVerified) via [Where the scenarios' project decides its history is](scenarios.md#ScenarioEarlierPlace) | **held** |  |
+| 64 | prove | [A command's line read, its answer written](scenarios.md#LinesReadAnswersWritten) | — | [Its functions verified](sdlc.md#FunctionsVerified) via [Documents in JSON](tooling.md#AnswersInJson) | **held** |  |
+| 65 | prove | [The tooling, in memory](scenarios.md#ToolingInMemory) | — | [Its functions verified](sdlc.md#FunctionsVerified) via [A browser kept in memory](tooling.md#BrowserInMemory) | **held** |  |
+| 66 | prove | [Documents without a format](scenarios.md#NoFormatChosen) | — | [Its functions verified](sdlc.md#FunctionsVerified) via [A command's line, read](tooling.md#CommandLineRead) | **held** |  |
+| 67 | prove | [The repository, brought onto npm](../.trame/npm/docs/scenarios.md#RepositoryOntoNpm) | — | [Its functions verified](sdlc.md#FunctionsVerified) via [Programs run in memory](tooling.md#ProgramRunsInMemory) | **held** |  |
+| 68 | prove | [The repository, published](../.trame/npm/docs/scenarios.md#RepositoryPublished) | — | [Its functions verified](sdlc.md#FunctionsVerified) via [Programs run in memory](tooling.md#ProgramRunsInMemory) | **held** |  |
+| 69 | prove | [The repository's workflows, trusted again](../.trame/npm/docs/scenarios.md#RepositoryTrusted) | — | [Its functions verified](sdlc.md#FunctionsVerified) via [Programs run in memory](tooling.md#ProgramRunsInMemory) | **held** |  |
+| 70 | prove | [Playwright](tooling.md#PlaywrightPackage) | — | [Its packages safe](sdlc.md#PackagesSafe) via [Chromium, driven by Playwright](tooling.md#PlaywrightBrowser) | **held** | 1 December 2026 by   |
+| 71 | record | [The next version](sdlc.md#NextVersion) | — | — | **held** | 29 December 2026 by claude `evidence/shipments/NextVersion-2026-12-29-6f081273.json` |
 
 `trame ship NextVersion --by <name>`
 
@@ -229,6 +239,6 @@ flowchart TB
 | 3 | prove | The foundations | itself | every shipment: no literal in a body, a sound graph | **held** |  |
 | 4 | prove | [The npm workflow](sdlc.md#NpmWorkflow) | — | the shipment | **held** | 29 December 2026 by claude  |
 | 5 | prove | [The pull requests' workflow](sdlc.md#PullRequestWorkflow) | — | the shipment | **held** | 29 December 2026 by claude  |
-| 6 | record | [The files that run it elsewhere](sdlc.md#RunnersWritten) | — | — | **held** | 29 December 2026 by claude `evidence/shipments/RunnersWritten-2026-12-29-f156c0db.json` |
+| 6 | record | [The files that run it elsewhere](sdlc.md#RunnersWritten) | — | — | **held** | 29 December 2026 by claude `evidence/shipments/RunnersWritten-2026-12-29-c6997f79.json` |
 
 `trame ship RunnersWritten --by <name>`

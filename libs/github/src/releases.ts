@@ -70,3 +70,16 @@ export const R0_5_0 = release({
   language: "shared",
   serves: [GitHubAProvider],
 })
+
+/**
+ * Version 0.6.0
+ */
+export const R0_6_0 = release({
+  owner: "trame",
+  version: "0.6.0",
+  date: "2026-12-29",
+  what: "GitHub's adapters, moved from std: its API and command line for a repository (GitHubCliRepository), its pull requests and their automatic merge (GitHubCliPullRequests, AutoMergeByGitHubCli, AutoMergeInAClaudeSession), the runs of its workflows (GitHubCliRuns), a project's history on its site (HistoryOnGitHub, PlaceOnGitHubSettings), with the standards they cite; the composition GitHubFromAMachine (ADR AdaptersOfGitHub, GitHubTakenWhole)",
+  fingerprint: "de176cb51dc57b3d",
+  language: "shared",
+  serves: [GitHubAProvider],
+})

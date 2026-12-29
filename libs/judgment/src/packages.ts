@@ -9,14 +9,14 @@ import { VersionsThatHold } from "./product"
  * Trame
  * The language the library is written in, at the generation the repository runs, by its path.
  */
-export const Language = pkg({ owner: "trame", packageName: "trame", version: "188", joins: "language", at: "../../generations/g188", serves: [VersionsThatHold] })
+export const Language = pkg({ owner: "trame", packageName: "trame", version: "189", joins: "language", at: "../../generations/g189", serves: [VersionsThatHold] })
 
 /**
  * std
  * The library the judgment is written with: the operations its bodies share, the patterns its choices follow, the
  * standards it cites.
  */
-export const StandardLibrary = pkg({ owner: "trame", packageName: "std", version: "0.68.0", joins: "library", at: "../../std/releases/0.68.0", serves: [VersionsThatHold] })
+export const StandardLibrary = pkg({ owner: "trame", packageName: "std", version: "0.69.0", joins: "library", at: "../../std/releases/0.69.0", serves: [VersionsThatHold] })
 
 /**
  * The library of continuous integration
@@ -41,7 +41,7 @@ export const People = pkg({
  * commands
  * The commands every project runs, which the library takes.
  */
-export const commandsLibrary = pkg({ owner: "trame", packageName: "commands", version: "0.10.0", joins: "library", at: "../commands/releases/0.10.0", serves: [VersionsThatHold] })
+export const commandsLibrary = pkg({ owner: "trame", packageName: "commands", version: "0.11.0", joins: "library", at: "../commands/releases/0.11.0", serves: [VersionsThatHold] })
 
 /**
  * documents

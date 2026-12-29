@@ -19,11 +19,17 @@
       "#documents/*": [
         "./.trame/documents/src/*"
       ],
+      "#github/*": [
+        "./.trame/github/src/*"
+      ],
       "#judgment/*": [
         "./.trame/judgment/src/*"
       ],
       "#npm/*": [
         "./.trame/npm/src/*"
+      ],
+      "#signatures/*": [
+        "./.trame/signatures/src/*"
       ],
       "#team/*": [
         "./.trame/team/src/*"

@@ -10,7 +10,7 @@ import { PractiseGuided } from "./product"
  * The language Poselia is written in, at the generation it pins: reached by its path in Trame's repository.
  */
 export const Language = pkg({
-  owner: "ghalaax", packageName: "trame", version: "188", joins: "language", from: "path", at: "../../generations/g188",
+  owner: "ghalaax", packageName: "trame", version: "189", joins: "language", from: "path", at: "../../generations/g189",
   serves: [PractiseGuided],
 })
 
@@ -19,7 +19,7 @@ export const Language = pkg({
  * The structures, standards, ports of the device and of the SDLC Poselia builds on.
  */
 export const StandardLibrary = pkg({
-  owner: "ghalaax", packageName: "std", version: "0.68.0", joins: "library", from: "path", at: "../../std/releases/0.68.0",
+  owner: "ghalaax", packageName: "std", version: "0.69.0", joins: "library", from: "path", at: "../../std/releases/0.69.0",
   serves: [PractiseGuided],
 })
 
@@ -74,3 +74,16 @@ export const MachineQuestions = pkg({
  * library, which left std at 0.35.0 (P4), at the version the project uses.
  */
 export const Judgment = pkg({ owner: "trame", packageName: "judgment", version: "0.8.0", joins: "library", from: "path", at: "../../libs/judgment/releases/0.8.0", serves: [PractiseGuided] })
+
+/**
+ * GitHub
+ * The library of GitHub's adapters: the repository's settings and the runs Poselia brings back, read by GitHub's
+ * command line (libs/github 0.6.0, which std held until 0.69.0).
+ */
+export const GitHubLibrary = pkg({ owner: "trame", packageName: "github", version: "0.6.0", joins: "library", from: "path", at: "../../libs/github/releases/0.6.0", serves: [PractiseGuided] })
+
+/**
+ * Signatures
+ * How evidence is sealed and the keys a person signs with, which libs/github reads.
+ */
+export const SignaturesLibrary = pkg({ owner: "trame", packageName: "signatures", version: "0.7.0", joins: "library", from: "path", at: "../../libs/signatures/releases/0.7.0", serves: [PractiseGuided] })

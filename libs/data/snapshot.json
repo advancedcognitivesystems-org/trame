@@ -157,9 +157,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "trame",
-        "version": "188",
+        "version": "189",
         "joins": "language",
-        "at": "../../generations/g188"
+        "at": "../../generations/g189"
       }
     },
     {
@@ -182,9 +182,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "std",
-        "version": "0.68.0",
+        "version": "0.69.0",
         "joins": "library",
-        "at": "../../std/releases/0.68.0"
+        "at": "../../std/releases/0.69.0"
       }
     },
     {
@@ -2094,9 +2094,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "commands",
-        "version": "0.10.0",
+        "version": "0.11.0",
         "joins": "library",
-        "at": "../commands/releases/0.10.0"
+        "at": "../commands/releases/0.11.0"
       }
     },
     {
@@ -2122,6 +2122,37 @@
       }
     },
     {
+      "id": "taken.githubLibrary",
+      "kind": "package",
+      "title": "github",
+      "fields": {
+        "owner": "trame",
+        "packageName": "github",
+        "version": "0.6.0",
+        "joins": "library",
+        "at": "../github/releases/0.6.0"
+      }
+    },
+    {
+      "id": "taken.GitHubTaken",
+      "kind": "binding",
+      "title": "What libs/github offers, taken: GitHubFromAMachine",
+      "fields": {
+        "owner": "trame",
+        "context": "Every library publishes on npm with libs/npm's command, whose npm-trust reads the runs of the library's workflows: on GitHub, by its command line."
+      }
+    },
+    {
+      "id": "taken.GitHubTakenFromItsLibrary",
+      "kind": "adr",
+      "title": "GitHub taken from its library",
+      "fields": {
+        "owner": "trame",
+        "context": "libs/npm's command reads the runs of the project's workflows through std's port Runs, and chooses no provider (libs/npm 0.7.0).",
+        "consequences": "The project takes libs/github's GitHubFromAMachine where its commands run, and adopts its decision."
+      }
+    },
+    {
       "id": "taken.Local",
       "kind": "environment",
       "title": "Local",
@@ -2136,9 +2167,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "npm",
-        "version": "0.6.0",
+        "version": "0.7.0",
         "joins": "library",
-        "at": "../npm/releases/0.6.0"
+        "at": "../npm/releases/0.7.0"
       }
     },
     {
@@ -2159,6 +2190,18 @@
       "fields": {
         "owner": "trame",
         "context": "Each project publishes its own versions: the command reads the project at hand, and asks npm through the source of its origin, npm itself on a machine."
+      }
+    },
+    {
+      "id": "taken.signaturesLibrary",
+      "kind": "package",
+      "title": "signatures",
+      "fields": {
+        "owner": "trame",
+        "packageName": "signatures",
+        "version": "0.7.0",
+        "joins": "library",
+        "at": "../signatures/releases/0.7.0"
       }
     },
     {
@@ -3437,6 +3480,26 @@
       "kind": "serves"
     },
     {
+      "from": "taken.githubLibrary",
+      "to": "product.DataDescribedOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "taken.GitHubTaken",
+      "to": "taken.Local",
+      "kind": "environments"
+    },
+    {
+      "from": "taken.GitHubTakenFromItsLibrary",
+      "to": "product.DataDescribedOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "taken.GitHubTakenFromItsLibrary",
+      "to": "taken.GitHubTaken",
+      "kind": "appliedBy"
+    },
+    {
       "from": "taken.npmLibrary",
       "to": "product.DataDescribedOnce",
       "kind": "serves"
@@ -3450,6 +3513,11 @@
       "from": "taken.PublishedTaken",
       "to": "taken.Local",
       "kind": "environments"
+    },
+    {
+      "from": "taken.signaturesLibrary",
+      "to": "product.DataDescribedOnce",
+      "kind": "serves"
     },
     {
       "from": "taken.TakenFromTheLibraries",

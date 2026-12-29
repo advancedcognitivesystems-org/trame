@@ -4,7 +4,7 @@
 
 | Owner | To decide or settle | Errors | To watch | Owns |
 |---|---|---|---|---|
-| trame | 0 | 0 | 4 | 38 |
+| trame | 0 | 0 | 4 | 42 |
 
 <a id="trame"></a>
 
@@ -54,8 +54,12 @@
 | [commands](taken.md#commandsLibrary) | Package |  |
 | [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken) | Technical choice | **held** |
 | [documents](taken.md#documentsLibrary) | Package |  |
+| [github](taken.md#githubLibrary) | Package |  |
+| [What libs/github offers, taken: GitHubFromAMachine](taken.md#GitHubTaken) | Technical choice |  |
+| [GitHub taken from its library](taken.md#GitHubTakenFromItsLibrary) | Architecture decision |  |
 | [Local](taken.md#Local) | Environment |  |
 | [npm](taken.md#npmLibrary) | Package |  |
 | [What the libraries offer, taken: ThePageInABrowser](taken.md#PageTaken) | Technical choice | **held** |
 | [What libs/npm offers, taken: PublishedFromAMachine](taken.md#PublishedTaken) | Technical choice | **unknown** |
+| [signatures](taken.md#signaturesLibrary) | Package |  |
 | [Taken from the libraries](taken.md#TakenFromTheLibraries) | Architecture decision | **unknown** |

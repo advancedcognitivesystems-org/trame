@@ -76,6 +76,7 @@ What a component's program asks before the body of an entry point whose audience
 | [Seeded tables](../.trame/data/docs/scenarios.md#SeededTables) | none | — |
 | [Test](../.trame/data/docs/scenarios.md#Test) | none | — |
 | [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
+| [Test](../.trame/github/docs/scenarios.md#Test) | none | — |
 | [Strict](../.trame/judgment/docs/scenarios.md#Strict) | none | — |
 | [Test](../.trame/judgment/docs/scenarios.md#Test) | none | — |
 | [Test](../.trame/npm/docs/scenarios.md#Test) | none | — |
@@ -87,6 +88,8 @@ What a component's program asks before the body of an entry point whose audience
 | [A provider](scenarios.md#ProviderTest) | [Admitted by identity and roles](#AdmittedByRoles) | [A provider in memory](scenarios.md#ProviderInMemory) |
 | [A provider trusted for its people alone](scenarios.md#ProviderUnroled) | [Admitted by identity and roles](#AdmittedByRoles) | [A provider in memory](scenarios.md#ProviderInMemory) |
 | [Test](scenarios.md#Test) | [Admitted by identity and roles](#AdmittedByRoles) | [Accounts on a database in memory](scenarios.md#AccountsInMemory) |
+| [On the machine](../.trame/signatures/docs/scenarios.md#OnTheMachine) | none | — |
+| [Test](../.trame/signatures/docs/scenarios.md#Test) | none | — |
 | [Merged by a person](../.trame/std/docs/scenarios.md#MergingByAPerson) | none | — |
 | [Test](../.trame/std/docs/scenarios.md#Test) | none | — |
 | [Merged when it holds](../.trame/std/docs/scenarios.md#WhenItHolds) | none | — |
@@ -116,6 +119,7 @@ What a rule of a product that guards an entry point is (C7, part 2): given who c
 | [Seeded tables](../.trame/data/docs/scenarios.md#SeededTables) | none | — |
 | [Test](../.trame/data/docs/scenarios.md#Test) | none | — |
 | [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
+| [Test](../.trame/github/docs/scenarios.md#Test) | none | — |
 | [Strict](../.trame/judgment/docs/scenarios.md#Strict) | none | — |
 | [Test](../.trame/judgment/docs/scenarios.md#Test) | none | — |
 | [Test](../.trame/npm/docs/scenarios.md#Test) | none | — |
@@ -127,6 +131,8 @@ What a rule of a product that guards an entry point is (C7, part 2): given who c
 | [A provider](scenarios.md#ProviderTest) | none | — |
 | [A provider trusted for its people alone](scenarios.md#ProviderUnroled) | none | — |
 | [Test](scenarios.md#Test) | none | — |
+| [On the machine](../.trame/signatures/docs/scenarios.md#OnTheMachine) | none | — |
+| [Test](../.trame/signatures/docs/scenarios.md#Test) | none | — |
 | [Merged by a person](../.trame/std/docs/scenarios.md#MergingByAPerson) | none | — |
 | [Test](../.trame/std/docs/scenarios.md#Test) | none | — |
 | [Merged when it holds](../.trame/std/docs/scenarios.md#WhenItHolds) | none | — |

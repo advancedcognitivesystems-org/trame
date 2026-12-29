@@ -56,6 +56,7 @@ A server that answers the requests of a browser on a port of the machine.
 | [Served](../.trame/commands/docs/scenarios.md#Served) | [A server in memory](#ServerInMemory) | [The page, as a project makes it](../.trame/commands/docs/scenarios.md#PageAsAProjectMakesIt) |
 | [Test](../.trame/commands/docs/scenarios.md#Test) | [A server in memory](#ServerInMemory) | [The page, as a project makes it](../.trame/commands/docs/scenarios.md#PageAsAProjectMakesIt) |
 | [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
+| [Test](../.trame/github/docs/scenarios.md#Test) | none | — |
 | [Strict](../.trame/judgment/docs/scenarios.md#Strict) | none | — |
 | [Test](../.trame/judgment/docs/scenarios.md#Test) | none | — |
 | [Test](../.trame/npm/docs/scenarios.md#Test) | none | — |
@@ -63,6 +64,8 @@ A server that answers the requests of a browser on a port of the machine.
 | [Test](scenarios.md#Test) | [A server in memory](#ServerInMemory) | [In memory](scenarios.md#InMemory) |
 | [Merged when it holds](scenarios.md#WhenItHolds) | none | — |
 | [Without formats](scenarios.md#WithoutFormats) | none | — |
+| [On the machine](../.trame/signatures/docs/scenarios.md#OnTheMachine) | none | — |
+| [Test](../.trame/signatures/docs/scenarios.md#Test) | none | — |
 | [Browser](taken.md#Browser) | none | — |
 | [Local](taken.md#Local) | [A server of Node.js](#NodeHttpServing) | [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken) |
 
@@ -85,6 +88,7 @@ In a scenario: what a command printed as it went.
 | [Served](../.trame/commands/docs/scenarios.md#Served) | [Lines kept](#LinesInMemory) | [The page, as a project makes it](../.trame/commands/docs/scenarios.md#PageAsAProjectMakesIt) |
 | [Test](../.trame/commands/docs/scenarios.md#Test) | [Lines kept](#LinesInMemory) | [The page, as a project makes it](../.trame/commands/docs/scenarios.md#PageAsAProjectMakesIt) |
 | [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
+| [Test](../.trame/github/docs/scenarios.md#Test) | none | — |
 | [Strict](../.trame/judgment/docs/scenarios.md#Strict) | none | — |
 | [Test](../.trame/judgment/docs/scenarios.md#Test) | none | — |
 | [Test](../.trame/npm/docs/scenarios.md#Test) | none | — |
@@ -92,6 +96,8 @@ In a scenario: what a command printed as it went.
 | [Test](scenarios.md#Test) | [Lines kept](#LinesInMemory) | [In memory](scenarios.md#InMemory) |
 | [Merged when it holds](scenarios.md#WhenItHolds) | none | — |
 | [Without formats](scenarios.md#WithoutFormats) | none | — |
+| [On the machine](../.trame/signatures/docs/scenarios.md#OnTheMachine) | none | — |
+| [Test](../.trame/signatures/docs/scenarios.md#Test) | none | — |
 | [Browser](taken.md#Browser) | none | — |
 | [Local](taken.md#Local) | none | — |
 
@@ -112,6 +118,7 @@ A line on the terminal while a command runs, rather than once it ends (a server,
 | [Served](../.trame/commands/docs/scenarios.md#Served) | [Lines kept](#LinesInMemory) | [The page, as a project makes it](../.trame/commands/docs/scenarios.md#PageAsAProjectMakesIt) |
 | [Test](../.trame/commands/docs/scenarios.md#Test) | [Lines kept](#LinesInMemory) | [The page, as a project makes it](../.trame/commands/docs/scenarios.md#PageAsAProjectMakesIt) |
 | [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
+| [Test](../.trame/github/docs/scenarios.md#Test) | none | — |
 | [Strict](../.trame/judgment/docs/scenarios.md#Strict) | none | — |
 | [Test](../.trame/judgment/docs/scenarios.md#Test) | none | — |
 | [Test](../.trame/npm/docs/scenarios.md#Test) | none | — |
@@ -119,6 +126,8 @@ A line on the terminal while a command runs, rather than once it ends (a server,
 | [Test](scenarios.md#Test) | [Lines kept](#LinesInMemory) | [In memory](scenarios.md#InMemory) |
 | [Merged when it holds](scenarios.md#WhenItHolds) | none | — |
 | [Without formats](scenarios.md#WithoutFormats) | none | — |
+| [On the machine](../.trame/signatures/docs/scenarios.md#OnTheMachine) | none | — |
+| [Test](../.trame/signatures/docs/scenarios.md#Test) | none | — |
 | [Browser](taken.md#Browser) | none | — |
 | [Local](taken.md#Local) | [The standard output](#StandardOutput) | [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken) |
 
@@ -141,6 +150,7 @@ In a scenario: asks the server started in memory for a path, as a browser would.
 | [Served](../.trame/commands/docs/scenarios.md#Served) | [A server in memory](#ServerInMemory) | [The page, as a project makes it](../.trame/commands/docs/scenarios.md#PageAsAProjectMakesIt) |
 | [Test](../.trame/commands/docs/scenarios.md#Test) | [A server in memory](#ServerInMemory) | [The page, as a project makes it](../.trame/commands/docs/scenarios.md#PageAsAProjectMakesIt) |
 | [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
+| [Test](../.trame/github/docs/scenarios.md#Test) | none | — |
 | [Strict](../.trame/judgment/docs/scenarios.md#Strict) | none | — |
 | [Test](../.trame/judgment/docs/scenarios.md#Test) | none | — |
 | [Test](../.trame/npm/docs/scenarios.md#Test) | none | — |
@@ -148,6 +158,8 @@ In a scenario: asks the server started in memory for a path, as a browser would.
 | [Test](scenarios.md#Test) | [A server in memory](#ServerInMemory) | [In memory](scenarios.md#InMemory) |
 | [Merged when it holds](scenarios.md#WhenItHolds) | none | — |
 | [Without formats](scenarios.md#WithoutFormats) | none | — |
+| [On the machine](../.trame/signatures/docs/scenarios.md#OnTheMachine) | none | — |
+| [Test](../.trame/signatures/docs/scenarios.md#Test) | none | — |
 | [Browser](taken.md#Browser) | none | — |
 | [Local](taken.md#Local) | none | — |
 
@@ -168,6 +180,7 @@ The instant it is: when a compilation starts and ends, the time a person reads.
 | [Served](../.trame/commands/docs/scenarios.md#Served) | [A clock stopped](#ClockStopped) | [The page, as a project makes it](../.trame/commands/docs/scenarios.md#PageAsAProjectMakesIt) |
 | [Test](../.trame/commands/docs/scenarios.md#Test) | [A clock stopped](#ClockStopped) | [The page, as a project makes it](../.trame/commands/docs/scenarios.md#PageAsAProjectMakesIt) |
 | [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
+| [Test](../.trame/github/docs/scenarios.md#Test) | none | — |
 | [Strict](../.trame/judgment/docs/scenarios.md#Strict) | none | — |
 | [Test](../.trame/judgment/docs/scenarios.md#Test) | none | — |
 | [Test](../.trame/npm/docs/scenarios.md#Test) | none | — |
@@ -175,6 +188,8 @@ The instant it is: when a compilation starts and ends, the time a person reads.
 | [Test](scenarios.md#Test) | [A clock stopped](#ClockStopped) | [In memory](scenarios.md#InMemory) |
 | [Merged when it holds](scenarios.md#WhenItHolds) | none | — |
 | [Without formats](scenarios.md#WithoutFormats) | none | — |
+| [On the machine](../.trame/signatures/docs/scenarios.md#OnTheMachine) | none | — |
+| [Test](../.trame/signatures/docs/scenarios.md#Test) | none | — |
 | [Browser](taken.md#Browser) | none | — |
 | [Local](taken.md#Local) | [The machine's clock](#MachineClock) | [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken) |
 
@@ -197,6 +212,7 @@ A function called once a time has passed, unless the wait is given up first.
 | [Served](../.trame/commands/docs/scenarios.md#Served) | [The machine's timers](#MachineTimers) | [Waiting as a person would](../.trame/commands/docs/scenarios.md#WaitingOnTheMachine) |
 | [Test](../.trame/commands/docs/scenarios.md#Test) | [The machine's timers](#MachineTimers) | [Waiting as a person would](../.trame/commands/docs/scenarios.md#WaitingOnTheMachine) |
 | [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
+| [Test](../.trame/github/docs/scenarios.md#Test) | none | — |
 | [Strict](../.trame/judgment/docs/scenarios.md#Strict) | none | — |
 | [Test](../.trame/judgment/docs/scenarios.md#Test) | none | — |
 | [Test](../.trame/npm/docs/scenarios.md#Test) | none | — |
@@ -204,6 +220,8 @@ A function called once a time has passed, unless the wait is given up first.
 | [Test](scenarios.md#Test) | [The machine's timers](#MachineTimers) | [Waiting on the machine](scenarios.md#WaitingAsAPersonWould) |
 | [Merged when it holds](scenarios.md#WhenItHolds) | none | — |
 | [Without formats](scenarios.md#WithoutFormats) | none | — |
+| [On the machine](../.trame/signatures/docs/scenarios.md#OnTheMachine) | none | — |
+| [Test](../.trame/signatures/docs/scenarios.md#Test) | none | — |
 | [Browser](taken.md#Browser) | none | — |
 | [Local](taken.md#Local) | [The machine's timers](#MachineTimers) | [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken) |
 
