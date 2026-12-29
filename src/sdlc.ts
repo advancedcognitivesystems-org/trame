@@ -36,7 +36,7 @@ import { KeysOfTheActors, SigningKeysOnGitHub } from "#signatures/published"
 import { GitCliBranches, GitHubCliPullRequests, AutoMergeByGitHubCli, AutoMergeInAClaudeSession, MergedUnlessDecided } from "#std/repository"
 import { HistoryOnGitHub, PlaceOnGitHubSettings, HistoryWhereTheRepositoryKeepsIt, GitHubCliRuns } from "#std/repository"
 import { EarlierVersions, QuestionsAtTheTerminal } from "#std/tooling"
-import { Layout, TrameCommands, OwnersActs, TrameEnvironment, ProjectStart, LanguageNames } from "./conventions"
+import { Layout, TrameCommands, OwnersActs, TrameEnvironment, ProjectStart, LanguageNames, DeclareCommand } from "./conventions"
 import { TypeScript } from "#std/languages"
 import { Posix, NodeEvents, NodeEncodings, NodeModuleSpecifiers } from "#std/system"
 import { Texts, Sequences } from "#std/algebra"
@@ -1498,9 +1498,11 @@ export const TrameOnboarding = scenario({
  * Decided on 28 December, with trame join: what join declares is committed on a branch named after the person, under
  * join/, and proposed by std's pull-request, run on the machine.
  */
-export const OurJoining = decision<{ branch: string; pullRequest: string; environment: Ref<"environment"> }>({
+export const OurJoining = decision<{
+  branch: string; pullRequest: string; environment: Ref<"environment">; people: { library: string; module: string; serves: readonly string[] }
+}>({
   owner: "trame",
-  value: { branch: "join/", pullRequest: "pull-request", environment: link(Local) },
+  value: { branch: "join/", pullRequest: "pull-request", environment: link(Local), people: { library: "team", module: "people", serves: [foreign("product.DeclaredOnce")] } },
   rejected: {
     "Committed on the branch at hand": "a person's declarations would ride with whatever else the branch carries",
     "Proposed in a session of Claude Code": "a session holds no person's credentials: join runs where the person works",
@@ -1510,15 +1512,17 @@ export const OurJoining = decision<{ branch: string; pullRequest: string; enviro
 /**
  * Trame's join
  * The words of Trame's line join types: amend and its reason, publish, then std's pull-request on the machine, on a
- * branch the person's (std 0.66.0).
+ * branch the person's (std 0.66.0); a newcomer declared by trame declare in libs/team's people, serving what the
+ * repository's people serve (std 0.67.0, g188, decided by ghalaax on 29 December).
  */
 export const OurJoin = fn({
   owner: "trame",
   implements: [JoinSettings],
   serves: [ExecutableSpecification],
-  deps: { line: TrameCommands, joining: OurJoining },
-  body: ({ line, joining }) => ({
+  deps: { line: TrameCommands, declaring: DeclareCommand, joining: OurJoining },
+  body: ({ line, declaring, joining }) => ({
     amend: line.amend, why: line.why, publish: line.publish, pullRequest: joining.pullRequest, options: [line.env, String(joining.environment)], branch: joining.branch,
+    declare: declaring.declare, people: joining.people,
   }),
 })
 
@@ -1530,10 +1534,11 @@ export const TrameJoining = scenario({
   owner: "trame",
   verifies: [OurJoin],
   env: Test,
-  deps: { joining: JoinSettings, line: TrameCommands, ours: OurJoining, messages: ScenarioMessages },
-  body: ({ joining, line, ours, messages }) => async (check) => {
+  deps: { joining: JoinSettings, line: TrameCommands, declaring: DeclareCommand, ours: OurJoining, messages: ScenarioMessages },
+  body: ({ joining, line, declaring, ours, messages }) => async (check) => {
     check(messages.trameJoining(), joining.amend === line.amend && joining.why === line.why && joining.publish === line.publish && joining.pullRequest === ours.pullRequest
-      && JSON.stringify(joining.options) === JSON.stringify([line.env, String(ours.environment)]) && joining.branch === ours.branch)
+      && JSON.stringify(joining.options) === JSON.stringify([line.env, String(ours.environment)]) && joining.branch === ours.branch
+      && joining.declare === declaring.declare && JSON.stringify(joining.people) === JSON.stringify(ours.people))
   },
 })
 

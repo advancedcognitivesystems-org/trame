@@ -13,7 +13,7 @@ import { ReadAsTheRepositorySays } from "./sdlc"
 import { PayloadBuilder, Assembly, Project, PackagesWhereTheyLie, Compiler, CompilationApi, Lock, References, DateBundle, Watching, ShipmentPipeline, Views, EngineFingerprint, ProjectRuns, FreshMeasure, Relaunched } from "./engine"
 import {
   CommandOrView, RenderView, Assemble, Assembler, TestKinds, Publish, Audit, Release, WriteManifest, Run,
-  Deliver, Ship, RecordEvidence, EvidenceGiving, ActorNamed, EvidenceBringing, Doctor, Advance, Amend, Amending, Init, ReferencesModule, Registry, Upgrade,
+  Deliver, Ship, RecordEvidence, EvidenceGiving, ActorNamed, EvidenceBringing, Doctor, Advance, Amend, Amending, Declare, Declaring, Init, ReferencesModule, Registry, Upgrade,
   ProjectCommands, Help, Examples, ExampleRewriting, Preparation, AddOns, Taking, ProjectPage, Measure, ProjectActs, EvidenceSealing, Install,
 } from "./commands"
 import { DoctorProbe, Asking, ClockAnswers, FilesAnswer, TreesAnswer, ProgramsAnswer, RunsAnswer, ServerAnswers, TimerAnswers, RegistryAnswers, InstallerAnswers } from "./doctor"
@@ -38,7 +38,7 @@ import { SdlcEvidence, ShipmentRunPlan, ShippingRecords, ProgramPerson, MeasureR
 import { ExitStatus, DetailedExitCodes, NodeEncodings, NodeModuleSpecifiers } from "#std/system"
 import { Counts, Sequences, Texts, ValueTypes } from "#std/algebra"
 import { ServerSentEvents, Http } from "#std/web"
-import { TrameCommands, OwnersActs, Layout, LanguageNames, ProjectStart, FrozenApi, WhatAProjectTakes, KeptCommands, InstallCommand } from "./conventions"
+import { TrameCommands, OwnersActs, Layout, LanguageNames, ProjectStart, FrozenApi, WhatAProjectTakes, KeptCommands, InstallCommand, DeclareCommand } from "./conventions"
 import { LocalPaths, PackagesByOrigin, LocalRegistry } from "./platform"
 import { ScenarioMessages, DriverMessages, OutputMessages, CommandMessages, PlatformMessages, AdvanceMessages, CompilerMessages } from "./messages"
 import { GnuPositions, TextFile } from "#std/text"
@@ -295,6 +295,59 @@ export const ValueAmended = scenario({
     const text = writeLog.written().get(module) ?? String()
     check(messages.amendmentRecordedInPlace(samples.recorded.module),
       recorded === d.exitStatus.success && text.includes(samples.recorded.name) && text.includes(AmendmentField.facade))
+  },
+})
+
+/**
+ * What a declaration is checked with
+ * In the example (since g188): Zoe, a person, declared in its people, serving the goal of cancellation, which its people
+ * import already, and the full refund ahead, which they do not; a kind the language does not hold; Karim, a name taken.
+ */
+export const DeclarationSamples = decision<{
+  kind: string; unknown: string; name: string; taken: string; module: string; file: string; value: string; why: string; by: string; declared: string; imported: string
+}>({
+  owner: "trame",
+  value: {
+    kind: "actor",
+    unknown: "nothing",
+    name: "Zoe",
+    taken: foreign("Karim"),
+    module: "people",
+    file: "src/people.ts",
+    value: "{\"handle\":\"zoe\",\"sort\":\"person\",\"identities\":{\"github\":\"zoe\"},\"serves\":[\"cancellation.CancelWithoutStress\",\"consumer.FullRefundAhead\"]}",
+    why: "A scenario declares a newcomer to the example",
+    by: "zoe",
+    declared: "export const Zoe = actor(",
+    imported: "\"./consumer\"",
+  },
+})
+
+/**
+ * A node declared
+ * trame declare refuses a kind the language does not hold and a name its module declares already; it says first what
+ * Zoe's actor would change, and with --dry-run writes nothing; then records it at the end of the example's people, the
+ * full refund ahead imported from its module (since g188).
+ */
+export const NodeDeclared = scenario({
+  owner: "trame",
+  verifies: [Declare, Declaring, InPlaceSources],
+  env: Test,
+  deps: {
+    declare: Declare, writeLog: WriteLog, currentProcess: Process, paths: Paths, line: TrameCommands, command: DeclareCommand, exitStatus: ExitStatus,
+    samples: DeclarationSamples, messages: ScenarioMessages,
+  },
+  body: (d) => async (check) => {
+    const { line, samples, messages, writeLog, command } = d
+    const run = (kind: string, name: string, extra: readonly string[]) =>
+      d.declare({ params: { command: command.declare }, body: { args: [kind, name, samples.module, samples.value, line.why, samples.why, line.by, samples.by, ...extra] } })
+        .then((r) => r.status, () => d.exitStatus.failure)
+    const file = d.paths.join(d.currentProcess.cwd(), samples.file)
+    check(messages.declarationOfAnUnknownKindRefused(), (await run(samples.unknown, samples.name, [])) === d.exitStatus.failure && !writeLog.written().has(file))
+    check(messages.declarationOfATakenNameRefused(), (await run(samples.kind, samples.taken, [])) === d.exitStatus.failure && !writeLog.written().has(file))
+    check(messages.declarationSaidFirst(), (await run(samples.kind, samples.name, [line.dryRun])) === d.exitStatus.success && !writeLog.written().has(file))
+    const recorded = await run(samples.kind, samples.name, [])
+    const text = writeLog.written().get(file) ?? String()
+    check(messages.declarationRecordedInPlace(samples.file), recorded === d.exitStatus.success && text.includes(samples.declared) && text.includes(samples.imported))
   },
 })
 

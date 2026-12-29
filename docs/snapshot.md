@@ -1,6 +1,6 @@
 # Snapshot
 
-*The exact state expected on 28 December 2026, without history: the values in force, without the amendments that produced them.*
+*The exact state expected on 29 December 2026, without history: the values in force, without the amendments that produced them.*
 
 ## Trame · Architecture
 
@@ -48,6 +48,13 @@ Port · `CommandLine`
 
 - Owner: trame
 - Declared effects: terminal
+
+### Where a declaration goes
+
+Port · `DeclarationPlace`
+
+- Owner: trame
+- Declared effects: { declare: read, write }
 
 ### File reading
 
@@ -417,6 +424,13 @@ Decision · `ChosenSamples`
 - Decided by: trame
 - Value: { goal: product.NotesKept, decision: product.KeptFor, actor: product.Tester, removed: { decision: product.Keeping, gone: archive, kept: days } }
 
+### What a declaration is checked with
+
+Decision · `DeclarationSamples`
+
+- Decided by: trame
+- Value: { kind: actor, unknown: nothing, name: Zoe, taken: Karim, module: people, file: src/people.ts, value: {"handle":"zoe","sort":"person","identities":{"github":"zoe"},"serves":["cancellation.CancelWithoutStress","consumer.FullRefundAhead"]}, why: A scenario declares a newcomer to the example, by: zoe, declared: export const Zoe = actor(, imported: "./consumer" }
+
 ### Who the doctor is asked for
 
 Decision · `DoctorPeople`
@@ -738,6 +752,16 @@ Scenario · `MeasuredOnDemand` · **held**
 - In: Test
 - Depends on: Measure what the scenarios run, Preparation, What a person may do to a project, through the API, Where an amendment goes, Terminal log, Process log, File writing, File reading, Paths, Project layout, Where measures are kept, Trame's commands, Who a measure is recorded for, Messages of the scenarios
 
+### A node declared
+
+Scenario · `NodeDeclared` · **held**
+
+- Owner: trame
+- Parameters: { declare: commands.Declare, writeLog: architecture.WriteLog, currentProcess: architecture.Process, paths: architecture.Paths, line: conventions.TrameCommands, command: conventions.DeclareCommand, exitStatus: std/system.ExitStatus, samples: command-scenarios.DeclarationSamples, messages: messages.ScenarioMessages }
+- Verifies: Declare, A declaration prepared, Amendments and declarations in place
+- In: Test
+- Depends on: Declare, Write log, Process, Paths, Trame's commands, trame declare, on the command line, What a declaration is checked with, Messages of the scenarios
+
 ### The packages audited
 
 Scenario · `PackagesAudited` · **held**
@@ -914,7 +938,7 @@ Scenario · `ValueAmended` · **held**
 
 - Owner: trame
 - Parameters: { amend: commands.Amend, writeLog: architecture.WriteLog, currentProcess: architecture.Process, paths: architecture.Paths, line: conventions.TrameCommands, exitStatus: std/system.ExitStatus, samples: command-scenarios.AmendmentSamples, messages: messages.ScenarioMessages }
-- Verifies: Amend, An amendment prepared, Amendments in place
+- Verifies: Amend, An amendment prepared, Amendments and declarations in place
 - In: Test
 - Depends on: Amend, Write log, Process, Paths, Trame's commands, What an amendment is checked with, Messages of the scenarios
 
@@ -976,6 +1000,15 @@ Function · `Assembler` · **held**
 - Parameters: { preparation: commands.Preparation, assembly: engine.Assembly, layout: documents/text.TerminalText, punctuation: documents/language.Punctuation, texts: std/algebra.Texts, counts: std/algebra.Counts, messages: messages.CommandMessages }
 - Serves: A specification that runs
 - Depends on: Preparation, Assembly, Messages of the commands
+
+### A declaration prepared
+
+Function · `Declaring` · **held**
+
+- Owner: trame
+- Parameters: { preparation: commands.Preparation, machine: engine.MachineOutputs, comparison: commands/commands.BuildComparison, prelude: architecture.Prelude, project: engine.Project, specifiers: std/system.NodeModuleSpecifiers, layout: conventions.Layout, values: std/algebra.ValueTypes, texts: std/algebra.Texts, counts: std/algebra.Counts, posix: std/system.Posix, typescript: std/languages.TypeScript, paths: architecture.Paths, messages: messages.CommandMessages }
+- Serves: A single source of truth
+- Depends on: Preparation, Machine outputs, Prelude, Project, Project layout, Paths, Messages of the commands
 
 ### Evidence brought back
 
@@ -1129,6 +1162,17 @@ Entry point · `CommandOrView` · **held**
 - Serves: A specification that runs
 - Part of: Trame on the command line
 - Depends on: Trame's commands, Preparation, Render a view, Compiler, Views, Assembler, The project's commands, File writing, Paths, Process, Terminal, Messages of the commands, Where an amendment goes, The project's page, What a person may do to a project, through the API
+
+### Declare
+
+Entry point · `Declare` · **held**
+
+- Owner: trame
+- Trigger: { type: command, name: declare }
+- Parameters: { exitStatus: std/system.ExitStatus, preparation: commands.Preparation, declaring: commands.Declaring, place: architecture.DeclarationPlace, text: documents/text.TerminalText, texts: std/algebra.Texts, terminal: architecture.Terminal, messages: messages.CommandMessages }
+- Serves: A single source of truth
+- Part of: Trame on the command line
+- Depends on: Preparation, A declaration prepared, Where a declaration goes, Terminal, Messages of the commands
 
 ### Deliver
 
@@ -1307,6 +1351,14 @@ Entry point · `WriteManifest` · **held**
 - Depends on: Preparation, Project layout, Project, File reading, File writing, The language's names, Prelude, The engine a project runs, Paths, Packages installed, npm's lockfile, Terminal, Messages of the commands, Process, Trame's commands, Options of the static reading
 
 ## Trame · Conventions
+
+### trame declare, on the command line
+
+Standard · `DeclareCommand`
+
+- Maintained by: trame
+- Source: Trame, its command line: trame declare <kind> <name> <module> <value> --why … --by …
+- Constants: { declare: { value: declare, meaning: Declares a node of a kind at the end of a module of the project: its values as JSON writes them, its edges by the references of their nodes, its owner whoever declares it } }
 
 ### The frozen API
 
@@ -2508,10 +2560,10 @@ Package · `StandardLibrary`
 
 - Owner: trame
 - Name: std
-- Version: 0.66.0
+- Version: 0.67.0
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: std/releases/0.66.0
+- Its path: std/releases/0.67.0
 - Serves: A single source of truth
 
 ### tsx
@@ -2672,6 +2724,17 @@ Decision · `TypeScriptRunner`
 - Decided by: trame
 - Value: tsx
 
+### A node declared by a command
+
+Architecture decision · `DeclaredByACommand` · **held**
+
+- Decided by: trame
+- Context: trame join prepares what a person lacks and amends their actor where it is declared, but a newcomer has no actor yet: its declaration had to be written by hand, in a module they do not know, before join could start.
+- Consequences: trame declare <kind> <name> <module> <value> --why … --by … says first what the node would change, then writes it at the end of the module, under its name and why, its kind's function and the nodes its edges name imported, its owner whoever declares it, without a date; where it goes is the port DeclarationPlace, written in place by InPlaceSources (AmendmentsInPlace). Its values are fields its kind holds, its edges the references of nodes of the project; what is written in the code is refused.
+- Rejected: std's join writing the file, decided by ghalaax on 29 December: a second writer of the sources beside the engine's; The newcomer's actor written by hand, the declaration join needs first is the one a newcomer cannot write
+- Serves: A technology is changed in one node
+- Applied by: Amendments go in the sources
+
 ### What the scenarios run is measured by V8
 
 Architecture decision · `MeasuredByV8OnTheMachine` · **held**
@@ -2796,13 +2859,13 @@ Implementation · `Esbuild` · **unknown**
 - Implements: Bundling
 - Uses: esbuild
 
-### Amendments in place
+### Amendments and declarations in place
 
 Implementation · `InPlaceSources` · **held**
 
 - Owner: trame
 - Parameters: { reading: architecture.FileReading, writing: architecture.FileWriting, encodings: std/system.NodeEncodings, syntax: std/typescript.TypeScriptSyntax, doc: std/typescript.DocBlock, exported: std/typescript.ExportDeclaration, constant: std/typescript.ConstDeclaration, call: std/typescript.Call, object: std/typescript.ObjectLiteral, property: std/typescript.Property, text: std/typescript.StringLiteral, list: std/typescript.InlineArray, imports: std/typescript.NamedImport, values: std/algebra.ValueTypes, texts: std/algebra.Texts, counts: std/algebra.Counts }
-- Implements: Where an amendment goes
+- Implements: Where an amendment goes, Where a declaration goes
 - Depends on: File reading, File writing
 
 ### Packages by their local path
@@ -3008,7 +3071,7 @@ Technical choice · `AmendmentsInPlace` · **held**
 - Context: Every value the graph holds can be amended from the page or by trame amend (A4); where the amendment then goes is a choice that will change once the repository is the place work is published.
 - Consequences: The amendment is a declaration in the module of the node it amends, read and built like any other; a pull request will be another realization of the same port.
 - Rejected: A file of amendments apart, the amendment would sit far from the value it changes, where nobody reading the module sees it
-- Chooses: Amendments in place
+- Chooses: Amendments and declarations in place
 - In: Local, Test
 - Serves: A technology is changed in one node
 
@@ -3618,7 +3681,7 @@ Architecture decision · `SdlcWithStdTooling` · **unknown**
 
 ### A version ships through the graph
 
-Architecture decision · `ShippedThroughTheGraph` · **unknown**
+Architecture decision · `ShippedThroughTheGraph` · **held**
 
 - Decided by: trame
 - Context: Two products ship differently (a page placed where it is served, an engine frozen into a generation) and their pipelines lived in scripts and in their authors' heads: nothing said what had been checked, by whom, on which version, nor why a version could go.
@@ -5167,6 +5230,20 @@ Release · `G187`
 - Language archived: 3132c2bc7dc523fa
 - Releases: Trame on the command line
 - Assembled by: Generation 186
+
+### Generation 188
+
+Release · `G188`
+
+- Released by: trame
+- Version: g188
+- Released on: 2026-12-29
+- What changes: trame declare: a node of a kind declared at the end of a module of the project, said first, its owner whoever declares it, as trame amend writes an amendment (DeclarationPlace, Declaring, Declare, ADR DeclaredByACommand)
+- Fingerprint: c56eb63d913dff4a
+- Language: shared
+- Language archived: 3132c2bc7dc523fa
+- Releases: Trame on the command line
+- Assembled by: Generation 187
 
 ### Generation 19
 
@@ -6857,7 +6934,7 @@ Decision · `NpmSettings`
 Decision · `OurJoining`
 
 - Decided by: trame
-- Value: { branch: join/, pullRequest: pull-request, environment: architecture.Local }
+- Value: { branch: join/, pullRequest: pull-request, environment: architecture.Local, people: { library: team, module: people, serves: product.DeclaredOnce } }
 - Rejected: Committed on the branch at hand, a person's declarations would ride with whatever else the branch carries; Proposed in a session of Claude Code, a session holds no person's credentials: join runs where the person works
 - Depends on: Local
 
@@ -7084,9 +7161,9 @@ Function · `GraphPageSelectors` · **held**
 Function · `OurJoin` · **held**
 
 - Owner: trame
-- Parameters: { line: conventions.TrameCommands, joining: sdlc.OurJoining }
+- Parameters: { line: conventions.TrameCommands, declaring: conventions.DeclareCommand, joining: sdlc.OurJoining }
 - Serves: A specification that runs
-- Depends on: Trame's commands, How a person joins Trame
+- Depends on: Trame's commands, trame declare, on the command line, How a person joins Trame
 
 ### What the machine runs, for Trame
 
@@ -7162,7 +7239,7 @@ Function · `ReadAsTheRepositorySays` · **held**
 
 ### The rights Trame's roles give on its repository
 
-Function · `RightsOnItsRepository` · **unknown**
+Function · `RightsOnItsRepository` · **held**
 
 - Owner: trame
 - Parameters: { decided: sdlc.PeopleDecided, repository: sdlc.TheRepository, places: std/repository.IdentityPlaces }
@@ -7499,10 +7576,10 @@ Scenario · `SettingTheRepository` · **held**
 Scenario · `TrameJoining` · **held**
 
 - Owner: trame
-- Parameters: { joining: std/commands.JoinSettings, line: conventions.TrameCommands, ours: sdlc.OurJoining, messages: messages.ScenarioMessages }
+- Parameters: { joining: std/commands.JoinSettings, line: conventions.TrameCommands, declaring: conventions.DeclareCommand, ours: sdlc.OurJoining, messages: messages.ScenarioMessages }
 - Verifies: Trame's join
 - In: Test
-- Depends on: Trame's commands, How a person joins Trame, Messages of the scenarios
+- Depends on: Trame's commands, trame declare, on the command line, How a person joins Trame, Messages of the scenarios
 
 ### Trame's onboarding, as its line says it
 
@@ -7547,7 +7624,7 @@ Artefact · `GraphPage` · **held**
 
 ### The npm workflow
 
-Artefact · `NpmWorkflow` · **held**
+Artefact · `NpmWorkflow` · **unknown**
 
 - Owner: trame
 - Path: .github/workflows/trame-npm.yml
@@ -7557,7 +7634,7 @@ Artefact · `NpmWorkflow` · **held**
 
 ### The pull requests' workflow
 
-Artefact · `PullRequestWorkflow` · **held**
+Artefact · `PullRequestWorkflow` · **unknown**
 
 - Owner: trame
 - Path: .github/workflows/trame-pull-request.yml
@@ -7574,7 +7651,7 @@ Artefact · `SiteFiles` · **unknown**
 
 ### The site's workflow
 
-Artefact · `SiteWorkflow` · **held**
+Artefact · `SiteWorkflow` · **unknown**
 
 - Owner: trame
 - Path: .github/workflows/trame-site.yml
@@ -7593,7 +7670,7 @@ Artefact · `TheEngine` · **unknown**
 
 ### The person's access is asked
 
-Check · `AccessAsked` · **unknown**
+Check · `AccessAsked` · **held**
 
 - Owner: trame
 - Run by the engine's command: doctor
@@ -7687,7 +7764,7 @@ Shipment · `IntoMain` · **unknown**
 
 ### The next generation
 
-Shipment · `NextGeneration` · **unknown**
+Shipment · `NextGeneration` · **held**
 
 - Owner: trame
 - Target: generation
@@ -7745,7 +7822,7 @@ Shipment · `RepositorySet` · **unknown**
 
 ### The files that run it elsewhere
 
-Shipment · `RunnersWritten` · **held**
+Shipment · `RunnersWritten` · **unknown**
 
 - Owner: trame
 - Target: repository

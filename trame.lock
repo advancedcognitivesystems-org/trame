@@ -150,6 +150,10 @@
       "statement": "b6055573",
       "rejected": "6a09e667"
     },
+    "command-scenarios.DeclarationSamples": {
+      "statement": "2e70cb64",
+      "rejected": "6a09e667"
+    },
     "command-scenarios.DoctorPeople": {
       "statement": "def5566d",
       "rejected": "6a09e667"
@@ -223,6 +227,12 @@
     "conventions.AmendmentNaming": {
       "statement": "53125dd3",
       "rejected": "6a09e667"
+    },
+    "conventions.DeclareCommand": {
+      "statement": "5759ad61",
+      "constants": "c280cd9e",
+      "source": "7a845e0d",
+      "url": "6a09e667"
     },
     "conventions.DefaultRank": {
       "statement": "9aa1720d",
@@ -460,6 +470,12 @@
       "context": "8e055133",
       "consequences": "03264ba1",
       "rejected": "7e533568"
+    },
+    "platform.DeclaredByACommand": {
+      "statement": "b2d75112",
+      "context": "4a5f7fb9",
+      "consequences": "50c6992d",
+      "rejected": "40bb10d3"
     },
     "platform.EngineFiles": {
       "statement": "4d890578",

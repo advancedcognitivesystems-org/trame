@@ -2798,3 +2798,18 @@ export const G187 = release({
   archive: "3132c2bc7dc523fa",
   assembledBy: G186,
 })
+
+/**
+ * Generation 188
+ */
+export const G188 = release({
+  owner: "trame",
+  component: TrameCli,
+  version: "g188",
+  date: "2026-12-29",
+  what: "trame declare: a node of a kind declared at the end of a module of the project, said first, its owner whoever declares it, as trame amend writes an amendment (DeclarationPlace, Declaring, Declare, ADR DeclaredByACommand)",
+  fingerprint: "c56eb63d913dff4a",
+  language: "shared",
+  archive: "3132c2bc7dc523fa",
+  assembledBy: G187,
+})

@@ -14,7 +14,7 @@ import {
 } from "./platform"
 import { CommandLanguage, PreparationsInMemory, PreparationsKept, EarlierVersions, Files, FilesKept, FilesInMemory, HeadlessBrowser, BrowserScripted, BrowserInMemory, ProgramRunsInMemory, ProgramRunsKept, AnswersInJson, CommandLines, CommandLineRead, LongOptions, LineWords, StandardOptions, QuestionsInMemory, QuestionsKept } from "./tooling"
 import { JsonFormatting } from "./text"
-import { foreign, type Document } from "#trame/kernel"
+import { foreign, KindName, type Document } from "#trame/kernel"
 import type { Trigger } from "#trame/kinds/entry-point"
 import { fn } from "#trame/kinds/function"
 import {
@@ -400,7 +400,10 @@ export const ScenarioOnboarding = fn({
  */
 export const JoinScenarioSettings = decision<Joining>({
   owner: "trame",
-  value: { amend: "amend", why: "--why", publish: "publish", pullRequest: "pull-request", options: ["--draft"], branch: "join/" },
+  value: {
+    amend: "amend", why: "--why", publish: "publish", pullRequest: "pull-request", options: ["--draft"], branch: "join/", declare: "declare",
+    people: { module: "product", serves: ["product.OnItsPlatforms"] },
+  },
 })
 
 /**
@@ -1602,11 +1605,12 @@ export const GitSettingsAsSet = scenario({
  * Who joins, and what they lack
  * Ada, of the onboarded project, who lacks two acts; a name no actor answers to.
  */
-export const JoinScenarioData = decision<{ person: string; stranger: string; acts: readonly string[]; declares: { path: string; value: string; why: string }; ref: string }>({
+export const JoinScenarioData = decision<{ person: string; stranger: string; acts: readonly string[]; declares: { path: string; value: string; why: string }; ref: string; newcomer: { name: string; value: string } }>({
   owner: "trame",
   value: {
     person: "ada", stranger: "nobody", acts: ["a signing key made", "git here signing with it"],
     declares: { path: "identities.github", value: "ada", why: "Ada declares her login on GitHub" }, ref: "product.Ada",
+    newcomer: { name: "Nobody", value: "{\"handle\":\"nobody\",\"sort\":\"person\",\"identities\":{\"github\":\"ada\"},\"serves\":[\"product.OnItsPlatforms\"]}" },
   },
 })
 
@@ -1618,7 +1622,8 @@ export const JoinChecks = catalog({
   language: CommandLanguage,
   messages: () => ({
     usage: () => "join without a person says how to name them",
-    stranger: () => "join for a name no actor answers to fails, and says a maintainer declares them first",
+    stranger: () => "join for a name no actor answers to asks whether to declare them, and fails where nobody answers",
+    newcomer: () => "someone the graph does not know, declined, is not prepared for; declared, their actor is declared whole where the project declares its people, with what their workspace declared, frozen there and proposed",
     actByAct: () => "each act lacking is asked, made on a yes, left on a no, only said where nobody answers; then the machine is asked for the person",
     declared: () => "what an act declares is amended on the actor where it is declared, frozen there, committed on the person's branch and proposed by their pull request",
   }),
@@ -1643,7 +1648,7 @@ export const JoinedActByActInMemory = scenario({
     const nameless = await asked()
     check(checks.usage(), nameless.status === exit.failure && JSON.stringify(nameless.body) === JSON.stringify([say.joinUsage()]))
     const stranger = await asked(data.stranger)
-    check(checks.stranger(), stranger.status === exit.failure && JSON.stringify(stranger.body) === JSON.stringify([say.joinNoActor(data.stranger)]))
+    check(checks.stranger(), stranger.status === exit.failure && JSON.stringify(stranger.body) === JSON.stringify([say.joinNobodyToDeclare(data.stranger)]))
     const [first, second] = data.acts
     if (first === undefined || second === undefined) return
     kept.lack(data.acts.map((says) => ({ says })))
@@ -1675,5 +1680,25 @@ export const JoinedActByActInMemory = scenario({
       && opened === joining.pullRequest
       && JSON.stringify(commits.branches()) === JSON.stringify([branch])
       && (declaring.body as string[]).includes(say.joinProposed(branch)))
+
+    // Someone the graph does not know: declined, nothing; declared whole where the project declares its people, frozen, proposed.
+    const { people } = joining
+    if (people === undefined) return
+    questions.answer(false)
+    const declined = await asked(data.stranger)
+    kept.lack([{ says: first, declares: [data.declares] }])
+    questions.answer(true)
+    questions.answer(true)
+    questions.answer(true)
+    const from = runs.runs().length
+    const newcomer = await asked(data.stranger)
+    const [declare, frozen] = runs.runs().slice(from).map((r) => r.args)
+    const theirs = joining.branch + data.stranger
+    check(checks.newcomer(), declined.status === exit.failure && JSON.stringify(declined.body) === JSON.stringify([say.joinNotANewcomer(data.stranger)])
+      && newcomer.status === exit.success
+      && JSON.stringify(declare) === JSON.stringify([joining.declare, KindName.actor, data.newcomer.name, people.module, data.newcomer.value, joining.why, say.joinDeclaresNewcomer(data.stranger), engine.by, data.stranger])
+      && JSON.stringify(frozen) === JSON.stringify([joining.publish])
+      && (newcomer.body as string[]).includes(say.joinNewcomerDeclared(data.stranger, people.module))
+      && (newcomer.body as string[]).includes(say.joinProposed(theirs)))
   },
 })

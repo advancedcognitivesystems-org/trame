@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-28",
+  "at": "2026-12-29",
   "nodes": [
     {
       "id": "access.AccessByGitHubsCommandLine",
@@ -557,9 +557,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "trame",
-        "version": "187",
+        "version": "188",
         "joins": "language",
-        "at": "../../generations/g187"
+        "at": "../../generations/g188"
       }
     },
     {
@@ -595,9 +595,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "std",
-        "version": "0.66.0",
+        "version": "0.67.0",
         "joins": "library",
-        "at": "../../std/releases/0.66.0"
+        "at": "../../std/releases/0.67.0"
       }
     },
     {
@@ -916,7 +916,7 @@
       "id": "sdlc.NextVersion",
       "kind": "shipment",
       "title": "The next version",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "target": "version"
@@ -972,7 +972,7 @@
       "id": "sdlc.PullRequestWorkflow",
       "kind": "artifact",
       "title": "The pull requests' workflow",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "path": "../../.github/workflows/github-pull-request.yml",
@@ -983,7 +983,7 @@
       "id": "sdlc.RunnersWritten",
       "kind": "shipment",
       "title": "The files that run it elsewhere",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "target": "repository"
@@ -1026,7 +1026,7 @@
       "id": "sdlc.TheLibrary",
       "kind": "artifact",
       "title": "The strategies of GitHub",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "path": "src",

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-28",
+  "generated": "2026-12-29",
   "nodes": [
     {
       "id": "keys.KeyedProject",
@@ -249,9 +249,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "trame",
-        "version": "187",
+        "version": "188",
         "joins": "language",
-        "at": "../../generations/g187"
+        "at": "../../generations/g188"
       },
       "diagnostics": []
     },
@@ -278,9 +278,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "std",
-        "version": "0.66.0",
+        "version": "0.67.0",
         "joins": "library",
-        "at": "../../std/releases/0.66.0"
+        "at": "../../std/releases/0.67.0"
       },
       "diagnostics": []
     },
@@ -866,7 +866,7 @@
       "kind": "shipment",
       "title": "The next version",
       "source": "src/sdlc.ts:82",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "target": "version"
@@ -1019,7 +1019,9 @@
           "workspace.WorkspaceWords"
         ]
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: To ship: The library of signatures is unknown"
+      ]
     },
     {
       "id": "sdlc.NpmSettings",
@@ -1055,7 +1057,7 @@
       "kind": "artifact",
       "title": "The npm workflow",
       "source": "src/sdlc.ts:166",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "path": "../../.github/workflows/signatures-npm.yml",
@@ -1065,16 +1067,14 @@
         "path": "../../.github/workflows/signatures-npm.yml",
         "code": "94498fe8"
       },
-      "diagnostics": [
-        "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.OnNpm",
       "kind": "shipment",
       "title": "On npm",
       "source": "src/sdlc.ts:146",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "target": "npm"
@@ -1161,7 +1161,9 @@
           "workspace.WorkspaceWords"
         ]
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: To ship: The library of signatures is unknown"
+      ]
     },
     {
       "id": "sdlc.OurWayOfMerging",
@@ -1220,7 +1222,7 @@
       "kind": "artifact",
       "title": "The pull requests' workflow",
       "source": "src/sdlc.ts:131",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "path": "../../.github/workflows/signatures-pull-request.yml",
@@ -1230,9 +1232,7 @@
         "path": "../../.github/workflows/signatures-pull-request.yml",
         "code": "ab34748c"
       },
-      "diagnostics": [
-        "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.RequirementsServed",
@@ -1249,7 +1249,7 @@
       "kind": "shipment",
       "title": "The files that run it elsewhere",
       "source": "src/sdlc.ts:180",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "target": "repository"
@@ -1263,10 +1263,7 @@
           "sdlc.PullRequestWorkflow"
         ]
       },
-      "diagnostics": [
-        "warning: To ship: The npm workflow is unknown",
-        "warning: To ship: The pull requests' workflow is unknown"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.StatementsPublished",
@@ -1308,7 +1305,7 @@
       "kind": "artifact",
       "title": "The library of signatures",
       "source": "src/sdlc.ts:29",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "path": "src",
@@ -1324,7 +1321,9 @@
         "path": "src",
         "code": "34c96e5f"
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
+      ]
     },
     {
       "id": "sdlc.VersionMode",

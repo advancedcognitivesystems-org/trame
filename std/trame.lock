@@ -55,6 +55,12 @@
       "consequences": "9ed1d3bd",
       "rejected": "d93bcf0e"
     },
+    "commands.HandleAsAName": {
+      "statement": "1f286aaf",
+      "constants": "58eb4997",
+      "source": "632e738f",
+      "url": "0aa39511"
+    },
     "commands.JoinedActByAct": {
       "statement": "b3c70acc",
       "context": "191e9b08",

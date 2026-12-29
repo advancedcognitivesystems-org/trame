@@ -7,7 +7,7 @@ import { entryPoint, command } from "../kinds/entry-point"
 import { ExecutableSpecification, SingleSource, SeverityOrder, StrategiesOfTheirDomain } from "./product"
 import { decision } from "../kinds/decision"
 import { adr } from "../kinds/adr"
-import { TrameCli, Terminal, Process, Clock, FileReading, FileWriting, Paths, Hashing, Programs, FileTrees, PackageReports, PackageInstalls, Bundling, KeptRuns, AmendmentPlace, Prelude, TypeScriptCompiler, CodeCoverage } from "./architecture"
+import { TrameCli, Terminal, Process, Clock, FileReading, FileWriting, Paths, Hashing, Programs, FileTrees, PackageReports, PackageInstalls, Bundling, KeptRuns, AmendmentPlace, DeclarationPlace, Prelude, TypeScriptCompiler, CodeCoverage } from "./architecture"
 import { Signatures, SealChecks } from "#signatures/seals"
 import { PackagesWhereTheyLie, Compiler, CompilationApi, Laws, Views, Lock, MachineOutputs, PayloadBuilder, DateBundle, FreshMeasure, Watching, Assembly, Fingerprint, References, Project, EngineFingerprint, Wiring, ShipmentPipeline, JudgedHarder, Fingerprints, TypeScriptOptions } from "./engine"
 import { SyntaxReader } from "./syntax"
@@ -386,6 +386,38 @@ export const Amend = entryPoint({
     messages: CommandMessages,
   },
   body: code.file<typeof import("./code/commands/amend").default>("./code/commands/amend.ts"),
+})
+
+/**
+ * A declaration prepared
+ * A node of a kind given on the line (since g188): its values fields its kind holds, its edges nodes of the project, its
+ * name one its module does not declare; compiled with the project to say what it would change, refused when it raises an
+ * error unless accepted, then handed to where the project's declarations go by the command that asks it.
+ */
+export const Declaring = fn({
+  owner: "trame",
+  serves: [SingleSource],
+  deps: {
+    preparation: Preparation, machine: MachineOutputs, comparison: BuildComparison, prelude: Prelude, project: Project, specifiers: NodeModuleSpecifiers,
+    layout: Layout, values: ValueTypes, texts: Texts, counts: Counts, posix: Posix, typescript: TypeScript, paths: Paths, messages: CommandMessages,
+  },
+  body: code.file<typeof import("./code/commands/declaring").default>("./code/commands/declaring.ts"),
+})
+
+/**
+ * Declare
+ * Declares a node of a kind at the end of a module of the project, its owner whoever declares it (since g188, decided by
+ * ghalaax on 29 December): what it would change is said first, and --dry-run records nothing. trame join declares so the
+ * actor of a newcomer.
+ */
+export const Declare = entryPoint({
+  owner: "trame", in: TrameCli, for: Anyone, serves: [SingleSource],
+  trigger: command(commandNames.declare),
+  deps: {
+    exitStatus: ExitStatus, preparation: Preparation, declaring: Declaring, place: DeclarationPlace, text: TerminalText, texts: Texts, terminal: Terminal,
+    messages: CommandMessages,
+  },
+  body: code.file<typeof import("./code/commands/declare").default>("./code/commands/declare.ts"),
 })
 
 /**

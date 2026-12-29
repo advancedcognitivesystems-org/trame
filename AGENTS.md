@@ -86,6 +86,8 @@ npx @acsai/trame init "Title" --by <owner>   # outside the repository: starts a 
 ./trame.sh evidence <node> passed|failed|adopted|approved --by <name> [--for <name>] [--subject <row>] [--language <tag>] [--note "…"] [--url <where>]
 ./trame.sh amend <node> <path> <value> --why "…" --by <name> [--from <date>] [--until <date>] [--source "…"] [--dry-run] [--accept]
                                        # changes a chosen value by an amendment, said first (g85); in trame dev, from the page (g86)
+./trame.sh declare <kind> <name> <module> <value> --why "…" --by <name> [--dry-run] [--accept]
+                                       # declares a node at the end of a module, said first, its owner whoever declares it (g188): a newcomer's actor, which join writes
 ./trame.sh advance --by <name> [--accept] [--promote "what changes"]   # in Trame: the next generation, in one command (section 7)
 npx tsc --noEmit -p .                  # types, before any build: TypeScript 7.1's tsc since g163, the project's tsconfig.json written by trame manifest
 ```
@@ -260,8 +262,11 @@ repository's git configuration (`git config --local`) and a key file when asked.
 signatures 0.6.0, github 0.5.0, ADR `JoinedByTheirPullRequest`) is amended on the actor where it is declared (`trame
 amend` in the project that declares it, libs/team for Trame's people), frozen there by `publish`, then, asked,
 committed on `join/<handle>` and proposed by std's `pull-request` on the machine (Trame's `OurJoining`); its owner
-approves it as any amendment. Then join runs `doctor --by` again. The actor of someone the graph does not declare yet
-is the next step: until then a newcomer is declared by hand. Whether the keys declared are those GitHub publishes is libs/signatures'
+approves it as any amendment. Then join runs `doctor --by` again. Someone the graph does not declare yet (std 0.67.0,
+g188, ADR `DeclaredByACommand`, decided by ghalaax on 29 December) is asked first whether to be declared where the
+project declares its people (`JoinSettings.people`: Trame's in libs/team's `people`, serving `DeclaredOnce`): the acts
+prepared, their actor is declared whole by the engine's `trame declare` (a person, owning it, named after their handle,
+with what their workspace declared, without a date), then frozen and proposed the same way. Whether the keys declared are those GitHub publishes is libs/signatures'
 command `keys` (`PublishedKeys`, `SigningKeysOnGitHub`), which Trame's check `KeysAsPublished` runs at each merge. Never write `evidence/`
 by hand, and never record evidence in someone else's name: attribute what you run to yourself. An agent gives
 evidence for one of a role's people only under a delegation of that role still in force (C4, g115): `trame evidence

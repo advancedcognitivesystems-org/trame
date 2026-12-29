@@ -1,6 +1,6 @@
 # Technical choices
 
-*What answers each port in each environment on 28 December 2026: a technical choice says what it chooses, where, the patterns it follows, why, and what it rejected. The code that uses a port never names what answers it.*
+*What answers each port in each environment on 29 December 2026: a technical choice says what it chooses, where, the patterns it follows, why, and what it rejected. The code that uses a port never names what answers it.*
 
 > **15 technical choices for 76 ports, in 6 environments**
 
@@ -211,7 +211,7 @@ Context: Reading a language is the engine's: the grammar and its reader are the 
 
 ### The scenarios' settings
 
-`ScenarioSettings` · `src/scenarios.ts:460` · status: **held**
+`ScenarioSettings` · `src/scenarios.ts:463` · status: **held**
 
 Where the library's scenarios run, its commands read the settings the scenarios give.
 
@@ -241,7 +241,7 @@ Context: A command of the library reads its settings through its ports: a scenar
 
 ### The members of the scenarios
 
-`MembersOfTheScenarios` · `src/scenarios.ts:1150` · status: **held**
+`MembersOfTheScenarios` · `src/scenarios.ts:1153` · status: **held**
 
 In the library's scenarios, who holds which right on a platform is kept in memory, the platform's rights GitHub's.
 
@@ -264,7 +264,7 @@ Context: A platform's members are changed only by an administrator, with a token
 
 ### The formats of the scenarios
 
-`FormatsOfTheScenarios` · `src/scenarios.ts:1215` · status: **held**
+`FormatsOfTheScenarios` · `src/scenarios.ts:1218` · status: **held**
 
 In the library's scenarios, a command's documents are written in JSON, the format the library offers.
 
@@ -287,7 +287,7 @@ Context: The library offers one format of its own; Markdown and text are libs/do
 
 ### The scenarios' history, on GitHub
 
-`HistoryOfTheScenarios` · `src/scenarios.ts:1228` · status: **held**
+`HistoryOfTheScenarios` · `src/scenarios.ts:1231` · status: **held**
 
 In the library's scenarios, a project's earlier versions are read on GitHub, where the scenarios say it is.
 
@@ -310,7 +310,7 @@ Context: The library offers one place a project's history is read at, GitHub: it
 
 ### Each way of merging where it is played
 
-`ByAPersonPlayed` · `src/scenarios.ts:1435` · status: **held**
+`ByAPersonPlayed` · `src/scenarios.ts:1438` · status: **held**
 
 The ways of merging by a person and once it holds, each chosen in an environment of its own; the way unless people decided is chosen where the other scenarios run.
 
@@ -333,7 +333,7 @@ Context:
 
 ### Merged when it holds, where it is played
 
-`WhenItHoldsPlayed` · `src/scenarios.ts:1437` · status: **held**
+`WhenItHoldsPlayed` · `src/scenarios.ts:1440` · status: **held**
 
 In [Merged when it holds](scenarios.md#WhenItHolds):
 

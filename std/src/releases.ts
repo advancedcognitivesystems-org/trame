@@ -993,3 +993,16 @@ export const R0_66_0 = release({
   language: "shared",
   serves: [CallersNamed, ChosenCommands, CitedNotCopied, KnownDesigns, RealizedOnce, SharedOperations, SharedRules, VersionsThatHold],
 })
+
+/**
+ * Version 0.67.0
+ */
+export const R0_67_0 = release({
+  owner: "trame",
+  version: "0.67.0",
+  date: "2026-12-29",
+  what: "trame join for a newcomer: someone the graph does not know is asked whether to be declared where the project declares its people (JoinSettings.people), then their actor is declared whole by trame declare (g188), a person owning it, named after their handle (HandleAsAName), with what their workspace declared, frozen and proposed",
+  fingerprint: "4e84cf02883a77d1",
+  language: "shared",
+  serves: [CallersNamed, ChosenCommands, CitedNotCopied, KnownDesigns, RealizedOnce, SharedOperations, SharedRules, VersionsThatHold],
+})

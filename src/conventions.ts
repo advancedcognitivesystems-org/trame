@@ -151,7 +151,7 @@ export const commandNames = {
   assemble: "assemble", build: "build", dev: "dev", payload: "payload", export: "export", publish: "publish", run: "run",
   view: "view", snapshot: "snapshot", testKinds: "test-kinds", promotion: "promote", examples: "examples", audit: "audit", manifest: "manifest", release: "release", deliver: "deliver",
   ship: "ship", evidence: "evidence", doctor: "doctor", plan: "plan", amend: "amend", init: "init", registry: "registry", upgrade: "upgrade", help: "help", fallback: "*",
-  measure: "measure", install: "install",
+  measure: "measure", install: "install", declare: "declare",
 } as const
 
 /**
@@ -231,6 +231,19 @@ export const OwnersActs = standard({
   source: "Trame, its command line: trame evidence <amendment> approved --by <name>",
   constants: {
     approved: { value: "approved", meaning: "The evidence says whoever answers for what an amendment or a removal changes approves it, as it is written" },
+  },
+})
+
+/**
+ * trame declare, on the command line
+ * The command that declares a node of a kind in a module of the project (since g188, decided by ghalaax on 29
+ * December): a newcomer's actor, which trame join writes, as trame amend changes one.
+ */
+export const DeclareCommand = standard({
+  owner: "trame",
+  source: "Trame, its command line: trame declare <kind> <name> <module> <value> --why … --by …",
+  constants: {
+    declare: { value: commandNames.declare, meaning: "Declares a node of a kind at the end of a module of the project: its values as JSON writes them, its edges by the references of their nodes, its owner whoever declares it" },
   },
 })
 

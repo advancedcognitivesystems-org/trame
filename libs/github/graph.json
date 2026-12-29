@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-28",
+  "generated": "2026-12-29",
   "nodes": [
     {
       "id": "access.AccessByGitHubsCommandLine",
@@ -610,9 +610,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "trame",
-        "version": "187",
+        "version": "188",
         "joins": "language",
-        "at": "../../generations/g187"
+        "at": "../../generations/g188"
       },
       "diagnostics": []
     },
@@ -654,9 +654,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "std",
-        "version": "0.66.0",
+        "version": "0.67.0",
         "joins": "library",
-        "at": "../../std/releases/0.66.0"
+        "at": "../../std/releases/0.67.0"
       },
       "diagnostics": []
     },
@@ -1077,7 +1077,7 @@
       "kind": "shipment",
       "title": "The next version",
       "source": "src/sdlc.ts:56",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "target": "version"
@@ -1132,7 +1132,9 @@
           "scenarios.UsersKept"
         ]
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: To ship: The strategies of GitHub is unknown"
+      ]
     },
     {
       "id": "sdlc.OurWayOfMerging",
@@ -1191,7 +1193,7 @@
       "kind": "artifact",
       "title": "The pull requests' workflow",
       "source": "src/sdlc.ts:105",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "path": "../../.github/workflows/github-pull-request.yml",
@@ -1201,16 +1203,14 @@
         "path": "../../.github/workflows/github-pull-request.yml",
         "code": "798100c9"
       },
-      "diagnostics": [
-        "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.RunnersWritten",
       "kind": "shipment",
       "title": "The files that run it elsewhere",
       "source": "src/sdlc.ts:119",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "target": "repository"
@@ -1223,9 +1223,7 @@
           "sdlc.PullRequestWorkflow"
         ]
       },
-      "diagnostics": [
-        "warning: To ship: The pull requests' workflow is unknown"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.StatementsPublished",
@@ -1267,7 +1265,7 @@
       "kind": "artifact",
       "title": "The strategies of GitHub",
       "source": "src/sdlc.ts:27",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "path": "src",
@@ -1283,7 +1281,9 @@
         "path": "src",
         "code": "ab49f846"
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
+      ]
     },
     {
       "id": "sdlc.VersionMode",

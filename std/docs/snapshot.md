@@ -1,6 +1,6 @@
 # Snapshot
 
-*The exact state expected on 28 December 2026, without history: the values in force, without the amendments that produced them.*
+*The exact state expected on 29 December 2026, without history: the values in force, without the amendments that produced them.*
 
 ## Standard library · Access
 
@@ -153,6 +153,16 @@ Function · `SeededDraws` · **held**
 
 ## Standard library · Commands
 
+### A handle as a name
+
+Standard · `HandleAsAName`
+
+- Maintained by: trame
+- Source: ECMAScript 2025, § 12.7 Names and Keywords (an identifier's letters and digits, by their Unicode properties) and § 22.2 RegExp (the u flag)
+- Address: https://tc39.es/ecma262/#sec-names-and-keywords
+- Constants: { apart: { value: [^\p{L}\p{Nd}]+, meaning: What separates a handle's words: anything but a letter or a digit }, flags: { value: u, meaning: Read in Unicode } }
+- Serves: Commands chosen, not written again
+
 ### What awaits the owner's act, asked one by one
 
 Architecture decision · `ActsAskedOneByOne` · **held**
@@ -266,11 +276,11 @@ Entry point · `Join` · **held**
 
 - Owner: trame
 - Trigger: { type: command, name: join, help: Prepares what the person who joins lacks where they work, each act asked first; then asks the machine for them, options: { name: by, meaning: Who joins: the person whose actor says what they need, takes: a handle } }
-- Parameters: { settings: commands.OnboardingSettings, joining: commands.JoinSettings, propagation: commands.PropagationSettings, project: engine.TheProject, preparations: tooling.PersonPreparations, programs: tooling.ProgramRuns, questions: tooling.Questions, commits: repository.Commits, references: engine.ReferenceSyntax, say: commands.CommandWords, exit: system.ExitStatus, posix: system.Posix, texts: algebra.Texts, values: algebra.ValueTypes }
+- Parameters: { settings: commands.OnboardingSettings, joining: commands.JoinSettings, propagation: commands.PropagationSettings, project: engine.TheProject, preparations: tooling.PersonPreparations, programs: tooling.ProgramRuns, questions: tooling.Questions, commits: repository.Commits, references: engine.ReferenceSyntax, names: commands.HandleAsAName, say: commands.CommandWords, exit: system.ExitStatus, posix: system.Posix, texts: algebra.Texts, counts: algebra.Counts, values: algebra.ValueTypes }
 - Serves: Commands chosen, not written again
 - Part of: The library's commands
 - For: The operators
-- Depends on: How a project onboards, How a project joins its people, How a version is carried, The project at hand, What prepares a person's workspace, Programs run, Questions asked, The commits, Trame references, What the library's commands say, Exit status, POSIX signals and errors, Texts, Types of values
+- Depends on: How a project onboards, How a project joins its people, How a version is carried, The project at hand, What prepares a person's workspace, Programs run, Questions asked, The commits, Trame references, A handle as a name, What the library's commands say, Exit status, POSIX signals and errors, Texts, Counts, Types of values
 
 ### Make the repository's site
 
@@ -970,10 +980,10 @@ Package · `Language`
 
 - Owner: trame
 - Name: trame
-- Version: 187
+- Version: 188
 - How it joins the graph: language
 - Where it comes from: path
-- Its path: ../generations/g187
+- Its path: ../generations/g188
 - Serves: Ports of the platform, realized once
 
 ### The people of the repository
@@ -2151,6 +2161,18 @@ Release · `R0_66_0`
 - Language: shared
 - Serves: Who calls, named once, Commands chosen, not written again, A published value is cited, not copied, Known designs, named, Ports of the platform, realized once, Shared operations instead of literals, Rules applied, not written again, Versions that hold
 
+### Version 0.67.0
+
+Release · `R0_67_0`
+
+- Released by: trame
+- Version: 0.67.0
+- Released on: 2026-12-29
+- What changes: trame join for a newcomer: someone the graph does not know is asked whether to be declared where the project declares its people (JoinSettings.people), then their actor is declared whole by trame declare (g188), a person owning it, named after their handle (HandleAsAName), with what their workspace declared, frozen and proposed
+- Fingerprint: 4e84cf02883a77d1
+- Language: shared
+- Serves: Who calls, named once, Commands chosen, not written again, A published value is cited, not copied, Known designs, named, Ports of the platform, realized once, Shared operations instead of literals, Rules applied, not written again, Versions that hold
+
 ### Version 0.7.0
 
 Release · `R0_7_0`
@@ -2963,14 +2985,14 @@ Decision · `GitSettingsSamples`
 Decision · `JoinScenarioData`
 
 - Decided by: trame
-- Value: { person: ada, stranger: nobody, acts: a signing key made, git here signing with it, declares: { path: identities.github, value: ada, why: Ada declares her login on GitHub }, ref: product.Ada }
+- Value: { person: ada, stranger: nobody, acts: a signing key made, git here signing with it, declares: { path: identities.github, value: ada, why: Ada declares her login on GitHub }, ref: product.Ada, newcomer: { name: Nobody, value: {"handle":"nobody","sort":"person","identities":{"github":"ada"},"serves":["product.OnItsPlatforms"]} } }
 
 ### How the scenarios join a person
 
 Decision · `JoinScenarioSettings`
 
 - Decided by: trame
-- Value: { amend: amend, why: --why, publish: publish, pullRequest: pull-request, options: --draft, branch: join/ }
+- Value: { amend: amend, why: --why, publish: publish, pullRequest: pull-request, options: --draft, branch: join/, declare: declare, people: { module: product, serves: product.OnItsPlatforms } }
 
 ### What the members' scenario decides
 
@@ -3585,7 +3607,7 @@ Technical choice · `OurWayOfMerging` · **held**
 
 ### The npm workflow
 
-Artefact · `NpmWorkflow` · **unknown**
+Artefact · `NpmWorkflow` · **held**
 
 - Owner: trame
 - Path: ../.github/workflows/std-npm.yml
@@ -3595,7 +3617,7 @@ Artefact · `NpmWorkflow` · **unknown**
 
 ### The pull requests' workflow
 
-Artefact · `PullRequestWorkflow` · **unknown**
+Artefact · `PullRequestWorkflow` · **held**
 
 - Owner: trame
 - Path: ../.github/workflows/std-pull-request.yml
@@ -3605,7 +3627,7 @@ Artefact · `PullRequestWorkflow` · **unknown**
 
 ### The standard library
 
-Artefact · `TheLibrary` · **held**
+Artefact · `TheLibrary` · **unknown**
 
 - Owner: trame
 - Path: src
@@ -3614,7 +3636,7 @@ Artefact · `TheLibrary` · **held**
 
 ### The next version
 
-Shipment · `NextVersion` · **held**
+Shipment · `NextVersion` · **unknown**
 
 - Owner: trame
 - Target: version
@@ -3623,7 +3645,7 @@ Shipment · `NextVersion` · **held**
 
 ### On npm
 
-Shipment · `OnNpm` · **held**
+Shipment · `OnNpm` · **unknown**
 
 - Owner: trame
 - Target: npm
@@ -3632,7 +3654,7 @@ Shipment · `OnNpm` · **held**
 
 ### The files that run it elsewhere
 
-Shipment · `RunnersWritten` · **unknown**
+Shipment · `RunnersWritten` · **held**
 
 - Owner: trame
 - Target: repository

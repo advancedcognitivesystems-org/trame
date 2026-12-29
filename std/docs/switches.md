@@ -1,17 +1,17 @@
 # Switches
 
-*Every branch of the product's code (each if, conditional expression, switch, logical operator outside a condition and catch), classed by what decides it, as of 28 December 2026. A word of a decision compared is a way of doing chosen inside a body: a strategy hidden there, refused until it is a strategy of a port that a binding chooses. The others are catalogued, the classes the product's scenarios must run both ways first.*
+*Every branch of the product's code (each if, conditional expression, switch, logical operator outside a condition and catch), classed by what decides it, as of 29 December 2026. A word of a decision compared is a way of doing chosen inside a body: a strategy hidden there, refused until it is a strategy of a port that a binding chooses. The others are catalogued, the classes the product's scenarios must run both ways first.*
 
-> **282 branches in 52 bodies; 0 strategies hidden**
+> **291 branches in 52 bodies; 0 strategies hidden**
 
 | Class | What decides it | Branches |
 |---|---|---|
 | Word of a decision | A decided value compared with a word: a way of doing chosen inside the body, refused | 0 |
 | Rule | A decided value against what the body receives or is answered: a rule of the product | 46 |
-| Data | What the body receives, or what a port answers with it: the product's data | 180 |
+| Data | What the body receives, or what a port answers with it: the product's data | 188 |
 | Decided | A decided value alone: a flag, a threshold | 0 |
 | Answer | What a port answers alone, or a failure caught | 19 |
-| Own workings | Nothing the graph passes: the body's constants and its own values | 37 |
+| Own workings | Nothing the graph passes: the body's constants and its own values | 38 |
 
 <a id="rule"></a>
 
@@ -78,7 +78,7 @@ What the body receives, or what a port answers with it: the product's data
 |---|---|---|
 | [Seeded draws](algorithms.md#SeededDraws) | 3 | 0 |
 | [Bring a run back](commands.md#BringBack) | 6 | 0 |
-| [Join](commands.md#Join) | 17 | 0 |
+| [Join](commands.md#Join) | 25 | 0 |
 | [Make the repository's site](commands.md#MakeSite) | 5 | 0 |
 | [Merge a pull request](commands.md#MergePullRequest) | 6 | 0 |
 | [Onboard](commands.md#Onboard) | 4 | 0 |
@@ -141,7 +141,7 @@ Nothing the graph passes: the body's constants and its own values
 
 | Node | Branches | Run both ways |
 |---|---|---|
-| [Join](commands.md#Join) | 2 | 0 |
+| [Join](commands.md#Join) | 3 | 0 |
 | [Propagate](commands.md#Propagate) | 1 | 0 |
 | [Evidence kept in memory](engine.md#EvidenceInMemory) | 1 | 0 |
 | [Recorded by the engine](engine.md#EvidenceInTheEngine) | 4 | 0 |

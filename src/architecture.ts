@@ -86,6 +86,26 @@ export interface AmendmentPlace {
   /** Records the amendment where the strategy puts it; gives the file it went to. */
   record(a: AmendmentToRecord): { file: string }
 }
+/** A node trame declare writes (since g188): where, under which name, of which kind, its values and its edges. */
+export interface DeclarationToRecord {
+  /** The file of the module it is declared in. */
+  file: string
+  name: string
+  /** The function that declares a node of its kind, and the module that offers it, as that file imports it. */
+  facade: string
+  kind: string
+  owner: string
+  /** Its values, field by field, as JSON writes them. */
+  values: Readonly<Record<string, unknown>>
+  /** Its edges: the names of the nodes each leads to, and where each is imported from when another module declares it. */
+  edges: Readonly<Record<string, readonly { readonly name: string; readonly from?: string }[]>>
+  /** Why it is declared: its description, under its name. */
+  why: string
+}
+export interface DeclarationPlace {
+  /** Records the declaration where the strategy puts it; gives the file it went to. */
+  declare(d: DeclarationToRecord): { file: string }
+}
 export interface Prelude {
   internal: typeof import("#trame/internal")
   /** The path of the module, so that a frozen program imports it. */
@@ -292,6 +312,13 @@ export const Prelude = port<Prelude>({ owner: "trame", declaredEffects: effects(
  * another.
  */
 export const AmendmentPlace = port<AmendmentPlace>({ owner: "trame", declaredEffects: { record: effects("read", "write") } })
+
+/**
+ * Where a declaration goes
+ * A node trame declare writes (since g188) is recorded where the project keeps its declarations: a concept, with its
+ * strategies. The first writes it in place, at the end of the module it is declared in, as an amendment is.
+ */
+export const DeclarationPlace = port<DeclarationPlace>({ owner: "trame", declaredEffects: { declare: effects("read", "write") } })
 
 /**
  * File reading

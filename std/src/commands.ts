@@ -6,6 +6,7 @@ import { port } from "#trame/kinds/port"
 import { entryPoint, command } from "#trame/kinds/entry-point"
 import { catalog } from "#trame/kinds/catalog"
 import { decision } from "#trame/kinds/decision"
+import { standard } from "#trame/kinds/standard"
 import { adr } from "#trame/kinds/adr"
 import { ChosenCommands } from "./product"
 import { TheOperators } from "./access"
@@ -150,6 +151,12 @@ export const CommandWords = catalog({
     onboardUsage: () => "Say who onboards, by their handle: trame onboard --by <handle>",
     joinUsage: () => "Say who joins, by their handle: trame join --by <handle>",
     joinNoActor: (handle: string) => `No actor of the graph is ${handle}: a maintainer declares them first`,
+    joinDeclareQuestion: (handle: string, module: string) => `No actor of the graph is ${handle}: declare them in ${module}, a person who owns their actor?`,
+    joinNotANewcomer: (handle: string) => `${handle} is not declared: nothing is prepared for someone the graph does not know`,
+    joinNobodyToDeclare: (handle: string) => `No actor of the graph is ${handle}, and nobody is here to say whether to declare them: a terminal asks it`,
+    joinDeclaresNewcomer: (handle: string) => `${handle} joins, declared by trame join with what their workspace holds`,
+    joinNewcomerDeclared: (handle: string, module: string) => `  declared: ${handle}, a person, in ${module}`,
+    joinNewcomerNotDeclared: (handle: string) => `  not declared, the declaration refused: ${handle}`,
     joinQuestion: (says: string) => `${says}?`,
     joinDone: (says: string) => `  done: ${says}`,
     joinFailed: (says: string) => `  failed: ${says}`,
@@ -348,7 +355,31 @@ export interface Joining {
   readonly options: readonly string[]
   /** The branch a person's pull request is opened from, before their handle. */
   readonly branch: string
+  /** The command that declares a node (std 0.67.0, trame declare of g188). */
+  readonly declare: string
+  /**
+   * Where a newcomer is declared, when the project declares its people so (std 0.67.0): the library that declares them
+   * (none: the project itself), its module, and what their actor serves, by the references there. None: a maintainer
+   * declares them first.
+   */
+  readonly people?: { readonly library?: string; readonly module: string; readonly serves: readonly string[] }
 }
+
+/**
+ * A handle as a name
+ * What a newcomer's actor is declared under (std 0.67.0): the handle's words, letters and digits in Unicode, each
+ * starting with a capital, as Trame's nodes are named (ada, Ada; lea-b, LeaB).
+ */
+export const HandleAsAName = standard({
+  owner: "trame",
+  serves: [ChosenCommands],
+  source: "ECMAScript 2025, § 12.7 Names and Keywords (an identifier's letters and digits, by their Unicode properties) and § 22.2 RegExp (the u flag)",
+  url: "https://tc39.es/ecma262/#sec-names-and-keywords",
+  constants: {
+    apart: { value: "[^\\p{L}\\p{Nd}]+", meaning: "What separates a handle's words: anything but a letter or a digit" },
+    flags: { value: "u", meaning: "Read in Unicode" },
+  },
+})
 
 /**
  * How a project joins its people
@@ -375,8 +406,8 @@ export const Join = entryPoint({
   }),
   deps: {
     settings: OnboardingSettings, joining: JoinSettings, propagation: PropagationSettings, project: TheProject, preparations: PersonPreparations,
-    programs: ProgramRuns, questions: Questions, commits: Commits, references: ReferenceSyntax, say: CommandWords, exit: ExitStatus, posix: Posix,
-    texts: Texts, values: ValueTypes,
+    programs: ProgramRuns, questions: Questions, commits: Commits, references: ReferenceSyntax, names: HandleAsAName, say: CommandWords, exit: ExitStatus,
+    posix: Posix, texts: Texts, counts: Counts, values: ValueTypes,
   },
   body: code.file("./code/commands/join.ts"),
 })
