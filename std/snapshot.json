@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-28",
+  "at": "2026-12-29",
   "nodes": [
     {
       "id": "access.Anyone",
@@ -488,6 +488,26 @@
       }
     },
     {
+      "id": "commands.HandleAsAName",
+      "kind": "standard",
+      "title": "A handle as a name",
+      "fields": {
+        "owner": "trame",
+        "source": "ECMAScript 2025, § 12.7 Names and Keywords (an identifier's letters and digits, by their Unicode properties) and § 22.2 RegExp (the u flag)",
+        "url": "https://tc39.es/ecma262/#sec-names-and-keywords",
+        "constants": {
+          "apart": {
+            "value": "[^\\p{L}\\p{Nd}]+",
+            "meaning": "What separates a handle's words: anything but a letter or a digit"
+          },
+          "flags": {
+            "value": "u",
+            "meaning": "Read in Unicode"
+          }
+        }
+      }
+    },
+    {
       "id": "commands.Join",
       "kind": "entry",
       "title": "Join",
@@ -516,10 +536,12 @@
           "questions": "tooling.Questions",
           "commits": "repository.Commits",
           "references": "engine.ReferenceSyntax",
+          "names": "commands.HandleAsAName",
           "say": "commands.CommandWords",
           "exit": "system.ExitStatus",
           "posix": "system.Posix",
           "texts": "algebra.Texts",
+          "counts": "algebra.Counts",
           "values": "algebra.ValueTypes"
         },
         "body": {
@@ -2897,10 +2919,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "trame",
-        "version": "187",
+        "version": "188",
         "joins": "language",
         "from": "path",
-        "at": "../generations/g187"
+        "at": "../generations/g188"
       }
     },
     {
@@ -4274,6 +4296,19 @@
         "date": "2026-12-28",
         "what": "trame join declares what it prepares: each act may declare a part of the person's actor (ActorDeclaration), amended by join where the actor is declared, frozen there by publish, then committed on the person's branch (GitCommits, Commits, GitCliCommits, CommitsInMemory, standard GitCommitting) and proposed by their pull request (JoinSettings: Joining); ADR CommittedOnTheirBranch",
         "fingerprint": "6b62149043e12757",
+        "language": "shared"
+      }
+    },
+    {
+      "id": "releases.R0_67_0",
+      "kind": "release",
+      "title": "Version 0.67.0",
+      "fields": {
+        "owner": "trame",
+        "version": "0.67.0",
+        "date": "2026-12-29",
+        "what": "trame join for a newcomer: someone the graph does not know is asked whether to be declared where the project declares its people (JoinSettings.people), then their actor is declared whole by trame declare (g188), a person owning it, named after their handle (HandleAsAName), with what their workspace declared, frozen and proposed",
+        "fingerprint": "4e84cf02883a77d1",
         "language": "shared"
       }
     },
@@ -6636,7 +6671,11 @@
             "value": "ada",
             "why": "Ada declares her login on GitHub"
           },
-          "ref": "product.Ada"
+          "ref": "product.Ada",
+          "newcomer": {
+            "name": "Nobody",
+            "value": "{\"handle\":\"nobody\",\"sort\":\"person\",\"identities\":{\"github\":\"ada\"},\"serves\":[\"product.OnItsPlatforms\"]}"
+          }
         }
       }
     },
@@ -6654,7 +6693,14 @@
           "options": [
             "--draft"
           ],
-          "branch": "join/"
+          "branch": "join/",
+          "declare": "declare",
+          "people": {
+            "module": "product",
+            "serves": [
+              "product.OnItsPlatforms"
+            ]
+          }
         }
       }
     },
@@ -7860,7 +7906,7 @@
       "id": "sdlc.NextVersion",
       "kind": "shipment",
       "title": "The next version",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "target": "version"
@@ -7897,7 +7943,7 @@
       "id": "sdlc.NpmWorkflow",
       "kind": "artifact",
       "title": "The npm workflow",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "path": "../.github/workflows/std-npm.yml",
@@ -7908,7 +7954,7 @@
       "id": "sdlc.OnNpm",
       "kind": "shipment",
       "title": "On npm",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "target": "npm"
@@ -7964,7 +8010,7 @@
       "id": "sdlc.PullRequestWorkflow",
       "kind": "artifact",
       "title": "The pull requests' workflow",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "path": "../.github/workflows/std-pull-request.yml",
@@ -7991,7 +8037,7 @@
       "id": "sdlc.RunnersWritten",
       "kind": "shipment",
       "title": "The files that run it elsewhere",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "target": "repository"
@@ -8034,7 +8080,7 @@
       "id": "sdlc.TheLibrary",
       "kind": "artifact",
       "title": "The standard library",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "path": "src",
@@ -10919,6 +10965,11 @@
       "kind": "language"
     },
     {
+      "from": "commands.HandleAsAName",
+      "to": "product.ChosenCommands",
+      "kind": "serves"
+    },
+    {
       "from": "commands.Join",
       "to": "product.ChosenCommands",
       "kind": "serves"
@@ -10980,6 +11031,11 @@
     },
     {
       "from": "commands.Join",
+      "to": "commands.HandleAsAName",
+      "kind": "deps"
+    },
+    {
+      "from": "commands.Join",
       "to": "commands.CommandWords",
       "kind": "deps"
     },
@@ -10996,6 +11052,11 @@
     {
       "from": "commands.Join",
       "to": "algebra.Texts",
+      "kind": "deps"
+    },
+    {
+      "from": "commands.Join",
+      "to": "algebra.Counts",
       "kind": "deps"
     },
     {
@@ -14465,6 +14526,46 @@
     },
     {
       "from": "releases.R0_66_0",
+      "to": "product.VersionsThatHold",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_67_0",
+      "to": "product.CallersNamed",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_67_0",
+      "to": "product.ChosenCommands",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_67_0",
+      "to": "product.CitedNotCopied",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_67_0",
+      "to": "product.KnownDesigns",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_67_0",
+      "to": "product.RealizedOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_67_0",
+      "to": "product.SharedOperations",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_67_0",
+      "to": "product.SharedRules",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_67_0",
       "to": "product.VersionsThatHold",
       "kind": "serves"
     },

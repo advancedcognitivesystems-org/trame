@@ -534,7 +534,9 @@ address GitHub verifies for them, and says the line that corrects what is wrong;
 0.65.0) makes what it finds lacking, one question per act: their login and token on GitHub declared, git set to sign
 with a key of theirs, made if need be and published on their account, and the address GitHub verifies; what it
 declares on their actor it amends where the actor is declared, publishes, and proposes by their own pull request (std
-0.66.0). `trame
+0.66.0); someone the graph does not know yet is declared whole, as a person who owns their actor, by `trame declare
+<kind> <name> <module> <value>` (g188, std 0.67.0), the engine's command that writes a node at the end of a module as
+`trame amend` writes an amendment. `trame
 evidence <node> passed|failed --by <name>`
 records what a person gives (a check by hand, a review, where an artefact was deployed), refused to someone who is not
 of the role, or to the author when the role reviews only others' work. In `trame dev` the page gives it too (g146): a

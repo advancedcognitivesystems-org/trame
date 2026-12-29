@@ -1,12 +1,12 @@
 # Pipelines
 
-*What trame ship runs for each shipment on 28 December 2026, in order, as the engine computes it: its artefacts produced, the checks a program makes, the obligations to prove, the programs that deploy it, the dossier.*
+*What trame ship runs for each shipment on 29 December 2026, in order, as the engine computes it: its artefacts produced, the checks a program makes, the obligations to prove, the programs that deploy it, the dossier.*
 
 <a id="IntoMain"></a>
 
 ## Into the main branch
 
-> **Into the main branch does not ship yet: 69 of 74 obligations hold.**
+> **Into the main branch does not ship yet: 71 of 75 obligations hold.**
 
 For the target main; its programs are assembled for [Local](architecture.md#Local).
 
@@ -24,7 +24,7 @@ flowchart TB
   n7["Plan<br/><small>Entry point</small>"]:::held
   n8["The candidate runs on the machine<br/><small>Check</small>"]:::held
   n9["Ask the machine<br/><small>Entry point</small>"]:::held
-  n10["The person's access is asked<br/><small>Check</small>"]:::unknown
+  n10["The person's access is asked<br/><small>Check</small>"]:::held
   n11["Effects come from the vocabulary<br/><small>Architecture rule</small>"]:::held
   n12["Only commands write<br/><small>Architecture rule</small>"]:::held
   n13["Rendering does not read the graph<br/><small>Architecture rule</small>"]:::held
@@ -39,70 +39,71 @@ flowchart TB
   n22["The packages audited<br/><small>Scenario</small>"]:::held
   n23["A command of a library the project chooses<br/><small>Scenario</small>"]:::held
   n24["A command of the project<br/><small>Scenario</small>"]:::held
-  n25["The page delivered<br/><small>Scenario</small>"]:::held
-  n26["The doctor<br/><small>Scenario</small>"]:::held
-  n27["Evidence brought back<br/><small>Scenario</small>"]:::held
-  n28["An adoption recorded<br/><small>Scenario</small>"]:::held
-  n29["An approval recorded<br/><small>Scenario</small>"]:::held
-  n30["Shipments run, evidence given<br/><small>Scenario</small>"]:::held
-  n31["An example's output written again<br/><small>Scenario</small>"]:::held
-  n32["The examples of a project, met<br/><small>Scenario</small>"]:::held
-  n33["A project started<br/><small>Scenario</small>"]:::held
-  n34["A project's packages installed where they lie<br/><small>Scenario</small>"]:::held
-  n35["Measured on demand<br/><small>Scenario</small>"]:::held
-  n36["The engine's API<br/><small>Scenario</small>"]:::held
-  n37["A library's team answers through the compilation<br/><small>Scenario</small>"]:::held
-  n38["The graph as before<br/><small>Scenario</small>"]:::held
-  n39["The example's page, as it assembles it<br/><small>Scenario</small>"]:::held
-  n40["Declarations published<br/><small>Scenario</small>"]:::held
-  n41["Only the parts a project chooses are published<br/><small>Scenario</small>"]:::held
-  n42["A published value changed<br/><small>Scenario</small>"]:::held
-  n43["The registry filled<br/><small>Scenario</small>"]:::held
-  n44["A library released<br/><small>Scenario</small>"]:::held
-  n45["A component run<br/><small>Scenario</small>"]:::held
-  n46["Stages shipped in order<br/><small>Scenario</small>"]:::held
-  n47["The laws, tested by their command<br/><small>Scenario</small>"]:::held
-  n48["The packages upgraded<br/><small>Scenario</small>"]:::held
-  n49["The manifest written<br/><small>Scenario</small>"]:::held
-  n50["The documents write in the decided language<br/><small>Scenario</small>"]:::held
-  n51["What an audience asks is written before the body<br/><small>Scenario</small>"]:::held
-  n52["A body amended runs amended<br/><small>Scenario</small>"]:::held
-  n53["The rules that guard an entry point are built with it<br/><small>Scenario</small>"]:::held
-  n54["A library carries kinds<br/><small>Scenario</small>"]:::held
-  n55["A part of a value removed<br/><small>Scenario</small>"]:::held
-  n56["A compilation given back<br/><small>Scenario</small>"]:::held
-  n57["The described engine compiles the example<br/><small>Scenario</small>"]:::held
-  n58["A node named in a value<br/><small>Scenario</small>"]:::held
-  n59["Another project read apart<br/><small>Scenario</small>"]:::held
-  n60["A seal by a key an amendment declares<br/><small>Scenario</small>"]:::held
-  n61["EngineReckons<br/><small>Scenario</small>"]:::held
-  n62["A project judges harder, never softer<br/><small>Scenario</small>"]:::held
-  n63["The laws of the kinds hold<br/><small>Scenario</small>"]:::held
-  n64["TypeScript 7 checks as TypeScript 6 does<br/><small>Scenario</small>"]:::held
-  n65["The command line<br/><small>Scenario</small>"]:::held
-  n66["A body is read and checked<br/><small>Scenario</small>"]:::held
-  n67["Add-ons, in the order chosen<br/><small>Scenario</small>"]:::held
-  n68["A generation advanced in one command<br/><small>Scenario</small>"]:::held
-  n69["The repository is set as the graph decides<br/><small>Scenario</small>"]:::held
-  n70["The roles are given as the graph gives them<br/><small>Scenario</small>"]:::held
-  n71["The graph page is opened as a person would<br/><small>Scenario</small>"]:::held
-  n72["Trame's join, as its line says it<br/><small>Scenario</small>"]:::held
-  n73["Trame's onboarding, as its line says it<br/><small>Scenario</small>"]:::held
-  n74["Trame's history is read on GitHub<br/><small>Scenario</small>"]:::held
-  n75["Trame's settings, as std's commands read them<br/><small>Scenario</small>"]:::held
-  n76["A program given the person who ships<br/><small>Scenario</small>"]:::held
-  n77["A Terraform module is checked<br/><small>Scenario</small>"]:::held
-  n78["Into the main branch<br/><small>Shipment</small>"]:::unknown
-  n26 -->|Verifies| n9
-  n26 -->|Depends on| n9
+  n25["A node declared<br/><small>Scenario</small>"]:::held
+  n26["The page delivered<br/><small>Scenario</small>"]:::held
+  n27["The doctor<br/><small>Scenario</small>"]:::held
+  n28["Evidence brought back<br/><small>Scenario</small>"]:::held
+  n29["An adoption recorded<br/><small>Scenario</small>"]:::held
+  n30["An approval recorded<br/><small>Scenario</small>"]:::held
+  n31["Shipments run, evidence given<br/><small>Scenario</small>"]:::held
+  n32["An example's output written again<br/><small>Scenario</small>"]:::held
+  n33["The examples of a project, met<br/><small>Scenario</small>"]:::held
+  n34["A project started<br/><small>Scenario</small>"]:::held
+  n35["A project's packages installed where they lie<br/><small>Scenario</small>"]:::held
+  n36["Measured on demand<br/><small>Scenario</small>"]:::held
+  n37["The engine's API<br/><small>Scenario</small>"]:::held
+  n38["A library's team answers through the compilation<br/><small>Scenario</small>"]:::held
+  n39["The graph as before<br/><small>Scenario</small>"]:::held
+  n40["The example's page, as it assembles it<br/><small>Scenario</small>"]:::held
+  n41["Declarations published<br/><small>Scenario</small>"]:::held
+  n42["Only the parts a project chooses are published<br/><small>Scenario</small>"]:::held
+  n43["A published value changed<br/><small>Scenario</small>"]:::held
+  n44["The registry filled<br/><small>Scenario</small>"]:::held
+  n45["A library released<br/><small>Scenario</small>"]:::held
+  n46["A component run<br/><small>Scenario</small>"]:::held
+  n47["Stages shipped in order<br/><small>Scenario</small>"]:::held
+  n48["The laws, tested by their command<br/><small>Scenario</small>"]:::held
+  n49["The packages upgraded<br/><small>Scenario</small>"]:::held
+  n50["The manifest written<br/><small>Scenario</small>"]:::held
+  n51["The documents write in the decided language<br/><small>Scenario</small>"]:::held
+  n52["What an audience asks is written before the body<br/><small>Scenario</small>"]:::held
+  n53["A body amended runs amended<br/><small>Scenario</small>"]:::held
+  n54["The rules that guard an entry point are built with it<br/><small>Scenario</small>"]:::held
+  n55["A library carries kinds<br/><small>Scenario</small>"]:::held
+  n56["A part of a value removed<br/><small>Scenario</small>"]:::held
+  n57["A compilation given back<br/><small>Scenario</small>"]:::held
+  n58["The described engine compiles the example<br/><small>Scenario</small>"]:::held
+  n59["A node named in a value<br/><small>Scenario</small>"]:::held
+  n60["Another project read apart<br/><small>Scenario</small>"]:::held
+  n61["A seal by a key an amendment declares<br/><small>Scenario</small>"]:::held
+  n62["EngineReckons<br/><small>Scenario</small>"]:::held
+  n63["A project judges harder, never softer<br/><small>Scenario</small>"]:::held
+  n64["The laws of the kinds hold<br/><small>Scenario</small>"]:::held
+  n65["TypeScript 7 checks as TypeScript 6 does<br/><small>Scenario</small>"]:::held
+  n66["The command line<br/><small>Scenario</small>"]:::held
+  n67["A body is read and checked<br/><small>Scenario</small>"]:::held
+  n68["Add-ons, in the order chosen<br/><small>Scenario</small>"]:::held
+  n69["A generation advanced in one command<br/><small>Scenario</small>"]:::held
+  n70["The repository is set as the graph decides<br/><small>Scenario</small>"]:::held
+  n71["The roles are given as the graph gives them<br/><small>Scenario</small>"]:::held
+  n72["The graph page is opened as a person would<br/><small>Scenario</small>"]:::held
+  n73["Trame's join, as its line says it<br/><small>Scenario</small>"]:::held
+  n74["Trame's onboarding, as its line says it<br/><small>Scenario</small>"]:::held
+  n75["Trame's history is read on GitHub<br/><small>Scenario</small>"]:::held
+  n76["Trame's settings, as std's commands read them<br/><small>Scenario</small>"]:::held
+  n77["A program given the person who ships<br/><small>Scenario</small>"]:::held
+  n78["A Terraform module is checked<br/><small>Scenario</small>"]:::held
+  n79["Into the main branch<br/><small>Shipment</small>"]:::unknown
+  n27 -->|Verifies| n9
+  n27 -->|Depends on| n9
   n9 -->|Part of| n1
   n8 -->|Checks| n0
   n8 -->|Run by| n9
   n0 -->|Produced by| n1
-  n78 -->|Ships| n2
-  n78 -->|Requires| n5
-  n78 -->|Requires| n6
-  n78 -->|Requires| n3
+  n79 -->|Ships| n2
+  n79 -->|Requires| n5
+  n79 -->|Requires| n6
+  n79 -->|Requires| n3
   n3 -->|Run by| n4
   n6 -->|Run by| n7
   classDef held fill:#e1f1e7,stroke:#26734a,color:#17202a
@@ -116,13 +117,13 @@ flowchart TB
 
 |  | Stage | Step | Run by | Why | Status | Latest evidence |
 |---|---|---|---|---|---|---|
-| 1 | produce | [The candidate engine](sdlc.md#EngineCandidate) · `out/local/trame-cli.ts` | [Trame on the command line](architecture.md#TrameCli) | — | **held** | 28 December 2026 by claude  |
+| 1 | produce | [The candidate engine](sdlc.md#EngineCandidate) · `out/local/trame-cli.ts` | [Trame on the command line](architecture.md#TrameCli) | — | **held** | 29 December 2026 by claude  |
 | 2 | produce | [The engine](sdlc.md#TheEngine) · `src` | — | — | **unknown** | 10 December 2026 by claude  |
 | 3 | check | [The keys our people declare are those GitHub publishes](sdlc.md#KeysAsPublished) | [Keys](../libs/signatures/releases/0.6.0/docs/published.md#KeysOfTheActors), signed by [Trame's maintainers](sdlc.md#Maintainers) | — | **unknown** |  |
 | 4 | check | [The machine has what Trame needs](sdlc.md#MachineAsked) | `trame doctor`, signed by [Trame's maintainers](sdlc.md#Maintainers) | — | **unknown** | passed, 10 December 2026 by claude  |
 | 5 | check | [trame plan runs in the engine](sdlc.md#PlanRunsInTheEngine) | [Plan](../libs/commands/releases/0.10.0/docs/commands.md#Plan), signed by [Trame's maintainers](sdlc.md#Maintainers) | — | **unknown** | passed, 10 December 2026 by claude  |
-| 6 | check | [The candidate runs on the machine](sdlc.md#CandidateRunsOnTheMachine) | [Ask the machine](commands.md#Doctor), signed by [Trame's maintainers](sdlc.md#Maintainers) | — | **held** | passed, 28 December 2026 by claude  |
-| 7 | check | [The person's access is asked](sdlc.md#AccessAsked) | `trame doctor`, signed by [Trame's maintainers](sdlc.md#Maintainers) | — | **unknown** | passed, 28 December 2026 by claude  |
+| 6 | check | [The candidate runs on the machine](sdlc.md#CandidateRunsOnTheMachine) | [Ask the machine](commands.md#Doctor), signed by [Trame's maintainers](sdlc.md#Maintainers) | — | **held** | passed, 29 December 2026 by claude  |
+| 7 | check | [The person's access is asked](sdlc.md#AccessAsked) | `trame doctor`, signed by [Trame's maintainers](sdlc.md#Maintainers) | — | **held** | passed, 29 December 2026 by claude  |
 | 8 | prove | The foundations | itself | every shipment: no literal in a body, a sound graph | **held** |  |
 | 9 | prove | [The engine](sdlc.md#TheEngine) | — | the shipment | **unknown** | 10 December 2026 by claude  |
 | 10 | prove | [The keys our people declare are those GitHub publishes](sdlc.md#KeysAsPublished) | [Keys](../libs/signatures/releases/0.6.0/docs/published.md#KeysOfTheActors), signed by [Trame's maintainers](sdlc.md#Maintainers) | the shipment | **unknown** |  |
@@ -142,62 +143,63 @@ flowchart TB
 | 24 | prove | [The packages audited](command-scenarios.md#PackagesAudited) | — | [The engine is verified](sdlc.md#EngineVerified) via [Audit the packages](commands.md#Audit) | **held** |  |
 | 25 | prove | [A command of a library the project chooses](command-scenarios.md#LibraryCommandRun) | — | [The engine is verified](sdlc.md#EngineVerified) via [A command of the project, or a view](commands.md#CommandOrView) | **held** |  |
 | 26 | prove | [A command of the project](command-scenarios.md#ProjectCommandRun) | — | [The engine is verified](sdlc.md#EngineVerified) via [A command of the project, or a view](commands.md#CommandOrView) | **held** |  |
-| 27 | prove | [The page delivered](command-scenarios.md#PageDelivered) | — | [The engine is verified](sdlc.md#EngineVerified) via [Deliver](commands.md#Deliver) | **held** |  |
-| 28 | prove | [The doctor](command-scenarios.md#DoctorAsks) | — | [The engine is verified](sdlc.md#EngineVerified) via [Ask the machine](commands.md#Doctor) | **held** |  |
-| 29 | prove | [Evidence brought back](command-scenarios.md#EvidenceBroughtBack) | — | [The engine is verified](sdlc.md#EngineVerified) via [Evidence brought back](commands.md#EvidenceBringing) | **held** |  |
-| 30 | prove | [An adoption recorded](command-scenarios.md#AdoptionRecorded) | — | [The engine is verified](sdlc.md#EngineVerified) via [Evidence given](commands.md#EvidenceGiving) | **held** |  |
-| 31 | prove | [An approval recorded](command-scenarios.md#ApprovalRecorded) | — | [The engine is verified](sdlc.md#EngineVerified) via [Evidence given](commands.md#EvidenceGiving) | **held** |  |
-| 32 | prove | [Shipments run, evidence given](command-scenarios.md#ShipmentsRun) | — | [The engine is verified](sdlc.md#EngineVerified) via [Evidence given](commands.md#EvidenceGiving) | **held** |  |
-| 33 | prove | [An example's output written again](command-scenarios.md#ExampleOutputRewritten) | — | [The engine is verified](sdlc.md#EngineVerified) via [Rewriting an example](commands.md#ExampleRewriting) | **held** |  |
-| 34 | prove | [The examples of a project, met](command-scenarios.md#ExamplesMet) | — | [The engine is verified](sdlc.md#EngineVerified) via [Examples](commands.md#Examples) | **held** |  |
-| 35 | prove | [A project started](command-scenarios.md#ProjectStarted) | — | [The engine is verified](sdlc.md#EngineVerified) via [Start a project](commands.md#Init) | **held** |  |
-| 36 | prove | [A project's packages installed where they lie](command-scenarios.md#PackagesInstalledWhereTheyLie) | — | [The engine is verified](sdlc.md#EngineVerified) via [Install the packages the project reads](commands.md#Install) | **held** |  |
-| 37 | prove | [Measured on demand](command-scenarios.md#MeasuredOnDemand) | — | [The engine is verified](sdlc.md#EngineVerified) via [Measure what the scenarios run](commands.md#Measure) | **held** |  |
-| 38 | prove | [The engine's API](command-scenarios.md#EngineApiGiven) | — | [The engine is verified](sdlc.md#EngineVerified) via [Preparation](commands.md#Preparation) | **held** |  |
-| 39 | prove | [A library's team answers through the compilation](command-scenarios.md#TeamsAnswerTogether) | — | [The engine is verified](sdlc.md#EngineVerified) via [Preparation](commands.md#Preparation) | **held** |  |
-| 40 | prove | [The graph as before](scenarios.md#GraphLikeBefore) | — | [The engine is verified](sdlc.md#EngineVerified) via [Preparation](commands.md#Preparation) | **held** |  |
-| 41 | prove | [The example's page, as it assembles it](command-scenarios.md#PageAsTheProjectAssemblesIt) | — | [The engine is verified](sdlc.md#EngineVerified) via [The project's page](commands.md#ProjectPage) | **held** |  |
-| 42 | prove | [Declarations published](command-scenarios.md#DeclarationsPublished) | — | [The engine is verified](sdlc.md#EngineVerified) via [Publish](commands.md#Publish) | **held** |  |
-| 43 | prove | [Only the parts a project chooses are published](command-scenarios.md#PartsChosenPublished) | — | [The engine is verified](sdlc.md#EngineVerified) via [Publish](commands.md#Publish) | **held** |  |
-| 44 | prove | [A published value changed](command-scenarios.md#PublishedValueChanged) | — | [The engine is verified](sdlc.md#EngineVerified) via [Publish](commands.md#Publish) | **held** |  |
-| 45 | prove | [The registry filled](command-scenarios.md#RegistryFilled) | — | [The engine is verified](sdlc.md#EngineVerified) via [Fill the registry](commands.md#Registry) | **held** |  |
-| 46 | prove | [A library released](command-scenarios.md#LibraryReleased) | — | [The engine is verified](sdlc.md#EngineVerified) via [Release a version](commands.md#Release) | **held** |  |
-| 47 | prove | [A component run](command-scenarios.md#ComponentRun) | — | [The engine is verified](sdlc.md#EngineVerified) via [Run a component](commands.md#Run) | **held** |  |
-| 48 | prove | [Stages shipped in order](command-scenarios.md#StagesShipped) | — | [The engine is verified](sdlc.md#EngineVerified) via [Ship](commands.md#Ship) | **held** |  |
-| 49 | prove | [The laws, tested by their command](command-scenarios.md#LawsTested) | — | [The engine is verified](sdlc.md#EngineVerified) via [Test the laws](commands.md#TestKinds) | **held** |  |
-| 50 | prove | [The packages upgraded](command-scenarios.md#PackagesUpgraded) | — | [The engine is verified](sdlc.md#EngineVerified) via [Upgrade](commands.md#Upgrade) | **held** |  |
-| 51 | prove | [The manifest written](command-scenarios.md#ManifestWritten) | — | [The engine is verified](sdlc.md#EngineVerified) via [Write the manifest](commands.md#WriteManifest) | **held** |  |
-| 52 | prove | [The documents write in the decided language](scenarios.md#DocumentWords) | — | [The engine is verified](sdlc.md#EngineVerified) via [Visible text](documents.md#VisibleText) | **held** |  |
-| 53 | prove | [What an audience asks is written before the body](scenarios.md#AdmissionWrittenBeforeTheBody) | — | [The engine is verified](sdlc.md#EngineVerified) via [Assembly](engine.md#Assembly) | **held** |  |
-| 54 | prove | [A body amended runs amended](scenarios.md#AmendedBodiesRun) | — | [The engine is verified](sdlc.md#EngineVerified) via [Assembly](engine.md#Assembly) | **held** |  |
-| 55 | prove | [The rules that guard an entry point are built with it](scenarios.md#GuardsBuiltWithTheEntry) | — | [The engine is verified](sdlc.md#EngineVerified) via [Assembly](engine.md#Assembly) | **held** |  |
-| 56 | prove | [A library carries kinds](command-scenarios.md#KindsCarried) | — | [The engine is verified](sdlc.md#EngineVerified) via [Compiler](engine.md#Compiler) | **held** |  |
-| 57 | prove | [A part of a value removed](command-scenarios.md#PartRemoved) | — | [The engine is verified](sdlc.md#EngineVerified) via [Compiler](engine.md#Compiler) | **held** |  |
-| 58 | prove | [A compilation given back](scenarios.md#CompilationGivenBack) | — | [The engine is verified](sdlc.md#EngineVerified) via [Compiler](engine.md#Compiler) | **held** |  |
-| 59 | prove | [The described engine compiles the example](scenarios.md#CompileExample) | — | [The engine is verified](sdlc.md#EngineVerified) via [Compiler](engine.md#Compiler) | **held** |  |
-| 60 | prove | [A node named in a value](scenarios.md#NodesNamedInValues) | — | [The engine is verified](sdlc.md#EngineVerified) via [Compiler](engine.md#Compiler) | **held** |  |
-| 61 | prove | [Another project read apart](scenarios.md#ReadApart) | — | [The engine is verified](sdlc.md#EngineVerified) via [Compiler](engine.md#Compiler) | **held** |  |
-| 62 | prove | [A seal by a key an amendment declares](scenarios.md#SealByAnAmendedKey) | — | [The engine is verified](sdlc.md#EngineVerified) via [Compiler](engine.md#Compiler) | **held** |  |
-| 63 | prove | [EngineReckons](scenarios.md#EngineReckons) | — | [The engine is verified](sdlc.md#EngineVerified) via [Cycles](engine.md#Cycles) | **held** |  |
-| 64 | prove | [A project judges harder, never softer](scenarios.md#JudgingHarder) | — | [The engine is verified](sdlc.md#EngineVerified) via [Judged harder](engine.md#JudgedHarder) | **held** |  |
-| 65 | prove | [The laws of the kinds hold](scenarios.md#KindLaws) | — | [The engine is verified](sdlc.md#EngineVerified) via [Laws](engine.md#Laws) | **held** |  |
-| 66 | prove | [TypeScript 7 checks as TypeScript 6 does](scenarios.md#TypesCheckedAsTypeScriptSixChecks) | — | [The engine is verified](sdlc.md#EngineVerified) via [Checked by TypeScript 7](platform.md#CheckedByTypeScriptSeven) | **held** |  |
-| 67 | prove | [The candidate runs on the machine](sdlc.md#CandidateRunsOnTheMachine) | [Ask the machine](commands.md#Doctor), signed by [Trame's maintainers](sdlc.md#Maintainers) | [The engine is verified](sdlc.md#EngineVerified) via [System files, for reading](platform.md#DiskReading) | **held** | passed, 28 December 2026 by claude  |
-| 68 | prove | [The command line](command-scenarios.md#CommandLineChooses) | — | [The engine is verified](sdlc.md#EngineVerified) via [Terminal in memory](platform.md#MemoryTerminal) | **held** |  |
-| 69 | prove | [A body is read and checked](command-scenarios.md#BodiesReadAndChecked) | — | [The engine is verified](sdlc.md#EngineVerified) via [tree-sitter in WebAssembly](platform.md#WebTreeSitter) | **held** |  |
-| 70 | prove | [Add-ons, in the order chosen](scenarios.md#AddOnsInOrder) | — | [The engine is verified](sdlc.md#EngineVerified) via [The first sample add-on](scenarios.md#FirstSampleAddOn) | **held** |  |
-| 71 | prove | [A generation advanced in one command](sdlc.md#AdvancedInOneCommand) | — | [The engine is verified](sdlc.md#EngineVerified) via [Advance](sdlc.md#AdvanceAGeneration) | **held** |  |
-| 72 | prove | [The repository is set as the graph decides](sdlc.md#SettingTheRepository) | — | [The engine is verified](sdlc.md#EngineVerified) via [Set the repository's settings](sdlc.md#ApplyTheRepositorySettings) | **held** |  |
-| 73 | prove | [The roles are given as the graph gives them](sdlc.md#GivingThePeople) | — | [The engine is verified](sdlc.md#EngineVerified) via [Give the roles the graph gives](sdlc.md#GiveThePeople) | **held** |  |
-| 74 | prove | [The graph page is opened as a person would](sdlc.md#OpeningTheGraphPage) | — | [The engine is verified](sdlc.md#EngineVerified) via [What the graph page is asked](sdlc.md#GraphPageSelectors) | **held** |  |
-| 75 | prove | [Trame's join, as its line says it](sdlc.md#TrameJoining) | — | [The engine is verified](sdlc.md#EngineVerified) via [Trame's join](sdlc.md#OurJoin) | **held** |  |
-| 76 | prove | [Trame's onboarding, as its line says it](sdlc.md#TrameOnboarding) | — | [The engine is verified](sdlc.md#EngineVerified) via [Trame's onboarding](sdlc.md#OurOnboarding) | **held** |  |
-| 77 | prove | [Trame's history is read on GitHub](sdlc.md#OurHistoryLinked) | — | [The engine is verified](sdlc.md#EngineVerified) via [Where Trame is on GitHub](sdlc.md#OurPlaceOnGitHub) | **held** |  |
-| 78 | prove | [Trame's settings, as std's commands read them](sdlc.md#OurCommandsSettled) | — | [The engine is verified](sdlc.md#EngineVerified) via [How a version is carried across Trame's repository](sdlc.md#OurPropagation) | **held** |  |
-| 79 | prove | [The person's access is asked](sdlc.md#AccessAsked) | `trame doctor`, signed by [Trame's maintainers](sdlc.md#Maintainers) | [The engine is verified](sdlc.md#EngineVerified) via [The rights Trame's roles give on its repository](sdlc.md#RightsOnItsRepository) | **unknown** | passed, 28 December 2026 by claude  |
-| 80 | prove | [A program given the person who ships](command-scenarios.md#ProgramsGivenThePerson) | — | [The engine is verified](sdlc.md#EngineVerified) via [Who a program is given](shipping.md#ProgramPerson) | **held** |  |
-| 81 | prove | [A Terraform module is checked](command-scenarios.md#TerraformModulesChecked) | — | [The engine is verified](sdlc.md#EngineVerified) via [Checks of a Terraform module](terraform.md#TerraformChecks) | **held** |  |
-| 82 | record | [Into the main branch](sdlc.md#IntoMain) | — | — | **unknown** | 19 November 2026 by claude `evidence/shipments/IntoMain-2026-11-19-6a9aa3c4.json` |
+| 27 | prove | [A node declared](command-scenarios.md#NodeDeclared) | — | [The engine is verified](sdlc.md#EngineVerified) via [Declare](commands.md#Declare) | **held** |  |
+| 28 | prove | [The page delivered](command-scenarios.md#PageDelivered) | — | [The engine is verified](sdlc.md#EngineVerified) via [Deliver](commands.md#Deliver) | **held** |  |
+| 29 | prove | [The doctor](command-scenarios.md#DoctorAsks) | — | [The engine is verified](sdlc.md#EngineVerified) via [Ask the machine](commands.md#Doctor) | **held** |  |
+| 30 | prove | [Evidence brought back](command-scenarios.md#EvidenceBroughtBack) | — | [The engine is verified](sdlc.md#EngineVerified) via [Evidence brought back](commands.md#EvidenceBringing) | **held** |  |
+| 31 | prove | [An adoption recorded](command-scenarios.md#AdoptionRecorded) | — | [The engine is verified](sdlc.md#EngineVerified) via [Evidence given](commands.md#EvidenceGiving) | **held** |  |
+| 32 | prove | [An approval recorded](command-scenarios.md#ApprovalRecorded) | — | [The engine is verified](sdlc.md#EngineVerified) via [Evidence given](commands.md#EvidenceGiving) | **held** |  |
+| 33 | prove | [Shipments run, evidence given](command-scenarios.md#ShipmentsRun) | — | [The engine is verified](sdlc.md#EngineVerified) via [Evidence given](commands.md#EvidenceGiving) | **held** |  |
+| 34 | prove | [An example's output written again](command-scenarios.md#ExampleOutputRewritten) | — | [The engine is verified](sdlc.md#EngineVerified) via [Rewriting an example](commands.md#ExampleRewriting) | **held** |  |
+| 35 | prove | [The examples of a project, met](command-scenarios.md#ExamplesMet) | — | [The engine is verified](sdlc.md#EngineVerified) via [Examples](commands.md#Examples) | **held** |  |
+| 36 | prove | [A project started](command-scenarios.md#ProjectStarted) | — | [The engine is verified](sdlc.md#EngineVerified) via [Start a project](commands.md#Init) | **held** |  |
+| 37 | prove | [A project's packages installed where they lie](command-scenarios.md#PackagesInstalledWhereTheyLie) | — | [The engine is verified](sdlc.md#EngineVerified) via [Install the packages the project reads](commands.md#Install) | **held** |  |
+| 38 | prove | [Measured on demand](command-scenarios.md#MeasuredOnDemand) | — | [The engine is verified](sdlc.md#EngineVerified) via [Measure what the scenarios run](commands.md#Measure) | **held** |  |
+| 39 | prove | [The engine's API](command-scenarios.md#EngineApiGiven) | — | [The engine is verified](sdlc.md#EngineVerified) via [Preparation](commands.md#Preparation) | **held** |  |
+| 40 | prove | [A library's team answers through the compilation](command-scenarios.md#TeamsAnswerTogether) | — | [The engine is verified](sdlc.md#EngineVerified) via [Preparation](commands.md#Preparation) | **held** |  |
+| 41 | prove | [The graph as before](scenarios.md#GraphLikeBefore) | — | [The engine is verified](sdlc.md#EngineVerified) via [Preparation](commands.md#Preparation) | **held** |  |
+| 42 | prove | [The example's page, as it assembles it](command-scenarios.md#PageAsTheProjectAssemblesIt) | — | [The engine is verified](sdlc.md#EngineVerified) via [The project's page](commands.md#ProjectPage) | **held** |  |
+| 43 | prove | [Declarations published](command-scenarios.md#DeclarationsPublished) | — | [The engine is verified](sdlc.md#EngineVerified) via [Publish](commands.md#Publish) | **held** |  |
+| 44 | prove | [Only the parts a project chooses are published](command-scenarios.md#PartsChosenPublished) | — | [The engine is verified](sdlc.md#EngineVerified) via [Publish](commands.md#Publish) | **held** |  |
+| 45 | prove | [A published value changed](command-scenarios.md#PublishedValueChanged) | — | [The engine is verified](sdlc.md#EngineVerified) via [Publish](commands.md#Publish) | **held** |  |
+| 46 | prove | [The registry filled](command-scenarios.md#RegistryFilled) | — | [The engine is verified](sdlc.md#EngineVerified) via [Fill the registry](commands.md#Registry) | **held** |  |
+| 47 | prove | [A library released](command-scenarios.md#LibraryReleased) | — | [The engine is verified](sdlc.md#EngineVerified) via [Release a version](commands.md#Release) | **held** |  |
+| 48 | prove | [A component run](command-scenarios.md#ComponentRun) | — | [The engine is verified](sdlc.md#EngineVerified) via [Run a component](commands.md#Run) | **held** |  |
+| 49 | prove | [Stages shipped in order](command-scenarios.md#StagesShipped) | — | [The engine is verified](sdlc.md#EngineVerified) via [Ship](commands.md#Ship) | **held** |  |
+| 50 | prove | [The laws, tested by their command](command-scenarios.md#LawsTested) | — | [The engine is verified](sdlc.md#EngineVerified) via [Test the laws](commands.md#TestKinds) | **held** |  |
+| 51 | prove | [The packages upgraded](command-scenarios.md#PackagesUpgraded) | — | [The engine is verified](sdlc.md#EngineVerified) via [Upgrade](commands.md#Upgrade) | **held** |  |
+| 52 | prove | [The manifest written](command-scenarios.md#ManifestWritten) | — | [The engine is verified](sdlc.md#EngineVerified) via [Write the manifest](commands.md#WriteManifest) | **held** |  |
+| 53 | prove | [The documents write in the decided language](scenarios.md#DocumentWords) | — | [The engine is verified](sdlc.md#EngineVerified) via [Visible text](documents.md#VisibleText) | **held** |  |
+| 54 | prove | [What an audience asks is written before the body](scenarios.md#AdmissionWrittenBeforeTheBody) | — | [The engine is verified](sdlc.md#EngineVerified) via [Assembly](engine.md#Assembly) | **held** |  |
+| 55 | prove | [A body amended runs amended](scenarios.md#AmendedBodiesRun) | — | [The engine is verified](sdlc.md#EngineVerified) via [Assembly](engine.md#Assembly) | **held** |  |
+| 56 | prove | [The rules that guard an entry point are built with it](scenarios.md#GuardsBuiltWithTheEntry) | — | [The engine is verified](sdlc.md#EngineVerified) via [Assembly](engine.md#Assembly) | **held** |  |
+| 57 | prove | [A library carries kinds](command-scenarios.md#KindsCarried) | — | [The engine is verified](sdlc.md#EngineVerified) via [Compiler](engine.md#Compiler) | **held** |  |
+| 58 | prove | [A part of a value removed](command-scenarios.md#PartRemoved) | — | [The engine is verified](sdlc.md#EngineVerified) via [Compiler](engine.md#Compiler) | **held** |  |
+| 59 | prove | [A compilation given back](scenarios.md#CompilationGivenBack) | — | [The engine is verified](sdlc.md#EngineVerified) via [Compiler](engine.md#Compiler) | **held** |  |
+| 60 | prove | [The described engine compiles the example](scenarios.md#CompileExample) | — | [The engine is verified](sdlc.md#EngineVerified) via [Compiler](engine.md#Compiler) | **held** |  |
+| 61 | prove | [A node named in a value](scenarios.md#NodesNamedInValues) | — | [The engine is verified](sdlc.md#EngineVerified) via [Compiler](engine.md#Compiler) | **held** |  |
+| 62 | prove | [Another project read apart](scenarios.md#ReadApart) | — | [The engine is verified](sdlc.md#EngineVerified) via [Compiler](engine.md#Compiler) | **held** |  |
+| 63 | prove | [A seal by a key an amendment declares](scenarios.md#SealByAnAmendedKey) | — | [The engine is verified](sdlc.md#EngineVerified) via [Compiler](engine.md#Compiler) | **held** |  |
+| 64 | prove | [EngineReckons](scenarios.md#EngineReckons) | — | [The engine is verified](sdlc.md#EngineVerified) via [Cycles](engine.md#Cycles) | **held** |  |
+| 65 | prove | [A project judges harder, never softer](scenarios.md#JudgingHarder) | — | [The engine is verified](sdlc.md#EngineVerified) via [Judged harder](engine.md#JudgedHarder) | **held** |  |
+| 66 | prove | [The laws of the kinds hold](scenarios.md#KindLaws) | — | [The engine is verified](sdlc.md#EngineVerified) via [Laws](engine.md#Laws) | **held** |  |
+| 67 | prove | [TypeScript 7 checks as TypeScript 6 does](scenarios.md#TypesCheckedAsTypeScriptSixChecks) | — | [The engine is verified](sdlc.md#EngineVerified) via [Checked by TypeScript 7](platform.md#CheckedByTypeScriptSeven) | **held** |  |
+| 68 | prove | [The candidate runs on the machine](sdlc.md#CandidateRunsOnTheMachine) | [Ask the machine](commands.md#Doctor), signed by [Trame's maintainers](sdlc.md#Maintainers) | [The engine is verified](sdlc.md#EngineVerified) via [System files, for reading](platform.md#DiskReading) | **held** | passed, 29 December 2026 by claude  |
+| 69 | prove | [The command line](command-scenarios.md#CommandLineChooses) | — | [The engine is verified](sdlc.md#EngineVerified) via [Terminal in memory](platform.md#MemoryTerminal) | **held** |  |
+| 70 | prove | [A body is read and checked](command-scenarios.md#BodiesReadAndChecked) | — | [The engine is verified](sdlc.md#EngineVerified) via [tree-sitter in WebAssembly](platform.md#WebTreeSitter) | **held** |  |
+| 71 | prove | [Add-ons, in the order chosen](scenarios.md#AddOnsInOrder) | — | [The engine is verified](sdlc.md#EngineVerified) via [The first sample add-on](scenarios.md#FirstSampleAddOn) | **held** |  |
+| 72 | prove | [A generation advanced in one command](sdlc.md#AdvancedInOneCommand) | — | [The engine is verified](sdlc.md#EngineVerified) via [Advance](sdlc.md#AdvanceAGeneration) | **held** |  |
+| 73 | prove | [The repository is set as the graph decides](sdlc.md#SettingTheRepository) | — | [The engine is verified](sdlc.md#EngineVerified) via [Set the repository's settings](sdlc.md#ApplyTheRepositorySettings) | **held** |  |
+| 74 | prove | [The roles are given as the graph gives them](sdlc.md#GivingThePeople) | — | [The engine is verified](sdlc.md#EngineVerified) via [Give the roles the graph gives](sdlc.md#GiveThePeople) | **held** |  |
+| 75 | prove | [The graph page is opened as a person would](sdlc.md#OpeningTheGraphPage) | — | [The engine is verified](sdlc.md#EngineVerified) via [What the graph page is asked](sdlc.md#GraphPageSelectors) | **held** |  |
+| 76 | prove | [Trame's join, as its line says it](sdlc.md#TrameJoining) | — | [The engine is verified](sdlc.md#EngineVerified) via [Trame's join](sdlc.md#OurJoin) | **held** |  |
+| 77 | prove | [Trame's onboarding, as its line says it](sdlc.md#TrameOnboarding) | — | [The engine is verified](sdlc.md#EngineVerified) via [Trame's onboarding](sdlc.md#OurOnboarding) | **held** |  |
+| 78 | prove | [Trame's history is read on GitHub](sdlc.md#OurHistoryLinked) | — | [The engine is verified](sdlc.md#EngineVerified) via [Where Trame is on GitHub](sdlc.md#OurPlaceOnGitHub) | **held** |  |
+| 79 | prove | [Trame's settings, as std's commands read them](sdlc.md#OurCommandsSettled) | — | [The engine is verified](sdlc.md#EngineVerified) via [How a version is carried across Trame's repository](sdlc.md#OurPropagation) | **held** |  |
+| 80 | prove | [The person's access is asked](sdlc.md#AccessAsked) | `trame doctor`, signed by [Trame's maintainers](sdlc.md#Maintainers) | [The engine is verified](sdlc.md#EngineVerified) via [The rights Trame's roles give on its repository](sdlc.md#RightsOnItsRepository) | **held** | passed, 29 December 2026 by claude  |
+| 81 | prove | [A program given the person who ships](command-scenarios.md#ProgramsGivenThePerson) | — | [The engine is verified](sdlc.md#EngineVerified) via [Who a program is given](shipping.md#ProgramPerson) | **held** |  |
+| 82 | prove | [A Terraform module is checked](command-scenarios.md#TerraformModulesChecked) | — | [The engine is verified](sdlc.md#EngineVerified) via [Checks of a Terraform module](terraform.md#TerraformChecks) | **held** |  |
+| 83 | record | [Into the main branch](sdlc.md#IntoMain) | — | — | **unknown** | 19 November 2026 by claude `evidence/shipments/IntoMain-2026-11-19-6a9aa3c4.json` |
 
 `trame ship IntoMain --by <name>`
 
@@ -205,7 +207,7 @@ flowchart TB
 
 ## The next generation
 
-> **The next generation does not ship yet: 144 of 145 obligations hold.**
+> **The next generation ships: every obligation holds.**
 
 For the target generation; its programs are assembled for [Local](architecture.md#Local).
 
@@ -215,7 +217,7 @@ flowchart TB
   n1["Trame on the command line<br/><small>Component</small>"]:::neutral
   n2["The graph page<br/><small>Artefact</small>"]:::held
   n3["Export<br/><small>Entry point</small>"]:::held
-  n4["The person's access is asked<br/><small>Check</small>"]:::unknown
+  n4["The person's access is asked<br/><small>Check</small>"]:::held
   n5["What the scenarios run is measured<br/><small>Check</small>"]:::held
   n6["Coverage<br/><small>Entry point</small>"]:::held
   n7["Who holds which role, read from GitHub<br/><small>Check</small>"]:::held
@@ -326,74 +328,75 @@ flowchart TB
   n112["The engine's API<br/><small>Scenario</small>"]:::held
   n113["An advance that stops, or refuses its candidate<br/><small>Scenario</small>"]:::held
   n114["A value amended<br/><small>Scenario</small>"]:::held
-  n115["The packages audited<br/><small>Scenario</small>"]:::held
-  n116["The page delivered<br/><small>Scenario</small>"]:::held
-  n117["The example's page, as it assembles it<br/><small>Scenario</small>"]:::held
-  n118["Evidence brought back<br/><small>Scenario</small>"]:::held
-  n119["Evidence given for someone<br/><small>Scenario</small>"]:::held
-  n120["An adoption recorded<br/><small>Scenario</small>"]:::held
-  n121["An approval recorded<br/><small>Scenario</small>"]:::held
-  n122["A project repaired<br/><small>Scenario</small>"]:::held
-  n123["An example's output written again<br/><small>Scenario</small>"]:::held
-  n124["The examples of a project, met<br/><small>Scenario</small>"]:::held
-  n125["A project started<br/><small>Scenario</small>"]:::held
-  n126["A project's packages installed where they lie<br/><small>Scenario</small>"]:::held
-  n127["Declarations published<br/><small>Scenario</small>"]:::held
-  n128["A program given the person who ships<br/><small>Scenario</small>"]:::held
-  n129["A component run<br/><small>Scenario</small>"]:::held
-  n130["The laws, tested by their command<br/><small>Scenario</small>"]:::held
-  n131["Trame's history is read on GitHub<br/><small>Scenario</small>"]:::held
-  n132["The graph page is opened as a person would<br/><small>Scenario</small>"]:::held
-  n133["A generation advanced in one command<br/><small>Scenario</small>"]:::held
-  n134["The repository is set as the graph decides<br/><small>Scenario</small>"]:::held
-  n135["The roles are given as the graph gives them<br/><small>Scenario</small>"]:::held
-  n136["Accept a candidate<br/><small>Requirement</small>"]:::held
-  n137["Sort problems by severity<br/><small>Requirement</small>"]:::held
-  n138["Ship only what holds<br/><small>Requirement</small>"]:::held
-  n139["What belongs to a library<br/><small>Requirement</small>"]:::held
-  n140["A release is settled<br/><small>Requirement</small>"]:::held
-  n141["Answers without crashing<br/><small>Requirement</small>"]:::held
-  n142["A blocking hole has an owner<br/><small>Requirement</small>"]:::held
-  n143["The resolution returns only what it is given<br/><small>Requirement</small>"]:::held
-  n144["Complete declaration<br/><small>Requirement</small>"]:::held
-  n145["Complete declaration of a view<br/><small>Requirement</small>"]:::held
-  n146["A hole says what is wrong by its code<br/><small>Requirement</small>"]:::held
-  n147["Produces only the intermediate format<br/><small>Requirement</small>"]:::held
-  n148["Same input, same answer<br/><small>Requirement</small>"]:::held
-  n149["The resolution does not depend on the order<br/><small>Requirement</small>"]:::held
-  n150["Without evidence, the status is unknown<br/><small>Requirement</small>"]:::held
-  n151["Advance<br/><small>Entry point</small>"]:::held
-  n152["The next generation<br/><small>Shipment</small>"]:::unknown
-  n91 -->|Verifies| n151
-  n91 -->|Depends on| n151
-  n113 -->|Verifies| n151
-  n113 -->|Depends on| n151
+  n115["A node declared<br/><small>Scenario</small>"]:::held
+  n116["The packages audited<br/><small>Scenario</small>"]:::held
+  n117["The page delivered<br/><small>Scenario</small>"]:::held
+  n118["The example's page, as it assembles it<br/><small>Scenario</small>"]:::held
+  n119["Evidence brought back<br/><small>Scenario</small>"]:::held
+  n120["Evidence given for someone<br/><small>Scenario</small>"]:::held
+  n121["An adoption recorded<br/><small>Scenario</small>"]:::held
+  n122["An approval recorded<br/><small>Scenario</small>"]:::held
+  n123["A project repaired<br/><small>Scenario</small>"]:::held
+  n124["An example's output written again<br/><small>Scenario</small>"]:::held
+  n125["The examples of a project, met<br/><small>Scenario</small>"]:::held
+  n126["A project started<br/><small>Scenario</small>"]:::held
+  n127["A project's packages installed where they lie<br/><small>Scenario</small>"]:::held
+  n128["Declarations published<br/><small>Scenario</small>"]:::held
+  n129["A program given the person who ships<br/><small>Scenario</small>"]:::held
+  n130["A component run<br/><small>Scenario</small>"]:::held
+  n131["The laws, tested by their command<br/><small>Scenario</small>"]:::held
+  n132["Trame's history is read on GitHub<br/><small>Scenario</small>"]:::held
+  n133["The graph page is opened as a person would<br/><small>Scenario</small>"]:::held
+  n134["A generation advanced in one command<br/><small>Scenario</small>"]:::held
+  n135["The repository is set as the graph decides<br/><small>Scenario</small>"]:::held
+  n136["The roles are given as the graph gives them<br/><small>Scenario</small>"]:::held
+  n137["Accept a candidate<br/><small>Requirement</small>"]:::held
+  n138["Sort problems by severity<br/><small>Requirement</small>"]:::held
+  n139["Ship only what holds<br/><small>Requirement</small>"]:::held
+  n140["What belongs to a library<br/><small>Requirement</small>"]:::held
+  n141["A release is settled<br/><small>Requirement</small>"]:::held
+  n142["Answers without crashing<br/><small>Requirement</small>"]:::held
+  n143["A blocking hole has an owner<br/><small>Requirement</small>"]:::held
+  n144["The resolution returns only what it is given<br/><small>Requirement</small>"]:::held
+  n145["Complete declaration<br/><small>Requirement</small>"]:::held
+  n146["Complete declaration of a view<br/><small>Requirement</small>"]:::held
+  n147["A hole says what is wrong by its code<br/><small>Requirement</small>"]:::held
+  n148["Produces only the intermediate format<br/><small>Requirement</small>"]:::held
+  n149["Same input, same answer<br/><small>Requirement</small>"]:::held
+  n150["The resolution does not depend on the order<br/><small>Requirement</small>"]:::held
+  n151["Without evidence, the status is unknown<br/><small>Requirement</small>"]:::held
+  n152["Advance<br/><small>Entry point</small>"]:::held
+  n153["The next generation<br/><small>Shipment</small>"]:::held
+  n91 -->|Verifies| n152
+  n91 -->|Depends on| n152
+  n113 -->|Verifies| n152
+  n113 -->|Depends on| n152
   n92 -->|Verifies| n12
   n92 -->|Depends on| n12
-  n130 -->|Verifies| n10
-  n130 -->|Depends on| n10
-  n151 -->|Part of| n1
-  n151 -->|Depends on| n136
+  n131 -->|Verifies| n10
+  n131 -->|Depends on| n10
+  n152 -->|Part of| n1
+  n152 -->|Depends on| n137
   n12 -->|Part of| n1
   n10 -->|Part of| n1
-  n149 -->|Refines| n148
-  n149 -->|Depends on| n148
+  n150 -->|Refines| n149
+  n150 -->|Depends on| n149
   n15 -->|Applied by| n1
   n15 -->|Applied by| n63
   n15 -->|Applied by| n62
   n15 -->|Applied by| n61
-  n55 -->|Applied by| n151
-  n55 -->|Applied by| n136
+  n55 -->|Applied by| n152
+  n55 -->|Applied by| n137
   n55 -->|Applied by| n107
-  n17 -->|Applied by| n139
-  n17 -->|Applied by| n151
-  n24 -->|Applied by| n140
+  n17 -->|Applied by| n140
+  n17 -->|Applied by| n152
+  n24 -->|Applied by| n141
   n37 -->|Applied by| n61
   n37 -->|Applied by| n62
   n30 -->|Applied by| n63
-  n26 -->|Applied by| n151
-  n56 -->|Applied by| n151
-  n56 -->|Applied by| n136
+  n26 -->|Applied by| n152
+  n56 -->|Applied by| n152
+  n56 -->|Applied by| n137
   n56 -->|Applied by| n78
   n56 -->|Applied by| n107
   n56 -->|Applied by| n108
@@ -406,20 +409,20 @@ flowchart TB
   n5 -->|Run by| n6
   n5 -->|Verifies| n6
   n0 -->|Produced by| n1
-  n135 -->|Verifies| n8
-  n135 -->|Depends on| n8
+  n136 -->|Verifies| n8
+  n136 -->|Depends on| n8
   n2 -->|Produced by| n3
   n13 -->|Checks| n2
   n13 -->|Run by| n14
-  n152 -->|Ships| n0
-  n152 -->|Ships| n2
-  n152 -->|Requires| n5
-  n152 -->|Requires| n7
-  n152 -->|Requires| n4
-  n152 -->|Deployed by| n151
-  n132 -->|Verifies| n14
-  n132 -->|Depends on| n14
-  n132 -->|Depends on| n2
+  n153 -->|Ships| n0
+  n153 -->|Ships| n2
+  n153 -->|Requires| n5
+  n153 -->|Requires| n7
+  n153 -->|Requires| n4
+  n153 -->|Deployed by| n152
+  n133 -->|Verifies| n14
+  n133 -->|Depends on| n14
+  n133 -->|Depends on| n2
   n14 -->|Depends on| n2
   n7 -->|Run by| n8
   classDef held fill:#e1f1e7,stroke:#26734a,color:#17202a
@@ -433,20 +436,20 @@ flowchart TB
 
 |  | Stage | Step | Run by | Why | Status | Latest evidence |
 |---|---|---|---|---|---|---|
-| 1 | produce | [The candidate engine](sdlc.md#EngineCandidate) · `out/local/trame-cli.ts` | [Trame on the command line](architecture.md#TrameCli) | — | **held** | 28 December 2026 by claude  |
-| 2 | produce | [The graph page](sdlc.md#GraphPage) · `trame-page.html` | [Export](../libs/commands/releases/0.10.0/docs/commands.md#Export) | — | **held** | 28 December 2026 by claude  |
-| 3 | check | [The person's access is asked](sdlc.md#AccessAsked) | `trame doctor`, signed by [Trame's maintainers](sdlc.md#Maintainers) | — | **unknown** | passed, 28 December 2026 by claude  |
-| 4 | check | [What the scenarios run is measured](sdlc.md#CoverageMeasured) | [Coverage](../libs/commands/releases/0.10.0/docs/commands.md#Coverage), signed by [Trame's maintainers](sdlc.md#Maintainers) | — | **held** | passed, 28 December 2026 by claude  |
-| 5 | check | [Who holds which role, read from GitHub](sdlc.md#PeopleRead) | [Read who holds which role](sdlc.md#ReadThePeople), signed by [Trame's maintainers](sdlc.md#Maintainers) | — | **held** | passed, 28 December 2026 by claude  |
-| 6 | check | [The candidate plays the laws](sdlc.md#CandidateKeepsTheLaws) | [Test the laws](commands.md#TestKinds), signed by [Trame's maintainers](sdlc.md#Maintainers) | — | **held** | passed, 28 December 2026 by claude  |
-| 7 | check | [The candidate runs on the machine](sdlc.md#CandidateRunsOnTheMachine) | [Ask the machine](commands.md#Doctor), signed by [Trame's maintainers](sdlc.md#Maintainers) | — | **held** | passed, 28 December 2026 by claude  |
-| 8 | check | [The graph page opens](sdlc.md#GraphPageOpens) | [Open the graph page](sdlc.md#OpenTheGraphPage), signed by [Trame's maintainers](sdlc.md#Maintainers) | — | **held** | passed, 28 December 2026 by claude  |
+| 1 | produce | [The candidate engine](sdlc.md#EngineCandidate) · `out/local/trame-cli.ts` | [Trame on the command line](architecture.md#TrameCli) | — | **held** | 29 December 2026 by claude  |
+| 2 | produce | [The graph page](sdlc.md#GraphPage) · `trame-page.html` | [Export](../libs/commands/releases/0.10.0/docs/commands.md#Export) | — | **held** | 29 December 2026 by claude  |
+| 3 | check | [The person's access is asked](sdlc.md#AccessAsked) | `trame doctor`, signed by [Trame's maintainers](sdlc.md#Maintainers) | — | **held** | passed, 29 December 2026 by claude  |
+| 4 | check | [What the scenarios run is measured](sdlc.md#CoverageMeasured) | [Coverage](../libs/commands/releases/0.10.0/docs/commands.md#Coverage), signed by [Trame's maintainers](sdlc.md#Maintainers) | — | **held** | passed, 29 December 2026 by claude  |
+| 5 | check | [Who holds which role, read from GitHub](sdlc.md#PeopleRead) | [Read who holds which role](sdlc.md#ReadThePeople), signed by [Trame's maintainers](sdlc.md#Maintainers) | — | **held** | passed, 29 December 2026 by claude  |
+| 6 | check | [The candidate plays the laws](sdlc.md#CandidateKeepsTheLaws) | [Test the laws](commands.md#TestKinds), signed by [Trame's maintainers](sdlc.md#Maintainers) | — | **held** | passed, 29 December 2026 by claude  |
+| 7 | check | [The candidate runs on the machine](sdlc.md#CandidateRunsOnTheMachine) | [Ask the machine](commands.md#Doctor), signed by [Trame's maintainers](sdlc.md#Maintainers) | — | **held** | passed, 29 December 2026 by claude  |
+| 8 | check | [The graph page opens](sdlc.md#GraphPageOpens) | [Open the graph page](sdlc.md#OpenTheGraphPage), signed by [Trame's maintainers](sdlc.md#Maintainers) | — | **held** | passed, 29 December 2026 by claude  |
 | 9 | prove | The foundations | itself | every shipment: no literal in a body, a sound graph | **held** |  |
-| 10 | prove | [The candidate engine](sdlc.md#EngineCandidate) | — | the shipment | **held** | 28 December 2026 by claude  |
-| 11 | prove | [The graph page](sdlc.md#GraphPage) | — | the shipment | **held** | 28 December 2026 by claude  |
-| 12 | prove | [The person's access is asked](sdlc.md#AccessAsked) | `trame doctor`, signed by [Trame's maintainers](sdlc.md#Maintainers) | the shipment | **unknown** | passed, 28 December 2026 by claude  |
-| 13 | prove | [What the scenarios run is measured](sdlc.md#CoverageMeasured) | [Coverage](../libs/commands/releases/0.10.0/docs/commands.md#Coverage), signed by [Trame's maintainers](sdlc.md#Maintainers) | the shipment | **held** | passed, 28 December 2026 by claude  |
-| 14 | prove | [Who holds which role, read from GitHub](sdlc.md#PeopleRead) | [Read who holds which role](sdlc.md#ReadThePeople), signed by [Trame's maintainers](sdlc.md#Maintainers) | the shipment | **held** | passed, 28 December 2026 by claude  |
+| 10 | prove | [The candidate engine](sdlc.md#EngineCandidate) | — | the shipment | **held** | 29 December 2026 by claude  |
+| 11 | prove | [The graph page](sdlc.md#GraphPage) | — | the shipment | **held** | 29 December 2026 by claude  |
+| 12 | prove | [The person's access is asked](sdlc.md#AccessAsked) | `trame doctor`, signed by [Trame's maintainers](sdlc.md#Maintainers) | the shipment | **held** | passed, 29 December 2026 by claude  |
+| 13 | prove | [What the scenarios run is measured](sdlc.md#CoverageMeasured) | [Coverage](../libs/commands/releases/0.10.0/docs/commands.md#Coverage), signed by [Trame's maintainers](sdlc.md#Maintainers) | the shipment | **held** | passed, 29 December 2026 by claude  |
+| 14 | prove | [Who holds which role, read from GitHub](sdlc.md#PeopleRead) | [Read who holds which role](sdlc.md#ReadThePeople), signed by [Trame's maintainers](sdlc.md#Maintainers) | the shipment | **held** | passed, 29 December 2026 by claude  |
 | 15 | prove | [The engine: a graph like any product's](principles.md#EngineLayer) | — | [The decisions of the architecture hold](sdlc.md#ArchitectureApplied) via [Trame on the command line](architecture.md#TrameCli) | **held** |  |
 | 16 | prove | [The words are in catalogs](principles.md#WordsInCatalogs) | — | [The decisions of the architecture hold](sdlc.md#ArchitectureApplied) via [Messages of the platform](messages.md#PlatformMessages) | **held** |  |
 | 17 | prove | [A library is a Trame project, imported by path](principles.md#LibrariesAreProjects) | — | [The decisions of the architecture hold](sdlc.md#ArchitectureApplied) via [What belongs to a library](libraries.md#LibraryOfAModule) | **held** |  |
@@ -496,9 +499,9 @@ flowchart TB
 | 61 | prove | [Effects come from the vocabulary](architecture.md#KnownEffects) | — | [The rules of the architecture hold](sdlc.md#ArchitectureRuled) | **held** |  |
 | 62 | prove | [Only commands write](architecture.md#OnlyCommandsWrite) | — | [The rules of the architecture hold](sdlc.md#ArchitectureRuled) | **held** |  |
 | 63 | prove | [Rendering does not read the graph](architecture.md#RenderingWithoutGraph) | — | [The rules of the architecture hold](sdlc.md#ArchitectureRuled) | **held** |  |
-| 64 | prove | [The candidate plays the laws](sdlc.md#CandidateKeepsTheLaws) | [Test the laws](commands.md#TestKinds), signed by [Trame's maintainers](sdlc.md#Maintainers) | [The candidate is checked by programs](sdlc.md#CandidateChecked) via [The candidate engine](sdlc.md#EngineCandidate) | **held** | passed, 28 December 2026 by claude  |
-| 65 | prove | [The candidate runs on the machine](sdlc.md#CandidateRunsOnTheMachine) | [Ask the machine](commands.md#Doctor), signed by [Trame's maintainers](sdlc.md#Maintainers) | [The candidate is checked by programs](sdlc.md#CandidateChecked) via [The candidate engine](sdlc.md#EngineCandidate) | **held** | passed, 28 December 2026 by claude  |
-| 66 | prove | [The graph page opens](sdlc.md#GraphPageOpens) | [Open the graph page](sdlc.md#OpenTheGraphPage), signed by [Trame's maintainers](sdlc.md#Maintainers) | [The candidate is checked by programs](sdlc.md#CandidateChecked) via [The graph page](sdlc.md#GraphPage) | **held** | passed, 28 December 2026 by claude  |
+| 64 | prove | [The candidate plays the laws](sdlc.md#CandidateKeepsTheLaws) | [Test the laws](commands.md#TestKinds), signed by [Trame's maintainers](sdlc.md#Maintainers) | [The candidate is checked by programs](sdlc.md#CandidateChecked) via [The candidate engine](sdlc.md#EngineCandidate) | **held** | passed, 29 December 2026 by claude  |
+| 65 | prove | [The candidate runs on the machine](sdlc.md#CandidateRunsOnTheMachine) | [Ask the machine](commands.md#Doctor), signed by [Trame's maintainers](sdlc.md#Maintainers) | [The candidate is checked by programs](sdlc.md#CandidateChecked) via [The candidate engine](sdlc.md#EngineCandidate) | **held** | passed, 29 December 2026 by claude  |
+| 66 | prove | [The graph page opens](sdlc.md#GraphPageOpens) | [Open the graph page](sdlc.md#OpenTheGraphPage), signed by [Trame's maintainers](sdlc.md#Maintainers) | [The candidate is checked by programs](sdlc.md#CandidateChecked) via [The graph page](sdlc.md#GraphPage) | **held** | passed, 29 December 2026 by claude  |
 | 67 | prove | [tsx](packages.md#TsxPackage) | — | [The packages are safe](sdlc.md#EnginePackagesSafe) via [tsx loader](platform.md#TsxLoader) | **held** | 11 December 2026 by   |
 | 68 | prove | [TypeScript](packages.md#TypeScriptPackage) | — | [The packages are safe](sdlc.md#EnginePackagesSafe) via [TypeScript compiler](platform.md#RealTypeScript) | **held** | 11 December 2026 by   |
 | 69 | prove | [Types of Node.js](packages.md#NodeTypes) | — | [The packages are safe](sdlc.md#EnginePackagesSafe) via [TypeScript compiler](platform.md#RealTypeScript) | **held** | 11 December 2026 by   |
@@ -550,44 +553,45 @@ flowchart TB
 | 115 | prove | [The engine's API](command-scenarios.md#EngineApiGiven) | — | [The engine is verified](sdlc.md#EngineVerified) via [Payload](engine.md#PayloadBuilder) | **held** |  |
 | 116 | prove | [An advance that stops, or refuses its candidate](command-scenarios.md#AdvanceStopsOrRefuses) | — | [The engine is verified](sdlc.md#EngineVerified) via [Advance](commands.md#Advance) | **held** |  |
 | 117 | prove | [A value amended](command-scenarios.md#ValueAmended) | — | [The engine is verified](sdlc.md#EngineVerified) via [An amendment prepared](commands.md#Amending) | **held** |  |
-| 118 | prove | [The packages audited](command-scenarios.md#PackagesAudited) | — | [The engine is verified](sdlc.md#EngineVerified) via [Audit the packages](commands.md#Audit) | **held** |  |
-| 119 | prove | [The page delivered](command-scenarios.md#PageDelivered) | — | [The engine is verified](sdlc.md#EngineVerified) via [The names a bundle is led by](delivery.md#NamesLed) | **held** |  |
-| 120 | prove | [The example's page, as it assembles it](command-scenarios.md#PageAsTheProjectAssemblesIt) | — | [The engine is verified](sdlc.md#EngineVerified) via [The project's page](commands.md#ProjectPage) | **held** |  |
-| 121 | prove | [Evidence brought back](command-scenarios.md#EvidenceBroughtBack) | — | [The engine is verified](sdlc.md#EngineVerified) via [Evidence of the SDLC](shipping.md#SdlcEvidence) | **held** |  |
-| 122 | prove | [Evidence given for someone](command-scenarios.md#EvidenceForSomeone) | — | [The engine is verified](sdlc.md#EngineVerified) via [The actor a name speaks for](commands.md#ActorNamed) | **held** |  |
-| 123 | prove | [An adoption recorded](command-scenarios.md#AdoptionRecorded) | — | [The engine is verified](sdlc.md#EngineVerified) via [Evidence given](commands.md#EvidenceGiving) | **held** |  |
-| 124 | prove | [An approval recorded](command-scenarios.md#ApprovalRecorded) | — | [The engine is verified](sdlc.md#EngineVerified) via [Evidence given](commands.md#EvidenceGiving) | **held** |  |
-| 125 | prove | [A project repaired](command-scenarios.md#ProjectRepaired) | — | [The engine is verified](sdlc.md#EngineVerified) via [The add-ons of a command the engine keeps](commands.md#AddOns) | **held** |  |
-| 126 | prove | [An example's output written again](command-scenarios.md#ExampleOutputRewritten) | — | [The engine is verified](sdlc.md#EngineVerified) via [Rewriting an example](commands.md#ExampleRewriting) | **held** |  |
-| 127 | prove | [The examples of a project, met](command-scenarios.md#ExamplesMet) | — | [The engine is verified](sdlc.md#EngineVerified) via [Examples](commands.md#Examples) | **held** |  |
-| 128 | prove | [A project started](command-scenarios.md#ProjectStarted) | — | [The engine is verified](sdlc.md#EngineVerified) via [A module of references](commands.md#ReferencesModule) | **held** |  |
-| 129 | prove | [A project's packages installed where they lie](command-scenarios.md#PackagesInstalledWhereTheyLie) | — | [The engine is verified](sdlc.md#EngineVerified) via [What a project of Trame's repository reads](sdlc.md#ReadAsTheRepositorySays) | **held** |  |
-| 130 | prove | [Declarations published](command-scenarios.md#DeclarationsPublished) | — | [The engine is verified](sdlc.md#EngineVerified) via [Publish](commands.md#Publish) | **held** |  |
-| 131 | prove | [A program given the person who ships](command-scenarios.md#ProgramsGivenThePerson) | — | [The engine is verified](sdlc.md#EngineVerified) via [Who a program is given](shipping.md#ProgramPerson) | **held** |  |
-| 132 | prove | [A component run](command-scenarios.md#ComponentRun) | — | [The engine is verified](sdlc.md#EngineVerified) via [Run a component](commands.md#Run) | **held** |  |
-| 133 | prove | [The laws, tested by their command](command-scenarios.md#LawsTested) | — | [The engine is verified](sdlc.md#EngineVerified) via [Test the laws](commands.md#TestKinds) | **held** |  |
-| 134 | prove | [Trame's history is read on GitHub](sdlc.md#OurHistoryLinked) | — | [The engine is verified](sdlc.md#EngineVerified) via [Where Trame is on GitHub](sdlc.md#OurPlaceOnGitHub) | **held** |  |
-| 135 | prove | [The graph page is opened as a person would](sdlc.md#OpeningTheGraphPage) | — | [The engine is verified](sdlc.md#EngineVerified) via [Open the graph page](sdlc.md#OpenTheGraphPage) | **held** |  |
-| 136 | prove | [A generation advanced in one command](sdlc.md#AdvancedInOneCommand) | — | [The engine is verified](sdlc.md#EngineVerified) via [Advance](sdlc.md#AdvanceAGeneration) | **held** |  |
-| 137 | prove | [The repository is set as the graph decides](sdlc.md#SettingTheRepository) | — | [The engine is verified](sdlc.md#EngineVerified) via [Set the repository's settings](sdlc.md#ApplyTheRepositorySettings) | **held** |  |
-| 138 | prove | [The roles are given as the graph gives them](sdlc.md#GivingThePeople) | — | [The engine is verified](sdlc.md#EngineVerified) via [The roles, as the graph gives them on GitHub](sdlc.md#PeopleDecided) | **held** |  |
-| 139 | prove | [Accept a candidate](generations.md#AcceptCandidate) | — | [The language serves what it says](sdlc.md#LanguageServed) via [Sort problems by severity](product.md#SeverityOrder) | **held** |  |
-| 140 | prove | [Sort problems by severity](product.md#SeverityOrder) | — | [The language serves what it says](sdlc.md#LanguageServed) | **held** |  |
-| 141 | prove | [Ship only what holds](shipping.md#ShipOnlyWhatHolds) | — | [The language serves what it says](sdlc.md#LanguageServed) via [Sort problems by severity](product.md#SeverityOrder) | **held** |  |
-| 142 | prove | [What belongs to a library](libraries.md#LibraryOfAModule) | — | [The language serves what it says](sdlc.md#LanguageServed) | **held** |  |
-| 143 | prove | [A release is settled](libraries.md#ReleaseIsSettled) | — | [The language serves what it says](sdlc.md#LanguageServed) via [What belongs to a library](libraries.md#LibraryOfAModule) | **held** |  |
-| 144 | prove | [Answers without crashing](laws.md#AnswersWithoutCrashing) | — | [The language serves what it says](sdlc.md#LanguageServed) via [Complete declaration](laws.md#CompleteDeclaration) | **held** |  |
-| 145 | prove | [A blocking hole has an owner](laws.md#BlockingHoleHasOwner) | — | [The language serves what it says](sdlc.md#LanguageServed) via [Complete declaration](laws.md#CompleteDeclaration) | **held** |  |
-| 146 | prove | [The resolution returns only what it is given](laws.md#ClosedResolution) | — | [The language serves what it says](sdlc.md#LanguageServed) via [Complete declaration](laws.md#CompleteDeclaration) | **held** |  |
-| 147 | prove | [Complete declaration](laws.md#CompleteDeclaration) | — | [The language serves what it says](sdlc.md#LanguageServed) | **held** |  |
-| 148 | prove | [Complete declaration of a view](laws.md#CompleteViewDeclaration) | — | [The language serves what it says](sdlc.md#LanguageServed) via [Complete declaration](laws.md#CompleteDeclaration) | **held** |  |
-| 149 | prove | [A hole says what is wrong by its code](laws.md#HoleHasCode) | — | [The language serves what it says](sdlc.md#LanguageServed) via [Complete declaration](laws.md#CompleteDeclaration) | **held** |  |
-| 150 | prove | [Produces only the intermediate format](laws.md#IntermediateFormatOnly) | — | [The language serves what it says](sdlc.md#LanguageServed) via [Complete declaration](laws.md#CompleteDeclaration) | **held** |  |
-| 151 | prove | [Same input, same answer](laws.md#SameInputSameAnswer) | — | [The language serves what it says](sdlc.md#LanguageServed) via [Complete declaration](laws.md#CompleteDeclaration) | **held** |  |
-| 152 | prove | [The resolution does not depend on the order](laws.md#OrderFree) | — | [The language serves what it says](sdlc.md#LanguageServed) via [Complete declaration](laws.md#CompleteDeclaration) | **held** |  |
-| 153 | prove | [Without evidence, the status is unknown](laws.md#UnknownWithoutEvidence) | — | [The language serves what it says](sdlc.md#LanguageServed) via [Complete declaration](laws.md#CompleteDeclaration) | **held** |  |
-| 154 | deploy | [Advance](commands.md#Advance) | itself | — | **held** | 28 December 2026 by claude  |
-| 155 | record | [The next generation](sdlc.md#NextGeneration) | — | — | **unknown** | 28 December 2026 by claude `evidence/shipments/NextGeneration-2026-12-28-0e2398f7.json` |
+| 118 | prove | [A node declared](command-scenarios.md#NodeDeclared) | — | [The engine is verified](sdlc.md#EngineVerified) via [Amendments and declarations in place](platform.md#InPlaceSources) | **held** |  |
+| 119 | prove | [The packages audited](command-scenarios.md#PackagesAudited) | — | [The engine is verified](sdlc.md#EngineVerified) via [Audit the packages](commands.md#Audit) | **held** |  |
+| 120 | prove | [The page delivered](command-scenarios.md#PageDelivered) | — | [The engine is verified](sdlc.md#EngineVerified) via [The names a bundle is led by](delivery.md#NamesLed) | **held** |  |
+| 121 | prove | [The example's page, as it assembles it](command-scenarios.md#PageAsTheProjectAssemblesIt) | — | [The engine is verified](sdlc.md#EngineVerified) via [The project's page](commands.md#ProjectPage) | **held** |  |
+| 122 | prove | [Evidence brought back](command-scenarios.md#EvidenceBroughtBack) | — | [The engine is verified](sdlc.md#EngineVerified) via [Evidence of the SDLC](shipping.md#SdlcEvidence) | **held** |  |
+| 123 | prove | [Evidence given for someone](command-scenarios.md#EvidenceForSomeone) | — | [The engine is verified](sdlc.md#EngineVerified) via [The actor a name speaks for](commands.md#ActorNamed) | **held** |  |
+| 124 | prove | [An adoption recorded](command-scenarios.md#AdoptionRecorded) | — | [The engine is verified](sdlc.md#EngineVerified) via [Evidence given](commands.md#EvidenceGiving) | **held** |  |
+| 125 | prove | [An approval recorded](command-scenarios.md#ApprovalRecorded) | — | [The engine is verified](sdlc.md#EngineVerified) via [Evidence given](commands.md#EvidenceGiving) | **held** |  |
+| 126 | prove | [A project repaired](command-scenarios.md#ProjectRepaired) | — | [The engine is verified](sdlc.md#EngineVerified) via [The add-ons of a command the engine keeps](commands.md#AddOns) | **held** |  |
+| 127 | prove | [An example's output written again](command-scenarios.md#ExampleOutputRewritten) | — | [The engine is verified](sdlc.md#EngineVerified) via [Rewriting an example](commands.md#ExampleRewriting) | **held** |  |
+| 128 | prove | [The examples of a project, met](command-scenarios.md#ExamplesMet) | — | [The engine is verified](sdlc.md#EngineVerified) via [Examples](commands.md#Examples) | **held** |  |
+| 129 | prove | [A project started](command-scenarios.md#ProjectStarted) | — | [The engine is verified](sdlc.md#EngineVerified) via [A module of references](commands.md#ReferencesModule) | **held** |  |
+| 130 | prove | [A project's packages installed where they lie](command-scenarios.md#PackagesInstalledWhereTheyLie) | — | [The engine is verified](sdlc.md#EngineVerified) via [What a project of Trame's repository reads](sdlc.md#ReadAsTheRepositorySays) | **held** |  |
+| 131 | prove | [Declarations published](command-scenarios.md#DeclarationsPublished) | — | [The engine is verified](sdlc.md#EngineVerified) via [Publish](commands.md#Publish) | **held** |  |
+| 132 | prove | [A program given the person who ships](command-scenarios.md#ProgramsGivenThePerson) | — | [The engine is verified](sdlc.md#EngineVerified) via [Who a program is given](shipping.md#ProgramPerson) | **held** |  |
+| 133 | prove | [A component run](command-scenarios.md#ComponentRun) | — | [The engine is verified](sdlc.md#EngineVerified) via [Run a component](commands.md#Run) | **held** |  |
+| 134 | prove | [The laws, tested by their command](command-scenarios.md#LawsTested) | — | [The engine is verified](sdlc.md#EngineVerified) via [Test the laws](commands.md#TestKinds) | **held** |  |
+| 135 | prove | [Trame's history is read on GitHub](sdlc.md#OurHistoryLinked) | — | [The engine is verified](sdlc.md#EngineVerified) via [Where Trame is on GitHub](sdlc.md#OurPlaceOnGitHub) | **held** |  |
+| 136 | prove | [The graph page is opened as a person would](sdlc.md#OpeningTheGraphPage) | — | [The engine is verified](sdlc.md#EngineVerified) via [Open the graph page](sdlc.md#OpenTheGraphPage) | **held** |  |
+| 137 | prove | [A generation advanced in one command](sdlc.md#AdvancedInOneCommand) | — | [The engine is verified](sdlc.md#EngineVerified) via [Advance](sdlc.md#AdvanceAGeneration) | **held** |  |
+| 138 | prove | [The repository is set as the graph decides](sdlc.md#SettingTheRepository) | — | [The engine is verified](sdlc.md#EngineVerified) via [Set the repository's settings](sdlc.md#ApplyTheRepositorySettings) | **held** |  |
+| 139 | prove | [The roles are given as the graph gives them](sdlc.md#GivingThePeople) | — | [The engine is verified](sdlc.md#EngineVerified) via [The roles, as the graph gives them on GitHub](sdlc.md#PeopleDecided) | **held** |  |
+| 140 | prove | [Accept a candidate](generations.md#AcceptCandidate) | — | [The language serves what it says](sdlc.md#LanguageServed) via [Sort problems by severity](product.md#SeverityOrder) | **held** |  |
+| 141 | prove | [Sort problems by severity](product.md#SeverityOrder) | — | [The language serves what it says](sdlc.md#LanguageServed) | **held** |  |
+| 142 | prove | [Ship only what holds](shipping.md#ShipOnlyWhatHolds) | — | [The language serves what it says](sdlc.md#LanguageServed) via [Sort problems by severity](product.md#SeverityOrder) | **held** |  |
+| 143 | prove | [What belongs to a library](libraries.md#LibraryOfAModule) | — | [The language serves what it says](sdlc.md#LanguageServed) | **held** |  |
+| 144 | prove | [A release is settled](libraries.md#ReleaseIsSettled) | — | [The language serves what it says](sdlc.md#LanguageServed) via [What belongs to a library](libraries.md#LibraryOfAModule) | **held** |  |
+| 145 | prove | [Answers without crashing](laws.md#AnswersWithoutCrashing) | — | [The language serves what it says](sdlc.md#LanguageServed) via [Complete declaration](laws.md#CompleteDeclaration) | **held** |  |
+| 146 | prove | [A blocking hole has an owner](laws.md#BlockingHoleHasOwner) | — | [The language serves what it says](sdlc.md#LanguageServed) via [Complete declaration](laws.md#CompleteDeclaration) | **held** |  |
+| 147 | prove | [The resolution returns only what it is given](laws.md#ClosedResolution) | — | [The language serves what it says](sdlc.md#LanguageServed) via [Complete declaration](laws.md#CompleteDeclaration) | **held** |  |
+| 148 | prove | [Complete declaration](laws.md#CompleteDeclaration) | — | [The language serves what it says](sdlc.md#LanguageServed) | **held** |  |
+| 149 | prove | [Complete declaration of a view](laws.md#CompleteViewDeclaration) | — | [The language serves what it says](sdlc.md#LanguageServed) via [Complete declaration](laws.md#CompleteDeclaration) | **held** |  |
+| 150 | prove | [A hole says what is wrong by its code](laws.md#HoleHasCode) | — | [The language serves what it says](sdlc.md#LanguageServed) via [Complete declaration](laws.md#CompleteDeclaration) | **held** |  |
+| 151 | prove | [Produces only the intermediate format](laws.md#IntermediateFormatOnly) | — | [The language serves what it says](sdlc.md#LanguageServed) via [Complete declaration](laws.md#CompleteDeclaration) | **held** |  |
+| 152 | prove | [Same input, same answer](laws.md#SameInputSameAnswer) | — | [The language serves what it says](sdlc.md#LanguageServed) via [Complete declaration](laws.md#CompleteDeclaration) | **held** |  |
+| 153 | prove | [The resolution does not depend on the order](laws.md#OrderFree) | — | [The language serves what it says](sdlc.md#LanguageServed) via [Complete declaration](laws.md#CompleteDeclaration) | **held** |  |
+| 154 | prove | [Without evidence, the status is unknown](laws.md#UnknownWithoutEvidence) | — | [The language serves what it says](sdlc.md#LanguageServed) via [Complete declaration](laws.md#CompleteDeclaration) | **held** |  |
+| 155 | deploy | [Advance](commands.md#Advance) | itself | — | **held** | 29 December 2026 by claude  |
+| 156 | record | [The next generation](sdlc.md#NextGeneration) | — | — | **held** | 29 December 2026 by claude `evidence/shipments/NextGeneration-2026-12-29-92064a7e.json` |
 
 `trame ship NextGeneration --by <name>`
 
@@ -632,14 +636,14 @@ flowchart TB
 
 |  | Stage | Step | Run by | Why | Status | Latest evidence |
 |---|---|---|---|---|---|---|
-| 1 | produce | [The candidate engine](sdlc.md#EngineCandidate) · `out/local/trame-cli.ts` | [Trame on the command line](architecture.md#TrameCli) | — | **held** | 28 December 2026 by claude  |
-| 2 | check | [The candidate runs on the machine](sdlc.md#CandidateRunsOnTheMachine) | [Ask the machine](commands.md#Doctor), signed by [Trame's maintainers](sdlc.md#Maintainers) | — | **held** | passed, 28 December 2026 by claude  |
+| 1 | produce | [The candidate engine](sdlc.md#EngineCandidate) · `out/local/trame-cli.ts` | [Trame on the command line](architecture.md#TrameCli) | — | **held** | 29 December 2026 by claude  |
+| 2 | check | [The candidate runs on the machine](sdlc.md#CandidateRunsOnTheMachine) | [Ask the machine](commands.md#Doctor), signed by [Trame's maintainers](sdlc.md#Maintainers) | — | **held** | passed, 29 December 2026 by claude  |
 | 3 | prove | The foundations | itself | every shipment: no literal in a body, a sound graph | **held** |  |
 | 4 | prove | [Effects come from the vocabulary](architecture.md#KnownEffects) | — | [The rules of the architecture hold](sdlc.md#ArchitectureRuled) | **held** |  |
 | 5 | prove | [Only commands write](architecture.md#OnlyCommandsWrite) | — | [The rules of the architecture hold](sdlc.md#ArchitectureRuled) | **held** |  |
 | 6 | prove | [Rendering does not read the graph](architecture.md#RenderingWithoutGraph) | — | [The rules of the architecture hold](sdlc.md#ArchitectureRuled) | **held** |  |
 | 7 | prove | [Trame's settings, as std's commands read them](sdlc.md#OurCommandsSettled) | — | [The engine is verified](sdlc.md#EngineVerified) via [How a version is carried across Trame's repository](sdlc.md#OurPropagation) | **held** |  |
-| 8 | prove | [The candidate runs on the machine](sdlc.md#CandidateRunsOnTheMachine) | [Ask the machine](commands.md#Doctor), signed by [Trame's maintainers](sdlc.md#Maintainers) | [The engine is verified](sdlc.md#EngineVerified) via [Trees on disk](platform.md#DiskTrees) | **held** | passed, 28 December 2026 by claude  |
+| 8 | prove | [The candidate runs on the machine](sdlc.md#CandidateRunsOnTheMachine) | [Ask the machine](commands.md#Doctor), signed by [Trame's maintainers](sdlc.md#Maintainers) | [The engine is verified](sdlc.md#EngineVerified) via [Trees on disk](platform.md#DiskTrees) | **held** | passed, 29 December 2026 by claude  |
 | 9 | prove | [The described engine compiles the example](scenarios.md#CompileExample) | — | [The engine is verified](sdlc.md#EngineVerified) via [Node paths](platform.md#NodePaths) | **held** |  |
 | 10 | prove | [The manifest written](command-scenarios.md#ManifestWritten) | — | [The engine is verified](sdlc.md#EngineVerified) via [Packages by their local path](platform.md#LocalPaths) | **held** |  |
 | 11 | prove | [The packages upgraded](command-scenarios.md#PackagesUpgraded) | — | [The engine is verified](sdlc.md#EngineVerified) via [Packages by their local path](platform.md#LocalPaths) | **held** |  |
@@ -733,16 +737,16 @@ flowchart TB
 
 |  | Stage | Step | Run by | Why | Status | Latest evidence |
 |---|---|---|---|---|---|---|
-| 1 | produce | [The candidate engine](sdlc.md#EngineCandidate) · `out/local/trame-cli.ts` | [Trame on the command line](architecture.md#TrameCli) | — | **held** | 28 December 2026 by claude  |
-| 2 | check | [Who holds which role, read from GitHub](sdlc.md#PeopleRead) | [Read who holds which role](sdlc.md#ReadThePeople), signed by [Trame's maintainers](sdlc.md#Maintainers) | — | **held** | passed, 28 December 2026 by claude  |
-| 3 | check | [The candidate runs on the machine](sdlc.md#CandidateRunsOnTheMachine) | [Ask the machine](commands.md#Doctor), signed by [Trame's maintainers](sdlc.md#Maintainers) | — | **held** | passed, 28 December 2026 by claude  |
+| 1 | produce | [The candidate engine](sdlc.md#EngineCandidate) · `out/local/trame-cli.ts` | [Trame on the command line](architecture.md#TrameCli) | — | **held** | 29 December 2026 by claude  |
+| 2 | check | [Who holds which role, read from GitHub](sdlc.md#PeopleRead) | [Read who holds which role](sdlc.md#ReadThePeople), signed by [Trame's maintainers](sdlc.md#Maintainers) | — | **held** | passed, 29 December 2026 by claude  |
+| 3 | check | [The candidate runs on the machine](sdlc.md#CandidateRunsOnTheMachine) | [Ask the machine](commands.md#Doctor), signed by [Trame's maintainers](sdlc.md#Maintainers) | — | **held** | passed, 29 December 2026 by claude  |
 | 4 | prove | The foundations | itself | every shipment: no literal in a body, a sound graph | **held** |  |
-| 5 | prove | [Who holds which role, read from GitHub](sdlc.md#PeopleRead) | [Read who holds which role](sdlc.md#ReadThePeople), signed by [Trame's maintainers](sdlc.md#Maintainers) | the shipment | **held** | passed, 28 December 2026 by claude  |
+| 5 | prove | [Who holds which role, read from GitHub](sdlc.md#PeopleRead) | [Read who holds which role](sdlc.md#ReadThePeople), signed by [Trame's maintainers](sdlc.md#Maintainers) | the shipment | **held** | passed, 29 December 2026 by claude  |
 | 6 | prove | [Effects come from the vocabulary](architecture.md#KnownEffects) | — | [The rules of the architecture hold](sdlc.md#ArchitectureRuled) | **held** |  |
 | 7 | prove | [Only commands write](architecture.md#OnlyCommandsWrite) | — | [The rules of the architecture hold](sdlc.md#ArchitectureRuled) | **held** |  |
 | 8 | prove | [Rendering does not read the graph](architecture.md#RenderingWithoutGraph) | — | [The rules of the architecture hold](sdlc.md#ArchitectureRuled) | **held** |  |
 | 9 | prove | [The roles are given as the graph gives them](sdlc.md#GivingThePeople) | — | [The engine is verified](sdlc.md#EngineVerified) via [Give the roles the graph gives](sdlc.md#GiveThePeople) | **held** |  |
-| 10 | prove | [The candidate runs on the machine](sdlc.md#CandidateRunsOnTheMachine) | [Ask the machine](commands.md#Doctor), signed by [Trame's maintainers](sdlc.md#Maintainers) | [The engine is verified](sdlc.md#EngineVerified) via [Node process](platform.md#NodeProcess) | **held** | passed, 28 December 2026 by claude  |
+| 10 | prove | [The candidate runs on the machine](sdlc.md#CandidateRunsOnTheMachine) | [Ask the machine](commands.md#Doctor), signed by [Trame's maintainers](sdlc.md#Maintainers) | [The engine is verified](sdlc.md#EngineVerified) via [Node process](platform.md#NodeProcess) | **held** | passed, 29 December 2026 by claude  |
 | 11 | prove | [A generation advanced in one command](sdlc.md#AdvancedInOneCommand) | — | [The engine is verified](sdlc.md#EngineVerified) via [Advance](sdlc.md#AdvanceAGeneration) | **held** |  |
 | 12 | prove | [The repository is set as the graph decides](sdlc.md#SettingTheRepository) | — | [The engine is verified](sdlc.md#EngineVerified) via [Set the repository's settings](sdlc.md#ApplyTheRepositorySettings) | **held** |  |
 | 13 | prove | [The graph page is opened as a person would](sdlc.md#OpeningTheGraphPage) | — | [The engine is verified](sdlc.md#EngineVerified) via [What the graph page is asked](sdlc.md#GraphPageSelectors) | **held** |  |
@@ -798,16 +802,16 @@ flowchart TB
 
 |  | Stage | Step | Run by | Why | Status | Latest evidence |
 |---|---|---|---|---|---|---|
-| 1 | produce | [The candidate engine](sdlc.md#EngineCandidate) · `out/local/trame-cli.ts` | [Trame on the command line](architecture.md#TrameCli) | — | **held** | 28 December 2026 by claude  |
+| 1 | produce | [The candidate engine](sdlc.md#EngineCandidate) · `out/local/trame-cli.ts` | [Trame on the command line](architecture.md#TrameCli) | — | **held** | 29 December 2026 by claude  |
 | 2 | check | [The repository is read from GitHub](sdlc.md#RepositoryRead) | [Read the repository's settings](sdlc.md#ReadTheRepositorySettings), signed by [Trame's maintainers](sdlc.md#Maintainers) | — | **unknown** | passed, 27 December 2026 by claude  |
-| 3 | check | [The candidate runs on the machine](sdlc.md#CandidateRunsOnTheMachine) | [Ask the machine](commands.md#Doctor), signed by [Trame's maintainers](sdlc.md#Maintainers) | — | **held** | passed, 28 December 2026 by claude  |
+| 3 | check | [The candidate runs on the machine](sdlc.md#CandidateRunsOnTheMachine) | [Ask the machine](commands.md#Doctor), signed by [Trame's maintainers](sdlc.md#Maintainers) | — | **held** | passed, 29 December 2026 by claude  |
 | 4 | prove | The foundations | itself | every shipment: no literal in a body, a sound graph | **held** |  |
 | 5 | prove | [The repository is read from GitHub](sdlc.md#RepositoryRead) | [Read the repository's settings](sdlc.md#ReadTheRepositorySettings), signed by [Trame's maintainers](sdlc.md#Maintainers) | the shipment | **unknown** | passed, 27 December 2026 by claude  |
 | 6 | prove | [Effects come from the vocabulary](architecture.md#KnownEffects) | — | [The rules of the architecture hold](sdlc.md#ArchitectureRuled) | **held** |  |
 | 7 | prove | [Only commands write](architecture.md#OnlyCommandsWrite) | — | [The rules of the architecture hold](sdlc.md#ArchitectureRuled) | **held** |  |
 | 8 | prove | [Rendering does not read the graph](architecture.md#RenderingWithoutGraph) | — | [The rules of the architecture hold](sdlc.md#ArchitectureRuled) | **held** |  |
 | 9 | prove | [The repository is set as the graph decides](sdlc.md#SettingTheRepository) | — | [The engine is verified](sdlc.md#EngineVerified) via [Set the repository's settings](sdlc.md#ApplyTheRepositorySettings) | **held** |  |
-| 10 | prove | [The candidate runs on the machine](sdlc.md#CandidateRunsOnTheMachine) | [Ask the machine](commands.md#Doctor), signed by [Trame's maintainers](sdlc.md#Maintainers) | [The engine is verified](sdlc.md#EngineVerified) via [Node process](platform.md#NodeProcess) | **held** | passed, 28 December 2026 by claude  |
+| 10 | prove | [The candidate runs on the machine](sdlc.md#CandidateRunsOnTheMachine) | [Ask the machine](commands.md#Doctor), signed by [Trame's maintainers](sdlc.md#Maintainers) | [The engine is verified](sdlc.md#EngineVerified) via [Node process](platform.md#NodeProcess) | **held** | passed, 29 December 2026 by claude  |
 | 11 | prove | [A generation advanced in one command](sdlc.md#AdvancedInOneCommand) | — | [The engine is verified](sdlc.md#EngineVerified) via [Advance](sdlc.md#AdvanceAGeneration) | **held** |  |
 | 12 | prove | [The roles are given as the graph gives them](sdlc.md#GivingThePeople) | — | [The engine is verified](sdlc.md#EngineVerified) via [The roles, as the graph gives them on GitHub](sdlc.md#PeopleDecided) | **held** |  |
 | 13 | prove | [The graph page is opened as a person would](sdlc.md#OpeningTheGraphPage) | — | [The engine is verified](sdlc.md#EngineVerified) via [What the graph page is asked](sdlc.md#GraphPageSelectors) | **held** |  |
@@ -820,17 +824,17 @@ flowchart TB
 
 ## The files that run it elsewhere
 
-> **The files that run it elsewhere ships: every obligation holds.**
+> **The files that run it elsewhere does not ship yet: 1 of 4 obligations holds.**
 
 For the target repository.
 
 ```mermaid
 flowchart TB
-  n0["The npm workflow<br/><small>Artefact</small>"]:::held
+  n0["The npm workflow<br/><small>Artefact</small>"]:::unknown
   n1["A workflow of GitHub Actions<br/><small>Syntax element</small>"]:::held
-  n2["The pull requests' workflow<br/><small>Artefact</small>"]:::held
-  n3["The site's workflow<br/><small>Artefact</small>"]:::held
-  n4["The files that run it elsewhere<br/><small>Shipment</small>"]:::held
+  n2["The pull requests' workflow<br/><small>Artefact</small>"]:::unknown
+  n3["The site's workflow<br/><small>Artefact</small>"]:::unknown
+  n4["The files that run it elsewhere<br/><small>Shipment</small>"]:::unknown
   n0 -->|Produced by| n1
   n2 -->|Produced by| n1
   n4 -->|Ships| n2
@@ -848,14 +852,14 @@ flowchart TB
 
 |  | Stage | Step | Run by | Why | Status | Latest evidence |
 |---|---|---|---|---|---|---|
-| 1 | produce | [The npm workflow](sdlc.md#NpmWorkflow) · `.github/workflows/trame-npm.yml` | [A workflow of GitHub Actions](../ci/releases/0.16.0/docs/github.md#GitHubWorkflow) | — | **held** | 28 December 2026 by claude  |
-| 2 | produce | [The pull requests' workflow](sdlc.md#PullRequestWorkflow) · `.github/workflows/trame-pull-request.yml` | [A workflow of GitHub Actions](../ci/releases/0.16.0/docs/github.md#GitHubWorkflow) | — | **held** | 28 December 2026 by claude  |
-| 3 | produce | [The site's workflow](sdlc.md#SiteWorkflow) · `.github/workflows/trame-site.yml` | [A workflow of GitHub Actions](../ci/releases/0.16.0/docs/github.md#GitHubWorkflow) | — | **held** | 28 December 2026 by claude  |
+| 1 | produce | [The npm workflow](sdlc.md#NpmWorkflow) · `.github/workflows/trame-npm.yml` | [A workflow of GitHub Actions](../ci/releases/0.16.0/docs/github.md#GitHubWorkflow) | — | **unknown** | 28 December 2026 by claude  |
+| 2 | produce | [The pull requests' workflow](sdlc.md#PullRequestWorkflow) · `.github/workflows/trame-pull-request.yml` | [A workflow of GitHub Actions](../ci/releases/0.16.0/docs/github.md#GitHubWorkflow) | — | **unknown** | 28 December 2026 by claude  |
+| 3 | produce | [The site's workflow](sdlc.md#SiteWorkflow) · `.github/workflows/trame-site.yml` | [A workflow of GitHub Actions](../ci/releases/0.16.0/docs/github.md#GitHubWorkflow) | — | **unknown** | 28 December 2026 by claude  |
 | 4 | prove | The foundations | itself | every shipment: no literal in a body, a sound graph | **held** |  |
-| 5 | prove | [The npm workflow](sdlc.md#NpmWorkflow) | — | the shipment | **held** | 28 December 2026 by claude  |
-| 6 | prove | [The pull requests' workflow](sdlc.md#PullRequestWorkflow) | — | the shipment | **held** | 28 December 2026 by claude  |
-| 7 | prove | [The site's workflow](sdlc.md#SiteWorkflow) | — | the shipment | **held** | 28 December 2026 by claude  |
-| 8 | record | [The files that run it elsewhere](sdlc.md#RunnersWritten) | — | — | **held** | 28 December 2026 by claude `evidence/shipments/RunnersWritten-2026-12-28-f5429263.json` |
+| 5 | prove | [The npm workflow](sdlc.md#NpmWorkflow) | — | the shipment | **unknown** | 28 December 2026 by claude  |
+| 6 | prove | [The pull requests' workflow](sdlc.md#PullRequestWorkflow) | — | the shipment | **unknown** | 28 December 2026 by claude  |
+| 7 | prove | [The site's workflow](sdlc.md#SiteWorkflow) | — | the shipment | **unknown** | 28 December 2026 by claude  |
+| 8 | record | [The files that run it elsewhere](sdlc.md#RunnersWritten) | — | — | **unknown** | 28 December 2026 by claude `evidence/shipments/RunnersWritten-2026-12-28-f5429263.json` |
 
 `trame ship RunnersWritten --by <name>`
 
@@ -890,7 +894,7 @@ flowchart TB
 
 |  | Stage | Step | Run by | Why | Status | Latest evidence |
 |---|---|---|---|---|---|---|
-| 1 | produce | [The repository's site](sdlc.md#SiteFiles) · `site` | [Make the repository's site](../std/releases/0.66.0/docs/commands.md#MakeSite) | — | **unknown** |  |
+| 1 | produce | [The repository's site](sdlc.md#SiteFiles) · `site` | [Make the repository's site](../std/releases/0.67.0/docs/commands.md#MakeSite) | — | **unknown** |  |
 | 2 | prove | The foundations | itself | every shipment: no literal in a body, a sound graph | **held** |  |
 | 3 | prove | [The repository's site](sdlc.md#SiteFiles) | — | the shipment | **unknown** |  |
 | 4 | prove | [Effects come from the vocabulary](architecture.md#KnownEffects) | — | [The rules of the architecture hold](sdlc.md#ArchitectureRuled) | **held** |  |

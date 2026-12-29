@@ -132,6 +132,8 @@ import body_addOns from "../../src/code/commands/add-ons.ts"
 import body_evidenceSealing from "../../src/code/commands/sealing.ts"
 import body_projectActs from "../../src/code/commands/acts.ts"
 import body_commandOrView from "../../src/code/commands/command-or-view.ts"
+import body_declaring from "../../src/code/commands/declaring.ts"
+import body_declare from "../../src/code/commands/declare.ts"
 import body_deliver from "../../src/code/commands/deliver.ts"
 import body_nodeHttpServing from "#std/code/running/node-http"
 import body_machineTimers from "#std/code/running/machine-timers"
@@ -658,7 +660,7 @@ const buildComparison = await body_buildComparison({ say: commandWords })
 const amendmentNaming = {"suffix":"Amendment","first":2}
 // "An amendment prepared" · function
 const amending = await body_amending({ preparation, machine: machineOutputs, comparison: buildComparison, prelude: frozen.limited(tramePrelude, ["internal"]), references, project, specifiers: nodeModuleSpecifiers, layout, values: valueTypes, paths: frozen.limited(nodePaths, ["dirname","join","relative","sep"]), messages: commandMessages, naming: amendmentNaming, counts })
-// "Amendments in place" · implementation, for "Where an amendment goes"
+// "Amendments and declarations in place" · implementation, for "Where an amendment goes", "Where a declaration goes"
 const inPlaceSources = await body_inPlaceSources({ reading: frozen.limited(diskReading, ["readFileSync"]), writing: frozen.limited(diskWriting, ["writeFileSync"]), encodings: nodeEncodings, syntax: typeScriptSyntax, doc: docBlock, exported: exportDeclaration, constant: constDeclaration, call, object: objectLiteral, property, text: stringLiteral, list: inlineArray, imports: namedImport, values: valueTypes, texts, counts })
 // "Amend" · entry point
 const amend = await body_amend({ exitStatus, preparation, amending, place: frozen.limited(inPlaceSources, ["record"]), text: terminalText, texts, terminal: frozen.limited(nodeTerminal, ["write"]), messages: commandMessages })
@@ -842,6 +844,10 @@ const evidenceSealing = await body_evidenceSealing({ ways: frozen.limited(signat
 const projectActs = await body_projectActs({ amending, giving: evidenceGiving, bringing: evidenceBringing, sdlc: sdlcEvidence, measures: measureRecording, sealing: evidenceSealing, paths: frozen.limited(nodePaths, ["relative"]), values: valueTypes, file: textFile })
 // "A command of the project, or a view" · entry point
 const commandOrView = await body_commandOrView({ line: trameCommands, exitStatus, preparation, renderView, compiler, views, assembler, projectCommands, writing: frozen.limited(diskWriting, ["mkdirSync","writeFileSync"]), paths: frozen.limited(nodePaths, ["dirname"]), currentProcess: frozen.limited(nodeProcess, ["onSignal","runHere","runTs"]), posix, events: nodeEvents, terminal: frozen.limited(nodeTerminal, ["error"]), counts, sequences, messages: commandMessages, place: frozen.limited(inPlaceSources, ["record"]), page: projectPage, acts: projectActs })
+// "A declaration prepared" · function
+const declaring = await body_declaring({ preparation, machine: machineOutputs, comparison: buildComparison, prelude: frozen.limited(tramePrelude, ["internal"]), project, specifiers: nodeModuleSpecifiers, layout, values: valueTypes, texts, counts, posix, typescript: typeScript, paths: frozen.limited(nodePaths, ["dirname","join","relative","sep"]), messages: commandMessages })
+// "Declare" · entry point
+const declare = await body_declare({ exitStatus, preparation, declaring, place: frozen.limited(inPlaceSources, ["declare"]), text: terminalText, texts, terminal: frozen.limited(nodeTerminal, ["write"]), messages: commandMessages })
 // "The page" · decision
 const thePage = {"label":"label","themeAttribute":"data-theme","themes":{"light":"light","dark":"dark"},"statusClass":"st-","globals":{"packedBundle":"TRAME_BUNDLE_GZIP","dev":"TRAME_DEV"},"memory":"trame-page","machine":"machine","nodeView":"impact","prompt":"$ "}
 // "DOCTYPE" · syntax element
@@ -1059,6 +1065,7 @@ const started = (await frozen.start(TrameCli, { exposure: nodeCommandLine }, [
   { title: "Assemble a component", fields: {"trigger":{"type":"command","name":"assemble"}}, value: assemble },
   { title: "Audit the packages", fields: {"trigger":{"type":"command","name":"audit"}}, value: audit },
   { title: "A command of the project, or a view", fields: {"trigger":{"type":"command","name":"*"}}, value: commandOrView },
+  { title: "Declare", fields: {"trigger":{"type":"command","name":"declare"}}, value: declare },
   { title: "Deliver", fields: {"trigger":{"type":"command","name":"deliver"}}, value: deliver },
   { title: "Ask the machine", fields: {"trigger":{"type":"command","name":"doctor"}}, value: doctor },
   { title: "Examples", fields: {"trigger":{"type":"command","name":"examples"}}, value: examples },

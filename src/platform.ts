@@ -7,7 +7,7 @@ import { implementation } from "../kinds/implementation"
 import { fn } from "../kinds/function"
 import { binding } from "../kinds/binding"
 import { adr } from "../kinds/adr"
-import { Prelude, FileReading, FileWriting, Paths, ModuleLoader, TypeScriptCompiler, TypeChecking, SyntaxTrees, Hashing, KeptResults, Process, Terminal, Clock, Bundling, CommandLine, WriteLog, TerminalLog, ProcessLog, Programs, FileTrees, PackageReports, PackageInstalls, Local, Test, Browser, RunStore, ReadingStore, AmendmentPlace, CodeCoverage } from "./architecture"
+import { Prelude, FileReading, FileWriting, Paths, ModuleLoader, TypeScriptCompiler, TypeChecking, SyntaxTrees, Hashing, KeptResults, Process, Terminal, Clock, Bundling, CommandLine, WriteLog, TerminalLog, ProcessLog, Programs, FileTrees, PackageReports, PackageInstalls, Local, Test, Browser, RunStore, ReadingStore, AmendmentPlace, DeclarationPlace, CodeCoverage } from "./architecture"
 import { TypeScriptSyntax, DocBlock, ExportDeclaration, ConstDeclaration, Call, ObjectLiteral, Property, StringLiteral, InlineArray, NamedImport } from "#std/typescript"
 import { EngineFingerprint, KeptRunsScope, ProjectRuns, Positions } from "./engine"
 import { PageLoading } from "#std/platform"
@@ -625,15 +625,17 @@ export const EngineFilesBesideCode = binding({
 })
 
 /**
- * Amendments in place
+ * Amendments and declarations in place
  * The first strategy of where an amendment goes: written in the sources, at the end of the module that declares the node
  * it amends, as a person would write it (its title is why it was made), the import of amendments added when the module
- * lacks it. What the files of the project are, in each environment, the file ports say: the disk on a machine, memory
- * over the disk in the scenarios. It writes, so it is an implementation (the engine's functions never write).
+ * lacks it; and of where a declaration goes (since g188): at the end of its module, under its name and why, its kind's
+ * function and the nodes its edges name imported when the module lacks them. What the files of the project are, in each
+ * environment, the file ports say: the disk on a machine, memory over the disk in the scenarios. It writes, so it is an
+ * implementation (the engine's functions never write).
  */
 export const InPlaceSources = implementation({
   owner: "trame",
-  implements: [AmendmentPlace],
+  implements: [AmendmentPlace, DeclarationPlace],
   deps: {
     reading: FileReading, writing: FileWriting, encodings: NodeEncodings, syntax: TypeScriptSyntax, doc: DocBlock, exported: ExportDeclaration,
     constant: ConstDeclaration, call: Call, object: ObjectLiteral, property: Property, text: StringLiteral, list: InlineArray, imports: NamedImport,
@@ -790,7 +792,8 @@ export const ProjectsFromNpm = adr({
 
 /**
  * Amendments go in the sources
- * Until the repository takes them as pull requests, an amendment is written where the graph is: in its sources.
+ * Until the repository takes them as pull requests, an amendment is written where the graph is: in its sources; a
+ * declaration too (since g188).
  */
 export const AmendmentsInPlace = binding({
   owner: "trame",
@@ -801,6 +804,23 @@ export const AmendmentsInPlace = binding({
   context: "Every value the graph holds can be amended from the page or by trame amend (A4); where the amendment then goes is a choice that will change once the repository is the place work is published.",
   consequences: "The amendment is a declaration in the module of the node it amends, read and built like any other; a pull request will be another realization of the same port.",
   rejected: { "A file of amendments apart": "the amendment would sit far from the value it changes, where nobody reading the module sees it" },
+})
+
+/**
+ * A node declared by a command
+ * Decided by ghalaax on 29 December, for the newcomer trame join declares: trame declare writes a node of a kind in a
+ * module of the project, as trame amend writes an amendment.
+ */
+export const DeclaredByACommand = adr({
+  owner: "trame",
+  context: "trame join prepares what a person lacks and amends their actor where it is declared, but a newcomer has no actor yet: its declaration had to be written by hand, in a module they do not know, before join could start.",
+  consequences: "trame declare <kind> <name> <module> <value> --why … --by … says first what the node would change, then writes it at the end of the module, under its name and why, its kind's function and the nodes its edges name imported, its owner whoever declares it, without a date; where it goes is the port DeclarationPlace, written in place by InPlaceSources (AmendmentsInPlace). Its values are fields its kind holds, its edges the references of nodes of the project; what is written in the code is refused.",
+  rejected: {
+    "std's join writing the file": "decided by ghalaax on 29 December: a second writer of the sources beside the engine's",
+    "The newcomer's actor written by hand": "the declaration join needs first is the one a newcomer cannot write",
+  },
+  serves: [ReplaceableTechnology],
+  appliedBy: [AmendmentsInPlace],
 })
 
 /**

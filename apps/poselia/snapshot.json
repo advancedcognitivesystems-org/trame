@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-28",
+  "at": "2026-12-29",
   "nodes": [
     {
       "id": "app.BrowserScreen",
@@ -3838,10 +3838,10 @@
       "fields": {
         "owner": "ghalaax",
         "packageName": "trame",
-        "version": "187",
+        "version": "188",
         "joins": "language",
         "from": "path",
-        "at": "../../generations/g187"
+        "at": "../../generations/g188"
       }
     },
     {
@@ -3877,10 +3877,10 @@
       "fields": {
         "owner": "ghalaax",
         "packageName": "std",
-        "version": "0.66.0",
+        "version": "0.67.0",
         "joins": "library",
         "from": "path",
-        "at": "../../std/releases/0.66.0"
+        "at": "../../std/releases/0.67.0"
       }
     },
     {

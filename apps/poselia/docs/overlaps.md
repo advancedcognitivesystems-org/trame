@@ -1,6 +1,6 @@
 # Overlaps
 
-*The values claimed by several nodes on 28 December 2026, and how each overlap was settled.*
+*The values claimed by several nodes on 29 December 2026, and how each overlap was settled.*
 
 ## When the preview runs on GitHub, and what it keeps there · value.attest
 

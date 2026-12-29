@@ -35,7 +35,7 @@
         "./libs/signatures/releases/0.6.0/src/*"
       ],
       "#std/*": [
-        "./std/releases/0.66.0/src/*"
+        "./std/releases/0.67.0/src/*"
       ],
       "#team/*": [
         "./libs/team/releases/0.4.8/src/*"

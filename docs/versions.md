@@ -1,8 +1,8 @@
 # Versions
 
-*The releases of the components on 28 December 2026, newest first. A project runs the release its configuration pins.*
+*The releases of the components on 29 December 2026, newest first. A project runs the release its configuration pins.*
 
-> **187 releases of 1 component; 160 releases on a language of their own**
+> **188 releases of 1 component; 160 releases on a language of their own**
 
 ## Trame on the command line
 
@@ -10,6 +10,7 @@ Each release, newest first: what changed, the release that assembled it, and whe
 
 | Release | Released on | What changes | Assembled by | Language |
 |---|---|---|---|---|
+| [Generation 188](releases.md#G188) | 29 December 2026 | trame declare: a node of a kind declared at the end of a module of the project, said first, its owner whoever declares it, as trame amend writes an amendment (DeclarationPlace, Declaring, Declare, ADR DeclaredByACommand) | [Generation 187](releases.md#G187) | shared |
 | [Generation 187](releases.md#G187) | 28 December 2026 | A person, as what they need is asked, is one rule of the prelude (personAsked: the actor of a handle, a library's too, its reference, library, identities, keys and tokens), which the compilation gives the commands (person) and trame doctor --by reads | [Generation 186](releases.md#G186) | shared |
 | [Generation 186](releases.md#G186) | 28 December 2026 | A command receives every actor the graph declares, a library's too (Compilation.actors), and trame doctor --by gives the person's declared keys with their tokens (PersonAsked.keys) | [Generation 185](releases.md#G185) | shared |
 | [Generation 185](releases.md#G185) | 27 December 2026 | trame doctor --by <handle> asks, after the machine, what the person needs on it: the add-ons of std's PersonNeeds, given their actor as declared that day; an actor declares its tokens, by platform, where each lives and its end | [Generation 184](releases.md#G184) | shared |

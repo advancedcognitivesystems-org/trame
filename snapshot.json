@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-28",
+  "at": "2026-12-29",
   "nodes": [
     {
       "id": "architecture.AmendmentPlace",
@@ -73,6 +73,20 @@
         "declaredEffects": [
           "terminal"
         ]
+      }
+    },
+    {
+      "id": "architecture.DeclarationPlace",
+      "kind": "port",
+      "title": "Where a declaration goes",
+      "fields": {
+        "owner": "trame",
+        "declaredEffects": {
+          "declare": [
+            "read",
+            "write"
+          ]
+        }
       }
     },
     {
@@ -1069,6 +1083,27 @@
       }
     },
     {
+      "id": "command-scenarios.DeclarationSamples",
+      "kind": "decision",
+      "title": "What a declaration is checked with",
+      "fields": {
+        "owner": "trame",
+        "value": {
+          "kind": "actor",
+          "unknown": "nothing",
+          "name": "Zoe",
+          "taken": "Karim",
+          "module": "people",
+          "file": "src/people.ts",
+          "value": "{\"handle\":\"zoe\",\"sort\":\"person\",\"identities\":{\"github\":\"zoe\"},\"serves\":[\"cancellation.CancelWithoutStress\",\"consumer.FullRefundAhead\"]}",
+          "why": "A scenario declares a newcomer to the example",
+          "by": "zoe",
+          "declared": "export const Zoe = actor(",
+          "imported": "\"./consumer\""
+        }
+      }
+    },
+    {
       "id": "command-scenarios.DeclarationsPublished",
       "kind": "scenario",
       "title": "Declarations published",
@@ -1402,6 +1437,27 @@
           "by": "karim",
           "undeclared": "mallory"
         }
+      }
+    },
+    {
+      "id": "command-scenarios.NodeDeclared",
+      "kind": "scenario",
+      "title": "A node declared",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "declare": "commands.Declare",
+          "writeLog": "architecture.WriteLog",
+          "currentProcess": "architecture.Process",
+          "paths": "architecture.Paths",
+          "line": "conventions.TrameCommands",
+          "command": "conventions.DeclareCommand",
+          "exitStatus": "std/system.ExitStatus",
+          "samples": "command-scenarios.DeclarationSamples",
+          "messages": "messages.ScenarioMessages"
+        },
+        "body": "(function)"
       }
     },
     {
@@ -2317,6 +2373,62 @@
       }
     },
     {
+      "id": "commands.Declare",
+      "kind": "entry",
+      "title": "Declare",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "trigger": {
+          "type": "command",
+          "name": "declare"
+        },
+        "deps": {
+          "exitStatus": "std/system.ExitStatus",
+          "preparation": "commands.Preparation",
+          "declaring": "commands.Declaring",
+          "place": "architecture.DeclarationPlace",
+          "text": "documents/text.TerminalText",
+          "texts": "std/algebra.Texts",
+          "terminal": "architecture.Terminal",
+          "messages": "messages.CommandMessages"
+        },
+        "body": {
+          "file": "./code/commands/declare.ts",
+          "language": "typescript"
+        }
+      }
+    },
+    {
+      "id": "commands.Declaring",
+      "kind": "function",
+      "title": "A declaration prepared",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "preparation": "commands.Preparation",
+          "machine": "engine.MachineOutputs",
+          "comparison": "commands/commands.BuildComparison",
+          "prelude": "architecture.Prelude",
+          "project": "engine.Project",
+          "specifiers": "std/system.NodeModuleSpecifiers",
+          "layout": "conventions.Layout",
+          "values": "std/algebra.ValueTypes",
+          "texts": "std/algebra.Texts",
+          "counts": "std/algebra.Counts",
+          "posix": "std/system.Posix",
+          "typescript": "std/languages.TypeScript",
+          "paths": "architecture.Paths",
+          "messages": "messages.CommandMessages"
+        },
+        "body": {
+          "file": "./code/commands/declaring.ts",
+          "language": "typescript"
+        }
+      }
+    },
+    {
       "id": "commands.Deliver",
       "kind": "entry",
       "title": "Deliver",
@@ -3223,6 +3335,21 @@
         "value": {
           "suffix": "Amendment",
           "first": 2
+        }
+      }
+    },
+    {
+      "id": "conventions.DeclareCommand",
+      "kind": "standard",
+      "title": "trame declare, on the command line",
+      "fields": {
+        "owner": "trame",
+        "source": "Trame, its command line: trame declare <kind> <name> <module> <value> --why … --by …",
+        "constants": {
+          "declare": {
+            "value": "declare",
+            "meaning": "Declares a node of a kind at the end of a module of the project: its values as JSON writes them, its edges by the references of their nodes, its owner whoever declares it"
+          }
         }
       }
     },
@@ -5849,10 +5976,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "std",
-        "version": "0.66.0",
+        "version": "0.67.0",
         "joins": "library",
         "from": "path",
-        "at": "std/releases/0.66.0"
+        "at": "std/releases/0.67.0"
       }
     },
     {
@@ -6093,6 +6220,21 @@
       }
     },
     {
+      "id": "platform.DeclaredByACommand",
+      "kind": "adr",
+      "title": "A node declared by a command",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "context": "trame join prepares what a person lacks and amends their actor where it is declared, but a newcomer has no actor yet: its declaration had to be written by hand, in a module they do not know, before join could start.",
+        "consequences": "trame declare <kind> <name> <module> <value> --why … --by … says first what the node would change, then writes it at the end of the module, under its name and why, its kind's function and the nodes its edges name imported, its owner whoever declares it, without a date; where it goes is the port DeclarationPlace, written in place by InPlaceSources (AmendmentsInPlace). Its values are fields its kind holds, its edges the references of nodes of the project; what is written in the code is refused.",
+        "rejected": {
+          "std's join writing the file": "decided by ghalaax on 29 December: a second writer of the sources beside the engine's",
+          "The newcomer's actor written by hand": "the declaration join needs first is the one a newcomer cannot write"
+        }
+      }
+    },
+    {
       "id": "platform.DiskReading",
       "kind": "implementation",
       "title": "System files, for reading",
@@ -6260,7 +6402,7 @@
     {
       "id": "platform.InPlaceSources",
       "kind": "implementation",
-      "title": "Amendments in place",
+      "title": "Amendments and declarations in place",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -7562,7 +7704,7 @@
       "id": "principles.ShippedThroughTheGraph",
       "kind": "adr",
       "title": "A version ships through the graph",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "context": "Two products ship differently (a page placed where it is served, an engine frozen into a generation) and their pipelines lived in scripts and in their authors' heads: nothing said what had been checked, by whom, on which version, nor why a version could go.",
@@ -9246,6 +9388,20 @@
         "date": "2026-12-28",
         "what": "A person, as what they need is asked, is one rule of the prelude (personAsked: the actor of a handle, a library's too, its reference, library, identities, keys and tokens), which the compilation gives the commands (person) and trame doctor --by reads",
         "fingerprint": "e6c6a6f65c1d2258",
+        "language": "shared",
+        "archive": "3132c2bc7dc523fa"
+      }
+    },
+    {
+      "id": "releases.G188",
+      "kind": "release",
+      "title": "Generation 188",
+      "fields": {
+        "owner": "trame",
+        "version": "g188",
+        "date": "2026-12-29",
+        "what": "trame declare: a node of a kind declared at the end of a module of the project, said first, its owner whoever declares it, as trame amend writes an amendment (DeclarationPlace, Declaring, Declare, ADR DeclaredByACommand)",
+        "fingerprint": "c56eb63d913dff4a",
         "language": "shared",
         "archive": "3132c2bc7dc523fa"
       }
@@ -11462,7 +11618,7 @@
       "id": "sdlc.AccessAsked",
       "kind": "check",
       "title": "The person's access is asked",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "command": "doctor"
@@ -12095,7 +12251,7 @@
       "id": "sdlc.NextGeneration",
       "kind": "shipment",
       "title": "The next generation",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "target": "generation"
@@ -12143,7 +12299,7 @@
       "id": "sdlc.NpmWorkflow",
       "kind": "artifact",
       "title": "The npm workflow",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "path": ".github/workflows/trame-npm.yml",
@@ -12293,6 +12449,7 @@
         "owner": "trame",
         "deps": {
           "line": "conventions.TrameCommands",
+          "declaring": "conventions.DeclareCommand",
           "joining": "sdlc.OurJoining"
         },
         "body": "(function)"
@@ -12307,7 +12464,14 @@
         "value": {
           "branch": "join/",
           "pullRequest": "pull-request",
-          "environment": "architecture.Local"
+          "environment": "architecture.Local",
+          "people": {
+            "library": "team",
+            "module": "people",
+            "serves": [
+              "product.DeclaredOnce"
+            ]
+          }
         },
         "rejected": {
           "Committed on the branch at hand": "a person's declarations would ride with whatever else the branch carries",
@@ -12632,7 +12796,7 @@
       "id": "sdlc.PullRequestWorkflow",
       "kind": "artifact",
       "title": "The pull requests' workflow",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "path": ".github/workflows/trame-pull-request.yml",
@@ -12906,7 +13070,7 @@
       "id": "sdlc.RightsOnItsRepository",
       "kind": "function",
       "title": "The rights Trame's roles give on its repository",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -12921,7 +13085,7 @@
       "id": "sdlc.RunnersWritten",
       "kind": "shipment",
       "title": "The files that run it elsewhere",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "target": "repository"
@@ -13088,7 +13252,7 @@
       "id": "sdlc.SiteWorkflow",
       "kind": "artifact",
       "title": "The site's workflow",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "path": ".github/workflows/trame-site.yml",
@@ -13200,6 +13364,7 @@
         "deps": {
           "joining": "std/commands.JoinSettings",
           "line": "conventions.TrameCommands",
+          "declaring": "conventions.DeclareCommand",
           "ours": "sdlc.OurJoining",
           "messages": "messages.ScenarioMessages"
         },
@@ -16209,6 +16374,66 @@
       "kind": "deps"
     },
     {
+      "from": "command-scenarios.NodeDeclared",
+      "to": "commands.Declare",
+      "kind": "verifies"
+    },
+    {
+      "from": "command-scenarios.NodeDeclared",
+      "to": "commands.Declaring",
+      "kind": "verifies"
+    },
+    {
+      "from": "command-scenarios.NodeDeclared",
+      "to": "platform.InPlaceSources",
+      "kind": "verifies"
+    },
+    {
+      "from": "command-scenarios.NodeDeclared",
+      "to": "architecture.Test",
+      "kind": "env"
+    },
+    {
+      "from": "command-scenarios.NodeDeclared",
+      "to": "commands.Declare",
+      "kind": "deps"
+    },
+    {
+      "from": "command-scenarios.NodeDeclared",
+      "to": "architecture.WriteLog",
+      "kind": "deps"
+    },
+    {
+      "from": "command-scenarios.NodeDeclared",
+      "to": "architecture.Process",
+      "kind": "deps"
+    },
+    {
+      "from": "command-scenarios.NodeDeclared",
+      "to": "architecture.Paths",
+      "kind": "deps"
+    },
+    {
+      "from": "command-scenarios.NodeDeclared",
+      "to": "conventions.TrameCommands",
+      "kind": "deps"
+    },
+    {
+      "from": "command-scenarios.NodeDeclared",
+      "to": "conventions.DeclareCommand",
+      "kind": "deps"
+    },
+    {
+      "from": "command-scenarios.NodeDeclared",
+      "to": "command-scenarios.DeclarationSamples",
+      "kind": "deps"
+    },
+    {
+      "from": "command-scenarios.NodeDeclared",
+      "to": "messages.ScenarioMessages",
+      "kind": "deps"
+    },
+    {
       "from": "command-scenarios.PackagesAudited",
       "to": "commands.Audit",
       "kind": "verifies"
@@ -17826,6 +18051,81 @@
     {
       "from": "commands.CommandOrView",
       "to": "commands.ProjectActs",
+      "kind": "deps"
+    },
+    {
+      "from": "commands.Declare",
+      "to": "product.SingleSource",
+      "kind": "serves"
+    },
+    {
+      "from": "commands.Declare",
+      "to": "architecture.TrameCli",
+      "kind": "in"
+    },
+    {
+      "from": "commands.Declare",
+      "to": "commands.Preparation",
+      "kind": "deps"
+    },
+    {
+      "from": "commands.Declare",
+      "to": "commands.Declaring",
+      "kind": "deps"
+    },
+    {
+      "from": "commands.Declare",
+      "to": "architecture.DeclarationPlace",
+      "kind": "deps"
+    },
+    {
+      "from": "commands.Declare",
+      "to": "architecture.Terminal",
+      "kind": "deps"
+    },
+    {
+      "from": "commands.Declare",
+      "to": "messages.CommandMessages",
+      "kind": "deps"
+    },
+    {
+      "from": "commands.Declaring",
+      "to": "product.SingleSource",
+      "kind": "serves"
+    },
+    {
+      "from": "commands.Declaring",
+      "to": "commands.Preparation",
+      "kind": "deps"
+    },
+    {
+      "from": "commands.Declaring",
+      "to": "engine.MachineOutputs",
+      "kind": "deps"
+    },
+    {
+      "from": "commands.Declaring",
+      "to": "architecture.Prelude",
+      "kind": "deps"
+    },
+    {
+      "from": "commands.Declaring",
+      "to": "engine.Project",
+      "kind": "deps"
+    },
+    {
+      "from": "commands.Declaring",
+      "to": "conventions.Layout",
+      "kind": "deps"
+    },
+    {
+      "from": "commands.Declaring",
+      "to": "architecture.Paths",
+      "kind": "deps"
+    },
+    {
+      "from": "commands.Declaring",
+      "to": "messages.CommandMessages",
       "kind": "deps"
     },
     {
@@ -21149,6 +21449,16 @@
       "kind": "serves"
     },
     {
+      "from": "platform.DeclaredByACommand",
+      "to": "product.ReplaceableTechnology",
+      "kind": "serves"
+    },
+    {
+      "from": "platform.DeclaredByACommand",
+      "to": "platform.AmendmentsInPlace",
+      "kind": "appliedBy"
+    },
+    {
       "from": "platform.DiskReading",
       "to": "architecture.FileReading",
       "kind": "implements"
@@ -21316,6 +21626,11 @@
     {
       "from": "platform.InPlaceSources",
       "to": "architecture.AmendmentPlace",
+      "kind": "implements"
+    },
+    {
+      "from": "platform.InPlaceSources",
+      "to": "architecture.DeclarationPlace",
       "kind": "implements"
     },
     {
@@ -24051,6 +24366,16 @@
     {
       "from": "releases.G187",
       "to": "releases.G186",
+      "kind": "assembledBy"
+    },
+    {
+      "from": "releases.G188",
+      "to": "architecture.TrameCli",
+      "kind": "component"
+    },
+    {
+      "from": "releases.G188",
+      "to": "releases.G187",
       "kind": "assembledBy"
     },
     {
@@ -26905,6 +27230,11 @@
     },
     {
       "from": "sdlc.OurJoin",
+      "to": "conventions.DeclareCommand",
+      "kind": "deps"
+    },
+    {
+      "from": "sdlc.OurJoin",
       "to": "sdlc.OurJoining",
       "kind": "deps"
     },
@@ -27616,6 +27946,11 @@
     {
       "from": "sdlc.TrameJoining",
       "to": "conventions.TrameCommands",
+      "kind": "deps"
+    },
+    {
+      "from": "sdlc.TrameJoining",
+      "to": "conventions.DeclareCommand",
       "kind": "deps"
     },
     {

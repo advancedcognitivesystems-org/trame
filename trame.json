@@ -41,9 +41,9 @@
       "version": "0.6.0"
     },
     "std": {
-      "at": "std/releases/0.66.0",
-      "version": "0.66.0"
+      "at": "std/releases/0.67.0",
+      "version": "0.67.0"
     }
   },
-  "engine": "generations/g187"
+  "engine": "generations/g188"
 }

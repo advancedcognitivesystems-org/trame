@@ -1,6 +1,6 @@
 # Snapshot
 
-*The exact state expected on 28 December 2026, without history: the values in force, without the amendments that produced them.*
+*The exact state expected on 29 December 2026, without history: the values in force, without the amendments that produced them.*
 
 ## GitHub · Access
 
@@ -255,9 +255,9 @@ Package · `Language`
 
 - Owner: trame
 - Name: trame
-- Version: 187
+- Version: 188
 - How it joins the graph: language
-- Its path: ../../generations/g187
+- Its path: ../../generations/g188
 - Serves: GitHub, a provider
 
 ### The people of the repository
@@ -290,9 +290,9 @@ Package · `StandardLibrary`
 
 - Owner: trame
 - Name: std
-- Version: 0.66.0
+- Version: 0.67.0
 - How it joins the graph: library
-- Its path: ../../std/releases/0.66.0
+- Its path: ../../std/releases/0.67.0
 - Serves: GitHub, a provider
 
 ## GitHub · Product
@@ -541,7 +541,7 @@ Technical choice · `OurWayOfMerging` · **held**
 
 ### The pull requests' workflow
 
-Artefact · `PullRequestWorkflow` · **unknown**
+Artefact · `PullRequestWorkflow` · **held**
 
 - Owner: trame
 - Path: ../../.github/workflows/github-pull-request.yml
@@ -551,7 +551,7 @@ Artefact · `PullRequestWorkflow` · **unknown**
 
 ### The strategies of GitHub
 
-Artefact · `TheLibrary` · **held**
+Artefact · `TheLibrary` · **unknown**
 
 - Owner: trame
 - Path: src
@@ -560,7 +560,7 @@ Artefact · `TheLibrary` · **held**
 
 ### The next version
 
-Shipment · `NextVersion` · **held**
+Shipment · `NextVersion` · **unknown**
 
 - Owner: trame
 - Target: version
@@ -569,7 +569,7 @@ Shipment · `NextVersion` · **held**
 
 ### The files that run it elsewhere
 
-Shipment · `RunnersWritten` · **unknown**
+Shipment · `RunnersWritten` · **held**
 
 - Owner: trame
 - Target: repository
