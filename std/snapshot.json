@@ -4313,6 +4313,19 @@
       }
     },
     {
+      "id": "releases.R0_68_0",
+      "kind": "release",
+      "title": "Version 0.68.0",
+      "fields": {
+        "owner": "trame",
+        "version": "0.68.0",
+        "date": "2026-12-29",
+        "what": "trame join on a new machine: a secret asked unseen at the terminal (Questions.secret, TerminalKeys); a token declared in a file that is not there asked and written there for the person alone (TokenFilePrepared, TokenFiles, TokenFileOnTheMachine, PrivateModes; ADR TokenTypedWhereItLives)",
+        "fingerprint": "7b6efc476950a7b5",
+        "language": "shared"
+      }
+    },
+    {
       "id": "releases.R0_7_0",
       "kind": "release",
       "title": "Version 0.7.0",
@@ -5731,6 +5744,26 @@
       }
     },
     {
+      "id": "repository.PrivateModes",
+      "kind": "standard",
+      "title": "The modes of a person's own files",
+      "fields": {
+        "owner": "trame",
+        "source": "POSIX.1-2017, <sys/stat.h>: S_IRUSR | S_IWUSR (00600), a file its owner alone reads and writes; S_IRWXU (00700), a directory its owner alone opens",
+        "url": "https://pubs.opengroup.org/onlinepubs/9699919799/basedefs/sys_stat.h.html",
+        "constants": {
+          "file": {
+            "value": 384,
+            "meaning": "Read and written by its owner alone"
+          },
+          "directory": {
+            "value": 448,
+            "meaning": "Opened by its owner alone"
+          }
+        }
+      }
+    },
+    {
       "id": "repository.PullRequests",
       "kind": "port",
       "title": "Pull requests",
@@ -5992,6 +6025,72 @@
       }
     },
     {
+      "id": "repository.TokenFileOnTheMachine",
+      "kind": "implementation",
+      "title": "The files tokens live in, on the machine",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "modes": "repository.PrivateModes"
+        },
+        "body": {
+          "file": "./code/platform/token-file-on-the-machine.ts",
+          "language": "typescript"
+        }
+      }
+    },
+    {
+      "id": "repository.TokenFilePrepared",
+      "kind": "function",
+      "title": "A token's file, prepared",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "files": "repository.TokenFiles",
+          "lives": "repository.TokenLives",
+          "questions": "tooling.Questions",
+          "say": "repository.AccessWords"
+        },
+        "body": "(function)"
+      }
+    },
+    {
+      "id": "repository.TokenFiles",
+      "kind": "port",
+      "title": "The files tokens live in",
+      "fields": {
+        "owner": "trame",
+        "declaredEffects": {
+          "holds": [
+            "read"
+          ],
+          "write": [
+            "write"
+          ]
+        }
+      }
+    },
+    {
+      "id": "repository.TokenFilesInMemory",
+      "kind": "function",
+      "title": "The files tokens live in, in memory",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "body": "(function)"
+      }
+    },
+    {
+      "id": "repository.TokenFilesKept",
+      "kind": "port",
+      "title": "The token files a scenario keeps.",
+      "fields": {
+        "owner": "trame",
+        "declaredEffects": []
+      }
+    },
+    {
       "id": "repository.TokenInAFile",
       "kind": "implementation",
       "title": "A token a file holds",
@@ -6051,6 +6150,21 @@
           "The token in the graph": "a secret, which a repository shows to whoever reads it",
           "Checked when a command needs it": "a person learns their token fails in the middle of what it does, on a shipment or a merge",
           "A step of trame onboard only": "decided by ghalaax on 27 December: trame doctor --by, which onboard runs first"
+        }
+      }
+    },
+    {
+      "id": "repository.TokenTypedWhereItLives",
+      "kind": "adr",
+      "title": "A token typed where it lives",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "context": "On a new machine the file a person's token lives in is not there: doctor says so, and the person had to make it, with the right mode, at the path their actor declares.",
+        "consequences": "TokenFilePrepared, an add-on of trame join, asks the token by Questions.secret, typed unseen at the terminal, and writes it by TokenFiles (TokenFileOnTheMachine: mode 600, its directories 700); the token is never shown, kept in a record nor passed on a line.",
+        "rejected": {
+          "join says only where to put it": "decided by ghalaax on 29 December: one command makes a new machine ready",
+          "The token given on the command line": "a shell's history would keep it"
         }
       }
     },
@@ -7062,6 +7176,15 @@
       }
     },
     {
+      "id": "scenarios.PreparedInTheScenarios",
+      "kind": "binding",
+      "title": "What join prepares, in the scenarios",
+      "status": "held",
+      "fields": {
+        "owner": "trame"
+      }
+    },
+    {
       "id": "scenarios.PropagatedInOrder",
       "kind": "scenario",
       "title": "A version carried across the projects",
@@ -7793,6 +7916,70 @@
       }
     },
     {
+      "id": "scenarios.TokenChecks",
+      "kind": "catalog",
+      "title": "What the scenario of a token's file checks",
+      "fields": {
+        "owner": "trame",
+        "messages": "(function)"
+      }
+    },
+    {
+      "id": "scenarios.TokenSamples",
+      "kind": "decision",
+      "title": "A person's tokens, on a new machine",
+      "fields": {
+        "owner": "trame",
+        "value": {
+          "person": {
+            "handle": "ada",
+            "identities": {},
+            "keys": [],
+            "tokens": {
+              "github": {
+                "lives": "file",
+                "at": ".config/ada/github-token"
+              },
+              "npm": {
+                "lives": "keychain"
+              }
+            },
+            "today": "2026-12-29"
+          },
+          "at": ".config/ada/github-token",
+          "token": "token-typed-by-ada",
+          "pathless": {
+            "handle": "bea",
+            "identities": {},
+            "keys": [],
+            "tokens": {
+              "github": {
+                "lives": "file"
+              }
+            },
+            "today": "2026-12-29"
+          }
+        }
+      }
+    },
+    {
+      "id": "scenarios.TokenTypedAndWritten",
+      "kind": "scenario",
+      "title": "A token typed where it lives",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "preparations": "tooling.PersonPreparations",
+          "questions": "tooling.QuestionsKept",
+          "files": "repository.TokenFilesKept",
+          "data": "scenarios.TokenSamples",
+          "checks": "scenarios.TokenChecks"
+        },
+        "body": "(function)"
+      }
+    },
+    {
       "id": "scenarios.ToolingInMemory",
       "kind": "scenario",
       "title": "The tooling, in memory",
@@ -7906,7 +8093,7 @@
       "id": "sdlc.NextVersion",
       "kind": "shipment",
       "title": "The next version",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "target": "version"
@@ -7954,7 +8141,7 @@
       "id": "sdlc.OnNpm",
       "kind": "shipment",
       "title": "On npm",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "target": "npm"
@@ -8080,7 +8267,7 @@
       "id": "sdlc.TheLibrary",
       "kind": "artifact",
       "title": "The standard library",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "path": "src",
@@ -9274,6 +9461,10 @@
           "ask": [
             "terminal",
             "asynchronous"
+          ],
+          "secret": [
+            "terminal",
+            "asynchronous"
           ]
         }
       }
@@ -9286,6 +9477,11 @@
         "owner": "trame",
         "deps": {
           "yes": "tooling.YesAnswers",
+          "keys": "tooling.TerminalKeys",
+          "events": "system.NodeEvents",
+          "encodings": "system.NodeEncodings",
+          "texts": "algebra.Texts",
+          "counts": "algebra.Counts",
           "say": "tooling.QuestionWords"
         },
         "body": {
@@ -9337,6 +9533,38 @@
         },
         "rejected": {
           "Each command its own format option": "the same option declared again by every command that answers documents, written differently by each"
+        }
+      }
+    },
+    {
+      "id": "tooling.TerminalKeys",
+      "kind": "standard",
+      "title": "What a terminal sends as keys are typed",
+      "fields": {
+        "owner": "trame",
+        "source": "ECMA-48 (ISO/IEC 6429), 8.3: the C0 control characters CR (0/13), LF (0/10), ETX (0/3), EOT (0/4), and DEL (7/15); POSIX.1-2017, General Terminal Interface, 11.1.6 (non-canonical input, without echo)",
+        "url": "https://ecma-international.org/publications-and-standards/standards/ecma-48/",
+        "constants": {
+          "enter": {
+            "value": "\r",
+            "meaning": "Enter: the line is typed"
+          },
+          "newline": {
+            "value": "\n",
+            "meaning": "A line feed, which some terminals send for Enter"
+          },
+          "interrupt": {
+            "value": "\u0003",
+            "meaning": "Ctrl-C: the person gives up"
+          },
+          "endOfInput": {
+            "value": "\u0004",
+            "meaning": "Ctrl-D: nothing more is typed"
+          },
+          "erase": {
+            "value": "",
+            "meaning": "Backspace: the character before is taken back"
+          }
         }
       }
     },
@@ -14570,6 +14798,46 @@
       "kind": "serves"
     },
     {
+      "from": "releases.R0_68_0",
+      "to": "product.CallersNamed",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_68_0",
+      "to": "product.ChosenCommands",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_68_0",
+      "to": "product.CitedNotCopied",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_68_0",
+      "to": "product.KnownDesigns",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_68_0",
+      "to": "product.RealizedOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_68_0",
+      "to": "product.SharedOperations",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_68_0",
+      "to": "product.SharedRules",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_68_0",
+      "to": "product.VersionsThatHold",
+      "kind": "serves"
+    },
+    {
       "from": "releases.R0_7_0",
       "to": "product.CitedNotCopied",
       "kind": "serves"
@@ -15310,6 +15578,11 @@
       "kind": "serves"
     },
     {
+      "from": "repository.PrivateModes",
+      "to": "product.CitedNotCopied",
+      "kind": "serves"
+    },
+    {
       "from": "repository.PullRequestsInMemory",
       "to": "product.RealizedOnce",
       "kind": "serves"
@@ -15470,6 +15743,61 @@
       "kind": "implements"
     },
     {
+      "from": "repository.TokenFileOnTheMachine",
+      "to": "repository.TokenFiles",
+      "kind": "implements"
+    },
+    {
+      "from": "repository.TokenFileOnTheMachine",
+      "to": "repository.PrivateModes",
+      "kind": "deps"
+    },
+    {
+      "from": "repository.TokenFilePrepared",
+      "to": "product.RealizedOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "repository.TokenFilePrepared",
+      "to": "tooling.PersonPreparations",
+      "kind": "implements"
+    },
+    {
+      "from": "repository.TokenFilePrepared",
+      "to": "repository.TokenFiles",
+      "kind": "deps"
+    },
+    {
+      "from": "repository.TokenFilePrepared",
+      "to": "repository.TokenLives",
+      "kind": "deps"
+    },
+    {
+      "from": "repository.TokenFilePrepared",
+      "to": "tooling.Questions",
+      "kind": "deps"
+    },
+    {
+      "from": "repository.TokenFilePrepared",
+      "to": "repository.AccessWords",
+      "kind": "deps"
+    },
+    {
+      "from": "repository.TokenFilesInMemory",
+      "to": "product.RealizedOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "repository.TokenFilesInMemory",
+      "to": "repository.TokenFiles",
+      "kind": "implements"
+    },
+    {
+      "from": "repository.TokenFilesInMemory",
+      "to": "repository.TokenFilesKept",
+      "kind": "implements"
+    },
+    {
       "from": "repository.TokenInAFile",
       "to": "repository.TokenPlaces",
       "kind": "implements"
@@ -15532,6 +15860,21 @@
     {
       "from": "repository.TokensDeclaredAndChecked",
       "to": "tooling.PersonNeeds",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "repository.TokenTypedWhereItLives",
+      "to": "product.RealizedOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "repository.TokenTypedWhereItLives",
+      "to": "repository.TokenFilePrepared",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "repository.TokenTypedWhereItLives",
+      "to": "repository.TokenFileOnTheMachine",
       "kind": "appliedBy"
     },
     {
@@ -16090,6 +16433,11 @@
       "kind": "appliedBy"
     },
     {
+      "from": "scenarios.HowTheScenariosRun",
+      "to": "scenarios.PreparedInTheScenarios",
+      "kind": "appliedBy"
+    },
+    {
       "from": "scenarios.InMemory",
       "to": "platform.MemoryPreferences",
       "kind": "chooses"
@@ -16186,12 +16534,12 @@
     },
     {
       "from": "scenarios.InMemory",
-      "to": "tooling.PreparationsInMemory",
+      "to": "repository.CommitsInMemory",
       "kind": "chooses"
     },
     {
       "from": "scenarios.InMemory",
-      "to": "repository.CommitsInMemory",
+      "to": "repository.TokenFilesInMemory",
       "kind": "chooses"
     },
     {
@@ -16860,6 +17208,31 @@
       "kind": "deps"
     },
     {
+      "from": "scenarios.PreparedInTheScenarios",
+      "to": "tooling.PreparationsInMemory",
+      "kind": "chooses"
+    },
+    {
+      "from": "scenarios.PreparedInTheScenarios",
+      "to": "repository.TokenFilePrepared",
+      "kind": "chooses"
+    },
+    {
+      "from": "scenarios.PreparedInTheScenarios",
+      "to": "scenarios.Test",
+      "kind": "environments"
+    },
+    {
+      "from": "scenarios.PreparedInTheScenarios",
+      "to": "patterns.Plugin",
+      "kind": "follows"
+    },
+    {
+      "from": "scenarios.PreparedInTheScenarios",
+      "to": "product.RealizedOnce",
+      "kind": "serves"
+    },
+    {
       "from": "scenarios.PropagatedInOrder",
       "to": "commands.Propagate",
       "kind": "verifies"
@@ -17452,6 +17825,56 @@
     {
       "from": "scenarios.TheOnboardedProject",
       "to": "scenarios.OnboardingScenarioData",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.TokenChecks",
+      "to": "tooling.CommandLanguage",
+      "kind": "language"
+    },
+    {
+      "from": "scenarios.TokenTypedAndWritten",
+      "to": "repository.TokenFilePrepared",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.TokenTypedAndWritten",
+      "to": "repository.TokenFilesInMemory",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.TokenTypedAndWritten",
+      "to": "tooling.QuestionsInMemory",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.TokenTypedAndWritten",
+      "to": "scenarios.Test",
+      "kind": "env"
+    },
+    {
+      "from": "scenarios.TokenTypedAndWritten",
+      "to": "tooling.PersonPreparations",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.TokenTypedAndWritten",
+      "to": "tooling.QuestionsKept",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.TokenTypedAndWritten",
+      "to": "repository.TokenFilesKept",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.TokenTypedAndWritten",
+      "to": "scenarios.TokenSamples",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.TokenTypedAndWritten",
+      "to": "scenarios.TokenChecks",
       "kind": "deps"
     },
     {
@@ -18236,6 +18659,31 @@
     },
     {
       "from": "tooling.QuestionsAtTheTerminal",
+      "to": "tooling.TerminalKeys",
+      "kind": "deps"
+    },
+    {
+      "from": "tooling.QuestionsAtTheTerminal",
+      "to": "system.NodeEvents",
+      "kind": "deps"
+    },
+    {
+      "from": "tooling.QuestionsAtTheTerminal",
+      "to": "system.NodeEncodings",
+      "kind": "deps"
+    },
+    {
+      "from": "tooling.QuestionsAtTheTerminal",
+      "to": "algebra.Texts",
+      "kind": "deps"
+    },
+    {
+      "from": "tooling.QuestionsAtTheTerminal",
+      "to": "algebra.Counts",
+      "kind": "deps"
+    },
+    {
+      "from": "tooling.QuestionsAtTheTerminal",
       "to": "tooling.QuestionWords",
       "kind": "deps"
     },
@@ -18258,6 +18706,11 @@
       "from": "tooling.QuestionWords",
       "to": "tooling.CommandLanguage",
       "kind": "language"
+    },
+    {
+      "from": "tooling.TerminalKeys",
+      "to": "product.CitedNotCopied",
+      "kind": "serves"
     },
     {
       "from": "tooling.ToolingAsPorts",

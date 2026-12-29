@@ -433,6 +433,8 @@ export const ProgramRunsInMemory = fn({
 export interface QuestionsAsked {
   /** Asks a question to answer by yes or no: the answer, or nothing when nobody can answer (no terminal). */
   ask(question: string): Promise<boolean | undefined>
+  /** Asks for a secret, typed unseen (std 0.68.0): what was typed, or nothing when nobody can answer or the person gave up. */
+  secret(prompt: string): Promise<string | undefined>
 }
 
 /**
@@ -440,7 +442,7 @@ export interface QuestionsAsked {
  * What a command asks the person who runs it, to answer by yes or no, before it acts for them (std 0.61.0): nothing is
  * done without a yes; where nobody can answer, it is only said.
  */
-export const Questions = port<QuestionsAsked>({ owner: "trame", declaredEffects: { ask: ["terminal", "asynchronous"] } })
+export const Questions = port<QuestionsAsked>({ owner: "trame", declaredEffects: { ask: ["terminal", "asynchronous"], secret: ["terminal", "asynchronous"] } })
 
 /**
  * The answers that say yes
@@ -465,13 +467,33 @@ export const QuestionWords = catalog({
 })
 
 /**
+ * What a terminal sends as keys are typed
+ * A terminal in raw mode sends each key as it is typed, unseen (std 0.68.0): Enter as a carriage return or a line feed,
+ * Ctrl-C and Ctrl-D as their control characters, Backspace as DEL.
+ */
+export const TerminalKeys = standard({
+  owner: "trame",
+  serves: [CitedNotCopied],
+  source: "ECMA-48 (ISO/IEC 6429), 8.3: the C0 control characters CR (0/13), LF (0/10), ETX (0/3), EOT (0/4), and DEL (7/15); POSIX.1-2017, General Terminal Interface, 11.1.6 (non-canonical input, without echo)",
+  url: "https://ecma-international.org/publications-and-standards/standards/ecma-48/",
+  constants: {
+    enter: { value: "\r", meaning: "Enter: the line is typed" },
+    newline: { value: "\n", meaning: "A line feed, which some terminals send for Enter" },
+    interrupt: { value: "\u0003", meaning: "Ctrl-C: the person gives up" },
+    endOfInput: { value: "\u0004", meaning: "Ctrl-D: nothing more is typed" },
+    erase: { value: "\u007f", meaning: "Backspace: the character before is taken back" },
+  },
+})
+
+/**
  * Questions at the terminal
  * On a machine, a question is asked at the terminal the command runs in, and read from it: yes as the answers that say
- * so, anything else no; without a terminal (a runner, a pipe), nobody answers, and nothing is asked.
+ * so, anything else no; a secret is read unseen, key by key (std 0.68.0); without a terminal (a runner, a pipe), nobody
+ * answers, and nothing is asked.
  */
 export const QuestionsAtTheTerminal = implementation({
   owner: "trame", implements: [Questions],
-  deps: { yes: YesAnswers, say: QuestionWords },
+  deps: { yes: YesAnswers, keys: TerminalKeys, events: NodeEvents, encodings: NodeEncodings, texts: Texts, counts: Counts, say: QuestionWords },
   body: code.file("./code/tooling/questions-at-the-terminal.ts"),
 })
 
@@ -479,6 +501,8 @@ export const QuestionsAtTheTerminal = implementation({
 export interface QuestionsScript {
   /** The next question is answered so: yes, no, or nobody. */
   answer(answer: boolean | undefined): void
+  /** The next secret asked is typed so, or by nobody (std 0.68.0). */
+  give(secret: string | undefined): void
   /** The questions asked, in their order. */
   asked(): readonly string[]
 }
@@ -496,9 +520,12 @@ export const QuestionsInMemory = fn({
   body: () => {
     const asked: string[] = []
     const answers: (boolean | undefined)[] = []
+    const secrets: (string | undefined)[] = []
     return {
       ask: async (question: string) => (asked.push(question), answers.shift()),
+      secret: async (prompt: string) => (asked.push(prompt), secrets.shift()),
       answer: (answer: boolean | undefined) => void answers.push(answer),
+      give: (secret: string | undefined) => void secrets.push(secret),
       asked: () => [...asked],
     }
   },

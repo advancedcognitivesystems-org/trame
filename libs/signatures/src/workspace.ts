@@ -295,7 +295,6 @@ export const PreparationWords = catalog({
     gitSet: (file: string) => `git here signs each commit with ${file}`,
     gitNotSet: () => "git's configuration of this repository could not be written",
     makeKey: (at: string) => `a signing key of your own made at ~/${at}, its passphrase yours, and git here signing each commit with it`,
-    keyMade: (file: string, key: string) => `${file} made, git here signs with it: add ${key} to the keys your actor declares, beside your others`,
     keyMadeAndDeclared: (file: string) => `${file} made, git here signs with it, and your actor declares it`,
     declaresKey: (handle: string) => `${handle} declares the key they sign with, made by trame join`,
     keyNotMade: (at: string) => `no key was made at ~/${at}`,
@@ -315,9 +314,9 @@ export const SigningPrepared = fn({
   serves: [KeysAsPublished],
   deps: {
     keys: SigningKeys, files: KeyFiles, git: GitSettings, written: GitSettingsWritten, signing: GitSigning, commits: SignedCommits, place: NewSigningKey,
-    counts: Counts, say: PreparationWords,
+    say: PreparationWords,
   },
-  body: ({ keys, files, git, written, signing, commits, place, counts, say }) => {
+  body: ({ keys, files, git, written, signing, commits, place, say }) => {
     /** git here set to sign each commit with this file: whether every variable was set. */
     const signWith = (file: string) => written.write(signing.format, signing.ssh) && written.write(signing.key, file) && written.write(commits.each, commits.on)
     return {
@@ -333,10 +332,9 @@ export const SigningPrepared = fn({
             const made = await files.make(place.at, say.comment(person.handle))
             if (made === undefined) return { done: false, says: say.keyNotMade(place.at) }
             if (!signWith(made.file)) return { done: false, says: say.gitNotSet() }
-            // Their first key is declared on their actor (signatures 0.6.0); one beside others is theirs to add to the list.
-            return counts.isEmpty(person.keys)
-              ? { done: true, says: say.keyMadeAndDeclared(made.file), declares: [{ path: ActorField.keys, value: [made.public], why: say.declaresKey(person.handle) }] }
-              : { done: true, says: say.keyMade(made.file, made.public) }
+            // The key made is declared on their actor, beside those it declares already (signatures 0.7.0: a new machine's),
+            // which stay theirs to retire.
+            return { done: true, says: say.keyMadeAndDeclared(made.file), declares: [{ path: ActorField.keys, value: [...person.keys, made.public], why: say.declaresKey(person.handle) }] }
           },
         }]
       },
@@ -371,7 +369,7 @@ export const PreparationChecks = catalog({
   messages: () => ({
     nothing: () => "a workspace that signs each commit with a key the person declares lacks nothing",
     found: () => "where git signs otherwise, and the machine holds a key the person declares, git is set to sign with it",
-    made: () => "where the machine holds none of their keys, one is made and git signs with it, never the key git signed with",
+    made: () => "where the machine holds none of their keys, one is made and git signs with it, never the key git signed with, declared beside those their actor declares",
     notMade: () => "a key not made sets nothing",
     declared: () => "a person who declares no key yet declares the one made for them",
   }),
@@ -411,7 +409,9 @@ export const WorkspacePreparedToSign = scenario({
     kept.unset(signing.key)
     const [making] = await prepared.lacks(elsewhere)
     const made = await making?.act()
-    check(checks.made(), made?.done === true && git.get(signing.key) === other.file && git.get(commits.each) === commits.on && made.declares === undefined)
+    const [beside] = made?.declares ?? []
+    check(checks.made(), made?.done === true && git.get(signing.key) === other.file && git.get(commits.each) === commits.on
+      && beside?.path === ActorField.keys && JSON.stringify(beside.value) === JSON.stringify([...elsewhere.keys, other.public]))
     const first = { ...person, keys: [] }
     const [declaring] = await prepared.lacks(first)
     const declared = await declaring?.act()

@@ -2,16 +2,16 @@
 
 *Every branch of the product's code (each if, conditional expression, switch, logical operator outside a condition and catch), classed by what decides it, as of 29 December 2026. A word of a decision compared is a way of doing chosen inside a body: a strategy hidden there, refused until it is a strategy of a port that a binding chooses. The others are catalogued, the classes the product's scenarios must run both ways first.*
 
-> **291 branches in 52 bodies; 0 strategies hidden**
+> **299 branches in 54 bodies; 0 strategies hidden**
 
 | Class | What decides it | Branches |
 |---|---|---|
 | Word of a decision | A decided value compared with a word: a way of doing chosen inside the body, refused | 0 |
 | Rule | A decided value against what the body receives or is answered: a rule of the product | 46 |
-| Data | What the body receives, or what a port answers with it: the product's data | 188 |
+| Data | What the body receives, or what a port answers with it: the product's data | 194 |
 | Decided | A decided value alone: a flag, a threshold | 0 |
-| Answer | What a port answers alone, or a failure caught | 19 |
-| Own workings | Nothing the graph passes: the body's constants and its own values | 38 |
+| Answer | What a port answers alone, or a failure caught | 20 |
+| Own workings | Nothing the graph passes: the body's constants and its own values | 39 |
 
 <a id="rule"></a>
 
@@ -55,7 +55,7 @@ A decided value against what the body receives or is answered: a rule of the pro
 | [Propagate](commands.md#Propagate) | `src/code/commands/propagate.ts:50` | an equality | `(await run(p, upgrading, [engine.upgrade])) !== exit.success` | [Programs run](tooling.md#ProgramRuns), [How a version is carried](commands.md#PropagationSettings) | not measured |
 | [Propagate](commands.md#Propagate) | `src/code/commands/propagate.ts:54` | an equality | `(await run(p, writing, [engine.ship, p.runners, engine.by, person])) !== exit.success` | [Programs run](tooling.md#ProgramRuns), [How a version is carried](commands.md#PropagationSettings) | not measured |
 | [Propagate](commands.md#Propagate) | `src/code/commands/propagate.ts:57` | an equality | `(await run(p, building, [engine.build], p.day ? { [engine.today]: p.day } : undefined)) !== exit.success` | [Programs run](tooling.md#ProgramRuns), [How a version is carried](commands.md#PropagationSettings) | not measured |
-| [A person's access judged](repository.md#AccessJudged) | `src/repository.ts:1400` | a presence | `left !== undefined && left <= near.days` | [When a token's end is near](repository.md#TokenEndNear) | not measured |
+| [A person's access judged](repository.md#AccessJudged) | `src/repository.ts:1513` | a presence | `left !== undefined && left <= near.days` | [When a token's end is near](repository.md#TokenEndNear) | not measured |
 | [GitHub's command line, for runs](repository.md#GitHubCliRuns) | `src/code/tooling/github-cli-runs.ts:46` | a truth | `!(await ends([gh.run, gh.download, run, gh.repo, repository, gh.pattern, pattern, gh.dir, dir]))` | [The artefact that keeps a shipment's evidence](repository.md#EvidenceArtefacts) | not measured |
 | [A command's line, read](tooling.md#CommandLineRead) | `src/code/tooling/command-line.ts:38` | a presence | `everyCommand.get(name)` | [The options of every command](tooling.md#StandardOptions) | not measured |
 | [A command's line, read](tooling.md#CommandLineRead) | `src/code/tooling/command-line.ts:39` | a truth | `!option` | [The options of every command](tooling.md#StandardOptions) | not measured |
@@ -102,6 +102,7 @@ What the body receives, or what a port answers with it: the product's data
 | [A repository compared with its settings](repository.md#RepositoryCompared) | 3 | 0 |
 | [A repository kept in memory](repository.md#RepositoryInMemory) | 5 | 0 |
 | [Runs kept in memory](repository.md#RunsInMemory) | 1 | 0 |
+| [A token's file, prepared](repository.md#TokenFilePrepared) | 3 | 0 |
 | [A token a file holds](repository.md#TokenInAFile) | 3 | 0 |
 | [A server in memory](running.md#ServerInMemory) | 5 | 0 |
 | [Documents in JSON](tooling.md#AnswersInJson) | 1 | 0 |
@@ -113,6 +114,7 @@ What the body receives, or what a port answers with it: the product's data
 | [Programs run by Node](tooling.md#NodeProgramRuns) | 2 | 0 |
 | [Preparations kept in memory](tooling.md#PreparationsInMemory) | 1 | 0 |
 | [Programs run in memory](tooling.md#ProgramRunsInMemory) | 4 | 0 |
+| [Questions at the terminal](tooling.md#QuestionsAtTheTerminal) | 3 | 0 |
 | [Object](typescript.md#ObjectLiteral) | 1 | 1 |
 | [Property](typescript.md#Property) | 2 | 2 |
 
@@ -131,6 +133,7 @@ What a port answers alone, or a failure caught
 | [The browser keeps the preferences](platform.md#BrowserPreferences) | 2 | 0 |
 | [The browser keeps the screen awake](platform.md#BrowserWakeLock) | 1 | 0 |
 | [Git's configuration of the workspace](repository.md#GitConfigOfTheWorkspace) | 1 | 0 |
+| [The files tokens live in, on the machine](repository.md#TokenFileOnTheMachine) | 1 | 0 |
 | [A token a file holds](repository.md#TokenInAFile) | 1 | 0 |
 
 <a id="internal"></a>
@@ -161,4 +164,4 @@ Nothing the graph passes: the body's constants and its own values
 | [Commands run in the engine](tooling.md#CommandsInTheEngine) | 1 | 0 |
 | [Chromium, driven by Playwright](tooling.md#PlaywrightBrowser) | 2 | 0 |
 | [Playwright's browser, installed](tooling.md#PlaywrightBrowserInstalled) | 1 | 0 |
-| [Questions at the terminal](tooling.md#QuestionsAtTheTerminal) | 1 | 0 |
+| [Questions at the terminal](tooling.md#QuestionsAtTheTerminal) | 2 | 0 |

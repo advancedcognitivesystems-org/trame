@@ -531,8 +531,9 @@ where it lives (a file only they read, gh's login) and asks the platform whose i
 against what their roles give; the graph holds where a token lives and its end, never the token. Since g186 it asks
 too whether git signs as the person there: each commit, by a key their actor declares that GitHub publishes, with an
 address GitHub verifies for them, and says the line that corrects what is wrong; `trame join --by <handle>` (std
-0.65.0) makes what it finds lacking, one question per act: their login and token on GitHub declared, git set to sign
-with a key of theirs, made if need be and published on their account, and the address GitHub verifies; what it
+0.65.0) makes what it finds lacking, one question per act: a token's file written from what they type unseen, their
+login and token on GitHub declared, git set to sign with a key of theirs, made if need be, declared beside their others
+and published on their account, and the address GitHub verifies, on a new machine as on the first; what it
 declares on their actor it amends where the actor is declared, publishes, and proposes by their own pull request (std
 0.66.0); someone the graph does not know yet is declared whole, as a person who owns their actor, by `trame declare
 <kind> <name> <module> <value>` (g188, std 0.67.0), the engine's command that writes a node at the end of a module as

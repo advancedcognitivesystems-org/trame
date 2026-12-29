@@ -2173,6 +2173,18 @@ Release · `R0_67_0`
 - Language: shared
 - Serves: Who calls, named once, Commands chosen, not written again, A published value is cited, not copied, Known designs, named, Ports of the platform, realized once, Shared operations instead of literals, Rules applied, not written again, Versions that hold
 
+### Version 0.68.0
+
+Release · `R0_68_0`
+
+- Released by: trame
+- Version: 0.68.0
+- Released on: 2026-12-29
+- What changes: trame join on a new machine: a secret asked unseen at the terminal (Questions.secret, TerminalKeys); a token declared in a file that is not there asked and written there for the person alone (TokenFilePrepared, TokenFiles, TokenFileOnTheMachine, PrivateModes; ADR TokenTypedWhereItLives)
+- Fingerprint: 7b6efc476950a7b5
+- Language: shared
+- Serves: Who calls, named once, Commands chosen, not written again, A published value is cited, not copied, Known designs, named, Ports of the platform, realized once, Shared operations instead of literals, Rules applied, not written again, Versions that hold
+
 ### Version 0.7.0
 
 Release · `R0_7_0`
@@ -2319,6 +2331,16 @@ Standard · `PrivateFiles`
 - Source: POSIX.1-2017, <sys/stat.h>: S_IRWXG (00070) and S_IRWXO (00007), the permission bits of the file's group and of the others
 - Address: https://pubs.opengroup.org/onlinepubs/9699919799/basedefs/sys_stat.h.html
 - Constants: { othersBits: { value: 63, meaning: The bits by which another than its owner may read, write or run the file } }
+- Serves: A published value is cited, not copied
+
+### The modes of a person's own files
+
+Standard · `PrivateModes`
+
+- Maintained by: trame
+- Source: POSIX.1-2017, <sys/stat.h>: S_IRUSR | S_IWUSR (00600), a file its owner alone reads and writes; S_IRWXU (00700), a directory its owner alone opens
+- Address: https://pubs.opengroup.org/onlinepubs/9699919799/basedefs/sys_stat.h.html
+- Constants: { file: { value: 384, meaning: Read and written by its owner alone }, directory: { value: 448, meaning: Opened by its owner alone } }
 - Serves: A published value is cited, not copied
 
 ### The parts of an environment
@@ -2469,6 +2491,17 @@ Architecture decision · `TokensDeclaredAndChecked` · **held**
 - Serves: Ports of the platform, realized once
 - Applied by: A token a file holds, A person's access judged, Where a token lives, The rights a project's roles give, What a person needs on the machine
 
+### A token typed where it lives
+
+Architecture decision · `TokenTypedWhereItLives` · **held**
+
+- Decided by: trame
+- Context: On a new machine the file a person's token lives in is not there: doctor says so, and the person had to make it, with the right mode, at the path their actor declares.
+- Consequences: TokenFilePrepared, an add-on of trame join, asks the token by Questions.secret, typed unseen at the terminal, and writes it by TokenFiles (TokenFileOnTheMachine: mode 600, its directories 700); the token is never shown, kept in a record nor passed on a line.
+- Rejected: join says only where to put it, decided by ghalaax on 29 December: one command makes a new machine ready; The token given on the command line, a shell's history would keep it
+- Serves: Ports of the platform, realized once
+- Applied by: A token's file, prepared, The files tokens live in, on the machine
+
 ### The automatic merge
 
 Port · `AutoMerge`
@@ -2600,6 +2633,20 @@ Port · `Runs`
 ### The runs a scenario keeps
 
 Port · `RunsKept`
+
+- Owner: trame
+- Declared effects: 
+
+### The files tokens live in
+
+Port · `TokenFiles`
+
+- Owner: trame
+- Declared effects: { holds: read, write: write }
+
+### The token files a scenario keeps.
+
+Port · `TokenFilesKept`
 
 - Owner: trame
 - Declared effects: 
@@ -2742,6 +2789,24 @@ Function · `RunsInMemory` · **held**
 - Serves: Ports of the platform, realized once
 - Implements: The runs of a repository, The runs a scenario keeps
 
+### A token's file, prepared
+
+Function · `TokenFilePrepared` · **held**
+
+- Owner: trame
+- Parameters: { files: repository.TokenFiles, lives: repository.TokenLives, questions: tooling.Questions, say: repository.AccessWords }
+- Serves: Ports of the platform, realized once
+- Implements: What prepares a person's workspace
+- Depends on: The files tokens live in, Where std reads a token, Questions asked, What std says of a person's tokens
+
+### The files tokens live in, in memory
+
+Function · `TokenFilesInMemory` · **held**
+
+- Owner: trame
+- Serves: Ports of the platform, realized once
+- Implements: The files tokens live in, The token files a scenario keeps.
+
 ### What std says of a person's tokens
 
 Message catalog · `AccessWords`
@@ -2829,6 +2894,15 @@ Implementation · `GitHubCliRuns`
 - Parameters: { gh: repository.GitHubRunsCli, again: repository.GitHubRunsAgain, named: repository.EvidenceArtefacts, sha: algorithms.Sha256, cli: system.NodeCli, events: system.NodeEvents, exit: system.ExitStatus, encodings: system.NodeEncodings, texts: algebra.Texts }
 - Implements: The runs of a repository
 - Depends on: GitHub's runs and attestations, GitHub's runs, listed and run again, The artefact that keeps a shipment's evidence, SHA-256, Node.js command line and child processes, Node.js events, Exit status, Node.js character encodings, Texts
+
+### The files tokens live in, on the machine
+
+Implementation · `TokenFileOnTheMachine`
+
+- Owner: trame
+- Parameters: { modes: repository.PrivateModes }
+- Implements: The files tokens live in
+- Depends on: The modes of a person's own files
 
 ### A token a file holds
 
@@ -3036,6 +3110,13 @@ Decision · `ScenarioLanguage`
 - Decided by: trame
 - Value: { tag: en-GB }
 
+### A person's tokens, on a new machine
+
+Decision · `TokenSamples`
+
+- Decided by: trame
+- Value: { person: { handle: ada, identities: {  }, keys: , tokens: { github: { lives: file, at: .config/ada/github-token }, npm: { lives: keychain } }, today: 2026-12-29 }, at: .config/ada/github-token, token: token-typed-by-ada, pathless: { handle: bea, identities: {  }, keys: , tokens: { github: { lives: file } }, today: 2026-12-29 } }
+
 ### Every way of merging is played
 
 Architecture decision · `EachWayOfMergingPlayed` · **held**
@@ -3056,7 +3137,7 @@ Architecture decision · `HowTheScenariosRun` · **held**
 - Consequences: A project that judges harder chooses EveryWarning or one of its own (C4); the library leaves its warnings as points to watch. Reading HTML and CSS needs an engine: the library's build has one.
 - Rejected: Scenarios on the machine, they would touch the disk, a browser and GitHub at each build of the library; Strict judgment for the library itself, a library's warnings are often what its projects decide (a port nobody realizes here)
 - Serves: Ports of the platform, realized once
-- Applied by: In memory, Waiting on the machine, The scenarios' settings, Read by the engine that builds, The formats of the scenarios, The scenarios' history, on GitHub, The project of the onboarding's scenario, compiled by the engine that plays it
+- Applied by: In memory, Waiting on the machine, The scenarios' settings, Read by the engine that builds, The formats of the scenarios, The scenarios' history, on GitHub, The project of the onboarding's scenario, compiled by the engine that plays it, What join prepares, in the scenarios
 
 ### Members kept in memory, in the scenarios
 
@@ -3184,6 +3265,13 @@ Message catalog · `ScenarioChecks`
 - Owner: trame
 - Written in: The language of the library's scenarios
 
+### What the scenario of a token's file checks
+
+Message catalog · `TokenChecks`
+
+- Owner: trame
+- Written in: The language the library's commands and tools speak in.
+
 ### Each way of merging where it is played
 
 Technical choice · `ByAPersonPlayed` · **held**
@@ -3233,7 +3321,7 @@ Technical choice · `InMemory` · **held**
 
 - Decided by: trame
 - Context: A realization kept in memory is what a project's scenarios run in place of the device: it must keep its port's promise.
-- Chooses: Preferences kept in memory, A voice that writes down, The screen kept awake, in memory, Frames turned by hand, Files kept in memory, Git's settings in memory, A browser kept in memory, A repository kept in memory, Branches kept in memory, Pull requests kept in memory, Programs run in memory, A clock stopped, A server in memory, Lines kept, Runs kept in memory, Evidence kept in memory, The caller kept in memory, Merged once it holds, unless people decided, Questions asked in memory, Preparations kept in memory, Commits kept in memory
+- Chooses: Preferences kept in memory, A voice that writes down, The screen kept awake, in memory, Frames turned by hand, Files kept in memory, Git's settings in memory, A browser kept in memory, A repository kept in memory, Branches kept in memory, Pull requests kept in memory, Programs run in memory, A clock stopped, A server in memory, Lines kept, Runs kept in memory, Evidence kept in memory, The caller kept in memory, Merged once it holds, unless people decided, Questions asked in memory, Commits kept in memory, The files tokens live in, in memory
 - In: Test
 - Follows: Strategy
 - Serves: Ports of the platform, realized once
@@ -3245,6 +3333,16 @@ Technical choice · `MembersOfTheScenarios` · **held**
 - Decided by: trame
 - Context: A platform's members are changed only by an administrator, with a token: the library's scenarios keep them in memory.
 - Chooses: Members kept in memory
+- In: Test
+- Follows: Plugin
+- Serves: Ports of the platform, realized once
+
+### What join prepares, in the scenarios
+
+Technical choice · `PreparedInTheScenarios` · **held**
+
+- Decided by: trame
+- Chooses: Preparations kept in memory, A token's file, prepared
 - In: Test
 - Follows: Plugin
 - Serves: Ports of the platform, realized once
@@ -3557,6 +3655,16 @@ Scenario · `SiteMadeFromItsProjects` · **held**
 - In: Test
 - Depends on: Make the repository's site, Project files, Files written, The programs a scenario keeps: the file it says a program writes is written when that program runs., What the library's scenarios are given, What the library's commands say, What the library's scenarios check, Exit status
 
+### A token typed where it lives
+
+Scenario · `TokenTypedAndWritten` · **held**
+
+- Owner: trame
+- Parameters: { preparations: tooling.PersonPreparations, questions: tooling.QuestionsKept, files: repository.TokenFilesKept, data: scenarios.TokenSamples, checks: scenarios.TokenChecks }
+- Verifies: A token's file, prepared, The files tokens live in, in memory, Questions asked in memory
+- In: Test
+- Depends on: What prepares a person's workspace, The questions a scenario keeps., The token files a scenario keeps., A person's tokens, on a new machine, What the scenario of a token's file checks
+
 ### The tooling, in memory
 
 Scenario · `ToolingInMemory` · **held**
@@ -3627,7 +3735,7 @@ Artefact · `PullRequestWorkflow` · **held**
 
 ### The standard library
 
-Artefact · `TheLibrary` · **unknown**
+Artefact · `TheLibrary` · **held**
 
 - Owner: trame
 - Path: src
@@ -3636,7 +3744,7 @@ Artefact · `TheLibrary` · **unknown**
 
 ### The next version
 
-Shipment · `NextVersion` · **unknown**
+Shipment · `NextVersion` · **held**
 
 - Owner: trame
 - Target: version
@@ -3645,7 +3753,7 @@ Shipment · `NextVersion` · **unknown**
 
 ### On npm
 
-Shipment · `OnNpm` · **unknown**
+Shipment · `OnNpm` · **held**
 
 - Owner: trame
 - Target: npm
@@ -4016,6 +4124,17 @@ Standard · `PlaywrightApi`
 - Constants: { pageError: { value: pageerror, meaning: An error the page raised and did not catch } }
 - Serves: A published value is cited, not copied
 
+### What a terminal sends as keys are typed
+
+Standard · `TerminalKeys`
+
+- Maintained by: trame
+- Source: ECMA-48 (ISO/IEC 6429), 8.3: the C0 control characters CR (0/13), LF (0/10), ETX (0/3), EOT (0/4), and DEL (7/15); POSIX.1-2017, General Terminal Interface, 11.1.6 (non-canonical input, without echo)
+- Address: https://ecma-international.org/publications-and-standards/standards/ecma-48/
+- Constants: { enter: { value: , meaning: Enter: the line is typed }, newline: { value: 
+, meaning: A line feed, which some terminals send for Enter }, interrupt: { value: , meaning: Ctrl-C: the person gives up }, endOfInput: { value: , meaning: Ctrl-D: nothing more is typed }, erase: { value: , meaning: Backspace: the character before is taken back } }
+- Serves: A published value is cited, not copied
+
 ### Where a package comes from
 
 Vocabulary · `PackageOrigins`
@@ -4189,7 +4308,7 @@ Port · `ProjectRepairs`
 Port · `Questions`
 
 - Owner: trame
-- Declared effects: { ask: terminal, asynchronous }
+- Declared effects: { ask: terminal, asynchronous, secret: terminal, asynchronous }
 
 ### The questions a scenario keeps.
 
@@ -4353,9 +4472,9 @@ Implementation · `PlaywrightBrowserInstalled`
 Implementation · `QuestionsAtTheTerminal`
 
 - Owner: trame
-- Parameters: { yes: tooling.YesAnswers, say: tooling.QuestionWords }
+- Parameters: { yes: tooling.YesAnswers, keys: tooling.TerminalKeys, events: system.NodeEvents, encodings: system.NodeEncodings, texts: algebra.Texts, counts: algebra.Counts, say: tooling.QuestionWords }
 - Implements: Questions asked
-- Depends on: The answers that say yes, What a question says
+- Depends on: The answers that say yes, What a terminal sends as keys are typed, Node.js events, Node.js character encodings, Texts, Counts, What a question says
 
 ### Playwright
 

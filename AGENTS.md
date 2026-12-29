@@ -256,7 +256,9 @@ on a yes, the add-ons in their order, each reading what the ones before declared
 login gh holds and that their token lives in gh's login, `gh auth login` first when gh holds none; libs/signatures'
 `SigningPrepared`: git here signing each commit with the file of a key they declare, found in `~/.ssh`, or a key of
 their own made at `~/.ssh/trame-signing` by ssh-keygen, their passphrase typed by them, never the key git signs with
-now, declared when their actor declares none; libs/github's `KeyPublishedOnGitHub`: that key added to their account as
+now, declared beside those their actor declares (signatures 0.7.0: a new machine's; the others' keys left as they are);
+std's `TokenFilePrepared` (0.68.0), first: a token declared in a file that is not there, typed unseen at the terminal
+(`Questions.secret`) and written there for them alone (600); libs/github's `KeyPublishedOnGitHub`: that key added to their account as
 a signing key with their token, `trame signing`; `AddressPrepared`: the address GitHub verifies); it writes only this
 repository's git configuration (`git config --local`) and a key file when asked. What the acts declare (std 0.66.0,
 signatures 0.6.0, github 0.5.0, ADR `JoinedByTheirPullRequest`) is amended on the actor where it is declared (`trame

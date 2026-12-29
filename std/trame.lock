@@ -331,6 +331,12 @@
       "source": "5052781a",
       "url": "3993d611"
     },
+    "repository.PrivateModes": {
+      "statement": "ce7b8f01",
+      "constants": "1c32cfee",
+      "source": "803db418",
+      "url": "3993d611"
+    },
     "repository.ReadBackPatience": {
       "statement": "13b4bbdd",
       "rejected": "0a12c3c7"
@@ -356,6 +362,12 @@
       "context": "27267336",
       "consequences": "e42de8d9",
       "rejected": "54babb14"
+    },
+    "repository.TokenTypedWhereItLives": {
+      "statement": "2c0cd68c",
+      "context": "016b3c11",
+      "consequences": "fa532d2e",
+      "rejected": "71721852"
     },
     "running.RunningThroughPorts": {
       "statement": "503e23eb",
@@ -423,6 +435,10 @@
     },
     "scenarios.ScenarioLanguage": {
       "statement": "732a741b",
+      "rejected": "6a09e667"
+    },
+    "scenarios.TokenSamples": {
+      "statement": "767fca8e",
       "rejected": "6a09e667"
     },
     "sdlc.MergedByPeopleWhenTheyDecided": {
@@ -568,6 +584,12 @@
     "tooling.StandardOptions": {
       "statement": "903307a6",
       "rejected": "32ab3633"
+    },
+    "tooling.TerminalKeys": {
+      "statement": "023d1af0",
+      "constants": "e3e2f231",
+      "source": "8f55fd58",
+      "url": "ab3edb00"
     },
     "tooling.ToolingAsPorts": {
       "statement": "c2d9a2c7",

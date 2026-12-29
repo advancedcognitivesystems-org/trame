@@ -2,7 +2,7 @@
 
 *The choices that shape the product without being values, in force on 29 December 2026: why each was taken, what was rejected, and the nodes that apply it.*
 
-> **23 architecture decisions, 21 held by the nodes that apply them**
+> **24 architecture decisions, 22 held by the nodes that apply them**
 
 | Decision | Status | Applied by |
 |---|---|---|
@@ -18,12 +18,13 @@
 | [A repository is set by its project's graph](repository.md#RepositoryThroughItsApi) | **held** | [An environment compared with its settings](repository.md#EnvironmentCompared), [The parts of an environment](repository.md#EnvironmentParts), [GitHub's command line](repository.md#GitHubCliRepository), [Where an identity is kept](repository.md#IdentityPlaces), [How GitHub merges a pull request](repository.md#MergeMethods), [A repository on GitHub](repository.md#RepositoryApi), [A repository compared with its settings](repository.md#RepositoryCompared), [A repository kept in memory](repository.md#RepositoryInMemory), [The repositories a scenario keeps](repository.md#RepositoryKept), [The parts of a repository's settings](repository.md#RepositoryParts) |
 | [What a run kept comes back by a pull request](repository.md#RunsBroughtBack) | **held** | [The artefact that keeps a shipment's evidence](repository.md#EvidenceArtefacts), [GitHub's command line, for runs](repository.md#GitHubCliRuns), [The runs of a repository](repository.md#Runs), [Runs kept in memory](repository.md#RunsInMemory), [The runs a scenario keeps](repository.md#RunsKept) |
 | [A page carries its day; its history is where the repository keeps it](repository.md#HistoryWhereTheRepositoryKeepsIt) | **held** | [A project's history on GitHub](repository.md#HistoryOnGitHub), [Where a project is on GitHub](repository.md#PlaceOnGitHubSettings), [Where the earlier versions are read](tooling.md#EarlierVersions) |
+| [A token typed where it lives](repository.md#TokenTypedWhereItLives) | **held** | [The files tokens live in, on the machine](repository.md#TokenFileOnTheMachine), [A token's file, prepared](repository.md#TokenFilePrepared) |
 | [A person's tokens, declared and checked](repository.md#TokensDeclaredAndChecked) | **held** | [A person's access judged](repository.md#AccessJudged), [The rights a project's roles give](repository.md#MembersDecided), [A token a file holds](repository.md#TokenInAFile), [Where a token lives](repository.md#TokenPlaces), [What a person needs on the machine](tooling.md#PersonNeeds) |
 | [Git's settings, read where the person works](repository.md#GitReadWhereThePersonWorks) | **held** | [Git's configuration of the workspace](repository.md#GitConfigOfTheWorkspace), [Git's configuration written in the repository](repository.md#GitConfigWrittenLocally), [Git's settings where the person works](repository.md#GitSettings), [Git's settings in memory](repository.md#GitSettingsInMemory), [Git's settings, given where the person works](repository.md#GitSettingsWritten) |
 | [What a person declares, committed](repository.md#CommittedOnTheirBranch) | **held** | [The commits](repository.md#Commits), [Commits kept in memory](repository.md#CommitsInMemory), [Commits by git's command line](repository.md#GitCliCommits) |
 | [A command that keeps running asks the machine through ports](running.md#RunningThroughPorts) | **held** | [A clock stopped](running.md#ClockStopped), [Serving HTTP](running.md#HttpServing), [Lines kept](running.md#LinesInMemory), [Printing as it goes](running.md#LinesPrinted), [The machine's clock](running.md#MachineClock), [The machine's timers](running.md#MachineTimers), [A server of Node.js](running.md#NodeHttpServing), [A server in memory](running.md#ServerInMemory), [The standard output](running.md#StandardOutput), [The clock](running.md#TheClock), [Timers](running.md#Waiting) |
 | [Members kept in memory, in the scenarios](scenarios.md#MembersPlayedInMemory) | **held** | [The members of the scenarios](scenarios.md#MembersOfTheScenarios) |
-| [How the library's scenarios run](scenarios.md#HowTheScenariosRun) | **held** | [The project of the onboarding's scenario, compiled by the engine that plays it](scenarios.md#CompiledByTheEngine), [The formats of the scenarios](scenarios.md#FormatsOfTheScenarios), [The scenarios' history, on GitHub](scenarios.md#HistoryOfTheScenarios), [In memory](scenarios.md#InMemory), [Read by the engine that builds](scenarios.md#ReadInTheEngine), [The scenarios' settings](scenarios.md#ScenarioSettings), [Waiting on the machine](scenarios.md#WaitingAsAPersonWould) |
+| [How the library's scenarios run](scenarios.md#HowTheScenariosRun) | **held** | [The project of the onboarding's scenario, compiled by the engine that plays it](scenarios.md#CompiledByTheEngine), [The formats of the scenarios](scenarios.md#FormatsOfTheScenarios), [The scenarios' history, on GitHub](scenarios.md#HistoryOfTheScenarios), [In memory](scenarios.md#InMemory), [What join prepares, in the scenarios](scenarios.md#PreparedInTheScenarios), [Read by the engine that builds](scenarios.md#ReadInTheEngine), [The scenarios' settings](scenarios.md#ScenarioSettings), [Waiting on the machine](scenarios.md#WaitingAsAPersonWould) |
 | [Every way of merging is played](scenarios.md#EachWayOfMergingPlayed) | **held** | [Each way of merging where it is played](scenarios.md#ByAPersonPlayed), [Merged when it holds, where it is played](scenarios.md#WhenItHoldsPlayed) |
 | [What people decided is merged by a person](sdlc.md#MergedByPeopleWhenTheyDecided) | **held** | [Merged once it holds, unless people decided](sdlc.md#OurWayOfMerging) |
 | [Taken from the libraries](taken.md#TakenFromTheLibraries) | **unknown** | [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken), [What the libraries offer, taken: ThePageInABrowser](taken.md#PageTaken), [What libs/npm offers, taken: PublishedFromAMachine](taken.md#PublishedTaken) |
@@ -293,11 +294,32 @@ Consequences: Each add-on of EarlierVersions a project chooses gives a place the
 - Applied by: [Where the earlier versions are read](tooling.md#EarlierVersions), [Where a project is on GitHub](repository.md#PlaceOnGitHubSettings), [A project's history on GitHub](repository.md#HistoryOnGitHub)
 - Adopted by: [An exported page carries its day](../.trame/commands/docs/commands.md#ExportedForItsDay)
 
+<a id="TokenTypedWhereItLives"></a>
+
+### A token typed where it lives
+
+`TokenTypedWhereItLives` · `src/repository.ts:1447` · status: **held** · published
+
+Decided by ghalaax on 29 December, for a person who changes machine: the token their actor declares in a file is asked at the terminal, unseen, and written where it lives, for them alone.
+
+Context: On a new machine the file a person's token lives in is not there: doctor says so, and the person had to make it, with the right mode, at the path their actor declares.
+
+Consequences: TokenFilePrepared, an add-on of trame join, asks the token by Questions.secret, typed unseen at the terminal, and writes it by TokenFiles (TokenFileOnTheMachine: mode 600, its directories 700); the token is never shown, kept in a record nor passed on a line.
+
+| Rejected | Why |
+|---|---|
+| join says only where to put it | decided by ghalaax on 29 December: one command makes a new machine ready |
+| The token given on the command line | a shell's history would keep it |
+
+- Decided by: trame
+- Serves: [Ports of the platform, realized once](product.md#RealizedOnce)
+- Applied by: [A token's file, prepared](repository.md#TokenFilePrepared), [The files tokens live in, on the machine](repository.md#TokenFileOnTheMachine)
+
 <a id="TokensDeclaredAndChecked"></a>
 
 ### A person's tokens, declared and checked
 
-`TokensDeclaredAndChecked` · `src/repository.ts:1409` · status: **held** · published
+`TokensDeclaredAndChecked` · `src/repository.ts:1522` · status: **held** · published
 
 Where a person's tokens live, and what each may do, are checked where the person works, before anything needs them.
 
@@ -319,7 +341,7 @@ Consequences: An actor declares each token, by platform, where it lives and its 
 
 ### Git's settings, read where the person works
 
-`GitReadWhereThePersonWorks` · `src/repository.ts:1522` · status: **held** · published
+`GitReadWhereThePersonWorks` · `src/repository.ts:1635` · status: **held** · published
 
 What signs a person's commits, and with which address, is git's configuration where they work.
 
@@ -339,7 +361,7 @@ Consequences: GitSettings reads one variable as git reads it there: GitConfigOfT
 
 ### What a person declares, committed
 
-`CommittedOnTheirBranch` · `src/repository.ts:1610` · status: **held** · published
+`CommittedOnTheirBranch` · `src/repository.ts:1723` · status: **held** · published
 
 A person's declarations are committed on a branch of their own, signed as git signs them there, and proposed by a pull request (std 0.66.0).
 
@@ -383,7 +405,7 @@ Consequences: A library's command that keeps running is played in memory like an
 
 ### Members kept in memory, in the scenarios
 
-`MembersPlayedInMemory` · `src/scenarios.ts:1166` · status: **held** · published
+`MembersPlayedInMemory` · `src/scenarios.ts:1175` · status: **held** · published
 
 The library's scenarios play the members of a platform kept in memory, an add-on of PlatformMembers (std 0.57.0).
 
@@ -403,7 +425,7 @@ Consequences: The library's scenarios choose MembersInMemory as the add-on of Pl
 
 ### How the library's scenarios run
 
-`HowTheScenariosRun` · `src/scenarios.ts:1375` · status: **held** · published
+`HowTheScenariosRun` · `src/scenarios.ts:1384` · status: **held** · published
 
 Every port the library's code touches is played in memory, by the realizations the library offers for that (they keep their port's promise, as a project's scenarios need); a command's settings are the scenario's own; the library judges as the language says (a way the judgment library offers, since 1 December); its languages are read by the engine that builds it, whose grammars no library carries.
 
@@ -418,13 +440,13 @@ Consequences: A project that judges harder chooses EveryWarning or one of its ow
 
 - Decided by: trame
 - Serves: [Ports of the platform, realized once](product.md#RealizedOnce)
-- Applied by: [In memory](scenarios.md#InMemory), [Waiting on the machine](scenarios.md#WaitingAsAPersonWould), [The scenarios' settings](scenarios.md#ScenarioSettings), [Read by the engine that builds](scenarios.md#ReadInTheEngine), [The formats of the scenarios](scenarios.md#FormatsOfTheScenarios), [The scenarios' history, on GitHub](scenarios.md#HistoryOfTheScenarios), [The project of the onboarding's scenario, compiled by the engine that plays it](scenarios.md#CompiledByTheEngine)
+- Applied by: [In memory](scenarios.md#InMemory), [Waiting on the machine](scenarios.md#WaitingAsAPersonWould), [The scenarios' settings](scenarios.md#ScenarioSettings), [Read by the engine that builds](scenarios.md#ReadInTheEngine), [The formats of the scenarios](scenarios.md#FormatsOfTheScenarios), [The scenarios' history, on GitHub](scenarios.md#HistoryOfTheScenarios), [The project of the onboarding's scenario, compiled by the engine that plays it](scenarios.md#CompiledByTheEngine), [What join prepares, in the scenarios](scenarios.md#PreparedInTheScenarios)
 
 <a id="EachWayOfMergingPlayed"></a>
 
 ### Every way of merging is played
 
-`EachWayOfMergingPlayed` · `src/scenarios.ts:1485` · status: **held** · published
+`EachWayOfMergingPlayed` · `src/scenarios.ts:1494` · status: **held** · published
 
 One environment chooses one way: the others are played in environments of the library's own.
 
@@ -509,7 +531,7 @@ Consequences: The library chooses judgment's way AsTheLanguageSays where its bui
 
 ### The SDLC's tooling is realized once
 
-`ToolingAsPorts` · `src/tooling.ts:789` · status: **held** · published
+`ToolingAsPorts` · `src/tooling.ts:816` · status: **held** · published
 
 The files of a project and a headless browser are ports of the library, each realized for a machine and in memory: every project's checks and deployments use them, and play them in scenarios, rather than calling the machine itself.
 

@@ -266,8 +266,9 @@ How a version becomes available is declared in the graph, with the kinds `role`,
   `PersonNeeds` for that person (g185: the tokens their actor declares, by platform, where each lives and its end,
   never the token; GitHub says whose it is, what it holds, when it ends; g186: git signs each commit there with a key the
   actor declares, published, with an address GitHub verifies); `trame join --by <handle>` (std 0.65.0) prepares what
-  doctor finds lacking, act by act, each asked first (std's `PersonPreparations`: the login and token on GitHub, the
-  signing key, made and published if need be, the address of the commits), and proposes what it declares on the actor
+  doctor finds lacking, act by act, each asked first (std's `PersonPreparations`: a token's file, typed unseen; the
+  login and token on GitHub; the signing key, made, declared beside the others and published if need be; the address of
+  the commits), on a new machine as for a newcomer, and proposes what it declares on the actor
   by the person's own pull request (std 0.66.0: amended where the actor is declared, published, committed on
   `join/<handle>`); a newcomer's actor is declared whole by `trame declare` (g188, std 0.67.0), `trame init` calls those of
   `ProjectRepairs`. `trame init` in a project repairs it: only what lacks, never over a file, nothing the second time.

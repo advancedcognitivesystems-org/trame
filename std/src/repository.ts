@@ -1,7 +1,7 @@
 /** Standard library · Repositories on GitHub */
 
 import { code } from "#trame/kernel"
-import type { ProvidedBy } from "#trame/kernel"
+import type { PersonAsked, ProvidedBy } from "#trame/kernel"
 import { standard } from "#trame/kinds/standard"
 import { vocabulary } from "#trame/kinds/vocabulary"
 import { port, extensionPoint } from "#trame/kinds/port"
@@ -17,7 +17,7 @@ import { TextFile } from "./text"
 import { RealizedOnce, CitedNotCopied } from "./product"
 import { Sha256 } from "./algorithms"
 import { Time, s as seconds, type Duration } from "./measures"
-import { EarlierVersions, CommandLanguage, PersonNeeds } from "./tooling"
+import { EarlierVersions, CommandLanguage, PersonNeeds, PersonPreparations, Questions } from "./tooling"
 
 // The settings of a repository on GitHub, as a project's graph decides them: its main branch receives nothing but pull
 // requests, which pass the checks the graph names and as many approvals as it says; GitHub may merge one once it holds,
@@ -1306,6 +1306,11 @@ export const AccessWords = catalog({
   messages: () => ({
     fileUnsaid: () => "the declaration says no path for the file",
     fileMissing: (path: string) => `no file can be read at ${path}`,
+    writeToken: (platform: string, at: string) => `your token on ${platform}, typed here unseen, written to ~/${at} for you alone`,
+    typeToken: (platform: string) => `Your token on ${platform} (it is not shown, Enter ends it): `,
+    tokenNotTyped: (platform: string) => `no token typed for ${platform}: nothing is written`,
+    tokenWritten: (platform: string, at: string) => `your token on ${platform} is in ~/${at}, which you alone read`,
+    tokenNotWritten: (at: string) => `~/${at} could not be written`,
     fileOpen: (path: string) => `${path} may be read by others than its owner: make it theirs alone (chmod 600)`,
     fileEmpty: (path: string) => `${path} holds no token`,
     refused: (handle: string, platform: string) => `${platform} refuses the token ${handle} declares: renew it`,
@@ -1341,6 +1346,114 @@ export const TokenInAFile = implementation({
   owner: "trame", implements: [TokenPlaces],
   deps: { lives: TokenLives, modes: PrivateFiles, encodings: NodeEncodings, counts: Counts, say: AccessWords },
   body: code.file("./code/platform/token-in-a-file.ts"),
+})
+
+/**
+ * The modes of a person's own files
+ * What a file only its owner reads and writes is made with, and the directory it is made in (std 0.68.0).
+ */
+export const PrivateModes = standard({
+  owner: "trame",
+  serves: [CitedNotCopied],
+  source: "POSIX.1-2017, <sys/stat.h>: S_IRUSR | S_IWUSR (00600), a file its owner alone reads and writes; S_IRWXU (00700), a directory its owner alone opens",
+  url: "https://pubs.opengroup.org/onlinepubs/9699919799/basedefs/sys_stat.h.html",
+  constants: {
+    file: { value: 0o600, meaning: "Read and written by its owner alone" },
+    directory: { value: 0o700, meaning: "Opened by its owner alone" },
+  },
+})
+
+/** The files a person's tokens live in, at their paths from the person's home (std 0.68.0). */
+export interface TokenFiling {
+  /** Whether a file is there. */
+  holds(at: string): boolean
+  /** The token written there, for its owner alone, its directories made: whether it was. */
+  write(at: string, token: string): boolean
+}
+
+/**
+ * The files tokens live in
+ * Where trame join writes a token a person types, at the path their actor declares from their home (std 0.68.0).
+ */
+export const TokenFiles = port<TokenFiling>({ owner: "trame", declaredEffects: { holds: ["read"], write: ["write"] } })
+
+/**
+ * The files tokens live in, on the machine
+ * A file at its path from the person's home, written with the mode only its owner reads and writes, its directories
+ * made only they open (std 0.68.0).
+ */
+export const TokenFileOnTheMachine = implementation({
+  owner: "trame", implements: [TokenFiles],
+  deps: { modes: PrivateModes },
+  body: code.file("./code/platform/token-file-on-the-machine.ts"),
+})
+
+/** What a scenario reads of the token files it keeps. */
+export interface TokenFilesScript {
+  read(at: string): string | undefined
+}
+
+/** The token files a scenario keeps. */
+export const TokenFilesKept = port<TokenFilesScript>({ owner: "trame", declaredEffects: [] })
+
+/**
+ * The files tokens live in, in memory
+ * In a scenario, a file is there once written, holding what was written (std 0.68.0).
+ */
+export const TokenFilesInMemory = fn({
+  owner: "trame", implements: [TokenFiles, TokenFilesKept], serves: [RealizedOnce],
+  body: () => {
+    const files = new Map<string, string>()
+    return {
+      holds: (at: string) => files.has(at),
+      write: (at: string, token: string) => Boolean(files.set(at, token)),
+      read: (at: string) => files.get(at),
+    }
+  },
+})
+
+/**
+ * A token's file, prepared
+ * An add-on of trame join (std 0.68.0): a token the person's actor declares in a file, at a path no file is at here (a
+ * new machine), is asked at the terminal, typed unseen, and written there for them alone; nothing for a token that lives
+ * elsewhere, that says no path, or whose file is there.
+ */
+export const TokenFilePrepared = fn({
+  owner: "trame",
+  implements: [PersonPreparations],
+  serves: [RealizedOnce],
+  deps: { files: TokenFiles, lives: TokenLives, questions: Questions, say: AccessWords },
+  body: ({ files, lives, questions, say }) => {
+    const [file] = lives
+    return {
+      lacks: async (person: PersonAsked) => Object.entries(person.tokens).flatMap(([platform, { lives: where, at }]) =>
+        where !== String(file) || at === undefined || files.holds(at) ? [] : [{
+          says: say.writeToken(platform, at),
+          act: async () => {
+            const token = await questions.secret(say.typeToken(platform))
+            if (!token) return { done: false, says: say.tokenNotTyped(platform) }
+            return files.write(at, token) ? { done: true, says: say.tokenWritten(platform, at) } : { done: false, says: say.tokenNotWritten(at) }
+          },
+        }]),
+    }
+  },
+})
+
+/**
+ * A token typed where it lives
+ * Decided by ghalaax on 29 December, for a person who changes machine: the token their actor declares in a file is
+ * asked at the terminal, unseen, and written where it lives, for them alone.
+ */
+export const TokenTypedWhereItLives = adr({
+  owner: "trame",
+  context: "On a new machine the file a person's token lives in is not there: doctor says so, and the person had to make it, with the right mode, at the path their actor declares.",
+  consequences: "TokenFilePrepared, an add-on of trame join, asks the token by Questions.secret, typed unseen at the terminal, and writes it by TokenFiles (TokenFileOnTheMachine: mode 600, its directories 700); the token is never shown, kept in a record nor passed on a line.",
+  rejected: {
+    "join says only where to put it": "decided by ghalaax on 29 December: one command makes a new machine ready",
+    "The token given on the command line": "a shell's history would keep it",
+  },
+  serves: [RealizedOnce],
+  appliedBy: [TokenFilePrepared, TokenFileOnTheMachine],
 })
 
 /** The rights a project decides on a place of a platform (std 0.63.0): who, by their login there, holds which. */

@@ -63,8 +63,8 @@ Decided on 28 December: a key of its own for signing, beside the person's others
 
 Decides 2 branches of the code:
 
-- [What a workspace lacks to sign as its person](#SigningPrepared), `src/workspace.ts:334`, Rule, `made === undefined`
-- [What a workspace lacks to sign as its person](#SigningPrepared), `src/workspace.ts:335`, Rule, `!signWith(made.file)`
+- [What a workspace lacks to sign as its person](#SigningPrepared), `src/workspace.ts:333`, Rule, `made === undefined`
+- [What a workspace lacks to sign as its person](#SigningPrepared), `src/workspace.ts:334`, Rule, `!signWith(made.file)`
 
 - Decided by: trame
 - Rejected: The person's first key (id_ed25519), a key they log in with elsewhere would sign their commits and evidence
@@ -165,8 +165,8 @@ Where the keys of the person who runs a command are on the machine, found by the
 
 Decides 2 branches of the code:
 
-- [What a workspace lacks to sign as its person](#SigningPrepared), `src/workspace.ts:334`, Rule, `made === undefined`
-- [What a workspace lacks to sign as its person](#SigningPrepared), `src/workspace.ts:335`, Rule, `!signWith(made.file)`
+- [What a workspace lacks to sign as its person](#SigningPrepared), `src/workspace.ts:333`, Rule, `made === undefined`
+- [What a workspace lacks to sign as its person](#SigningPrepared), `src/workspace.ts:334`, Rule, `!signWith(made.file)`
 
 - Owner: trame
 - Effects: asynchronous, process, read, terminal, write
@@ -221,18 +221,18 @@ In a scenario, the machine holds the keys the scenario says, and makes the one i
 
 ### What a workspace lacks to sign as its person
 
-`SigningPrepared` · `src/workspace.ts:312` · status: **held**
+`SigningPrepared` · `src/workspace.ts:311` · status: **held**
 
 An add-on of trame join (signatures 0.5.0): nothing when git signs each commit there with a key the person declares; else git set to sign with the file of a key they declare, when the machine holds one, or with a key of their own made for it, never the one git signs with now (on rtx2, another person's).
 
-8 branches:
+7 branches:
 
 - Rule: 2
-- Data: 5
+- Data: 4
 - Answer: 1
 
 - Owner: trame
-- Parameters: `keys` ← [The key at hand](seals.md#SigningKeys) · `files` ← [A person's key files](#KeyFiles) · `git` ← [Git's settings where the person works](../.trame/std/docs/repository.md#GitSettings) · `written` ← [Git's settings, given where the person works](../.trame/std/docs/repository.md#GitSettingsWritten) · `signing` ← [Git's signing of commits](seals.md#GitSigning) · `commits` ← [Each commit signed](#SignedCommits) · `place` ← [Where a new signing key is made](#NewSigningKey) · `counts` ← [Counts](../.trame/std/docs/algebra.md#Counts) · `say` ← [What the library says of what a workspace lacks](#PreparationWords)
+- Parameters: `keys` ← [The key at hand](seals.md#SigningKeys) · `files` ← [A person's key files](#KeyFiles) · `git` ← [Git's settings where the person works](../.trame/std/docs/repository.md#GitSettings) · `written` ← [Git's settings, given where the person works](../.trame/std/docs/repository.md#GitSettingsWritten) · `signing` ← [Git's signing of commits](seals.md#GitSigning) · `commits` ← [Each commit signed](#SignedCommits) · `place` ← [Where a new signing key is made](#NewSigningKey) · `say` ← [What the library says of what a workspace lacks](#PreparationWords)
 - Body: inline, in the declaration
 - Effects: asynchronous, process, read, terminal, write
 - Serves: [Keys as their people publish them](product.md#KeysAsPublished)
@@ -270,7 +270,7 @@ An add-on of trame doctor --by (signatures 0.4.0): git signs each commit where t
 
 ### What the scenario of the preparation checks
 
-`PreparationChecks` · `src/workspace.ts:368`
+`PreparationChecks` · `src/workspace.ts:366`
 
 <details><summary>The messages, in code</summary>
 
@@ -278,7 +278,7 @@ An add-on of trame doctor --by (signatures 0.4.0): git signs each commit where t
 () => ({
     nothing: () => "a workspace that signs each commit with a key the person declares lacks nothing",
     found: () => "where git signs otherwise, and the machine holds a key the person declares, git is set to sign with it",
-    made: () => "where the machine holds none of their keys, one is made and git signs with it, never the key git signed with",
+    made: () => "where the machine holds none of their keys, one is made and git signs with it, never the key git signed with, declared beside those their actor declares",
     notMade: () => "a key not made sets nothing",
     declared: () => "a person who declares no key yet declares the one made for them",
   })
@@ -304,7 +304,6 @@ An add-on of trame doctor --by (signatures 0.4.0): git signs each commit where t
     gitSet: (file: string) => `git here signs each commit with ${file}`,
     gitNotSet: () => "git's configuration of this repository could not be written",
     makeKey: (at: string) => `a signing key of your own made at ~/${at}, its passphrase yours, and git here signing each commit with it`,
-    keyMade: (file: string, key: string) => `${file} made, git here signs with it: add ${key} to the keys your actor declares, beside your others`,
     keyMadeAndDeclared: (file: string) => `${file} made, git here signs with it, and your actor declares it`,
     declaresKey: (handle: string) => `${handle} declares the key they sign with, made by trame join`,
     keyNotMade: (at: string) => `no key was made at ~/${at}`,
@@ -421,7 +420,7 @@ Context: A person's git configuration is theirs, on their machine: the scenarios
 
 ### Key files in the scenarios
 
-`KeyFilesOfTheScenarios` · `src/workspace.ts:351` · status: **held**
+`KeyFilesOfTheScenarios` · `src/workspace.ts:349` · status: **held**
 
 In the scenarios, the machine holds the key files a scenario says.
 
@@ -467,7 +466,7 @@ Context: A project that takes SignsAsTheirs chooses it as an add-on of PersonNee
 
 ### What prepares a person, in the scenarios
 
-`PreparationsOfTheScenarios` · `src/workspace.ts:360` · status: **held**
+`PreparationsOfTheScenarios` · `src/workspace.ts:358` · status: **held**
 
 In the scenarios, what trame join prepares is what a workspace lacks to sign as its person.
 
@@ -492,7 +491,7 @@ Context: A project that takes SigningPrepared chooses it as an add-on of PersonP
 
 ### A workspace prepared to sign as its person
 
-`WorkspacePreparedToSign` · `src/workspace.ts:385` · status: **held**
+`WorkspacePreparedToSign` · `src/workspace.ts:383` · status: **held**
 
 In memory: Ada's git signs each commit with her key, nothing lacks; signing with another's key, her own file held is set; held nowhere, a key is made for her and git set to sign with it; a key that cannot be made sets nothing.
 
@@ -503,7 +502,7 @@ In memory: Ada's git signs each commit with her key, nothing lacks; signing with
 | a workspace that signs each commit with a key the person declares lacks nothing | passed |
 | where git signs otherwise, and the machine holds a key the person declares, git is set to sign with it | passed |
 | a key not made sets nothing | passed |
-| where the machine holds none of their keys, one is made and git signs with it, never the key git signed with | passed |
+| where the machine holds none of their keys, one is made and git signs with it, never the key git signed with, declared beside those their actor declares | passed |
 | a person who declares no key yet declares the one made for them | passed |
 
 <details><summary>The code it runs: 4 nodes</summary>

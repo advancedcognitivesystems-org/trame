@@ -4,7 +4,7 @@
 
 | Owner | To decide or settle | Errors | To watch | Owns |
 |---|---|---|---|---|
-| trame | 0 | 0 | 5 | 477 |
+| trame | 0 | 0 | 2 | 490 |
 
 <a id="trame"></a>
 
@@ -12,10 +12,7 @@
 
 | Severity | Code | What | Where | Owner | Consequence |
 |---|---|---|---|---|---|
-| warning | `coverage-awaited` | 26 nodes of code a scenario or a rule's cases check, with branches they must run each way, and no measure of what they run that speaks of the code as it is: trame coverage measures it | evidence | trame |  |
-| warning | `shipment-awaits` | To ship: The standard library is unknown | [The next version](sdlc.md#NextVersion) | trame |  |
-| warning | `shipment-awaits` | To ship: The standard library is unknown | [On npm](sdlc.md#OnNpm) | trame |  |
-| warning | `artifact-stale` | Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again | [The standard library](sdlc.md#TheLibrary) | trame |  |
+| warning | `coverage-awaited` | 27 nodes of code a scenario or a rule's cases check, with branches they must run each way, and no measure of what they run that speaks of the code as it is: trame coverage measures it | evidence | trame |  |
 | warning | `port-unrealized` | No realization, in any environment | [Where a package comes from](tooling.md#PackageSources) | trame |  |
 
 ### Owns
@@ -214,6 +211,7 @@
 | [Version 0.65.0](releases.md#R0_65_0) | Release |  |
 | [Version 0.66.0](releases.md#R0_66_0) | Release |  |
 | [Version 0.67.0](releases.md#R0_67_0) | Release |  |
+| [Version 0.68.0](releases.md#R0_68_0) | Release |  |
 | [Version 0.7.0](releases.md#R0_7_0) | Release |  |
 | [Version 0.8.0](releases.md#R0_8_0) | Release |  |
 | [Version 0.9.0](releases.md#R0_9_0) | Release |  |
@@ -271,6 +269,7 @@
 | [The platform of the members kept in memory](repository.md#PlatformInMemory) | Decision |  |
 | [The members of a platform](repository.md#PlatformMembers) | Port |  |
 | [A file only its owner reads](repository.md#PrivateFiles) | Standard |  |
+| [The modes of a person's own files](repository.md#PrivateModes) | Standard |  |
 | [Pull requests](repository.md#PullRequests) | Port |  |
 | [Pull requests kept in memory](repository.md#PullRequestsInMemory) | Function | **held** |
 | [The pull requests a scenario keeps](repository.md#PullRequestsKept) | Port |  |
@@ -286,10 +285,16 @@
 | [Runs kept in memory](repository.md#RunsInMemory) | Function | **held** |
 | [The runs a scenario keeps](repository.md#RunsKept) | Port |  |
 | [When a token's end is near](repository.md#TokenEndNear) | Decision |  |
+| [The files tokens live in, on the machine](repository.md#TokenFileOnTheMachine) | Implementation |  |
+| [A token's file, prepared](repository.md#TokenFilePrepared) | Function | **held** |
+| [The files tokens live in](repository.md#TokenFiles) | Port |  |
+| [The files tokens live in, in memory](repository.md#TokenFilesInMemory) | Function | **held** |
+| [The token files a scenario keeps.](repository.md#TokenFilesKept) | Port |  |
 | [A token a file holds](repository.md#TokenInAFile) | Implementation |  |
 | [Where std reads a token](repository.md#TokenLives) | Vocabulary |  |
 | [Where a token lives](repository.md#TokenPlaces) | Port |  |
 | [A person's tokens, declared and checked](repository.md#TokensDeclaredAndChecked) | Architecture decision | **held** |
+| [A token typed where it lives](repository.md#TokenTypedWhereItLives) | Architecture decision | **held** |
 | [A clock stopped](running.md#ClockStopped) | Function | **held** |
 | [Serving HTTP](running.md#HttpServing) | Port |  |
 | [Lines kept](running.md#LinesInMemory) | Function | **held** |
@@ -345,6 +350,7 @@
 | [Onboarded by role](scenarios.md#OnboardedByRole) | Scenario | **held** |
 | [What the onboarding's scenario decides](scenarios.md#OnboardingScenarioData) | Decision |  |
 | [What awaits the owner's act, asked](scenarios.md#OwnersActsAsked) | Scenario | **held** |
+| [What join prepares, in the scenarios](scenarios.md#PreparedInTheScenarios) | Technical choice | **held** |
 | [A version carried across the projects](scenarios.md#PropagatedInOrder) | Scenario | **held** |
 | [A pull request opened](scenarios.md#PullRequestOpened) | Scenario | **held** |
 | [Read by the engine that builds](scenarios.md#ReadInTheEngine) | Technical choice | **held** |
@@ -366,6 +372,9 @@
 | [A site made from its projects](scenarios.md#SiteMadeFromItsProjects) | Scenario | **held** |
 | [Test](scenarios.md#Test) | Environment |  |
 | [The project the onboarding's scenario compiles](scenarios.md#TheOnboardedProject) | Function | **held** |
+| [What the scenario of a token's file checks](scenarios.md#TokenChecks) | Message catalog |  |
+| [A person's tokens, on a new machine](scenarios.md#TokenSamples) | Decision |  |
+| [A token typed where it lives](scenarios.md#TokenTypedAndWritten) | Scenario | **held** |
 | [The tooling, in memory](scenarios.md#ToolingInMemory) | Scenario | **held** |
 | [Waiting on the machine](scenarios.md#WaitingAsAPersonWould) | Technical choice | **held** |
 | [Merged when it holds](scenarios.md#WhenItHolds) | Environment |  |
@@ -376,10 +385,10 @@
 | [Its decisions applied](sdlc.md#DecisionsApplied) | Obligation |  |
 | [Its functions verified](sdlc.md#FunctionsVerified) | Obligation |  |
 | [What people decided is merged by a person](sdlc.md#MergedByPeopleWhenTheyDecided) | Architecture decision | **held** |
-| [The next version](sdlc.md#NextVersion) | Shipment | **unknown** |
+| [The next version](sdlc.md#NextVersion) | Shipment | **held** |
 | [How a version is published on npm](sdlc.md#NpmSettings) | Decision |  |
 | [The npm workflow](sdlc.md#NpmWorkflow) | Artefact | **held** |
-| [On npm](sdlc.md#OnNpm) | Shipment | **unknown** |
+| [On npm](sdlc.md#OnNpm) | Shipment | **held** |
 | [Merged once it holds, unless people decided](sdlc.md#OurWayOfMerging) | Technical choice | **held** |
 | [Its packages safe](sdlc.md#PackagesSafe) | Obligation |  |
 | [How a pull request is checked on GitHub](sdlc.md#PullRequestsOnGitHub) | Decision |  |
@@ -388,7 +397,7 @@
 | [Its rules held](sdlc.md#RulesHeld) | Obligation |  |
 | [The files that run it elsewhere](sdlc.md#RunnersWritten) | Shipment | **held** |
 | [What it states, published](sdlc.md#StatementsPublished) | Obligation |  |
-| [The standard library](sdlc.md#TheLibrary) | Artefact | **unknown** |
+| [The standard library](sdlc.md#TheLibrary) | Artefact | **held** |
 | [How a version is made](sdlc.md#VersionMode) | Policy |  |
 | [Exit statuses that say a change waits](system.md#DetailedExitCodes) | Standard |  |
 | [Exit status](system.md#ExitStatus) | Standard |  |
@@ -459,6 +468,7 @@
 | [The questions a scenario keeps.](tooling.md#QuestionsKept) | Port |  |
 | [What a question says](tooling.md#QuestionWords) | Message catalog |  |
 | [The options of every command](tooling.md#StandardOptions) | Decision |  |
+| [What a terminal sends as keys are typed](tooling.md#TerminalKeys) | Standard |  |
 | [The SDLC's tooling is realized once](tooling.md#ToolingAsPorts) | Architecture decision | **held** |
 | [What the library's tools say](tooling.md#ToolWords) | Message catalog |  |
 | [The answers that say yes](tooling.md#YesAnswers) | Decision |  |

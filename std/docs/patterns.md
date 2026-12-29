@@ -120,10 +120,11 @@ A choice that follows it has several realizations of an extension point, which a
 | [The formats of the scenarios](scenarios.md#FormatsOfTheScenarios) | has the shape |
 | [The scenarios' history, on GitHub](scenarios.md#HistoryOfTheScenarios) | has the shape |
 | [The members of the scenarios](scenarios.md#MembersOfTheScenarios) | has the shape |
+| [What join prepares, in the scenarios](scenarios.md#PreparedInTheScenarios) | has the shape |
 
 - Maintained by: trame
 - Serves: [Known designs, named](product.md#KnownDesigns)
-- Followed by: [The small project's history, on GitHub](../.trame/commands/docs/scenarios.md#HistoryOfTheSmallProject), [Answers in every format](../.trame/documents/docs/compositions.md#AnswersInEveryFormat), [The formats of the answers](../.trame/documents/docs/scenarios.md#FormatsOfTheAnswers), [npm's source, the one origin of the scenarios](../.trame/npm/docs/scenarios.md#NpmSourceOfTheScenarios), [The formats of the scenarios](scenarios.md#FormatsOfTheScenarios), [The scenarios' history, on GitHub](scenarios.md#HistoryOfTheScenarios), [The members of the scenarios](scenarios.md#MembersOfTheScenarios)
+- Followed by: [The small project's history, on GitHub](../.trame/commands/docs/scenarios.md#HistoryOfTheSmallProject), [Answers in every format](../.trame/documents/docs/compositions.md#AnswersInEveryFormat), [The formats of the answers](../.trame/documents/docs/scenarios.md#FormatsOfTheAnswers), [npm's source, the one origin of the scenarios](../.trame/npm/docs/scenarios.md#NpmSourceOfTheScenarios), [The formats of the scenarios](scenarios.md#FormatsOfTheScenarios), [The scenarios' history, on GitHub](scenarios.md#HistoryOfTheScenarios), [The members of the scenarios](scenarios.md#MembersOfTheScenarios), [What join prepares, in the scenarios](scenarios.md#PreparedInTheScenarios)
 
 <a id="Repository"></a>
 

@@ -1190,6 +1190,22 @@ trame join for a newcomer: someone the graph does not know is asked whether to b
 - Released by: trame
 - Serves: [Who calls, named once](product.md#CallersNamed), [Commands chosen, not written again](product.md#ChosenCommands), [A published value is cited, not copied](product.md#CitedNotCopied), [Known designs, named](product.md#KnownDesigns), [Ports of the platform, realized once](product.md#RealizedOnce), [Shared operations instead of literals](product.md#SharedOperations), [Rules applied, not written again](product.md#SharedRules), [Versions that hold](product.md#VersionsThatHold)
 
+<a id="R0_68_0"></a>
+
+### Version 0.68.0
+
+`R0_68_0` · `src/releases.ts:1013`
+
+trame join on a new machine: a secret asked unseen at the terminal (Questions.secret, TerminalKeys); a token declared in a file that is not there asked and written there for the person alone (TokenFilePrepared, TokenFiles, TokenFileOnTheMachine, PrivateModes; ADR TokenTypedWhereItLives)
+
+- Version: `0.68.0`
+- Released on: 29 December 2026
+- Fingerprint: `7b6efc476950a7b5`
+- Language: the repository's, shared
+
+- Released by: trame
+- Serves: [Who calls, named once](product.md#CallersNamed), [Commands chosen, not written again](product.md#ChosenCommands), [A published value is cited, not copied](product.md#CitedNotCopied), [Known designs, named](product.md#KnownDesigns), [Ports of the platform, realized once](product.md#RealizedOnce), [Shared operations instead of literals](product.md#SharedOperations), [Rules applied, not written again](product.md#SharedRules), [Versions that hold](product.md#VersionsThatHold)
+
 <a id="R0_7_0"></a>
 
 ### Version 0.7.0

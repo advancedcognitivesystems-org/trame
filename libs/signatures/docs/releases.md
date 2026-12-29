@@ -133,3 +133,19 @@ trame join declares the key it makes: a person who declares no key yet declares 
 
 - Released by: trame
 - Serves: [Keys as their people publish them](product.md#KeysAsPublished), [Evidence sealed as its project chooses](product.md#SealedAsChosen), [Versions that hold](product.md#VersionsThatHold)
+
+<a id="R0_7_0"></a>
+
+### Version 0.7.0
+
+`R0_7_0` · `src/releases.ts:116`
+
+trame join on a new machine: the key SigningPrepared makes is declared beside the keys the actor declares already, which stay as they are
+
+- Version: `0.7.0`
+- Released on: 29 December 2026
+- Fingerprint: `79faca66a98028c7`
+- Language: the repository's, shared
+
+- Released by: trame
+- Serves: [Keys as their people publish them](product.md#KeysAsPublished), [Evidence sealed as its project chooses](product.md#SealedAsChosen), [Versions that hold](product.md#VersionsThatHold)

@@ -44,7 +44,7 @@ Source: Git manual: git (--version), git-rev-parse (--abbrev-ref), git-push (--s
 
 ### Git's commits
 
-`GitCommitting` · `src/repository.ts:1539` · published
+`GitCommitting` · `src/repository.ts:1652` · published
 
 The commands that make a branch and check it out, add every change and commit it with a message: signed as git's configuration says.
 
@@ -67,7 +67,7 @@ Source: Git manual: git-switch (-c: a new branch, checked out), git-add (-A: eve
 
 ### Git's configuration, read
 
-`GitConfiguration` · `src/repository.ts:1430` · published
+`GitConfiguration` · `src/repository.ts:1543` · published
 
 What git's configuration says of one variable where a command runs, the repository's own over the person's, and the variable a commit takes its author's address from.
 
@@ -346,6 +346,25 @@ Source: POSIX.1-2017, <sys/stat.h>: S_IRWXG (00070) and S_IRWXO (00007), the per
 - Serves: [A published value is cited, not copied](product.md#CitedNotCopied)
 - Used by: [A token a file holds](#TokenInAFile)
 
+<a id="PrivateModes"></a>
+
+### The modes of a person's own files
+
+`PrivateModes` · `src/repository.ts:1355` · published
+
+What a file only its owner reads and writes is made with, and the directory it is made in (std 0.68.0).
+
+Source: POSIX.1-2017, <sys/stat.h>: S_IRUSR | S_IWUSR (00600), a file its owner alone reads and writes; S_IRWXU (00700), a directory its owner alone opens · `https://pubs.opengroup.org/onlinepubs/9699919799/basedefs/sys_stat.h.html`
+
+| Constant | Value | Meaning |
+|---|---|---|
+| `file` | `384` | Read and written by its owner alone |
+| `directory` | `448` | Opened by its owner alone |
+
+- Maintained by: trame
+- Serves: [A published value is cited, not copied](product.md#CitedNotCopied)
+- Used by: [The files tokens live in, on the machine](#TokenFileOnTheMachine)
+
 ## Vocabularies
 
 <a id="EnvironmentParts"></a>
@@ -441,7 +460,7 @@ The places of a token std answers for, as an actor's declaration names them (liv
 
 - Owner: trame
 - Serves: [Ports of the platform, realized once](product.md#RealizedOnce)
-- Used by: [A token a file holds](#TokenInAFile)
+- Used by: [A token's file, prepared](#TokenFilePrepared), [A token a file holds](#TokenInAFile)
 
 ## Decisions
 
@@ -504,7 +523,7 @@ GitHub may answer with a repository's settings as they were for a few seconds af
 
 ### When a token's end is near
 
-`TokenEndNear` · `src/repository.ts:1329` · published
+`TokenEndNear` · `src/repository.ts:1334` · published
 
 Decided on 27 December: a token's end is said a month before, time to renew it and declare its new end.
 
@@ -514,7 +533,7 @@ Decided on 27 December: a token's end is said a month before, time to renew it a
 
 Decides 1 branch of the code:
 
-- [A person's access judged](#AccessJudged), `src/repository.ts:1400`, Rule, `left !== undefined && left <= near.days`
+- [A person's access judged](#AccessJudged), `src/repository.ts:1513`, Rule, `left !== undefined && left <= near.days`
 
 - Decided by: trame
 - Rejected: A week, a token renewed by an administrator, an organization's settings changed, take longer than a week to come back
@@ -526,7 +545,7 @@ Decides 1 branch of the code:
 
 ### What a person declares, committed
 
-`CommittedOnTheirBranch` · `src/repository.ts:1610` · status: **held** · published
+`CommittedOnTheirBranch` · `src/repository.ts:1723` · status: **held** · published
 
 A person's declarations are committed on a branch of their own, signed as git signs them there, and proposed by a pull request (std 0.66.0).
 
@@ -546,7 +565,7 @@ Consequences: Commits makes the person's branch and commits every change on it (
 
 ### Git's settings, read where the person works
 
-`GitReadWhereThePersonWorks` · `src/repository.ts:1522` · status: **held** · published
+`GitReadWhereThePersonWorks` · `src/repository.ts:1635` · status: **held** · published
 
 What signs a person's commits, and with which address, is git's configuration where they work.
 
@@ -650,7 +669,7 @@ Consequences: The workflow keeps the evidence as an artefact and has GitHub atte
 
 ### A person's tokens, declared and checked
 
-`TokensDeclaredAndChecked` · `src/repository.ts:1409` · status: **held** · published
+`TokensDeclaredAndChecked` · `src/repository.ts:1522` · status: **held** · published
 
 Where a person's tokens live, and what each may do, are checked where the person works, before anything needs them.
 
@@ -667,6 +686,27 @@ Consequences: An actor declares each token, by platform, where it lives and its 
 - Decided by: trame
 - Serves: [Ports of the platform, realized once](product.md#RealizedOnce)
 - Applied by: [A token a file holds](#TokenInAFile), [A person's access judged](#AccessJudged), [Where a token lives](#TokenPlaces), [The rights a project's roles give](#MembersDecided), [What a person needs on the machine](tooling.md#PersonNeeds)
+
+<a id="TokenTypedWhereItLives"></a>
+
+### A token typed where it lives
+
+`TokenTypedWhereItLives` · `src/repository.ts:1447` · status: **held** · published
+
+Decided by ghalaax on 29 December, for a person who changes machine: the token their actor declares in a file is asked at the terminal, unseen, and written where it lives, for them alone.
+
+Context: On a new machine the file a person's token lives in is not there: doctor says so, and the person had to make it, with the right mode, at the path their actor declares.
+
+Consequences: TokenFilePrepared, an add-on of trame join, asks the token by Questions.secret, typed unseen at the terminal, and writes it by TokenFiles (TokenFileOnTheMachine: mode 600, its directories 700); the token is never shown, kept in a record nor passed on a line.
+
+| Rejected | Why |
+|---|---|
+| join says only where to put it | decided by ghalaax on 29 December: one command makes a new machine ready |
+| The token given on the command line | a shell's history would keep it |
+
+- Decided by: trame
+- Serves: [Ports of the platform, realized once](product.md#RealizedOnce)
+- Applied by: [A token's file, prepared](#TokenFilePrepared), [The files tokens live in, on the machine](#TokenFileOnTheMachine)
 
 ## Ports
 
@@ -784,7 +824,7 @@ Decides 15 branches of the code:
 
 ### The commits
 
-`Commits` · `src/repository.ts:1566`
+`Commits` · `src/repository.ts:1679`
 
 A branch made for a person's changes, and every change committed on it.
 
@@ -818,7 +858,7 @@ A branch made for a person's changes, and every change committed on it.
 
 ### The commits a scenario keeps.
 
-`CommitsKept` · `src/repository.ts:1585`
+`CommitsKept` · `src/repository.ts:1698`
 
 | Environment | Answered by | Chosen by |
 |---|---|---|
@@ -843,7 +883,7 @@ A branch made for a person's changes, and every change committed on it.
 
 ### Git's settings where the person works
 
-`GitSettings` · `src/repository.ts:1454`
+`GitSettings` · `src/repository.ts:1567`
 
 What git's configuration says of a variable in the repository a command runs in (std 0.64.0): what signs a person's commits, and with which address.
 
@@ -876,7 +916,7 @@ What git's configuration says of a variable in the repository a command runs in 
 
 ### Git's settings a scenario sets
 
-`GitSettingsKept` · `src/repository.ts:1499`
+`GitSettingsKept` · `src/repository.ts:1612`
 
 | Environment | Answered by | Chosen by |
 |---|---|---|
@@ -901,7 +941,7 @@ What git's configuration says of a variable in the repository a command runs in 
 
 ### Git's settings, given where the person works
 
-`GitSettingsWritten` · `src/repository.ts:1477`
+`GitSettingsWritten` · `src/repository.ts:1590`
 
 What trame join sets of git's configuration in the repository it runs in, the repository's own (std 0.65.0).
 
@@ -933,7 +973,7 @@ What trame join sets of git's configuration in the repository it runs in, the re
 
 ### The rights a project's roles give
 
-`MembersDecided` · `src/repository.ts:1359`
+`MembersDecided` · `src/repository.ts:1472`
 
 The extension point of what a project decides each person holds on a place of a platform (std 0.63.0): each add-on its choice makes says the platform, the place, and who holds which right there by the graph's roles. What gives the roles on the platform reads it, and what checks a person's token there.
 
@@ -1304,6 +1344,64 @@ What a scenario sets of a run kept in memory.
 - Applies: [What a run kept comes back by a pull request](#RunsBroughtBack)
 - Implemented by: [Runs kept in memory](#RunsInMemory)
 
+<a id="TokenFiles"></a>
+
+### The files tokens live in
+
+`TokenFiles` · `src/repository.ts:1378`
+
+Where trame join writes a token a person types, at the path their actor declares from their home (std 0.68.0).
+
+| Method | What it may do |
+|---|---|
+| `holds` | read |
+| `write` | write |
+
+| Environment | Answered by | Chosen by |
+|---|---|---|
+| [Served](../.trame/commands/docs/scenarios.md#Served) | none | — |
+| [Test](../.trame/commands/docs/scenarios.md#Test) | none | — |
+| [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
+| [Strict](../.trame/judgment/docs/scenarios.md#Strict) | none | — |
+| [Test](../.trame/judgment/docs/scenarios.md#Test) | none | — |
+| [Test](../.trame/npm/docs/scenarios.md#Test) | none | — |
+| [Merged by a person](scenarios.md#MergingByAPerson) | none | — |
+| [Test](scenarios.md#Test) | [The files tokens live in, in memory](#TokenFilesInMemory) | [In memory](scenarios.md#InMemory) |
+| [Merged when it holds](scenarios.md#WhenItHolds) | none | — |
+| [Without formats](scenarios.md#WithoutFormats) | none | — |
+| [Browser](taken.md#Browser) | none | — |
+| [Local](taken.md#Local) | none | — |
+
+- Owner: trame
+- Effects: read, write
+- Implemented by: [The files tokens live in, on the machine](#TokenFileOnTheMachine), [The files tokens live in, in memory](#TokenFilesInMemory)
+- Used by: [A token's file, prepared](#TokenFilePrepared)
+
+<a id="TokenFilesKept"></a>
+
+### The token files a scenario keeps.
+
+`TokenFilesKept` · `src/repository.ts:1397`
+
+| Environment | Answered by | Chosen by |
+|---|---|---|
+| [Served](../.trame/commands/docs/scenarios.md#Served) | none | — |
+| [Test](../.trame/commands/docs/scenarios.md#Test) | none | — |
+| [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
+| [Strict](../.trame/judgment/docs/scenarios.md#Strict) | none | — |
+| [Test](../.trame/judgment/docs/scenarios.md#Test) | none | — |
+| [Test](../.trame/npm/docs/scenarios.md#Test) | none | — |
+| [Merged by a person](scenarios.md#MergingByAPerson) | none | — |
+| [Test](scenarios.md#Test) | [The files tokens live in, in memory](#TokenFilesInMemory) | [In memory](scenarios.md#InMemory) |
+| [Merged when it holds](scenarios.md#WhenItHolds) | none | — |
+| [Without formats](scenarios.md#WithoutFormats) | none | — |
+| [Browser](taken.md#Browser) | none | — |
+| [Local](taken.md#Local) | none | — |
+
+- Owner: trame
+- Implemented by: [The files tokens live in, in memory](#TokenFilesInMemory)
+- Used by: [A token typed where it lives](scenarios.md#TokenTypedAndWritten)
+
 <a id="TokenPlaces"></a>
 
 ### Where a token lives
@@ -1346,7 +1444,7 @@ An extension point: every realization chosen in an environment answers it, in th
 
 ### A person's access judged
 
-`AccessJudged` · `src/repository.ts:1379` · status: **held**
+`AccessJudged` · `src/repository.ts:1492` · status: **held**
 
 A token holds when its platform accepts it, it is the person's, its end is the one they declare and not past, and it holds on the place at least the right their roles give; it holds and says so when its end is near (std 0.63.0).
 
@@ -1386,7 +1484,7 @@ In a scenario, the branch checked out and what it changes are as the scenario se
 
 ### Commits kept in memory
 
-`CommitsInMemory` · `src/repository.ts:1591` · status: **held**
+`CommitsInMemory` · `src/repository.ts:1704` · status: **held**
 
 In a scenario, each branch made and each message committed is kept, in its order (std 0.66.0).
 
@@ -1422,7 +1520,7 @@ The parts of an environment read back that do not hold as decided: it exists, th
 
 ### Git's settings in memory
 
-`GitSettingsInMemory` · `src/repository.ts:1505` · status: **held**
+`GitSettingsInMemory` · `src/repository.ts:1618` · status: **held**
 
 In a scenario, git's configuration holds what the scenario sets, nothing else (std 0.64.0).
 
@@ -1619,6 +1717,43 @@ In a scenario, a run kept what the scenario says it kept; a run never kept canno
 - Chosen by: [The repository's projects, run in memory](../.trame/npm/docs/scenarios.md#RepositoryInMemory), [In memory](scenarios.md#InMemory)
 - Applies: [What a run kept comes back by a pull request](#RunsBroughtBack)
 
+<a id="TokenFilePrepared"></a>
+
+### A token's file, prepared
+
+`TokenFilePrepared` · `src/repository.ts:1421` · status: **held**
+
+An add-on of trame join (std 0.68.0): a token the person's actor declares in a file, at a path no file is at here (a new machine), is asked at the terminal, typed unseen, and written there for them alone; nothing for a token that lives elsewhere, that says no path, or whose file is there.
+
+3 branches:
+
+- Data: 3
+
+- Owner: trame
+- Parameters: `files` ← [The files tokens live in](#TokenFiles) · `lives` ← [Where std reads a token](#TokenLives) · `questions` ← [Questions asked](tooling.md#Questions) · `say` ← [What std says of a person's tokens](#AccessWords)
+- Body: inline, in the declaration
+- Effects: asynchronous, read, terminal, write
+- Serves: [Ports of the platform, realized once](product.md#RealizedOnce)
+- Implements: [What prepares a person's workspace](tooling.md#PersonPreparations)
+- Applies: [A token typed where it lives](#TokenTypedWhereItLives)
+- Chosen by: [What join prepares, in the scenarios](scenarios.md#PreparedInTheScenarios)
+- Verified by: [A token typed where it lives](scenarios.md#TokenTypedAndWritten)
+
+<a id="TokenFilesInMemory"></a>
+
+### The files tokens live in, in memory
+
+`TokenFilesInMemory` · `src/repository.ts:1403` · status: **held**
+
+In a scenario, a file is there once written, holding what was written (std 0.68.0).
+
+- Owner: trame
+- Body: inline, in the declaration
+- Serves: [Ports of the platform, realized once](product.md#RealizedOnce)
+- Implements: [The files tokens live in](#TokenFiles), [The token files a scenario keeps.](#TokenFilesKept)
+- Chosen by: [In memory](scenarios.md#InMemory)
+- Verified by: [A token typed where it lives](scenarios.md#TokenTypedAndWritten)
+
 ## Message catalog
 
 <a id="AccessWords"></a>
@@ -1633,6 +1768,11 @@ In a scenario, a run kept what the scenario says it kept; a run never kept canno
 () => ({
     fileUnsaid: () => "the declaration says no path for the file",
     fileMissing: (path: string) => `no file can be read at ${path}`,
+    writeToken: (platform: string, at: string) => `your token on ${platform}, typed here unseen, written to ~/${at} for you alone`,
+    typeToken: (platform: string) => `Your token on ${platform} (it is not shown, Enter ends it): `,
+    tokenNotTyped: (platform: string) => `no token typed for ${platform}: nothing is written`,
+    tokenWritten: (platform: string, at: string) => `your token on ${platform} is in ~/${at}, which you alone read`,
+    tokenNotWritten: (at: string) => `~/${at} could not be written`,
     fileOpen: (path: string) => `${path} may be read by others than its owner: make it theirs alone (chmod 600)`,
     fileEmpty: (path: string) => `${path} holds no token`,
     refused: (handle: string, platform: string) => `${platform} refuses the token ${handle} declares: renew it`,
@@ -1653,7 +1793,7 @@ In a scenario, a run kept what the scenario says it kept; a run never kept canno
 
 - Owner: trame
 - Written in: [The language the library's commands and tools speak in.](tooling.md#CommandLanguage)
-- Used by: [A person's access judged](#AccessJudged), [A token a file holds](#TokenInAFile)
+- Used by: [A person's access judged](#AccessJudged), [A token's file, prepared](#TokenFilePrepared), [A token a file holds](#TokenInAFile)
 
 ## Implementations
 
@@ -1709,7 +1849,7 @@ Asks Git, in the directory the program runs in: the branch checked out, pushed t
 
 ### Commits by git's command line
 
-`GitCliCommits` · `src/repository.ts:1572`
+`GitCliCommits` · `src/repository.ts:1685`
 
 git switch -c, then git add -A and git commit -m where the command runs; signed as git's configuration says (std 0.66.0).
 
@@ -1727,7 +1867,7 @@ git switch -c, then git add -A and git commit -m where the command runs; signed 
 
 ### Git's configuration of the workspace
 
-`GitConfigOfTheWorkspace` · `src/repository.ts:1461`
+`GitConfigOfTheWorkspace` · `src/repository.ts:1574`
 
 Reads a variable by git config --get in the directory the command runs in: the repository's own configuration over the person's; nothing when it is not set, or git cannot be run (std 0.64.0).
 
@@ -1746,7 +1886,7 @@ Reads a variable by git config --get in the directory the command runs in: the r
 
 ### Git's configuration written in the repository
 
-`GitConfigWrittenLocally` · `src/repository.ts:1484`
+`GitConfigWrittenLocally` · `src/repository.ts:1597`
 
 Sets a variable by git config --local, in the repository the command runs in, never the person's own configuration (std 0.65.0).
 
@@ -1814,11 +1954,29 @@ Downloads the artefacts of a run that keep evidence (any name, then the joint an
 - Chosen by: [Published on npm, from a machine](../.trame/npm/docs/publication.md#PublishedFromAMachine), [What libs/npm offers, taken: PublishedFromAMachine](taken.md#PublishedTaken)
 - Applies: [What a run kept comes back by a pull request](#RunsBroughtBack)
 
+<a id="TokenFileOnTheMachine"></a>
+
+### The files tokens live in, on the machine
+
+`TokenFileOnTheMachine` · `src/repository.ts:1385`
+
+A file at its path from the person's home, written with the mode only its owner reads and writes, its directories made only they open (std 0.68.0).
+
+1 branch:
+
+- Answer: 1
+
+- Owner: trame
+- Parameters: `modes` ← [The modes of a person's own files](#PrivateModes)
+- Body: `./code/platform/token-file-on-the-machine.ts` (typescript)
+- Implements: [The files tokens live in](#TokenFiles)
+- Applies: [A token typed where it lives](#TokenTypedWhereItLives)
+
 <a id="TokenInAFile"></a>
 
 ### A token a file holds
 
-`TokenInAFile` · `src/repository.ts:1340`
+`TokenInAFile` · `src/repository.ts:1345`
 
 Reads the token a file holds at its path from the person's home (an absolute path as it is), its spaces and lines left out; a file that others than its owner may read, or that holds nothing, gives none, saying why (std 0.63.0).
 

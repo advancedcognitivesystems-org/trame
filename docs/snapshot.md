@@ -2548,10 +2548,10 @@ Package · `SignaturesLibrary`
 
 - Owner: trame
 - Name: signatures
-- Version: 0.6.0
+- Version: 0.7.0
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: libs/signatures/releases/0.6.0
+- Its path: libs/signatures/releases/0.7.0
 - Serves: A single source of truth
 
 ### The standard library
@@ -2560,10 +2560,10 @@ Package · `StandardLibrary`
 
 - Owner: trame
 - Name: std
-- Version: 0.67.0
+- Version: 0.68.0
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: std/releases/0.67.0
+- Its path: std/releases/0.68.0
 - Serves: A single source of truth
 
 ### tsx
@@ -3681,7 +3681,7 @@ Architecture decision · `SdlcWithStdTooling` · **unknown**
 
 ### A version ships through the graph
 
-Architecture decision · `ShippedThroughTheGraph` · **held**
+Architecture decision · `ShippedThroughTheGraph` · **unknown**
 
 - Decided by: trame
 - Context: Two products ship differently (a page placed where it is served, an engine frozen into a generation) and their pipelines lived in scripts and in their authors' heads: nothing said what had been checked, by whom, on which version, nor why a version could go.
@@ -7029,6 +7029,17 @@ Architecture decision · `JoinedByTheirPullRequest` · **unknown**
 - Serves: A specification that runs
 - Applied by: What a person lacks, prepared where they work, Keys and accounts, where the person works, Git, where the person works, The onboarding Trame takes from std
 
+### A person joins on each machine
+
+Architecture decision · `JoinedOnEachMachine` · **unknown**
+
+- Decided by: trame
+- Context: A person who changes machine finds their actor declaring a key that machine does not hold and a token in a file that is not there: join made a new key but left it to declare by hand, and doctor only said the token was missing.
+- Consequences: The key join makes is declared beside those the actor declares already and published on GitHub (libs/signatures 0.7.0's SigningPrepared, KeyPublishedOnGitHub); the keys of other machines are left as they are; a token declared in a file that is not there is asked at the terminal, unseen, and written there for the person alone (std 0.68.0's TokenFilePrepared, TokenFileOnTheMachine), before what needs it.
+- Rejected: The keys of other machines retired by join, decided by ghalaax on 29 December: the person may still work there; retiring a key is their act, later; join only says where the token goes, decided by ghalaax on 29 December: one command makes a new machine ready
+- Serves: A specification that runs
+- Applied by: What a person lacks, prepared where they work, Keys and accounts, where the person works
+
 ### A person joins where they work
 
 Architecture decision · `JoinedWhereTheyWork` · **unknown**
@@ -7239,7 +7250,7 @@ Function · `ReadAsTheRepositorySays` · **held**
 
 ### The rights Trame's roles give on its repository
 
-Function · `RightsOnItsRepository` · **held**
+Function · `RightsOnItsRepository` · **unknown**
 
 - Owner: trame
 - Parameters: { decided: sdlc.PeopleDecided, repository: sdlc.TheRepository, places: std/repository.IdentityPlaces }
@@ -7670,7 +7681,7 @@ Artefact · `TheEngine` · **unknown**
 
 ### The person's access is asked
 
-Check · `AccessAsked` · **held**
+Check · `AccessAsked` · **unknown**
 
 - Owner: trame
 - Run by the engine's command: doctor
@@ -7764,7 +7775,7 @@ Shipment · `IntoMain` · **unknown**
 
 ### The next generation
 
-Shipment · `NextGeneration` · **held**
+Shipment · `NextGeneration` · **unknown**
 
 - Owner: trame
 - Target: generation

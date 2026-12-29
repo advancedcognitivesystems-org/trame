@@ -68,9 +68,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "std",
-        "version": "0.67.0",
+        "version": "0.68.0",
         "joins": "library",
-        "at": "../../std/releases/0.67.0"
+        "at": "../../std/releases/0.68.0"
       },
       "diagnostics": []
     },

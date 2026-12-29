@@ -4,9 +4,9 @@
 
 | Owner | To decide or settle | Errors | To watch | Owns |
 |---|---|---|---|---|
-| Trame's maintainers | 0 | 0 | 4 | 0 |
+| Trame's maintainers | 0 | 0 | 5 | 0 |
 | claude | 0 | 0 | 0 | 18 |
-| trame | 0 | 0 | 20 | 838 |
+| trame | 0 | 0 | 22 | 839 |
 
 <a id="Trame's maintainers"></a>
 
@@ -16,6 +16,7 @@
 
 | Severity | Code | What | Where | Owner | Consequence |
 |---|---|---|---|---|---|
+| warning | `check-stale` | Checked on another build of its artefacts, by another version of its program or another engine: to check again | [The person's access is asked](sdlc.md#AccessAsked) | Trame's maintainers |  |
 | warning | `check-awaited` | To run: trame ship runs it on the artefacts it checks | [The keys our people declare are those GitHub publishes](sdlc.md#KeysAsPublished) | Trame's maintainers |  |
 | warning | `check-stale` | Checked on another build of its artefacts, by another version of its program or another engine: to check again | [The machine has what Trame needs](sdlc.md#MachineAsked) | Trame's maintainers |  |
 | warning | `check-stale` | Checked on another build of its artefacts, by another version of its program or another engine: to check again | [trame plan runs in the engine](sdlc.md#PlanRunsInTheEngine) | Trame's maintainers |  |
@@ -65,6 +66,8 @@ Nothing to decide or watch.
 | warning | `shipment-awaits` | To ship: The keys our people declare are those GitHub publishes is unknown | [Into the main branch](sdlc.md#IntoMain) | trame |  |
 | warning | `shipment-awaits` | To ship: The machine has what Trame needs is unknown | [Into the main branch](sdlc.md#IntoMain) | trame |  |
 | warning | `shipment-awaits` | To ship: trame plan runs in the engine is unknown | [Into the main branch](sdlc.md#IntoMain) | trame |  |
+| warning | `shipment-awaits` | To ship: The person's access is asked is unknown | [Into the main branch](sdlc.md#IntoMain) | trame |  |
+| warning | `shipment-awaits` | To ship: The person's access is asked is unknown | [The next generation](sdlc.md#NextGeneration) | trame |  |
 | warning | `artifact-stale` | Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again | [The npm workflow](sdlc.md#NpmWorkflow) | trame |  |
 | warning | `shipment-awaits` | To ship: The engine is unknown | [On npm](sdlc.md#OnNpm) | trame |  |
 | warning | `artifact-stale` | Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again | [The pull requests' workflow](sdlc.md#PullRequestWorkflow) | trame |  |
@@ -500,7 +503,7 @@ Nothing to decide or watch.
 | [A run is kept while what it reads is as it was](principles.md#RunsKept) | Architecture decision | **held** |
 | [A scenario decides for itself](principles.md#ScenariosDecideForThemselves) | Architecture decision | **held** |
 | [Trame's SDLC runs with std's tooling](principles.md#SdlcWithStdTooling) | Architecture decision | **unknown** |
-| [A version ships through the graph](principles.md#ShippedThroughTheGraph) | Architecture decision | **held** |
+| [A version ships through the graph](principles.md#ShippedThroughTheGraph) | Architecture decision | **unknown** |
 | [A technology is chosen in one node](principles.md#TechnologyInOneNode) | Architecture decision | **unknown** |
 | [Trame builds Trame](principles.md#TrameBuildsTrame) | Architecture decision | **held** |
 | [Types checked by TypeScript 7](principles.md#TypesCheckedByTypeScriptSeven) | Architecture decision | **held** |
@@ -753,7 +756,7 @@ Nothing to decide or watch.
 | [The second sample add-on](scenarios.md#SecondSampleAddOn) | Function | **held** |
 | [A file with a type error](scenarios.md#TypedSamples) | Decision |  |
 | [TypeScript 7 checks as TypeScript 6 does](scenarios.md#TypesCheckedAsTypeScriptSixChecks) | Scenario | **held** |
-| [The person's access is asked](sdlc.md#AccessAsked) | Check | **held** |
+| [The person's access is asked](sdlc.md#AccessAsked) | Check | **unknown** |
 | [Trame's administrators](sdlc.md#Administrators) | Role |  |
 | [Advance](sdlc.md#AdvanceAGeneration) | Entry point | **held** |
 | [A generation advanced in one command](sdlc.md#AdvancedInOneCommand) | Scenario | **held** |
@@ -788,6 +791,7 @@ Nothing to decide or watch.
 | [How a generation advances](sdlc.md#HowAGenerationAdvances) | Decision |  |
 | [Into the main branch](sdlc.md#IntoMain) | Shipment | **unknown** |
 | [A person joins by their pull request](sdlc.md#JoinedByTheirPullRequest) | Architecture decision | **unknown** |
+| [A person joins on each machine](sdlc.md#JoinedOnEachMachine) | Architecture decision | **unknown** |
 | [A person joins where they work](sdlc.md#JoinedWhereTheyWork) | Architecture decision | **unknown** |
 | [Keys and accounts, where the person works](sdlc.md#KeysAndAccountsOnTheMachine) | Technical choice | **unknown** |
 | [The keys our people declare are those GitHub publishes](sdlc.md#KeysAsPublished) | Check | **unknown** |
@@ -800,7 +804,7 @@ Nothing to decide or watch.
 | [Trame's maintainers](sdlc.md#Maintainers) | Role |  |
 | [What people decided is merged by a person](sdlc.md#MergedByPeopleWhenTheyDecided) | Architecture decision | **held** |
 | [How a change merges](sdlc.md#MergeMode) | Policy |  |
-| [The next generation](sdlc.md#NextGeneration) | Shipment | **held** |
+| [The next generation](sdlc.md#NextGeneration) | Shipment | **unknown** |
 | [The repository on npm](sdlc.md#NpmSet) | Shipment | **held** |
 | [How a generation is published on npm](sdlc.md#NpmSettings) | Decision |  |
 | [The npm workflow](sdlc.md#NpmWorkflow) | Artefact | **unknown** |
@@ -849,7 +853,7 @@ Nothing to decide or watch.
 | [The repository as decided](sdlc.md#RepositorySet) | Shipment | **unknown** |
 | [The repository's work on a machine](sdlc.md#RepositoryWorkOnAMachine) | Technical choice | **unknown** |
 | [The rights Trame's roles give on GitHub](sdlc.md#RightsOnGitHub) | Decision |  |
-| [The rights Trame's roles give on its repository](sdlc.md#RightsOnItsRepository) | Function | **held** |
+| [The rights Trame's roles give on its repository](sdlc.md#RightsOnItsRepository) | Function | **unknown** |
 | [The files that run it elsewhere](sdlc.md#RunnersWritten) | Shipment | **unknown** |
 | [The SDLC in memory](sdlc.md#SdlcInMemory) | Technical choice | **held** |
 | [The SDLC on the machine](sdlc.md#SdlcOnTheMachine) | Technical choice | **unknown** |

@@ -952,6 +952,12 @@
       "consequences": "142a0cea",
       "rejected": "a67b56f8"
     },
+    "sdlc.JoinedOnEachMachine": {
+      "statement": "abcab5ea",
+      "context": "323768f4",
+      "consequences": "eb6b5b0a",
+      "rejected": "5bb0f5e4"
+    },
     "sdlc.JoinedWhereTheyWork": {
       "statement": "85210130",
       "context": "f80e300f",

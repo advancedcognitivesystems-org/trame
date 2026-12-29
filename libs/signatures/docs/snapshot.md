@@ -180,9 +180,9 @@ Package · `StandardLibrary`
 
 - Owner: trame
 - Name: std
-- Version: 0.67.0
+- Version: 0.68.0
 - How it joins the graph: library
-- Its path: ../../std/releases/0.67.0
+- Its path: ../../std/releases/0.68.0
 - Serves: Versions that hold
 
 ## Signatures · Product
@@ -380,6 +380,18 @@ Release · `R0_6_0`
 - Language: shared
 - Serves: Keys as their people publish them, Evidence sealed as its project chooses, Versions that hold
 
+### Version 0.7.0
+
+Release · `R0_7_0`
+
+- Released by: trame
+- Version: 0.7.0
+- Released on: 2026-12-29
+- What changes: trame join on a new machine: the key SigningPrepared makes is declared beside the keys the actor declares already, which stay as they are
+- Fingerprint: 79faca66a98028c7
+- Language: shared
+- Serves: Keys as their people publish them, Evidence sealed as its project chooses, Versions that hold
+
 ## Signatures · Scenarios
 
 ### Seals of the scenarios
@@ -567,7 +579,7 @@ Artefact · `PullRequestWorkflow` · **held**
 
 ### The library of signatures
 
-Artefact · `TheLibrary` · **unknown**
+Artefact · `TheLibrary` · **held**
 
 - Owner: trame
 - Path: src
@@ -576,7 +588,7 @@ Artefact · `TheLibrary` · **unknown**
 
 ### The next version
 
-Shipment · `NextVersion` · **unknown**
+Shipment · `NextVersion` · **held**
 
 - Owner: trame
 - Target: version
@@ -585,7 +597,7 @@ Shipment · `NextVersion` · **unknown**
 
 ### On npm
 
-Shipment · `OnNpm` · **unknown**
+Shipment · `OnNpm` · **held**
 
 - Owner: trame
 - Target: npm
@@ -950,7 +962,7 @@ Function · `KeyFilesInMemory` · **held**
 Function · `SigningPrepared` · **held**
 
 - Owner: trame
-- Parameters: { keys: seals.SigningKeys, files: workspace.KeyFiles, git: std/repository.GitSettings, written: std/repository.GitSettingsWritten, signing: seals.GitSigning, commits: workspace.SignedCommits, place: workspace.NewSigningKey, counts: std/algebra.Counts, say: workspace.PreparationWords }
+- Parameters: { keys: seals.SigningKeys, files: workspace.KeyFiles, git: std/repository.GitSettings, written: std/repository.GitSettingsWritten, signing: seals.GitSigning, commits: workspace.SignedCommits, place: workspace.NewSigningKey, say: workspace.PreparationWords }
 - Serves: Keys as their people publish them
 - Depends on: The key at hand, A person's key files, Git's signing of commits, Each commit signed, Where a new signing key is made, What the library says of what a workspace lacks
 

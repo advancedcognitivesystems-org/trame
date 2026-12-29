@@ -15,7 +15,7 @@ import { PreparationWords, SigningPrepared } from "#signatures/workspace"
 import { OurJoin, OurOnboarding, OurPropagation, OurPullRequests, OurSite } from "../../src/sdlc.ts"
 import { CommandWords, LibraryCommands } from "#std/commands"
 import { EngineWords } from "#std/engine"
-import { AccessWords, MergedUnlessDecided } from "#std/repository"
+import { AccessWords, MergedUnlessDecided, TokenFilePrepared } from "#std/repository"
 import { LineWords, QuestionWords } from "#std/tooling"
 import body_counts from "#std/code/algebra/counts"
 import body_sequences from "#std/code/algebra/sequences"
@@ -35,6 +35,8 @@ import body_answersInJson from "#std/code/tooling/answers-in-json"
 import body_commandLines from "#std/code/tooling/command-lines"
 import body_commandsInTheEngine from "#std/code/tooling/engine-commands"
 import body_projectInTheEngine from "#std/code/engine/project-in-the-engine"
+import body_tokenFileOnTheMachine from "#std/code/platform/token-file-on-the-machine"
+import body_questionsAtTheTerminal from "#std/code/tooling/questions-at-the-terminal"
 import body_tokenInAFile from "#std/code/platform/token-in-a-file"
 import body_tokenOfGitHubsCommandLine from "#github/code/token-of-githubs-command-line"
 import body_joiningByGitHubsCommandLine from "#github/code/joining-by-githubs-command-line"
@@ -45,7 +47,6 @@ import body_gitConfigWrittenLocally from "#std/code/platform/git-config-written-
 import body_signingKeysOnGitHub from "#signatures/code/signing-keys-on-github"
 import body_usersOfGitHubsApi from "#github/code/users-of-githubs-api"
 import body_nodeProgramRuns from "#std/code/tooling/node-program-runs"
-import body_questionsAtTheTerminal from "#std/code/tooling/questions-at-the-terminal"
 import body_gitCliCommits from "#std/code/platform/git-cli-commits"
 import body_join from "#std/code/commands/join"
 import body_machineFiles from "#std/code/tooling/machine-files"
@@ -275,14 +276,30 @@ const ourPropagation = await frozen.body(OurPropagation)({ layout, start: projec
 const engineWords = await frozen.body(EngineWords)({})
 // "The project the engine prepared" · implementation, for "The project at hand"
 const projectInTheEngine = await body_projectInTheEngine({ say: engineWords })
+// "The modes of a person's own files" · standard
+const privateModes = {"file":384,"directory":448}
+// "The files tokens live in, on the machine" · implementation, for "The files tokens live in"
+const tokenFileOnTheMachine = await body_tokenFileOnTheMachine({ modes: privateModes })
 // "Where std reads a token" · vocabulary
 const tokenLives = ["file"]
-// "A file only its owner reads" · standard
-const privateFiles = {"othersBits":63}
+// "The answers that say yes" · decision
+const yesAnswers = ["y","yes"]
+// "What a terminal sends as keys are typed" · standard
+const terminalKeys = {"enter":"\r","newline":"\n","interrupt":"\u0003","endOfInput":"\u0004","erase":""}
+// "Node.js events" · standard
+const nodeEvents = {"data":"data","close":"close","end":"end","exit":"exit","change":"change","error":"error","unhandledRejection":"unhandledRejection"}
 // "Node.js character encodings" · standard
 const nodeEncodings = {"utf8":"utf8","hex":"hex"}
+// "What a question says" · message catalog
+const questionWords = await frozen.body(QuestionWords)({})
+// "Questions at the terminal" · implementation, for "Questions asked"
+const questionsAtTheTerminal = await body_questionsAtTheTerminal({ yes: yesAnswers, keys: terminalKeys, events: nodeEvents, encodings: nodeEncodings, texts, counts, say: questionWords })
 // "What std says of a person's tokens" · message catalog
 const accessWords = await frozen.body(AccessWords)({})
+// "A token's file, prepared" · function, for "What prepares a person's workspace"
+const tokenFilePrepared = await frozen.body(TokenFilePrepared)({ files: frozen.limited(tokenFileOnTheMachine, ["holds","write"]), lives: tokenLives, questions: frozen.limited(questionsAtTheTerminal, ["secret"]), say: accessWords })
+// "A file only its owner reads" · standard
+const privateFiles = {"othersBits":63}
 // "A token a file holds" · implementation, for "Where a token lives"
 const tokenInAFile = await body_tokenInAFile({ lives: tokenLives, modes: privateFiles, encodings: nodeEncodings, counts, say: accessWords })
 // "GitHub's API for a repository" · standard
@@ -291,8 +308,6 @@ const gitHubRepositoryApi = {"program":"gh","api":"api","method":"--method","pat
 const gitHubTokens = {"include":"--include","user":"user","login":"login","permissions":"permissions","expiration":"github-authentication-token-expiration","variable":"GH_TOKEN","auth":"auth","token":"token","fieldSeparator":":"}
 // "Node.js command line and child processes" · standard
 const nodeCli = {"importFirst":"--import","enabled":"1","inherit":"inherit","ignore":"ignore","pipe":"pipe"}
-// "Node.js events" · standard
-const nodeEvents = {"data":"data","close":"close","end":"end","exit":"exit","change":"change","error":"error","unhandledRejection":"unhandledRejection"}
 // "What the library says of a person's access on GitHub" · message catalog
 const gitHubAccessWords = await frozen.body(GitHubAccessWords)({})
 // "The token GitHub's command line holds" · implementation, for "Where a token lives"
@@ -332,7 +347,7 @@ const newSigningKey = {"at":".ssh/trame-signing"}
 // "What the library says of what a workspace lacks" · message catalog
 const preparationWords = await frozen.body(PreparationWords)({})
 // "What a workspace lacks to sign as its person" · function, for "What prepares a person's workspace"
-const signingPrepared = await frozen.body(SigningPrepared)({ keys: frozen.limited(gitSigningKey, ["key"]), files: frozen.limited(keysOfSshDirectory, ["find","make"]), git: frozen.limited(gitConfigOfTheWorkspace, ["get"]), written: frozen.limited(gitConfigWrittenLocally, ["write"]), signing: gitSigning, commits: signedCommits, place: newSigningKey, counts, say: preparationWords })
+const signingPrepared = await frozen.body(SigningPrepared)({ keys: frozen.limited(gitSigningKey, ["key"]), files: frozen.limited(keysOfSshDirectory, ["find","make"]), git: frozen.limited(gitConfigOfTheWorkspace, ["get"]), written: frozen.limited(gitConfigWrittenLocally, ["write"]), signing: gitSigning, commits: signedCommits, place: newSigningKey, say: preparationWords })
 // "GitHub's signing keys" · standard
 const gitHubSigningKeys = {"users":"https://api.github.com/users/","signingKeys":"/ssh_signing_keys","key":"key"}
 // "Signing keys on GitHub" · implementation, for "Where keys are published"
@@ -352,15 +367,9 @@ const addressExpected = await frozen.body(AddressExpected)({ places: identityPla
 // "The address of a person's commits, prepared" · function, for "What prepares a person's workspace"
 const addressPrepared = await frozen.body(AddressPrepared)({ git: frozen.limited(gitConfigOfTheWorkspace, ["get"]), written: frozen.limited(gitConfigWrittenLocally, ["write"]), config: gitConfiguration, places: identityPlaces, expected: addressExpected, counts, say: gitHubAccessWords })
 // "What prepares a person's workspace" · port
-const personPreparations = [loginPrepared, signingPrepared, keyPublishedOnGitHub, addressPrepared]
+const personPreparations = [tokenFilePrepared, loginPrepared, signingPrepared, keyPublishedOnGitHub, addressPrepared]
 // "Programs run by Node" · implementation, for "Programs run"
 const nodeProgramRuns = await body_nodeProgramRuns({ cli: nodeCli, events: nodeEvents, exit: exitStatus, posix })
-// "The answers that say yes" · decision
-const yesAnswers = ["y","yes"]
-// "What a question says" · message catalog
-const questionWords = await frozen.body(QuestionWords)({})
-// "Questions at the terminal" · implementation, for "Questions asked"
-const questionsAtTheTerminal = await body_questionsAtTheTerminal({ yes: yesAnswers, say: questionWords })
 // "Git's commits" · standard
 const gitCommitting = {"switch":"switch","create":"-c","add":"add","all":"-A","commit":"commit","message":"-m"}
 // "Commits by git's command line" · implementation, for "The commits"

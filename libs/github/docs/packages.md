@@ -98,14 +98,14 @@ Who works on Trame's repository, declared once as actors (C4): every owner of th
 How evidence is sealed and the keys a person signs with: what joining a person reads of their signing key (libs/github 0.5.0).
 
 - Name: `signatures`
-- Version: `0.6.0`
+- Version: `0.7.0`
 - Installed: Not installed in the project: its lockfile lists no signatures
 - Vulnerabilities: No report yet: trame audit asks the registry
 - Latest version: No report yet: trame audit asks the registry
 - What it may do: not said: an implementation that imports it cannot promise anything
 - How it joins the graph: `library`
 - Where it comes from: `path`
-- Its path: `../signatures/releases/0.6.0`
+- Its path: `../signatures/releases/0.7.0`
 
 - Owner: trame
 - Serves: [GitHub, a provider](product.md#GitHubAProvider)
@@ -119,13 +119,13 @@ How evidence is sealed and the keys a person signs with: what joining a person r
 The library whose ports the strategies answer: its extension point PlatformMembers, and what it says of GitHub's command line and API.
 
 - Name: `std`
-- Version: `0.67.0`
+- Version: `0.68.0`
 - Installed: Not installed in the project: its lockfile lists no std
 - Vulnerabilities: No report yet: trame audit asks the registry
 - Latest version: No report yet: trame audit asks the registry
 - What it may do: not said: an implementation that imports it cannot promise anything
 - How it joins the graph: `library`
-- Its path: `../../std/releases/0.67.0`
+- Its path: `../../std/releases/0.68.0`
 
 - Owner: trame
 - Serves: [GitHub, a provider](product.md#GitHubAProvider)
