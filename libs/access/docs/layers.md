@@ -163,15 +163,19 @@ flowchart TB
     n131["commands<br/><small>Package</small>"]:::neutral
     n132["What the libraries offer, taken: CommandsOnAMachine<br/><small>Technical choice</small>"]:::held
     n133["documents<br/><small>Package</small>"]:::neutral
-    n134["Local<br/><small>Environment</small>"]:::neutral
-    n135["npm<br/><small>Package</small>"]:::neutral
-    n136["What the libraries offer, taken: ThePageInABrowser<br/><small>Technical choice</small>"]:::held
-    n137["What libs/npm offers, taken: PublishedFromAMachine<br/><small>Technical choice</small>"]:::unknown
-    n138["Taken from the libraries<br/><small>Architecture decision</small>"]:::unknown
+    n134["github<br/><small>Package</small>"]:::neutral
+    n135["What libs/github offers, taken: GitHubFromAMachine<br/><small>Technical choice</small>"]:::neutral
+    n136["GitHub taken from its library<br/><small>Architecture decision</small>"]:::neutral
+    n137["Local<br/><small>Environment</small>"]:::neutral
+    n138["npm<br/><small>Package</small>"]:::neutral
+    n139["What the libraries offer, taken: ThePageInABrowser<br/><small>Technical choice</small>"]:::held
+    n140["What libs/npm offers, taken: PublishedFromAMachine<br/><small>Technical choice</small>"]:::unknown
+    n141["signatures<br/><small>Package</small>"]:::neutral
+    n142["Taken from the libraries<br/><small>Architecture decision</small>"]:::unknown
   end
   subgraph words["Access · Words"]
-    n139["What the admission says<br/><small>Message catalog</small>"]:::neutral
-    n140["The language of the library's words<br/><small>Decision</small>"]:::neutral
+    n143["What the admission says<br/><small>Message catalog</small>"]:::neutral
+    n144["The language of the library's words<br/><small>Decision</small>"]:::neutral
   end
   n0 -->|Serves| n45
   n2 -->|Serves| n45
@@ -221,7 +225,7 @@ flowchart TB
   n22 -->|Depends on| n28
   n22 -->|Depends on| n29
   n22 -->|Depends on| n36
-  n22 -->|Depends on| n139
+  n22 -->|Depends on| n143
   n23 -->|Serves| n45
   n23 -->|Applied by| n28
   n23 -->|Applied by| n22
@@ -287,7 +291,7 @@ flowchart TB
   n60 -->|Serves| n45
   n61 -->|Serves| n45
   n62 -->|Serves| n45
-  n63 -->|Written in| n140
+  n63 -->|Written in| n144
   n65 -->|Verifies| n2
   n65 -->|Verifies| n3
   n65 -->|Verifies| n37
@@ -480,8 +484,8 @@ flowchart TB
   n119 -->|Runs elsewhere| n120
   n119 -->|Its writer's settings| n118
   n120 -->|Ships| n128
-  n120 -->|Programs assembled for| n134
-  n121 -->|In| n134
+  n120 -->|Programs assembled for| n137
+  n121 -->|In| n137
   n122 -->|Serves| n45
   n124 -->|Runs elsewhere| n117
   n124 -->|Its writer's settings| n123
@@ -495,16 +499,21 @@ flowchart TB
   n129 -->|Its obligations| n122
   n129 -->|Its obligations| n127
   n131 -->|Serves| n45
-  n132 -->|In| n134
+  n132 -->|In| n137
   n133 -->|Serves| n45
-  n135 -->|Serves| n45
-  n136 -->|In| n130
-  n137 -->|In| n134
+  n134 -->|Serves| n45
+  n135 -->|In| n137
+  n136 -->|Serves| n45
+  n136 -->|Applied by| n135
   n138 -->|Serves| n45
-  n138 -->|Applied by| n132
-  n138 -->|Applied by| n136
-  n138 -->|Applied by| n137
-  n139 -->|Written in| n140
+  n139 -->|In| n130
+  n140 -->|In| n137
+  n141 -->|Serves| n45
+  n142 -->|Serves| n45
+  n142 -->|Applied by| n132
+  n142 -->|Applied by| n139
+  n142 -->|Applied by| n140
+  n143 -->|Written in| n144
   classDef held fill:#e1f1e7,stroke:#26734a,color:#17202a
   classDef blocked fill:#fbf0d9,stroke:#9a6200,color:#17202a
   classDef violated fill:#f9e3e1,stroke:#ad2a22,color:#17202a

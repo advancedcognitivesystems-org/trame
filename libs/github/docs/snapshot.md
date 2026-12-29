@@ -137,9 +137,9 @@ Function · `KeyPublishedOnGitHub` · **held**
 Function · `LoginPrepared` · **held**
 
 - Owner: trame
-- Parameters: { places: std/repository.TokenPlaces, github: access.GitHubForJoining, identities: std/repository.IdentityPlaces, api: std/repository.GitHubRepositoryApi, references: std/engine.ReferenceSyntax, texts: std/algebra.Texts, say: access.GitHubAccessWords }
+- Parameters: { places: std/repository.TokenPlaces, github: access.GitHubForJoining, identities: std/repository.IdentityPlaces, api: repository.GitHubRepositoryApi, references: std/engine.ReferenceSyntax, texts: std/algebra.Texts, say: access.GitHubAccessWords }
 - Serves: GitHub, a provider
-- Depends on: GitHub, for a person who joins, What the library says of a person's access on GitHub
+- Depends on: GitHub, for a person who joins, GitHub's API for a repository, What the library says of a person's access on GitHub
 
 ### What the library says of a person's access on GitHub
 
@@ -153,25 +153,25 @@ Message catalog · `GitHubAccessWords`
 Implementation · `GitHubAccess`
 
 - Owner: trame
-- Parameters: { places: std/repository.TokenPlaces, decided: std/repository.MembersDecided, judged: std/repository.AccessJudged, identities: std/repository.IdentityPlaces, api: std/repository.GitHubRepositoryApi, tokens: access.GitHubTokens, roles: members.GitHubRoles, cli: std/system.NodeCli, events: std/system.NodeEvents, exit: std/system.ExitStatus, texts: std/algebra.Texts, counts: std/algebra.Counts, sequences: std/algebra.Sequences, values: std/algebra.ValueTypes, file: std/text.TextFile, say: access.GitHubAccessWords }
-- Depends on: A token on GitHub's API, A repository's roles on GitHub, What the library says of a person's access on GitHub
+- Parameters: { places: std/repository.TokenPlaces, decided: std/repository.MembersDecided, judged: std/repository.AccessJudged, identities: std/repository.IdentityPlaces, api: repository.GitHubRepositoryApi, tokens: access.GitHubTokens, roles: members.GitHubRoles, cli: std/system.NodeCli, events: std/system.NodeEvents, exit: std/system.ExitStatus, texts: std/algebra.Texts, counts: std/algebra.Counts, sequences: std/algebra.Sequences, values: std/algebra.ValueTypes, file: std/text.TextFile, say: access.GitHubAccessWords }
+- Depends on: GitHub's API for a repository, A token on GitHub's API, A repository's roles on GitHub, What the library says of a person's access on GitHub
 
 ### GitHub, for a person who joins, by its command line
 
 Implementation · `JoiningByGitHubsCommandLine`
 
 - Owner: trame
-- Parameters: { api: std/repository.GitHubRepositoryApi, tokens: access.GitHubTokens, logging: access.GitHubLoggingIn, cli: std/system.NodeCli, events: std/system.NodeEvents, exit: std/system.ExitStatus, texts: std/algebra.Texts, values: std/algebra.ValueTypes }
+- Parameters: { api: repository.GitHubRepositoryApi, tokens: access.GitHubTokens, logging: access.GitHubLoggingIn, cli: std/system.NodeCli, events: std/system.NodeEvents, exit: std/system.ExitStatus, texts: std/algebra.Texts, values: std/algebra.ValueTypes }
 - Implements: GitHub, for a person who joins
-- Depends on: A token on GitHub's API, Logins and keys by GitHub's command line
+- Depends on: GitHub's API for a repository, A token on GitHub's API, Logins and keys by GitHub's command line
 
 ### The token GitHub's command line holds
 
 Implementation · `TokenOfGitHubsCommandLine`
 
 - Owner: trame
-- Parameters: { api: std/repository.GitHubRepositoryApi, tokens: access.GitHubTokens, cli: std/system.NodeCli, events: std/system.NodeEvents, exit: std/system.ExitStatus, texts: std/algebra.Texts, say: access.GitHubAccessWords }
-- Depends on: A token on GitHub's API, What the library says of a person's access on GitHub
+- Parameters: { api: repository.GitHubRepositoryApi, tokens: access.GitHubTokens, cli: std/system.NodeCli, events: std/system.NodeEvents, exit: std/system.ExitStatus, texts: std/algebra.Texts, say: access.GitHubAccessWords }
+- Depends on: GitHub's API for a repository, A token on GitHub's API, What the library says of a person's access on GitHub
 
 ### GitHub's users, by its public API
 
@@ -220,8 +220,8 @@ Architecture decision · `MembersByGitHubsCommandLine`
 Implementation · `MembersOnGitHub`
 
 - Owner: trame
-- Parameters: { api: std/repository.GitHubRepositoryApi, collaborators: members.GitHubCollaborators, roles: members.GitHubRoles, places: std/repository.IdentityPlaces, cli: std/system.NodeCli, events: std/system.NodeEvents, exit: std/system.ExitStatus, texts: std/algebra.Texts }
-- Depends on: A repository's collaborators on GitHub, A repository's roles on GitHub
+- Parameters: { api: repository.GitHubRepositoryApi, collaborators: members.GitHubCollaborators, roles: members.GitHubRoles, places: std/repository.IdentityPlaces, cli: std/system.NodeCli, events: std/system.NodeEvents, exit: std/system.ExitStatus, texts: std/algebra.Texts }
+- Depends on: GitHub's API for a repository, A repository's collaborators on GitHub, A repository's roles on GitHub
 
 ## GitHub · Packages
 
@@ -255,9 +255,9 @@ Package · `Language`
 
 - Owner: trame
 - Name: trame
-- Version: 188
+- Version: 189
 - How it joins the graph: language
-- Its path: ../../generations/g188
+- Its path: ../../generations/g189
 - Serves: GitHub, a provider
 
 ### The people of the repository
@@ -290,9 +290,9 @@ Package · `StandardLibrary`
 
 - Owner: trame
 - Name: std
-- Version: 0.68.0
+- Version: 0.69.0
 - How it joins the graph: library
-- Its path: ../../std/releases/0.68.0
+- Its path: ../../std/releases/0.69.0
 - Serves: GitHub, a provider
 
 ## GitHub · Product
@@ -365,6 +365,168 @@ Release · `R0_5_0`
 - Language: shared
 - Serves: GitHub, a provider
 
+### Version 0.6.0
+
+Release · `R0_6_0`
+
+- Released by: trame
+- Version: 0.6.0
+- Released on: 2026-12-29
+- What changes: GitHub's adapters, moved from std: its API and command line for a repository (GitHubCliRepository), its pull requests and their automatic merge (GitHubCliPullRequests, AutoMergeByGitHubCli, AutoMergeInAClaudeSession), the runs of its workflows (GitHubCliRuns), a project's history on its site (HistoryOnGitHub, PlaceOnGitHubSettings), with the standards they cite; the composition GitHubFromAMachine (ADR AdaptersOfGitHub, GitHubTakenWhole)
+- Fingerprint: de176cb51dc57b3d
+- Language: shared
+- Serves: GitHub, a provider
+
+## GitHub · Repository
+
+### GitHub's ways of asking a merge once it holds
+
+Standard · `GitHubAutoMerge`
+
+- Maintained by: trame
+- Source: GitHub CLI manual: gh pr merge (--auto, --merge, --squash, --rebase, --repo); the proxy of a Claude Code session, answering a call to GraphQL: PUT /repos/{owner}/{repo}/pulls/{n}/ccr/auto_merge
+- Address: https://cli.github.com/manual/gh_pr_merge
+- Constants: { pr: { value: pr, meaning: The commands of pull requests }, merge: { value: merge, meaning: Merges one, or asks it merged }, auto: { value: --auto, meaning: Once it holds: its checks passed }, byMerge: { value: --merge, meaning: By a merge commit }, bySquash: { value: --squash, meaning: Squashed into one commit }, byRebase: { value: --rebase, meaning: Its commits rebased }, repo: { value: --repo, meaning: The repository, owner/name }, route: { value: /ccr/auto_merge, meaning: After the pull request: the route of the proxy that asks GitHub to merge it once it holds }, method: { value: merge_method, meaning: How it is merged, in the body of that route } }
+- Serves: GitHub, a provider
+
+### GitHub's history of a path
+
+Standard · `GitHubCommitsOfAPath`
+
+- Maintained by: trame
+- Source: GitHub Docs, Differences between commit views (the history of a file or directory: the commits of a branch that changed it)
+- Address: https://docs.github.com/en/pull-requests/committing-changes-to-your-project/viewing-and-comparing-commits/differences-between-commit-views
+- Constants: { site: { value: https://github.com, meaning: GitHub's site, before the repository's owner and name }, name: { value: GitHub, meaning: What the place is called }, commits: { value: commits, meaning: After the repository, before the branch: the commits of the branch }, separator: { value: /, meaning: Between the steps of an address } }
+- Serves: GitHub, a provider
+
+### GitHub's API for pull requests
+
+Standard · `GitHubPullRequestsApi`
+
+- Maintained by: trame
+- Source: GitHub REST API: Pulls (List pull requests: head, state; Create a pull request: title, head, base, body; number, html_url; Get a pull request: head.ref, head.sha, base.ref, state; List pull requests files: filename; Merge a pull request: merge_method), Checks (List check runs for a Git reference: check_runs, name, status, conclusion); GitHub CLI manual: gh api (--method, --input, a query)
+- Address: https://docs.github.com/en/rest/pulls/pulls
+- Constants: { pulls: { value: /pulls, meaning: After the repository: its pull requests }, query: { value: ?, meaning: Opens the parameters of a call }, and: { value: &, meaning: Between two parameters }, equals: { value: =, meaning: Between a parameter and its value }, head: { value: head, meaning: The branch a pull request brings, owner:branch when listed }, owner: { value: :, meaning: Between the owner and the branch, in head }, state: { value: state, meaning: Which pull requests are listed }, openState: { value: open, meaning: Those still open }, base: { value: base, meaning: The branch it goes into }, title: { value: title, meaning: Its title }, body: { value: body, meaning: What it says }, number: { value: number, meaning: Its number in the repository }, url: { value: html_url, meaning: Where a person opens it }, ref: { value: ref, meaning: The name of a branch, in head and base }, sha: { value: sha, meaning: A commit, by its hash }, files: { value: /files, meaning: After a pull request: the files it changes }, filename: { value: filename, meaning: The path of a file it changes }, merging: { value: /merge, meaning: After a pull request: merges it }, method: { value: merge_method, meaning: How it is merged }, commits: { value: /commits, meaning: After the repository: its commits }, checkRuns: { value: /check-runs, meaning: After a commit: the checks run on it }, runs: { value: check_runs, meaning: The checks listed }, name: { value: name, meaning: A check's name }, status: { value: status, meaning: Whether a check still runs }, completed: { value: completed, meaning: A check that ended }, conclusion: { value: conclusion, meaning: How a check ended }, success: { value: success, meaning: A check that passed }, skipped: { value: skipped, meaning: A check that did not need to run: it does not keep a merge }, perPage: { value: per_page, meaning: How many are listed at once }, page: { value: page, meaning: Which page of a list, from the first }, first: { value: 1, meaning: The first page }, most: { value: 100, meaning: The most a page lists } }
+- Serves: GitHub, a provider
+
+### GitHub's API for a repository
+
+Standard · `GitHubRepositoryApi`
+
+- Maintained by: trame
+- Source: GitHub REST API: Repositories (Get, Update a repository), Rules (Get rules for a branch; Get, Create and Update a repository ruleset), Pages (Get, Create a GitHub Pages site, build_type workflow), Deployment environments (Get, Create or update an environment: reviewers, deployment_branch_policy), Deployment branch policies (List, Create), Users (Get a user); GitHub CLI manual: gh api (--method, --input)
+- Address: https://docs.github.com/en/rest/repos/rules
+- Constants: { program: { value: gh, meaning: GitHub's command line, with the token of the person who runs it }, api: { value: api, meaning: Calls GitHub's API }, method: { value: --method, meaning: The method of the call }, patch: { value: PATCH, meaning: Changes what it names }, post: { value: POST, meaning: Creates }, put: { value: PUT, meaning: Replaces }, input: { value: --input, meaning: The body of the call, read from a file }, standardInput: { value: -, meaning: As a file: what the command is given }, repos: { value: repos/, meaning: Before the repository, owner/name }, rulesets: { value: /rulesets, meaning: After it: its rulesets }, branchRules: { value: /rules/branches/, meaning: After it, before a branch: the rules in force on the branch }, pages: { value: /pages, meaning: After it: its pages }, separator: { value: /, meaning: Between the steps of a path }, allowMerge: { value: allow_merge_commit, meaning: Whether a pull request may be merged with a merge commit }, allowSquash: { value: allow_squash_merge, meaning: Whether it may be squashed }, allowRebase: { value: allow_rebase_merge, meaning: Whether it may be rebased }, allowAutoMerge: { value: allow_auto_merge, meaning: Whether GitHub may merge it once it holds, when asked }, deleteBranch: { value: delete_branch_on_merge, meaning: Whether its branch is deleted once merged }, name: { value: name, meaning: The name of a ruleset }, target: { value: target, meaning: What a ruleset protects }, branchTarget: { value: branch, meaning: Branches }, enforcement: { value: enforcement, meaning: Whether a ruleset applies }, active: { value: active, meaning: It applies }, conditions: { value: conditions, meaning: Which branches it protects }, refName: { value: ref_name, meaning: By their names }, include: { value: include, meaning: Those it protects }, exclude: { value: exclude, meaning: Those it leaves out }, heads: { value: refs/heads/, meaning: Before a branch's name }, rules: { value: rules, meaning: Its rules }, type: { value: type, meaning: The kind of a rule }, parameters: { value: parameters, meaning: What a rule is given }, deletion: { value: deletion, meaning: The branch is never deleted }, nonFastForward: { value: non_fast_forward, meaning: The branch is never rewritten }, pullRequest: { value: pull_request, meaning: The branch receives nothing but pull requests }, approvals: { value: required_approving_review_count, meaning: How many approvals a pull request needs }, dismissStale: { value: dismiss_stale_reviews_on_push, meaning: Whether a push dismisses the approvals given (GitHub's default: no) }, codeOwners: { value: require_code_owner_review, meaning: Whether the owners of the files changed must approve (GitHub's default: no) }, lastPush: { value: require_last_push_approval, meaning: Whether the last push needs an approval of its own (GitHub's default: no) }, threads: { value: required_review_thread_resolution, meaning: Whether every thread of the review must be resolved (GitHub's default: no) }, methods: { value: allowed_merge_methods, meaning: How a pull request may be merged }, statusChecks: { value: required_status_checks, meaning: The checks a pull request must pass }, strict: { value: strict_required_status_checks_policy, meaning: Whether the branch must be up to date with the main one first }, context: { value: context, meaning: A check, by the name of the job that runs it }, buildType: { value: build_type, meaning: How the pages are built }, workflow: { value: workflow, meaning: By a workflow }, id: { value: id, meaning: The identifier of a ruleset, or of a user }, environments: { value: /environments/, meaning: After the repository, before an environment's name: a deployment environment }, branchPolicies: { value: /deployment-branch-policies, meaning: After an environment: the branches it deploys from }, users: { value: users/, meaning: Before a login: a user of GitHub }, reviewers: { value: reviewers, meaning: Who must approve a job that deploys to an environment }, reviewer: { value: reviewer, meaning: In a rule that protects an environment: one who approves }, user: { value: User, meaning: The type of a reviewer who is a person }, login: { value: login, meaning: A user's login }, protectionRules: { value: protection_rules, meaning: What protects an environment, as GitHub gives it }, branchPolicy: { value: deployment_branch_policy, meaning: From which branches an environment deploys }, protectedBranches: { value: protected_branches, meaning: Whether it deploys from every protected branch }, customPolicies: { value: custom_branch_policies, meaning: Whether it deploys from the branches its policies name }, policies: { value: branch_policies, meaning: The policies listed, as GitHub gives them } }
+- Serves: GitHub, a provider
+
+### GitHub's runs, listed and run again
+
+Standard · `GitHubRunsAgain`
+
+- Maintained by: trame
+- Source: GitHub CLI manual: gh run list (--workflow, --limit, --json, its fields databaseId and conclusion); gh run rerun (--failed)
+- Address: https://cli.github.com/manual/gh_run_rerun
+- Constants: { list: { value: list, meaning: Lists a repository's runs, newest first }, workflow: { value: --workflow, meaning: The runs of one workflow, named by its file }, limit: { value: --limit, meaning: How many runs are listed }, newest: { value: 1, meaning: The newest run alone }, json: { value: --json, meaning: The fields of each run, written as JSON }, separator: { value: ,, meaning: Separates the fields asked }, id: { value: databaseId, meaning: The field that holds a run's number }, conclusion: { value: conclusion, meaning: The field that says how a run ended, empty while it runs }, failure: { value: failure, meaning: The conclusion of a run that failed }, rerun: { value: rerun, meaning: Runs a run again }, failed: { value: --failed, meaning: Only the jobs that failed } }
+- Serves: GitHub, a provider
+
+### GitHub's runs and attestations
+
+Standard · `GitHubRunsCli`
+
+- Maintained by: trame
+- Source: GitHub CLI manual: gh run download (--repo, --pattern, --dir); gh attestation verify (--repo)
+- Address: https://cli.github.com/manual/gh_attestation_verify
+- Constants: { program: { value: gh, meaning: GitHub's command line, with the token of whoever runs it }, run: { value: run, meaning: The runs of workflows }, download: { value: download, meaning: Downloads a run's artefacts, each into a directory named after it }, repo: { value: --repo, meaning: The repository, owner/name }, pattern: { value: --pattern, meaning: The artefacts whose names match, as a glob }, dir: { value: --dir, meaning: Where they are downloaded }, attestation: { value: attestation, meaning: The attestations of artefacts }, verify: { value: verify, meaning: Verifies a file's attestation: it ends well when GitHub attested it for the repository }, any: { value: *, meaning: In a pattern of names, any characters (a glob, as gh run download --pattern reads it) }, prefix: { value: trame-run-, meaning: Before the name of the directory a run is downloaded into, in the machine's temporary directory } }
+- Serves: GitHub, a provider
+
+### GitHub's adapters, in GitHub's library
+
+Architecture decision · `AdaptersOfGitHub` · **held**
+
+- Decided by: trame
+- Context: std held GitHub's API and command line beside its ports: every project read GitHub's words through std, and another forge would have been a second provider in the same library.
+- Consequences: libs/github holds GitHub's adapters of std's ports (GitHubCliRepository, GitHubCliPullRequests, AutoMergeByGitHubCli, AutoMergeInAClaudeSession, GitHubCliRuns, HistoryOnGitHub) and the standards they cite; std keeps the ports and their realizations in memory, and a project chooses the adapters from libs/github where it runs.
+- Rejected: std re-exporting them for a version, decided by ghalaax on 29 December: every project of the repository moved at once; The pure ones left in std, decided by ghalaax on 29 December: what speaks GitHub's words is GitHub's library's
+- Serves: GitHub, a provider
+- Applied by: GitHub's command line, GitHub's pull requests, by its command line, The automatic merge, by GitHub's command line, The automatic merge, in a session of Claude Code, GitHub's command line, for runs, A project's history on GitHub, Where a project is on GitHub, GitHub, from a machine
+
+### GitHub, taken whole
+
+Architecture decision · `GitHubTakenWhole`
+
+- Decided by: trame
+- Context: libs/npm's composition reads the runs of a project's workflows through std's port Runs and chooses no provider: each project says where its workflows run.
+- Consequences: A project whose workflows run on GitHub takes GitHubFromAMachine where its commands run, by a choice of its own, and adopts this decision.
+- Rejected: libs/npm choosing GitHub's runs, libs/npm would depend on libs/github, which takes libs/npm's composition to publish itself
+- Serves: GitHub, a provider
+- Applied by: GitHub, from a machine
+
+### Where a project is on GitHub
+
+Port · `PlaceOnGitHubSettings`
+
+- Owner: trame
+- Declared effects: 
+
+### A project's history on GitHub
+
+Function · `HistoryOnGitHub` · **held**
+
+- Owner: trame
+- Parameters: { place: repository.PlaceOnGitHubSettings, github: repository.GitHubCommitsOfAPath }
+- Serves: GitHub, a provider
+- Depends on: Where a project is on GitHub, GitHub's history of a path
+
+### The automatic merge, by GitHub's command line
+
+Implementation · `AutoMergeByGitHubCli`
+
+- Owner: trame
+- Parameters: { auto: repository.GitHubAutoMerge, repos: repository.GitHubRepositoryApi, methods: std/repository.MergeMethods, cli: std/system.NodeCli, events: std/system.NodeEvents, exit: std/system.ExitStatus }
+- Depends on: GitHub's ways of asking a merge once it holds, GitHub's API for a repository
+
+### The automatic merge, in a session of Claude Code
+
+Implementation · `AutoMergeInAClaudeSession`
+
+- Owner: trame
+- Parameters: { auto: repository.GitHubAutoMerge, repos: repository.GitHubRepositoryApi, api: repository.GitHubPullRequestsApi, cli: std/system.NodeCli, events: std/system.NodeEvents, exit: std/system.ExitStatus, texts: std/algebra.Texts }
+- Depends on: GitHub's ways of asking a merge once it holds, GitHub's API for a repository, GitHub's API for pull requests
+
+### GitHub's pull requests, by its command line
+
+Implementation · `GitHubCliPullRequests`
+
+- Owner: trame
+- Parameters: { repos: repository.GitHubRepositoryApi, api: repository.GitHubPullRequestsApi, cli: std/system.NodeCli, events: std/system.NodeEvents, exit: std/system.ExitStatus, texts: std/algebra.Texts, values: std/algebra.ValueTypes, merging: std/repository.AutoMerge }
+- Depends on: GitHub's API for a repository, GitHub's API for pull requests
+
+### GitHub's command line
+
+Implementation · `GitHubCliRepository`
+
+- Owner: trame
+- Parameters: { api: repository.GitHubRepositoryApi, compared: std/repository.RepositoryCompared, patience: std/repository.ReadBackPatience, time: std/measures.Time, cli: std/system.NodeCli, events: std/system.NodeEvents, exit: std/system.ExitStatus, methods: std/repository.MergeMethods, counts: std/algebra.Counts, texts: std/algebra.Texts, values: std/algebra.ValueTypes }
+- Depends on: GitHub's API for a repository
+
+### GitHub's command line, for runs
+
+Implementation · `GitHubCliRuns`
+
+- Owner: trame
+- Parameters: { gh: repository.GitHubRunsCli, again: repository.GitHubRunsAgain, named: std/repository.EvidenceArtefacts, sha: std/algorithms.Sha256, cli: std/system.NodeCli, events: std/system.NodeEvents, exit: std/system.ExitStatus, encodings: std/system.NodeEncodings, texts: std/algebra.Texts }
+- Depends on: GitHub's runs and attestations, GitHub's runs, listed and run again
+
+### GitHub, from a machine
+
+Technical choice · `GitHubFromAMachine`
+
+- Decided by: trame
+- Context: Every library publishes on npm with libs/npm's command, whose npm-trust reads the runs of the library's workflows: on GitHub, by its command line.
+- Rejected: The choice written by each project, the same adapter everywhere, copied, to keep in step with the library by hand
+- Chooses: GitHub's command line, for runs
+- Serves: GitHub, a provider
+
 ## GitHub · Scenarios
 
 ### A person whose commits GitHub verifies
@@ -373,6 +535,13 @@ Decision · `AddressSamples`
 
 - Decided by: trame
 - Value: { person: { handle: ada, identities: { github: ada }, keys: ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAdaAdaAdaAdaAdaAdaAdaAdaAdaAdaAdaAdaAdaAda, tokens: {  }, today: 2026-12-28 }, id: 7, given: 7+ada@users.noreply.github.com, other: ada@example.org }
+
+### Where the scenarios' project is on GitHub
+
+Decision · `HistorySamples`
+
+- Decided by: trame
+- Value: { place: { repository: owner/project, branch: main, path: libs/a-library/docs }, url: https://github.com/owner/project/commits/main/libs/a-library/docs, name: GitHub }
 
 ### Someone who joins on GitHub
 
@@ -401,7 +570,7 @@ Architecture decision · `PlayedInMemory` · **held**
 - Consequences: The scenarios choose UsersInMemory and std's GitSettingsInMemory in Test, and reach doctor's and join's add-ons through their extension points, as a project that takes them does.
 - Rejected: GitHub's API in the scenarios, a build would need the network, and its answers would change with GitHub
 - Serves: GitHub, a provider
-- Applied by: The language's judgment, in the scenarios, In memory, Asked and prepared, in the scenarios, gh's login and the keys published, in the scenarios
+- Applied by: The language's judgment, in the scenarios, In memory, Asked and prepared, in the scenarios, gh's login and the keys published, in the scenarios, The history, on GitHub, in the scenarios
 
 ### GitHub's command line, as a scenario keeps it.
 
@@ -422,10 +591,20 @@ Port · `UsersKept`
 Function · `GitHubHere` · **held**
 
 - Owner: trame
-- Parameters: { api: std/repository.GitHubRepositoryApi, say: access.GitHubAccessWords }
+- Parameters: { api: repository.GitHubRepositoryApi, say: access.GitHubAccessWords }
 - Serves: GitHub, a provider
 - Implements: GitHub, for a person who joins, GitHub's command line, as a scenario keeps it.
-- Depends on: What the library says of a person's access on GitHub
+- Depends on: GitHub's API for a repository, What the library says of a person's access on GitHub
+
+### Where the scenarios' project is on GitHub, as its settings say
+
+Function · `PlaceOfTheScenarios` · **held**
+
+- Owner: trame
+- Parameters: { data: scenarios.HistorySamples }
+- Serves: GitHub, a provider
+- Implements: Where a project is on GitHub
+- Depends on: Where the scenarios' project is on GitHub
 
 ### GitHub's users in memory
 
@@ -438,6 +617,13 @@ Function · `UsersInMemory` · **held**
 ### What the scenario of the address checks
 
 Message catalog · `AddressChecks`
+
+- Owner: trame
+- Written in: The language the library's words are written in.
+
+### What the scenario of the history checks
+
+Message catalog · `HistoryChecks`
 
 - Owner: trame
 - Written in: The language the library's words are written in.
@@ -458,12 +644,21 @@ Technical choice · `AddressAskedAndPrepared` · **held**
 - In: Test
 - Serves: GitHub, a provider
 
+### The history, on GitHub, in the scenarios
+
+Technical choice · `HistoryHere` · **held**
+
+- Decided by: trame
+- Chooses: A project's history on GitHub
+- In: Test
+- Serves: GitHub, a provider
+
 ### In memory
 
 Technical choice · `InMemory` · **held**
 
 - Decided by: trame
-- Chooses: GitHub's users in memory
+- Chooses: GitHub's users in memory, Where the scenarios' project is on GitHub, as its settings say
 - In: Test
 - Serves: GitHub, a provider
 
@@ -501,15 +696,25 @@ Scenario · `AddressAsGitHubVerifies` · **held**
 - In: Test
 - Depends on: The accounts a scenario keeps., A person whose commits GitHub verifies, What the scenario of the address checks
 
+### A project's history on GitHub
+
+Scenario · `HistoryOnGitHubPlayed` · **held**
+
+- Owner: trame
+- Parameters: { earlier: std/tooling.EarlierVersions, data: scenarios.HistorySamples, checks: scenarios.HistoryChecks }
+- Verifies: A project's history on GitHub, Where the scenarios' project is on GitHub, as its settings say
+- In: Test
+- Depends on: Where the scenarios' project is on GitHub, What the scenario of the history checks
+
 ### Joined on GitHub, in memory
 
 Scenario · `JoinedOnGitHubInMemory` · **held**
 
 - Owner: trame
-- Parameters: { preparations: std/tooling.PersonPreparations, github: scenarios.GitHubKept, keys: signatures/seals.KeysKept, published: signatures/keys.KeysPublishedKept, places: std/repository.TokenPlaces, api: std/repository.GitHubRepositoryApi, identities: std/repository.IdentityPlaces, title: access.SigningKeyTitle, data: scenarios.JoinSamples, checks: scenarios.JoinChecks }
+- Parameters: { preparations: std/tooling.PersonPreparations, github: scenarios.GitHubKept, keys: signatures/seals.KeysKept, published: signatures/keys.KeysPublishedKept, places: std/repository.TokenPlaces, api: repository.GitHubRepositoryApi, identities: std/repository.IdentityPlaces, title: access.SigningKeyTitle, data: scenarios.JoinSamples, checks: scenarios.JoinChecks }
 - Verifies: A person's login and token on GitHub, prepared, A person's signing key, published on GitHub, GitHub's command line in memory
 - In: Test
-- Depends on: GitHub's command line, as a scenario keeps it., What a signing key is called on GitHub, Someone who joins on GitHub, What the scenario of joining on GitHub checks
+- Depends on: GitHub's command line, as a scenario keeps it., GitHub's API for a repository, What a signing key is called on GitHub, Someone who joins on GitHub, What the scenario of joining on GitHub checks
 
 ## GitHub · SDLC
 
@@ -607,7 +812,7 @@ Architecture decision · `TakenFromTheLibraries` · **unknown**
 - Context: Every project runs the commands of libs/commands and shows its graph in libs/documents' page: the libraries compose what these need, with their reasons.
 - Consequences: The project takes each composition whole in its environments; what a release of a library adds reaches it with the release.
 - Serves: GitHub, a provider
-- Applied by: What the libraries offer, taken: CommandsOnAMachine, What the libraries offer, taken: ThePageInABrowser, What libs/npm offers, taken: PublishedFromAMachine
+- Applied by: What the libraries offer, taken: CommandsOnAMachine, What the libraries offer, taken: ThePageInABrowser, What libs/npm offers, taken: PublishedFromAMachine, What libs/github offers itself, taken: GitHubFromAMachine
 
 ### commands
 
@@ -615,9 +820,9 @@ Package · `commandsLibrary`
 
 - Owner: trame
 - Name: commands
-- Version: 0.10.0
+- Version: 0.11.0
 - How it joins the graph: library
-- Its path: ../commands/releases/0.10.0
+- Its path: ../commands/releases/0.11.0
 - Serves: GitHub, a provider
 
 ### documents
@@ -637,9 +842,9 @@ Package · `npmLibrary`
 
 - Owner: trame
 - Name: npm
-- Version: 0.6.0
+- Version: 0.7.0
 - How it joins the graph: library
-- Its path: ../npm/releases/0.6.0
+- Its path: ../npm/releases/0.7.0
 - Serves: GitHub, a provider
 
 ### What the libraries offer, taken: CommandsOnAMachine
@@ -648,6 +853,16 @@ Technical choice · `CommandsTaken` · **held**
 
 - Decided by: trame
 - Context: Every project runs the same commands on its own graph: the engine's own reached its modules, out of reach of any project's choice.
+- In: Local
+
+### What libs/github offers itself, taken: GitHubFromAMachine
+
+Technical choice · `GitHubTaken`
+
+- Decided by: trame
+- Context: Every library publishes on npm with libs/npm's command, whose npm-trust reads the runs of the library's workflows: on GitHub, by its command line.
+- Chooses: GitHub's command line, for runs
+- Takes: GitHub, from a machine
 - In: Local
 
 ### What the libraries offer, taken: ThePageInABrowser

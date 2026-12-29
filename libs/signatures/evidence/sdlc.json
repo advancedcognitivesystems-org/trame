@@ -1166,9 +1166,9 @@
     "fingerprint": "6ab7f6d529095ff31b6477cfaff3a5cad7f569b0973bc571387f074cd0ba4372",
     "code": "94498fe8",
     "by": "claude",
-    "engine": "ee43e1de78819161",
+    "engine": "dfa121b8c876b715",
     "signature": "attribution",
-    "seal": "87d16fbed15820d971e8a2d7281de270892792d8e80b7705bb7ef9b13503f5a9"
+    "seal": "05511dfb8099320eb41c33a2d2c3305fdd660ffeca65e7c5985c314fabc0d22f"
   },
   {
     "node": "sdlc.NpmWorkflow",
@@ -1189,9 +1189,9 @@
     "fingerprint": "234348e08923972a349778cf5dd6727fddaa6d249cc1636378cefd1437aa8c4c",
     "code": "ab34748c",
     "by": "claude",
-    "engine": "ee43e1de78819161",
+    "engine": "dfa121b8c876b715",
     "signature": "attribution",
-    "seal": "40852fdfceb8af49ddf4a3f2496dea3da02c8dffb31aebb355758c77de7b362d"
+    "seal": "d9e810dd4b47640d07be348810b4fd827a16f5132a25e397026831c1ce6071e0"
   },
   {
     "node": "sdlc.PullRequestWorkflow",
@@ -1216,6 +1216,28 @@
     "seal": "33f15a68a4340773606e45a4f52c54fda4d9ab94ae08826630642e91d804f6cb"
   },
   {
+    "node": "sdlc.RunnersWritten",
+    "at": "2026-12-29",
+    "source": "shipped",
+    "value": 1,
+    "fingerprint": "6510727e",
+    "url": "evidence/shipments/RunnersWritten-2026-12-29-6510727e.json",
+    "by": "claude",
+    "signature": "attribution",
+    "seal": "08c23281963e56ee948440e729464db81247d4a332579105c34bccb912831043"
+  },
+  {
+    "node": "sdlc.RunnersWritten",
+    "at": "2026-12-29",
+    "source": "shipped",
+    "value": 1,
+    "fingerprint": "1138d1fc",
+    "url": "evidence/shipments/RunnersWritten-2026-12-29-1138d1fc.json",
+    "by": "claude",
+    "signature": "attribution",
+    "seal": "8592d9829c3ec3cc41d10f48973dd714a2fa0a2fa6468285d4a75bd8cdb33988"
+  },
+  {
     "node": "sdlc.TheLibrary",
     "at": "2026-12-29",
     "source": "built",
@@ -1237,5 +1259,15 @@
     "by": "claude",
     "signature": "attribution",
     "seal": "ddb3842cbc33f9663c1b6e038458d6ccafa6a1a117cd3097a84ed0eb43f2dc36"
+  },
+  {
+    "node": "taken.GitHubTakenFromItsLibrary",
+    "source": "adopted",
+    "fingerprint": "ef48e574",
+    "at": "2026-12-29",
+    "value": 1,
+    "by": "claude",
+    "signature": "attribution",
+    "seal": "494ac21e68c618101a2497f69757846b601e58b842f87676a039d73cbad4762b"
   }
 ]

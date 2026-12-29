@@ -28,10 +28,10 @@ flowchart TB
 
 |  | Stage | Step | Run by | Why | Status | Latest evidence |
 |---|---|---|---|---|---|---|
-| 1 | produce | [The strategies of GitHub](sdlc.md#TheLibrary) · `src` | — | — | **unknown** | 28 December 2026 by claude  |
+| 1 | produce | [The strategies of GitHub](sdlc.md#TheLibrary) · `src` | — | — | **unknown** | 29 December 2026 by claude  |
 | 2 | prove | The foundations | itself | every shipment: no literal in a body, a sound graph | **held** |  |
-| 3 | prove | [The strategies of GitHub](sdlc.md#TheLibrary) | — | the shipment | **unknown** | 28 December 2026 by claude  |
-| 4 | record | [The next version](sdlc.md#NextVersion) | — | — | **unknown** | 28 December 2026 by claude `evidence/shipments/NextVersion-2026-12-28-25348438.json` |
+| 3 | prove | [The strategies of GitHub](sdlc.md#TheLibrary) | — | the shipment | **unknown** | 29 December 2026 by claude  |
+| 4 | record | [The next version](sdlc.md#NextVersion) | — | — | **unknown** | 29 December 2026 by claude `evidence/shipments/NextVersion-2026-12-29-b5220fab.json` |
 
 `trame ship NextVersion --by <name>`
 
@@ -64,6 +64,6 @@ flowchart TB
 | 1 | produce | [The pull requests' workflow](sdlc.md#PullRequestWorkflow) · `../../.github/workflows/github-pull-request.yml` | [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow) | — | **held** | 29 December 2026 by claude  |
 | 2 | prove | The foundations | itself | every shipment: no literal in a body, a sound graph | **held** |  |
 | 3 | prove | [The pull requests' workflow](sdlc.md#PullRequestWorkflow) | — | the shipment | **held** | 29 December 2026 by claude  |
-| 4 | record | [The files that run it elsewhere](sdlc.md#RunnersWritten) | — | — | **held** | 29 December 2026 by claude `evidence/shipments/RunnersWritten-2026-12-29-8cb06146.json` |
+| 4 | record | [The files that run it elsewhere](sdlc.md#RunnersWritten) | — | — | **held** | 29 December 2026 by claude `evidence/shipments/RunnersWritten-2026-12-29-01803efc.json` |
 
 `trame ship RunnersWritten --by <name>`

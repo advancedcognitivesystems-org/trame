@@ -1019,3 +1019,29 @@ export const R0_68_0 = release({
   language: "shared",
   serves: [CallersNamed, ChosenCommands, CitedNotCopied, KnownDesigns, RealizedOnce, SharedOperations, SharedRules, VersionsThatHold],
 })
+
+/**
+ * Version 0.68.1
+ */
+export const R0_68_1 = release({
+  owner: "trame",
+  version: "0.68.1",
+  date: "2026-12-29",
+  what: "Earlier versions where the project decides: EarlierVersionsDecided, an add-on of EarlierVersions over the settings EarlierPlace, for a history no provider reads and for a library's scenarios",
+  fingerprint: "d9d6617152a50b57",
+  language: "shared",
+  serves: [CallersNamed, ChosenCommands, CitedNotCopied, KnownDesigns, RealizedOnce, SharedOperations, SharedRules, VersionsThatHold],
+})
+
+/**
+ * Version 0.69.0
+ */
+export const R0_69_0 = release({
+  owner: "trame",
+  version: "0.69.0",
+  date: "2026-12-29",
+  what: "GitHub's adapters leave std for libs/github 0.6.0 (GitHubCliRepository, GitHubCliPullRequests, AutoMergeByGitHubCli, AutoMergeInAClaudeSession, GitHubCliRuns, HistoryOnGitHub, PlaceOnGitHubSettings); the standards they cite are repealed here; std keeps the ports and their realizations in memory, which speak no provider's words",
+  fingerprint: "a71aaab2441b19cf",
+  language: "shared",
+  serves: [CallersNamed, ChosenCommands, CitedNotCopied, KnownDesigns, RealizedOnce, SharedOperations, SharedRules, VersionsThatHold],
+})

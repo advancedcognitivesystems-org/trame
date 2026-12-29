@@ -38,17 +38,21 @@ flowchart TB
     n20["commands<br/><small>Package</small>"]:::neutral
     n21["What the libraries offer, taken: CommandsOnAMachine<br/><small>Technical choice</small>"]:::held
     n22["documents<br/><small>Package</small>"]:::neutral
-    n23["Local<br/><small>Environment</small>"]:::neutral
-    n24["npm<br/><small>Package</small>"]:::neutral
-    n25["What the libraries offer, taken: ThePageInABrowser<br/><small>Technical choice</small>"]:::held
-    n26["What libs/npm offers, taken: PublishedFromAMachine<br/><small>Technical choice</small>"]:::unknown
-    n27["Taken from the libraries<br/><small>Architecture decision</small>"]:::unknown
+    n23["github<br/><small>Package</small>"]:::neutral
+    n24["What libs/github offers, taken: GitHubFromAMachine<br/><small>Technical choice</small>"]:::neutral
+    n25["GitHub taken from its library<br/><small>Architecture decision</small>"]:::neutral
+    n26["Local<br/><small>Environment</small>"]:::neutral
+    n27["npm<br/><small>Package</small>"]:::neutral
+    n28["What the libraries offer, taken: ThePageInABrowser<br/><small>Technical choice</small>"]:::held
+    n29["What libs/npm offers, taken: PublishedFromAMachine<br/><small>Technical choice</small>"]:::unknown
+    n30["signatures<br/><small>Package</small>"]:::neutral
+    n31["Taken from the libraries<br/><small>Architecture decision</small>"]:::unknown
   end
   subgraph vectors["Geometry · Vectors"]
-    n28["The axes<br/><small>Decision</small>"]:::neutral
-    n29["The tolerance<br/><small>Decision</small>"]:::neutral
-    n30["Vectors<br/><small>Algebraic structure</small>"]:::held
-    n31["A vector is three numbers<br/><small>Architecture decision</small>"]:::held
+    n32["The axes<br/><small>Decision</small>"]:::neutral
+    n33["The tolerance<br/><small>Decision</small>"]:::neutral
+    n34["Vectors<br/><small>Algebraic structure</small>"]:::held
+    n35["A vector is three numbers<br/><small>Architecture decision</small>"]:::held
   end
   n0 -->|Written with| n1
   n0 -->|Serves| n7
@@ -71,22 +75,27 @@ flowchart TB
   n18 -->|Its obligations| n15
   n18 -->|Its obligations| n16
   n20 -->|Serves| n7
-  n21 -->|In| n23
+  n21 -->|In| n26
   n22 -->|Serves| n7
-  n24 -->|Serves| n7
-  n25 -->|In| n19
-  n26 -->|In| n23
+  n23 -->|Serves| n7
+  n24 -->|In| n26
+  n25 -->|Serves| n7
+  n25 -->|Applied by| n24
   n27 -->|Serves| n7
-  n27 -->|Applied by| n21
-  n27 -->|Applied by| n25
-  n27 -->|Applied by| n26
+  n28 -->|In| n19
+  n29 -->|In| n26
   n30 -->|Serves| n7
-  n30 -->|Depends on| n28
-  n30 -->|Depends on| n29
-  n30 -->|Depends on| n0
   n31 -->|Serves| n7
-  n31 -->|Applied by| n30
-  n31 -->|Applied by| n0
+  n31 -->|Applied by| n21
+  n31 -->|Applied by| n28
+  n31 -->|Applied by| n29
+  n34 -->|Serves| n7
+  n34 -->|Depends on| n32
+  n34 -->|Depends on| n33
+  n34 -->|Depends on| n0
+  n35 -->|Serves| n7
+  n35 -->|Applied by| n34
+  n35 -->|Applied by| n0
   classDef held fill:#e1f1e7,stroke:#26734a,color:#17202a
   classDef blocked fill:#fbf0d9,stroke:#9a6200,color:#17202a
   classDef violated fill:#f9e3e1,stroke:#ad2a22,color:#17202a

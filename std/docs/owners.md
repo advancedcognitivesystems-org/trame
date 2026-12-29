@@ -4,7 +4,7 @@
 
 | Owner | To decide or settle | Errors | To watch | Owns |
 |---|---|---|---|---|
-| trame | 0 | 0 | 2 | 490 |
+| trame | 0 | 0 | 2 | 491 |
 
 <a id="trame"></a>
 
@@ -212,14 +212,14 @@
 | [Version 0.66.0](releases.md#R0_66_0) | Release |  |
 | [Version 0.67.0](releases.md#R0_67_0) | Release |  |
 | [Version 0.68.0](releases.md#R0_68_0) | Release |  |
+| [Version 0.68.1](releases.md#R0_68_1) | Release |  |
+| [Version 0.69.0](releases.md#R0_69_0) | Release |  |
 | [Version 0.7.0](releases.md#R0_7_0) | Release |  |
 | [Version 0.8.0](releases.md#R0_8_0) | Release |  |
 | [Version 0.9.0](releases.md#R0_9_0) | Release |  |
 | [A person's access judged](repository.md#AccessJudged) | Function | **held** |
 | [What std says of a person's tokens](repository.md#AccessWords) | Message catalog |  |
 | [The automatic merge](repository.md#AutoMerge) | Port |  |
-| [The automatic merge, by GitHub's command line](repository.md#AutoMergeByGitHubCli) | Implementation |  |
-| [The automatic merge, in a session of Claude Code](repository.md#AutoMergeInAClaudeSession) | Implementation |  |
 | [The branches](repository.md#Branches) | Port |  |
 | [Branches kept in memory](repository.md#BranchesInMemory) | Function | **held** |
 | [The branches a scenario keeps](repository.md#BranchesKept) | Port |  |
@@ -237,22 +237,18 @@
 | [Git's configuration of the workspace](repository.md#GitConfigOfTheWorkspace) | Implementation |  |
 | [Git's configuration, read](repository.md#GitConfiguration) | Standard |  |
 | [Git's configuration written in the repository](repository.md#GitConfigWrittenLocally) | Implementation |  |
-| [GitHub's ways of asking a merge once it holds](repository.md#GitHubAutoMerge) | Standard |  |
-| [GitHub's pull requests, by its command line](repository.md#GitHubCliPullRequests) | Implementation |  |
-| [GitHub's command line](repository.md#GitHubCliRepository) | Implementation |  |
-| [GitHub's command line, for runs](repository.md#GitHubCliRuns) | Implementation |  |
-| [GitHub's history of a path](repository.md#GitHubCommitsOfAPath) | Standard |  |
+| [GitHubAutoMerge, moved to libs/github](repository.md#GitHubAutoMergeRepealed) | Repeal | in force |
+| [GitHubCommitsOfAPath, moved to libs/github](repository.md#GitHubCommitsOfAPathRepealed) | Repeal | in force |
 | [A site on GitHub Pages](repository.md#GitHubPagesSite) | Standard |  |
-| [GitHub's API for pull requests](repository.md#GitHubPullRequestsApi) | Standard |  |
-| [GitHub's API for a repository](repository.md#GitHubRepositoryApi) | Standard |  |
-| [GitHub's runs, listed and run again](repository.md#GitHubRunsAgain) | Standard |  |
-| [GitHub's runs and attestations](repository.md#GitHubRunsCli) | Standard |  |
+| [GitHubPullRequestsApi, moved to libs/github](repository.md#GitHubPullRequestsApiRepealed) | Repeal | in force |
+| [GitHubRepositoryApi, moved to libs/github](repository.md#GitHubRepositoryApiRepealed) | Repeal | in force |
+| [GitHubRunsAgain, moved to libs/github](repository.md#GitHubRunsAgainRepealed) | Repeal | in force |
+| [GitHubRunsCli, moved to libs/github](repository.md#GitHubRunsCliRepealed) | Repeal | in force |
 | [Git's settings, read where the person works](repository.md#GitReadWhereThePersonWorks) | Architecture decision | **held** |
 | [Git's settings where the person works](repository.md#GitSettings) | Port |  |
 | [Git's settings in memory](repository.md#GitSettingsInMemory) | Function | **held** |
 | [Git's settings a scenario sets](repository.md#GitSettingsKept) | Port |  |
 | [Git's settings, given where the person works](repository.md#GitSettingsWritten) | Port |  |
-| [A project's history on GitHub](repository.md#HistoryOnGitHub) | Function | **held** |
 | [A page carries its day; its history is where the repository keeps it](repository.md#HistoryWhereTheRepositoryKeepsIt) | Architecture decision | **held** |
 | [Where an identity is kept](repository.md#IdentityPlaces) | Vocabulary |  |
 | [Members compared with what the roles give](repository.md#MembersCompared) | Function | **held** |
@@ -265,7 +261,6 @@
 | [How GitHub merges a pull request](repository.md#MergeMethods) | Vocabulary |  |
 | [How a pull request is merged](repository.md#Merging) | Port |  |
 | [How a pull request merges is a strategy](repository.md#MergingAsStrategies) | Architecture decision | **held** |
-| [Where a project is on GitHub](repository.md#PlaceOnGitHubSettings) | Port |  |
 | [The platform of the members kept in memory](repository.md#PlatformInMemory) | Decision |  |
 | [The members of a platform](repository.md#PlatformMembers) | Port |  |
 | [A file only its owner reads](repository.md#PrivateFiles) | Standard |  |
@@ -325,8 +320,8 @@
 | [Git's settings kept in memory](scenarios.md#GitSettingsAsSet) | Scenario | **held** |
 | [What the scenario of git's settings checks](scenarios.md#GitSettingsChecks) | Message catalog |  |
 | [A variable of git's configuration, as a scenario sets it](scenarios.md#GitSettingsSamples) | Decision |  |
-| [The scenarios' history, on GitHub](scenarios.md#HistoryOfTheScenarios) | Technical choice | **held** |
-| [A project's history on GitHub](scenarios.md#HistoryOnGitHubPlayed) | Scenario | **held** |
+| [The scenarios' history](scenarios.md#HistoryOfTheScenarios) | Technical choice | **held** |
+| [A project's history, where it decides](scenarios.md#HistoryOnGitHubPlayed) | Scenario | **held** |
 | [How the library's scenarios run](scenarios.md#HowTheScenariosRun) | Architecture decision | **held** |
 | [In memory](scenarios.md#InMemory) | Technical choice | **held** |
 | [What the scenario of join checks](scenarios.md#JoinChecks) | Message catalog |  |
@@ -361,10 +356,10 @@
 | [What the library's scenarios check](scenarios.md#ScenarioChecks) | Message catalog |  |
 | [A command's line, in the scenarios](scenarios.md#ScenarioCommand) | Decision |  |
 | [What the library's scenarios are given](scenarios.md#ScenarioData) | Decision |  |
+| [Where the scenarios' project decides its history is](scenarios.md#ScenarioEarlierPlace) | Function | **held** |
 | [The joining of the scenarios](scenarios.md#ScenarioJoining) | Function | **held** |
 | [The language of the library's scenarios](scenarios.md#ScenarioLanguage) | Decision |  |
 | [The onboarding of the scenarios](scenarios.md#ScenarioOnboarding) | Function | **held** |
-| [Where the scenarios' project is on GitHub](scenarios.md#ScenarioPlaceOnGitHub) | Function | **held** |
 | [How the scenarios' versions are carried](scenarios.md#ScenarioPropagation) | Function | **held** |
 | [How the scenarios' pull requests are opened](scenarios.md#ScenarioPullRequests) | Function | **held** |
 | [The scenarios' settings](scenarios.md#ScenarioSettings) | Technical choice | **held** |
@@ -414,12 +409,16 @@
 | [commands](taken.md#commandsLibrary) | Package |  |
 | [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken) | Technical choice | **held** |
 | [documents](taken.md#documentsLibrary) | Package |  |
+| [github](taken.md#githubLibrary) | Package |  |
+| [What libs/github offers, taken: GitHubFromAMachine](taken.md#GitHubTaken) | Technical choice |  |
+| [GitHub taken from its library](taken.md#GitHubTakenFromItsLibrary) | Architecture decision |  |
 | [The library judges its own build](taken.md#JudgedWhereItIsMade) | Architecture decision | **held** |
 | [Judged as the language says](taken.md#LanguageJudgment) | Technical choice | **held** |
 | [Local](taken.md#Local) | Environment |  |
 | [npm](taken.md#npmLibrary) | Package |  |
 | [What the libraries offer, taken: ThePageInABrowser](taken.md#PageTaken) | Technical choice | **held** |
 | [What libs/npm offers, taken: PublishedFromAMachine](taken.md#PublishedTaken) | Technical choice | **unknown** |
+| [signatures](taken.md#signaturesLibrary) | Package |  |
 | [Taken from the libraries](taken.md#TakenFromTheLibraries) | Architecture decision | **unknown** |
 | [Positions in a file](text.md#GnuPositions) | Standard |  |
 | [Characters that do not show](text.md#InvisibleCharacters) | Standard |  |
@@ -434,7 +433,9 @@
 | [A command's line, read](tooling.md#CommandLineRead) | Function | **held** |
 | [Commands, their lines read and their answers written](tooling.md#CommandLines) | Function | **held** |
 | [Commands run in the engine](tooling.md#CommandsInTheEngine) | Implementation |  |
+| [A place of earlier versions, decided](tooling.md#EarlierPlace) | Port |  |
 | [Where the earlier versions are read](tooling.md#EarlierVersions) | Port |  |
+| [Earlier versions where the project decides](tooling.md#EarlierVersionsDecided) | Function | **held** |
 | [Project files](tooling.md#Files) | Port |  |
 | [Files kept in memory](tooling.md#FilesInMemory) | Function | **held** |
 | [Files written](tooling.md#FilesKept) | Port |  |

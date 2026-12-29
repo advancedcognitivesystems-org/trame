@@ -315,5 +315,15 @@
     "by": "claude",
     "signature": "attribution",
     "seal": "ccadbed0232eee3cfd6b3f8e35f0505a53bcb80b72c3a356980482b2c6e83820"
+  },
+  {
+    "node": "taken.GitHubTakenFromItsLibrary",
+    "source": "adopted",
+    "fingerprint": "ef48e574",
+    "at": "2026-12-29",
+    "value": 1,
+    "by": "claude",
+    "signature": "ssh",
+    "seal": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg+0iF9eZOvgoRB51NSWy/wuDUuY\nGmL8+cpw6OJwMvppIAAAAOdHJhbWUtZXZpZGVuY2UAAAAAAAAABnNoYTUxMgAAAFMAAAAL\nc3NoLWVkMjU1MTkAAABAjUobu/J2bcZ8JP52t8NwDccS8OxYfuvjkAyFJdspiVkVQDGGpQ\nPeaYV0xUldBqqf+cLof4JhCklqXSTsGYFDCw==\n-----END SSH SIGNATURE-----"
   }
 ]

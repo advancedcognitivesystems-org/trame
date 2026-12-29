@@ -62,20 +62,24 @@ flowchart TB
     n40["commands<br/><small>Package</small>"]:::neutral
     n41["What the libraries offer, taken: CommandsOnAMachine<br/><small>Technical choice</small>"]:::held
     n42["documents<br/><small>Package</small>"]:::neutral
-    n43["Local<br/><small>Environment</small>"]:::neutral
-    n44["npm<br/><small>Package</small>"]:::neutral
-    n45["What the libraries offer, taken: ThePageInABrowser<br/><small>Technical choice</small>"]:::held
-    n46["What libs/npm offers, taken: PublishedFromAMachine<br/><small>Technical choice</small>"]:::unknown
-    n47["std<br/><small>Package</small>"]:::neutral
-    n48["Taken from the libraries<br/><small>Architecture decision</small>"]:::unknown
+    n43["github<br/><small>Package</small>"]:::neutral
+    n44["What libs/github offers, taken: GitHubFromAMachine<br/><small>Technical choice</small>"]:::neutral
+    n45["GitHub taken from its library<br/><small>Architecture decision</small>"]:::neutral
+    n46["Local<br/><small>Environment</small>"]:::neutral
+    n47["npm<br/><small>Package</small>"]:::neutral
+    n48["What the libraries offer, taken: ThePageInABrowser<br/><small>Technical choice</small>"]:::held
+    n49["What libs/npm offers, taken: PublishedFromAMachine<br/><small>Technical choice</small>"]:::unknown
+    n50["signatures<br/><small>Package</small>"]:::neutral
+    n51["std<br/><small>Package</small>"]:::neutral
+    n52["Taken from the libraries<br/><small>Architecture decision</small>"]:::unknown
   end
   subgraph yaml["Continuous integration · YAML"]
-    n49["A YAML document<br/><small>Syntax element</small>"]:::held
+    n53["A YAML document<br/><small>Syntax element</small>"]:::held
   end
   n0 -->|Serves| n8
   n1 -->|Defined by| n0
   n1 -->|Depends on| n0
-  n1 -->|Depends on| n49
+  n1 -->|Depends on| n53
   n1 -->|Depends on| n4
   n1 -->|Depends on| n3
   n1 -->|Depends on| n2
@@ -118,7 +122,7 @@ flowchart TB
   n26 -->|Serves| n9
   n26 -->|Applied by| n31
   n27 -->|Ships| n36
-  n27 -->|Requires| n49
+  n27 -->|Requires| n53
   n27 -->|Requires| n38
   n27 -->|Requires| n1
   n27 -->|Follows the policy| n37
@@ -126,8 +130,8 @@ flowchart TB
   n29 -->|Runs elsewhere| n30
   n29 -->|Its writer's settings| n28
   n30 -->|Ships| n36
-  n30 -->|Programs assembled for| n43
-  n31 -->|In| n43
+  n30 -->|Programs assembled for| n46
+  n31 -->|In| n46
   n33 -->|Produced by| n1
   n33 -->|Runs elsewhere| n27
   n33 -->|Its writer's settings| n32
@@ -137,16 +141,21 @@ flowchart TB
   n37 -->|Its obligations| n35
   n38 -->|Depends on| n4
   n40 -->|Serves| n9
-  n41 -->|In| n43
+  n41 -->|In| n46
   n42 -->|Serves| n9
-  n44 -->|Serves| n9
-  n45 -->|In| n39
-  n46 -->|In| n43
+  n43 -->|Serves| n9
+  n44 -->|In| n46
+  n45 -->|Serves| n9
+  n45 -->|Applied by| n44
   n47 -->|Serves| n9
-  n48 -->|Serves| n9
-  n48 -->|Applied by| n41
-  n48 -->|Applied by| n45
-  n48 -->|Applied by| n46
+  n48 -->|In| n39
+  n49 -->|In| n46
+  n50 -->|Serves| n9
+  n51 -->|Serves| n9
+  n52 -->|Serves| n9
+  n52 -->|Applied by| n41
+  n52 -->|Applied by| n48
+  n52 -->|Applied by| n49
   classDef held fill:#e1f1e7,stroke:#26734a,color:#17202a
   classDef blocked fill:#fbf0d9,stroke:#9a6200,color:#17202a
   classDef violated fill:#f9e3e1,stroke:#ad2a22,color:#17202a

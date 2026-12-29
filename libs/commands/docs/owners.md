@@ -4,7 +4,7 @@
 
 | Owner | To decide or settle | Errors | To watch | Owns |
 |---|---|---|---|---|
-| trame | 0 | 0 | 4 | 102 |
+| trame | 0 | 0 | 5 | 107 |
 
 <a id="trame"></a>
 
@@ -13,6 +13,7 @@
 | Severity | Code | What | Where | Owner | Consequence |
 |---|---|---|---|---|---|
 | warning | `coverage-awaited` | 7 nodes of code a scenario or a rule's cases check, with branches they must run each way, and no measure of what they run that speaks of the code as it is: trame coverage measures it | evidence | trame |  |
+| warning | `adoption-stale` | What it adopts has changed since it was adopted on 10 December 2026: to adopt again (trame evidence commands.ExportedForItsDay adopted --by trame), or to decide otherwise | [An exported page carries its day](commands.md#ExportedForItsDay) | trame |  |
 | warning | `shipment-awaits` | To ship: The commands of every project is unknown | [The next version](sdlc.md#NextVersion) | trame |  |
 | warning | `shipment-awaits` | To ship: The commands of every project is unknown | [On npm](sdlc.md#OnNpm) | trame |  |
 | warning | `artifact-stale` | Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again | [The commands of every project](sdlc.md#TheLibrary) | trame |  |
@@ -53,6 +54,7 @@
 | [Version 0.1.1](releases.md#R0_1_1) | Release |  |
 | [Version 0.1.2](releases.md#R0_1_2) | Release |  |
 | [Version 0.10.0](releases.md#R0_10_0) | Release |  |
+| [Version 0.11.0](releases.md#R0_11_0) | Release |  |
 | [Version 0.2.0](releases.md#R0_2_0) | Release |  |
 | [Version 0.3.0](releases.md#R0_3_0) | Release |  |
 | [Version 0.4.0](releases.md#R0_4_0) | Release |  |
@@ -73,7 +75,7 @@
 | [In the language libs/documents decided](scenarios.md#DocumentsLanguage) | Technical choice | **held** |
 | [Figures in Mermaid and in text](scenarios.md#FiguresOfTheDocuments) | Technical choice | **held** |
 | [Builds and payloads written by hand](scenarios.md#HandWritten) | Decision |  |
-| [The small project's history, on GitHub](scenarios.md#HistoryOfTheSmallProject) | Technical choice | **held** |
+| [The small project's history](scenarios.md#HistoryOfTheSmallProject) | Technical choice | **held** |
 | [The page, as a project makes it](scenarios.md#PageAsAProjectMakesIt) | Technical choice | **held** |
 | [A page exported](scenarios.md#PageExported) | Scenario | **held** |
 | [The page's files and its reading, as on a machine](scenarios.md#PageFilesAsOnAMachine) | Technical choice | **held** |
@@ -90,7 +92,7 @@
 | [The small project, served](scenarios.md#ServedFromTheSmallProject) | Technical choice | **held** |
 | [Who owns the small project](scenarios.md#SmallOwner) | Decision |  |
 | [The small project](scenarios.md#SmallProject) | Decision |  |
-| [Where the small project is on GitHub](scenarios.md#SmallProjectOnGitHub) | Function | **held** |
+| [Where the small project's history is](scenarios.md#SmallProjectOnGitHub) | Function | **held** |
 | [A snapshot writes the graph in force](scenarios.md#SnapshotTaken) | Scenario | **held** |
 | [Test](scenarios.md#Test) | Environment |  |
 | [Which project the scenarios compile](scenarios.md#TheSmallProject) | Function | **held** |
@@ -118,8 +120,12 @@
 | [How a version is made](sdlc.md#VersionMode) | Policy |  |
 | [Browser](taken.md#Browser) | Environment |  |
 | [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken) | Technical choice | **held** |
+| [github](taken.md#githubLibrary) | Package |  |
+| [What libs/github offers, taken: GitHubFromAMachine](taken.md#GitHubTaken) | Technical choice |  |
+| [GitHub taken from its library](taken.md#GitHubTakenFromItsLibrary) | Architecture decision |  |
 | [Local](taken.md#Local) | Environment |  |
 | [npm](taken.md#npmLibrary) | Package |  |
 | [What the libraries offer, taken: ThePageInABrowser](taken.md#PageTaken) | Technical choice | **held** |
 | [What libs/npm offers, taken: PublishedFromAMachine](taken.md#PublishedTaken) | Technical choice | **unknown** |
+| [signatures](taken.md#signaturesLibrary) | Package |  |
 | [Taken from the libraries](taken.md#TakenFromTheLibraries) | Architecture decision | **unknown** |

@@ -9,7 +9,7 @@
 | Who publishes Poselia | 0 | 0 | 1 | 0 |
 | claude | 0 | 0 | 0 | 4 |
 | ghalaax | 0 | 0 | 25 | 282 |
-| trame | 0 | 0 | 1 | 2 |
+| trame | 0 | 0 | 1 | 4 |
 
 <a id="A teacher who practises"></a>
 
@@ -406,4 +406,6 @@ Nothing to decide or watch.
 | Node | Kind | State |
 |---|---|---|
 | [Approval of the axes of the mat](space.md#AxesOfTheMatApproval) | Approval |  |
+| [GitHub](packages.md#GitHubLibrary) | Package |  |
 | [The judgment](packages.md#Judgment) | Package |  |
+| [Signatures](packages.md#SignaturesLibrary) | Package |  |

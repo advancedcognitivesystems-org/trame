@@ -16,15 +16,23 @@
     },
     "commands": {
       "at": ".trame/commands",
-      "version": "0.10.0"
+      "version": "0.11.0"
     },
     "documents": {
       "at": ".trame/documents",
       "version": "0.9.1"
     },
+    "github": {
+      "at": ".trame/github",
+      "version": "0.6.0"
+    },
     "npm": {
       "at": ".trame/npm",
-      "version": "0.6.0"
+      "version": "0.7.0"
+    },
+    "signatures": {
+      "at": ".trame/signatures",
+      "version": "0.7.0"
     }
   }
 }

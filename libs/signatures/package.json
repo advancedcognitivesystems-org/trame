@@ -3,6 +3,7 @@
     "#ci/*": "./.trame/ci/src/*.ts",
     "#commands/*": "./.trame/commands/src/*.ts",
     "#documents/*": "./.trame/documents/src/*.ts",
+    "#github/*": "./.trame/github/src/*.ts",
     "#judgment/*": "./.trame/judgment/src/*.ts",
     "#machine/*": "./.trame/machine/src/*.ts",
     "#npm/*": "./.trame/npm/src/*.ts",

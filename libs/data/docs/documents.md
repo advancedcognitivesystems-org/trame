@@ -71,12 +71,15 @@ Where the entities a product keeps whole live, each under its name: a person's b
 | [Served](../.trame/commands/docs/scenarios.md#Served) | none | — |
 | [Test](../.trame/commands/docs/scenarios.md#Test) | none | — |
 | [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
+| [Test](../.trame/github/docs/scenarios.md#Test) | none | — |
 | [Strict](../.trame/judgment/docs/scenarios.md#Strict) | none | — |
 | [Test](../.trame/judgment/docs/scenarios.md#Test) | none | — |
 | [Test](../.trame/npm/docs/scenarios.md#Test) | none | — |
 | [PostgreSQL's statements](scenarios.md#PostgresStatementsOnly) | none | — |
 | [Seeded tables](scenarios.md#SeededTables) | none | — |
 | [Test](scenarios.md#Test) | [Documents kept in the preferences](#DocumentsInPreferences) | [Documents, in memory](scenarios.md#InMemory) |
+| [On the machine](../.trame/signatures/docs/scenarios.md#OnTheMachine) | none | — |
+| [Test](../.trame/signatures/docs/scenarios.md#Test) | none | — |
 | [Merged by a person](../.trame/std/docs/scenarios.md#MergingByAPerson) | none | — |
 | [Test](../.trame/std/docs/scenarios.md#Test) | none | — |
 | [Merged when it holds](../.trame/std/docs/scenarios.md#WhenItHolds) | none | — |

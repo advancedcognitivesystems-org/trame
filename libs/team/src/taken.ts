@@ -12,7 +12,7 @@ import { ThePageInABrowser, DocumentsTakenWhole } from "#documents/compositions"
  * commands
  * A library the project builds on, at the version the language's home uses.
  */
-export const commandsLibrary = pkg({ owner: "trame", packageName: "commands", version: "0.10.0", joins: "library", at: "../commands/releases/0.10.0", serves: [DeclaredOnce] })
+export const commandsLibrary = pkg({ owner: "trame", packageName: "commands", version: "0.11.0", joins: "library", at: "../commands/releases/0.11.0", serves: [DeclaredOnce] })
 
 /**
  * documents
@@ -24,7 +24,7 @@ export const documentsLibrary = pkg({ owner: "trame", packageName: "documents", 
  * std
  * A library the project builds on, at the version the language's home uses.
  */
-export const stdLibrary = pkg({ owner: "trame", packageName: "std", version: "0.68.0", joins: "library", at: "../../std/releases/0.68.0", serves: [DeclaredOnce] })
+export const stdLibrary = pkg({ owner: "trame", packageName: "std", version: "0.69.0", joins: "library", at: "../../std/releases/0.69.0", serves: [DeclaredOnce] })
 
 /**
  * Local

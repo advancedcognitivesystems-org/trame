@@ -10,10 +10,13 @@ import { port } from "#trame/kinds/port"
 import { adr } from "#trame/kinds/adr"
 import type { PersonAsked } from "#trame/kernel"
 import { Strategy, Plugin } from "#std/patterns"
+import { EarlierVersions } from "#std/tooling"
+import { HistoryOnGitHub, PlaceOnGitHubSettings, type PlaceOnGitHub } from "./repository"
 import { PersonNeeds, PersonPreparations } from "#std/tooling"
 import { KeyInMemory, KeysKept } from "#signatures/seals"
 import { KeysPublishedHere, KeysPublishedKept } from "#signatures/keys"
-import { GitSettings, GitSettingsKept, GitSettingsInMemory, GitConfiguration, GitHubRepositoryApi, TokenPlaces, IdentityPlaces } from "#std/repository"
+import { GitSettings, GitSettingsKept, GitSettingsInMemory, GitConfiguration, TokenPlaces, IdentityPlaces } from "#std/repository"
+import { GitHubRepositoryApi } from "./repository"
 import { AsTheLanguageSays } from "#judgment/hardening"
 import { GitHubAProvider } from "./product"
 import { GitHubUsers, CommitAddressOnGitHub, AddressPrepared, AddressExpected, WordsLanguage, GitHubForJoining, LoginPrepared, KeyPublishedOnGitHub, SigningKeyTitle, GitHubAccessWords } from "./access"
@@ -100,11 +103,37 @@ export const GitHubHere = fn({
 })
 
 /**
+ * Where the scenarios' project is on GitHub
+ * A library's documents in a repository on GitHub, and the commits GitHub shows of them (libs/github 0.6.0).
+ */
+export const HistorySamples = decision<{ place: PlaceOnGitHub; url: string; name: string }>({
+  owner: "trame",
+  value: {
+    place: { repository: "owner/project", branch: "main", path: "libs/a-library/docs" },
+    url: "https://github.com/owner/project/commits/main/libs/a-library/docs", name: "GitHub",
+  },
+})
+
+/**
+ * Where the scenarios' project is on GitHub, as its settings say
+ */
+export const PlaceOfTheScenarios = fn({
+  owner: "trame", implements: [PlaceOnGitHubSettings], serves: [GitHubAProvider],
+  deps: { data: HistorySamples },
+  body: ({ data }) => data.place,
+})
+
+/**
  * In memory
  * In the scenarios, GitHub's accounts, its command line, git's configuration, the key at hand and the keys published
  * are what a scenario says; doctor asks the address of the commits, join prepares it, with the login and the key.
  */
-export const InMemory = binding({ owner: "trame", chooses: [UsersInMemory, GitSettingsInMemory, KeyInMemory], environments: [Test], follows: [Strategy], serves: [GitHubAProvider] })
+export const InMemory = binding({ owner: "trame", chooses: [UsersInMemory, GitSettingsInMemory, KeyInMemory, PlaceOfTheScenarios], environments: [Test], follows: [Strategy], serves: [GitHubAProvider] })
+
+/**
+ * The history, on GitHub, in the scenarios
+ */
+export const HistoryHere = binding({ owner: "trame", chooses: [HistoryOnGitHub], environments: [Test], follows: [Plugin], serves: [GitHubAProvider] })
 
 /**
  * Asked and prepared, in the scenarios
@@ -126,7 +155,7 @@ export const PlayedInMemory = adr({
   consequences: "The scenarios choose UsersInMemory and std's GitSettingsInMemory in Test, and reach doctor's and join's add-ons through their extension points, as a project that takes them does.",
   rejected: { "GitHub's API in the scenarios": "a build would need the network, and its answers would change with GitHub" },
   serves: [GitHubAProvider],
-  appliedBy: [JudgedAsTheLanguageSays, InMemory, AddressAskedAndPrepared, TokenOfGhHere],
+  appliedBy: [JudgedAsTheLanguageSays, InMemory, AddressAskedAndPrepared, TokenOfGhHere, HistoryHere],
 })
 
 /**
@@ -311,4 +340,31 @@ export const JoiningPlayedInMemory = adr({
   rejected: { "gh in the scenarios": "a build would log someone in on GitHub" },
   serves: [GitHubAProvider],
   appliedBy: [TokenOfGhHere],
+})
+
+/**
+ * What the scenario of the history checks
+ */
+export const HistoryChecks = catalog({
+  owner: "trame",
+  language: WordsLanguage,
+  messages: () => ({
+    onGitHub: () => "a project's earlier versions are read on GitHub: the commits of its branch that changed its documents",
+  }),
+})
+
+/**
+ * A project's history on GitHub
+ * Where the scenarios say a project is on GitHub, its earlier versions are the commits of its branch that changed its
+ * documents, on GitHub's site (libs/github 0.6.0, played in std until 0.68.1).
+ */
+export const HistoryOnGitHubPlayed = scenario({
+  owner: "trame",
+  verifies: [HistoryOnGitHub, PlaceOfTheScenarios],
+  env: Test,
+  deps: { earlier: EarlierVersions, data: HistorySamples, checks: HistoryChecks },
+  body: ({ earlier, data, checks }) => async (check) => {
+    const { url, name } = data
+    check(checks.onGitHub(), JSON.stringify(earlier.map((e) => e.where())) === JSON.stringify([{ url, name }]))
+  },
 })

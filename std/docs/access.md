@@ -75,6 +75,7 @@ The caller of the body running now, and whether their audience reaches every own
 | [Served](../.trame/commands/docs/scenarios.md#Served) | none | — |
 | [Test](../.trame/commands/docs/scenarios.md#Test) | none | — |
 | [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
+| [Test](../.trame/github/docs/scenarios.md#Test) | none | — |
 | [Strict](../.trame/judgment/docs/scenarios.md#Strict) | none | — |
 | [Test](../.trame/judgment/docs/scenarios.md#Test) | none | — |
 | [Test](../.trame/npm/docs/scenarios.md#Test) | none | — |
@@ -82,6 +83,8 @@ The caller of the body running now, and whether their audience reaches every own
 | [Test](scenarios.md#Test) | [The caller kept in memory](#CallerInMemory) | [In memory](scenarios.md#InMemory) |
 | [Merged when it holds](scenarios.md#WhenItHolds) | none | — |
 | [Without formats](scenarios.md#WithoutFormats) | none | — |
+| [On the machine](../.trame/signatures/docs/scenarios.md#OnTheMachine) | none | — |
+| [Test](../.trame/signatures/docs/scenarios.md#Test) | none | — |
 | [Browser](taken.md#Browser) | none | — |
 | [Local](taken.md#Local) | none | — |
 
@@ -137,7 +140,7 @@ Whoever reaches the entry point, unidentified: on a network, anyone on it; on a 
 
 - Owner: trame
 - Serves: [Who calls, named once](product.md#CallersNamed)
-- May call: [Build](../.trame/commands/docs/commands.md#Build), [Coverage](../.trame/commands/docs/commands.md#Coverage), [Dev](../.trame/commands/docs/commands.md#Dev), [Export](../.trame/commands/docs/commands.md#Export), [Payload](../.trame/commands/docs/commands.md#Payload), [Plan](../.trame/commands/docs/commands.md#Plan), [Snapshot](../.trame/commands/docs/commands.md#Snapshot), [View](../.trame/commands/docs/commands.md#View), [Show the graph](../.trame/documents/docs/browser.md#ShowGraph), [Published on npm](../.trame/npm/docs/publication.md#PublishOnNpm), [A package's workflow, trusted again](../.trame/npm/docs/publication.md#TrustOnNpm)
+- May call: [Build](../.trame/commands/docs/commands.md#Build), [Coverage](../.trame/commands/docs/commands.md#Coverage), [Dev](../.trame/commands/docs/commands.md#Dev), [Export](../.trame/commands/docs/commands.md#Export), [Payload](../.trame/commands/docs/commands.md#Payload), [Plan](../.trame/commands/docs/commands.md#Plan), [Snapshot](../.trame/commands/docs/commands.md#Snapshot), [View](../.trame/commands/docs/commands.md#View), [Show the graph](../.trame/documents/docs/browser.md#ShowGraph), [Published on npm](../.trame/npm/docs/publication.md#PublishOnNpm), [A package's workflow, trusted again](../.trame/npm/docs/publication.md#TrustOnNpm), [Keys](../.trame/signatures/docs/published.md#KeysOfTheActors)
 
 <a id="TheOperators"></a>
 

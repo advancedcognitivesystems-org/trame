@@ -65,8 +65,60 @@
     "product.GitHubAProvider": {
       "statement": "8648ed72"
     },
+    "repository.AdaptersOfGitHub": {
+      "statement": "31924724",
+      "context": "248214a5",
+      "consequences": "ed8efa7f",
+      "rejected": "79e7f2a3"
+    },
+    "repository.GitHubAutoMerge": {
+      "statement": "61349142",
+      "constants": "35351c90",
+      "source": "81c45874",
+      "url": "087096ab"
+    },
+    "repository.GitHubCommitsOfAPath": {
+      "statement": "d41d4370",
+      "constants": "38af21e1",
+      "source": "e09592cf",
+      "url": "ee671c8f"
+    },
+    "repository.GitHubPullRequestsApi": {
+      "statement": "edfff48f",
+      "constants": "25cb5e9d",
+      "source": "d2bd8f6f",
+      "url": "08a1ce42"
+    },
+    "repository.GitHubRepositoryApi": {
+      "statement": "12ad6e49",
+      "constants": "568c56a8",
+      "source": "7b49950b",
+      "url": "a1100864"
+    },
+    "repository.GitHubRunsAgain": {
+      "statement": "c578af18",
+      "constants": "635f650c",
+      "source": "d668f3ad",
+      "url": "f871ba16"
+    },
+    "repository.GitHubRunsCli": {
+      "statement": "41f668c2",
+      "constants": "94858331",
+      "source": "666fe7bc",
+      "url": "f076d068"
+    },
+    "repository.GitHubTakenWhole": {
+      "statement": "354de518",
+      "context": "ec3875ee",
+      "consequences": "ddcbc057",
+      "rejected": "77c6dfe2"
+    },
     "scenarios.AddressSamples": {
       "statement": "1700eb35",
+      "rejected": "6a09e667"
+    },
+    "scenarios.HistorySamples": {
+      "statement": "946e7e2d",
       "rejected": "6a09e667"
     },
     "scenarios.JoiningPlayedInMemory": {

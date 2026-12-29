@@ -97,10 +97,13 @@ The language the documents are written in, which the views speak: its tag and it
 |---|---|---|
 | [Served](../.trame/commands/docs/scenarios.md#Served) | [In the language decided](#InTheDecidedLanguage) | [In the language libs/documents decided](../.trame/commands/docs/scenarios.md#DocumentsLanguage) |
 | [Test](../.trame/commands/docs/scenarios.md#Test) | [In the language decided](#InTheDecidedLanguage) | [In the language libs/documents decided](../.trame/commands/docs/scenarios.md#DocumentsLanguage) |
+| [Test](../.trame/github/docs/scenarios.md#Test) | none | — |
 | [Strict](../.trame/judgment/docs/scenarios.md#Strict) | none | — |
 | [Test](../.trame/judgment/docs/scenarios.md#Test) | none | — |
 | [Test](../.trame/npm/docs/scenarios.md#Test) | none | — |
 | [Test](scenarios.md#Test) | [In the language decided](#InTheDecidedLanguage) | [The scenarios' language](scenarios.md#InTheScenariosLanguage) |
+| [On the machine](../.trame/signatures/docs/scenarios.md#OnTheMachine) | none | — |
+| [Test](../.trame/signatures/docs/scenarios.md#Test) | none | — |
 | [Merged by a person](../.trame/std/docs/scenarios.md#MergingByAPerson) | none | — |
 | [Test](../.trame/std/docs/scenarios.md#Test) | none | — |
 | [Merged when it holds](../.trame/std/docs/scenarios.md#WhenItHolds) | none | — |

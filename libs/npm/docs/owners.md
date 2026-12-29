@@ -5,7 +5,7 @@
 | Owner | To decide or settle | Errors | To watch | Owns |
 |---|---|---|---|---|
 | ghalaax | 0 | 0 | 0 | 3 |
-| trame | 0 | 0 | 4 | 104 |
+| trame | 0 | 0 | 4 | 109 |
 
 <a id="ghalaax"></a>
 
@@ -86,6 +86,7 @@ Nothing to decide or watch.
 | [Version 0.5.2](releases.md#R0_5_2) | Release |  |
 | [Version 0.5.3](releases.md#R0_5_3) | Release |  |
 | [Version 0.6.0](releases.md#R0_6_0) | Release |  |
+| [Version 0.7.0](releases.md#R0_7_0) | Release |  |
 | [A project published by hand](scenarios.md#ByHandLeftUntrusted) | Scenario | **held** |
 | [The command, on a real graph](scenarios.md#CompiledByTheEngine) | Technical choice | **held** |
 | [What a dry run says it would do](scenarios.md#DryRunsSayWhatTheyWould) | Scenario | **held** |
@@ -133,10 +134,14 @@ Nothing to decide or watch.
 | [commands](taken.md#commandsLibrary) | Package |  |
 | [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken) | Technical choice | **held** |
 | [documents](taken.md#documentsLibrary) | Package |  |
+| [github](taken.md#githubLibrary) | Package |  |
+| [What libs/github offers, taken: GitHubFromAMachine](taken.md#GitHubTaken) | Technical choice |  |
+| [GitHub taken from its library](taken.md#GitHubTakenFromItsLibrary) | Architecture decision |  |
 | [The library judges its own build](taken.md#JudgedWhereItIsMade) | Architecture decision | **held** |
 | [Judged as the language says](taken.md#LanguageJudgment) | Technical choice | **held** |
 | [Local](taken.md#Local) | Environment |  |
 | [What the libraries offer, taken: ThePageInABrowser](taken.md#PageTaken) | Technical choice | **held** |
 | [What libs/npm offers, taken: PublishedFromAMachine](taken.md#PublishedTaken) | Technical choice | **unknown** |
+| [signatures](taken.md#signaturesLibrary) | Package |  |
 | [Taken from the libraries](taken.md#TakenFromTheLibraries) | Architecture decision | **unknown** |
 | [The language of the library's words](words.md#WordsLanguage) | Decision |  |

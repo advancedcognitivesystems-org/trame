@@ -151,7 +151,7 @@ The library as its people write it: what a version freezes, and what projects im
 - Path: `src`
 - Leaves out the modules: `packages`, `releases`, `sdlc`, `taken`
 
-Built 28 December 2026 by claude, fingerprint `b1642c526aea64c0257d36f51ebe87fb72386320aa2dbc1dc0d9eb85bbe92916`.
+Built 29 December 2026 by claude, fingerprint `28b8a7fb0dd815894d6569074c401150db24e3819cf07e41f9b3bc966bb39b23`.
 
 Shipped by [The next version](#NextVersion) 26 December 2026, fingerprint `abd0bcfc7b60b0057dec739346e8df4b0416916b9523e4f5425f36417fffb5a2`.
 
@@ -162,6 +162,8 @@ Shipped by [The next version](#NextVersion) 28 December 2026, fingerprint `25b58
 Shipped by [The next version](#NextVersion) 28 December 2026, fingerprint `e3eb01b2cdd33ce782b01d398a5119d1b8dc2f01e7227d4b093eeb9bdd8037cc`.
 
 Shipped by [The next version](#NextVersion) 28 December 2026, fingerprint `b1642c526aea64c0257d36f51ebe87fb72386320aa2dbc1dc0d9eb85bbe92916`.
+
+Shipped by [The next version](#NextVersion) 29 December 2026, fingerprint `28b8a7fb0dd815894d6569074c401150db24e3819cf07e41f9b3bc966bb39b23`.
 
 - Owner: trame
 - A version of the project: true
@@ -184,7 +186,7 @@ A version of the strategies of GitHub, for the projects that import it: shipped 
 |---|---|---|
 | [The strategies of GitHub](#TheLibrary) | **unknown** | shipped |
 
-Shipped 28 December 2026 by claude; its dossier: `evidence/shipments/NextVersion-2026-12-28-25348438.json`.
+Shipped 29 December 2026 by claude; its dossier: `evidence/shipments/NextVersion-2026-12-29-b5220fab.json`.
 
 - Owner: trame
 - Ships: [The strategies of GitHub](#TheLibrary)
@@ -205,7 +207,7 @@ The workflow that checks each pull request, written by trame ship from the graph
 |---|---|---|
 | [The pull requests' workflow](#PullRequestWorkflow) | **held** | shipped |
 
-Shipped 29 December 2026 by claude; its dossier: `evidence/shipments/RunnersWritten-2026-12-29-8cb06146.json`.
+Shipped 29 December 2026 by claude; its dossier: `evidence/shipments/RunnersWritten-2026-12-29-01803efc.json`.
 
 - Owner: trame
 - Ships: [The pull requests' workflow](#PullRequestWorkflow)

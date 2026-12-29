@@ -16,7 +16,7 @@ import { Migrated } from "#data/obligations"
 import { Records, PostgresTables, StartEmpty } from "#data/records"
 import { ProgramCommands, CommandsInTheEngine } from "#std/tooling"
 import { OpenPullRequest, PullRequestSettings } from "#std/commands"
-import { GitCliBranches, GitHubCliPullRequests, AutoMergeByGitHubCli, type MergeMethod, MergedUnlessDecided } from "#std/repository"
+import { GitCliBranches, type MergeMethod, MergedUnlessDecided } from "#std/repository"
 import { Command, Strategy } from "#std/patterns"
 import { fn } from "#trame/kinds/function"
 import { ExitStatus } from "#std/system"
@@ -36,6 +36,7 @@ import { GitHubWorkflow, type WorkflowSettings } from "#ci/github"
 import { decision } from "#trame/kinds/decision"
 import { amend } from "#trame/kinds/amendment"
 import { adr } from "#trame/kinds/adr"
+import { GitHubCliPullRequests, AutoMergeByGitHubCli } from "#github/repository"
 
 // How a version of the reservations service reaches people. The scenarios run it in memory; what only a machine shows
 // (the database of production, the provider's real API, the server, the clock, the database in a file) a person of

@@ -6,7 +6,7 @@
 
 ## Into the main branch
 
-> **Into the main branch does not ship yet: 70 of 75 obligations hold.**
+> **Into the main branch does not ship yet: 71 of 75 obligations hold.**
 
 For the target main; its programs are assembled for [Local](architecture.md#Local).
 
@@ -24,7 +24,7 @@ flowchart TB
   n7["Plan<br/><small>Entry point</small>"]:::held
   n8["The candidate runs on the machine<br/><small>Check</small>"]:::held
   n9["Ask the machine<br/><small>Entry point</small>"]:::held
-  n10["The person's access is asked<br/><small>Check</small>"]:::unknown
+  n10["The person's access is asked<br/><small>Check</small>"]:::held
   n11["Effects come from the vocabulary<br/><small>Architecture rule</small>"]:::held
   n12["Only commands write<br/><small>Architecture rule</small>"]:::held
   n13["Rendering does not read the graph<br/><small>Architecture rule</small>"]:::held
@@ -121,14 +121,14 @@ flowchart TB
 | 2 | produce | [The engine](sdlc.md#TheEngine) · `src` | — | — | **unknown** | 10 December 2026 by claude  |
 | 3 | check | [The keys our people declare are those GitHub publishes](sdlc.md#KeysAsPublished) | [Keys](../libs/signatures/releases/0.7.0/docs/published.md#KeysOfTheActors), signed by [Trame's maintainers](sdlc.md#Maintainers) | — | **unknown** |  |
 | 4 | check | [The machine has what Trame needs](sdlc.md#MachineAsked) | `trame doctor`, signed by [Trame's maintainers](sdlc.md#Maintainers) | — | **unknown** | passed, 10 December 2026 by claude  |
-| 5 | check | [trame plan runs in the engine](sdlc.md#PlanRunsInTheEngine) | [Plan](../libs/commands/releases/0.10.0/docs/commands.md#Plan), signed by [Trame's maintainers](sdlc.md#Maintainers) | — | **unknown** | passed, 10 December 2026 by claude  |
+| 5 | check | [trame plan runs in the engine](sdlc.md#PlanRunsInTheEngine) | [Plan](../libs/commands/releases/0.11.0/docs/commands.md#Plan), signed by [Trame's maintainers](sdlc.md#Maintainers) | — | **unknown** | passed, 10 December 2026 by claude  |
 | 6 | check | [The candidate runs on the machine](sdlc.md#CandidateRunsOnTheMachine) | [Ask the machine](commands.md#Doctor), signed by [Trame's maintainers](sdlc.md#Maintainers) | — | **held** | passed, 29 December 2026 by claude  |
-| 7 | check | [The person's access is asked](sdlc.md#AccessAsked) | `trame doctor`, signed by [Trame's maintainers](sdlc.md#Maintainers) | — | **unknown** | passed, 29 December 2026 by claude  |
+| 7 | check | [The person's access is asked](sdlc.md#AccessAsked) | `trame doctor`, signed by [Trame's maintainers](sdlc.md#Maintainers) | — | **held** | passed, 29 December 2026 by claude  |
 | 8 | prove | The foundations | itself | every shipment: no literal in a body, a sound graph | **held** |  |
 | 9 | prove | [The engine](sdlc.md#TheEngine) | — | the shipment | **unknown** | 10 December 2026 by claude  |
 | 10 | prove | [The keys our people declare are those GitHub publishes](sdlc.md#KeysAsPublished) | [Keys](../libs/signatures/releases/0.7.0/docs/published.md#KeysOfTheActors), signed by [Trame's maintainers](sdlc.md#Maintainers) | the shipment | **unknown** |  |
 | 11 | prove | [The machine has what Trame needs](sdlc.md#MachineAsked) | `trame doctor`, signed by [Trame's maintainers](sdlc.md#Maintainers) | the shipment | **unknown** | passed, 10 December 2026 by claude  |
-| 12 | prove | [trame plan runs in the engine](sdlc.md#PlanRunsInTheEngine) | [Plan](../libs/commands/releases/0.10.0/docs/commands.md#Plan), signed by [Trame's maintainers](sdlc.md#Maintainers) | the shipment | **unknown** | passed, 10 December 2026 by claude  |
+| 12 | prove | [trame plan runs in the engine](sdlc.md#PlanRunsInTheEngine) | [Plan](../libs/commands/releases/0.11.0/docs/commands.md#Plan), signed by [Trame's maintainers](sdlc.md#Maintainers) | the shipment | **unknown** | passed, 10 December 2026 by claude  |
 | 13 | prove | [Effects come from the vocabulary](architecture.md#KnownEffects) | — | [The rules of the architecture hold](sdlc.md#ArchitectureRuled) | **held** |  |
 | 14 | prove | [Only commands write](architecture.md#OnlyCommandsWrite) | — | [The rules of the architecture hold](sdlc.md#ArchitectureRuled) | **held** |  |
 | 15 | prove | [Rendering does not read the graph](architecture.md#RenderingWithoutGraph) | — | [The rules of the architecture hold](sdlc.md#ArchitectureRuled) | **held** |  |
@@ -196,7 +196,7 @@ flowchart TB
 | 77 | prove | [Trame's onboarding, as its line says it](sdlc.md#TrameOnboarding) | — | [The engine is verified](sdlc.md#EngineVerified) via [Trame's onboarding](sdlc.md#OurOnboarding) | **held** |  |
 | 78 | prove | [Trame's history is read on GitHub](sdlc.md#OurHistoryLinked) | — | [The engine is verified](sdlc.md#EngineVerified) via [Where Trame is on GitHub](sdlc.md#OurPlaceOnGitHub) | **held** |  |
 | 79 | prove | [Trame's settings, as std's commands read them](sdlc.md#OurCommandsSettled) | — | [The engine is verified](sdlc.md#EngineVerified) via [How a version is carried across Trame's repository](sdlc.md#OurPropagation) | **held** |  |
-| 80 | prove | [The person's access is asked](sdlc.md#AccessAsked) | `trame doctor`, signed by [Trame's maintainers](sdlc.md#Maintainers) | [The engine is verified](sdlc.md#EngineVerified) via [The rights Trame's roles give on its repository](sdlc.md#RightsOnItsRepository) | **unknown** | passed, 29 December 2026 by claude  |
+| 80 | prove | [The person's access is asked](sdlc.md#AccessAsked) | `trame doctor`, signed by [Trame's maintainers](sdlc.md#Maintainers) | [The engine is verified](sdlc.md#EngineVerified) via [The rights Trame's roles give on its repository](sdlc.md#RightsOnItsRepository) | **held** | passed, 29 December 2026 by claude  |
 | 81 | prove | [A program given the person who ships](command-scenarios.md#ProgramsGivenThePerson) | — | [The engine is verified](sdlc.md#EngineVerified) via [Who a program is given](shipping.md#ProgramPerson) | **held** |  |
 | 82 | prove | [A Terraform module is checked](command-scenarios.md#TerraformModulesChecked) | — | [The engine is verified](sdlc.md#EngineVerified) via [Checks of a Terraform module](terraform.md#TerraformChecks) | **held** |  |
 | 83 | record | [Into the main branch](sdlc.md#IntoMain) | — | — | **unknown** | 19 November 2026 by claude `evidence/shipments/IntoMain-2026-11-19-6a9aa3c4.json` |
@@ -207,7 +207,7 @@ flowchart TB
 
 ## The next generation
 
-> **The next generation does not ship yet: 145 of 146 obligations hold.**
+> **The next generation ships: every obligation holds.**
 
 For the target generation; its programs are assembled for [Local](architecture.md#Local).
 
@@ -217,7 +217,7 @@ flowchart TB
   n1["Trame on the command line<br/><small>Component</small>"]:::neutral
   n2["The graph page<br/><small>Artefact</small>"]:::held
   n3["Export<br/><small>Entry point</small>"]:::held
-  n4["The person's access is asked<br/><small>Check</small>"]:::unknown
+  n4["The person's access is asked<br/><small>Check</small>"]:::held
   n5["What the scenarios run is measured<br/><small>Check</small>"]:::held
   n6["Coverage<br/><small>Entry point</small>"]:::held
   n7["Who holds which role, read from GitHub<br/><small>Check</small>"]:::held
@@ -366,7 +366,7 @@ flowchart TB
   n150["The resolution does not depend on the order<br/><small>Requirement</small>"]:::held
   n151["Without evidence, the status is unknown<br/><small>Requirement</small>"]:::held
   n152["Advance<br/><small>Entry point</small>"]:::held
-  n153["The next generation<br/><small>Shipment</small>"]:::unknown
+  n153["The next generation<br/><small>Shipment</small>"]:::held
   n91 -->|Verifies| n152
   n91 -->|Depends on| n152
   n113 -->|Verifies| n152
@@ -437,9 +437,9 @@ flowchart TB
 |  | Stage | Step | Run by | Why | Status | Latest evidence |
 |---|---|---|---|---|---|---|
 | 1 | produce | [The candidate engine](sdlc.md#EngineCandidate) · `out/local/trame-cli.ts` | [Trame on the command line](architecture.md#TrameCli) | — | **held** | 29 December 2026 by claude  |
-| 2 | produce | [The graph page](sdlc.md#GraphPage) · `trame-page.html` | [Export](../libs/commands/releases/0.10.0/docs/commands.md#Export) | — | **held** | 29 December 2026 by claude  |
-| 3 | check | [The person's access is asked](sdlc.md#AccessAsked) | `trame doctor`, signed by [Trame's maintainers](sdlc.md#Maintainers) | — | **unknown** | passed, 29 December 2026 by claude  |
-| 4 | check | [What the scenarios run is measured](sdlc.md#CoverageMeasured) | [Coverage](../libs/commands/releases/0.10.0/docs/commands.md#Coverage), signed by [Trame's maintainers](sdlc.md#Maintainers) | — | **held** | passed, 29 December 2026 by claude  |
+| 2 | produce | [The graph page](sdlc.md#GraphPage) · `trame-page.html` | [Export](../libs/commands/releases/0.11.0/docs/commands.md#Export) | — | **held** | 29 December 2026 by claude  |
+| 3 | check | [The person's access is asked](sdlc.md#AccessAsked) | `trame doctor`, signed by [Trame's maintainers](sdlc.md#Maintainers) | — | **held** | passed, 29 December 2026 by claude  |
+| 4 | check | [What the scenarios run is measured](sdlc.md#CoverageMeasured) | [Coverage](../libs/commands/releases/0.11.0/docs/commands.md#Coverage), signed by [Trame's maintainers](sdlc.md#Maintainers) | — | **held** | passed, 29 December 2026 by claude  |
 | 5 | check | [Who holds which role, read from GitHub](sdlc.md#PeopleRead) | [Read who holds which role](sdlc.md#ReadThePeople), signed by [Trame's maintainers](sdlc.md#Maintainers) | — | **held** | passed, 29 December 2026 by claude  |
 | 6 | check | [The candidate plays the laws](sdlc.md#CandidateKeepsTheLaws) | [Test the laws](commands.md#TestKinds), signed by [Trame's maintainers](sdlc.md#Maintainers) | — | **held** | passed, 29 December 2026 by claude  |
 | 7 | check | [The candidate runs on the machine](sdlc.md#CandidateRunsOnTheMachine) | [Ask the machine](commands.md#Doctor), signed by [Trame's maintainers](sdlc.md#Maintainers) | — | **held** | passed, 29 December 2026 by claude  |
@@ -447,8 +447,8 @@ flowchart TB
 | 9 | prove | The foundations | itself | every shipment: no literal in a body, a sound graph | **held** |  |
 | 10 | prove | [The candidate engine](sdlc.md#EngineCandidate) | — | the shipment | **held** | 29 December 2026 by claude  |
 | 11 | prove | [The graph page](sdlc.md#GraphPage) | — | the shipment | **held** | 29 December 2026 by claude  |
-| 12 | prove | [The person's access is asked](sdlc.md#AccessAsked) | `trame doctor`, signed by [Trame's maintainers](sdlc.md#Maintainers) | the shipment | **unknown** | passed, 29 December 2026 by claude  |
-| 13 | prove | [What the scenarios run is measured](sdlc.md#CoverageMeasured) | [Coverage](../libs/commands/releases/0.10.0/docs/commands.md#Coverage), signed by [Trame's maintainers](sdlc.md#Maintainers) | the shipment | **held** | passed, 29 December 2026 by claude  |
+| 12 | prove | [The person's access is asked](sdlc.md#AccessAsked) | `trame doctor`, signed by [Trame's maintainers](sdlc.md#Maintainers) | the shipment | **held** | passed, 29 December 2026 by claude  |
+| 13 | prove | [What the scenarios run is measured](sdlc.md#CoverageMeasured) | [Coverage](../libs/commands/releases/0.11.0/docs/commands.md#Coverage), signed by [Trame's maintainers](sdlc.md#Maintainers) | the shipment | **held** | passed, 29 December 2026 by claude  |
 | 14 | prove | [Who holds which role, read from GitHub](sdlc.md#PeopleRead) | [Read who holds which role](sdlc.md#ReadThePeople), signed by [Trame's maintainers](sdlc.md#Maintainers) | the shipment | **held** | passed, 29 December 2026 by claude  |
 | 15 | prove | [The engine: a graph like any product's](principles.md#EngineLayer) | — | [The decisions of the architecture hold](sdlc.md#ArchitectureApplied) via [Trame on the command line](architecture.md#TrameCli) | **held** |  |
 | 16 | prove | [The words are in catalogs](principles.md#WordsInCatalogs) | — | [The decisions of the architecture hold](sdlc.md#ArchitectureApplied) via [Messages of the platform](messages.md#PlatformMessages) | **held** |  |
@@ -591,7 +591,7 @@ flowchart TB
 | 153 | prove | [The resolution does not depend on the order](laws.md#OrderFree) | — | [The language serves what it says](sdlc.md#LanguageServed) via [Complete declaration](laws.md#CompleteDeclaration) | **held** |  |
 | 154 | prove | [Without evidence, the status is unknown](laws.md#UnknownWithoutEvidence) | — | [The language serves what it says](sdlc.md#LanguageServed) via [Complete declaration](laws.md#CompleteDeclaration) | **held** |  |
 | 155 | deploy | [Advance](commands.md#Advance) | itself | — | **held** | 29 December 2026 by claude  |
-| 156 | record | [The next generation](sdlc.md#NextGeneration) | — | — | **unknown** | 29 December 2026 by claude `evidence/shipments/NextGeneration-2026-12-29-92064a7e.json` |
+| 156 | record | [The next generation](sdlc.md#NextGeneration) | — | — | **held** | 29 December 2026 by claude `evidence/shipments/NextGeneration-2026-12-29-eb6c7179.json` |
 
 `trame ship NextGeneration --by <name>`
 
@@ -649,7 +649,7 @@ flowchart TB
 | 11 | prove | [The packages upgraded](command-scenarios.md#PackagesUpgraded) | — | [The engine is verified](sdlc.md#EngineVerified) via [Packages by their local path](platform.md#LocalPaths) | **held** |  |
 | 12 | prove | [A library released](command-scenarios.md#LibraryReleased) | — | [The engine is verified](sdlc.md#EngineVerified) via [Packages from the local registry](platform.md#LocalRegistry) | **held** |  |
 | 13 | prove | [The registry filled](command-scenarios.md#RegistryFilled) | — | [The engine is verified](sdlc.md#EngineVerified) via [Packages from the local registry](platform.md#LocalRegistry) | **held** |  |
-| 14 | deploy | [The repository, brought onto npm](../libs/npm/releases/0.6.0/docs/publication.md#OntoNpm) | itself | — | **held** |  |
+| 14 | deploy | [The repository, brought onto npm](../libs/npm/releases/0.7.0/docs/publication.md#OntoNpm) | itself | — | **held** |  |
 | 15 | record | [The repository on npm](sdlc.md#NpmSet) | — | — | **held** |  |
 
 `trame ship NpmSet --by <name>`
@@ -685,7 +685,7 @@ flowchart TB
 | 1 | produce | [The engine](sdlc.md#TheEngine) · `src` | — | — | **unknown** | 10 December 2026 by claude  |
 | 2 | prove | The foundations | itself | every shipment: no literal in a body, a sound graph | **held** |  |
 | 3 | prove | [The engine](sdlc.md#TheEngine) | — | the shipment | **unknown** | 10 December 2026 by claude  |
-| 4 | deploy | [Published on npm](../libs/npm/releases/0.6.0/docs/publication.md#PublishOnNpm) | itself | — | **held** |  |
+| 4 | deploy | [Published on npm](../libs/npm/releases/0.7.0/docs/publication.md#PublishOnNpm) | itself | — | **held** |  |
 | 5 | record | [On npm](sdlc.md#OnNpm) | — | — | **unknown** |  |
 
 `trame ship OnNpm --by <name>`
@@ -824,17 +824,17 @@ flowchart TB
 
 ## The files that run it elsewhere
 
-> **The files that run it elsewhere does not ship yet: 1 of 4 obligations holds.**
+> **The files that run it elsewhere ships: every obligation holds.**
 
 For the target repository.
 
 ```mermaid
 flowchart TB
-  n0["The npm workflow<br/><small>Artefact</small>"]:::unknown
+  n0["The npm workflow<br/><small>Artefact</small>"]:::held
   n1["A workflow of GitHub Actions<br/><small>Syntax element</small>"]:::held
-  n2["The pull requests' workflow<br/><small>Artefact</small>"]:::unknown
-  n3["The site's workflow<br/><small>Artefact</small>"]:::unknown
-  n4["The files that run it elsewhere<br/><small>Shipment</small>"]:::unknown
+  n2["The pull requests' workflow<br/><small>Artefact</small>"]:::held
+  n3["The site's workflow<br/><small>Artefact</small>"]:::held
+  n4["The files that run it elsewhere<br/><small>Shipment</small>"]:::held
   n0 -->|Produced by| n1
   n2 -->|Produced by| n1
   n4 -->|Ships| n2
@@ -852,14 +852,14 @@ flowchart TB
 
 |  | Stage | Step | Run by | Why | Status | Latest evidence |
 |---|---|---|---|---|---|---|
-| 1 | produce | [The npm workflow](sdlc.md#NpmWorkflow) · `.github/workflows/trame-npm.yml` | [A workflow of GitHub Actions](../ci/releases/0.16.0/docs/github.md#GitHubWorkflow) | — | **unknown** | 28 December 2026 by claude  |
-| 2 | produce | [The pull requests' workflow](sdlc.md#PullRequestWorkflow) · `.github/workflows/trame-pull-request.yml` | [A workflow of GitHub Actions](../ci/releases/0.16.0/docs/github.md#GitHubWorkflow) | — | **unknown** | 28 December 2026 by claude  |
-| 3 | produce | [The site's workflow](sdlc.md#SiteWorkflow) · `.github/workflows/trame-site.yml` | [A workflow of GitHub Actions](../ci/releases/0.16.0/docs/github.md#GitHubWorkflow) | — | **unknown** | 28 December 2026 by claude  |
+| 1 | produce | [The npm workflow](sdlc.md#NpmWorkflow) · `.github/workflows/trame-npm.yml` | [A workflow of GitHub Actions](../ci/releases/0.16.0/docs/github.md#GitHubWorkflow) | — | **held** | 29 December 2026 by claude  |
+| 2 | produce | [The pull requests' workflow](sdlc.md#PullRequestWorkflow) · `.github/workflows/trame-pull-request.yml` | [A workflow of GitHub Actions](../ci/releases/0.16.0/docs/github.md#GitHubWorkflow) | — | **held** | 29 December 2026 by claude  |
+| 3 | produce | [The site's workflow](sdlc.md#SiteWorkflow) · `.github/workflows/trame-site.yml` | [A workflow of GitHub Actions](../ci/releases/0.16.0/docs/github.md#GitHubWorkflow) | — | **held** | 29 December 2026 by claude  |
 | 4 | prove | The foundations | itself | every shipment: no literal in a body, a sound graph | **held** |  |
-| 5 | prove | [The npm workflow](sdlc.md#NpmWorkflow) | — | the shipment | **unknown** | 28 December 2026 by claude  |
-| 6 | prove | [The pull requests' workflow](sdlc.md#PullRequestWorkflow) | — | the shipment | **unknown** | 28 December 2026 by claude  |
-| 7 | prove | [The site's workflow](sdlc.md#SiteWorkflow) | — | the shipment | **unknown** | 28 December 2026 by claude  |
-| 8 | record | [The files that run it elsewhere](sdlc.md#RunnersWritten) | — | — | **unknown** | 28 December 2026 by claude `evidence/shipments/RunnersWritten-2026-12-28-f5429263.json` |
+| 5 | prove | [The npm workflow](sdlc.md#NpmWorkflow) | — | the shipment | **held** | 29 December 2026 by claude  |
+| 6 | prove | [The pull requests' workflow](sdlc.md#PullRequestWorkflow) | — | the shipment | **held** | 29 December 2026 by claude  |
+| 7 | prove | [The site's workflow](sdlc.md#SiteWorkflow) | — | the shipment | **held** | 29 December 2026 by claude  |
+| 8 | record | [The files that run it elsewhere](sdlc.md#RunnersWritten) | — | — | **held** | 29 December 2026 by claude `evidence/shipments/RunnersWritten-2026-12-29-bf52f5dc.json` |
 
 `trame ship RunnersWritten --by <name>`
 
@@ -894,7 +894,7 @@ flowchart TB
 
 |  | Stage | Step | Run by | Why | Status | Latest evidence |
 |---|---|---|---|---|---|---|
-| 1 | produce | [The repository's site](sdlc.md#SiteFiles) · `site` | [Make the repository's site](../std/releases/0.68.0/docs/commands.md#MakeSite) | — | **unknown** |  |
+| 1 | produce | [The repository's site](sdlc.md#SiteFiles) · `site` | [Make the repository's site](../std/releases/0.69.0/docs/commands.md#MakeSite) | — | **unknown** |  |
 | 2 | prove | The foundations | itself | every shipment: no literal in a body, a sound graph | **held** |  |
 | 3 | prove | [The repository's site](sdlc.md#SiteFiles) | — | the shipment | **unknown** |  |
 | 4 | prove | [Effects come from the vocabulary](architecture.md#KnownEffects) | — | [The rules of the architecture hold](sdlc.md#ArchitectureRuled) | **held** |  |

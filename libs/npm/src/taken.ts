@@ -11,12 +11,13 @@ import { AsTheLanguageSays } from "#judgment/hardening"
 import { CommandsOnAMachine, CommandsTakenWhole } from "#commands/compositions"
 import { ThePageInABrowser, DocumentsTakenWhole } from "#documents/compositions"
 import { PublishedFromAMachine } from "#npm/publication"
+import { GitHubFromAMachine, GitHubTakenWhole } from "#github/repository"
 
 /**
  * commands
  * A library the project builds on, at the version the language's home uses.
  */
-export const commandsLibrary = pkg({ owner: "trame", packageName: "commands", version: "0.10.0", joins: "library", at: "../commands/releases/0.10.0", serves: [ReachedFromNpm] })
+export const commandsLibrary = pkg({ owner: "trame", packageName: "commands", version: "0.11.0", joins: "library", at: "../commands/releases/0.11.0", serves: [ReachedFromNpm] })
 
 /**
  * documents
@@ -53,6 +54,37 @@ export const PageTaken = binding({ owner: "trame", takes: [ThePageInABrowser], e
  * Taken whole where the commands run: trame npm-publish publishes the newest version the project froze.
  */
 export const PublishedTaken = binding({ owner: "trame", takes: [PublishedFromAMachine], environments: [Local] })
+
+/**
+ * What libs/github offers, taken: GitHubFromAMachine
+ * Taken whole where the commands run: npm-trust reads the runs of the project's workflows on GitHub.
+ */
+export const GitHubTaken = binding({ owner: "trame", takes: [GitHubFromAMachine], environments: [Local] })
+
+/**
+ * GitHub taken from its library
+ * The project's workflows run on GitHub: the runs npm-trust reads are GitHub's, as libs/github composes them.
+ */
+export const GitHubTakenFromItsLibrary = adr({
+  owner: "trame",
+  context: "libs/npm's command reads the runs of the project's workflows through std's port Runs, and chooses no provider (libs/npm 0.7.0).",
+  consequences: "The project takes libs/github's GitHubFromAMachine where its commands run, and adopts its decision.",
+  serves: [ReachedFromNpm],
+  adopts: [GitHubTakenWhole],
+  appliedBy: [GitHubTaken],
+})
+
+/**
+ * github
+ * The library of GitHub's adapters, at the version the language's home uses.
+ */
+export const githubLibrary = pkg({ owner: "trame", packageName: "github", version: "0.6.0", joins: "library", at: "../github/releases/0.6.0", serves: [ReachedFromNpm] })
+
+/**
+ * signatures
+ * How evidence is sealed and the keys a person signs with: what libs/github reads, at the version the language's home uses.
+ */
+export const signaturesLibrary = pkg({ owner: "trame", packageName: "signatures", version: "0.7.0", joins: "library", at: "../signatures/releases/0.7.0", serves: [ReachedFromNpm] })
 
 /**
  * Taken from the libraries

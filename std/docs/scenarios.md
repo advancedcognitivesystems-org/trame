@@ -10,7 +10,7 @@
 
 ### Tokens as a platform answers for them
 
-`AccessScenarioData` · `src/scenarios.ts:1511` · published
+`AccessScenarioData` · `src/scenarios.ts:1507` · published
 
 The day they are judged, GitHub's rights in order, and each case: what Ada's actor declares and the role she is given on her repository, what the platform says of the token, and whether it holds.
 
@@ -29,7 +29,7 @@ The day they are judged, GitHub's rights in order, and each case: what Ada's act
 
 ### A variable of git's configuration, as a scenario sets it
 
-`GitSettingsSamples` · `src/scenarios.ts:1577` · published
+`GitSettingsSamples` · `src/scenarios.ts:1573` · published
 
 | Case | Value |
 |---|---|
@@ -43,7 +43,7 @@ The day they are judged, GitHub's rights in order, and each case: what Ada's act
 
 ### Who joins, and what they lack
 
-`JoinScenarioData` · `src/scenarios.ts:1617` · published
+`JoinScenarioData` · `src/scenarios.ts:1613` · published
 
 Ada, of the onboarded project, who lacks two acts; a name no actor answers to.
 
@@ -63,7 +63,7 @@ Ada, of the onboarded project, who lacks two acts; a name no actor answers to.
 
 ### How the scenarios join a person
 
-`JoinScenarioSettings` · `src/scenarios.ts:410` · published
+`JoinScenarioSettings` · `src/scenarios.ts:407` · published
 
 The words of the lines join types, and the branch it proposes from (std 0.66.0).
 
@@ -85,7 +85,7 @@ The words of the lines join types, and the branch it proposes from (std 0.66.0).
 
 ### What the members' scenario decides
 
-`MembersScenarioData` · `src/scenarios.ts:1189` · published
+`MembersScenarioData` · `src/scenarios.ts:1186` · published
 
 A place, who holds what there (an owner, a person with a lesser right than decided, one nobody decided), and what the roles give (std 0.57.0).
 
@@ -103,7 +103,7 @@ A place, who holds what there (an owner, a person with a lesser right than decid
 
 ### Ways of merging, played
 
-`MergingSamples` · `src/scenarios.ts:1401` · published
+`MergingSamples` · `src/scenarios.ts:1397` · published
 
 Locks a pull request changes (none, then one), and the lines a workflow offers to keep GitHub from merging it: what each way of merging answers of them, in that order.
 
@@ -120,7 +120,7 @@ Locks a pull request changes (none, then one), and the lines a workflow offers t
 
 ### What the onboarding's scenario decides
 
-`OnboardingScenarioData` · `src/scenarios.ts:377` · published
+`OnboardingScenarioData` · `src/scenarios.ts:374` · published
 
 The project it compiles (#std/samples/onboarded) and its day; the words of the line; who onboards (bea, who maintains it) and who is left (ada, who administers it): the shipment of bea's role, and those of ada's, in the graph's order, another project's nodes (std 0.60.0).
 
@@ -141,7 +141,7 @@ The project it compiles (#std/samples/onboarded) and its day; the words of the l
 
 ### A command's line, in the scenarios
 
-`ScenarioCommand` · `src/scenarios.ts:1270` · published
+`ScenarioCommand` · `src/scenarios.ts:1266` · published
 
 A command that declares an argument and two options (one that takes a value, one that does not), the lines a person might type for it, and the document it answers; a command that declares nothing, and a route of HTTP.
 
@@ -186,10 +186,10 @@ Two seeds and a text; how many numbers to draw, between which bounds; items and 
 | bringing | { way: { repository: owner/project }, run: 41, unread: 40, empty: 42, doubted: 43, unattested: 45, refused: 44, kept: { artefact: preview-evidence, files: { path: sdlc.json, text: {"records":[]}, attested: true }, { path: shipments/Preview.json, text: {}, attested: true } }, { artefact: public-evidence, files: { path: sdlc.json, text: {"records":[]}, attested: true } }, answers: { records: 2, dossiers: 1 }, {  }, refusal: a seal is broken } |
 | sheet | { written: :root { --ink: black; } p { color: var(--ink); }, cut: p { color: var(--ink } |
 | served | { port: 4173, path: /, status: 200, header: content-type, media: text/plain, text: a page, wait: 10 } |
-| history | { place: { repository: owner/project, branch: main, path: libs/a-library/docs }, url: https://github.com/owner/project/commits/main/libs/a-library/docs, name: GitHub } |
+| decided | { url: https://example.org/a-library/history, name: The library's history } |
 
 - Decided by: trame
-- Used by: [Who calls, kept in memory](#CallerKeptInMemory), [The device, in memory](#DeviceInMemory), [Seeded draws keep their promise](#DrawsKeepTheirPromise), [An environment kept in memory](#EnvironmentInMemoryKeeps), [A project's history on GitHub](#HistoryOnGitHubPlayed), [Joined act by act](#JoinedActByActInMemory), [The languages read by the engine](#LanguagesRead), [A pull request merged once it holds](#MergedOnceItHolds), [Onboarded by role](#OnboardedByRole), [A version carried across the projects](#PropagatedInOrder), [A pull request opened](#PullRequestOpened), [A repository kept in memory](#RepositoryInMemoryKeeps), [Running, in memory](#RunningInMemory), [A run brought back only when GitHub attests it](#RunsBroughtBackWhenAttested), [Where the scenarios' runs are brought back from](#ScenarioBringingBack), [Where the scenarios' project is on GitHub](#ScenarioPlaceOnGitHub), [How the scenarios' versions are carried](#ScenarioPropagation), [How the scenarios' pull requests are opened](#ScenarioPullRequests), [How the scenarios' site is made](#ScenarioSite), [A site made from its projects](#SiteMadeFromItsProjects), [The tooling, in memory](#ToolingInMemory)
+- Used by: [Who calls, kept in memory](#CallerKeptInMemory), [The device, in memory](#DeviceInMemory), [Seeded draws keep their promise](#DrawsKeepTheirPromise), [An environment kept in memory](#EnvironmentInMemoryKeeps), [A project's history, where it decides](#HistoryOnGitHubPlayed), [Joined act by act](#JoinedActByActInMemory), [The languages read by the engine](#LanguagesRead), [A pull request merged once it holds](#MergedOnceItHolds), [Onboarded by role](#OnboardedByRole), [A version carried across the projects](#PropagatedInOrder), [A pull request opened](#PullRequestOpened), [A repository kept in memory](#RepositoryInMemoryKeeps), [Running, in memory](#RunningInMemory), [A run brought back only when GitHub attests it](#RunsBroughtBackWhenAttested), [Where the scenarios' runs are brought back from](#ScenarioBringingBack), [Where the scenarios' project decides its history is](#ScenarioEarlierPlace), [How the scenarios' versions are carried](#ScenarioPropagation), [How the scenarios' pull requests are opened](#ScenarioPullRequests), [How the scenarios' site is made](#ScenarioSite), [A site made from its projects](#SiteMadeFromItsProjects), [The tooling, in memory](#ToolingInMemory)
 
 <a id="ScenarioLanguage"></a>
 
@@ -208,7 +208,7 @@ Two seeds and a text; how many numbers to draw, between which bounds; items and 
 
 ### A person's tokens, on a new machine
 
-`TokenSamples` · `src/scenarios.ts:1720` · published
+`TokenSamples` · `src/scenarios.ts:1716` · published
 
 Ada, whose actor declares her token on GitHub in a file and another kept by a keychain; the token she types; Bea, whose token in a file says no path.
 
@@ -228,7 +228,7 @@ Ada, whose actor declares her token on GitHub in a file and another kept by a ke
 
 ### Every way of merging is played
 
-`EachWayOfMergingPlayed` · `src/scenarios.ts:1494` · status: **held** · published
+`EachWayOfMergingPlayed` · `src/scenarios.ts:1490` · status: **held** · published
 
 One environment chooses one way: the others are played in environments of the library's own.
 
@@ -248,7 +248,7 @@ Consequences: An environment of the library's own for the ways by a person and o
 
 ### How the library's scenarios run
 
-`HowTheScenariosRun` · `src/scenarios.ts:1384` · status: **held** · published
+`HowTheScenariosRun` · `src/scenarios.ts:1380` · status: **held** · published
 
 Every port the library's code touches is played in memory, by the realizations the library offers for that (they keep their port's promise, as a project's scenarios need); a command's settings are the scenario's own; the library judges as the language says (a way the judgment library offers, since 1 December); its languages are read by the engine that builds it, whose grammars no library carries.
 
@@ -263,13 +263,13 @@ Consequences: A project that judges harder chooses EveryWarning or one of its ow
 
 - Decided by: trame
 - Serves: [Ports of the platform, realized once](product.md#RealizedOnce)
-- Applied by: [In memory](#InMemory), [Waiting on the machine](#WaitingAsAPersonWould), [The scenarios' settings](#ScenarioSettings), [Read by the engine that builds](#ReadInTheEngine), [The formats of the scenarios](#FormatsOfTheScenarios), [The scenarios' history, on GitHub](#HistoryOfTheScenarios), [The project of the onboarding's scenario, compiled by the engine that plays it](#CompiledByTheEngine), [What join prepares, in the scenarios](#PreparedInTheScenarios)
+- Applied by: [In memory](#InMemory), [Waiting on the machine](#WaitingAsAPersonWould), [The scenarios' settings](#ScenarioSettings), [Read by the engine that builds](#ReadInTheEngine), [The formats of the scenarios](#FormatsOfTheScenarios), [The scenarios' history](#HistoryOfTheScenarios), [The project of the onboarding's scenario, compiled by the engine that plays it](#CompiledByTheEngine), [What join prepares, in the scenarios](#PreparedInTheScenarios)
 
 <a id="MembersPlayedInMemory"></a>
 
 ### Members kept in memory, in the scenarios
 
-`MembersPlayedInMemory` · `src/scenarios.ts:1175` · status: **held** · published
+`MembersPlayedInMemory` · `src/scenarios.ts:1172` · status: **held** · published
 
 The library's scenarios play the members of a platform kept in memory, an add-on of PlatformMembers (std 0.57.0).
 
@@ -291,7 +291,7 @@ Consequences: The library's scenarios choose MembersInMemory as the add-on of Pl
 
 ### Where the scenarios' runs are brought back from
 
-`ScenarioBringingBack` · `src/scenarios.ts:442` · status: **held**
+`ScenarioBringingBack` · `src/scenarios.ts:439` · status: **held**
 
 The settings of bring-back in the library's scenarios: a repository, and the artefacts that hold evidence.
 
@@ -303,11 +303,27 @@ The settings of bring-back in the library's scenarios: a repository, and the art
 - Verified by: [A run brought back only when GitHub attests it](#RunsBroughtBackWhenAttested)
 - Chosen by: [The scenarios' settings](#ScenarioSettings)
 
+<a id="ScenarioEarlierPlace"></a>
+
+### Where the scenarios' project decides its history is
+
+`ScenarioEarlierPlace` · `src/scenarios.ts:459` · status: **held**
+
+A place of the scenarios' own, as a project decides it (std 0.68.1).
+
+- Owner: trame
+- Parameters: `data` ← [What the library's scenarios are given](#ScenarioData)
+- Body: inline, in the declaration
+- Serves: [Ports of the platform, realized once](product.md#RealizedOnce)
+- Implements: [A place of earlier versions, decided](tooling.md#EarlierPlace)
+- Verified by: [A project's history, where it decides](#HistoryOnGitHubPlayed)
+- Chosen by: [The scenarios' settings](#ScenarioSettings)
+
 <a id="ScenarioJoining"></a>
 
 ### The joining of the scenarios
 
-`ScenarioJoining` · `src/scenarios.ts:422` · status: **held**
+`ScenarioJoining` · `src/scenarios.ts:419` · status: **held**
 
 The words the scenario decides.
 
@@ -323,7 +339,7 @@ The words the scenario decides.
 
 ### The onboarding of the scenarios
 
-`ScenarioOnboarding` · `src/scenarios.ts:400` · status: **held**
+`ScenarioOnboarding` · `src/scenarios.ts:397` · status: **held**
 
 The words of the line the scenario decides.
 
@@ -335,27 +351,11 @@ The words of the line the scenario decides.
 - Verified by: [Onboarded by role](#OnboardedByRole)
 - Chosen by: [The scenarios' settings](#ScenarioSettings)
 
-<a id="ScenarioPlaceOnGitHub"></a>
-
-### Where the scenarios' project is on GitHub
-
-`ScenarioPlaceOnGitHub` · `src/scenarios.ts:462` · status: **held**
-
-A library's documents in a repository on GitHub, as a project says where its history is read.
-
-- Owner: trame
-- Parameters: `data` ← [What the library's scenarios are given](#ScenarioData)
-- Body: inline, in the declaration
-- Serves: [Ports of the platform, realized once](product.md#RealizedOnce)
-- Implements: [Where a project is on GitHub](repository.md#PlaceOnGitHubSettings)
-- Verified by: [A project's history on GitHub](#HistoryOnGitHubPlayed)
-- Chosen by: [The scenarios' settings](#ScenarioSettings)
-
 <a id="ScenarioPropagation"></a>
 
 ### How the scenarios' versions are carried
 
-`ScenarioPropagation` · `src/scenarios.ts:358` · status: **held**
+`ScenarioPropagation` · `src/scenarios.ts:355` · status: **held**
 
 The settings of propagate in the library's scenarios: four projects, one read by the root, one built at its day.
 
@@ -371,7 +371,7 @@ The settings of propagate in the library's scenarios: four projects, one read by
 
 ### How the scenarios' pull requests are opened
 
-`ScenarioPullRequests` · `src/scenarios.ts:348` · status: **held**
+`ScenarioPullRequests` · `src/scenarios.ts:345` · status: **held**
 
 The settings of pull-request in the library's scenarios: a repository, its base and its two projects.
 
@@ -387,7 +387,7 @@ The settings of pull-request in the library's scenarios: a repository, its base 
 
 ### How the scenarios' site is made
 
-`ScenarioSite` · `src/scenarios.ts:452` · status: **held**
+`ScenarioSite` · `src/scenarios.ts:449` · status: **held**
 
 The settings of make-site in the library's scenarios: two projects' graphs, the root's and a library's, and one app.
 
@@ -403,7 +403,7 @@ The settings of make-site in the library's scenarios: two projects' graphs, the 
 
 ### The project the onboarding's scenario compiles
 
-`TheOnboardedProject` · `src/scenarios.ts:432` · status: **held**
+`TheOnboardedProject` · `src/scenarios.ts:429` · status: **held**
 
 The sample the scenario decides, at its day.
 
@@ -421,7 +421,7 @@ The sample the scenario decides, at its day.
 
 ### What the judgement of a token is checked by
 
-`AccessChecks` · `src/scenarios.ts:1546`
+`AccessChecks` · `src/scenarios.ts:1542`
 
 <details><summary>The messages, in code</summary>
 
@@ -441,7 +441,7 @@ The sample the scenario decides, at its day.
 
 ### What the scenario of git's settings checks
 
-`GitSettingsChecks` · `src/scenarios.ts:1582`
+`GitSettingsChecks` · `src/scenarios.ts:1578`
 
 <details><summary>The messages, in code</summary>
 
@@ -463,7 +463,7 @@ The sample the scenario decides, at its day.
 
 ### What the scenario of join checks
 
-`JoinChecks` · `src/scenarios.ts:1629`
+`JoinChecks` · `src/scenarios.ts:1625`
 
 <details><summary>The messages, in code</summary>
 
@@ -487,7 +487,7 @@ The sample the scenario decides, at its day.
 
 ### What the scenarios of merging check
 
-`MergingChecks` · `src/scenarios.ts:1420`
+`MergingChecks` · `src/scenarios.ts:1416`
 
 <details><summary>The messages, in code</summary>
 
@@ -531,7 +531,7 @@ The sample the scenario decides, at its day.
     textReadBack: () => "A style sheet written is read back: the variables it uses are those it writes; one cut short does not follow the grammar",
     clockStopped: () => "The clock of the scenarios shows one instant, always",
     callerKept: () => "Within a scope, the work reads its caller; after it, and after work that fails, the scope before it is back",
-    historyOnGitHub: () => "A project's earlier versions are read on GitHub: the commits of its branch that changed its documents",
+    historyOnGitHub: () => "A project's earlier versions are read where the project decides",
     siteNeedsAPerson: () => "Without a person to make it for, no site is made, and the library says how to name them",
     siteMade: () => "Each project's graph is exported into the site from its directory, then the app is delivered and shipped to the site for the same person, and its file is served there",
     siteStops: () => "A step that fails stops the site there, and the library says which",
@@ -612,13 +612,13 @@ The sample the scenario decides, at its day.
 
 - Owner: trame
 - Written in: [The language of the library's scenarios](#ScenarioLanguage)
-- Used by: [Who calls, kept in memory](#CallerKeptInMemory), [The device, in memory](#DeviceInMemory), [Seeded draws keep their promise](#DrawsKeepTheirPromise), [An environment kept in memory](#EnvironmentInMemoryKeeps), [A project's history on GitHub](#HistoryOnGitHubPlayed), [The languages read by the engine](#LanguagesRead), [A command's line read, its answer written](#LinesReadAnswersWritten), [Members given as decided](#MembersGivenAsDecided), [A pull request merged once it holds](#MergedOnceItHolds), [Documents without a format](#NoFormatChosen), [Onboarded by role](#OnboardedByRole), [What awaits the owner's act, asked](#OwnersActsAsked), [A version carried across the projects](#PropagatedInOrder), [A pull request opened](#PullRequestOpened), [A repository kept in memory](#RepositoryInMemoryKeeps), [Running, in memory](#RunningInMemory), [A run brought back only when GitHub attests it](#RunsBroughtBackWhenAttested), [A site made from its projects](#SiteMadeFromItsProjects), [The tooling, in memory](#ToolingInMemory)
+- Used by: [Who calls, kept in memory](#CallerKeptInMemory), [The device, in memory](#DeviceInMemory), [Seeded draws keep their promise](#DrawsKeepTheirPromise), [An environment kept in memory](#EnvironmentInMemoryKeeps), [A project's history, where it decides](#HistoryOnGitHubPlayed), [The languages read by the engine](#LanguagesRead), [A command's line read, its answer written](#LinesReadAnswersWritten), [Members given as decided](#MembersGivenAsDecided), [A pull request merged once it holds](#MergedOnceItHolds), [Documents without a format](#NoFormatChosen), [Onboarded by role](#OnboardedByRole), [What awaits the owner's act, asked](#OwnersActsAsked), [A version carried across the projects](#PropagatedInOrder), [A pull request opened](#PullRequestOpened), [A repository kept in memory](#RepositoryInMemoryKeeps), [Running, in memory](#RunningInMemory), [A run brought back only when GitHub attests it](#RunsBroughtBackWhenAttested), [A site made from its projects](#SiteMadeFromItsProjects), [The tooling, in memory](#ToolingInMemory)
 
 <a id="TokenChecks"></a>
 
 ### What the scenario of a token's file checks
 
-`TokenChecks` · `src/scenarios.ts:1733`
+`TokenChecks` · `src/scenarios.ts:1729`
 
 <details><summary>The messages, in code</summary>
 
@@ -642,7 +642,7 @@ The sample the scenario decides, at its day.
 
 ### Each way of merging where it is played
 
-`ByAPersonPlayed` · `src/scenarios.ts:1447` · status: **held**
+`ByAPersonPlayed` · `src/scenarios.ts:1443` · status: **held**
 
 The ways of merging by a person and once it holds, each chosen in an environment of its own; the way unless people decided is chosen where the other scenarios run.
 
@@ -688,7 +688,7 @@ Context: A command computes from a graph the engine compiled: a graph a scenario
 
 ### The formats of the scenarios
 
-`FormatsOfTheScenarios` · `src/scenarios.ts:1227` · status: **held**
+`FormatsOfTheScenarios` · `src/scenarios.ts:1224` · status: **held**
 
 In the library's scenarios, a command's documents are written in JSON, the format the library offers.
 
@@ -709,22 +709,22 @@ Context: The library offers one format of its own; Markdown and text are libs/do
 
 <a id="HistoryOfTheScenarios"></a>
 
-### The scenarios' history, on GitHub
+### The scenarios' history
 
-`HistoryOfTheScenarios` · `src/scenarios.ts:1240` · status: **held**
+`HistoryOfTheScenarios` · `src/scenarios.ts:1238` · status: **held**
 
-In the library's scenarios, a project's earlier versions are read on GitHub, where the scenarios say it is.
+In the library's scenarios, a project's earlier versions are read where the scenarios decide (GitHub's history is libs/github's since std 0.69.0).
 
 In [Test](#Test):
 
 | Port | Answered by | Which is |
 |---|---|---|
-| [Where the earlier versions are read](tooling.md#EarlierVersions) | [A project's history on GitHub](repository.md#HistoryOnGitHub) | a function |
+| [Where the earlier versions are read](tooling.md#EarlierVersions) | [Earlier versions where the project decides](tooling.md#EarlierVersionsDecided) | a function |
 
-Context: The library offers one place a project's history is read at, GitHub: its scenario plays it on the place the scenarios give.
+Context: The library offers the place a project decides its history is read at (std 0.68.1; GitHub's is libs/github's since 0.69.0): its scenario plays it on the place the scenarios give.
 
 - Decided by: trame
-- Chooses: [A project's history on GitHub](repository.md#HistoryOnGitHub)
+- Chooses: [Earlier versions where the project decides](tooling.md#EarlierVersionsDecided)
 - In: [Test](#Test)
 - Follows: [Plugin](patterns.md#Plugin)
 - Serves: [Ports of the platform, realized once](product.md#RealizedOnce)
@@ -777,7 +777,7 @@ Context: A realization kept in memory is what a project's scenarios run in place
 
 ### The members of the scenarios
 
-`MembersOfTheScenarios` · `src/scenarios.ts:1162` · status: **held**
+`MembersOfTheScenarios` · `src/scenarios.ts:1159` · status: **held**
 
 In the library's scenarios, who holds which right on a platform is kept in memory, the platform's rights GitHub's.
 
@@ -847,7 +847,7 @@ Context: Reading a language is the engine's: the grammar and its reader are the 
 
 ### The scenarios' settings
 
-`ScenarioSettings` · `src/scenarios.ts:472` · status: **held**
+`ScenarioSettings` · `src/scenarios.ts:469` · status: **held**
 
 Where the library's scenarios run, its commands read the settings the scenarios give.
 
@@ -856,9 +856,9 @@ In [Test](#Test):
 | Port | Answered by | Which is |
 |---|---|---|
 | [How runs are brought back](commands.md#BringingBackSettings) | [Where the scenarios' runs are brought back from](#ScenarioBringingBack) | a function |
+| [A place of earlier versions, decided](tooling.md#EarlierPlace) | [Where the scenarios' project decides its history is](#ScenarioEarlierPlace) | a function |
 | [How a project joins its people](commands.md#JoinSettings) | [The joining of the scenarios](#ScenarioJoining) | a function |
 | [How a project onboards](commands.md#OnboardingSettings) | [The onboarding of the scenarios](#ScenarioOnboarding) | a function |
-| [Where a project is on GitHub](repository.md#PlaceOnGitHubSettings) | [Where the scenarios' project is on GitHub](#ScenarioPlaceOnGitHub) | a function |
 | [How a version is carried](commands.md#PropagationSettings) | [How the scenarios' versions are carried](#ScenarioPropagation) | a function |
 | [How pull requests are opened](commands.md#PullRequestSettings) | [How the scenarios' pull requests are opened](#ScenarioPullRequests) | a function |
 | [How a site is made](commands.md#SiteSettings) | [How the scenarios' site is made](#ScenarioSite) | a function |
@@ -867,7 +867,7 @@ In [Test](#Test):
 Context: A command of the library reads its settings through its ports: a scenario answers them with its own.
 
 - Decided by: trame
-- Chooses: [How the scenarios' pull requests are opened](#ScenarioPullRequests), [How the scenarios' versions are carried](#ScenarioPropagation), [Where the scenarios' runs are brought back from](#ScenarioBringingBack), [How the scenarios' site is made](#ScenarioSite), [Where the scenarios' project is on GitHub](#ScenarioPlaceOnGitHub), [The onboarding of the scenarios](#ScenarioOnboarding), [The joining of the scenarios](#ScenarioJoining), [The project the onboarding's scenario compiles](#TheOnboardedProject)
+- Chooses: [How the scenarios' pull requests are opened](#ScenarioPullRequests), [How the scenarios' versions are carried](#ScenarioPropagation), [Where the scenarios' runs are brought back from](#ScenarioBringingBack), [How the scenarios' site is made](#ScenarioSite), [Where the scenarios' project decides its history is](#ScenarioEarlierPlace), [The onboarding of the scenarios](#ScenarioOnboarding), [The joining of the scenarios](#ScenarioJoining), [The project the onboarding's scenario compiles](#TheOnboardedProject)
 - In: [Test](#Test)
 - Follows: [Strategy](patterns.md#Strategy)
 - Serves: [Ports of the platform, realized once](product.md#RealizedOnce)
@@ -900,7 +900,7 @@ Context: A wait kept in memory would call at once what a person waits for: the s
 
 ### Merged when it holds, where it is played
 
-`WhenItHoldsPlayed` · `src/scenarios.ts:1449` · status: **held**
+`WhenItHoldsPlayed` · `src/scenarios.ts:1445` · status: **held**
 
 In [Merged when it holds](#WhenItHolds):
 
@@ -923,7 +923,7 @@ Context:
 
 ### Merged by a person
 
-`MergingByAPerson` · `src/scenarios.ts:1434`
+`MergingByAPerson` · `src/scenarios.ts:1430`
 
 Where the scenarios play the way of merging by a person.
 
@@ -941,14 +941,14 @@ Where the library's scenarios run: its realizations kept in memory.
 
 - Owner: trame
 - The build evaluates here: true
-- Scenarios: [A person's tokens judged as decided](#AccessJudgedOnItsCases), [Who calls, kept in memory](#CallerKeptInMemory), [The device, in memory](#DeviceInMemory), [Seeded draws keep their promise](#DrawsKeepTheirPromise), [An environment kept in memory](#EnvironmentInMemoryKeeps), [Git's settings kept in memory](#GitSettingsAsSet), [A project's history on GitHub](#HistoryOnGitHubPlayed), [Joined act by act](#JoinedActByActInMemory), [The languages read by the engine](#LanguagesRead), [A command's line read, its answer written](#LinesReadAnswersWritten), [Members given as decided](#MembersGivenAsDecided), [A pull request merged once it holds](#MergedOnceItHolds), [Merged unless people decided, played](#MergedUnlessDecidedPlayed), [Onboarded by role](#OnboardedByRole), [What awaits the owner's act, asked](#OwnersActsAsked), [A version carried across the projects](#PropagatedInOrder), [A pull request opened](#PullRequestOpened), [A repository kept in memory](#RepositoryInMemoryKeeps), [Running, in memory](#RunningInMemory), [A run brought back only when GitHub attests it](#RunsBroughtBackWhenAttested), [A site made from its projects](#SiteMadeFromItsProjects), [A token typed where it lives](#TokenTypedAndWritten), [The tooling, in memory](#ToolingInMemory)
-- Technical choices: [The project of the onboarding's scenario, compiled by the engine that plays it](#CompiledByTheEngine), [The formats of the scenarios](#FormatsOfTheScenarios), [The scenarios' history, on GitHub](#HistoryOfTheScenarios), [In memory](#InMemory), [The members of the scenarios](#MembersOfTheScenarios), [What join prepares, in the scenarios](#PreparedInTheScenarios), [Read by the engine that builds](#ReadInTheEngine), [The scenarios' settings](#ScenarioSettings), [Waiting on the machine](#WaitingAsAPersonWould), [Judged as the language says](taken.md#LanguageJudgment)
+- Scenarios: [A person's tokens judged as decided](#AccessJudgedOnItsCases), [Who calls, kept in memory](#CallerKeptInMemory), [The device, in memory](#DeviceInMemory), [Seeded draws keep their promise](#DrawsKeepTheirPromise), [An environment kept in memory](#EnvironmentInMemoryKeeps), [Git's settings kept in memory](#GitSettingsAsSet), [A project's history, where it decides](#HistoryOnGitHubPlayed), [Joined act by act](#JoinedActByActInMemory), [The languages read by the engine](#LanguagesRead), [A command's line read, its answer written](#LinesReadAnswersWritten), [Members given as decided](#MembersGivenAsDecided), [A pull request merged once it holds](#MergedOnceItHolds), [Merged unless people decided, played](#MergedUnlessDecidedPlayed), [Onboarded by role](#OnboardedByRole), [What awaits the owner's act, asked](#OwnersActsAsked), [A version carried across the projects](#PropagatedInOrder), [A pull request opened](#PullRequestOpened), [A repository kept in memory](#RepositoryInMemoryKeeps), [Running, in memory](#RunningInMemory), [A run brought back only when GitHub attests it](#RunsBroughtBackWhenAttested), [A site made from its projects](#SiteMadeFromItsProjects), [A token typed where it lives](#TokenTypedAndWritten), [The tooling, in memory](#ToolingInMemory)
+- Technical choices: [The project of the onboarding's scenario, compiled by the engine that plays it](#CompiledByTheEngine), [The formats of the scenarios](#FormatsOfTheScenarios), [The scenarios' history](#HistoryOfTheScenarios), [In memory](#InMemory), [The members of the scenarios](#MembersOfTheScenarios), [What join prepares, in the scenarios](#PreparedInTheScenarios), [Read by the engine that builds](#ReadInTheEngine), [The scenarios' settings](#ScenarioSettings), [Waiting on the machine](#WaitingAsAPersonWould), [Judged as the language says](taken.md#LanguageJudgment)
 
 <a id="WhenItHolds"></a>
 
 ### Merged when it holds
 
-`WhenItHolds` · `src/scenarios.ts:1440`
+`WhenItHolds` · `src/scenarios.ts:1436`
 
 Where the scenarios play the way of merging once it holds.
 
@@ -960,7 +960,7 @@ Where the scenarios play the way of merging once it holds.
 
 ### Without formats
 
-`WithoutFormats` · `src/scenarios.ts:1358`
+`WithoutFormats` · `src/scenarios.ts:1354`
 
 Where the scenarios play a project that chose no format for its commands' answers.
 
@@ -973,7 +973,7 @@ Where the scenarios play a project that chose no format for its commands' answer
 
 ### A person's tokens judged as decided
 
-`AccessJudgedOnItsCases` · `src/scenarios.ts:1558` · status: **held**
+`AccessJudgedOnItsCases` · `src/scenarios.ts:1554` · status: **held**
 
 Each case of a token as its platform answers for it holds or not as decided; one near its end says so (std 0.63.0).
 
@@ -1010,7 +1010,7 @@ Each case of a token as its platform answers for it holds or not as decided; one
 
 ### Who calls, kept in memory
 
-`CallerKeptInMemory` · `src/scenarios.ts:621` · status: **held**
+`CallerKeptInMemory` · `src/scenarios.ts:618` · status: **held**
 
 Outside any scope nobody calls; within one, the work and what it awaits read its caller; after it, and after work that fails, the scope before it is back.
 
@@ -1036,7 +1036,7 @@ Outside any scope nobody calls; within one, the work and what it awaits read its
 
 ### The device, in memory
 
-`DeviceInMemory` · `src/scenarios.ts:1013` · status: **held**
+`DeviceInMemory` · `src/scenarios.ts:1010` · status: **held**
 
 The preferences kept read back what was set; the voice is heard saying what it says, in its language; the screen kept awake is released; time turned by hand calls each frame started, with the seconds since its start, until it stops.
 
@@ -1066,7 +1066,7 @@ The preferences kept read back what was set; the voice is heard saying what it s
 
 ### Seeded draws keep their promise
 
-`DrawsKeepTheirPromise` · `src/scenarios.ts:985` · status: **held**
+`DrawsKeepTheirPromise` · `src/scenarios.ts:982` · status: **held**
 
 The same seed draws the same numbers, another seed others; integers drawn stay within their bounds and reach both; an element is drawn by its weight, and one that weighs nothing never is.
 
@@ -1095,7 +1095,7 @@ The same seed draws the same numbers, another seed others; integers drawn stay w
 
 ### An environment kept in memory
 
-`EnvironmentInMemoryKeeps` · `src/scenarios.ts:954` · status: **held**
+`EnvironmentInMemoryKeeps` · `src/scenarios.ts:951` · status: **held**
 
 An environment nobody set is missing; set, it is read back as set and holds its settings; set otherwise (another reviewer, another branch), it differs from them in both. Refused, nothing is set; kept otherwise by GitHub, it is read back as kept.
 
@@ -1126,7 +1126,7 @@ An environment nobody set is missing; set, it is read back as set and holds its 
 
 ### Git's settings kept in memory
 
-`GitSettingsAsSet` · `src/scenarios.ts:1596` · status: **held**
+`GitSettingsAsSet` · `src/scenarios.ts:1592` · status: **held**
 
 A variable a scenario sets is read as set, and is not there before nor once unset (std 0.64.0).
 
@@ -1153,35 +1153,35 @@ A variable a scenario sets is read as set, and is not there before nor once unse
 
 <a id="HistoryOnGitHubPlayed"></a>
 
-### A project's history on GitHub
+### A project's history, where it decides
 
-`HistoryOnGitHubPlayed` · `src/scenarios.ts:1254` · status: **held**
+`HistoryOnGitHubPlayed` · `src/scenarios.ts:1251` · status: **held**
 
-Where the scenarios say a project is on GitHub, its earlier versions are the commits of its branch that changed its documents, on GitHub's site.
+The scenarios' project says where its earlier versions are read: the page links there.
 
-**A project's history on GitHub · in [Test](#Test)**
+**A project's history, where it decides · in [Test](#Test)**
 
 | Criterion | Result |
 |---|---|
-| A project's earlier versions are read on GitHub: the commits of its branch that changed its documents | passed |
+| A project's earlier versions are read where the project decides | passed |
 
 <details><summary>The code it runs: 2 nodes</summary>
 
-[Where the scenarios' project is on GitHub](#ScenarioPlaceOnGitHub), [A project's history on GitHub](repository.md#HistoryOnGitHub)
+[Where the scenarios' project decides its history is](#ScenarioEarlierPlace), [Earlier versions where the project decides](tooling.md#EarlierVersionsDecided)
 
 </details>
 
 - Owner: trame
 - Parameters: `earlier` ← [Where the earlier versions are read](tooling.md#EarlierVersions) · `data` ← [What the library's scenarios are given](#ScenarioData) · `checks` ← [What the library's scenarios check](#ScenarioChecks)
 - Body: inline, in the declaration
-- Verifies: [A project's history on GitHub](repository.md#HistoryOnGitHub), [Where the scenarios' project is on GitHub](#ScenarioPlaceOnGitHub)
+- Verifies: [Earlier versions where the project decides](tooling.md#EarlierVersionsDecided), [Where the scenarios' project decides its history is](#ScenarioEarlierPlace)
 - In: [Test](#Test)
 
 <a id="JoinedActByActInMemory"></a>
 
 ### Joined act by act
 
-`JoinedActByActInMemory` · `src/scenarios.ts:1647` · status: **held**
+`JoinedActByActInMemory` · `src/scenarios.ts:1643` · status: **held**
 
 trame join on the onboarded project: Ada lacks two acts; the first asked and made on a yes, the second left on a no, then the machine asked for her; nobody to ask, both only said; without a name, or for a name no actor answers to, nothing is made.
 
@@ -1212,7 +1212,7 @@ trame join on the onboarded project: Ada lacks two acts; the first asked and mad
 
 ### The languages read by the engine
 
-`LanguagesRead` · `src/scenarios.ts:1082` · status: **held**
+`LanguagesRead` · `src/scenarios.ts:1079` · status: **held**
 
 HTML and CSS, read through the port the engine realizes: each grammar loads, and each query uses only the predicates tree-sitter evaluates (none kept aside, which would let a pattern catch too much).
 
@@ -1242,7 +1242,7 @@ HTML and CSS, read through the port the engine realizes: each grammar loads, and
 
 ### A command's line read, its answer written
 
-`LinesReadAnswersWritten` · `src/scenarios.ts:1307` · status: **held**
+`LinesReadAnswersWritten` · `src/scenarios.ts:1303` · status: **held**
 
 The sample command, its lines read by what it declares (its argument and options by name, std's format apart), refused when it lacks its argument or names an option nobody declares; the document it answers written in JSON, by default and when the line names it, several as their list, and refused in a format nobody chose. A command that declares nothing, and a route of HTTP, are read with nothing of their own; a route of HTTP is kept as it is, and an answer that is no documents given back as it is.
 
@@ -1276,7 +1276,7 @@ The sample command, its lines read by what it declares (its argument and options
 
 ### Members given as decided
 
-`MembersGivenAsDecided` · `src/scenarios.ts:1203` · status: **held**
+`MembersGivenAsDecided` · `src/scenarios.ts:1200` · status: **held**
 
 Who holds what on a place, compared with what the roles give: the rights to give and the right nobody decided; the rights given, read back as held, nothing taken away (std 0.57.0).
 
@@ -1305,7 +1305,7 @@ Who holds what on a place, compared with what the roles give: the rights to give
 
 ### Merged by a person, played
 
-`MergedByAPersonPlayed` · `src/scenarios.ts:1454` · status: **held**
+`MergedByAPersonPlayed` · `src/scenarios.ts:1450` · status: **held**
 
 **Merged by a person, played · in [Merged by a person](#MergingByAPerson)**
 
@@ -1329,7 +1329,7 @@ Who holds what on a place, compared with what the roles give: the rights to give
 
 ### A pull request merged once it holds
 
-`MergedOnceItHolds` · `src/scenarios.ts:547` · status: **held**
+`MergedOnceItHolds` · `src/scenarios.ts:544` · status: **held**
 
 The pull request of the branch checked out waits while no check ran, one runs or one failed; once its checks passed it is merged by the method decided, saying that it changes a project's lock, and the base is checked out; merged, it is not merged again. A number misread, a branch without a pull request, a number GitHub does not know, checks or files nobody can read, a merge GitHub refuses, a pull request merged from another branch and a base that cannot be checked out are each said.
 
@@ -1367,7 +1367,7 @@ The pull request of the branch checked out waits while no check ran, one runs or
 
 ### Merged unless people decided, played
 
-`MergedUnlessDecidedPlayed` · `src/scenarios.ts:1480` · status: **held**
+`MergedUnlessDecidedPlayed` · `src/scenarios.ts:1476` · status: **held**
 
 **Merged unless people decided, played · in [Test](#Test)**
 
@@ -1391,7 +1391,7 @@ The pull request of the branch checked out waits while no check ran, one runs or
 
 ### Merged when it holds, played
 
-`MergedWhenItHoldsPlayed` · `src/scenarios.ts:1467` · status: **held**
+`MergedWhenItHoldsPlayed` · `src/scenarios.ts:1463` · status: **held**
 
 **Merged when it holds, played · in [Merged when it holds](#WhenItHolds)**
 
@@ -1415,7 +1415,7 @@ The pull request of the branch checked out waits while no check ran, one runs or
 
 ### Documents without a format
 
-`NoFormatChosen` · `src/scenarios.ts:1364` · status: **held**
+`NoFormatChosen` · `src/scenarios.ts:1360` · status: **held**
 
 Where no format is chosen, a command's documents are refused, saying so.
 
@@ -1442,7 +1442,7 @@ Where no format is chosen, a command's documents are refused, saying so.
 
 ### Onboarded by role
 
-`OnboardedByRole` · `src/scenarios.ts:761` · status: **held**
+`OnboardedByRole` · `src/scenarios.ts:758` · status: **held**
 
 trame onboard on the sample project: the machine asked first, for the person who onboards (std 0.63.0); the shipment of bea's role shipped by her; ada's two shipped as dry runs, one that would change something, said left to ada with her line, and one already as the graph decides; then a dry run that fails, said left to ada unread. The machine that fails, or a step that fails, stops it there; ada, who holds both roles, ships every step and leaves none (std 0.58.0; the steps the graph's since 0.60.0).
 
@@ -1472,7 +1472,7 @@ trame onboard on the sample project: the machine asked first, for the person who
 
 ### What awaits the owner's act, asked
 
-`OwnersActsAsked` · `src/scenarios.ts:824` · status: **held**
+`OwnersActsAsked` · `src/scenarios.ts:821` · status: **held**
 
 trame onboard on the sample project (std 0.61.0): Ada answers for the decision Bea amends; asked whether she approves it, a yes gives it as her evidence, a no leaves it, and a refusal of the engine is said; Bea, who wrote it, is never asked.
 
@@ -1499,7 +1499,7 @@ trame onboard on the sample project (std 0.61.0): Ada answers for the decision B
 
 ### A version carried across the projects
 
-`PropagatedInOrder` · `src/scenarios.ts:860` · status: **held**
+`PropagatedInOrder` · `src/scenarios.ts:857` · status: **held**
 
 Each project is carried after the libraries it imports and the projects it reads, built at its day when it has one; its files that run elsewhere are written again where the upgrade moved a reference, and only there; a step that fails stops it there.
 
@@ -1532,7 +1532,7 @@ Each project is carried after the libraries it imports and the projects it reads
 
 ### A pull request opened
 
-`PullRequestOpened` · `src/scenarios.ts:487` · status: **held**
+`PullRequestOpened` · `src/scenarios.ts:484` · status: **held**
 
 A branch that changes nothing people decided is pushed, its pull request opened and GitHub asked to merge it once it holds; one that changes a project's lock is opened, and left to a person; one whose pull request is open finds it; on the base itself, nothing happens. Without a title, with changes nobody can read, or when GitHub refuses, it says so.
 
@@ -1568,7 +1568,7 @@ A branch that changes nothing people decided is pushed, its pull request opened 
 
 ### A repository kept in memory
 
-`RepositoryInMemoryKeeps` · `src/scenarios.ts:923` · status: **held**
+`RepositoryInMemoryKeeps` · `src/scenarios.ts:920` · status: **held**
 
 A repository left by hand is read back as it was, and compared with the settings: what differs is said, part by part. The settings applied are kept for the scenario, and the repository read back holds them all, its pages when asked. A repository nobody set is read as unprotected; settings refused are not applied.
 
@@ -1598,7 +1598,7 @@ A repository left by hand is read back as it was, and compared with the settings
 
 ### Running, in memory
 
-`RunningInMemory` · `src/scenarios.ts:1104` · status: **held**
+`RunningInMemory` · `src/scenarios.ts:1101` · status: **held**
 
 The clock of the scenarios stopped; a server started in memory asked as a browser would, a text posted to it; a function waited for, another given up; the lines a command prints as it goes kept.
 
@@ -1631,7 +1631,7 @@ The clock of the scenarios stopped; a server started in memory asked as a browse
 
 ### A run brought back only when GitHub attests it
 
-`RunsBroughtBackWhenAttested` · `src/scenarios.ts:653` · status: **held**
+`RunsBroughtBackWhenAttested` · `src/scenarios.ts:650` · status: **held**
 
 A run that cannot be read, or that kept nothing, is refused; an artefact one of whose files GitHub does not attest for the repository is left, and said, the others brought back; none attested, nothing reaches the engine; an attested run hands each artefact's files to the engine, and says what it added; a refusal of the engine stops it there.
 
@@ -1663,7 +1663,7 @@ A run that cannot be read, or that kept nothing, is refused; an artefact one of 
 
 ### A site made from its projects
 
-`SiteMadeFromItsProjects` · `src/scenarios.ts:711` · status: **held**
+`SiteMadeFromItsProjects` · `src/scenarios.ts:708` · status: **held**
 
 Each project's graph is exported into the site, from its directory, then each app is delivered again and shipped to the site for the person who makes it, and its file copied where the site serves it; a step that fails stops it there; without a person, nothing is made.
 
@@ -1695,7 +1695,7 @@ Each project's graph is exported into the site, from its directory, then each ap
 
 ### A token typed where it lives
 
-`TokenTypedAndWritten` · `src/scenarios.ts:1749` · status: **held**
+`TokenTypedAndWritten` · `src/scenarios.ts:1745` · status: **held**
 
 In memory (std 0.68.0): on a new machine, the file Ada's token on GitHub lives in is not there; join asks it, nobody types it and nothing is written; she types it and it is written there, then nothing is asked; her other token and Bea's, without a path, are asked nothing.
 
@@ -1724,7 +1724,7 @@ In memory (std 0.68.0): on a new machine, the file Ada's token on GitHub lives i
 
 ### The tooling, in memory
 
-`ToolingInMemory` · `src/scenarios.ts:1047` · status: **held**
+`ToolingInMemory` · `src/scenarios.ts:1044` · status: **held**
 
 A file written exists, is read back, copied and fingerprinted alike, and kept for the scenario; a page scripted shows what it was given, and the clicks on it are kept.
 

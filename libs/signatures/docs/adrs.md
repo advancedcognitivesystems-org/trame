@@ -2,7 +2,7 @@
 
 *The choices that shape the product without being values, in force on 29 December 2026: why each was taken, what was rejected, and the nodes that apply it.*
 
-> **8 architecture decisions, 7 held by the nodes that apply them**
+> **9 architecture decisions, 7 held by the nodes that apply them**
 
 | Decision | Status | Applied by |
 |---|---|---|
@@ -11,6 +11,7 @@
 | [Played on what a project runs](scenarios.md#PlayedAsAProjectRuns) | **held** | [Every way checked](scenarios.md#EveryWayChecked), [Git's key, read on the machine](scenarios.md#GitsKeyRead), [The key at hand, in memory](scenarios.md#KeyOfTheScenarios), [Judged as the language says](scenarios.md#LanguageJudgment), [Sealed as a project would](scenarios.md#SealedInOrder) |
 | [What people decided is merged by a person](sdlc.md#MergedByPeopleWhenTheyDecided) | **held** | [Merged once it holds, unless people decided](sdlc.md#OurWayOfMerging) |
 | [Evidence sealed as its project chooses](seals.md#SealedByTheWaysChosen) | **held** | [Attribution](seals.md#Attribution), [Attribution, checked](seals.md#AttributionCheck), [Git's key for signing](seals.md#GitSigningKey), [The checks of seals](seals.md#SealChecks), [The ways of sealing](seals.md#SealWays), [Signatures](seals.md#Signatures), [The key at hand](seals.md#SigningKeys), [SSH signatures, checked](seals.md#SshSignatureCheck), [Signed by SSH key](seals.md#SshSignatures) |
+| [GitHub taken from its library](taken.md#GitHubTakenFromItsLibrary) | unknown | [What libs/github offers, taken: GitHubFromAMachine](taken.md#GitHubTaken) |
 | [Taken from the libraries](taken.md#TakenFromTheLibraries) | **unknown** | [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken), [The library's keys command](taken.md#KeysCheckedHere), [What the libraries offer, taken: ThePageInABrowser](taken.md#PageTaken), [What libs/npm offers, taken: PublishedFromAMachine](taken.md#PublishedTaken) |
 | [A person's workspace signs as them](workspace.md#SignedWhereTheyWork) | **held** | [Git in the scenarios](workspace.md#GitOfTheScenarios), [What the scenarios ask of a person](workspace.md#NeedsOfTheScenarios), [The workspace signs as its person](workspace.md#SignsAsTheirs) |
 | [A workspace prepared to sign as its person](workspace.md#PreparedToSign) | **held** | [Key files in the scenarios](workspace.md#KeyFilesOfTheScenarios), [Keys in the person's SSH directory](workspace.md#KeysOfSshDirectory), [What prepares a person, in the scenarios](workspace.md#PreparationsOfTheScenarios), [What a workspace lacks to sign as its person](workspace.md#SigningPrepared) |
@@ -131,11 +132,28 @@ Consequences: A project chooses its ways of sealing in order (Signatures, an ext
 
 ## Signatures · What it takes
 
+<a id="GitHubTakenFromItsLibrary"></a>
+
+### GitHub taken from its library
+
+`GitHubTakenFromItsLibrary` · `src/taken.ts:72` · published
+
+The project's workflows run on GitHub: the runs npm-trust reads are GitHub's, as libs/github composes them.
+
+Context: libs/npm's command reads the runs of the project's workflows through std's port Runs, and chooses no provider (libs/npm 0.7.0).
+
+Consequences: The project takes libs/github's GitHubFromAMachine where its commands run, and adopts its decision.
+
+- Decided by: trame
+- Serves: [Versions that hold](product.md#VersionsThatHold)
+- Applied by: [What libs/github offers, taken: GitHubFromAMachine](taken.md#GitHubTaken)
+- Adopts: [GitHub, taken whole](../.trame/github/docs/repository.md#GitHubTakenWhole)
+
 <a id="TakenFromTheLibraries"></a>
 
 ### Taken from the libraries
 
-`TakenFromTheLibraries` · `src/taken.ts:65` · status: **unknown** · published
+`TakenFromTheLibraries` · `src/taken.ts:91` · status: **unknown** · published
 
 The commands every project runs and its page, as the libraries compose them, taken whole.
 

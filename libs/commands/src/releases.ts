@@ -200,3 +200,16 @@ export const R0_10_0 = release({
   language: "shared",
   serves: [WrittenOnce],
 })
+
+/**
+ * Version 0.11.0
+ */
+export const R0_11_0 = release({
+  owner: "trame",
+  version: "0.11.0",
+  date: "2026-12-29",
+  what: "The page's scenarios read no provider: the small project's history where the sample decides, by std 0.68.1's EarlierVersionsDecided",
+  fingerprint: "b1d8ab21aa7fb9e0",
+  language: "shared",
+  serves: [WrittenOnce],
+})

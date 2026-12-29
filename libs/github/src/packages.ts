@@ -9,14 +9,14 @@ import { GitHubAProvider } from "./product"
  * Trame
  * The language the library is written in, at the generation the repository runs, by its path.
  */
-export const Language = pkg({ owner: "trame", packageName: "trame", version: "188", joins: "language", at: "../../generations/g188", serves: [GitHubAProvider] })
+export const Language = pkg({ owner: "trame", packageName: "trame", version: "189", joins: "language", at: "../../generations/g189", serves: [GitHubAProvider] })
 
 /**
  * std
  * The library whose ports the strategies answer: its extension point PlatformMembers, and what it says of GitHub's
  * command line and API.
  */
-export const StandardLibrary = pkg({ owner: "trame", packageName: "std", version: "0.68.0", joins: "library", at: "../../std/releases/0.68.0", serves: [GitHubAProvider] })
+export const StandardLibrary = pkg({ owner: "trame", packageName: "std", version: "0.69.0", joins: "library", at: "../../std/releases/0.69.0", serves: [GitHubAProvider] })
 
 /**
  * The library of continuous integration

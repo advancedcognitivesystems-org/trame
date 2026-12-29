@@ -26,6 +26,7 @@ Identifies the caller of a request: a person (or a tenant), and the roles they h
 | [Seeded tables](../.trame/data/docs/scenarios.md#SeededTables) | none | — |
 | [Test](../.trame/data/docs/scenarios.md#Test) | none | — |
 | [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
+| [Test](../.trame/github/docs/scenarios.md#Test) | none | — |
 | [Strict](../.trame/judgment/docs/scenarios.md#Strict) | none | — |
 | [Test](../.trame/judgment/docs/scenarios.md#Test) | none | — |
 | [Test](../.trame/npm/docs/scenarios.md#Test) | none | — |
@@ -37,6 +38,8 @@ Identifies the caller of a request: a person (or a tenant), and the roles they h
 | [A provider](scenarios.md#ProviderTest) | [Identified by the provider](provider.md#ByProvider) | [Signatures checked for real](scenarios.md#SignaturesForReal) |
 | [A provider trusted for its people alone](scenarios.md#ProviderUnroled) | [Identified by the provider](provider.md#ByProvider) | [Signatures checked for real](scenarios.md#SignaturesForReal) |
 | [Test](scenarios.md#Test) | [Identified by a session](accounts.md#BySession) | [Accounts on a database in memory](scenarios.md#AccountsInMemory) |
+| [On the machine](../.trame/signatures/docs/scenarios.md#OnTheMachine) | none | — |
+| [Test](../.trame/signatures/docs/scenarios.md#Test) | none | — |
 | [Merged by a person](../.trame/std/docs/scenarios.md#MergingByAPerson) | none | — |
 | [Test](../.trame/std/docs/scenarios.md#Test) | none | — |
 | [Merged when it holds](../.trame/std/docs/scenarios.md#WhenItHolds) | none | — |

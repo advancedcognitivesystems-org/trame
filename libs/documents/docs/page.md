@@ -725,10 +725,13 @@ What a command that exports a page does to the graph it carries: compressed as t
 |---|---|---|
 | [Served](../.trame/commands/docs/scenarios.md#Served) | [gzip, in base64](#GzipInBase64) | [The page's files and its reading, as on a machine](../.trame/commands/docs/scenarios.md#PageFilesAsOnAMachine) |
 | [Test](../.trame/commands/docs/scenarios.md#Test) | [gzip, in base64](#GzipInBase64) | [The page's files and its reading, as on a machine](../.trame/commands/docs/scenarios.md#PageFilesAsOnAMachine) |
+| [Test](../.trame/github/docs/scenarios.md#Test) | none | — |
 | [Strict](../.trame/judgment/docs/scenarios.md#Strict) | none | — |
 | [Test](../.trame/judgment/docs/scenarios.md#Test) | none | — |
 | [Test](../.trame/npm/docs/scenarios.md#Test) | none | — |
 | [Test](scenarios.md#Test) | none | — |
+| [On the machine](../.trame/signatures/docs/scenarios.md#OnTheMachine) | none | — |
+| [Test](../.trame/signatures/docs/scenarios.md#Test) | none | — |
 | [Merged by a person](../.trame/std/docs/scenarios.md#MergingByAPerson) | none | — |
 | [Test](../.trame/std/docs/scenarios.md#Test) | none | — |
 | [Merged when it holds](../.trame/std/docs/scenarios.md#WhenItHolds) | none | — |
@@ -752,10 +755,13 @@ The text of the page's style sheet and of the rules of a narrow screen, as they 
 |---|---|---|
 | [Served](../.trame/commands/docs/scenarios.md#Served) | [Style sheets beside the library](#SheetsBesideTheLibrary) | [The page's files and its reading, as on a machine](../.trame/commands/docs/scenarios.md#PageFilesAsOnAMachine) |
 | [Test](../.trame/commands/docs/scenarios.md#Test) | [Style sheets beside the library](#SheetsBesideTheLibrary) | [The page's files and its reading, as on a machine](../.trame/commands/docs/scenarios.md#PageFilesAsOnAMachine) |
+| [Test](../.trame/github/docs/scenarios.md#Test) | none | — |
 | [Strict](../.trame/judgment/docs/scenarios.md#Strict) | none | — |
 | [Test](../.trame/judgment/docs/scenarios.md#Test) | none | — |
 | [Test](../.trame/npm/docs/scenarios.md#Test) | none | — |
 | [Test](scenarios.md#Test) | [Style sheets beside the library](#SheetsBesideTheLibrary) | [Style sheets read beside the library](scenarios.md#SheetsRead) |
+| [On the machine](../.trame/signatures/docs/scenarios.md#OnTheMachine) | none | — |
+| [Test](../.trame/signatures/docs/scenarios.md#Test) | none | — |
 | [Merged by a person](../.trame/std/docs/scenarios.md#MergingByAPerson) | none | — |
 | [Test](../.trame/std/docs/scenarios.md#Test) | none | — |
 | [Merged when it holds](../.trame/std/docs/scenarios.md#WhenItHolds) | none | — |

@@ -273,23 +273,27 @@ flowchart TB
     n233["Browser<br/><small>Environment</small>"]:::neutral
     n234["commands<br/><small>Package</small>"]:::neutral
     n235["What the libraries offer, taken: CommandsOnAMachine<br/><small>Technical choice</small>"]:::held
-    n236["Local<br/><small>Environment</small>"]:::neutral
-    n237["npm<br/><small>Package</small>"]:::neutral
-    n238["What the libraries offer, taken: ThePageInABrowser<br/><small>Technical choice</small>"]:::held
-    n239["What libs/npm offers, taken: PublishedFromAMachine<br/><small>Technical choice</small>"]:::unknown
-    n240["Taken from the libraries<br/><small>Architecture decision</small>"]:::unknown
+    n236["github<br/><small>Package</small>"]:::neutral
+    n237["What libs/github offers, taken: GitHubFromAMachine<br/><small>Technical choice</small>"]:::neutral
+    n238["GitHub taken from its library<br/><small>Architecture decision</small>"]:::neutral
+    n239["Local<br/><small>Environment</small>"]:::neutral
+    n240["npm<br/><small>Package</small>"]:::neutral
+    n241["What the libraries offer, taken: ThePageInABrowser<br/><small>Technical choice</small>"]:::held
+    n242["What libs/npm offers, taken: PublishedFromAMachine<br/><small>Technical choice</small>"]:::unknown
+    n243["signatures<br/><small>Package</small>"]:::neutral
+    n244["Taken from the libraries<br/><small>Architecture decision</small>"]:::unknown
   end
   subgraph text["Documents · Terminal text"]
-    n241["Box drawing<br/><small>Standard</small>"]:::neutral
-    n242["Code lines<br/><small>Syntax element</small>"]:::held
-    n243["Columns<br/><small>Syntax element</small>"]:::held
-    n244["Item line<br/><small>Syntax element</small>"]:::held
-    n245["Padded cell<br/><small>Syntax element</small>"]:::held
-    n246["Path step<br/><small>Syntax element</small>"]:::held
-    n247["Columns in the terminal<br/><small>Decision</small>"]:::neutral
-    n248["Lines of the terminal<br/><small>Syntax element</small>"]:::held
-    n249["Terminal text<br/><small>Decision</small>"]:::neutral
-    n250["Tree branch<br/><small>Syntax element</small>"]:::held
+    n245["Box drawing<br/><small>Standard</small>"]:::neutral
+    n246["Code lines<br/><small>Syntax element</small>"]:::held
+    n247["Columns<br/><small>Syntax element</small>"]:::held
+    n248["Item line<br/><small>Syntax element</small>"]:::held
+    n249["Padded cell<br/><small>Syntax element</small>"]:::held
+    n250["Path step<br/><small>Syntax element</small>"]:::held
+    n251["Columns in the terminal<br/><small>Decision</small>"]:::neutral
+    n252["Lines of the terminal<br/><small>Syntax element</small>"]:::held
+    n253["Terminal text<br/><small>Decision</small>"]:::neutral
+    n254["Tree branch<br/><small>Syntax element</small>"]:::held
   end
   n14 -->|Implements| n23
   n14 -->|Depends on| n148
@@ -755,14 +759,14 @@ flowchart TB
   n181 -->|Serves| n149
   n181 -->|Implements| n188
   n181 -->|Depends on| n186
+  n181 -->|Depends on| n253
+  n181 -->|Depends on| n251
+  n181 -->|Depends on| n65
   n181 -->|Depends on| n249
   n181 -->|Depends on| n247
-  n181 -->|Depends on| n65
-  n181 -->|Depends on| n245
-  n181 -->|Depends on| n243
-  n181 -->|Depends on| n244
-  n181 -->|Depends on| n242
   n181 -->|Depends on| n248
+  n181 -->|Depends on| n246
+  n181 -->|Depends on| n252
   n181 -->|Depends on| n183
   n182 -->|Serves| n149
   n182 -->|Depends on| n168
@@ -792,12 +796,12 @@ flowchart TB
   n189 -->|Serves| n149
   n189 -->|Implements| n186
   n189 -->|Depends on| n168
-  n189 -->|Depends on| n247
+  n189 -->|Depends on| n251
   n189 -->|Depends on| n65
-  n189 -->|Depends on| n245
-  n189 -->|Depends on| n243
+  n189 -->|Depends on| n249
+  n189 -->|Depends on| n247
+  n189 -->|Depends on| n254
   n189 -->|Depends on| n250
-  n189 -->|Depends on| n246
   n189 -->|Depends on| n59
   n189 -->|Depends on| n183
   n193 -->|Verifies| n166
@@ -935,8 +939,8 @@ flowchart TB
   n222 -->|Runs elsewhere| n223
   n222 -->|Its writer's settings| n221
   n223 -->|Ships| n231
-  n223 -->|Programs assembled for| n236
-  n224 -->|In| n236
+  n223 -->|Programs assembled for| n239
+  n224 -->|In| n239
   n225 -->|Serves| n149
   n227 -->|Runs elsewhere| n220
   n227 -->|Its writer's settings| n226
@@ -961,41 +965,46 @@ flowchart TB
   n235 -->|Chooses| n167
   n235 -->|Chooses| n141
   n235 -->|Chooses| n123
-  n235 -->|In| n236
-  n237 -->|Serves| n149
-  n238 -->|Chooses| n62
-  n238 -->|Chooses| n19
-  n238 -->|Chooses| n18
-  n238 -->|Chooses| n17
-  n238 -->|Chooses| n14
-  n238 -->|Chooses| n16
-  n238 -->|Chooses| n15
-  n238 -->|Takes| n34
-  n238 -->|In| n233
-  n239 -->|In| n236
+  n235 -->|In| n239
+  n236 -->|Serves| n149
+  n237 -->|In| n239
+  n238 -->|Serves| n149
+  n238 -->|Applied by| n237
   n240 -->|Serves| n149
-  n240 -->|Applied by| n235
-  n240 -->|Applied by| n238
-  n240 -->|Applied by| n239
-  n242 -->|Defined by| n249
-  n242 -->|Depends on| n249
-  n243 -->|Defined by| n249
-  n243 -->|Depends on| n249
-  n243 -->|Depends on| n245
-  n243 -->|Depends on| n247
-  n244 -->|Defined by| n249
-  n244 -->|Depends on| n249
-  n245 -->|Defined by| n249
-  n245 -->|Depends on| n249
-  n245 -->|Depends on| n247
-  n246 -->|Defined by| n249
-  n246 -->|Depends on| n249
-  n246 -->|Depends on| n241
-  n248 -->|Defined by| n249
-  n248 -->|Depends on| n249
-  n250 -->|Defined by| n249
-  n250 -->|Depends on| n249
-  n250 -->|Depends on| n241
+  n241 -->|Chooses| n62
+  n241 -->|Chooses| n19
+  n241 -->|Chooses| n18
+  n241 -->|Chooses| n17
+  n241 -->|Chooses| n14
+  n241 -->|Chooses| n16
+  n241 -->|Chooses| n15
+  n241 -->|Takes| n34
+  n241 -->|In| n233
+  n242 -->|In| n239
+  n243 -->|Serves| n149
+  n244 -->|Serves| n149
+  n244 -->|Applied by| n235
+  n244 -->|Applied by| n241
+  n244 -->|Applied by| n242
+  n246 -->|Defined by| n253
+  n246 -->|Depends on| n253
+  n247 -->|Defined by| n253
+  n247 -->|Depends on| n253
+  n247 -->|Depends on| n249
+  n247 -->|Depends on| n251
+  n248 -->|Defined by| n253
+  n248 -->|Depends on| n253
+  n249 -->|Defined by| n253
+  n249 -->|Depends on| n253
+  n249 -->|Depends on| n251
+  n250 -->|Defined by| n253
+  n250 -->|Depends on| n253
+  n250 -->|Depends on| n245
+  n252 -->|Defined by| n253
+  n252 -->|Depends on| n253
+  n254 -->|Defined by| n253
+  n254 -->|Depends on| n253
+  n254 -->|Depends on| n245
   classDef held fill:#e1f1e7,stroke:#26734a,color:#17202a
   classDef blocked fill:#fbf0d9,stroke:#9a6200,color:#17202a
   classDef violated fill:#f9e3e1,stroke:#ad2a22,color:#17202a

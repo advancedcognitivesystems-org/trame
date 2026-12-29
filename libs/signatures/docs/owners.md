@@ -4,7 +4,7 @@
 
 | Owner | To decide or settle | Errors | To watch | Owns |
 |---|---|---|---|---|
-| trame | 0 | 0 | 1 | 114 |
+| trame | 0 | 0 | 4 | 117 |
 
 <a id="trame"></a>
 
@@ -13,6 +13,9 @@
 | Severity | Code | What | Where | Owner | Consequence |
 |---|---|---|---|---|---|
 | warning | `coverage-awaited` | 2 nodes of code a scenario or a rule's cases check, with branches they must run each way, and no measure of what they run that speaks of the code as it is: trame coverage measures it | evidence | trame |  |
+| warning | `shipment-awaits` | To ship: The library of signatures is unknown | [The next version](sdlc.md#NextVersion) | trame |  |
+| warning | `shipment-awaits` | To ship: The library of signatures is unknown | [On npm](sdlc.md#OnNpm) | trame |  |
+| warning | `artifact-stale` | Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again | [The library of signatures](sdlc.md#TheLibrary) | trame |  |
 
 ### Owns
 
@@ -72,10 +75,10 @@
 | [Its code verified](sdlc.md#CodeVerified) | Obligation |  |
 | [Its decisions applied](sdlc.md#DecisionsApplied) | Obligation |  |
 | [What people decided is merged by a person](sdlc.md#MergedByPeopleWhenTheyDecided) | Architecture decision | **held** |
-| [The next version](sdlc.md#NextVersion) | Shipment | **held** |
+| [The next version](sdlc.md#NextVersion) | Shipment | **unknown** |
 | [How a version is published on npm](sdlc.md#NpmSettings) | Decision |  |
 | [The npm workflow](sdlc.md#NpmWorkflow) | Artefact | **held** |
-| [On npm](sdlc.md#OnNpm) | Shipment | **held** |
+| [On npm](sdlc.md#OnNpm) | Shipment | **unknown** |
 | [Merged once it holds, unless people decided](sdlc.md#OurWayOfMerging) | Technical choice | **held** |
 | [Its packages safe](sdlc.md#PackagesSafe) | Obligation |  |
 | [How a pull request is checked on GitHub](sdlc.md#PullRequestsOnGitHub) | Decision |  |
@@ -83,7 +86,7 @@
 | [Its requirements held](sdlc.md#RequirementsServed) | Obligation |  |
 | [The files that run it elsewhere](sdlc.md#RunnersWritten) | Shipment | **held** |
 | [What it states, published](sdlc.md#StatementsPublished) | Obligation |  |
-| [The library of signatures](sdlc.md#TheLibrary) | Artefact | **held** |
+| [The library of signatures](sdlc.md#TheLibrary) | Artefact | **unknown** |
 | [How a version is made](sdlc.md#VersionMode) | Policy |  |
 | [Attribution](seals.md#Attribution) | Implementation | **held** |
 | [Attribution, checked](seals.md#AttributionCheck) | Implementation | **held** |
@@ -103,6 +106,9 @@
 | [Signed by SSH key](seals.md#SshSignatures) | Implementation | **held** |
 | [Browser](taken.md#Browser) | Environment |  |
 | [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken) | Technical choice | **held** |
+| [github](taken.md#githubLibrary) | Package |  |
+| [What libs/github offers, taken: GitHubFromAMachine](taken.md#GitHubTaken) | Technical choice |  |
+| [GitHub taken from its library](taken.md#GitHubTakenFromItsLibrary) | Architecture decision |  |
 | [The library's keys command](taken.md#KeysCheckedHere) | Technical choice | **held** |
 | [Local](taken.md#Local) | Environment |  |
 | [npm](taken.md#npmLibrary) | Package |  |

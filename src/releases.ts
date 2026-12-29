@@ -2813,3 +2813,18 @@ export const G188 = release({
   archive: "3132c2bc7dc523fa",
   assembledBy: G187,
 })
+
+/**
+ * Generation 189
+ */
+export const G189 = release({
+  owner: "trame",
+  component: TrameCli,
+  version: "g189",
+  date: "2026-12-29",
+  what: "The engine reads GitHub's adapters from libs/github 0.6.0 (GitHubCliRepository, GitHubCliPullRequests, AutoMergeByGitHubCli, AutoMergeInAClaudeSession, GitHubCliRuns, HistoryOnGitHub), which std held until then",
+  fingerprint: "3623659b4d640005",
+  language: "shared",
+  archive: "c6397b8c9cb444e1",
+  assembledBy: G188,
+})

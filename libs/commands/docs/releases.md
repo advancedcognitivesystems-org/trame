@@ -70,6 +70,22 @@ Its version leaves how it is made out: where its packages come from, its release
 - Released by: trame
 - Serves: [Commands every project runs, written once](product.md#WrittenOnce)
 
+<a id="R0_11_0"></a>
+
+### Version 0.11.0
+
+`R0_11_0` · `src/releases.ts:207`
+
+The page's scenarios read no provider: the small project's history where the sample decides, by std 0.68.1's EarlierVersionsDecided
+
+- Version: `0.11.0`
+- Released on: 29 December 2026
+- Fingerprint: `b1d8ab21aa7fb9e0`
+- Language: the repository's, shared
+
+- Released by: trame
+- Serves: [Commands every project runs, written once](product.md#WrittenOnce)
+
 <a id="R0_2_0"></a>
 
 ### Version 0.2.0

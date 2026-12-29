@@ -25,7 +25,7 @@ Source: Trame, the prelude (trame/kernel.ts: refOf, getPath)
 - Maintained by: trame
 - Serves: [A published value is cited, not copied](product.md#CitedNotCopied)
 - Refines: [Texts](algebra.md#Texts)
-- Used by: [Join](commands.md#Join), [Common rendering](../.trame/documents/docs/rendering.md#Common)
+- Used by: [Join](commands.md#Join), [Common rendering](../.trame/documents/docs/rendering.md#Common), [A person's login and token on GitHub, prepared](../.trame/github/docs/access.md#LoginPrepared)
 
 ## Architecture decision
 
@@ -66,6 +66,7 @@ What a scenario sets of the project's evidence kept in memory, and reads of it.
 | [Served](../.trame/commands/docs/scenarios.md#Served) | none | — |
 | [Test](../.trame/commands/docs/scenarios.md#Test) | none | — |
 | [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
+| [Test](../.trame/github/docs/scenarios.md#Test) | none | — |
 | [Strict](../.trame/judgment/docs/scenarios.md#Strict) | none | — |
 | [Test](../.trame/judgment/docs/scenarios.md#Test) | none | — |
 | [Test](../.trame/npm/docs/scenarios.md#Test) | none | — |
@@ -73,6 +74,8 @@ What a scenario sets of the project's evidence kept in memory, and reads of it.
 | [Test](scenarios.md#Test) | [Evidence kept in memory](#EvidenceInMemory) | [In memory](scenarios.md#InMemory) |
 | [Merged when it holds](scenarios.md#WhenItHolds) | none | — |
 | [Without formats](scenarios.md#WithoutFormats) | none | — |
+| [On the machine](../.trame/signatures/docs/scenarios.md#OnTheMachine) | none | — |
+| [Test](../.trame/signatures/docs/scenarios.md#Test) | none | — |
 | [Browser](taken.md#Browser) | none | — |
 | [Local](taken.md#Local) | none | — |
 
@@ -94,6 +97,7 @@ The reader of the languages bodies are written in (tree-sitter): it loads a lang
 | [Served](../.trame/commands/docs/scenarios.md#Served) | [Read by the engine](#ReadByTheEngine) | [The page's files and its reading, as on a machine](../.trame/commands/docs/scenarios.md#PageFilesAsOnAMachine) |
 | [Test](../.trame/commands/docs/scenarios.md#Test) | [Read by the engine](#ReadByTheEngine) | [The page's files and its reading, as on a machine](../.trame/commands/docs/scenarios.md#PageFilesAsOnAMachine) |
 | [Test](../.trame/documents/docs/scenarios.md#Test) | [Read by the engine](#ReadByTheEngine) | [Read by the engine](../.trame/documents/docs/scenarios.md#LanguagesRead) |
+| [Test](../.trame/github/docs/scenarios.md#Test) | none | — |
 | [Strict](../.trame/judgment/docs/scenarios.md#Strict) | none | — |
 | [Test](../.trame/judgment/docs/scenarios.md#Test) | none | — |
 | [Test](../.trame/npm/docs/scenarios.md#Test) | none | — |
@@ -101,6 +105,8 @@ The reader of the languages bodies are written in (tree-sitter): it loads a lang
 | [Test](scenarios.md#Test) | [Read by the engine](#ReadByTheEngine) | [Read by the engine that builds](scenarios.md#ReadInTheEngine) |
 | [Merged when it holds](scenarios.md#WhenItHolds) | none | — |
 | [Without formats](scenarios.md#WithoutFormats) | none | — |
+| [On the machine](../.trame/signatures/docs/scenarios.md#OnTheMachine) | none | — |
+| [Test](../.trame/signatures/docs/scenarios.md#Test) | none | — |
 | [Browser](taken.md#Browser) | none | — |
 | [Local](taken.md#Local) | [Read by the engine](#ReadByTheEngine) | [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken) |
 
@@ -129,6 +135,7 @@ What the engine records of the project a command runs for: what a run elsewhere 
 | [Served](../.trame/commands/docs/scenarios.md#Served) | none | — |
 | [Test](../.trame/commands/docs/scenarios.md#Test) | none | — |
 | [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
+| [Test](../.trame/github/docs/scenarios.md#Test) | none | — |
 | [Strict](../.trame/judgment/docs/scenarios.md#Strict) | none | — |
 | [Test](../.trame/judgment/docs/scenarios.md#Test) | none | — |
 | [Test](../.trame/npm/docs/scenarios.md#Test) | none | — |
@@ -136,6 +143,8 @@ What the engine records of the project a command runs for: what a run elsewhere 
 | [Test](scenarios.md#Test) | [Evidence kept in memory](#EvidenceInMemory) | [In memory](scenarios.md#InMemory) |
 | [Merged when it holds](scenarios.md#WhenItHolds) | none | — |
 | [Without formats](scenarios.md#WithoutFormats) | none | — |
+| [On the machine](../.trame/signatures/docs/scenarios.md#OnTheMachine) | none | — |
+| [Test](../.trame/signatures/docs/scenarios.md#Test) | none | — |
 | [Browser](taken.md#Browser) | none | — |
 | [Local](taken.md#Local) | none | — |
 
@@ -158,6 +167,7 @@ Which project a scenario compiles, and at which day: a project of the library's 
 | [Served](../.trame/commands/docs/scenarios.md#Served) | [Which project the scenarios compile](../.trame/commands/docs/scenarios.md#TheSmallProject) | [Played on a small project](../.trame/commands/docs/scenarios.md#PlayedOnASmallProject) |
 | [Test](../.trame/commands/docs/scenarios.md#Test) | [Which project the scenarios compile](../.trame/commands/docs/scenarios.md#TheSmallProject) | [Played on a small project](../.trame/commands/docs/scenarios.md#PlayedOnASmallProject) |
 | [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
+| [Test](../.trame/github/docs/scenarios.md#Test) | none | — |
 | [Strict](../.trame/judgment/docs/scenarios.md#Strict) | none | — |
 | [Test](../.trame/judgment/docs/scenarios.md#Test) | none | — |
 | [Test](../.trame/npm/docs/scenarios.md#Test) | [The small project, chosen](../.trame/npm/docs/scenarios.md#TheReleasedProject) | [Played on the small project](../.trame/npm/docs/scenarios.md#PlayedOnTheReleasedProject) |
@@ -165,11 +175,13 @@ Which project a scenario compiles, and at which day: a project of the library's 
 | [Test](scenarios.md#Test) | [The project the onboarding's scenario compiles](scenarios.md#TheOnboardedProject) | [The scenarios' settings](scenarios.md#ScenarioSettings) |
 | [Merged when it holds](scenarios.md#WhenItHolds) | none | — |
 | [Without formats](scenarios.md#WithoutFormats) | none | — |
+| [On the machine](../.trame/signatures/docs/scenarios.md#OnTheMachine) | none | — |
+| [Test](../.trame/signatures/docs/scenarios.md#Test) | [Which project the scenarios compile](../.trame/signatures/docs/keys.md#TheKeyedProject) | [Played on the project whose people sign](../.trame/signatures/docs/keys.md#PlayedOnTheKeyedProject) |
 | [Browser](taken.md#Browser) | none | — |
 | [Local](taken.md#Local) | none | — |
 
 - Owner: trame
-- Implemented by: [Which project the scenarios compile](../.trame/commands/docs/scenarios.md#TheSmallProject), [The small project, chosen](../.trame/npm/docs/scenarios.md#TheReleasedProject), [The project the onboarding's scenario compiles](scenarios.md#TheOnboardedProject)
+- Implemented by: [Which project the scenarios compile](../.trame/commands/docs/scenarios.md#TheSmallProject), [The small project, chosen](../.trame/npm/docs/scenarios.md#TheReleasedProject), [The project the onboarding's scenario compiles](scenarios.md#TheOnboardedProject), [Which project the scenarios compile](../.trame/signatures/docs/keys.md#TheKeyedProject)
 - Used by: [The small project, served](../.trame/commands/docs/scenarios.md#TheSmallProjectServed), [A project compiled by the engine that plays the scenario](#ProjectCompiledHere)
 - Applies: [The engine is a provider](#EngineAsAProvider)
 
@@ -186,6 +198,7 @@ The project a command runs for, compiled at the day its command line says: what 
 | [Served](../.trame/commands/docs/scenarios.md#Served) | [The small project, served](../.trame/commands/docs/scenarios.md#TheSmallProjectServed) | [The small project, served](../.trame/commands/docs/scenarios.md#ServedFromTheSmallProject) |
 | [Test](../.trame/commands/docs/scenarios.md#Test) | [A project compiled by the engine that plays the scenario](#ProjectCompiledHere) | [Compiled by the engine that plays them](../.trame/commands/docs/scenarios.md#CompiledByTheEngine) |
 | [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
+| [Test](../.trame/github/docs/scenarios.md#Test) | none | — |
 | [Strict](../.trame/judgment/docs/scenarios.md#Strict) | none | — |
 | [Test](../.trame/judgment/docs/scenarios.md#Test) | none | — |
 | [Test](../.trame/npm/docs/scenarios.md#Test) | [A project compiled by the engine that plays the scenario](#ProjectCompiledHere) | [The command, on a real graph](../.trame/npm/docs/scenarios.md#CompiledByTheEngine) |
@@ -193,6 +206,8 @@ The project a command runs for, compiled at the day its command line says: what 
 | [Test](scenarios.md#Test) | [A project compiled by the engine that plays the scenario](#ProjectCompiledHere) | [The project of the onboarding's scenario, compiled by the engine that plays it](scenarios.md#CompiledByTheEngine) |
 | [Merged when it holds](scenarios.md#WhenItHolds) | none | — |
 | [Without formats](scenarios.md#WithoutFormats) | none | — |
+| [On the machine](../.trame/signatures/docs/scenarios.md#OnTheMachine) | none | — |
+| [Test](../.trame/signatures/docs/scenarios.md#Test) | [A project compiled by the engine that plays the scenario](#ProjectCompiledHere) | [Compiled by the engine that plays them](../.trame/signatures/docs/keys.md#KeysCompiledByTheEngine) |
 | [Browser](taken.md#Browser) | none | — |
 | [Local](taken.md#Local) | [The project the engine prepared](#ProjectInTheEngine) | [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken) |
 
@@ -219,7 +234,7 @@ Decides 18 branches of the code:
 
 - Owner: trame
 - Effects: asynchronous, read
-- Used by: [Join](commands.md#Join), [Onboard](commands.md#Onboard), [Build](../.trame/commands/docs/commands.md#Build), [Coverage](../.trame/commands/docs/commands.md#Coverage), [Dev](../.trame/commands/docs/commands.md#Dev), [Export](../.trame/commands/docs/commands.md#Export), [Payload](../.trame/commands/docs/commands.md#Payload), [Plan](../.trame/commands/docs/commands.md#Plan), [Snapshot](../.trame/commands/docs/commands.md#Snapshot), [View](../.trame/commands/docs/commands.md#View), [A build writes the documents and the graph](../.trame/commands/docs/scenarios.md#BuildWritesTheDocuments), [trame dev serves the page](../.trame/commands/docs/scenarios.md#DevServesThePage), [A page exported](../.trame/commands/docs/scenarios.md#PageExported), [After a build, nothing changes](../.trame/commands/docs/scenarios.md#PlanAfterTheSameBuild), [A plan says what a build would change](../.trame/commands/docs/scenarios.md#PlanSaysWhatChanges), [Without a build, a plan says so](../.trame/commands/docs/scenarios.md#PlanWithoutABuild), [A snapshot writes the graph in force](../.trame/commands/docs/scenarios.md#SnapshotTaken), [A view answers its document](../.trame/commands/docs/scenarios.md#ViewAnswersItsDocument), [Published on npm](../.trame/npm/docs/publication.md#PublishOnNpm), [A library's releases](../.trame/npm/docs/publication.md#ReleasesOfALibrary), [A package's workflow, trusted again](../.trame/npm/docs/publication.md#TrustOnNpm)
+- Used by: [Join](commands.md#Join), [Onboard](commands.md#Onboard), [Build](../.trame/commands/docs/commands.md#Build), [Coverage](../.trame/commands/docs/commands.md#Coverage), [Dev](../.trame/commands/docs/commands.md#Dev), [Export](../.trame/commands/docs/commands.md#Export), [Payload](../.trame/commands/docs/commands.md#Payload), [Plan](../.trame/commands/docs/commands.md#Plan), [Snapshot](../.trame/commands/docs/commands.md#Snapshot), [View](../.trame/commands/docs/commands.md#View), [A build writes the documents and the graph](../.trame/commands/docs/scenarios.md#BuildWritesTheDocuments), [trame dev serves the page](../.trame/commands/docs/scenarios.md#DevServesThePage), [A page exported](../.trame/commands/docs/scenarios.md#PageExported), [After a build, nothing changes](../.trame/commands/docs/scenarios.md#PlanAfterTheSameBuild), [A plan says what a build would change](../.trame/commands/docs/scenarios.md#PlanSaysWhatChanges), [Without a build, a plan says so](../.trame/commands/docs/scenarios.md#PlanWithoutABuild), [A snapshot writes the graph in force](../.trame/commands/docs/scenarios.md#SnapshotTaken), [A view answers its document](../.trame/commands/docs/scenarios.md#ViewAnswersItsDocument), [Published on npm](../.trame/npm/docs/publication.md#PublishOnNpm), [A library's releases](../.trame/npm/docs/publication.md#ReleasesOfALibrary), [A package's workflow, trusted again](../.trame/npm/docs/publication.md#TrustOnNpm), [Keys as their people publish them](../.trame/signatures/docs/keys.md#KeysAsTheirPeoplePublish), [Keys not as published](../.trame/signatures/docs/keys.md#KeysNotAsPublished), [Keys](../.trame/signatures/docs/published.md#KeysOfTheActors)
 - Implemented by: [The small project, served](../.trame/commands/docs/scenarios.md#TheSmallProjectServed), [A project compiled by the engine that plays the scenario](#ProjectCompiledHere), [The project the engine prepared](#ProjectInTheEngine)
 - Applies: [The engine is a provider](#EngineAsAProvider)
 
@@ -308,8 +323,8 @@ In a scenario, the project at hand is the one the scenario names (a project of t
 - Parameters: `chosen` ← [The project of a scenario](#ProjectOfTheScenario) · `say` ← [What the engine's adapters say](#EngineWords)
 - Body: `./code/engine/project-compiled-here.ts` (typescript)
 - Implements: [The project at hand](#TheProject)
-- Verified by: [A build writes the documents and the graph](../.trame/commands/docs/scenarios.md#BuildWritesTheDocuments), [A payload of the graph](../.trame/commands/docs/scenarios.md#PayloadOfTheSmallProject), [After a build, nothing changes](../.trame/commands/docs/scenarios.md#PlanAfterTheSameBuild), [A plan says what a build would change](../.trame/commands/docs/scenarios.md#PlanSaysWhatChanges), [Without a build, a plan says so](../.trame/commands/docs/scenarios.md#PlanWithoutABuild), [A snapshot writes the graph in force](../.trame/commands/docs/scenarios.md#SnapshotTaken), [A view answers its document](../.trame/commands/docs/scenarios.md#ViewAnswersItsDocument), [Joined act by act](scenarios.md#JoinedActByActInMemory), [Onboarded by role](scenarios.md#OnboardedByRole), [What awaits the owner's act, asked](scenarios.md#OwnersActsAsked)
-- Chosen by: [Compiled by the engine that plays them](../.trame/commands/docs/scenarios.md#CompiledByTheEngine), [The command, on a real graph](../.trame/npm/docs/scenarios.md#CompiledByTheEngine), [The project of the onboarding's scenario, compiled by the engine that plays it](scenarios.md#CompiledByTheEngine)
+- Verified by: [A build writes the documents and the graph](../.trame/commands/docs/scenarios.md#BuildWritesTheDocuments), [A payload of the graph](../.trame/commands/docs/scenarios.md#PayloadOfTheSmallProject), [After a build, nothing changes](../.trame/commands/docs/scenarios.md#PlanAfterTheSameBuild), [A plan says what a build would change](../.trame/commands/docs/scenarios.md#PlanSaysWhatChanges), [Without a build, a plan says so](../.trame/commands/docs/scenarios.md#PlanWithoutABuild), [A snapshot writes the graph in force](../.trame/commands/docs/scenarios.md#SnapshotTaken), [A view answers its document](../.trame/commands/docs/scenarios.md#ViewAnswersItsDocument), [Joined act by act](scenarios.md#JoinedActByActInMemory), [Onboarded by role](scenarios.md#OnboardedByRole), [What awaits the owner's act, asked](scenarios.md#OwnersActsAsked), [Keys as their people publish them](../.trame/signatures/docs/keys.md#KeysAsTheirPeoplePublish), [Keys not as published](../.trame/signatures/docs/keys.md#KeysNotAsPublished)
+- Chosen by: [Compiled by the engine that plays them](../.trame/commands/docs/scenarios.md#CompiledByTheEngine), [The command, on a real graph](../.trame/npm/docs/scenarios.md#CompiledByTheEngine), [The project of the onboarding's scenario, compiled by the engine that plays it](scenarios.md#CompiledByTheEngine), [Compiled by the engine that plays them](../.trame/signatures/docs/keys.md#KeysCompiledByTheEngine)
 - Applies: [The engine is a provider](#EngineAsAProvider)
 
 <a id="ProjectInTheEngine"></a>

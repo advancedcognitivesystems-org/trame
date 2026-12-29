@@ -2,7 +2,7 @@
 
 *The choices that shape the product without being values, in force on 29 December 2026: why each was taken, what was rejected, and the nodes that apply it.*
 
-> **9 architecture decisions, 8 held by the nodes that apply them**
+> **10 architecture decisions, 8 held by the nodes that apply them**
 
 | Decision | Status | Applied by |
 |---|---|---|
@@ -14,6 +14,7 @@
 | [Played on what a product runs](scenarios.md#PlayedAsAProductRuns) | **held** | [Accounts on a database in memory](scenarios.md#AccountsInMemory), [The attributes the scenarios keep](scenarios.md#AttributesOfTheScenarios), [Hashed and drawn for real](scenarios.md#HashedForReal), [Judged as the language says](scenarios.md#LanguageJudgment), [The model read from its JSON, where it is played](scenarios.md#ModelReadFromJson), [Each way of trusting the provider where it is played](scenarios.md#ProviderAsSampled), [The provider for its people alone, where it is played](scenarios.md#ProviderForItsPeople), [A provider in memory](scenarios.md#ProviderInMemory), [The scenarios' settings](scenarios.md#ScenarioSettings), [Signatures checked for real](scenarios.md#SignaturesForReal) |
 | [Every algorithm is played](scenarios.md#EachAlgorithmPlayed) | **held** | [Deny unless permit, where it is played](scenarios.md#DenyUnlessPermitPlayed), [First applicable, where it is played](scenarios.md#FirstApplicablePlayed), [Each algorithm where it is played](scenarios.md#PermitOverridesPlayed), [Permit unless deny, where it is played](scenarios.md#PermitUnlessDenyPlayed) |
 | [What people decided is merged by a person](sdlc.md#MergedByPeopleWhenTheyDecided) | **held** | [Merged once it holds, unless people decided](sdlc.md#OurWayOfMerging) |
+| [GitHub taken from its library](taken.md#GitHubTakenFromItsLibrary) | unknown | [What libs/github offers, taken: GitHubFromAMachine](taken.md#GitHubTaken) |
 | [Taken from the libraries](taken.md#TakenFromTheLibraries) | **unknown** | [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken), [What the libraries offer, taken: ThePageInABrowser](taken.md#PageTaken), [What libs/npm offers, taken: PublishedFromAMachine](taken.md#PublishedTaken) |
 
 ## Access · Accounts
@@ -197,11 +198,28 @@ Consequences: The project chooses std's way MergedUnlessDecided: GitHub merges a
 
 ## Access · What it takes
 
+<a id="GitHubTakenFromItsLibrary"></a>
+
+### GitHub taken from its library
+
+`GitHubTakenFromItsLibrary` · `src/taken.ts:72` · published
+
+The project's workflows run on GitHub: the runs npm-trust reads are GitHub's, as libs/github composes them.
+
+Context: libs/npm's command reads the runs of the project's workflows through std's port Runs, and chooses no provider (libs/npm 0.7.0).
+
+Consequences: The project takes libs/github's GitHubFromAMachine where its commands run, and adopts its decision.
+
+- Decided by: trame
+- Serves: [Callers known](product.md#CallersKnown)
+- Applied by: [What libs/github offers, taken: GitHubFromAMachine](taken.md#GitHubTaken)
+- Adopts: [GitHub, taken whole](../.trame/github/docs/repository.md#GitHubTakenWhole)
+
 <a id="TakenFromTheLibraries"></a>
 
 ### Taken from the libraries
 
-`TakenFromTheLibraries` · `src/taken.ts:65` · status: **unknown** · published
+`TakenFromTheLibraries` · `src/taken.ts:97` · status: **unknown** · published
 
 The commands every project runs and its page, as the libraries compose them, taken whole.
 

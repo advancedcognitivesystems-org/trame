@@ -4,13 +4,30 @@
 
 > **Nothing to report**
 
-## Architecture decision
+## Architecture decisions
+
+<a id="GitHubTakenFromItsLibrary"></a>
+
+### GitHub taken from its library
+
+`GitHubTakenFromItsLibrary` · `src/taken.ts:72` · published
+
+The project's workflows run on GitHub: the runs npm-trust reads are GitHub's, as libs/github composes them.
+
+Context: libs/npm's command reads the runs of the project's workflows through std's port Runs, and chooses no provider (libs/npm 0.7.0).
+
+Consequences: The project takes libs/github's GitHubFromAMachine where its commands run, and adopts its decision.
+
+- Decided by: trame
+- Serves: [The machine is asked once](product.md#AskedOnce)
+- Applied by: [What libs/github offers, taken: GitHubFromAMachine](#GitHubTaken)
+- Adopts: [GitHub, taken whole](../.trame/github/docs/repository.md#GitHubTakenWhole)
 
 <a id="TakenFromTheLibraries"></a>
 
 ### Taken from the libraries
 
-`TakenFromTheLibraries` · `src/taken.ts:65` · status: **unknown** · published
+`TakenFromTheLibraries` · `src/taken.ts:97` · status: **unknown** · published
 
 The commands every project runs and its page, as the libraries compose them, taken whole.
 
@@ -29,18 +46,18 @@ Consequences: The project takes each composition whole in its environments; what
 
 ### commands
 
-`commandsLibrary` · `src/taken.ts:17`
+`commandsLibrary` · `src/taken.ts:18`
 
 A library the project builds on, at the version the language's home uses.
 
 - Name: `commands`
-- Version: `0.10.0`
+- Version: `0.11.0`
 - Installed: Not installed in the project: its lockfile lists no commands
 - Vulnerabilities: none known (2026-12-01)
 - Latest version: this one (2026-12-01)
 - What it may do: not said: an implementation that imports it cannot promise anything
 - How it joins the graph: `library`
-- Its path: `../commands/releases/0.10.0`
+- Its path: `../commands/releases/0.11.0`
 
 - Owner: trame
 - Serves: [The machine is asked once](product.md#AskedOnce)
@@ -49,7 +66,7 @@ A library the project builds on, at the version the language's home uses.
 
 ### documents
 
-`documentsLibrary` · `src/taken.ts:23`
+`documentsLibrary` · `src/taken.ts:24`
 
 A library the project builds on, at the version the language's home uses.
 
@@ -65,22 +82,62 @@ A library the project builds on, at the version the language's home uses.
 - Owner: trame
 - Serves: [The machine is asked once](product.md#AskedOnce)
 
+<a id="githubLibrary"></a>
+
+### github
+
+`githubLibrary` · `src/taken.ts:85`
+
+The library of GitHub's adapters, at the version the language's home uses.
+
+- Name: `github`
+- Version: `0.6.0`
+- Installed: Not installed in the project: its lockfile lists no github
+- Vulnerabilities: No report yet: trame audit asks the registry
+- Latest version: No report yet: trame audit asks the registry
+- What it may do: not said: an implementation that imports it cannot promise anything
+- How it joins the graph: `library`
+- Its path: `../github/releases/0.6.0`
+
+- Owner: trame
+- Serves: [The machine is asked once](product.md#AskedOnce)
+
 <a id="npmLibrary"></a>
 
 ### npm
 
-`npmLibrary` · `src/taken.ts:53`
+`npmLibrary` · `src/taken.ts:54`
 
 The library that publishes the project's versions on npm, at the version the language's home uses.
 
 - Name: `npm`
-- Version: `0.6.0`
+- Version: `0.7.0`
 - Installed: Not installed in the project: its lockfile lists no npm
 - Vulnerabilities: No report yet: trame audit asks the registry
 - Latest version: No report yet: trame audit asks the registry
 - What it may do: not said: an implementation that imports it cannot promise anything
 - How it joins the graph: `library`
-- Its path: `../npm/releases/0.6.0`
+- Its path: `../npm/releases/0.7.0`
+
+- Owner: trame
+- Serves: [The machine is asked once](product.md#AskedOnce)
+
+<a id="signaturesLibrary"></a>
+
+### signatures
+
+`signaturesLibrary` · `src/taken.ts:91`
+
+How evidence is sealed and the keys a person signs with: what libs/github reads, at the version the language's home uses.
+
+- Name: `signatures`
+- Version: `0.7.0`
+- Installed: Not installed in the project: its lockfile lists no signatures
+- Vulnerabilities: No report yet: trame audit asks the registry
+- Latest version: No report yet: trame audit asks the registry
+- What it may do: not said: an implementation that imports it cannot promise anything
+- How it joins the graph: `library`
+- Its path: `../signatures/releases/0.7.0`
 
 - Owner: trame
 - Serves: [The machine is asked once](product.md#AskedOnce)
@@ -91,7 +148,7 @@ The library that publishes the project's versions on npm, at the version the lan
 
 ### What the libraries offer, taken: CommandsOnAMachine
 
-`CommandsTaken` · `src/taken.ts:41` · status: **held**
+`CommandsTaken` · `src/taken.ts:42` · status: **held**
 
 Taken whole in Local, written by trame init.
 
@@ -138,11 +195,35 @@ Context: Every project runs the same commands on its own graph: the engine's own
 - In: [Local](#Local)
 - Applies: [Taken from the libraries](#TakenFromTheLibraries)
 
+<a id="GitHubTaken"></a>
+
+### What libs/github offers, taken: GitHubFromAMachine
+
+`GitHubTaken` · `src/taken.ts:66`
+
+Taken whole where the commands run: npm-trust reads the runs of the project's workflows on GitHub.
+
+In [Local](#Local):
+
+Takes [GitHub, from a machine](../.trame/github/docs/repository.md#GitHubFromAMachine), and what it chooses:
+
+| Port | Answered by | Which is |
+|---|---|---|
+| [The runs of a repository](../.trame/std/docs/repository.md#Runs) | [GitHub's command line, for runs](../.trame/github/docs/repository.md#GitHubCliRuns) | an implementation |
+
+Context: Every library publishes on npm with libs/npm's command, whose npm-trust reads the runs of the library's workflows: on GitHub, by its command line.
+
+- Decided by: trame
+- Chooses: [GitHub's command line, for runs](../.trame/github/docs/repository.md#GitHubCliRuns)
+- Takes: [GitHub, from a machine](../.trame/github/docs/repository.md#GitHubFromAMachine)
+- In: [Local](#Local)
+- Applies: [GitHub taken from its library](#GitHubTakenFromItsLibrary)
+
 <a id="PageTaken"></a>
 
 ### What the libraries offer, taken: ThePageInABrowser
 
-`PageTaken` · `src/taken.ts:47` · status: **held**
+`PageTaken` · `src/taken.ts:48` · status: **held**
 
 Taken whole in Browser, written by trame init.
 
@@ -173,7 +254,7 @@ Context: A project assembles the library's page for its own environment of a bro
 
 ### What libs/npm offers, taken: PublishedFromAMachine
 
-`PublishedTaken` · `src/taken.ts:59` · status: **unknown**
+`PublishedTaken` · `src/taken.ts:60` · status: **unknown**
 
 Taken whole where the commands run: trame npm-publish publishes the newest version the project froze.
 
@@ -189,12 +270,11 @@ Takes [Published on npm, from a machine](../.trame/npm/docs/publication.md#Publi
 | [The names on npm](../.trame/npm/docs/registry.md#NpmNames) | [Trame's names](../.trame/npm/docs/registry.md#NamesOfTrame) | a function |
 | [npm's command line](../.trame/npm/docs/registry.md#NpmCli) | [npm on the machine](../.trame/npm/docs/registry.md#NpmOnTheMachine) | an implementation |
 | [The sources of each origin](../.trame/std/docs/tooling.md#OriginSources) | [Packages from npm](../.trame/npm/docs/registry.md#NpmRegistry) | an implementation |
-| [The runs of a repository](../.trame/std/docs/repository.md#Runs) | [GitHub's command line, for runs](../.trame/std/docs/repository.md#GitHubCliRuns) | an implementation |
 
 Context: Each project publishes its own versions: the command reads the project at hand, and asks npm through the source of its origin, npm itself on a machine.
 
 - Decided by: trame
-- Chooses: [Published on npm](../.trame/npm/docs/publication.md#PublishOnNpm), [A package's workflow, trusted again](../.trame/npm/docs/publication.md#TrustOnNpm), [Packages from npm](../.trame/npm/docs/registry.md#NpmRegistry), [npm on the machine](../.trame/npm/docs/registry.md#NpmOnTheMachine), [Trame's names](../.trame/npm/docs/registry.md#NamesOfTrame), [A library's releases](../.trame/npm/docs/publication.md#ReleasesOfALibrary), [GitHub's command line, for runs](../.trame/std/docs/repository.md#GitHubCliRuns)
+- Chooses: [Published on npm](../.trame/npm/docs/publication.md#PublishOnNpm), [A package's workflow, trusted again](../.trame/npm/docs/publication.md#TrustOnNpm), [Packages from npm](../.trame/npm/docs/registry.md#NpmRegistry), [npm on the machine](../.trame/npm/docs/registry.md#NpmOnTheMachine), [Trame's names](../.trame/npm/docs/registry.md#NamesOfTrame), [A library's releases](../.trame/npm/docs/publication.md#ReleasesOfALibrary)
 - Takes: [Published on npm, from a machine](../.trame/npm/docs/publication.md#PublishedFromAMachine)
 - In: [Local](#Local)
 - Applies: [Taken from the libraries](#TakenFromTheLibraries)
@@ -205,7 +285,7 @@ Context: Each project publishes its own versions: the command reads the project 
 
 ### Browser
 
-`Browser` · `src/taken.ts:35`
+`Browser` · `src/taken.ts:36`
 
 Where the project runs what it takes from the libraries, written by trame init.
 
@@ -216,10 +296,10 @@ Where the project runs what it takes from the libraries, written by trame init.
 
 ### Local
 
-`Local` · `src/taken.ts:29`
+`Local` · `src/taken.ts:30`
 
 Where the project runs what it takes from the libraries, written by trame init.
 
 - Owner: trame
 - Runs the programs of: [On npm](sdlc.md#OnNpm)
-- Technical choices: [Merged once it holds, unless people decided](sdlc.md#OurWayOfMerging), [What the libraries offer, taken: CommandsOnAMachine](#CommandsTaken), [What libs/npm offers, taken: PublishedFromAMachine](#PublishedTaken)
+- Technical choices: [Merged once it holds, unless people decided](sdlc.md#OurWayOfMerging), [What the libraries offer, taken: CommandsOnAMachine](#CommandsTaken), [What libs/github offers, taken: GitHubFromAMachine](#GitHubTaken), [What libs/npm offers, taken: PublishedFromAMachine](#PublishedTaken)

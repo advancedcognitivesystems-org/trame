@@ -10,7 +10,7 @@
 
 ### A repository's collaborators on GitHub
 
-`GitHubCollaborators` · `src/members.ts:42` · published
+`GitHubCollaborators` · `src/members.ts:43` · published
 
 Where GitHub's API lists who holds a role on a repository, its owners included, each by their login and the role it names, and where it gives one: a person put as a collaborator with a permission.
 
@@ -32,7 +32,7 @@ Source: GitHub REST API: List repository collaborators (login, role_name; per_pa
 
 ### A repository's roles on GitHub
 
-`GitHubRoles` · `src/members.ts:21` · published
+`GitHubRoles` · `src/members.ts:22` · published
 
 The roles GitHub gives a person on a repository of an organization, the least first, and the word its API takes to give read and write (pull and push); it takes the others by their names.
 
@@ -58,7 +58,7 @@ Source: GitHub Docs: Repository roles for an organization (read, triage, write, 
 
 ### GitHub's members, by its command line
 
-`MembersByGitHubsCommandLine` · `src/members.ts:78` · published
+`MembersByGitHubsCommandLine` · `src/members.ts:79` · published
 
 Who holds which role on a repository is read and given through GitHub's command line, with the token of whoever runs it, as std's adapters of GitHub do.
 
@@ -81,7 +81,7 @@ Consequences: MembersOnGitHub reads a repository's collaborators and gives a rol
 
 ### Members on GitHub, by its command line
 
-`MembersOnGitHub` · `src/members.ts:63`
+`MembersOnGitHub` · `src/members.ts:64`
 
 Who holds which role on a repository, read by gh api from its collaborators, its owners included (admin); a role given by putting the person as a collaborator with the permission the API takes, never taking one away, with the token of whoever runs it (an administrator, to give one). A list that cannot be read is nothing; a call that fails stops what gives, answered by its path.
 
@@ -90,7 +90,7 @@ Who holds which role on a repository, read by gh api from its collaborators, its
 - Data: 6
 
 - Owner: trame
-- Parameters: `api` ← [GitHub's API for a repository](../.trame/std/docs/repository.md#GitHubRepositoryApi) · `collaborators` ← [A repository's collaborators on GitHub](#GitHubCollaborators) · `roles` ← [A repository's roles on GitHub](#GitHubRoles) · `places` ← [Where an identity is kept](../.trame/std/docs/repository.md#IdentityPlaces) · `cli` ← [Node.js command line and child processes](../.trame/std/docs/system.md#NodeCli) · `events` ← [Node.js events](../.trame/std/docs/system.md#NodeEvents) · `exit` ← [Exit status](../.trame/std/docs/system.md#ExitStatus) · `texts` ← [Texts](../.trame/std/docs/algebra.md#Texts)
+- Parameters: `api` ← [GitHub's API for a repository](repository.md#GitHubRepositoryApi) · `collaborators` ← [A repository's collaborators on GitHub](#GitHubCollaborators) · `roles` ← [A repository's roles on GitHub](#GitHubRoles) · `places` ← [Where an identity is kept](../.trame/std/docs/repository.md#IdentityPlaces) · `cli` ← [Node.js command line and child processes](../.trame/std/docs/system.md#NodeCli) · `events` ← [Node.js events](../.trame/std/docs/system.md#NodeEvents) · `exit` ← [Exit status](../.trame/std/docs/system.md#ExitStatus) · `texts` ← [Texts](../.trame/std/docs/algebra.md#Texts)
 - Body: `./code/members-on-github.ts` (typescript)
 - Implements: [The members of a platform](../.trame/std/docs/repository.md#PlatformMembers)
 - Applies: [GitHub's members, by its command line](#MembersByGitHubsCommandLine)

@@ -5,7 +5,7 @@
       "id": "access.AccessByGitHubsCommandLine",
       "kind": "adr",
       "title": "A person's access, asked of GitHub by its command line",
-      "source": "src/access.ts:120",
+      "source": "src/access.ts:121",
       "fields": {
         "owner": "trame",
         "context": "Whose a token is, when it ends and what it holds on a repository, only GitHub says: the token's own settings are not readable, but each answer of its API says whose it is and, for a token that ends, when; a repository says what its user may do there.",
@@ -21,7 +21,7 @@
       "id": "access.AddressExpected",
       "kind": "function",
       "title": "The address a person's commits should carry",
-      "source": "src/access.ts:180",
+      "source": "src/access.ts:181",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -39,7 +39,7 @@
       "id": "access.AddressPrepared",
       "kind": "function",
       "title": "The address of a person's commits, prepared",
-      "source": "src/access.ts:224",
+      "source": "src/access.ts:225",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -60,7 +60,7 @@
       "id": "access.CommitAddressOnGitHub",
       "kind": "function",
       "title": "The address of a person's commits, as GitHub verifies it",
-      "source": "src/access.ts:199",
+      "source": "src/access.ts:200",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -80,7 +80,7 @@
       "id": "access.CommitsVerifiedByTheirAddress",
       "kind": "adr",
       "title": "Commits that GitHub shows verified",
-      "source": "src/access.ts:246",
+      "source": "src/access.ts:247",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -97,7 +97,7 @@
       "id": "access.GitHubAccess",
       "kind": "implementation",
       "title": "A person's access on GitHub",
-      "source": "src/access.ts:104",
+      "source": "src/access.ts:105",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -105,7 +105,7 @@
           "decided": "std/repository.MembersDecided",
           "judged": "std/repository.AccessJudged",
           "identities": "std/repository.IdentityPlaces",
-          "api": "std/repository.GitHubRepositoryApi",
+          "api": "repository.GitHubRepositoryApi",
           "tokens": "access.GitHubTokens",
           "roles": "members.GitHubRoles",
           "cli": "std/system.NodeCli",
@@ -129,7 +129,7 @@
       "id": "access.GitHubAccessWords",
       "kind": "catalog",
       "title": "What the library says of a person's access on GitHub",
-      "source": "src/access.ts:56",
+      "source": "src/access.ts:57",
       "fields": {
         "owner": "trame",
         "messages": "(function)"
@@ -140,7 +140,7 @@
       "id": "access.GitHubCommitAddresses",
       "kind": "standard",
       "title": "The address GitHub gives an account",
-      "source": "src/access.ts:138",
+      "source": "src/access.ts:139",
       "fields": {
         "owner": "trame",
         "source": "GitHub Docs: Setting your commit email address (the noreply address, ID+USERNAME@users.noreply.github.com); Displaying verification statuses for all of your commits (the committer's address verified on the account that holds the key); REST API: Get a user (id), without a token",
@@ -170,7 +170,7 @@
       "id": "access.GitHubForJoining",
       "kind": "port",
       "title": "GitHub, for a person who joins",
-      "source": "src/access.ts:304",
+      "source": "src/access.ts:305",
       "fields": {
         "owner": "trame",
         "declaredEffects": {
@@ -200,7 +200,7 @@
       "id": "access.GitHubLoggingIn",
       "kind": "standard",
       "title": "Logins and keys by GitHub's command line",
-      "source": "src/access.ts:265",
+      "source": "src/access.ts:266",
       "fields": {
         "owner": "trame",
         "source": "GitHub CLI manual: gh auth login (interactive), gh api user (login), gh ssh-key add (--type signing, --title)",
@@ -238,7 +238,7 @@
       "id": "access.GitHubTokens",
       "kind": "standard",
       "title": "A token on GitHub's API",
-      "source": "src/access.ts:32",
+      "source": "src/access.ts:33",
       "fields": {
         "owner": "trame",
         "source": "GitHub REST API: Users (Get the authenticated user: login), Repositories (Get a repository: permissions), the GitHub-Authentication-Token-Expiration header of a token that ends; GitHub CLI manual: gh api (--include), gh auth token, environment (GH_TOKEN); RFC 9110, section 5.1 (a field line: its name, a colon, its value)",
@@ -288,7 +288,7 @@
       "id": "access.GitHubUsers",
       "kind": "port",
       "title": "GitHub's users",
-      "source": "src/access.ts:161",
+      "source": "src/access.ts:162",
       "fields": {
         "owner": "trame",
         "declaredEffects": {
@@ -304,7 +304,7 @@
       "id": "access.JoinedOnGitHub",
       "kind": "adr",
       "title": "Joined on GitHub",
-      "source": "src/access.ts:401",
+      "source": "src/access.ts:402",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -321,11 +321,11 @@
       "id": "access.JoiningByGitHubsCommandLine",
       "kind": "implementation",
       "title": "GitHub, for a person who joins, by its command line",
-      "source": "src/access.ts:313",
+      "source": "src/access.ts:314",
       "fields": {
         "owner": "trame",
         "deps": {
-          "api": "std/repository.GitHubRepositoryApi",
+          "api": "repository.GitHubRepositoryApi",
           "tokens": "access.GitHubTokens",
           "logging": "access.GitHubLoggingIn",
           "cli": "std/system.NodeCli",
@@ -345,7 +345,7 @@
       "id": "access.KeyPublishedOnGitHub",
       "kind": "function",
       "title": "A person's signing key, published on GitHub",
-      "source": "src/access.ts:369",
+      "source": "src/access.ts:370",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -368,7 +368,7 @@
       "id": "access.LoginPrepared",
       "kind": "function",
       "title": "A person's login and token on GitHub, prepared",
-      "source": "src/access.ts:326",
+      "source": "src/access.ts:327",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -376,7 +376,7 @@
           "places": "std/repository.TokenPlaces",
           "github": "access.GitHubForJoining",
           "identities": "std/repository.IdentityPlaces",
-          "api": "std/repository.GitHubRepositoryApi",
+          "api": "repository.GitHubRepositoryApi",
           "references": "std/engine.ReferenceSyntax",
           "texts": "std/algebra.Texts",
           "say": "access.GitHubAccessWords"
@@ -389,7 +389,7 @@
       "id": "access.SigningKeyTitle",
       "kind": "decision",
       "title": "What a signing key is called on GitHub",
-      "source": "src/access.ts:284",
+      "source": "src/access.ts:285",
       "fields": {
         "owner": "trame",
         "value": {
@@ -405,11 +405,11 @@
       "id": "access.TokenOfGitHubsCommandLine",
       "kind": "implementation",
       "title": "The token GitHub's command line holds",
-      "source": "src/access.ts:91",
+      "source": "src/access.ts:92",
       "fields": {
         "owner": "trame",
         "deps": {
-          "api": "std/repository.GitHubRepositoryApi",
+          "api": "repository.GitHubRepositoryApi",
           "tokens": "access.GitHubTokens",
           "cli": "std/system.NodeCli",
           "events": "std/system.NodeEvents",
@@ -428,7 +428,7 @@
       "id": "access.UsersOfGitHubsApi",
       "kind": "implementation",
       "title": "GitHub's users, by its public API",
-      "source": "src/access.ts:168",
+      "source": "src/access.ts:169",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -447,7 +447,7 @@
       "id": "access.WordsLanguage",
       "kind": "decision",
       "title": "The language the library's words are written in.",
-      "source": "src/access.ts:51",
+      "source": "src/access.ts:52",
       "fields": {
         "owner": "trame",
         "value": {
@@ -460,7 +460,7 @@
       "id": "members.GitHubCollaborators",
       "kind": "standard",
       "title": "A repository's collaborators on GitHub",
-      "source": "src/members.ts:42",
+      "source": "src/members.ts:43",
       "fields": {
         "owner": "trame",
         "source": "GitHub REST API: List repository collaborators (login, role_name; per_page at most 100), Add a repository collaborator (PUT, permission)",
@@ -494,7 +494,7 @@
       "id": "members.GitHubRoles",
       "kind": "standard",
       "title": "A repository's roles on GitHub",
-      "source": "src/members.ts:21",
+      "source": "src/members.ts:22",
       "fields": {
         "owner": "trame",
         "source": "GitHub Docs: Repository roles for an organization (read, triage, write, maintain, admin); REST API: Add a repository collaborator (permission: pull, triage, push, maintain, admin)",
@@ -536,7 +536,7 @@
       "id": "members.MembersByGitHubsCommandLine",
       "kind": "adr",
       "title": "GitHub's members, by its command line",
-      "source": "src/members.ts:78",
+      "source": "src/members.ts:79",
       "fields": {
         "owner": "trame",
         "context": "Who holds which role on a repository is GitHub's to say and to change, with an administrator's token; std's adapters of GitHub call its API by its command line, with the token of whoever runs it.",
@@ -552,11 +552,11 @@
       "id": "members.MembersOnGitHub",
       "kind": "implementation",
       "title": "Members on GitHub, by its command line",
-      "source": "src/members.ts:63",
+      "source": "src/members.ts:64",
       "fields": {
         "owner": "trame",
         "deps": {
-          "api": "std/repository.GitHubRepositoryApi",
+          "api": "repository.GitHubRepositoryApi",
           "collaborators": "members.GitHubCollaborators",
           "roles": "members.GitHubRoles",
           "places": "std/repository.IdentityPlaces",
@@ -610,9 +610,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "trame",
-        "version": "188",
+        "version": "189",
         "joins": "language",
-        "at": "../../generations/g188"
+        "at": "../../generations/g189"
       },
       "diagnostics": []
     },
@@ -654,9 +654,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "std",
-        "version": "0.68.0",
+        "version": "0.69.0",
         "joins": "library",
-        "at": "../../std/releases/0.68.0"
+        "at": "../../std/releases/0.69.0"
       },
       "diagnostics": []
     },
@@ -746,10 +746,799 @@
       "diagnostics": []
     },
     {
+      "id": "releases.R0_6_0",
+      "kind": "release",
+      "title": "Version 0.6.0",
+      "source": "src/releases.ts:77",
+      "fields": {
+        "owner": "trame",
+        "version": "0.6.0",
+        "date": "2026-12-29",
+        "what": "GitHub's adapters, moved from std: its API and command line for a repository (GitHubCliRepository), its pull requests and their automatic merge (GitHubCliPullRequests, AutoMergeByGitHubCli, AutoMergeInAClaudeSession), the runs of its workflows (GitHubCliRuns), a project's history on its site (HistoryOnGitHub, PlaceOnGitHubSettings), with the standards they cite; the composition GitHubFromAMachine (ADR AdaptersOfGitHub, GitHubTakenWhole)",
+        "fingerprint": "de176cb51dc57b3d",
+        "language": "shared"
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "repository.AdaptersOfGitHub",
+      "kind": "adr",
+      "title": "GitHub's adapters, in GitHub's library",
+      "source": "src/repository.ts:353",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "context": "std held GitHub's API and command line beside its ports: every project read GitHub's words through std, and another forge would have been a second provider in the same library.",
+        "consequences": "libs/github holds GitHub's adapters of std's ports (GitHubCliRepository, GitHubCliPullRequests, AutoMergeByGitHubCli, AutoMergeInAClaudeSession, GitHubCliRuns, HistoryOnGitHub) and the standards they cite; std keeps the ports and their realizations in memory, and a project chooses the adapters from libs/github where it runs.",
+        "rejected": {
+          "std re-exporting them for a version": "decided by ghalaax on 29 December: every project of the repository moved at once",
+          "The pure ones left in std": "decided by ghalaax on 29 December: what speaks GitHub's words is GitHub's library's"
+        }
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "repository.AutoMergeByGitHubCli",
+      "kind": "implementation",
+      "title": "The automatic merge, by GitHub's command line",
+      "source": "src/repository.ts:199",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "auto": "repository.GitHubAutoMerge",
+          "repos": "repository.GitHubRepositoryApi",
+          "methods": "std/repository.MergeMethods",
+          "cli": "std/system.NodeCli",
+          "events": "std/system.NodeEvents",
+          "exit": "std/system.ExitStatus"
+        },
+        "body": {
+          "file": "./code/auto-merge-by-github-cli.ts",
+          "language": "typescript"
+        }
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "repository.AutoMergeInAClaudeSession",
+      "kind": "implementation",
+      "title": "The automatic merge, in a session of Claude Code",
+      "source": "src/repository.ts:209",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "auto": "repository.GitHubAutoMerge",
+          "repos": "repository.GitHubRepositoryApi",
+          "api": "repository.GitHubPullRequestsApi",
+          "cli": "std/system.NodeCli",
+          "events": "std/system.NodeEvents",
+          "exit": "std/system.ExitStatus",
+          "texts": "std/algebra.Texts"
+        },
+        "body": {
+          "file": "./code/auto-merge-in-a-claude-session.ts",
+          "language": "typescript"
+        }
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "repository.GitHubAutoMerge",
+      "kind": "standard",
+      "title": "GitHub's ways of asking a merge once it holds",
+      "source": "src/repository.ts:166",
+      "fields": {
+        "owner": "trame",
+        "source": "GitHub CLI manual: gh pr merge (--auto, --merge, --squash, --rebase, --repo); the proxy of a Claude Code session, answering a call to GraphQL: PUT /repos/{owner}/{repo}/pulls/{n}/ccr/auto_merge",
+        "url": "https://cli.github.com/manual/gh_pr_merge",
+        "constants": {
+          "pr": {
+            "value": "pr",
+            "meaning": "The commands of pull requests"
+          },
+          "merge": {
+            "value": "merge",
+            "meaning": "Merges one, or asks it merged"
+          },
+          "auto": {
+            "value": "--auto",
+            "meaning": "Once it holds: its checks passed"
+          },
+          "byMerge": {
+            "value": "--merge",
+            "meaning": "By a merge commit"
+          },
+          "bySquash": {
+            "value": "--squash",
+            "meaning": "Squashed into one commit"
+          },
+          "byRebase": {
+            "value": "--rebase",
+            "meaning": "Its commits rebased"
+          },
+          "repo": {
+            "value": "--repo",
+            "meaning": "The repository, owner/name"
+          },
+          "route": {
+            "value": "/ccr/auto_merge",
+            "meaning": "After the pull request: the route of the proxy that asks GitHub to merge it once it holds"
+          },
+          "method": {
+            "value": "merge_method",
+            "meaning": "How it is merged, in the body of that route"
+          }
+        }
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "repository.GitHubCliPullRequests",
+      "kind": "implementation",
+      "title": "GitHub's pull requests, by its command line",
+      "source": "src/repository.ts:189",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "repos": "repository.GitHubRepositoryApi",
+          "api": "repository.GitHubPullRequestsApi",
+          "cli": "std/system.NodeCli",
+          "events": "std/system.NodeEvents",
+          "exit": "std/system.ExitStatus",
+          "texts": "std/algebra.Texts",
+          "values": "std/algebra.ValueTypes",
+          "merging": "std/repository.AutoMerge"
+        },
+        "body": {
+          "file": "./code/github-cli-pull-requests.ts",
+          "language": "typescript"
+        }
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "repository.GitHubCliRepository",
+      "kind": "implementation",
+      "title": "GitHub's command line",
+      "source": "src/repository.ts:106",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "api": "repository.GitHubRepositoryApi",
+          "compared": "std/repository.RepositoryCompared",
+          "patience": "std/repository.ReadBackPatience",
+          "time": "std/measures.Time",
+          "cli": "std/system.NodeCli",
+          "events": "std/system.NodeEvents",
+          "exit": "std/system.ExitStatus",
+          "methods": "std/repository.MergeMethods",
+          "counts": "std/algebra.Counts",
+          "texts": "std/algebra.Texts",
+          "values": "std/algebra.ValueTypes"
+        },
+        "body": {
+          "file": "./code/github-cli-repository.ts",
+          "language": "typescript"
+        }
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "repository.GitHubCliRuns",
+      "kind": "implementation",
+      "title": "GitHub's command line, for runs",
+      "source": "src/repository.ts:271",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "gh": "repository.GitHubRunsCli",
+          "again": "repository.GitHubRunsAgain",
+          "named": "std/repository.EvidenceArtefacts",
+          "sha": "std/algorithms.Sha256",
+          "cli": "std/system.NodeCli",
+          "events": "std/system.NodeEvents",
+          "exit": "std/system.ExitStatus",
+          "encodings": "std/system.NodeEncodings",
+          "texts": "std/algebra.Texts"
+        },
+        "body": {
+          "file": "./code/github-cli-runs.ts",
+          "language": "typescript"
+        }
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "repository.GitHubCommitsOfAPath",
+      "kind": "standard",
+      "title": "GitHub's history of a path",
+      "source": "src/repository.ts:296",
+      "fields": {
+        "owner": "trame",
+        "source": "GitHub Docs, Differences between commit views (the history of a file or directory: the commits of a branch that changed it)",
+        "url": "https://docs.github.com/en/pull-requests/committing-changes-to-your-project/viewing-and-comparing-commits/differences-between-commit-views",
+        "constants": {
+          "site": {
+            "value": "https://github.com",
+            "meaning": "GitHub's site, before the repository's owner and name"
+          },
+          "name": {
+            "value": "GitHub",
+            "meaning": "What the place is called"
+          },
+          "commits": {
+            "value": "commits",
+            "meaning": "After the repository, before the branch: the commits of the branch"
+          },
+          "separator": {
+            "value": "/",
+            "meaning": "Between the steps of an address"
+          }
+        }
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "repository.GitHubFromAMachine",
+      "kind": "binding",
+      "title": "GitHub, from a machine",
+      "source": "src/repository.ts:327",
+      "fields": {
+        "owner": "trame",
+        "context": "Every library publishes on npm with libs/npm's command, whose npm-trust reads the runs of the library's workflows: on GitHub, by its command line.",
+        "rejected": {
+          "The choice written by each project": "the same adapter everywhere, copied, to keep in step with the library by hand"
+        }
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "repository.GitHubPullRequestsApi",
+      "kind": "standard",
+      "title": "GitHub's API for pull requests",
+      "source": "src/repository.ts:119",
+      "fields": {
+        "owner": "trame",
+        "source": "GitHub REST API: Pulls (List pull requests: head, state; Create a pull request: title, head, base, body; number, html_url; Get a pull request: head.ref, head.sha, base.ref, state; List pull requests files: filename; Merge a pull request: merge_method), Checks (List check runs for a Git reference: check_runs, name, status, conclusion); GitHub CLI manual: gh api (--method, --input, a query)",
+        "url": "https://docs.github.com/en/rest/pulls/pulls",
+        "constants": {
+          "pulls": {
+            "value": "/pulls",
+            "meaning": "After the repository: its pull requests"
+          },
+          "query": {
+            "value": "?",
+            "meaning": "Opens the parameters of a call"
+          },
+          "and": {
+            "value": "&",
+            "meaning": "Between two parameters"
+          },
+          "equals": {
+            "value": "=",
+            "meaning": "Between a parameter and its value"
+          },
+          "head": {
+            "value": "head",
+            "meaning": "The branch a pull request brings, owner:branch when listed"
+          },
+          "owner": {
+            "value": ":",
+            "meaning": "Between the owner and the branch, in head"
+          },
+          "state": {
+            "value": "state",
+            "meaning": "Which pull requests are listed"
+          },
+          "openState": {
+            "value": "open",
+            "meaning": "Those still open"
+          },
+          "base": {
+            "value": "base",
+            "meaning": "The branch it goes into"
+          },
+          "title": {
+            "value": "title",
+            "meaning": "Its title"
+          },
+          "body": {
+            "value": "body",
+            "meaning": "What it says"
+          },
+          "number": {
+            "value": "number",
+            "meaning": "Its number in the repository"
+          },
+          "url": {
+            "value": "html_url",
+            "meaning": "Where a person opens it"
+          },
+          "ref": {
+            "value": "ref",
+            "meaning": "The name of a branch, in head and base"
+          },
+          "sha": {
+            "value": "sha",
+            "meaning": "A commit, by its hash"
+          },
+          "files": {
+            "value": "/files",
+            "meaning": "After a pull request: the files it changes"
+          },
+          "filename": {
+            "value": "filename",
+            "meaning": "The path of a file it changes"
+          },
+          "merging": {
+            "value": "/merge",
+            "meaning": "After a pull request: merges it"
+          },
+          "method": {
+            "value": "merge_method",
+            "meaning": "How it is merged"
+          },
+          "commits": {
+            "value": "/commits",
+            "meaning": "After the repository: its commits"
+          },
+          "checkRuns": {
+            "value": "/check-runs",
+            "meaning": "After a commit: the checks run on it"
+          },
+          "runs": {
+            "value": "check_runs",
+            "meaning": "The checks listed"
+          },
+          "name": {
+            "value": "name",
+            "meaning": "A check's name"
+          },
+          "status": {
+            "value": "status",
+            "meaning": "Whether a check still runs"
+          },
+          "completed": {
+            "value": "completed",
+            "meaning": "A check that ended"
+          },
+          "conclusion": {
+            "value": "conclusion",
+            "meaning": "How a check ended"
+          },
+          "success": {
+            "value": "success",
+            "meaning": "A check that passed"
+          },
+          "skipped": {
+            "value": "skipped",
+            "meaning": "A check that did not need to run: it does not keep a merge"
+          },
+          "perPage": {
+            "value": "per_page",
+            "meaning": "How many are listed at once"
+          },
+          "page": {
+            "value": "page",
+            "meaning": "Which page of a list, from the first"
+          },
+          "first": {
+            "value": "1",
+            "meaning": "The first page"
+          },
+          "most": {
+            "value": "100",
+            "meaning": "The most a page lists"
+          }
+        }
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "repository.GitHubRepositoryApi",
+      "kind": "standard",
+      "title": "GitHub's API for a repository",
+      "source": "src/repository.ts:30",
+      "fields": {
+        "owner": "trame",
+        "source": "GitHub REST API: Repositories (Get, Update a repository), Rules (Get rules for a branch; Get, Create and Update a repository ruleset), Pages (Get, Create a GitHub Pages site, build_type workflow), Deployment environments (Get, Create or update an environment: reviewers, deployment_branch_policy), Deployment branch policies (List, Create), Users (Get a user); GitHub CLI manual: gh api (--method, --input)",
+        "url": "https://docs.github.com/en/rest/repos/rules",
+        "constants": {
+          "program": {
+            "value": "gh",
+            "meaning": "GitHub's command line, with the token of the person who runs it"
+          },
+          "api": {
+            "value": "api",
+            "meaning": "Calls GitHub's API"
+          },
+          "method": {
+            "value": "--method",
+            "meaning": "The method of the call"
+          },
+          "patch": {
+            "value": "PATCH",
+            "meaning": "Changes what it names"
+          },
+          "post": {
+            "value": "POST",
+            "meaning": "Creates"
+          },
+          "put": {
+            "value": "PUT",
+            "meaning": "Replaces"
+          },
+          "input": {
+            "value": "--input",
+            "meaning": "The body of the call, read from a file"
+          },
+          "standardInput": {
+            "value": "-",
+            "meaning": "As a file: what the command is given"
+          },
+          "repos": {
+            "value": "repos/",
+            "meaning": "Before the repository, owner/name"
+          },
+          "rulesets": {
+            "value": "/rulesets",
+            "meaning": "After it: its rulesets"
+          },
+          "branchRules": {
+            "value": "/rules/branches/",
+            "meaning": "After it, before a branch: the rules in force on the branch"
+          },
+          "pages": {
+            "value": "/pages",
+            "meaning": "After it: its pages"
+          },
+          "separator": {
+            "value": "/",
+            "meaning": "Between the steps of a path"
+          },
+          "allowMerge": {
+            "value": "allow_merge_commit",
+            "meaning": "Whether a pull request may be merged with a merge commit"
+          },
+          "allowSquash": {
+            "value": "allow_squash_merge",
+            "meaning": "Whether it may be squashed"
+          },
+          "allowRebase": {
+            "value": "allow_rebase_merge",
+            "meaning": "Whether it may be rebased"
+          },
+          "allowAutoMerge": {
+            "value": "allow_auto_merge",
+            "meaning": "Whether GitHub may merge it once it holds, when asked"
+          },
+          "deleteBranch": {
+            "value": "delete_branch_on_merge",
+            "meaning": "Whether its branch is deleted once merged"
+          },
+          "name": {
+            "value": "name",
+            "meaning": "The name of a ruleset"
+          },
+          "target": {
+            "value": "target",
+            "meaning": "What a ruleset protects"
+          },
+          "branchTarget": {
+            "value": "branch",
+            "meaning": "Branches"
+          },
+          "enforcement": {
+            "value": "enforcement",
+            "meaning": "Whether a ruleset applies"
+          },
+          "active": {
+            "value": "active",
+            "meaning": "It applies"
+          },
+          "conditions": {
+            "value": "conditions",
+            "meaning": "Which branches it protects"
+          },
+          "refName": {
+            "value": "ref_name",
+            "meaning": "By their names"
+          },
+          "include": {
+            "value": "include",
+            "meaning": "Those it protects"
+          },
+          "exclude": {
+            "value": "exclude",
+            "meaning": "Those it leaves out"
+          },
+          "heads": {
+            "value": "refs/heads/",
+            "meaning": "Before a branch's name"
+          },
+          "rules": {
+            "value": "rules",
+            "meaning": "Its rules"
+          },
+          "type": {
+            "value": "type",
+            "meaning": "The kind of a rule"
+          },
+          "parameters": {
+            "value": "parameters",
+            "meaning": "What a rule is given"
+          },
+          "deletion": {
+            "value": "deletion",
+            "meaning": "The branch is never deleted"
+          },
+          "nonFastForward": {
+            "value": "non_fast_forward",
+            "meaning": "The branch is never rewritten"
+          },
+          "pullRequest": {
+            "value": "pull_request",
+            "meaning": "The branch receives nothing but pull requests"
+          },
+          "approvals": {
+            "value": "required_approving_review_count",
+            "meaning": "How many approvals a pull request needs"
+          },
+          "dismissStale": {
+            "value": "dismiss_stale_reviews_on_push",
+            "meaning": "Whether a push dismisses the approvals given (GitHub's default: no)"
+          },
+          "codeOwners": {
+            "value": "require_code_owner_review",
+            "meaning": "Whether the owners of the files changed must approve (GitHub's default: no)"
+          },
+          "lastPush": {
+            "value": "require_last_push_approval",
+            "meaning": "Whether the last push needs an approval of its own (GitHub's default: no)"
+          },
+          "threads": {
+            "value": "required_review_thread_resolution",
+            "meaning": "Whether every thread of the review must be resolved (GitHub's default: no)"
+          },
+          "methods": {
+            "value": "allowed_merge_methods",
+            "meaning": "How a pull request may be merged"
+          },
+          "statusChecks": {
+            "value": "required_status_checks",
+            "meaning": "The checks a pull request must pass"
+          },
+          "strict": {
+            "value": "strict_required_status_checks_policy",
+            "meaning": "Whether the branch must be up to date with the main one first"
+          },
+          "context": {
+            "value": "context",
+            "meaning": "A check, by the name of the job that runs it"
+          },
+          "buildType": {
+            "value": "build_type",
+            "meaning": "How the pages are built"
+          },
+          "workflow": {
+            "value": "workflow",
+            "meaning": "By a workflow"
+          },
+          "id": {
+            "value": "id",
+            "meaning": "The identifier of a ruleset, or of a user"
+          },
+          "environments": {
+            "value": "/environments/",
+            "meaning": "After the repository, before an environment's name: a deployment environment"
+          },
+          "branchPolicies": {
+            "value": "/deployment-branch-policies",
+            "meaning": "After an environment: the branches it deploys from"
+          },
+          "users": {
+            "value": "users/",
+            "meaning": "Before a login: a user of GitHub"
+          },
+          "reviewers": {
+            "value": "reviewers",
+            "meaning": "Who must approve a job that deploys to an environment"
+          },
+          "reviewer": {
+            "value": "reviewer",
+            "meaning": "In a rule that protects an environment: one who approves"
+          },
+          "user": {
+            "value": "User",
+            "meaning": "The type of a reviewer who is a person"
+          },
+          "login": {
+            "value": "login",
+            "meaning": "A user's login"
+          },
+          "protectionRules": {
+            "value": "protection_rules",
+            "meaning": "What protects an environment, as GitHub gives it"
+          },
+          "branchPolicy": {
+            "value": "deployment_branch_policy",
+            "meaning": "From which branches an environment deploys"
+          },
+          "protectedBranches": {
+            "value": "protected_branches",
+            "meaning": "Whether it deploys from every protected branch"
+          },
+          "customPolicies": {
+            "value": "custom_branch_policies",
+            "meaning": "Whether it deploys from the branches its policies name"
+          },
+          "policies": {
+            "value": "branch_policies",
+            "meaning": "The policies listed, as GitHub gives them"
+          }
+        }
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "repository.GitHubRunsAgain",
+      "kind": "standard",
+      "title": "GitHub's runs, listed and run again",
+      "source": "src/repository.ts:244",
+      "fields": {
+        "owner": "trame",
+        "source": "GitHub CLI manual: gh run list (--workflow, --limit, --json, its fields databaseId and conclusion); gh run rerun (--failed)",
+        "url": "https://cli.github.com/manual/gh_run_rerun",
+        "constants": {
+          "list": {
+            "value": "list",
+            "meaning": "Lists a repository's runs, newest first"
+          },
+          "workflow": {
+            "value": "--workflow",
+            "meaning": "The runs of one workflow, named by its file"
+          },
+          "limit": {
+            "value": "--limit",
+            "meaning": "How many runs are listed"
+          },
+          "newest": {
+            "value": "1",
+            "meaning": "The newest run alone"
+          },
+          "json": {
+            "value": "--json",
+            "meaning": "The fields of each run, written as JSON"
+          },
+          "separator": {
+            "value": ",",
+            "meaning": "Separates the fields asked"
+          },
+          "id": {
+            "value": "databaseId",
+            "meaning": "The field that holds a run's number"
+          },
+          "conclusion": {
+            "value": "conclusion",
+            "meaning": "The field that says how a run ended, empty while it runs"
+          },
+          "failure": {
+            "value": "failure",
+            "meaning": "The conclusion of a run that failed"
+          },
+          "rerun": {
+            "value": "rerun",
+            "meaning": "Runs a run again"
+          },
+          "failed": {
+            "value": "--failed",
+            "meaning": "Only the jobs that failed"
+          }
+        }
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "repository.GitHubRunsCli",
+      "kind": "standard",
+      "title": "GitHub's runs and attestations",
+      "source": "src/repository.ts:220",
+      "fields": {
+        "owner": "trame",
+        "source": "GitHub CLI manual: gh run download (--repo, --pattern, --dir); gh attestation verify (--repo)",
+        "url": "https://cli.github.com/manual/gh_attestation_verify",
+        "constants": {
+          "program": {
+            "value": "gh",
+            "meaning": "GitHub's command line, with the token of whoever runs it"
+          },
+          "run": {
+            "value": "run",
+            "meaning": "The runs of workflows"
+          },
+          "download": {
+            "value": "download",
+            "meaning": "Downloads a run's artefacts, each into a directory named after it"
+          },
+          "repo": {
+            "value": "--repo",
+            "meaning": "The repository, owner/name"
+          },
+          "pattern": {
+            "value": "--pattern",
+            "meaning": "The artefacts whose names match, as a glob"
+          },
+          "dir": {
+            "value": "--dir",
+            "meaning": "Where they are downloaded"
+          },
+          "attestation": {
+            "value": "attestation",
+            "meaning": "The attestations of artefacts"
+          },
+          "verify": {
+            "value": "verify",
+            "meaning": "Verifies a file's attestation: it ends well when GitHub attested it for the repository"
+          },
+          "any": {
+            "value": "*",
+            "meaning": "In a pattern of names, any characters (a glob, as gh run download --pattern reads it)"
+          },
+          "prefix": {
+            "value": "trame-run-",
+            "meaning": "Before the name of the directory a run is downloaded into, in the machine's temporary directory"
+          }
+        }
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "repository.GitHubTakenWhole",
+      "kind": "adr",
+      "title": "GitHub, taken whole",
+      "source": "src/repository.ts:340",
+      "fields": {
+        "owner": "trame",
+        "context": "libs/npm's composition reads the runs of a project's workflows through std's port Runs and chooses no provider: each project says where its workflows run.",
+        "consequences": "A project whose workflows run on GitHub takes GitHubFromAMachine where its commands run, by a choice of its own, and adopts this decision.",
+        "rejected": {
+          "libs/npm choosing GitHub's runs": "libs/npm would depend on libs/github, which takes libs/npm's composition to publish itself"
+        }
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "repository.HistoryOnGitHub",
+      "kind": "function",
+      "title": "A project's history on GitHub",
+      "source": "src/repository.ts:314",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "place": "repository.PlaceOnGitHubSettings",
+          "github": "repository.GitHubCommitsOfAPath"
+        },
+        "body": "(function)"
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "repository.PlaceOnGitHubSettings",
+      "kind": "port",
+      "title": "Where a project is on GitHub",
+      "source": "src/repository.ts:289",
+      "fields": {
+        "owner": "trame",
+        "declaredEffects": []
+      },
+      "diagnostics": []
+    },
+    {
       "id": "scenarios.AddressAsGitHubVerifies",
       "kind": "scenario",
       "title": "The address of a person's commits, asked and prepared",
-      "source": "src/scenarios.ts:166",
+      "source": "src/scenarios.ts:195",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -793,7 +1582,7 @@
       "id": "scenarios.AddressAskedAndPrepared",
       "kind": "binding",
       "title": "Asked and prepared, in the scenarios",
-      "source": "src/scenarios.ts:112",
+      "source": "src/scenarios.ts:141",
       "status": "held",
       "fields": {
         "owner": "trame"
@@ -804,7 +1593,7 @@
       "id": "scenarios.AddressChecks",
       "kind": "catalog",
       "title": "What the scenario of the address checks",
-      "source": "src/scenarios.ts:149",
+      "source": "src/scenarios.ts:178",
       "fields": {
         "owner": "trame",
         "messages": "(function)"
@@ -815,7 +1604,7 @@
       "id": "scenarios.AddressSamples",
       "kind": "decision",
       "title": "A person whose commits GitHub verifies",
-      "source": "src/scenarios.ts:136",
+      "source": "src/scenarios.ts:165",
       "fields": {
         "owner": "trame",
         "value": {
@@ -841,12 +1630,12 @@
       "id": "scenarios.GitHubHere",
       "kind": "function",
       "title": "GitHub's command line in memory",
-      "source": "src/scenarios.ts:72",
+      "source": "src/scenarios.ts:75",
       "status": "held",
       "fields": {
         "owner": "trame",
         "deps": {
-          "api": "std/repository.GitHubRepositoryApi",
+          "api": "repository.GitHubRepositoryApi",
           "say": "access.GitHubAccessWords"
         },
         "body": "(function)"
@@ -857,7 +1646,7 @@
       "id": "scenarios.GitHubKept",
       "kind": "port",
       "title": "GitHub's command line, as a scenario keeps it.",
-      "source": "src/scenarios.ts:65",
+      "source": "src/scenarios.ts:68",
       "fields": {
         "owner": "trame",
         "declaredEffects": []
@@ -865,10 +1654,74 @@
       "diagnostics": []
     },
     {
+      "id": "scenarios.HistoryChecks",
+      "kind": "catalog",
+      "title": "What the scenario of the history checks",
+      "source": "src/scenarios.ts:348",
+      "fields": {
+        "owner": "trame",
+        "messages": "(function)"
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "scenarios.HistoryHere",
+      "kind": "binding",
+      "title": "The history, on GitHub, in the scenarios",
+      "source": "src/scenarios.ts:136",
+      "status": "held",
+      "fields": {
+        "owner": "trame"
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "scenarios.HistoryOnGitHubPlayed",
+      "kind": "scenario",
+      "title": "A project's history on GitHub",
+      "source": "src/scenarios.ts:361",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "earlier": "std/tooling.EarlierVersions",
+          "data": "scenarios.HistorySamples",
+          "checks": "scenarios.HistoryChecks"
+        },
+        "body": "(function)"
+      },
+      "result": [
+        {
+          "name": "a project's earlier versions are read on GitHub: the commits of its branch that changed its documents",
+          "status": "passed"
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "id": "scenarios.HistorySamples",
+      "kind": "decision",
+      "title": "Where the scenarios' project is on GitHub",
+      "source": "src/scenarios.ts:109",
+      "fields": {
+        "owner": "trame",
+        "value": {
+          "place": {
+            "repository": "owner/project",
+            "branch": "main",
+            "path": "libs/a-library/docs"
+          },
+          "url": "https://github.com/owner/project/commits/main/libs/a-library/docs",
+          "name": "GitHub"
+        }
+      },
+      "diagnostics": []
+    },
+    {
       "id": "scenarios.InMemory",
       "kind": "binding",
       "title": "In memory",
-      "source": "src/scenarios.ts:107",
+      "source": "src/scenarios.ts:131",
       "status": "held",
       "fields": {
         "owner": "trame"
@@ -879,7 +1732,7 @@
       "id": "scenarios.JoinChecks",
       "kind": "catalog",
       "title": "What the scenario of joining on GitHub checks",
-      "source": "src/scenarios.ts:220",
+      "source": "src/scenarios.ts:249",
       "fields": {
         "owner": "trame",
         "messages": "(function)"
@@ -890,7 +1743,7 @@
       "id": "scenarios.JoinedOnGitHubInMemory",
       "kind": "scenario",
       "title": "Joined on GitHub, in memory",
-      "source": "src/scenarios.ts:238",
+      "source": "src/scenarios.ts:267",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -900,7 +1753,7 @@
           "keys": "signatures/seals.KeysKept",
           "published": "signatures/keys.KeysPublishedKept",
           "places": "std/repository.TokenPlaces",
-          "api": "std/repository.GitHubRepositoryApi",
+          "api": "repository.GitHubRepositoryApi",
           "identities": "std/repository.IdentityPlaces",
           "title": "access.SigningKeyTitle",
           "data": "scenarios.JoinSamples",
@@ -944,7 +1797,7 @@
       "id": "scenarios.JoiningPlayedInMemory",
       "kind": "adr",
       "title": "Joined on GitHub, played in memory",
-      "source": "src/scenarios.ts:307",
+      "source": "src/scenarios.ts:336",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -960,7 +1813,7 @@
       "id": "scenarios.JoinSamples",
       "kind": "decision",
       "title": "Someone who joins on GitHub",
-      "source": "src/scenarios.ts:202",
+      "source": "src/scenarios.ts:231",
       "fields": {
         "owner": "trame",
         "value": {
@@ -987,7 +1840,7 @@
       "id": "scenarios.JudgedAsTheLanguageSays",
       "kind": "binding",
       "title": "The language's judgment, in the scenarios",
-      "source": "src/scenarios.ts:33",
+      "source": "src/scenarios.ts:36",
       "status": "held",
       "fields": {
         "owner": "trame"
@@ -995,10 +1848,25 @@
       "diagnostics": []
     },
     {
+      "id": "scenarios.PlaceOfTheScenarios",
+      "kind": "function",
+      "title": "Where the scenarios' project is on GitHub, as its settings say",
+      "source": "src/scenarios.ts:120",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "data": "scenarios.HistorySamples"
+        },
+        "body": "(function)"
+      },
+      "diagnostics": []
+    },
+    {
       "id": "scenarios.PlayedInMemory",
       "kind": "adr",
       "title": "Played in memory",
-      "source": "src/scenarios.ts:123",
+      "source": "src/scenarios.ts:152",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1014,7 +1882,7 @@
       "id": "scenarios.Test",
       "kind": "environment",
       "title": "Test",
-      "source": "src/scenarios.ts:28",
+      "source": "src/scenarios.ts:31",
       "fields": {
         "owner": "trame",
         "evaluates": true
@@ -1025,7 +1893,7 @@
       "id": "scenarios.TokenOfGhHere",
       "kind": "binding",
       "title": "gh's login and the keys published, in the scenarios",
-      "source": "src/scenarios.ts:117",
+      "source": "src/scenarios.ts:146",
       "status": "held",
       "fields": {
         "owner": "trame"
@@ -1036,7 +1904,7 @@
       "id": "scenarios.UsersInMemory",
       "kind": "function",
       "title": "GitHub's users in memory",
-      "source": "src/scenarios.ts:47",
+      "source": "src/scenarios.ts:50",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1048,7 +1916,7 @@
       "id": "scenarios.UsersKept",
       "kind": "port",
       "title": "The accounts a scenario keeps.",
-      "source": "src/scenarios.ts:41",
+      "source": "src/scenarios.ts:44",
       "fields": {
         "owner": "trame",
         "declaredEffects": []
@@ -1113,18 +1981,39 @@
           "members.MembersByGitHubsCommandLine",
           "members.MembersOnGitHub",
           "product.GitHubAProvider",
+          "repository.AdaptersOfGitHub",
+          "repository.AutoMergeByGitHubCli",
+          "repository.AutoMergeInAClaudeSession",
+          "repository.GitHubAutoMerge",
+          "repository.GitHubCliPullRequests",
+          "repository.GitHubCliRepository",
+          "repository.GitHubCliRuns",
+          "repository.GitHubCommitsOfAPath",
+          "repository.GitHubFromAMachine",
+          "repository.GitHubPullRequestsApi",
+          "repository.GitHubRepositoryApi",
+          "repository.GitHubRunsAgain",
+          "repository.GitHubRunsCli",
+          "repository.GitHubTakenWhole",
+          "repository.HistoryOnGitHub",
+          "repository.PlaceOnGitHubSettings",
           "scenarios.AddressAsGitHubVerifies",
           "scenarios.AddressAskedAndPrepared",
           "scenarios.AddressChecks",
           "scenarios.AddressSamples",
           "scenarios.GitHubHere",
           "scenarios.GitHubKept",
+          "scenarios.HistoryChecks",
+          "scenarios.HistoryHere",
+          "scenarios.HistoryOnGitHubPlayed",
+          "scenarios.HistorySamples",
           "scenarios.InMemory",
           "scenarios.JoinChecks",
           "scenarios.JoinedOnGitHubInMemory",
           "scenarios.JoiningPlayedInMemory",
           "scenarios.JoinSamples",
           "scenarios.JudgedAsTheLanguageSays",
+          "scenarios.PlaceOfTheScenarios",
           "scenarios.PlayedInMemory",
           "scenarios.Test",
           "scenarios.TokenOfGhHere",
@@ -1279,7 +2168,7 @@
       },
       "result": {
         "path": "src",
-        "code": "ab49f846"
+        "code": "99992f32"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
@@ -1299,7 +2188,7 @@
       "id": "taken.Browser",
       "kind": "environment",
       "title": "Browser",
-      "source": "src/taken.ts:35",
+      "source": "src/taken.ts:36",
       "fields": {
         "owner": "trame"
       },
@@ -1309,13 +2198,13 @@
       "id": "taken.commandsLibrary",
       "kind": "package",
       "title": "commands",
-      "source": "src/taken.ts:17",
+      "source": "src/taken.ts:18",
       "fields": {
         "owner": "trame",
         "packageName": "commands",
-        "version": "0.10.0",
+        "version": "0.11.0",
         "joins": "library",
-        "at": "../commands/releases/0.10.0"
+        "at": "../commands/releases/0.11.0"
       },
       "diagnostics": []
     },
@@ -1323,7 +2212,7 @@
       "id": "taken.CommandsTaken",
       "kind": "binding",
       "title": "What the libraries offer, taken: CommandsOnAMachine",
-      "source": "src/taken.ts:41",
+      "source": "src/taken.ts:42",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1335,7 +2224,7 @@
       "id": "taken.documentsLibrary",
       "kind": "package",
       "title": "documents",
-      "source": "src/taken.ts:23",
+      "source": "src/taken.ts:24",
       "fields": {
         "owner": "trame",
         "packageName": "documents",
@@ -1346,10 +2235,21 @@
       "diagnostics": []
     },
     {
+      "id": "taken.GitHubTaken",
+      "kind": "binding",
+      "title": "What libs/github offers itself, taken: GitHubFromAMachine",
+      "source": "src/taken.ts:66",
+      "fields": {
+        "owner": "trame",
+        "context": "Every library publishes on npm with libs/npm's command, whose npm-trust reads the runs of the library's workflows: on GitHub, by its command line."
+      },
+      "diagnostics": []
+    },
+    {
       "id": "taken.Local",
       "kind": "environment",
       "title": "Local",
-      "source": "src/taken.ts:29",
+      "source": "src/taken.ts:30",
       "fields": {
         "owner": "trame"
       },
@@ -1359,13 +2259,13 @@
       "id": "taken.npmLibrary",
       "kind": "package",
       "title": "npm",
-      "source": "src/taken.ts:53",
+      "source": "src/taken.ts:54",
       "fields": {
         "owner": "trame",
         "packageName": "npm",
-        "version": "0.6.0",
+        "version": "0.7.0",
         "joins": "library",
-        "at": "../npm/releases/0.6.0"
+        "at": "../npm/releases/0.7.0"
       },
       "diagnostics": []
     },
@@ -1373,7 +2273,7 @@
       "id": "taken.PageTaken",
       "kind": "binding",
       "title": "What the libraries offer, taken: ThePageInABrowser",
-      "source": "src/taken.ts:47",
+      "source": "src/taken.ts:48",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1385,7 +2285,7 @@
       "id": "taken.PublishedTaken",
       "kind": "binding",
       "title": "What libs/npm offers, taken: PublishedFromAMachine",
-      "source": "src/taken.ts:59",
+      "source": "src/taken.ts:60",
       "status": "unknown",
       "fields": {
         "owner": "trame",
@@ -1397,7 +2297,7 @@
       "id": "taken.TakenFromTheLibraries",
       "kind": "adr",
       "title": "Taken from the libraries",
-      "source": "src/taken.ts:65",
+      "source": "src/taken.ts:72",
       "status": "unknown",
       "fields": {
         "owner": "trame",
@@ -1588,7 +2488,7 @@
     },
     {
       "from": "access.GitHubAccess",
-      "to": "std/repository.GitHubRepositoryApi",
+      "to": "repository.GitHubRepositoryApi",
       "kind": "deps"
     },
     {
@@ -1693,7 +2593,7 @@
     },
     {
       "from": "access.JoiningByGitHubsCommandLine",
-      "to": "std/repository.GitHubRepositoryApi",
+      "to": "repository.GitHubRepositoryApi",
       "kind": "deps"
     },
     {
@@ -1813,7 +2713,7 @@
     },
     {
       "from": "access.LoginPrepared",
-      "to": "std/repository.GitHubRepositoryApi",
+      "to": "repository.GitHubRepositoryApi",
       "kind": "deps"
     },
     {
@@ -1838,7 +2738,7 @@
     },
     {
       "from": "access.TokenOfGitHubsCommandLine",
-      "to": "std/repository.GitHubRepositoryApi",
+      "to": "repository.GitHubRepositoryApi",
       "kind": "deps"
     },
     {
@@ -1918,7 +2818,7 @@
     },
     {
       "from": "members.MembersOnGitHub",
-      "to": "std/repository.GitHubRepositoryApi",
+      "to": "repository.GitHubRepositoryApi",
       "kind": "deps"
     },
     {
@@ -2010,6 +2910,361 @@
       "from": "releases.R0_5_0",
       "to": "product.GitHubAProvider",
       "kind": "serves"
+    },
+    {
+      "from": "releases.R0_6_0",
+      "to": "product.GitHubAProvider",
+      "kind": "serves"
+    },
+    {
+      "from": "repository.AdaptersOfGitHub",
+      "to": "product.GitHubAProvider",
+      "kind": "serves"
+    },
+    {
+      "from": "repository.AdaptersOfGitHub",
+      "to": "repository.GitHubCliRepository",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "repository.AdaptersOfGitHub",
+      "to": "repository.GitHubCliPullRequests",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "repository.AdaptersOfGitHub",
+      "to": "repository.AutoMergeByGitHubCli",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "repository.AdaptersOfGitHub",
+      "to": "repository.AutoMergeInAClaudeSession",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "repository.AdaptersOfGitHub",
+      "to": "repository.GitHubCliRuns",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "repository.AdaptersOfGitHub",
+      "to": "repository.HistoryOnGitHub",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "repository.AdaptersOfGitHub",
+      "to": "repository.PlaceOnGitHubSettings",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "repository.AdaptersOfGitHub",
+      "to": "repository.GitHubFromAMachine",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "repository.AutoMergeByGitHubCli",
+      "to": "std/repository.AutoMerge",
+      "kind": "implements"
+    },
+    {
+      "from": "repository.AutoMergeByGitHubCli",
+      "to": "repository.GitHubAutoMerge",
+      "kind": "deps"
+    },
+    {
+      "from": "repository.AutoMergeByGitHubCli",
+      "to": "repository.GitHubRepositoryApi",
+      "kind": "deps"
+    },
+    {
+      "from": "repository.AutoMergeByGitHubCli",
+      "to": "std/repository.MergeMethods",
+      "kind": "deps"
+    },
+    {
+      "from": "repository.AutoMergeByGitHubCli",
+      "to": "std/system.NodeCli",
+      "kind": "deps"
+    },
+    {
+      "from": "repository.AutoMergeByGitHubCli",
+      "to": "std/system.NodeEvents",
+      "kind": "deps"
+    },
+    {
+      "from": "repository.AutoMergeByGitHubCli",
+      "to": "std/system.ExitStatus",
+      "kind": "deps"
+    },
+    {
+      "from": "repository.AutoMergeInAClaudeSession",
+      "to": "std/repository.AutoMerge",
+      "kind": "implements"
+    },
+    {
+      "from": "repository.AutoMergeInAClaudeSession",
+      "to": "repository.GitHubAutoMerge",
+      "kind": "deps"
+    },
+    {
+      "from": "repository.AutoMergeInAClaudeSession",
+      "to": "repository.GitHubRepositoryApi",
+      "kind": "deps"
+    },
+    {
+      "from": "repository.AutoMergeInAClaudeSession",
+      "to": "repository.GitHubPullRequestsApi",
+      "kind": "deps"
+    },
+    {
+      "from": "repository.AutoMergeInAClaudeSession",
+      "to": "std/system.NodeCli",
+      "kind": "deps"
+    },
+    {
+      "from": "repository.AutoMergeInAClaudeSession",
+      "to": "std/system.NodeEvents",
+      "kind": "deps"
+    },
+    {
+      "from": "repository.AutoMergeInAClaudeSession",
+      "to": "std/system.ExitStatus",
+      "kind": "deps"
+    },
+    {
+      "from": "repository.AutoMergeInAClaudeSession",
+      "to": "std/algebra.Texts",
+      "kind": "deps"
+    },
+    {
+      "from": "repository.GitHubAutoMerge",
+      "to": "product.GitHubAProvider",
+      "kind": "serves"
+    },
+    {
+      "from": "repository.GitHubCliPullRequests",
+      "to": "std/repository.PullRequests",
+      "kind": "implements"
+    },
+    {
+      "from": "repository.GitHubCliPullRequests",
+      "to": "repository.GitHubRepositoryApi",
+      "kind": "deps"
+    },
+    {
+      "from": "repository.GitHubCliPullRequests",
+      "to": "repository.GitHubPullRequestsApi",
+      "kind": "deps"
+    },
+    {
+      "from": "repository.GitHubCliPullRequests",
+      "to": "std/system.NodeCli",
+      "kind": "deps"
+    },
+    {
+      "from": "repository.GitHubCliPullRequests",
+      "to": "std/system.NodeEvents",
+      "kind": "deps"
+    },
+    {
+      "from": "repository.GitHubCliPullRequests",
+      "to": "std/system.ExitStatus",
+      "kind": "deps"
+    },
+    {
+      "from": "repository.GitHubCliPullRequests",
+      "to": "std/algebra.Texts",
+      "kind": "deps"
+    },
+    {
+      "from": "repository.GitHubCliPullRequests",
+      "to": "std/algebra.ValueTypes",
+      "kind": "deps"
+    },
+    {
+      "from": "repository.GitHubCliPullRequests",
+      "to": "std/repository.AutoMerge",
+      "kind": "deps"
+    },
+    {
+      "from": "repository.GitHubCliRepository",
+      "to": "std/repository.RepositoryApi",
+      "kind": "implements"
+    },
+    {
+      "from": "repository.GitHubCliRepository",
+      "to": "repository.GitHubRepositoryApi",
+      "kind": "deps"
+    },
+    {
+      "from": "repository.GitHubCliRepository",
+      "to": "std/repository.RepositoryCompared",
+      "kind": "deps"
+    },
+    {
+      "from": "repository.GitHubCliRepository",
+      "to": "std/repository.ReadBackPatience",
+      "kind": "deps"
+    },
+    {
+      "from": "repository.GitHubCliRepository",
+      "to": "std/measures.Time",
+      "kind": "deps"
+    },
+    {
+      "from": "repository.GitHubCliRepository",
+      "to": "std/system.NodeCli",
+      "kind": "deps"
+    },
+    {
+      "from": "repository.GitHubCliRepository",
+      "to": "std/system.NodeEvents",
+      "kind": "deps"
+    },
+    {
+      "from": "repository.GitHubCliRepository",
+      "to": "std/system.ExitStatus",
+      "kind": "deps"
+    },
+    {
+      "from": "repository.GitHubCliRepository",
+      "to": "std/repository.MergeMethods",
+      "kind": "deps"
+    },
+    {
+      "from": "repository.GitHubCliRepository",
+      "to": "std/algebra.Counts",
+      "kind": "deps"
+    },
+    {
+      "from": "repository.GitHubCliRepository",
+      "to": "std/algebra.Texts",
+      "kind": "deps"
+    },
+    {
+      "from": "repository.GitHubCliRepository",
+      "to": "std/algebra.ValueTypes",
+      "kind": "deps"
+    },
+    {
+      "from": "repository.GitHubCliRuns",
+      "to": "std/repository.Runs",
+      "kind": "implements"
+    },
+    {
+      "from": "repository.GitHubCliRuns",
+      "to": "repository.GitHubRunsCli",
+      "kind": "deps"
+    },
+    {
+      "from": "repository.GitHubCliRuns",
+      "to": "repository.GitHubRunsAgain",
+      "kind": "deps"
+    },
+    {
+      "from": "repository.GitHubCliRuns",
+      "to": "std/repository.EvidenceArtefacts",
+      "kind": "deps"
+    },
+    {
+      "from": "repository.GitHubCliRuns",
+      "to": "std/algorithms.Sha256",
+      "kind": "deps"
+    },
+    {
+      "from": "repository.GitHubCliRuns",
+      "to": "std/system.NodeCli",
+      "kind": "deps"
+    },
+    {
+      "from": "repository.GitHubCliRuns",
+      "to": "std/system.NodeEvents",
+      "kind": "deps"
+    },
+    {
+      "from": "repository.GitHubCliRuns",
+      "to": "std/system.ExitStatus",
+      "kind": "deps"
+    },
+    {
+      "from": "repository.GitHubCliRuns",
+      "to": "std/system.NodeEncodings",
+      "kind": "deps"
+    },
+    {
+      "from": "repository.GitHubCliRuns",
+      "to": "std/algebra.Texts",
+      "kind": "deps"
+    },
+    {
+      "from": "repository.GitHubCommitsOfAPath",
+      "to": "product.GitHubAProvider",
+      "kind": "serves"
+    },
+    {
+      "from": "repository.GitHubFromAMachine",
+      "to": "repository.GitHubCliRuns",
+      "kind": "chooses"
+    },
+    {
+      "from": "repository.GitHubFromAMachine",
+      "to": "std/patterns.Adapter",
+      "kind": "follows"
+    },
+    {
+      "from": "repository.GitHubFromAMachine",
+      "to": "product.GitHubAProvider",
+      "kind": "serves"
+    },
+    {
+      "from": "repository.GitHubPullRequestsApi",
+      "to": "product.GitHubAProvider",
+      "kind": "serves"
+    },
+    {
+      "from": "repository.GitHubRepositoryApi",
+      "to": "product.GitHubAProvider",
+      "kind": "serves"
+    },
+    {
+      "from": "repository.GitHubRunsAgain",
+      "to": "product.GitHubAProvider",
+      "kind": "serves"
+    },
+    {
+      "from": "repository.GitHubRunsCli",
+      "to": "product.GitHubAProvider",
+      "kind": "serves"
+    },
+    {
+      "from": "repository.GitHubTakenWhole",
+      "to": "product.GitHubAProvider",
+      "kind": "serves"
+    },
+    {
+      "from": "repository.GitHubTakenWhole",
+      "to": "repository.GitHubFromAMachine",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "repository.HistoryOnGitHub",
+      "to": "product.GitHubAProvider",
+      "kind": "serves"
+    },
+    {
+      "from": "repository.HistoryOnGitHub",
+      "to": "std/tooling.EarlierVersions",
+      "kind": "implements"
+    },
+    {
+      "from": "repository.HistoryOnGitHub",
+      "to": "repository.PlaceOnGitHubSettings",
+      "kind": "deps"
+    },
+    {
+      "from": "repository.HistoryOnGitHub",
+      "to": "repository.GitHubCommitsOfAPath",
+      "kind": "deps"
     },
     {
       "from": "scenarios.AddressAsGitHubVerifies",
@@ -2143,12 +3398,67 @@
     },
     {
       "from": "scenarios.GitHubHere",
-      "to": "std/repository.GitHubRepositoryApi",
+      "to": "repository.GitHubRepositoryApi",
       "kind": "deps"
     },
     {
       "from": "scenarios.GitHubHere",
       "to": "access.GitHubAccessWords",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.HistoryChecks",
+      "to": "access.WordsLanguage",
+      "kind": "language"
+    },
+    {
+      "from": "scenarios.HistoryHere",
+      "to": "repository.HistoryOnGitHub",
+      "kind": "chooses"
+    },
+    {
+      "from": "scenarios.HistoryHere",
+      "to": "scenarios.Test",
+      "kind": "environments"
+    },
+    {
+      "from": "scenarios.HistoryHere",
+      "to": "std/patterns.Plugin",
+      "kind": "follows"
+    },
+    {
+      "from": "scenarios.HistoryHere",
+      "to": "product.GitHubAProvider",
+      "kind": "serves"
+    },
+    {
+      "from": "scenarios.HistoryOnGitHubPlayed",
+      "to": "repository.HistoryOnGitHub",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.HistoryOnGitHubPlayed",
+      "to": "scenarios.PlaceOfTheScenarios",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.HistoryOnGitHubPlayed",
+      "to": "scenarios.Test",
+      "kind": "env"
+    },
+    {
+      "from": "scenarios.HistoryOnGitHubPlayed",
+      "to": "std/tooling.EarlierVersions",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.HistoryOnGitHubPlayed",
+      "to": "scenarios.HistorySamples",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.HistoryOnGitHubPlayed",
+      "to": "scenarios.HistoryChecks",
       "kind": "deps"
     },
     {
@@ -2164,6 +3474,11 @@
     {
       "from": "scenarios.InMemory",
       "to": "signatures/seals.KeyInMemory",
+      "kind": "chooses"
+    },
+    {
+      "from": "scenarios.InMemory",
+      "to": "scenarios.PlaceOfTheScenarios",
       "kind": "chooses"
     },
     {
@@ -2233,7 +3548,7 @@
     },
     {
       "from": "scenarios.JoinedOnGitHubInMemory",
-      "to": "std/repository.GitHubRepositoryApi",
+      "to": "repository.GitHubRepositoryApi",
       "kind": "deps"
     },
     {
@@ -2287,6 +3602,21 @@
       "kind": "serves"
     },
     {
+      "from": "scenarios.PlaceOfTheScenarios",
+      "to": "product.GitHubAProvider",
+      "kind": "serves"
+    },
+    {
+      "from": "scenarios.PlaceOfTheScenarios",
+      "to": "repository.PlaceOnGitHubSettings",
+      "kind": "implements"
+    },
+    {
+      "from": "scenarios.PlaceOfTheScenarios",
+      "to": "scenarios.HistorySamples",
+      "kind": "deps"
+    },
+    {
       "from": "scenarios.PlayedInMemory",
       "to": "product.GitHubAProvider",
       "kind": "serves"
@@ -2309,6 +3639,11 @@
     {
       "from": "scenarios.PlayedInMemory",
       "to": "scenarios.TokenOfGhHere",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "scenarios.PlayedInMemory",
+      "to": "scenarios.HistoryHere",
       "kind": "appliedBy"
     },
     {
@@ -2597,6 +3932,21 @@
       "kind": "serves"
     },
     {
+      "from": "taken.GitHubTaken",
+      "to": "repository.GitHubCliRuns",
+      "kind": "chooses"
+    },
+    {
+      "from": "taken.GitHubTaken",
+      "to": "repository.GitHubFromAMachine",
+      "kind": "takes"
+    },
+    {
+      "from": "taken.GitHubTaken",
+      "to": "taken.Local",
+      "kind": "environments"
+    },
+    {
       "from": "taken.npmLibrary",
       "to": "product.GitHubAProvider",
       "kind": "serves"
@@ -2683,11 +4033,6 @@
     },
     {
       "from": "taken.PublishedTaken",
-      "to": "std/repository.GitHubCliRuns",
-      "kind": "chooses"
-    },
-    {
-      "from": "taken.PublishedTaken",
       "to": "npm/publication.PublishedFromAMachine",
       "kind": "takes"
     },
@@ -2714,6 +4059,11 @@
     {
       "from": "taken.TakenFromTheLibraries",
       "to": "taken.PublishedTaken",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "taken.TakenFromTheLibraries",
+      "to": "taken.GitHubTaken",
       "kind": "appliedBy"
     },
     {

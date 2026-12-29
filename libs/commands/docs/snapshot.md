@@ -253,9 +253,9 @@ Package · `Language`
 
 - Owner: trame
 - Name: trame
-- Version: 188
+- Version: 189
 - How it joins the graph: language
-- Its path: ../../generations/g188
+- Its path: ../../generations/g189
 - Serves: Commands every project runs, written once
 
 ### The people of the repository
@@ -276,9 +276,9 @@ Package · `StandardLibrary`
 
 - Owner: trame
 - Name: std
-- Version: 0.68.0
+- Version: 0.69.0
 - How it joins the graph: library
-- Its path: ../../std/releases/0.68.0
+- Its path: ../../std/releases/0.69.0
 - Serves: Commands every project runs, written once
 
 ## Commands · Product
@@ -336,6 +336,18 @@ Release · `R0_10_0`
 - Released on: 2026-12-16
 - What changes: Its version leaves how it is made out: where its packages come from, its releases, its shipment, the commands it takes
 - Fingerprint: b84467d35eaa5cb6
+- Language: shared
+- Serves: Commands every project runs, written once
+
+### Version 0.11.0
+
+Release · `R0_11_0`
+
+- Released by: trame
+- Version: 0.11.0
+- Released on: 2026-12-29
+- What changes: The page's scenarios read no provider: the small project's history where the sample decides, by std 0.68.1's EarlierVersionsDecided
+- Fingerprint: b1d8ab21aa7fb9e0
 - Language: shared
 - Serves: Commands every project runs, written once
 
@@ -485,7 +497,7 @@ Decision · `HandWritten`
 Decision · `PageSample`
 
 - Decided by: trame
-- Value: { program: trame, script: start(), instant: 2026-11-26T08:00:00.000Z, watched: src/, trame.lock, refused: amended nowhere in a scenario, unrecorded: recorded nowhere in a scenario, port: 4171, place: { repository: owner/small, branch: main, path: docs }, history: https://github.com/owner/small/commits/main/docs }
+- Value: { program: trame, script: start(), instant: 2026-11-26T08:00:00.000Z, watched: src/, trame.lock, refused: amended nowhere in a scenario, unrecorded: recorded nowhere in a scenario, port: 4171, history: https://example.org/small/history, historyName: The small project's history }
 
 ### Views the scenarios ask for
 
@@ -528,9 +540,9 @@ Architecture decision · `WrittenAsAProjectDoes` · **held**
 - Consequences: What a build writes is what the engine's build wrote, character for character: the same views, the same renderer, the same places.
 - Rejected: A renderer of the commands' own, the walk and the words of the documents repeated
 - Serves: Commands every project runs, written once
-- Applied by: Files in Markdown, the terminal in text, Figures in Mermaid and in text, In the language libs/documents decided, The page, as a project makes it, The page's files and its reading, as on a machine, Waiting as a person would, The small project, served, The small project's history, on GitHub, Where the small project is, on GitHub
+- Applied by: Files in Markdown, the terminal in text, Figures in Mermaid and in text, In the language libs/documents decided, The page, as a project makes it, The page's files and its reading, as on a machine, Waiting as a person would, The small project, served, The small project's history, Where the small project is, on GitHub
 
-### Where the small project is on GitHub
+### Where the small project's history is
 
 Function · `SmallProjectOnGitHub` · **held**
 
@@ -599,7 +611,7 @@ Technical choice · `FiguresOfTheDocuments` · **held**
 - In: Test, Served
 - Serves: Commands every project runs, written once
 
-### The small project's history, on GitHub
+### The small project's history
 
 Technical choice · `HistoryOfTheSmallProject` · **held**
 
@@ -651,7 +663,7 @@ Technical choice · `ServedFromTheSmallProject` · **held**
 Technical choice · `TheSmallProjectPlaced` · **held**
 
 - Decided by: trame
-- Chooses: Where the small project is on GitHub
+- Chooses: Where the small project's history is
 - In: Served
 - Serves: Commands every project runs, written once
 
@@ -723,7 +735,7 @@ Scenario · `PageExported` · **held**
 
 - Owner: trame
 - Parameters: { exported: commands.Export, project: std/engine.TheProject, kept: std/tooling.FilesKept, words: documents/page.PageWords, sample: scenarios.PageSample, say: commands.CommandWords, exit: std/system.ExitStatus, checks: scenarios.ScenarioWords, written: scenarios.HandWritten }
-- Verifies: Export, The graph rendered for a page, The small project, served, Which project the scenarios compile, Where the small project is on GitHub
+- Verifies: Export, The graph rendered for a page, The small project, served, Which project the scenarios compile, Where the small project's history is
 - In: Served
 - Depends on: Export, The small project's page, What the commands say, What the scenarios check, Builds and payloads written by hand
 
@@ -932,6 +944,16 @@ Policy · `VersionMode`
 
 ## Commands · What it takes
 
+### GitHub taken from its library
+
+Architecture decision · `GitHubTakenFromItsLibrary`
+
+- Decided by: trame
+- Context: libs/npm's command reads the runs of the project's workflows through std's port Runs, and chooses no provider (libs/npm 0.7.0).
+- Consequences: The project takes libs/github's GitHubFromAMachine where its commands run, and adopts its decision.
+- Serves: Commands every project runs, written once
+- Applied by: What libs/github offers, taken: GitHubFromAMachine
+
 ### Taken from the libraries
 
 Architecture decision · `TakenFromTheLibraries` · **unknown**
@@ -942,15 +964,37 @@ Architecture decision · `TakenFromTheLibraries` · **unknown**
 - Serves: Commands every project runs, written once
 - Applied by: What the libraries offer, taken: CommandsOnAMachine, What the libraries offer, taken: ThePageInABrowser, What libs/npm offers, taken: PublishedFromAMachine
 
+### github
+
+Package · `githubLibrary`
+
+- Owner: trame
+- Name: github
+- Version: 0.6.0
+- How it joins the graph: library
+- Its path: ../github/releases/0.6.0
+- Serves: Commands every project runs, written once
+
 ### npm
 
 Package · `npmLibrary`
 
 - Owner: trame
 - Name: npm
-- Version: 0.6.0
+- Version: 0.7.0
 - How it joins the graph: library
-- Its path: ../npm/releases/0.6.0
+- Its path: ../npm/releases/0.7.0
+- Serves: Commands every project runs, written once
+
+### signatures
+
+Package · `signaturesLibrary`
+
+- Owner: trame
+- Name: signatures
+- Version: 0.7.0
+- How it joins the graph: library
+- Its path: ../signatures/releases/0.7.0
 - Serves: Commands every project runs, written once
 
 ### What the libraries offer, taken: CommandsOnAMachine
@@ -961,6 +1005,14 @@ Technical choice · `CommandsTaken` · **held**
 - Context: Every project runs the same commands on its own graph: the engine's own reached its modules, out of reach of any project's choice.
 - Chooses: Plan, Build, Snapshot, View, Payload, Export, Dev, Coverage
 - Takes: The commands on a machine
+- In: Local
+
+### What libs/github offers, taken: GitHubFromAMachine
+
+Technical choice · `GitHubTaken`
+
+- Decided by: trame
+- Context: Every library publishes on npm with libs/npm's command, whose npm-trust reads the runs of the library's workflows: on GitHub, by its command line.
 - In: Local
 
 ### What the libraries offer, taken: ThePageInABrowser

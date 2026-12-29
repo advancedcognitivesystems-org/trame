@@ -2,16 +2,16 @@
 
 *Every branch of the product's code (each if, conditional expression, switch, logical operator outside a condition and catch), classed by what decides it, as of 29 December 2026. A word of a decision compared is a way of doing chosen inside a body: a strategy hidden there, refused until it is a strategy of a port that a binding chooses. The others are catalogued, the classes the product's scenarios must run both ways first.*
 
-> **299 branches in 54 bodies; 0 strategies hidden**
+> **250 branches in 50 bodies; 0 strategies hidden**
 
 | Class | What decides it | Branches |
 |---|---|---|
 | Word of a decision | A decided value compared with a word: a way of doing chosen inside the body, refused | 0 |
-| Rule | A decided value against what the body receives or is answered: a rule of the product | 46 |
-| Data | What the body receives, or what a port answers with it: the product's data | 194 |
+| Rule | A decided value against what the body receives or is answered: a rule of the product | 45 |
+| Data | What the body receives, or what a port answers with it: the product's data | 150 |
 | Decided | A decided value alone: a flag, a threshold | 0 |
 | Answer | What a port answers alone, or a failure caught | 20 |
-| Own workings | Nothing the graph passes: the body's constants and its own values | 39 |
+| Own workings | Nothing the graph passes: the body's constants and its own values | 35 |
 
 <a id="rule"></a>
 
@@ -55,8 +55,7 @@ A decided value against what the body receives or is answered: a rule of the pro
 | [Propagate](commands.md#Propagate) | `src/code/commands/propagate.ts:50` | an equality | `(await run(p, upgrading, [engine.upgrade])) !== exit.success` | [Programs run](tooling.md#ProgramRuns), [How a version is carried](commands.md#PropagationSettings) | not measured |
 | [Propagate](commands.md#Propagate) | `src/code/commands/propagate.ts:54` | an equality | `(await run(p, writing, [engine.ship, p.runners, engine.by, person])) !== exit.success` | [Programs run](tooling.md#ProgramRuns), [How a version is carried](commands.md#PropagationSettings) | not measured |
 | [Propagate](commands.md#Propagate) | `src/code/commands/propagate.ts:57` | an equality | `(await run(p, building, [engine.build], p.day ? { [engine.today]: p.day } : undefined)) !== exit.success` | [Programs run](tooling.md#ProgramRuns), [How a version is carried](commands.md#PropagationSettings) | not measured |
-| [A person's access judged](repository.md#AccessJudged) | `src/repository.ts:1513` | a presence | `left !== undefined && left <= near.days` | [When a token's end is near](repository.md#TokenEndNear) | not measured |
-| [GitHub's command line, for runs](repository.md#GitHubCliRuns) | `src/code/tooling/github-cli-runs.ts:46` | a truth | `!(await ends([gh.run, gh.download, run, gh.repo, repository, gh.pattern, pattern, gh.dir, dir]))` | [The artefact that keeps a shipment's evidence](repository.md#EvidenceArtefacts) | not measured |
+| [A person's access judged](repository.md#AccessJudged) | `src/repository.ts:1215` | a presence | `left !== undefined && left <= near.days` | [When a token's end is near](repository.md#TokenEndNear) | not measured |
 | [A command's line, read](tooling.md#CommandLineRead) | `src/code/tooling/command-line.ts:38` | a presence | `everyCommand.get(name)` | [The options of every command](tooling.md#StandardOptions) | not measured |
 | [A command's line, read](tooling.md#CommandLineRead) | `src/code/tooling/command-line.ts:39` | a truth | `!option` | [The options of every command](tooling.md#StandardOptions) | not measured |
 | [A command's line, read](tooling.md#CommandLineRead) | `src/code/tooling/command-line.ts:44` | a truth | `option.takes` | [The options of every command](tooling.md#StandardOptions) | not measured |
@@ -88,14 +87,10 @@ What the body receives, or what a port answers with it: the product's data
 | [The browser keeps the preferences](platform.md#BrowserPreferences) | 1 | 0 |
 | [The browser's voice](platform.md#BrowserSpeech) | 3 | 0 |
 | [A person's access judged](repository.md#AccessJudged) | 12 | 0 |
-| [The automatic merge, by GitHub's command line](repository.md#AutoMergeByGitHubCli) | 1 | 0 |
 | [Branches kept in memory](repository.md#BranchesInMemory) | 2 | 0 |
 | [An environment compared with its settings](repository.md#EnvironmentCompared) | 4 | 0 |
 | [Git's branches](repository.md#GitCliBranches) | 3 | 0 |
 | [Git's configuration of the workspace](repository.md#GitConfigOfTheWorkspace) | 1 | 0 |
-| [GitHub's pull requests, by its command line](repository.md#GitHubCliPullRequests) | 17 | 0 |
-| [GitHub's command line](repository.md#GitHubCliRepository) | 22 | 0 |
-| [GitHub's command line, for runs](repository.md#GitHubCliRuns) | 4 | 0 |
 | [Members compared with what the roles give](repository.md#MembersCompared) | 1 | 0 |
 | [Members kept in memory](repository.md#MembersInMemory) | 1 | 0 |
 | [Pull requests kept in memory](repository.md#PullRequestsInMemory) | 5 | 0 |
@@ -157,8 +152,6 @@ Nothing the graph passes: the body's constants and its own values
 | [The browser's voice](platform.md#BrowserSpeech) | 5 | 0 |
 | [Git's branches](repository.md#GitCliBranches) | 3 | 0 |
 | [Commits by git's command line](repository.md#GitCliCommits) | 1 | 0 |
-| [GitHub's command line](repository.md#GitHubCliRepository) | 2 | 0 |
-| [GitHub's command line, for runs](repository.md#GitHubCliRuns) | 2 | 0 |
 | [Runs kept in memory](repository.md#RunsInMemory) | 2 | 0 |
 | [A command's line, read](tooling.md#CommandLineRead) | 1 | 0 |
 | [Commands run in the engine](tooling.md#CommandsInTheEngine) | 1 | 0 |

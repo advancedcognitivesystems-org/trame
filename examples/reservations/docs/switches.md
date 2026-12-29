@@ -48,9 +48,9 @@ What the body receives, or what a port answers with it: the product's data
 | [An agent's limit, carried](rules.md#LimitOfAnAgent) | 2 | 2 |
 | [A manager of its station](rules.md#ManagerOfItsStation) | 1 | 1 |
 | [Not started yet](rules.md#NotStartedYet) | 1 | 1 |
-| [Grant a role](sdlc.md#GrantRole) | 2 | 2 |
-| [Relate](sdlc.md#Relate) | 2 | 2 |
-| [Set an agent's limit](sdlc.md#SetLimit) | 3 | 3 |
+| [Grant a role](sdlc.md#GrantRole) | 2 | 0 |
+| [Relate](sdlc.md#Relate) | 2 | 0 |
+| [Set an agent's limit](sdlc.md#SetLimit) | 3 | 0 |
 
 <a id="answer"></a>
 

@@ -11,7 +11,7 @@ import { port } from "#trame/kinds/port"
 import { fn } from "#trame/kinds/function"
 import { standard } from "#trame/kinds/standard"
 import { OriginSources, PackageOrigins, ProgramCommands, ProgramRuns, LongOptions, type PackagePublished } from "#std/tooling"
-import { Runs, GitHubCliRuns } from "#std/repository"
+import { Runs } from "#std/repository"
 import { PropagationSettings } from "#std/commands"
 import { TheProject } from "#std/engine"
 import { ExitStatus, DetailedExitCodes, Posix } from "#std/system"
@@ -367,11 +367,12 @@ export const OntoNpm = entryPoint({
  * Published on npm, from a machine
  * The command, with npm's source of the packages: a project takes it where its commands run, with npm's command line
  * there (NpmOnTheMachine), Trame's names on npm and a library's releases (since 0.2.0); the command that attaches its
- * workflow again, with GitHub's command line for its runs (since 0.5.0).
+ * workflow again (since 0.5.0), whose runs the project reads through std's Runs, as it chooses (libs/github's
+ * composition, since 0.7.0).
  */
 export const PublishedFromAMachine = binding({
   owner: "trame",
-  chooses: [PublishOnNpm, TrustOnNpm, NpmRegistry, NpmOnTheMachine, NamesOfTrame, ReleasesOfALibrary, GitHubCliRuns],
+  chooses: [PublishOnNpm, TrustOnNpm, NpmRegistry, NpmOnTheMachine, NamesOfTrame, ReleasesOfALibrary],
   follows: [Command],
   serves: [ReachedFromNpm],
   context: "Each project publishes its own versions: the command reads the project at hand, and asks npm through the source of its origin, npm itself on a machine.",

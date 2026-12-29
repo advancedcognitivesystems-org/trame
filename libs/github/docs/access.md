@@ -10,7 +10,7 @@
 
 ### The address GitHub gives an account
 
-`GitHubCommitAddresses` · `src/access.ts:138` · published
+`GitHubCommitAddresses` · `src/access.ts:139` · published
 
 The address GitHub gives each account for its commits, which it verifies for it: its id, a plus, its login, then its domain; and where its public API says an account's id.
 
@@ -31,7 +31,7 @@ Source: GitHub Docs: Setting your commit email address (the noreply address, ID+
 
 ### Logins and keys by GitHub's command line
 
-`GitHubLoggingIn` · `src/access.ts:265` · published
+`GitHubLoggingIn` · `src/access.ts:266` · published
 
 How gh logs a person in on its terminal, says whose a token is, and adds a signing key to the account a token is of.
 
@@ -54,7 +54,7 @@ Source: GitHub CLI manual: gh auth login (interactive), gh api user (login), gh 
 
 ### A token on GitHub's API
 
-`GitHubTokens` · `src/access.ts:32` · published
+`GitHubTokens` · `src/access.ts:33` · published
 
 What GitHub's command line and API say of the token a call is made with: whose it is (the user), the day it ends (a header of each answer, for a token that ends), what it holds on a repository; and how gh is given it.
 
@@ -82,7 +82,7 @@ Source: GitHub REST API: Users (Get the authenticated user: login), Repositories
 
 ### What a signing key is called on GitHub
 
-`SigningKeyTitle` · `src/access.ts:284` · published
+`SigningKeyTitle` · `src/access.ts:285` · published
 
 Decided on 28 December: the key trame join publishes is called after Trame, so that its person tells it from others.
 
@@ -92,7 +92,7 @@ Decided on 28 December: the key trame join publishes is called after Trame, so t
 
 Decides 1 branch of the code:
 
-- [A person's signing key, published on GitHub](#KeyPublishedOnGitHub), `src/access.ts:389`, Rule, `(await github.addSigningKey(read.token, publicFile, title.title))`
+- [A person's signing key, published on GitHub](#KeyPublishedOnGitHub), `src/access.ts:390`, Rule, `(await github.addSigningKey(read.token, publicFile, title.title))`
 
 - Decided by: trame
 - Rejected: The machine's name, a machine's name says where, not what the key signs
@@ -102,14 +102,14 @@ Decides 1 branch of the code:
 
 ### The language the library's words are written in.
 
-`WordsLanguage` · `src/access.ts:51` · published
+`WordsLanguage` · `src/access.ts:52` · published
 
 | Case | Value |
 |---|---|
 | tag | en-GB |
 
 - Decided by: trame
-- Language of: [What the library says of a person's access on GitHub](#GitHubAccessWords), [What the scenario of the address checks](scenarios.md#AddressChecks), [What the scenario of joining on GitHub checks](scenarios.md#JoinChecks)
+- Language of: [What the library says of a person's access on GitHub](#GitHubAccessWords), [What the scenario of the address checks](scenarios.md#AddressChecks), [What the scenario of the history checks](scenarios.md#HistoryChecks), [What the scenario of joining on GitHub checks](scenarios.md#JoinChecks)
 
 ## Architecture decisions
 
@@ -117,7 +117,7 @@ Decides 1 branch of the code:
 
 ### A person's access, asked of GitHub by its command line
 
-`AccessByGitHubsCommandLine` · `src/access.ts:120` · published
+`AccessByGitHubsCommandLine` · `src/access.ts:121` · published
 
 What a person's token may do on GitHub is GitHub's to say: its command line asks it with the token, as std's adapters of GitHub do.
 
@@ -138,7 +138,7 @@ Consequences: GitHubAccess asks GitHub's API by gh, with the token read where th
 
 ### Commits that GitHub shows verified
 
-`CommitsVerifiedByTheirAddress` · `src/access.ts:246` · status: **held** · published
+`CommitsVerifiedByTheirAddress` · `src/access.ts:247` · status: **held** · published
 
 Decided by ghalaax on 28 December: the address of a person's commits is the one GitHub gives their account, unless their actor declares another.
 
@@ -159,7 +159,7 @@ Consequences: CommitAddressOnGitHub reads the address git gives the person's com
 
 ### Joined on GitHub
 
-`JoinedOnGitHub` · `src/access.ts:401` · status: **held** · published
+`JoinedOnGitHub` · `src/access.ts:402` · status: **held** · published
 
 Decided by ghalaax on 28 December, with trame join: a person's login, token and signing key on GitHub are declared and published as they join.
 
@@ -182,7 +182,7 @@ Consequences: LoginPrepared declares the login gh holds and that the token lives
 
 ### GitHub, for a person who joins
 
-`GitHubForJoining` · `src/access.ts:304`
+`GitHubForJoining` · `src/access.ts:305`
 
 Logging in on the terminal, whose a token is, a signing key added to an account.
 
@@ -212,7 +212,7 @@ Logging in on the terminal, whose a token is, a signing key added to an account.
 
 Decides 1 branch of the code:
 
-- [A person's signing key, published on GitHub](#KeyPublishedOnGitHub), `src/access.ts:389`, Rule, `(await github.addSigningKey(read.token, publicFile, title.title))`
+- [A person's signing key, published on GitHub](#KeyPublishedOnGitHub), `src/access.ts:390`, Rule, `(await github.addSigningKey(read.token, publicFile, title.title))`
 
 - Owner: trame
 - Effects: asynchronous, network, process, read, terminal
@@ -223,7 +223,7 @@ Decides 1 branch of the code:
 
 ### GitHub's users
 
-`GitHubUsers` · `src/access.ts:161`
+`GitHubUsers` · `src/access.ts:162`
 
 What GitHub says of an account a login names, without a token: its id.
 
@@ -260,7 +260,7 @@ What GitHub says of an account a login names, without a token: its id.
 
 ### The address a person's commits should carry
 
-`AddressExpected` · `src/access.ts:180` · status: **held**
+`AddressExpected` · `src/access.ts:181` · status: **held**
 
 The one their actor declares (its identity email), or else the one GitHub gives their account: its id, a plus, its login, GitHub's domain; nothing when neither can be said (libs/github 0.4.0).
 
@@ -281,7 +281,7 @@ The one their actor declares (its identity email), or else the one GitHub gives 
 
 ### The address of a person's commits, prepared
 
-`AddressPrepared` · `src/access.ts:224` · status: **held**
+`AddressPrepared` · `src/access.ts:225` · status: **held**
 
 An add-on of trame join (libs/github 0.4.0): git here gives the commits of someone who signs them the address GitHub verifies for them, when it gives another; nothing otherwise.
 
@@ -303,7 +303,7 @@ An add-on of trame join (libs/github 0.4.0): git here gives the commits of someo
 
 ### The address of a person's commits, as GitHub verifies it
 
-`CommitAddressOnGitHub` · `src/access.ts:199` · status: **held**
+`CommitAddressOnGitHub` · `src/access.ts:200` · status: **held**
 
 An add-on of trame doctor --by (libs/github 0.3.0; a function over GitHub's users since 0.4.0): the commits of someone who signs them, where they work, carry the address GitHub verifies for them (AddressExpected), without which GitHub shows none of their signatures verified. Nothing is asked of someone who declares no key, or no login on GitHub.
 
@@ -325,7 +325,7 @@ An add-on of trame doctor --by (libs/github 0.3.0; a function over GitHub's user
 
 ### A person's signing key, published on GitHub
 
-`KeyPublishedOnGitHub` · `src/access.ts:369` · status: **held**
+`KeyPublishedOnGitHub` · `src/access.ts:370` · status: **held**
 
 An add-on of trame join (libs/github 0.5.0): the key git signs with where the person works, when their actor declares it (or this run did) and GitHub does not publish it as theirs, is added to their account as a signing key with the token their actor declares there; GitHub refuses it when the token may not add signing keys, and join says so.
 
@@ -349,7 +349,7 @@ An add-on of trame join (libs/github 0.5.0): the key git signs with where the pe
 
 ### A person's login and token on GitHub, prepared
 
-`LoginPrepared` · `src/access.ts:326` · status: **held**
+`LoginPrepared` · `src/access.ts:327` · status: **held**
 
 An add-on of trame join (libs/github 0.5.0): a person who declares no login on GitHub, or no token there, declares the login gh holds and that their token lives in it; logged in first by gh when it holds none. Nothing when both are declared.
 
@@ -359,7 +359,7 @@ An add-on of trame join (libs/github 0.5.0): a person who declares no login on G
 - Answer: 4
 
 - Owner: trame
-- Parameters: `places` ← [Where a token lives](../.trame/std/docs/repository.md#TokenPlaces) · `github` ← [GitHub, for a person who joins](#GitHubForJoining) · `identities` ← [Where an identity is kept](../.trame/std/docs/repository.md#IdentityPlaces) · `api` ← [GitHub's API for a repository](../.trame/std/docs/repository.md#GitHubRepositoryApi) · `references` ← [Trame references](../.trame/std/docs/engine.md#ReferenceSyntax) · `texts` ← [Texts](../.trame/std/docs/algebra.md#Texts) · `say` ← [What the library says of a person's access on GitHub](#GitHubAccessWords)
+- Parameters: `places` ← [Where a token lives](../.trame/std/docs/repository.md#TokenPlaces) · `github` ← [GitHub, for a person who joins](#GitHubForJoining) · `identities` ← [Where an identity is kept](../.trame/std/docs/repository.md#IdentityPlaces) · `api` ← [GitHub's API for a repository](repository.md#GitHubRepositoryApi) · `references` ← [Trame references](../.trame/std/docs/engine.md#ReferenceSyntax) · `texts` ← [Texts](../.trame/std/docs/algebra.md#Texts) · `say` ← [What the library says of a person's access on GitHub](#GitHubAccessWords)
 - Body: inline, in the declaration
 - Effects: asynchronous, network, process, read, terminal
 - Serves: [GitHub, a provider](product.md#GitHubAProvider)
@@ -374,7 +374,7 @@ An add-on of trame join (libs/github 0.5.0): a person who declares no login on G
 
 ### What the library says of a person's access on GitHub
 
-`GitHubAccessWords` · `src/access.ts:56`
+`GitHubAccessWords` · `src/access.ts:57`
 
 <details><summary>The messages, in code</summary>
 
@@ -418,7 +418,7 @@ An add-on of trame join (libs/github 0.5.0): a person who declares no login on G
 
 ### A person's access on GitHub
 
-`GitHubAccess` · `src/access.ts:104`
+`GitHubAccess` · `src/access.ts:105`
 
 An add-on of trame doctor --by: the token the person's actor declares on GitHub, read where it lives, is asked of GitHub (whose it is, when it ends, what it holds on the repository their roles give a right on) and judged; nothing is asked of someone who declares none and whom no role gives a right on GitHub.
 
@@ -428,7 +428,7 @@ An add-on of trame doctor --by: the token the person's actor declares on GitHub,
 - Own workings: 5
 
 - Owner: trame
-- Parameters: `places` ← [Where a token lives](../.trame/std/docs/repository.md#TokenPlaces) · `decided` ← [The rights a project's roles give](../.trame/std/docs/repository.md#MembersDecided) · `judged` ← [A person's access judged](../.trame/std/docs/repository.md#AccessJudged) · `identities` ← [Where an identity is kept](../.trame/std/docs/repository.md#IdentityPlaces) · `api` ← [GitHub's API for a repository](../.trame/std/docs/repository.md#GitHubRepositoryApi) · `tokens` ← [A token on GitHub's API](#GitHubTokens) · `roles` ← [A repository's roles on GitHub](members.md#GitHubRoles) · `cli` ← [Node.js command line and child processes](../.trame/std/docs/system.md#NodeCli) · `events` ← [Node.js events](../.trame/std/docs/system.md#NodeEvents) · `exit` ← [Exit status](../.trame/std/docs/system.md#ExitStatus) · `texts` ← [Texts](../.trame/std/docs/algebra.md#Texts) · `counts` ← [Counts](../.trame/std/docs/algebra.md#Counts) · `sequences` ← [Sequences](../.trame/std/docs/algebra.md#Sequences) · `values` ← [Types of values](../.trame/std/docs/algebra.md#ValueTypes) · `file` ← [Text file](../.trame/std/docs/text.md#TextFile) · `say` ← [What the library says of a person's access on GitHub](#GitHubAccessWords)
+- Parameters: `places` ← [Where a token lives](../.trame/std/docs/repository.md#TokenPlaces) · `decided` ← [The rights a project's roles give](../.trame/std/docs/repository.md#MembersDecided) · `judged` ← [A person's access judged](../.trame/std/docs/repository.md#AccessJudged) · `identities` ← [Where an identity is kept](../.trame/std/docs/repository.md#IdentityPlaces) · `api` ← [GitHub's API for a repository](repository.md#GitHubRepositoryApi) · `tokens` ← [A token on GitHub's API](#GitHubTokens) · `roles` ← [A repository's roles on GitHub](members.md#GitHubRoles) · `cli` ← [Node.js command line and child processes](../.trame/std/docs/system.md#NodeCli) · `events` ← [Node.js events](../.trame/std/docs/system.md#NodeEvents) · `exit` ← [Exit status](../.trame/std/docs/system.md#ExitStatus) · `texts` ← [Texts](../.trame/std/docs/algebra.md#Texts) · `counts` ← [Counts](../.trame/std/docs/algebra.md#Counts) · `sequences` ← [Sequences](../.trame/std/docs/algebra.md#Sequences) · `values` ← [Types of values](../.trame/std/docs/algebra.md#ValueTypes) · `file` ← [Text file](../.trame/std/docs/text.md#TextFile) · `say` ← [What the library says of a person's access on GitHub](#GitHubAccessWords)
 - Body: `./code/github-access.ts` (typescript)
 - Effects: asynchronous, process, read
 - Implements: [What a person needs on the machine](../.trame/std/docs/tooling.md#PersonNeeds)
@@ -438,7 +438,7 @@ An add-on of trame doctor --by: the token the person's actor declares on GitHub,
 
 ### GitHub, for a person who joins, by its command line
 
-`JoiningByGitHubsCommandLine` · `src/access.ts:313`
+`JoiningByGitHubsCommandLine` · `src/access.ts:314`
 
 gh auth login on the terminal; gh api user and gh ssh-key add with the token given (libs/github 0.5.0).
 
@@ -447,7 +447,7 @@ gh auth login on the terminal; gh api user and gh ssh-key add with the token giv
 - Data: 5
 
 - Owner: trame
-- Parameters: `api` ← [GitHub's API for a repository](../.trame/std/docs/repository.md#GitHubRepositoryApi) · `tokens` ← [A token on GitHub's API](#GitHubTokens) · `logging` ← [Logins and keys by GitHub's command line](#GitHubLoggingIn) · `cli` ← [Node.js command line and child processes](../.trame/std/docs/system.md#NodeCli) · `events` ← [Node.js events](../.trame/std/docs/system.md#NodeEvents) · `exit` ← [Exit status](../.trame/std/docs/system.md#ExitStatus) · `texts` ← [Texts](../.trame/std/docs/algebra.md#Texts) · `values` ← [Types of values](../.trame/std/docs/algebra.md#ValueTypes)
+- Parameters: `api` ← [GitHub's API for a repository](repository.md#GitHubRepositoryApi) · `tokens` ← [A token on GitHub's API](#GitHubTokens) · `logging` ← [Logins and keys by GitHub's command line](#GitHubLoggingIn) · `cli` ← [Node.js command line and child processes](../.trame/std/docs/system.md#NodeCli) · `events` ← [Node.js events](../.trame/std/docs/system.md#NodeEvents) · `exit` ← [Exit status](../.trame/std/docs/system.md#ExitStatus) · `texts` ← [Texts](../.trame/std/docs/algebra.md#Texts) · `values` ← [Types of values](../.trame/std/docs/algebra.md#ValueTypes)
 - Body: `./code/joining-by-githubs-command-line.ts` (typescript)
 - Implements: [GitHub, for a person who joins](#GitHubForJoining)
 - Applies: [Joined on GitHub](#JoinedOnGitHub)
@@ -456,7 +456,7 @@ gh auth login on the terminal; gh api user and gh ssh-key add with the token giv
 
 ### The token GitHub's command line holds
 
-`TokenOfGitHubsCommandLine` · `src/access.ts:91`
+`TokenOfGitHubsCommandLine` · `src/access.ts:92`
 
 Where a token lives, named gh: the login GitHub's command line keeps for whoever runs it (gh auth token), whatever keeps it for gh (the system's keychain, its configuration).
 
@@ -465,7 +465,7 @@ Where a token lives, named gh: the login GitHub's command line keeps for whoever
 - Own workings: 1
 
 - Owner: trame
-- Parameters: `api` ← [GitHub's API for a repository](../.trame/std/docs/repository.md#GitHubRepositoryApi) · `tokens` ← [A token on GitHub's API](#GitHubTokens) · `cli` ← [Node.js command line and child processes](../.trame/std/docs/system.md#NodeCli) · `events` ← [Node.js events](../.trame/std/docs/system.md#NodeEvents) · `exit` ← [Exit status](../.trame/std/docs/system.md#ExitStatus) · `texts` ← [Texts](../.trame/std/docs/algebra.md#Texts) · `say` ← [What the library says of a person's access on GitHub](#GitHubAccessWords)
+- Parameters: `api` ← [GitHub's API for a repository](repository.md#GitHubRepositoryApi) · `tokens` ← [A token on GitHub's API](#GitHubTokens) · `cli` ← [Node.js command line and child processes](../.trame/std/docs/system.md#NodeCli) · `events` ← [Node.js events](../.trame/std/docs/system.md#NodeEvents) · `exit` ← [Exit status](../.trame/std/docs/system.md#ExitStatus) · `texts` ← [Texts](../.trame/std/docs/algebra.md#Texts) · `say` ← [What the library says of a person's access on GitHub](#GitHubAccessWords)
 - Body: `./code/token-of-githubs-command-line.ts` (typescript)
 - Implements: [Where a token lives](../.trame/std/docs/repository.md#TokenPlaces)
 - Applies: [A person's access, asked of GitHub by its command line](#AccessByGitHubsCommandLine)
@@ -474,7 +474,7 @@ Where a token lives, named gh: the login GitHub's command line keeps for whoever
 
 ### GitHub's users, by its public API
 
-`UsersOfGitHubsApi` · `src/access.ts:168`
+`UsersOfGitHubsApi` · `src/access.ts:169`
 
 An account's id, read by Node.js's fetch from GitHub's public API, without a token; nothing when GitHub cannot be reached or names no such account (libs/github 0.4.0).
 

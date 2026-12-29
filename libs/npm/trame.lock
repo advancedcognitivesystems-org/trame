@@ -157,6 +157,12 @@
       "statement": "05cb25db",
       "rejected": "20a27e26"
     },
+    "taken.GitHubTakenFromItsLibrary": {
+      "statement": "bac2584b",
+      "context": "6d8cf409",
+      "consequences": "836009aa",
+      "rejected": "6a09e667"
+    },
     "taken.JudgedWhereItIsMade": {
       "statement": "934cc72f",
       "context": "4b1c212e",

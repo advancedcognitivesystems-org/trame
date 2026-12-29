@@ -83,7 +83,7 @@ Source: FIPS 180-4, Secure Hash Standard; Node.js crypto.createHash (the algorit
 
 - Maintained by: trame
 - Serves: [A published value is cited, not copied](product.md#CitedNotCopied)
-- Used by: [GitHub's command line, for runs](repository.md#GitHubCliRuns), [The machine's files](tooling.md#MachineFiles)
+- Used by: [GitHub's command line, for runs](../.trame/github/docs/repository.md#GitHubCliRuns), [Attribution](../.trame/signatures/docs/seals.md#Attribution), [Attribution, checked](../.trame/signatures/docs/seals.md#AttributionCheck), [The machine's files](tooling.md#MachineFiles)
 
 ## Function
 
