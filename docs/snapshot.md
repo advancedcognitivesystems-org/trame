@@ -2404,10 +2404,10 @@ Package · `GitHubLibrary`
 
 - Owner: trame
 - Name: github
-- Version: 0.4.0
+- Version: 0.5.0
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: libs/github/releases/0.4.0
+- Its path: libs/github/releases/0.5.0
 - Serves: A single source of truth
 
 ### Grammar of HCL
@@ -2496,10 +2496,10 @@ Package · `SignaturesLibrary`
 
 - Owner: trame
 - Name: signatures
-- Version: 0.5.0
+- Version: 0.6.0
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: libs/signatures/releases/0.5.0
+- Its path: libs/signatures/releases/0.6.0
 - Serves: A single source of truth
 
 ### The standard library
@@ -2508,10 +2508,10 @@ Package · `StandardLibrary`
 
 - Owner: trame
 - Name: std
-- Version: 0.65.0
+- Version: 0.66.0
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: std/releases/0.65.0
+- Its path: std/releases/0.66.0
 - Serves: A single source of truth
 
 ### tsx
@@ -6852,6 +6852,15 @@ Decision · `NpmSettings`
 - Value: { on: { branches: main }, job: trame-npm, runsOn: ubuntu-24.04, node: 24, artefacts: { days: 1 }, runner: github-actions, packages: true }
 - Rejected: Published from a person's machine at each generation, a token would live on a machine, and nothing would say which workflow published; Published by the advance that promotes it, the promotion runs on a person's machine, before the pull request that brings it into main is reviewed
 
+### How a person joins Trame
+
+Decision · `OurJoining`
+
+- Decided by: trame
+- Value: { branch: join/, pullRequest: pull-request, environment: architecture.Local }
+- Rejected: Committed on the branch at hand, a person's declarations would ride with whatever else the branch carries; Proposed in a session of Claude Code, a session holds no person's credentials: join runs where the person works
+- Depends on: Local
+
 ### The machines Trame runs on
 
 Decision · `OurMachines`
@@ -6931,6 +6940,17 @@ Architecture decision · `ApartFromTrame` · **held**
 - Rejected: Poselia's page under poselia/, as its public version shipped it, the site waited for Poselia's approvals; Poselia's last public page, copied as it was, the site would still read Poselia's files, and show a page Poselia's own workflows no longer answer for; Poselia in a repository of its own now, the move is longer than the need; its workflows are already its own
 - Serves: A specification that runs
 - Applied by: How Trame's site is made, What Trame's site holds
+
+### A person joins by their pull request
+
+Architecture decision · `JoinedByTheirPullRequest` · **unknown**
+
+- Decided by: trame
+- Context: trame join prepared a person's workspace, but what it made (a key, a login, where a token lives) still had to be declared on their actor by hand, then published and proposed: three steps a newcomer does not know.
+- Consequences: trame join first declares the login gh holds and that the person's token lives there, logging them in first (libs/github's LoginPrepared); after their key is made and declared, publishes it on their account as a signing key with that token (KeyPublishedOnGitHub); then amends each declaration on their actor in the project that declares it, by trame amend, publishes it there, commits it on join/<handle> and opens their pull request by std's pull-request on the machine (OurJoining, OurJoin).
+- Rejected: The declarations written in the actor's declaration, decided by ghalaax on 28 December: an amendment, which the actor's owner approves; The key published with another's token, a key goes to the account of the person whose token adds it
+- Serves: A specification that runs
+- Applied by: What a person lacks, prepared where they work, Keys and accounts, where the person works, Git, where the person works, The onboarding Trame takes from std
 
 ### A person joins where they work
 
@@ -7058,6 +7078,15 @@ Function · `GraphPageSelectors` · **held**
 - Owner: trame
 - Parameters: { regions: documents/page.PageRegions, markup: documents/markup.DocumentMarkup, attribute: documents/html.AttributeSelector, html: std/html.Html, css: std/html.Css, svg: std/html.Svg }
 - Serves: A specification that runs
+
+### Trame's join
+
+Function · `OurJoin` · **held**
+
+- Owner: trame
+- Parameters: { line: conventions.TrameCommands, joining: sdlc.OurJoining }
+- Serves: A specification that runs
+- Depends on: Trame's commands, How a person joins Trame
 
 ### What the machine runs, for Trame
 
@@ -7286,7 +7315,7 @@ Technical choice · `KeysAndAccountsOnTheMachine` · **unknown**
 Technical choice · `OnboardingOfStd` · **unknown**
 
 - Decided by: trame
-- Chooses: Trame's onboarding
+- Chooses: Trame's onboarding, Trame's join
 - In: Local
 - Serves: A specification that runs
 
@@ -7313,7 +7342,7 @@ Technical choice · `OurSettingsInTheScenarios` · **held**
 
 - Decided by: trame
 - Context: What the settings give is played before a command of std reads them on the machine.
-- Chooses: How Trame's pull requests are opened, How a version is carried across Trame's repository, How Trame's site is made, Where Trame is on GitHub, Trame's onboarding
+- Chooses: How Trame's pull requests are opened, How a version is carried across Trame's repository, How Trame's site is made, Where Trame is on GitHub, Trame's onboarding, Trame's join
 - In: Test
 
 ### Merged once it holds, unless people decided
@@ -7465,6 +7494,16 @@ Scenario · `SettingTheRepository` · **held**
 - In: Test
 - Depends on: Read the repository's settings, Set the repository's settings, Trame's repository, How the repository merges into main, The repository left by hand, in the scenario, What the programs of Trame's SDLC say, Trame's commands, Messages of the scenarios
 
+### Trame's join, as its line says it
+
+Scenario · `TrameJoining` · **held**
+
+- Owner: trame
+- Parameters: { joining: std/commands.JoinSettings, line: conventions.TrameCommands, ours: sdlc.OurJoining, messages: messages.ScenarioMessages }
+- Verifies: Trame's join
+- In: Test
+- Depends on: Trame's commands, How a person joins Trame, Messages of the scenarios
+
 ### Trame's onboarding, as its line says it
 
 Scenario · `TrameOnboarding` · **held**
@@ -7508,7 +7547,7 @@ Artefact · `GraphPage` · **held**
 
 ### The npm workflow
 
-Artefact · `NpmWorkflow` · **unknown**
+Artefact · `NpmWorkflow` · **held**
 
 - Owner: trame
 - Path: .github/workflows/trame-npm.yml
@@ -7518,7 +7557,7 @@ Artefact · `NpmWorkflow` · **unknown**
 
 ### The pull requests' workflow
 
-Artefact · `PullRequestWorkflow` · **unknown**
+Artefact · `PullRequestWorkflow` · **held**
 
 - Owner: trame
 - Path: .github/workflows/trame-pull-request.yml
@@ -7535,7 +7574,7 @@ Artefact · `SiteFiles` · **unknown**
 
 ### The site's workflow
 
-Artefact · `SiteWorkflow` · **unknown**
+Artefact · `SiteWorkflow` · **held**
 
 - Owner: trame
 - Path: .github/workflows/trame-site.yml
@@ -7706,7 +7745,7 @@ Shipment · `RepositorySet` · **unknown**
 
 ### The files that run it elsewhere
 
-Shipment · `RunnersWritten` · **unknown**
+Shipment · `RunnersWritten` · **held**
 
 - Owner: trame
 - Target: repository

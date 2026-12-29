@@ -14,6 +14,16 @@ Standard · `GitHubCommitAddresses`
 - Constants: { users: { value: https://api.github.com/users/, meaning: Before a login: the account, as anyone reads it }, id: { value: id, meaning: The account's id }, plus: { value: +, meaning: Between the id and the login }, domain: { value: @users.noreply.github.com, meaning: After the login: GitHub's domain of the addresses it gives } }
 - Serves: GitHub, a provider
 
+### Logins and keys by GitHub's command line
+
+Standard · `GitHubLoggingIn`
+
+- Maintained by: trame
+- Source: GitHub CLI manual: gh auth login (interactive), gh api user (login), gh ssh-key add (--type signing, --title)
+- Address: https://cli.github.com/manual/gh_ssh-key_add
+- Constants: { login: { value: login, meaning: After auth: logs in, asking on the terminal }, sshKey: { value: ssh-key, meaning: gh's command of the account's SSH keys }, add: { value: add, meaning: Adds a public key's file }, type: { value: --type, meaning: What the key is for }, signing: { value: signing, meaning: Signing commits }, title: { value: --title, meaning: What the key is called on the account } }
+- Serves: GitHub, a provider
+
 ### A token on GitHub's API
 
 Standard · `GitHubTokens`
@@ -23,6 +33,14 @@ Standard · `GitHubTokens`
 - Address: https://docs.github.com/en/rest/users/users#get-the-authenticated-user
 - Constants: { include: { value: --include, meaning: gh api prints the answer's status line and headers before its body }, user: { value: user, meaning: The user whose token makes the call }, login: { value: login, meaning: A user's login }, permissions: { value: permissions, meaning: What the user may do on a repository, by the words the API takes }, expiration: { value: github-authentication-token-expiration, meaning: The header that says when a token ends, in lower case: its day, then its time }, variable: { value: GH_TOKEN, meaning: The variable gh takes the token of a call from, before its own login }, auth: { value: auth, meaning: gh's command of its login }, token: { value: token, meaning: Prints the token gh's login holds }, fieldSeparator: { value: :, meaning: Between a header's name and its value } }
 - Serves: GitHub, a provider
+
+### What a signing key is called on GitHub
+
+Decision · `SigningKeyTitle`
+
+- Decided by: trame
+- Value: { title: trame signing }
+- Rejected: The machine's name, a machine's name says where, not what the key signs
 
 ### The language the library's words are written in.
 
@@ -52,6 +70,24 @@ Architecture decision · `CommitsVerifiedByTheirAddress` · **held**
 - Rejected: Always declared on the actor, decided by ghalaax on 28 December: GitHub's own address by default, which nobody has to write; The account's addresses read by its token, a token that may read them is one more right a person grants, for what GitHub already gives everyone
 - Serves: GitHub, a provider
 - Applied by: The address of a person's commits, as GitHub verifies it, The address of a person's commits, prepared, GitHub's users, by its public API, The address a person's commits should carry
+
+### Joined on GitHub
+
+Architecture decision · `JoinedOnGitHub` · **held**
+
+- Decided by: trame
+- Context: A person who joins has a login on GitHub and a token, which their actor does not declare yet, and a signing key GitHub does not publish yet: doctor --by says so, line by line.
+- Consequences: LoginPrepared declares the login gh holds and that the token lives in gh's login, logging in first when gh holds none; KeyPublishedOnGitHub adds the key the person signs with to their account as a signing key, with the token their actor declares (SigningKeyTitle); both by GitHub's command line (JoiningByGitHubsCommandLine), each asked by trame join.
+- Rejected: A token made by join, a token's rights and end are its person's to choose, on GitHub's site; The key published with another's token, a key goes to the account of the person whose token adds it
+- Serves: GitHub, a provider
+- Applied by: A person's login and token on GitHub, prepared, A person's signing key, published on GitHub, GitHub, for a person who joins, by its command line
+
+### GitHub, for a person who joins
+
+Port · `GitHubForJoining`
+
+- Owner: trame
+- Declared effects: { logIn: read, process, terminal, asynchronous, whose: read, process, network, asynchronous, addSigningKey: read, process, network, asynchronous }
 
 ### GitHub's users
 
@@ -87,6 +123,24 @@ Function · `CommitAddressOnGitHub` · **held**
 - Serves: GitHub, a provider
 - Depends on: The address a person's commits should carry, What the library says of a person's access on GitHub
 
+### A person's signing key, published on GitHub
+
+Function · `KeyPublishedOnGitHub` · **held**
+
+- Owner: trame
+- Parameters: { keys: signatures/seals.SigningKeys, published: signatures/published.PublishedKeys, places: std/repository.TokenPlaces, github: access.GitHubForJoining, identities: std/repository.IdentityPlaces, git: signatures/seals.GitSigning, title: access.SigningKeyTitle, texts: std/algebra.Texts, say: access.GitHubAccessWords }
+- Serves: GitHub, a provider
+- Depends on: GitHub, for a person who joins, What a signing key is called on GitHub, What the library says of a person's access on GitHub
+
+### A person's login and token on GitHub, prepared
+
+Function · `LoginPrepared` · **held**
+
+- Owner: trame
+- Parameters: { places: std/repository.TokenPlaces, github: access.GitHubForJoining, identities: std/repository.IdentityPlaces, api: std/repository.GitHubRepositoryApi, references: std/engine.ReferenceSyntax, texts: std/algebra.Texts, say: access.GitHubAccessWords }
+- Serves: GitHub, a provider
+- Depends on: GitHub, for a person who joins, What the library says of a person's access on GitHub
+
 ### What the library says of a person's access on GitHub
 
 Message catalog · `GitHubAccessWords`
@@ -101,6 +155,15 @@ Implementation · `GitHubAccess`
 - Owner: trame
 - Parameters: { places: std/repository.TokenPlaces, decided: std/repository.MembersDecided, judged: std/repository.AccessJudged, identities: std/repository.IdentityPlaces, api: std/repository.GitHubRepositoryApi, tokens: access.GitHubTokens, roles: members.GitHubRoles, cli: std/system.NodeCli, events: std/system.NodeEvents, exit: std/system.ExitStatus, texts: std/algebra.Texts, counts: std/algebra.Counts, sequences: std/algebra.Sequences, values: std/algebra.ValueTypes, file: std/text.TextFile, say: access.GitHubAccessWords }
 - Depends on: A token on GitHub's API, A repository's roles on GitHub, What the library says of a person's access on GitHub
+
+### GitHub, for a person who joins, by its command line
+
+Implementation · `JoiningByGitHubsCommandLine`
+
+- Owner: trame
+- Parameters: { api: std/repository.GitHubRepositoryApi, tokens: access.GitHubTokens, logging: access.GitHubLoggingIn, cli: std/system.NodeCli, events: std/system.NodeEvents, exit: std/system.ExitStatus, texts: std/algebra.Texts, values: std/algebra.ValueTypes }
+- Implements: GitHub, for a person who joins
+- Depends on: A token on GitHub's API, Logins and keys by GitHub's command line
 
 ### The token GitHub's command line holds
 
@@ -209,15 +272,27 @@ Package · `People`
 - Its path: ../team/releases/0.4.8
 - Serves: GitHub, a provider
 
+### Signatures
+
+Package · `Signatures`
+
+- Owner: trame
+- Name: signatures
+- Version: 0.6.0
+- How it joins the graph: library
+- Where it comes from: path
+- Its path: ../signatures/releases/0.6.0
+- Serves: GitHub, a provider
+
 ### std
 
 Package · `StandardLibrary`
 
 - Owner: trame
 - Name: std
-- Version: 0.65.0
+- Version: 0.66.0
 - How it joins the graph: library
-- Its path: ../../std/releases/0.65.0
+- Its path: ../../std/releases/0.66.0
 - Serves: GitHub, a provider
 
 ## GitHub · Product
@@ -278,6 +353,18 @@ Release · `R0_4_0`
 - Language: shared
 - Serves: GitHub, a provider
 
+### Version 0.5.0
+
+Release · `R0_5_0`
+
+- Released by: trame
+- Version: 0.5.0
+- Released on: 2026-12-28
+- What changes: trame join on GitHub: LoginPrepared declares the login gh holds and that the token lives there, logging in first; KeyPublishedOnGitHub adds the key the person declares to their account as a signing key, with their token (GitHubForJoining, JoiningByGitHubsCommandLine, standard GitHubLoggingIn, decision SigningKeyTitle, ADR JoinedOnGitHub); played in memory (GitHubHere, JoinedOnGitHubInMemory)
+- Fingerprint: f57a2334b0a6c53a
+- Language: shared
+- Serves: GitHub, a provider
+
 ## GitHub · Scenarios
 
 ### A person whose commits GitHub verifies
@@ -286,6 +373,24 @@ Decision · `AddressSamples`
 
 - Decided by: trame
 - Value: { person: { handle: ada, identities: { github: ada }, keys: ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAdaAdaAdaAdaAdaAdaAdaAdaAdaAdaAdaAdaAdaAda, tokens: {  }, today: 2026-12-28 }, id: 7, given: 7+ada@users.noreply.github.com, other: ada@example.org }
+
+### Someone who joins on GitHub
+
+Decision · `JoinSamples`
+
+- Decided by: trame
+- Value: { person: { handle: ada, identities: {  }, keys: , tokens: {  }, today: 2026-12-28 }, login: ada, token: token-of-ada, unknown: token-of-nobody, file: /home/ada/.ssh/trame-signing, publicFile: /home/ada/.ssh/trame-signing.pub, key: ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAdaAdaAdaAdaAdaAdaAdaAdaAdaAdaAdaAdaAdaAda, other: ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOtherOtherOtherOtherOtherOtherOtherOther, elsewhere: a-keychain }
+
+### Joined on GitHub, played in memory
+
+Architecture decision · `JoiningPlayedInMemory` · **held**
+
+- Decided by: trame
+- Context: Logging in, whose a token is and adding a key are GitHub's, on the network, and the person's, at their terminal.
+- Consequences: The scenarios choose GitHubHere for gh's login and command line, libs/signatures' KeyInMemory and KeysPublishedHere for the key at hand and the keys published.
+- Rejected: gh in the scenarios, a build would log someone in on GitHub
+- Serves: GitHub, a provider
+- Applied by: gh's login and the keys published, in the scenarios
 
 ### Played in memory
 
@@ -296,7 +401,14 @@ Architecture decision · `PlayedInMemory` · **held**
 - Consequences: The scenarios choose UsersInMemory and std's GitSettingsInMemory in Test, and reach doctor's and join's add-ons through their extension points, as a project that takes them does.
 - Rejected: GitHub's API in the scenarios, a build would need the network, and its answers would change with GitHub
 - Serves: GitHub, a provider
-- Applied by: The language's judgment, in the scenarios, In memory, Asked and prepared, in the scenarios
+- Applied by: The language's judgment, in the scenarios, In memory, Asked and prepared, in the scenarios, gh's login and the keys published, in the scenarios
+
+### GitHub's command line, as a scenario keeps it.
+
+Port · `GitHubKept`
+
+- Owner: trame
+- Declared effects: 
 
 ### The accounts a scenario keeps.
 
@@ -304,6 +416,16 @@ Port · `UsersKept`
 
 - Owner: trame
 - Declared effects: 
+
+### GitHub's command line in memory
+
+Function · `GitHubHere` · **held**
+
+- Owner: trame
+- Parameters: { api: std/repository.GitHubRepositoryApi, say: access.GitHubAccessWords }
+- Serves: GitHub, a provider
+- Implements: GitHub, for a person who joins, GitHub's command line, as a scenario keeps it.
+- Depends on: What the library says of a person's access on GitHub
 
 ### GitHub's users in memory
 
@@ -320,12 +442,19 @@ Message catalog · `AddressChecks`
 - Owner: trame
 - Written in: The language the library's words are written in.
 
+### What the scenario of joining on GitHub checks
+
+Message catalog · `JoinChecks`
+
+- Owner: trame
+- Written in: The language the library's words are written in.
+
 ### Asked and prepared, in the scenarios
 
 Technical choice · `AddressAskedAndPrepared` · **held**
 
 - Decided by: trame
-- Chooses: The address of a person's commits, as GitHub verifies it, The address of a person's commits, prepared
+- Chooses: The address of a person's commits, as GitHub verifies it, The address of a person's commits, prepared, A person's login and token on GitHub, prepared, A person's signing key, published on GitHub
 - In: Test
 - Serves: GitHub, a provider
 
@@ -346,6 +475,15 @@ Technical choice · `JudgedAsTheLanguageSays` · **held**
 - In: Test
 - Serves: GitHub, a provider
 
+### gh's login and the keys published, in the scenarios
+
+Technical choice · `TokenOfGhHere` · **held**
+
+- Decided by: trame
+- Chooses: GitHub's command line in memory
+- In: Test
+- Serves: GitHub, a provider
+
 ### Test
 
 Environment · `Test`
@@ -362,6 +500,16 @@ Scenario · `AddressAsGitHubVerifies` · **held**
 - Verifies: The address of a person's commits, as GitHub verifies it, The address of a person's commits, prepared, The address a person's commits should carry, GitHub's users in memory
 - In: Test
 - Depends on: The accounts a scenario keeps., A person whose commits GitHub verifies, What the scenario of the address checks
+
+### Joined on GitHub, in memory
+
+Scenario · `JoinedOnGitHubInMemory` · **held**
+
+- Owner: trame
+- Parameters: { preparations: std/tooling.PersonPreparations, github: scenarios.GitHubKept, keys: signatures/seals.KeysKept, published: signatures/keys.KeysPublishedKept, places: std/repository.TokenPlaces, api: std/repository.GitHubRepositoryApi, identities: std/repository.IdentityPlaces, title: access.SigningKeyTitle, data: scenarios.JoinSamples, checks: scenarios.JoinChecks }
+- Verifies: A person's login and token on GitHub, prepared, A person's signing key, published on GitHub, GitHub's command line in memory
+- In: Test
+- Depends on: GitHub's command line, as a scenario keeps it., What a signing key is called on GitHub, Someone who joins on GitHub, What the scenario of joining on GitHub checks
 
 ## GitHub · SDLC
 

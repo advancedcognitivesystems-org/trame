@@ -508,11 +508,14 @@
         },
         "deps": {
           "settings": "commands.OnboardingSettings",
+          "joining": "commands.JoinSettings",
           "propagation": "commands.PropagationSettings",
           "project": "engine.TheProject",
           "preparations": "tooling.PersonPreparations",
           "programs": "tooling.ProgramRuns",
           "questions": "tooling.Questions",
+          "commits": "repository.Commits",
+          "references": "engine.ReferenceSyntax",
           "say": "commands.CommandWords",
           "exit": "system.ExitStatus",
           "posix": "system.Posix",
@@ -538,6 +541,15 @@
           "doctor corrects what it finds": "decided by ghalaax on 28 December: doctor asks, join makes",
           "Every act made at once": "decided by ghalaax on 28 December: a question per act, as onboard asks for an approval"
         }
+      }
+    },
+    {
+      "id": "commands.JoinSettings",
+      "kind": "port",
+      "title": "How a project joins its people",
+      "fields": {
+        "owner": "trame",
+        "declaredEffects": []
       }
     },
     {
@@ -4253,6 +4265,19 @@
       }
     },
     {
+      "id": "releases.R0_66_0",
+      "kind": "release",
+      "title": "Version 0.66.0",
+      "fields": {
+        "owner": "trame",
+        "version": "0.66.0",
+        "date": "2026-12-28",
+        "what": "trame join declares what it prepares: each act may declare a part of the person's actor (ActorDeclaration), amended by join where the actor is declared, frozen there by publish, then committed on the person's branch (GitCommits, Commits, GitCliCommits, CommitsInMemory, standard GitCommitting) and proposed by their pull request (JoinSettings: Joining); ADR CommittedOnTheirBranch",
+        "fingerprint": "6b62149043e12757",
+        "language": "shared"
+      }
+    },
+    {
       "id": "releases.R0_7_0",
       "kind": "release",
       "title": "Version 0.7.0",
@@ -4421,6 +4446,59 @@
       }
     },
     {
+      "id": "repository.Commits",
+      "kind": "port",
+      "title": "The commits",
+      "fields": {
+        "owner": "trame",
+        "declaredEffects": {
+          "branch": [
+            "process",
+            "write",
+            "asynchronous"
+          ],
+          "commit": [
+            "process",
+            "write",
+            "asynchronous"
+          ]
+        }
+      }
+    },
+    {
+      "id": "repository.CommitsInMemory",
+      "kind": "function",
+      "title": "Commits kept in memory",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "body": "(function)"
+      }
+    },
+    {
+      "id": "repository.CommitsKept",
+      "kind": "port",
+      "title": "The commits a scenario keeps.",
+      "fields": {
+        "owner": "trame",
+        "declaredEffects": []
+      }
+    },
+    {
+      "id": "repository.CommittedOnTheirBranch",
+      "kind": "adr",
+      "title": "What a person declares, committed",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "context": "What trame join declares changes the sources of the project that declares the person, which reach main only by a pull request.",
+        "consequences": "Commits makes the person's branch and commits every change on it (GitCliCommits by git's command line, CommitsInMemory in a scenario); the commit is signed as git's configuration signs it there, which join set.",
+        "rejected": {
+          "Commits made on main": "main is reached by pull requests only"
+        }
+      }
+    },
+    {
       "id": "repository.EnvironmentCompared",
       "kind": "function",
       "title": "An environment compared with its settings",
@@ -4478,6 +4556,24 @@
         },
         "body": {
           "file": "./code/tooling/git-cli-branches.ts",
+          "language": "typescript"
+        }
+      }
+    },
+    {
+      "id": "repository.GitCliCommits",
+      "kind": "implementation",
+      "title": "Commits by git's command line",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "git": "repository.GitCommandLine",
+          "committing": "repository.GitCommitting",
+          "cli": "system.NodeCli",
+          "exit": "system.ExitStatus"
+        },
+        "body": {
+          "file": "./code/platform/git-cli-commits.ts",
           "language": "typescript"
         }
       }
@@ -4558,6 +4654,42 @@
           "forwardOnly": {
             "value": "--ff-only",
             "meaning": "Only by moving the branch forward: refused if it would need a merge commit"
+          }
+        }
+      }
+    },
+    {
+      "id": "repository.GitCommitting",
+      "kind": "standard",
+      "title": "Git's commits",
+      "fields": {
+        "owner": "trame",
+        "source": "Git manual: git-switch (-c: a new branch, checked out), git-add (-A: every change), git-commit (-m: its message; signed as commit.gpgSign says)",
+        "url": "https://git-scm.com/docs/git-commit",
+        "constants": {
+          "switch": {
+            "value": "switch",
+            "meaning": "Checks a branch out"
+          },
+          "create": {
+            "value": "-c",
+            "meaning": "A new branch, from what is checked out"
+          },
+          "add": {
+            "value": "add",
+            "meaning": "Adds changes to what is committed next"
+          },
+          "all": {
+            "value": "-A",
+            "meaning": "Every change of the working tree"
+          },
+          "commit": {
+            "value": "commit",
+            "meaning": "Records what was added"
+          },
+          "message": {
+            "value": "-m",
+            "meaning": "The commit's message"
           }
         }
       }
@@ -6474,8 +6606,10 @@
           "kept": "tooling.PreparationsKept",
           "questions": "tooling.QuestionsKept",
           "runs": "tooling.ProgramRunsKept",
+          "commits": "repository.CommitsKept",
           "data": "scenarios.JoinScenarioData",
           "onboarding": "scenarios.OnboardingScenarioData",
+          "joining": "scenarios.JoinScenarioSettings",
           "propagation": "scenarios.ScenarioData",
           "say": "commands.CommandWords",
           "checks": "scenarios.JoinChecks",
@@ -6496,7 +6630,31 @@
           "acts": [
             "a signing key made",
             "git here signing with it"
-          ]
+          ],
+          "declares": {
+            "path": "identities.github",
+            "value": "ada",
+            "why": "Ada declares her login on GitHub"
+          },
+          "ref": "product.Ada"
+        }
+      }
+    },
+    {
+      "id": "scenarios.JoinScenarioSettings",
+      "kind": "decision",
+      "title": "How the scenarios join a person",
+      "fields": {
+        "owner": "trame",
+        "value": {
+          "amend": "amend",
+          "why": "--why",
+          "publish": "publish",
+          "pullRequest": "pull-request",
+          "options": [
+            "--draft"
+          ],
+          "branch": "join/"
         }
       }
     },
@@ -7445,6 +7603,19 @@
             "name": "GitHub"
           }
         }
+      }
+    },
+    {
+      "id": "scenarios.ScenarioJoining",
+      "kind": "function",
+      "title": "The joining of the scenarios",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "data": "scenarios.JoinScenarioSettings"
+        },
+        "body": "(function)"
       }
     },
     {
@@ -10769,6 +10940,11 @@
     },
     {
       "from": "commands.Join",
+      "to": "commands.JoinSettings",
+      "kind": "deps"
+    },
+    {
+      "from": "commands.Join",
       "to": "commands.PropagationSettings",
       "kind": "deps"
     },
@@ -10790,6 +10966,16 @@
     {
       "from": "commands.Join",
       "to": "tooling.Questions",
+      "kind": "deps"
+    },
+    {
+      "from": "commands.Join",
+      "to": "repository.Commits",
+      "kind": "deps"
+    },
+    {
+      "from": "commands.Join",
+      "to": "engine.ReferenceSyntax",
       "kind": "deps"
     },
     {
@@ -14243,6 +14429,46 @@
       "kind": "serves"
     },
     {
+      "from": "releases.R0_66_0",
+      "to": "product.CallersNamed",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_66_0",
+      "to": "product.ChosenCommands",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_66_0",
+      "to": "product.CitedNotCopied",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_66_0",
+      "to": "product.KnownDesigns",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_66_0",
+      "to": "product.RealizedOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_66_0",
+      "to": "product.SharedOperations",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_66_0",
+      "to": "product.SharedRules",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_66_0",
+      "to": "product.VersionsThatHold",
+      "kind": "serves"
+    },
+    {
       "from": "releases.R0_7_0",
       "to": "product.CitedNotCopied",
       "kind": "serves"
@@ -14428,6 +14654,41 @@
       "kind": "implements"
     },
     {
+      "from": "repository.CommitsInMemory",
+      "to": "product.RealizedOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "repository.CommitsInMemory",
+      "to": "repository.Commits",
+      "kind": "implements"
+    },
+    {
+      "from": "repository.CommitsInMemory",
+      "to": "repository.CommitsKept",
+      "kind": "implements"
+    },
+    {
+      "from": "repository.CommittedOnTheirBranch",
+      "to": "product.RealizedOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "repository.CommittedOnTheirBranch",
+      "to": "repository.GitCliCommits",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "repository.CommittedOnTheirBranch",
+      "to": "repository.CommitsInMemory",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "repository.CommittedOnTheirBranch",
+      "to": "repository.Commits",
+      "kind": "appliedBy"
+    },
+    {
       "from": "repository.EnvironmentCompared",
       "to": "product.RealizedOnce",
       "kind": "serves"
@@ -14478,7 +14739,37 @@
       "kind": "deps"
     },
     {
+      "from": "repository.GitCliCommits",
+      "to": "repository.Commits",
+      "kind": "implements"
+    },
+    {
+      "from": "repository.GitCliCommits",
+      "to": "repository.GitCommandLine",
+      "kind": "deps"
+    },
+    {
+      "from": "repository.GitCliCommits",
+      "to": "repository.GitCommitting",
+      "kind": "deps"
+    },
+    {
+      "from": "repository.GitCliCommits",
+      "to": "system.NodeCli",
+      "kind": "deps"
+    },
+    {
+      "from": "repository.GitCliCommits",
+      "to": "system.ExitStatus",
+      "kind": "deps"
+    },
+    {
       "from": "repository.GitCommandLine",
+      "to": "product.CitedNotCopied",
+      "kind": "serves"
+    },
+    {
+      "from": "repository.GitCommitting",
       "to": "product.CitedNotCopied",
       "kind": "serves"
     },
@@ -15799,6 +16090,11 @@
     },
     {
       "from": "scenarios.InMemory",
+      "to": "repository.CommitsInMemory",
+      "kind": "chooses"
+    },
+    {
+      "from": "scenarios.InMemory",
       "to": "scenarios.Test",
       "kind": "environments"
     },
@@ -15849,6 +16145,16 @@
     },
     {
       "from": "scenarios.JoinedActByActInMemory",
+      "to": "repository.CommitsInMemory",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.JoinedActByActInMemory",
+      "to": "scenarios.ScenarioJoining",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.JoinedActByActInMemory",
       "to": "scenarios.Test",
       "kind": "env"
     },
@@ -15874,12 +16180,22 @@
     },
     {
       "from": "scenarios.JoinedActByActInMemory",
+      "to": "repository.CommitsKept",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.JoinedActByActInMemory",
       "to": "scenarios.JoinScenarioData",
       "kind": "deps"
     },
     {
       "from": "scenarios.JoinedActByActInMemory",
       "to": "scenarios.OnboardingScenarioData",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.JoinedActByActInMemory",
+      "to": "scenarios.JoinScenarioSettings",
       "kind": "deps"
     },
     {
@@ -16813,6 +17129,21 @@
       "kind": "language"
     },
     {
+      "from": "scenarios.ScenarioJoining",
+      "to": "product.RealizedOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "scenarios.ScenarioJoining",
+      "to": "commands.JoinSettings",
+      "kind": "implements"
+    },
+    {
+      "from": "scenarios.ScenarioJoining",
+      "to": "scenarios.JoinScenarioSettings",
+      "kind": "deps"
+    },
+    {
       "from": "scenarios.ScenarioOnboarding",
       "to": "product.RealizedOnce",
       "kind": "serves"
@@ -16900,6 +17231,11 @@
     {
       "from": "scenarios.ScenarioSettings",
       "to": "scenarios.ScenarioOnboarding",
+      "kind": "chooses"
+    },
+    {
+      "from": "scenarios.ScenarioSettings",
+      "to": "scenarios.ScenarioJoining",
       "kind": "chooses"
     },
     {

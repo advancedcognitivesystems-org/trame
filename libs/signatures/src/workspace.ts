@@ -7,7 +7,7 @@ import { decision } from "#trame/kinds/decision"
 import { binding } from "#trame/kinds/binding"
 import { scenario } from "#trame/kinds/scenario"
 import { adr } from "#trame/kinds/adr"
-import type { PersonAsked } from "#trame/kernel"
+import { ActorField, type PersonAsked } from "#trame/kernel"
 import { PersonNeeds, PersonPreparations } from "#std/tooling"
 import { GitSettings, GitSettingsKept, GitSettingsInMemory, GitSettingsWritten } from "#std/repository"
 import { Counts } from "#std/algebra"
@@ -295,7 +295,9 @@ export const PreparationWords = catalog({
     gitSet: (file: string) => `git here signs each commit with ${file}`,
     gitNotSet: () => "git's configuration of this repository could not be written",
     makeKey: (at: string) => `a signing key of your own made at ~/${at}, its passphrase yours, and git here signing each commit with it`,
-    keyMade: (file: string, key: string) => `${file} made, git here signs with it: declare ${key} on your actor, and publish it on GitHub as a signing key`,
+    keyMade: (file: string, key: string) => `${file} made, git here signs with it: add ${key} to the keys your actor declares, beside your others`,
+    keyMadeAndDeclared: (file: string) => `${file} made, git here signs with it, and your actor declares it`,
+    declaresKey: (handle: string) => `${handle} declares the key they sign with, made by trame join`,
     keyNotMade: (at: string) => `no key was made at ~/${at}`,
     comment: (handle: string) => `${handle}, signing`,
   }),
@@ -313,9 +315,9 @@ export const SigningPrepared = fn({
   serves: [KeysAsPublished],
   deps: {
     keys: SigningKeys, files: KeyFiles, git: GitSettings, written: GitSettingsWritten, signing: GitSigning, commits: SignedCommits, place: NewSigningKey,
-    say: PreparationWords,
+    counts: Counts, say: PreparationWords,
   },
-  body: ({ keys, files, git, written, signing, commits, place, say }) => {
+  body: ({ keys, files, git, written, signing, commits, place, counts, say }) => {
     /** git here set to sign each commit with this file: whether every variable was set. */
     const signWith = (file: string) => written.write(signing.format, signing.ssh) && written.write(signing.key, file) && written.write(commits.each, commits.on)
     return {
@@ -330,7 +332,11 @@ export const SigningPrepared = fn({
           act: async () => {
             const made = await files.make(place.at, say.comment(person.handle))
             if (made === undefined) return { done: false, says: say.keyNotMade(place.at) }
-            return signWith(made.file) ? { done: true, says: say.keyMade(made.file, made.public) } : { done: false, says: say.gitNotSet() }
+            if (!signWith(made.file)) return { done: false, says: say.gitNotSet() }
+            // Their first key is declared on their actor (signatures 0.6.0); one beside others is theirs to add to the list.
+            return counts.isEmpty(person.keys)
+              ? { done: true, says: say.keyMadeAndDeclared(made.file), declares: [{ path: ActorField.keys, value: [made.public], why: say.declaresKey(person.handle) }] }
+              : { done: true, says: say.keyMade(made.file, made.public) }
           },
         }]
       },
@@ -367,6 +373,7 @@ export const PreparationChecks = catalog({
     found: () => "where git signs otherwise, and the machine holds a key the person declares, git is set to sign with it",
     made: () => "where the machine holds none of their keys, one is made and git signs with it, never the key git signed with",
     notMade: () => "a key not made sets nothing",
+    declared: () => "a person who declares no key yet declares the one made for them",
   }),
 })
 
@@ -404,7 +411,12 @@ export const WorkspacePreparedToSign = scenario({
     kept.unset(signing.key)
     const [making] = await prepared.lacks(elsewhere)
     const made = await making?.act()
-    check(checks.made(), made?.done === true && git.get(signing.key) === other.file && git.get(commits.each) === commits.on)
+    check(checks.made(), made?.done === true && git.get(signing.key) === other.file && git.get(commits.each) === commits.on && made.declares === undefined)
+    const first = { ...person, keys: [] }
+    const [declaring] = await prepared.lacks(first)
+    const declared = await declaring?.act()
+    const [declaration] = declared?.declares ?? []
+    check(checks.declared(), declared?.done === true && declaration?.path === ActorField.keys && JSON.stringify(declaration.value) === JSON.stringify([other.public]))
   },
 })
 

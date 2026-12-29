@@ -5674,10 +5674,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "github",
-        "version": "0.4.0",
+        "version": "0.5.0",
         "joins": "library",
         "from": "path",
-        "at": "libs/github/releases/0.4.0"
+        "at": "libs/github/releases/0.5.0"
       }
     },
     {
@@ -5836,10 +5836,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "signatures",
-        "version": "0.5.0",
+        "version": "0.6.0",
         "joins": "library",
         "from": "path",
-        "at": "libs/signatures/releases/0.5.0"
+        "at": "libs/signatures/releases/0.6.0"
       }
     },
     {
@@ -5849,10 +5849,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "std",
-        "version": "0.65.0",
+        "version": "0.66.0",
         "joins": "library",
         "from": "path",
-        "at": "std/releases/0.65.0"
+        "at": "std/releases/0.66.0"
       }
     },
     {
@@ -11939,6 +11939,21 @@
       }
     },
     {
+      "id": "sdlc.JoinedByTheirPullRequest",
+      "kind": "adr",
+      "title": "A person joins by their pull request",
+      "status": "unknown",
+      "fields": {
+        "owner": "trame",
+        "context": "trame join prepared a person's workspace, but what it made (a key, a login, where a token lives) still had to be declared on their actor by hand, then published and proposed: three steps a newcomer does not know.",
+        "consequences": "trame join first declares the login gh holds and that the person's token lives there, logging them in first (libs/github's LoginPrepared); after their key is made and declared, publishes it on their account as a signing key with that token (KeyPublishedOnGitHub); then amends each declaration on their actor in the project that declares it, by trame amend, publishes it there, commits it on join/<handle> and opens their pull request by std's pull-request on the machine (OurJoining, OurJoin).",
+        "rejected": {
+          "The declarations written in the actor's declaration": "decided by ghalaax on 28 December: an amendment, which the actor's owner approves",
+          "The key published with another's token": "a key goes to the account of the person whose token adds it"
+        }
+      }
+    },
+    {
       "id": "sdlc.JoinedWhereTheyWork",
       "kind": "adr",
       "title": "A person joins where they work",
@@ -12128,7 +12143,7 @@
       "id": "sdlc.NpmWorkflow",
       "kind": "artifact",
       "title": "The npm workflow",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "path": ".github/workflows/trame-npm.yml",
@@ -12267,6 +12282,37 @@
       "status": "held",
       "fields": {
         "owner": "trame"
+      }
+    },
+    {
+      "id": "sdlc.OurJoin",
+      "kind": "function",
+      "title": "Trame's join",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "line": "conventions.TrameCommands",
+          "joining": "sdlc.OurJoining"
+        },
+        "body": "(function)"
+      }
+    },
+    {
+      "id": "sdlc.OurJoining",
+      "kind": "decision",
+      "title": "How a person joins Trame",
+      "fields": {
+        "owner": "trame",
+        "value": {
+          "branch": "join/",
+          "pullRequest": "pull-request",
+          "environment": "architecture.Local"
+        },
+        "rejected": {
+          "Committed on the branch at hand": "a person's declarations would ride with whatever else the branch carries",
+          "Proposed in a session of Claude Code": "a session holds no person's credentials: join runs where the person works"
+        }
       }
     },
     {
@@ -12586,7 +12632,7 @@
       "id": "sdlc.PullRequestWorkflow",
       "kind": "artifact",
       "title": "The pull requests' workflow",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "path": ".github/workflows/trame-pull-request.yml",
@@ -12875,7 +12921,7 @@
       "id": "sdlc.RunnersWritten",
       "kind": "shipment",
       "title": "The files that run it elsewhere",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "target": "repository"
@@ -13042,7 +13088,7 @@
       "id": "sdlc.SiteWorkflow",
       "kind": "artifact",
       "title": "The site's workflow",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "path": ".github/workflows/trame-site.yml",
@@ -13142,6 +13188,22 @@
       "status": "unknown",
       "fields": {
         "owner": "trame"
+      }
+    },
+    {
+      "id": "sdlc.TrameJoining",
+      "kind": "scenario",
+      "title": "Trame's join, as its line says it",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "joining": "std/commands.JoinSettings",
+          "line": "conventions.TrameCommands",
+          "ours": "sdlc.OurJoining",
+          "messages": "messages.ScenarioMessages"
+        },
+        "body": "(function)"
       }
     },
     {
@@ -26432,6 +26494,31 @@
       "kind": "policy"
     },
     {
+      "from": "sdlc.JoinedByTheirPullRequest",
+      "to": "product.ExecutableSpecification",
+      "kind": "serves"
+    },
+    {
+      "from": "sdlc.JoinedByTheirPullRequest",
+      "to": "sdlc.PreparedWhereTheyWork",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "sdlc.JoinedByTheirPullRequest",
+      "to": "sdlc.KeysAndAccountsOnTheMachine",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "sdlc.JoinedByTheirPullRequest",
+      "to": "sdlc.GitOfTheWorkspace",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "sdlc.JoinedByTheirPullRequest",
+      "to": "sdlc.OnboardingOfStd",
+      "kind": "appliedBy"
+    },
+    {
       "from": "sdlc.JoinedWhereTheyWork",
       "to": "product.ExecutableSpecification",
       "kind": "serves"
@@ -26564,6 +26651,11 @@
     {
       "from": "sdlc.OnboardingOfStd",
       "to": "sdlc.OurOnboarding",
+      "kind": "chooses"
+    },
+    {
+      "from": "sdlc.OnboardingOfStd",
+      "to": "sdlc.OurJoin",
       "kind": "chooses"
     },
     {
@@ -26802,6 +26894,21 @@
       "kind": "serves"
     },
     {
+      "from": "sdlc.OurJoin",
+      "to": "product.ExecutableSpecification",
+      "kind": "serves"
+    },
+    {
+      "from": "sdlc.OurJoin",
+      "to": "conventions.TrameCommands",
+      "kind": "deps"
+    },
+    {
+      "from": "sdlc.OurJoin",
+      "to": "sdlc.OurJoining",
+      "kind": "deps"
+    },
+    {
       "from": "sdlc.OurMachineSettings",
       "to": "sdlc.OurMachines",
       "kind": "deps"
@@ -26954,6 +27061,11 @@
     {
       "from": "sdlc.OurSettingsInTheScenarios",
       "to": "sdlc.OurOnboarding",
+      "kind": "chooses"
+    },
+    {
+      "from": "sdlc.OurSettingsInTheScenarios",
+      "to": "sdlc.OurJoin",
       "kind": "chooses"
     },
     {
@@ -27490,6 +27602,31 @@
       "from": "sdlc.TokensOnTheMachine",
       "to": "architecture.Local",
       "kind": "environments"
+    },
+    {
+      "from": "sdlc.TrameJoining",
+      "to": "sdlc.OurJoin",
+      "kind": "verifies"
+    },
+    {
+      "from": "sdlc.TrameJoining",
+      "to": "architecture.Test",
+      "kind": "env"
+    },
+    {
+      "from": "sdlc.TrameJoining",
+      "to": "conventions.TrameCommands",
+      "kind": "deps"
+    },
+    {
+      "from": "sdlc.TrameJoining",
+      "to": "sdlc.OurJoining",
+      "kind": "deps"
+    },
+    {
+      "from": "sdlc.TrameJoining",
+      "to": "messages.ScenarioMessages",
+      "kind": "deps"
     },
     {
       "from": "sdlc.TrameOnboarding",
@@ -28134,6 +28271,11 @@
     {
       "from": "sdlc.HowAGenerationAdvances",
       "to": "sdlc.NextGeneration",
+      "kind": "uses"
+    },
+    {
+      "from": "sdlc.OurJoining",
+      "to": "architecture.Local",
       "kind": "uses"
     },
     {

@@ -117,3 +117,19 @@ What a workspace lacks to sign as its person, an add-on of trame join (SigningPr
 
 - Released by: trame
 - Serves: [Keys as their people publish them](product.md#KeysAsPublished), [Evidence sealed as its project chooses](product.md#SealedAsChosen), [Versions that hold](product.md#VersionsThatHold)
+
+<a id="R0_6_0"></a>
+
+### Version 0.6.0
+
+`R0_6_0` · `src/releases.ts:103`
+
+trame join declares the key it makes: a person who declares no key yet declares the one SigningPrepared made for them (an ActorDeclaration of std 0.66.0); one beside others is theirs to add
+
+- Version: `0.6.0`
+- Released on: 28 December 2026
+- Fingerprint: `e1a6dded4c8cbaed`
+- Language: the repository's, shared
+
+- Released by: trame
+- Serves: [Keys as their people publish them](product.md#KeysAsPublished), [Evidence sealed as its project chooses](product.md#SealedAsChosen), [Versions that hold](product.md#VersionsThatHold)

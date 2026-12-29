@@ -2,12 +2,14 @@
 
 *What answers each port in each environment on 28 December 2026: a technical choice says what it chooses, where, the patterns it follows, why, and what it rejected. The code that uses a port never names what answers it.*
 
-> **7 technical choices for 39 ports, in 3 environments**
+> **8 technical choices for 46 ports, in 3 environments**
 
 | Port | Test | Local | Browser |
 |---|---|---|---|
 | [GitHub's users](access.md#GitHubUsers) | [GitHub's users in memory](scenarios.md#UsersInMemory) | — | — |
+| [GitHub, for a person who joins](access.md#GitHubForJoining) | [GitHub's command line in memory](scenarios.md#GitHubHere) | — | — |
 | [The accounts a scenario keeps.](scenarios.md#UsersKept) | [GitHub's users in memory](scenarios.md#UsersInMemory) | — | — |
+| [GitHub's command line, as a scenario keeps it.](scenarios.md#GitHubKept) | [GitHub's command line in memory](scenarios.md#GitHubHere) | — | — |
 | [Window of the page](../.trame/documents/docs/browser.md#PageWindow) | — | — | [The browser's window](../.trame/documents/docs/browser.md#BrowserWindow) |
 | [Memory of the page](../.trame/documents/docs/browser.md#PageMemory) | — | — | [Local storage](../.trame/documents/docs/browser.md#BrowserMemory) |
 | [Feed of the graph](../.trame/documents/docs/browser.md#GraphFeed) | — | — | [The globals of the page, and trame dev](../.trame/documents/docs/browser.md#BrowserFeed) |
@@ -27,11 +29,16 @@
 | [The versions a project froze](../.trame/npm/docs/publication.md#FrozenVersions) | — | [A library's releases](../.trame/npm/docs/publication.md#ReleasesOfALibrary) | — |
 | [The names on npm](../.trame/npm/docs/registry.md#NpmNames) | — | [Trame's names](../.trame/npm/docs/registry.md#NamesOfTrame) | — |
 | [npm's command line](../.trame/npm/docs/registry.md#NpmCli) | — | [npm on the machine](../.trame/npm/docs/registry.md#NpmOnTheMachine) | — |
+| [The keys a scenario publishes](../.trame/signatures/docs/keys.md#KeysPublishedKept) | [Keys published in memory](../.trame/signatures/docs/keys.md#KeysPublishedHere) | — | — |
+| [Where keys are published](../.trame/signatures/docs/published.md#PublishedKeys) | [Keys published in memory](../.trame/signatures/docs/keys.md#KeysPublishedHere) | — | — |
+| [The key at hand](../.trame/signatures/docs/seals.md#SigningKeys) | [The key at hand, in memory](../.trame/signatures/docs/seals.md#KeyInMemory) | — | — |
+| [The key a scenario gives](../.trame/signatures/docs/seals.md#KeysKept) | [The key at hand, in memory](../.trame/signatures/docs/seals.md#KeyInMemory) | — | — |
 | [The project at hand](../.trame/std/docs/engine.md#TheProject) | — | [The project the engine prepared](../.trame/std/docs/engine.md#ProjectInTheEngine) | — |
 | [Reading a language](../.trame/std/docs/engine.md#LanguageReading) | — | [Read by the engine](../.trame/std/docs/engine.md#ReadByTheEngine) | — |
 | [Loading of a page](../.trame/std/docs/platform.md#PageLoading) | — | — | [The browser loads the page](../.trame/std/docs/platform.md#BrowserLoading) |
 | [How a pull request is merged](../.trame/std/docs/repository.md#Merging) | — | [Merged once it holds, unless people decided](../.trame/std/docs/repository.md#MergedUnlessDecided) | — |
 | [The runs of a repository](../.trame/std/docs/repository.md#Runs) | — | [GitHub's command line, for runs](../.trame/std/docs/repository.md#GitHubCliRuns) | — |
+| [Where a token lives](../.trame/std/docs/repository.md#TokenPlaces) | [GitHub's command line in memory](scenarios.md#GitHubHere) | — | — |
 | [Git's settings where the person works](../.trame/std/docs/repository.md#GitSettings) | [Git's settings in memory](../.trame/std/docs/repository.md#GitSettingsInMemory) | — | — |
 | [Git's settings, given where the person works](../.trame/std/docs/repository.md#GitSettingsWritten) | [Git's settings in memory](../.trame/std/docs/repository.md#GitSettingsInMemory) | — | — |
 | [Git's settings a scenario sets](../.trame/std/docs/repository.md#GitSettingsKept) | [Git's settings in memory](../.trame/std/docs/repository.md#GitSettingsInMemory) | — | — |
@@ -42,14 +49,14 @@
 | [Commands of a program](../.trame/std/docs/tooling.md#ProgramCommands) | — | [Commands run in the engine](../.trame/std/docs/tooling.md#CommandsInTheEngine) | — |
 | [Formats of an answer](../.trame/std/docs/tooling.md#AnswerFormats) | — | [Documents at a terminal](../.trame/documents/docs/rendering.md#AnswersAtATerminal), [Documents in Markdown](../.trame/documents/docs/rendering.md#AnswersInMarkdown), [Documents in JSON](../.trame/std/docs/tooling.md#AnswersInJson) | — |
 | [What a person needs on the machine](../.trame/std/docs/tooling.md#PersonNeeds) | [The address of a person's commits, as GitHub verifies it](access.md#CommitAddressOnGitHub) | — | — |
-| [What prepares a person's workspace](../.trame/std/docs/tooling.md#PersonPreparations) | [The address of a person's commits, prepared](access.md#AddressPrepared) | — | — |
+| [What prepares a person's workspace](../.trame/std/docs/tooling.md#PersonPreparations) | [The address of a person's commits, prepared](access.md#AddressPrepared), [A person's signing key, published on GitHub](access.md#KeyPublishedOnGitHub), [A person's login and token on GitHub, prepared](access.md#LoginPrepared) | — | — |
 | [Project files](../.trame/std/docs/tooling.md#Files) | — | [The machine's files](../.trame/std/docs/tooling.md#MachineFiles) | — |
 | [The sources of each origin](../.trame/std/docs/tooling.md#OriginSources) | — | [Packages from npm](../.trame/npm/docs/registry.md#NpmRegistry) | — |
 
 | Pattern | Status | Followed by |
 |---|---|---|
-| [Strategy](../.trame/std/docs/patterns.md#Strategy) | **held** | [The language's judgment, in the scenarios](scenarios.md#JudgedAsTheLanguageSays), [In memory](scenarios.md#InMemory), [Merged once it holds, unless people decided](sdlc.md#OurWayOfMerging), [Played on a small project](../.trame/commands/docs/scenarios.md#PlayedOnASmallProject), [Files in Markdown, the terminal in text](../.trame/commands/docs/scenarios.md#DocumentsAsFiles), [Figures in Mermaid and in text](../.trame/commands/docs/scenarios.md#FiguresOfTheDocuments), [In the language libs/documents decided](../.trame/commands/docs/scenarios.md#DocumentsLanguage), [The page, as a project makes it](../.trame/commands/docs/scenarios.md#PageAsAProjectMakesIt), [Where the small project is, on GitHub](../.trame/commands/docs/scenarios.md#TheSmallProjectPlaced), [In the language decided](../.trame/documents/docs/compositions.md#DocumentsInTheirLanguage), [Documents in their syntaxes](../.trame/documents/docs/compositions.md#DocumentsInTheirSyntaxes), [The scenarios' language](../.trame/documents/docs/scenarios.md#InTheScenariosLanguage), [Files in Markdown](../.trame/documents/docs/scenarios.md#FilesInMarkdown), [Figures in Mermaid](../.trame/documents/docs/scenarios.md#FiguresInMermaid), [The terminal in text](../.trame/documents/docs/scenarios.md#TerminalInText), [Figures at a terminal, as text](../.trame/documents/docs/scenarios.md#TerminalFiguresAsText), [The page in HTML](../.trame/documents/docs/scenarios.md#PageInHtml), [The page's figures in SVG](../.trame/documents/docs/scenarios.md#PageFiguresDrawn), [Judged as the language says](../.trame/judgment/docs/scenarios.md#LanguageJudgment), [Judged strictly](../.trame/judgment/docs/scenarios.md#StrictJudgment), [npm, in memory](../.trame/npm/docs/scenarios.md#NpmOfTheScenarios), [Played on the small project](../.trame/npm/docs/scenarios.md#PlayedOnTheReleasedProject), [The repository's projects, run in memory](../.trame/npm/docs/scenarios.md#RepositoryInMemory), [In memory](../.trame/std/docs/scenarios.md#InMemory), [The scenarios' settings](../.trame/std/docs/scenarios.md#ScenarioSettings), [Each way of merging where it is played](../.trame/std/docs/scenarios.md#ByAPersonPlayed), [Merged when it holds, where it is played](../.trame/std/docs/scenarios.md#WhenItHoldsPlayed) |
-| [Plugin](../.trame/std/docs/patterns.md#Plugin) | **held** | [Asked and prepared, in the scenarios](scenarios.md#AddressAskedAndPrepared), [The small project's history, on GitHub](../.trame/commands/docs/scenarios.md#HistoryOfTheSmallProject), [Answers in every format](../.trame/documents/docs/compositions.md#AnswersInEveryFormat), [The formats of the answers](../.trame/documents/docs/scenarios.md#FormatsOfTheAnswers), [npm's source, the one origin of the scenarios](../.trame/npm/docs/scenarios.md#NpmSourceOfTheScenarios), [The members of the scenarios](../.trame/std/docs/scenarios.md#MembersOfTheScenarios), [The formats of the scenarios](../.trame/std/docs/scenarios.md#FormatsOfTheScenarios), [The scenarios' history, on GitHub](../.trame/std/docs/scenarios.md#HistoryOfTheScenarios) |
+| [Strategy](../.trame/std/docs/patterns.md#Strategy) | **held** | [The language's judgment, in the scenarios](scenarios.md#JudgedAsTheLanguageSays), [In memory](scenarios.md#InMemory), [Merged once it holds, unless people decided](sdlc.md#OurWayOfMerging), [Played on a small project](../.trame/commands/docs/scenarios.md#PlayedOnASmallProject), [Files in Markdown, the terminal in text](../.trame/commands/docs/scenarios.md#DocumentsAsFiles), [Figures in Mermaid and in text](../.trame/commands/docs/scenarios.md#FiguresOfTheDocuments), [In the language libs/documents decided](../.trame/commands/docs/scenarios.md#DocumentsLanguage), [The page, as a project makes it](../.trame/commands/docs/scenarios.md#PageAsAProjectMakesIt), [Where the small project is, on GitHub](../.trame/commands/docs/scenarios.md#TheSmallProjectPlaced), [In the language decided](../.trame/documents/docs/compositions.md#DocumentsInTheirLanguage), [Documents in their syntaxes](../.trame/documents/docs/compositions.md#DocumentsInTheirSyntaxes), [The scenarios' language](../.trame/documents/docs/scenarios.md#InTheScenariosLanguage), [Files in Markdown](../.trame/documents/docs/scenarios.md#FilesInMarkdown), [Figures in Mermaid](../.trame/documents/docs/scenarios.md#FiguresInMermaid), [The terminal in text](../.trame/documents/docs/scenarios.md#TerminalInText), [Figures at a terminal, as text](../.trame/documents/docs/scenarios.md#TerminalFiguresAsText), [The page in HTML](../.trame/documents/docs/scenarios.md#PageInHtml), [The page's figures in SVG](../.trame/documents/docs/scenarios.md#PageFiguresDrawn), [Judged as the language says](../.trame/judgment/docs/scenarios.md#LanguageJudgment), [Judged strictly](../.trame/judgment/docs/scenarios.md#StrictJudgment), [npm, in memory](../.trame/npm/docs/scenarios.md#NpmOfTheScenarios), [Played on the small project](../.trame/npm/docs/scenarios.md#PlayedOnTheReleasedProject), [The repository's projects, run in memory](../.trame/npm/docs/scenarios.md#RepositoryInMemory), [Played on the project whose people sign](../.trame/signatures/docs/keys.md#PlayedOnTheKeyedProject), [Judged as the language says](../.trame/signatures/docs/scenarios.md#LanguageJudgment), [The key at hand, in memory](../.trame/signatures/docs/scenarios.md#KeyOfTheScenarios), [Git in the scenarios](../.trame/signatures/docs/workspace.md#GitOfTheScenarios), [Key files in the scenarios](../.trame/signatures/docs/workspace.md#KeyFilesOfTheScenarios), [In memory](../.trame/std/docs/scenarios.md#InMemory), [The scenarios' settings](../.trame/std/docs/scenarios.md#ScenarioSettings), [Each way of merging where it is played](../.trame/std/docs/scenarios.md#ByAPersonPlayed), [Merged when it holds, where it is played](../.trame/std/docs/scenarios.md#WhenItHoldsPlayed) |
+| [Plugin](../.trame/std/docs/patterns.md#Plugin) | **held** | [Asked and prepared, in the scenarios](scenarios.md#AddressAskedAndPrepared), [gh's login and the keys published, in the scenarios](scenarios.md#TokenOfGhHere), [The small project's history, on GitHub](../.trame/commands/docs/scenarios.md#HistoryOfTheSmallProject), [Answers in every format](../.trame/documents/docs/compositions.md#AnswersInEveryFormat), [The formats of the answers](../.trame/documents/docs/scenarios.md#FormatsOfTheAnswers), [npm's source, the one origin of the scenarios](../.trame/npm/docs/scenarios.md#NpmSourceOfTheScenarios), [Keys published in the scenarios](../.trame/signatures/docs/keys.md#KeysOfTheScenarios), [Sealed as a project would](../.trame/signatures/docs/scenarios.md#SealedInOrder), [Every way checked](../.trame/signatures/docs/scenarios.md#EveryWayChecked), [What the scenarios ask of a person](../.trame/signatures/docs/workspace.md#NeedsOfTheScenarios), [What prepares a person, in the scenarios](../.trame/signatures/docs/workspace.md#PreparationsOfTheScenarios), [The members of the scenarios](../.trame/std/docs/scenarios.md#MembersOfTheScenarios), [The formats of the scenarios](../.trame/std/docs/scenarios.md#FormatsOfTheScenarios), [The scenarios' history, on GitHub](../.trame/std/docs/scenarios.md#HistoryOfTheScenarios) |
 
 ## GitHub · Scenarios
 
@@ -57,7 +64,7 @@
 
 ### The language's judgment, in the scenarios
 
-`JudgedAsTheLanguageSays` · `src/scenarios.ts:31` · status: **held**
+`JudgedAsTheLanguageSays` · `src/scenarios.ts:33` · status: **held**
 
 In [Test](scenarios.md#Test):
 
@@ -78,21 +85,22 @@ Context:
 
 ### In memory
 
-`InMemory` · `src/scenarios.ts:58` · status: **held**
+`InMemory` · `src/scenarios.ts:107` · status: **held**
 
-In the scenarios, GitHub's accounts and git's configuration are what a scenario says; doctor asks the address of the commits, join prepares it.
+In the scenarios, GitHub's accounts, its command line, git's configuration, the key at hand and the keys published are what a scenario says; doctor asks the address of the commits, join prepares it, with the login and the key.
 
 In [Test](scenarios.md#Test):
 
 | Port | Answered by | Which is |
 |---|---|---|
 | [GitHub's users](access.md#GitHubUsers), [The accounts a scenario keeps.](scenarios.md#UsersKept) | [GitHub's users in memory](scenarios.md#UsersInMemory) | a function |
+| [The key a scenario gives](../.trame/signatures/docs/seals.md#KeysKept), [The key at hand](../.trame/signatures/docs/seals.md#SigningKeys) | [The key at hand, in memory](../.trame/signatures/docs/seals.md#KeyInMemory) | a function |
 | [Git's settings where the person works](../.trame/std/docs/repository.md#GitSettings), [Git's settings a scenario sets](../.trame/std/docs/repository.md#GitSettingsKept), [Git's settings, given where the person works](../.trame/std/docs/repository.md#GitSettingsWritten) | [Git's settings in memory](../.trame/std/docs/repository.md#GitSettingsInMemory) | a function |
 
 Context: 
 
 - Decided by: trame
-- Chooses: [GitHub's users in memory](scenarios.md#UsersInMemory), [Git's settings in memory](../.trame/std/docs/repository.md#GitSettingsInMemory)
+- Chooses: [GitHub's users in memory](scenarios.md#UsersInMemory), [Git's settings in memory](../.trame/std/docs/repository.md#GitSettingsInMemory), [The key at hand, in memory](../.trame/signatures/docs/seals.md#KeyInMemory)
 - In: [Test](scenarios.md#Test)
 - Follows: [Strategy](../.trame/std/docs/patterns.md#Strategy)
 - Serves: [GitHub, a provider](product.md#GitHubAProvider)
@@ -102,7 +110,7 @@ Context:
 
 ### Asked and prepared, in the scenarios
 
-`AddressAskedAndPrepared` · `src/scenarios.ts:63` · status: **held**
+`AddressAskedAndPrepared` · `src/scenarios.ts:112` · status: **held**
 
 In [Test](scenarios.md#Test):
 
@@ -110,15 +118,39 @@ In [Test](scenarios.md#Test):
 |---|---|---|
 | [What prepares a person's workspace](../.trame/std/docs/tooling.md#PersonPreparations) | [The address of a person's commits, prepared](access.md#AddressPrepared) | a function |
 | [What a person needs on the machine](../.trame/std/docs/tooling.md#PersonNeeds) | [The address of a person's commits, as GitHub verifies it](access.md#CommitAddressOnGitHub) | a function |
+| [What prepares a person's workspace](../.trame/std/docs/tooling.md#PersonPreparations) | [A person's signing key, published on GitHub](access.md#KeyPublishedOnGitHub) | a function |
+| [What prepares a person's workspace](../.trame/std/docs/tooling.md#PersonPreparations) | [A person's login and token on GitHub, prepared](access.md#LoginPrepared) | a function |
 
 Context: 
 
 - Decided by: trame
-- Chooses: [The address of a person's commits, as GitHub verifies it](access.md#CommitAddressOnGitHub), [The address of a person's commits, prepared](access.md#AddressPrepared)
+- Chooses: [The address of a person's commits, as GitHub verifies it](access.md#CommitAddressOnGitHub), [The address of a person's commits, prepared](access.md#AddressPrepared), [A person's login and token on GitHub, prepared](access.md#LoginPrepared), [A person's signing key, published on GitHub](access.md#KeyPublishedOnGitHub)
 - In: [Test](scenarios.md#Test)
 - Follows: [Plugin](../.trame/std/docs/patterns.md#Plugin)
 - Serves: [GitHub, a provider](product.md#GitHubAProvider)
 - Applies: [Played in memory](scenarios.md#PlayedInMemory)
+
+<a id="TokenOfGhHere"></a>
+
+### gh's login and the keys published, in the scenarios
+
+`TokenOfGhHere` · `src/scenarios.ts:117` · status: **held**
+
+In [Test](scenarios.md#Test):
+
+| Port | Answered by | Which is |
+|---|---|---|
+| [GitHub, for a person who joins](access.md#GitHubForJoining), [GitHub's command line, as a scenario keeps it.](scenarios.md#GitHubKept), [Where a token lives](../.trame/std/docs/repository.md#TokenPlaces) | [GitHub's command line in memory](scenarios.md#GitHubHere) | a function |
+| [The keys a scenario publishes](../.trame/signatures/docs/keys.md#KeysPublishedKept), [Where keys are published](../.trame/signatures/docs/published.md#PublishedKeys) | [Keys published in memory](../.trame/signatures/docs/keys.md#KeysPublishedHere) | a function |
+
+Context: 
+
+- Decided by: trame
+- Chooses: [GitHub's command line in memory](scenarios.md#GitHubHere), [Keys published in memory](../.trame/signatures/docs/keys.md#KeysPublishedHere)
+- In: [Test](scenarios.md#Test)
+- Follows: [Plugin](../.trame/std/docs/patterns.md#Plugin)
+- Serves: [GitHub, a provider](product.md#GitHubAProvider)
+- Applies: [Joined on GitHub, played in memory](scenarios.md#JoiningPlayedInMemory), [Played in memory](scenarios.md#PlayedInMemory)
 
 ## GitHub · SDLC
 

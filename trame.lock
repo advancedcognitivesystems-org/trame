@@ -930,6 +930,12 @@
       "statement": "fe7cea94",
       "rejected": "2bd69ceb"
     },
+    "sdlc.JoinedByTheirPullRequest": {
+      "statement": "cb2ae116",
+      "context": "617d3e96",
+      "consequences": "142a0cea",
+      "rejected": "a67b56f8"
+    },
     "sdlc.JoinedWhereTheyWork": {
       "statement": "85210130",
       "context": "f80e300f",
@@ -1014,6 +1020,10 @@
       "context": "5d62486d",
       "consequences": "bbae9755",
       "rejected": "19ad60be"
+    },
+    "sdlc.OurJoining": {
+      "statement": "ee5c8c7b",
+      "rejected": "615f9660"
     },
     "sdlc.OurMachines": {
       "statement": "7a5fb3bc",

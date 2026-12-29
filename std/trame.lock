@@ -227,6 +227,12 @@
     "product.VersionsThatHold": {
       "statement": "0b3c98ab"
     },
+    "repository.CommittedOnTheirBranch": {
+      "statement": "097ddd31",
+      "context": "67a410c1",
+      "consequences": "08b2248e",
+      "rejected": "0f51c90b"
+    },
     "repository.EvidenceArtefacts": {
       "statement": "d4d408a4",
       "rejected": "1290e5fa"
@@ -236,6 +242,12 @@
       "constants": "7053fac5",
       "source": "a1774bfa",
       "url": "31628432"
+    },
+    "repository.GitCommitting": {
+      "statement": "22c1efc7",
+      "constants": "6c1bbe30",
+      "source": "26a4410c",
+      "url": "e0086bfe"
     },
     "repository.GitConfiguration": {
       "statement": "9e257739",
@@ -371,6 +383,10 @@
     },
     "scenarios.JoinScenarioData": {
       "statement": "0d1d751d",
+      "rejected": "6a09e667"
+    },
+    "scenarios.JoinScenarioSettings": {
+      "statement": "dc83b985",
       "rejected": "6a09e667"
     },
     "scenarios.MembersPlayedInMemory": {

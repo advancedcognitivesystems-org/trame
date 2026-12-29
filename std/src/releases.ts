@@ -980,3 +980,16 @@ export const R0_65_0 = release({
   language: "shared",
   serves: [CallersNamed, ChosenCommands, CitedNotCopied, KnownDesigns, RealizedOnce, SharedOperations, SharedRules, VersionsThatHold],
 })
+
+/**
+ * Version 0.66.0
+ */
+export const R0_66_0 = release({
+  owner: "trame",
+  version: "0.66.0",
+  date: "2026-12-28",
+  what: "trame join declares what it prepares: each act may declare a part of the person's actor (ActorDeclaration), amended by join where the actor is declared, frozen there by publish, then committed on the person's branch (GitCommits, Commits, GitCliCommits, CommitsInMemory, standard GitCommitting) and proposed by their pull request (JoinSettings: Joining); ADR CommittedOnTheirBranch",
+  fingerprint: "6b62149043e12757",
+  language: "shared",
+  serves: [CallersNamed, ChosenCommands, CitedNotCopied, KnownDesigns, RealizedOnce, SharedOperations, SharedRules, VersionsThatHold],
+})

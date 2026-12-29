@@ -180,9 +180,9 @@ Package · `StandardLibrary`
 
 - Owner: trame
 - Name: std
-- Version: 0.65.0
+- Version: 0.66.0
 - How it joins the graph: library
-- Its path: ../../std/releases/0.65.0
+- Its path: ../../std/releases/0.66.0
 - Serves: Versions that hold
 
 ## Signatures · Product
@@ -365,6 +365,18 @@ Release · `R0_5_0`
 - Released on: 2026-12-28
 - What changes: What a workspace lacks to sign as its person, an add-on of trame join (SigningPrepared): git here set to sign each commit with the file of a key the person declares (KeyFiles: KeysOfSshDirectory), or a key of their own made for it by ssh-keygen (NewSigningKey), never the one git signs with now
 - Fingerprint: 46d8554384964184
+- Language: shared
+- Serves: Keys as their people publish them, Evidence sealed as its project chooses, Versions that hold
+
+### Version 0.6.0
+
+Release · `R0_6_0`
+
+- Released by: trame
+- Version: 0.6.0
+- Released on: 2026-12-28
+- What changes: trame join declares the key it makes: a person who declares no key yet declares the one SigningPrepared made for them (an ActorDeclaration of std 0.66.0); one beside others is theirs to add
+- Fingerprint: e1a6dded4c8cbaed
 - Language: shared
 - Serves: Keys as their people publish them, Evidence sealed as its project chooses, Versions that hold
 
@@ -938,7 +950,7 @@ Function · `KeyFilesInMemory` · **held**
 Function · `SigningPrepared` · **held**
 
 - Owner: trame
-- Parameters: { keys: seals.SigningKeys, files: workspace.KeyFiles, git: std/repository.GitSettings, written: std/repository.GitSettingsWritten, signing: seals.GitSigning, commits: workspace.SignedCommits, place: workspace.NewSigningKey, say: workspace.PreparationWords }
+- Parameters: { keys: seals.SigningKeys, files: workspace.KeyFiles, git: std/repository.GitSettings, written: std/repository.GitSettingsWritten, signing: seals.GitSigning, commits: workspace.SignedCommits, place: workspace.NewSigningKey, counts: std/algebra.Counts, say: workspace.PreparationWords }
 - Serves: Keys as their people publish them
 - Depends on: The key at hand, A person's key files, Git's signing of commits, Each commit signed, Where a new signing key is made, What the library says of what a workspace lacks
 

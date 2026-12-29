@@ -4,7 +4,7 @@
 
 | Owner | To decide or settle | Errors | To watch | Owns |
 |---|---|---|---|---|
-| trame | 0 | 0 | 5 | 112 |
+| trame | 0 | 0 | 5 | 113 |
 
 <a id="trame"></a>
 
@@ -58,6 +58,7 @@
 | [Version 0.4.0](releases.md#R0_4_0) | Release |  |
 | [Version 0.4.1](releases.md#R0_4_1) | Release |  |
 | [Version 0.5.0](releases.md#R0_5_0) | Release |  |
+| [Version 0.6.0](releases.md#R0_6_0) | Release |  |
 | [Every way checked](scenarios.md#EveryWayChecked) | Technical choice | **held** |
 | [Git's key, as the machine has it](scenarios.md#GitsKeyAsTheMachineHasIt) | Scenario | **held** |
 | [Git's key, read on the machine](scenarios.md#GitsKeyRead) | Technical choice | **held** |

@@ -5,7 +5,7 @@ import { standard } from "#trame/kinds/standard"
 import { implementation } from "#trame/kinds/implementation"
 import { fn } from "#trame/kinds/function"
 import { port } from "#trame/kinds/port"
-import type { PersonAsked } from "#trame/kernel"
+import { ActorField, type PersonAsked } from "#trame/kernel"
 import { catalog } from "#trame/kinds/catalog"
 import { decision } from "#trame/kinds/decision"
 import { adr } from "#trame/kinds/adr"
@@ -16,6 +16,9 @@ import { Counts, Sequences, Texts, ValueTypes } from "#std/algebra"
 import { TextFile } from "#std/text"
 import { GitHubAProvider } from "./product"
 import { GitHubRoles } from "./members"
+import { SigningKeys, GitSigning } from "#signatures/seals"
+import { PublishedKeys } from "#signatures/published"
+import { ReferenceSyntax } from "#std/engine"
 
 // A person's token on GitHub (std 0.63.0's PersonNeeds and TokenPlaces, g185): where GitHub's command line keeps the
 // login of whoever runs it, and what trame doctor --by asks of the token a person's actor declares: whose it is, the
@@ -67,6 +70,16 @@ export const GitHubAccessWords = catalog({
     addressVerified: (handle: string, address: string) => `the commits of ${handle} here carry ${address}, which GitHub verifies for their account`,
     setAddress: (address: string) => `git here gives your commits ${address}, which GitHub verifies for your account: user.email, in this repository's configuration`,
     addressSet: (address: string) => `git here gives your commits ${address}`,
+    logIn: () => "logged in to GitHub by gh (gh auth login, on this terminal), then your login and where your token lives declared on your actor",
+    declareLogin: (login: string) => `your login on GitHub, ${login}, and your token, kept by gh's login, declared on your actor`,
+    loginDeclared: (login: string) => `your actor declares ${login}, and your token in gh's login`,
+    notLoggedIn: () => "gh holds no login on GitHub here",
+    declaresLogin: (handle: string) => `${handle} declares their login on GitHub, read from gh's login by trame join`,
+    declaresToken: (handle: string) => `${handle} declares where their token on GitHub lives: gh's login, by trame join`,
+    publishKey: (file: string, login: string) => `${file} published on GitHub as a signing key of ${login}, with your token`,
+    keyPublished: (file: string) => `${file} is published on GitHub as your signing key`,
+    keyNotPublished: () => "GitHub refused the key: your token may lack the right to add signing keys (SSH signing keys, write)",
+    noToken: (why: string) => `no token to publish it with: ${why}`,
   }),
 })
 
@@ -240,4 +253,159 @@ export const CommitsVerifiedByTheirAddress = adr({
   },
   serves: [GitHubAProvider],
   appliedBy: [CommitAddressOnGitHub, AddressPrepared, UsersOfGitHubsApi, AddressExpected],
+})
+
+
+// What joins a person on GitHub (libs/github 0.5.0, add-ons of trame join) -----------------------------------------------
+
+/**
+ * Logins and keys by GitHub's command line
+ * How gh logs a person in on its terminal, says whose a token is, and adds a signing key to the account a token is of.
+ */
+export const GitHubLoggingIn = standard({
+  owner: "trame",
+  serves: [GitHubAProvider],
+  source: "GitHub CLI manual: gh auth login (interactive), gh api user (login), gh ssh-key add (--type signing, --title)",
+  url: "https://cli.github.com/manual/gh_ssh-key_add",
+  constants: {
+    login: { value: "login", meaning: "After auth: logs in, asking on the terminal" },
+    sshKey: { value: "ssh-key", meaning: "gh's command of the account's SSH keys" },
+    add: { value: "add", meaning: "Adds a public key's file" },
+    type: { value: "--type", meaning: "What the key is for" },
+    signing: { value: "signing", meaning: "Signing commits" },
+    title: { value: "--title", meaning: "What the key is called on the account" },
+  },
+})
+
+/**
+ * What a signing key is called on GitHub
+ * Decided on 28 December: the key trame join publishes is called after Trame, so that its person tells it from others.
+ */
+export const SigningKeyTitle = decision<{ title: string }>({
+  owner: "trame",
+  value: { title: "trame signing" },
+  rejected: { "The machine's name": "a machine's name says where, not what the key signs" },
+})
+
+/** What GitHub's command line does for a person who joins (libs/github 0.5.0). */
+export interface GitHubJoining {
+  /** Logs in on the terminal, the person answering gh: whether they did. */
+  logIn(): Promise<boolean>
+  /** Whose a token is: the login, or nothing when GitHub refuses it. */
+  whose(token: string): Promise<string | undefined>
+  /** Adds a public key's file as a signing key of the account a token is of: whether GitHub did. */
+  addSigningKey(token: string, publicFile: string, title: string): Promise<boolean>
+}
+
+/**
+ * GitHub, for a person who joins
+ * Logging in on the terminal, whose a token is, a signing key added to an account.
+ */
+export const GitHubForJoining = port<GitHubJoining>({
+  owner: "trame",
+  declaredEffects: { logIn: ["read", "process", "terminal", "asynchronous"], whose: ["read", "process", "network", "asynchronous"], addSigningKey: ["read", "process", "network", "asynchronous"] },
+})
+
+/**
+ * GitHub, for a person who joins, by its command line
+ * gh auth login on the terminal; gh api user and gh ssh-key add with the token given (libs/github 0.5.0).
+ */
+export const JoiningByGitHubsCommandLine = implementation({
+  owner: "trame",
+  implements: [GitHubForJoining],
+  deps: { api: GitHubRepositoryApi, tokens: GitHubTokens, logging: GitHubLoggingIn, cli: NodeCli, events: NodeEvents, exit: ExitStatus, texts: Texts, values: ValueTypes },
+  body: code.file("./code/joining-by-githubs-command-line.ts"),
+})
+
+/**
+ * A person's login and token on GitHub, prepared
+ * An add-on of trame join (libs/github 0.5.0): a person who declares no login on GitHub, or no token there, declares
+ * the login gh holds and that their token lives in it; logged in first by gh when it holds none. Nothing when both are
+ * declared.
+ */
+export const LoginPrepared = fn({
+  owner: "trame",
+  implements: [PersonPreparations],
+  serves: [GitHubAProvider],
+  deps: { places: TokenPlaces, github: GitHubForJoining, identities: IdentityPlaces, api: GitHubRepositoryApi, references: ReferenceSyntax, texts: Texts, say: GitHubAccessWords },
+  body: ({ places, github, identities, api, references, texts, say }) => {
+    const [platform] = identities
+    const gh = () => places.find((p) => p.place === api.program)
+    /** Whose gh's login is: its login, or nothing. */
+    const holder = async () => {
+      const token = (await gh()?.read(String(platform), undefined))?.token
+      return token === undefined ? undefined : github.whose(token)
+    }
+    return {
+      lacks: async (person: PersonAsked) => {
+        const login = person.identities[String(platform)]
+        const token = person.tokens[String(platform)]
+        if (login !== undefined && token !== undefined) return []
+        /** What declares the login and the token, as far as each lacks. */
+        const declaring = (held: string) => [
+          ...(login === undefined ? [{ path: texts.concat([ActorField.identities, references.separator, String(platform)]), value: held, why: say.declaresLogin(person.handle) }] : []),
+          ...(token === undefined ? [{ path: texts.concat([ActorField.tokens, references.separator, String(platform)]), value: { lives: api.program }, why: say.declaresToken(person.handle) }] : []),
+        ]
+        const held = await holder()
+        if (held !== undefined) return login === undefined || login === held ? [{ says: say.declareLogin(held), act: async () => ({ done: true, says: say.loginDeclared(held), declares: declaring(held) }) }] : []
+        return [{
+          says: say.logIn(),
+          act: async () => {
+            const logged = (await github.logIn()) ? await holder() : undefined
+            return logged === undefined ? { done: false, says: say.notLoggedIn() } : { done: true, says: say.loginDeclared(logged), declares: declaring(logged) }
+          },
+        }]
+      },
+    }
+  },
+})
+
+/**
+ * A person's signing key, published on GitHub
+ * An add-on of trame join (libs/github 0.5.0): the key git signs with where the person works, when their actor declares
+ * it (or this run did) and GitHub does not publish it as theirs, is added to their account as a signing key with the
+ * token their actor declares there; GitHub refuses it when the token may not add signing keys, and join says so.
+ */
+export const KeyPublishedOnGitHub = fn({
+  owner: "trame",
+  implements: [PersonPreparations],
+  serves: [GitHubAProvider],
+  deps: { keys: SigningKeys, published: PublishedKeys, places: TokenPlaces, github: GitHubForJoining, identities: IdentityPlaces, git: GitSigning, title: SigningKeyTitle, texts: Texts, say: GitHubAccessWords },
+  body: ({ keys, published, places, github, identities, git, title, texts, say }) => ({
+    lacks: async (person: PersonAsked) => {
+      const [platform] = identities
+      const login = person.identities[String(platform)]
+      const atHand = keys.key()
+      if (login === undefined || atHand === undefined || !person.keys.includes(atHand.public)) return []
+      const listed = await published.find((p) => p.place === platform)?.keys(login)
+      if (listed?.includes(atHand.public)) return []
+      const publicFile = atHand.file.endsWith(git.public) ? atHand.file : texts.concat([atHand.file, git.public])
+      return [{
+        says: say.publishKey(publicFile, login),
+        act: async () => {
+          const declared = person.tokens[String(platform)]
+          const read = declared === undefined ? undefined : await places.find((p) => p.place === declared.lives)?.read(String(platform), declared.at)
+          if (read?.token === undefined) return { done: false, says: say.noToken(read?.why ?? say.notLoggedIn()) }
+          return (await github.addSigningKey(read.token, publicFile, title.title)) ? { done: true, says: say.keyPublished(publicFile) } : { done: false, says: say.keyNotPublished() }
+        },
+      }]
+    },
+  }),
+})
+
+/**
+ * Joined on GitHub
+ * Decided by ghalaax on 28 December, with trame join: a person's login, token and signing key on GitHub are declared
+ * and published as they join.
+ */
+export const JoinedOnGitHub = adr({
+  owner: "trame",
+  context: "A person who joins has a login on GitHub and a token, which their actor does not declare yet, and a signing key GitHub does not publish yet: doctor --by says so, line by line.",
+  consequences: "LoginPrepared declares the login gh holds and that the token lives in gh's login, logging in first when gh holds none; KeyPublishedOnGitHub adds the key the person signs with to their account as a signing key, with the token their actor declares (SigningKeyTitle); both by GitHub's command line (JoiningByGitHubsCommandLine), each asked by trame join.",
+  rejected: {
+    "A token made by join": "a token's rights and end are its person's to choose, on GitHub's site",
+    "The key published with another's token": "a key goes to the account of the person whose token adds it",
+  },
+  serves: [GitHubAProvider],
+  appliedBy: [LoginPrepared, KeyPublishedOnGitHub, JoiningByGitHubsCommandLine],
 })

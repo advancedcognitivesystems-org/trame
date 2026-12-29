@@ -25,7 +25,7 @@ import {
 } from "#std/tooling"
 import { Adapter, Strategy, Command, Plugin } from "#std/patterns"
 import { SystemSupported, NodeRecentEnough, GitInstalled, WhatTheMachineRuns, type MachineRequired } from "#machine/machine"
-import { OpenPullRequest, MergePullRequest, Propagate, PullRequestSettings, PropagationSettings, MakeSite, SiteSettings, Onboard, Join, OnboardingSettings } from "#std/commands"
+import { OpenPullRequest, MergePullRequest, Propagate, PullRequestSettings, PropagationSettings, MakeSite, SiteSettings, Onboard, Join, OnboardingSettings, JoinSettings } from "#std/commands"
 import { ProjectInTheEngine, TheProject, EvidenceInTheEngine } from "#std/engine"
 import { PublishOnNpm, PublishAllOnNpm, TrustOnNpm, TrustAllOnNpm, OntoNpm, FrozenVersions } from "#npm/publication"
 import { implementation } from "../kinds/implementation"
@@ -62,9 +62,9 @@ import { TheOperators } from "#std/access"
 import { GitHubWorkflow, type WorkflowSettings } from "#ci/github"
 import { RepositoryApi, RepositoryKept, RepositoryCompared, GitHubCliRepository, RepositoryInMemory } from "#std/repository"
 import type { RepositorySettings, RepositoryState } from "#std/repository"
-import { PlatformMembers, MembersCompared, MembersInMemory, MembersKept, IdentityPlaces, MembersDecided, TokenInAFile, GitConfigOfTheWorkspace, GitConfigWrittenLocally, type MemberRight } from "#std/repository"
+import { PlatformMembers, MembersCompared, MembersInMemory, MembersKept, IdentityPlaces, MembersDecided, TokenInAFile, GitConfigOfTheWorkspace, GitConfigWrittenLocally, GitCliCommits, type MemberRight } from "#std/repository"
 import { MembersOnGitHub } from "#github/members"
-import { GitHubAccess, TokenOfGitHubsCommandLine, CommitAddressOnGitHub, AddressPrepared, UsersOfGitHubsApi } from "#github/access"
+import { GitHubAccess, TokenOfGitHubsCommandLine, CommitAddressOnGitHub, AddressPrepared, UsersOfGitHubsApi, LoginPrepared, KeyPublishedOnGitHub, JoiningByGitHubsCommandLine } from "#github/access"
 import { SignsAsTheirs, SigningPrepared, KeysOfSshDirectory } from "#signatures/workspace"
 import { amend } from "../kinds/amendment"
 import { removal } from "../kinds/removal"
@@ -905,23 +905,26 @@ export const AccessAsked = check({
 /**
  * Git, where the person works
  * Where Trame's commands run, git's configuration is read where the command runs: the repository's own over the
- * person's (std's GitConfigOfTheWorkspace).
+ * person's (std's GitConfigOfTheWorkspace), written in the repository's own, and commits made there by git (std
+ * 0.66.0's GitCliCommits).
  */
-export const GitOfTheWorkspace = binding({ owner: "trame", chooses: [GitConfigOfTheWorkspace, GitConfigWrittenLocally], environments: [Local], follows: [Adapter] })
+export const GitOfTheWorkspace = binding({ owner: "trame", chooses: [GitConfigOfTheWorkspace, GitConfigWrittenLocally, GitCliCommits], environments: [Local], follows: [Adapter] })
 
 /**
  * Keys and accounts, where the person works
  * Where Trame's commands run, a person's keys are those of their SSH directory (libs/signatures' KeysOfSshDirectory),
- * and GitHub's accounts are read from its public API (libs/github's UsersOfGitHubsApi).
+ * GitHub's accounts are read from its public API (libs/github's UsersOfGitHubsApi), and a person logs in, and adds a
+ * key, by GitHub's command line (libs/github 0.5.0's JoiningByGitHubsCommandLine).
  */
-export const KeysAndAccountsOnTheMachine = binding({ owner: "trame", chooses: [KeysOfSshDirectory, UsersOfGitHubsApi], environments: [Local], follows: [Adapter] })
+export const KeysAndAccountsOnTheMachine = binding({ owner: "trame", chooses: [KeysOfSshDirectory, UsersOfGitHubsApi, JoiningByGitHubsCommandLine], environments: [Local], follows: [Adapter] })
 
 /**
  * What a person lacks, prepared where they work
- * Where Trame's commands run, trame join prepares what the person's workspace lacks to sign as them
- * (libs/signatures' SigningPrepared), then the address of their commits (libs/github's AddressPrepared).
+ * Where Trame's commands run, trame join prepares the person's login and token on GitHub (libs/github's LoginPrepared),
+ * what their workspace lacks to sign as them (libs/signatures' SigningPrepared), their key published on GitHub
+ * (libs/github's KeyPublishedOnGitHub), then the address of their commits (libs/github's AddressPrepared).
  */
-export const PreparedWhereTheyWork = binding({ owner: "trame", chooses: [SigningPrepared, AddressPrepared], environments: [Local], follows: [Plugin] })
+export const PreparedWhereTheyWork = binding({ owner: "trame", chooses: [LoginPrepared, SigningPrepared, KeyPublishedOnGitHub, AddressPrepared], environments: [Local], follows: [Plugin] })
 
 /**
  * A person joins where they work
@@ -1491,6 +1494,50 @@ export const TrameOnboarding = scenario({
 })
 
 /**
+ * How a person joins Trame
+ * Decided on 28 December, with trame join: what join declares is committed on a branch named after the person, under
+ * join/, and proposed by std's pull-request, run on the machine.
+ */
+export const OurJoining = decision<{ branch: string; pullRequest: string; environment: Ref<"environment"> }>({
+  owner: "trame",
+  value: { branch: "join/", pullRequest: "pull-request", environment: link(Local) },
+  rejected: {
+    "Committed on the branch at hand": "a person's declarations would ride with whatever else the branch carries",
+    "Proposed in a session of Claude Code": "a session holds no person's credentials: join runs where the person works",
+  },
+})
+
+/**
+ * Trame's join
+ * The words of Trame's line join types: amend and its reason, publish, then std's pull-request on the machine, on a
+ * branch the person's (std 0.66.0).
+ */
+export const OurJoin = fn({
+  owner: "trame",
+  implements: [JoinSettings],
+  serves: [ExecutableSpecification],
+  deps: { line: TrameCommands, joining: OurJoining },
+  body: ({ line, joining }) => ({
+    amend: line.amend, why: line.why, publish: line.publish, pullRequest: joining.pullRequest, options: [line.env, String(joining.environment)], branch: joining.branch,
+  }),
+})
+
+/**
+ * Trame's join, as its line says it
+ * An amendment by Trame's amend and its reason, frozen by its publish, proposed by std's pull-request on the machine.
+ */
+export const TrameJoining = scenario({
+  owner: "trame",
+  verifies: [OurJoin],
+  env: Test,
+  deps: { joining: JoinSettings, line: TrameCommands, ours: OurJoining, messages: ScenarioMessages },
+  body: ({ joining, line, ours, messages }) => async (check) => {
+    check(messages.trameJoining(), joining.amend === line.amend && joining.why === line.why && joining.publish === line.publish && joining.pullRequest === ours.pullRequest
+      && JSON.stringify(joining.options) === JSON.stringify([line.env, String(ours.environment)]) && joining.branch === ours.branch)
+  },
+})
+
+/**
  * The commands Trame takes from std
  * pull-request, merge and propagate, on the machine and in a session of Claude Code, with Trame's settings.
  */
@@ -1513,10 +1560,27 @@ export const CommandsOfStd = binding({
  */
 export const OnboardingOfStd = binding({
   owner: "trame",
-  chooses: [Onboard, Join, OurOnboarding, QuestionsAtTheTerminal, EvidenceInTheEngine],
+  chooses: [Onboard, Join, OurOnboarding, OurJoin, QuestionsAtTheTerminal, EvidenceInTheEngine],
   environments: [Local],
   follows: [Command],
   serves: [ExecutableSpecification],
+})
+
+/**
+ * A person joins by their pull request
+ * Decided by ghalaax on 28 December, with trame join: what a person declares as they join is amended on their actor
+ * where it is declared, and proposed by their own pull request.
+ */
+export const JoinedByTheirPullRequest = adr({
+  owner: "trame",
+  context: "trame join prepared a person's workspace, but what it made (a key, a login, where a token lives) still had to be declared on their actor by hand, then published and proposed: three steps a newcomer does not know.",
+  consequences: "trame join first declares the login gh holds and that the person's token lives there, logging them in first (libs/github's LoginPrepared); after their key is made and declared, publishes it on their account as a signing key with that token (KeyPublishedOnGitHub); then amends each declaration on their actor in the project that declares it, by trame amend, publishes it there, commits it on join/<handle> and opens their pull request by std's pull-request on the machine (OurJoining, OurJoin).",
+  rejected: {
+    "The declarations written in the actor's declaration": "decided by ghalaax on 28 December: an amendment, which the actor's owner approves",
+    "The key published with another's token": "a key goes to the account of the person whose token adds it",
+  },
+  serves: [ExecutableSpecification],
+  appliedBy: [PreparedWhereTheyWork, KeysAndAccountsOnTheMachine, GitOfTheWorkspace, OnboardingOfStd],
 })
 
 /**
@@ -1577,7 +1641,7 @@ export const AutoMergeInASession = binding({
  */
 export const OurSettingsInTheScenarios = binding({
   owner: "trame",
-  chooses: [OurPullRequests, OurPropagation, OurSite, OurPlaceOnGitHub, OurOnboarding],
+  chooses: [OurPullRequests, OurPropagation, OurSite, OurPlaceOnGitHub, OurOnboarding, OurJoin],
   environments: [Test],
   follows: [Strategy],
   context: "What the settings give is played before a command of std reads them on the machine.",

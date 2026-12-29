@@ -289,7 +289,7 @@ The library as its people write it: what a version freezes, and what projects im
 - Path: `src`
 - Leaves out the modules: `packages`, `releases`, `sdlc`, `taken`
 
-Built 28 December 2026 by claude, fingerprint `f0cae8c68c3dd9b9f1af6edf6a5ca0754e72f6aa24fb876a2908384c7d87589f`.
+Built 28 December 2026 by claude, fingerprint `ea0f52f2840223a94561d0fa0a8227bd8eaa6c710388687e9cf375e8d8e66d16`.
 
 Shipped by [The next version](#NextVersion) 10 November 2026, fingerprint `899a945c8e6cedd8f5b631d42814486280ce02f0b93c4e2b7dac85775c2c8c9d`.
 
@@ -413,6 +413,8 @@ Shipped by [The next version](#NextVersion) 28 December 2026, fingerprint `f048f
 
 Shipped by [The next version](#NextVersion) 28 December 2026, fingerprint `f0cae8c68c3dd9b9f1af6edf6a5ca0754e72f6aa24fb876a2908384c7d87589f`.
 
+Shipped by [The next version](#NextVersion) 28 December 2026, fingerprint `ea0f52f2840223a94561d0fa0a8227bd8eaa6c710388687e9cf375e8d8e66d16`.
+
 - Owner: trame
 - A version of the project: true
 - Leaves out the modules: packages, releases, sdlc, taken
@@ -441,6 +443,7 @@ A version of the standard library, for the projects that import it: shipped by t
 | [The engine is a provider](engine.md#EngineAsAProvider) | **held** | [Its decisions applied](#DecisionsApplied), for [Evidence kept in memory](engine.md#EvidenceInMemory) |
 | [The device's services, as ports](platform.md#DeviceAsPorts) | **held** | [Its decisions applied](#DecisionsApplied), for [Animation frames](platform.md#AnimationFrames) |
 | [A person's tokens, declared and checked](repository.md#TokensDeclaredAndChecked) | **held** | [Its decisions applied](#DecisionsApplied), for [A person's access judged](repository.md#AccessJudged) |
+| [What a person declares, committed](repository.md#CommittedOnTheirBranch) | **held** | [Its decisions applied](#DecisionsApplied), for [The commits](repository.md#Commits) |
 | [A repository is set by its project's graph](repository.md#RepositoryThroughItsApi) | **held** | [Its decisions applied](#DecisionsApplied), for [An environment compared with its settings](repository.md#EnvironmentCompared) |
 | [What a run kept comes back by a pull request](repository.md#RunsBroughtBack) | **held** | [Its decisions applied](#DecisionsApplied), for [The artefact that keeps a shipment's evidence](repository.md#EvidenceArtefacts) |
 | [Git's settings, read where the person works](repository.md#GitReadWhereThePersonWorks) | **held** | [Its decisions applied](#DecisionsApplied), for [Git's configuration of the workspace](repository.md#GitConfigOfTheWorkspace) |
@@ -493,7 +496,7 @@ A version of the standard library, for the projects that import it: shipped by t
 | [The repository's workflows, trusted again](../.trame/npm/docs/scenarios.md#RepositoryTrusted) | **held** | [Its functions verified](#FunctionsVerified), for [Programs run in memory](tooling.md#ProgramRunsInMemory) |
 | [Playwright](tooling.md#PlaywrightPackage) | **held** | [Its packages safe](#PackagesSafe), for [Chromium, driven by Playwright](tooling.md#PlaywrightBrowser) |
 
-Shipped 28 December 2026 by claude; its dossier: `evidence/shipments/NextVersion-2026-12-28-7ad972cc.json`.
+Shipped 28 December 2026 by claude; its dossier: `evidence/shipments/NextVersion-2026-12-28-a6479ca1.json`.
 
 - Owner: trame
 - Ships: [The standard library](#TheLibrary)

@@ -6,6 +6,7 @@
     "#github/*": "./src/*.ts",
     "#judgment/*": "./.trame/judgment/src/*.ts",
     "#npm/*": "./.trame/npm/src/*.ts",
+    "#signatures/*": "./.trame/signatures/src/*.ts",
     "#std/*": "./.trame/std/src/*.ts",
     "#team/*": "./.trame/team/src/*.ts",
     "#trame/kernel": "./.trame/trame/trame/kernel.ts",

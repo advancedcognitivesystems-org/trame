@@ -266,7 +266,10 @@ How a version becomes available is declared in the graph, with the kinds `role`,
   `PersonNeeds` for that person (g185: the tokens their actor declares, by platform, where each lives and its end,
   never the token; GitHub says whose it is, what it holds, when it ends; g186: git signs each commit there with a key the
   actor declares, published, with an address GitHub verifies); `trame join --by <handle>` (std 0.65.0) prepares what
-  doctor finds lacking, act by act, each asked first (std's `PersonPreparations`), `trame init` calls those of
+  doctor finds lacking, act by act, each asked first (std's `PersonPreparations`: the login and token on GitHub, the
+  signing key, made and published if need be, the address of the commits), and proposes what it declares on the actor
+  by the person's own pull request (std 0.66.0: amended where the actor is declared, published, committed on
+  `join/<handle>`), `trame init` calls those of
   `ProjectRepairs`. `trame init` in a project repairs it: only what lacks, never over a file, nothing the second time.
   A check with `command: EngineCommand.doctor` (g122) proves the project's add-ons to doctor; `trame ship` runs it.
   Questions of the machine without a provider (system, Node, Git) are in `libs/machine`, settings by the project's port

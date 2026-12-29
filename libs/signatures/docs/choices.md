@@ -490,7 +490,7 @@ Context: A project that takes SignsAsTheirs chooses it as an add-on of PersonNee
 
 ### Key files in the scenarios
 
-`KeyFilesOfTheScenarios` · `src/workspace.ts:345` · status: **held**
+`KeyFilesOfTheScenarios` · `src/workspace.ts:351` · status: **held**
 
 In the scenarios, the machine holds the key files a scenario says.
 
@@ -513,7 +513,7 @@ Context: A person's key files are theirs, on their machine, and ssh-keygen asks 
 
 ### What prepares a person, in the scenarios
 
-`PreparationsOfTheScenarios` · `src/workspace.ts:354` · status: **held**
+`PreparationsOfTheScenarios` · `src/workspace.ts:360` · status: **held**
 
 In the scenarios, what trame join prepares is what a workspace lacks to sign as its person.
 

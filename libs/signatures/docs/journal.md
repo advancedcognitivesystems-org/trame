@@ -2,7 +2,7 @@
 
 *What happened to the project, day by day, the latest first, up to the date of the graph (28 December 2026): the versions released, and the evidence given, each with the node it is about and who gave it.*
 
-> **11 days · 7 versions released · 99 pieces of evidence**
+> **11 days · 8 versions released · 102 pieces of evidence**
 
 ## 28 December 2026
 
@@ -11,6 +11,8 @@
 | Released as 0.4.0 | [Version 0.4.0](releases.md#R0_4_0) | trame |
 | Released as 0.4.1 | [Version 0.4.1](releases.md#R0_4_1) | trame |
 | Released as 0.5.0 | [Version 0.5.0](releases.md#R0_5_0) | trame |
+| Released as 0.6.0 | [Version 0.6.0](releases.md#R0_6_0) | trame |
+| Shipped | [The next version](sdlc.md#NextVersion) | claude |
 | Shipped | [The next version](sdlc.md#NextVersion) | claude |
 | Shipped | [The next version](sdlc.md#NextVersion) | claude |
 | Shipped | [The next version](sdlc.md#NextVersion) | claude |
@@ -19,6 +21,8 @@
 | Built | [The pull requests' workflow](sdlc.md#PullRequestWorkflow) | claude |
 | Shipped | [The pull requests' workflow](sdlc.md#PullRequestWorkflow) | claude |
 | Shipped | [The files that run it elsewhere](sdlc.md#RunnersWritten) | claude |
+| Built | [The library of signatures](sdlc.md#TheLibrary) | claude |
+| Shipped | [The library of signatures](sdlc.md#TheLibrary) | claude |
 | Built | [The library of signatures](sdlc.md#TheLibrary) | claude |
 | Shipped | [The library of signatures](sdlc.md#TheLibrary) | claude |
 | Built | [The library of signatures](sdlc.md#TheLibrary) | claude |

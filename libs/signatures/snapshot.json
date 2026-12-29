@@ -227,9 +227,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "std",
-        "version": "0.65.0",
+        "version": "0.66.0",
         "joins": "library",
-        "at": "../../std/releases/0.65.0"
+        "at": "../../std/releases/0.66.0"
       }
     },
     {
@@ -479,6 +479,19 @@
         "date": "2026-12-28",
         "what": "What a workspace lacks to sign as its person, an add-on of trame join (SigningPrepared): git here set to sign each commit with the file of a key the person declares (KeyFiles: KeysOfSshDirectory), or a key of their own made for it by ssh-keygen (NewSigningKey), never the one git signs with now",
         "fingerprint": "46d8554384964184",
+        "language": "shared"
+      }
+    },
+    {
+      "id": "releases.R0_6_0",
+      "kind": "release",
+      "title": "Version 0.6.0",
+      "fields": {
+        "owner": "trame",
+        "version": "0.6.0",
+        "date": "2026-12-28",
+        "what": "trame join declares the key it makes: a person who declares no key yet declares the one SigningPrepared made for them (an ActorDeclaration of std 0.66.0); one beside others is theirs to add",
+        "fingerprint": "e1a6dded4c8cbaed",
         "language": "shared"
       }
     },
@@ -1511,6 +1524,7 @@
           "signing": "seals.GitSigning",
           "commits": "workspace.SignedCommits",
           "place": "workspace.NewSigningKey",
+          "counts": "std/algebra.Counts",
           "say": "workspace.PreparationWords"
         },
         "body": "(function)"
@@ -2038,6 +2052,21 @@
     },
     {
       "from": "releases.R0_5_0",
+      "to": "product.VersionsThatHold",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_6_0",
+      "to": "product.KeysAsPublished",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_6_0",
+      "to": "product.SealedAsChosen",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_6_0",
       "to": "product.VersionsThatHold",
       "kind": "serves"
     },

@@ -10,7 +10,7 @@
 
 ### The address GitHub gives an account
 
-`GitHubCommitAddresses` · `src/access.ts:125` · published
+`GitHubCommitAddresses` · `src/access.ts:138` · published
 
 The address GitHub gives each account for its commits, which it verifies for it: its id, a plus, its login, then its domain; and where its public API says an account's id.
 
@@ -27,11 +27,34 @@ Source: GitHub Docs: Setting your commit email address (the noreply address, ID+
 - Serves: [GitHub, a provider](product.md#GitHubAProvider)
 - Used by: [The address a person's commits should carry](#AddressExpected), [GitHub's users, by its public API](#UsersOfGitHubsApi)
 
+<a id="GitHubLoggingIn"></a>
+
+### Logins and keys by GitHub's command line
+
+`GitHubLoggingIn` · `src/access.ts:265` · published
+
+How gh logs a person in on its terminal, says whose a token is, and adds a signing key to the account a token is of.
+
+Source: GitHub CLI manual: gh auth login (interactive), gh api user (login), gh ssh-key add (--type signing, --title) · `https://cli.github.com/manual/gh_ssh-key_add`
+
+| Constant | Value | Meaning |
+|---|---|---|
+| `login` | `login` | After auth: logs in, asking on the terminal |
+| `sshKey` | `ssh-key` | gh's command of the account's SSH keys |
+| `add` | `add` | Adds a public key's file |
+| `type` | `--type` | What the key is for |
+| `signing` | `signing` | Signing commits |
+| `title` | `--title` | What the key is called on the account |
+
+- Maintained by: trame
+- Serves: [GitHub, a provider](product.md#GitHubAProvider)
+- Used by: [GitHub, for a person who joins, by its command line](#JoiningByGitHubsCommandLine)
+
 <a id="GitHubTokens"></a>
 
 ### A token on GitHub's API
 
-`GitHubTokens` · `src/access.ts:29` · published
+`GitHubTokens` · `src/access.ts:32` · published
 
 What GitHub's command line and API say of the token a call is made with: whose it is (the user), the day it ends (a header of each answer, for a token that ends), what it holds on a repository; and how gh is given it.
 
@@ -51,22 +74,42 @@ Source: GitHub REST API: Users (Get the authenticated user: login), Repositories
 
 - Maintained by: trame
 - Serves: [GitHub, a provider](product.md#GitHubAProvider)
-- Used by: [A person's access on GitHub](#GitHubAccess), [The token GitHub's command line holds](#TokenOfGitHubsCommandLine)
+- Used by: [A person's access on GitHub](#GitHubAccess), [GitHub, for a person who joins, by its command line](#JoiningByGitHubsCommandLine), [The token GitHub's command line holds](#TokenOfGitHubsCommandLine)
 
-## Decision
+## Decisions
+
+<a id="SigningKeyTitle"></a>
+
+### What a signing key is called on GitHub
+
+`SigningKeyTitle` · `src/access.ts:284` · published
+
+Decided on 28 December: the key trame join publishes is called after Trame, so that its person tells it from others.
+
+| Case | Value |
+|---|---|
+| title | trame signing |
+
+Decides 1 branch of the code:
+
+- [A person's signing key, published on GitHub](#KeyPublishedOnGitHub), `src/access.ts:389`, Rule, `(await github.addSigningKey(read.token, publicFile, title.title))`
+
+- Decided by: trame
+- Rejected: The machine's name, a machine's name says where, not what the key signs
+- Used by: [A person's signing key, published on GitHub](#KeyPublishedOnGitHub), [Joined on GitHub, in memory](scenarios.md#JoinedOnGitHubInMemory)
 
 <a id="WordsLanguage"></a>
 
 ### The language the library's words are written in.
 
-`WordsLanguage` · `src/access.ts:48` · published
+`WordsLanguage` · `src/access.ts:51` · published
 
 | Case | Value |
 |---|---|
 | tag | en-GB |
 
 - Decided by: trame
-- Language of: [What the library says of a person's access on GitHub](#GitHubAccessWords), [What the scenario of the address checks](scenarios.md#AddressChecks)
+- Language of: [What the library says of a person's access on GitHub](#GitHubAccessWords), [What the scenario of the address checks](scenarios.md#AddressChecks), [What the scenario of joining on GitHub checks](scenarios.md#JoinChecks)
 
 ## Architecture decisions
 
@@ -74,7 +117,7 @@ Source: GitHub REST API: Users (Get the authenticated user: login), Repositories
 
 ### A person's access, asked of GitHub by its command line
 
-`AccessByGitHubsCommandLine` · `src/access.ts:107` · published
+`AccessByGitHubsCommandLine` · `src/access.ts:120` · published
 
 What a person's token may do on GitHub is GitHub's to say: its command line asks it with the token, as std's adapters of GitHub do.
 
@@ -95,7 +138,7 @@ Consequences: GitHubAccess asks GitHub's API by gh, with the token read where th
 
 ### Commits that GitHub shows verified
 
-`CommitsVerifiedByTheirAddress` · `src/access.ts:233` · status: **held** · published
+`CommitsVerifiedByTheirAddress` · `src/access.ts:246` · status: **held** · published
 
 Decided by ghalaax on 28 December: the address of a person's commits is the one GitHub gives their account, unless their actor declares another.
 
@@ -112,13 +155,75 @@ Consequences: CommitAddressOnGitHub reads the address git gives the person's com
 - Serves: [GitHub, a provider](product.md#GitHubAProvider)
 - Applied by: [The address of a person's commits, as GitHub verifies it](#CommitAddressOnGitHub), [The address of a person's commits, prepared](#AddressPrepared), [GitHub's users, by its public API](#UsersOfGitHubsApi), [The address a person's commits should carry](#AddressExpected)
 
-## Port
+<a id="JoinedOnGitHub"></a>
+
+### Joined on GitHub
+
+`JoinedOnGitHub` · `src/access.ts:401` · status: **held** · published
+
+Decided by ghalaax on 28 December, with trame join: a person's login, token and signing key on GitHub are declared and published as they join.
+
+Context: A person who joins has a login on GitHub and a token, which their actor does not declare yet, and a signing key GitHub does not publish yet: doctor --by says so, line by line.
+
+Consequences: LoginPrepared declares the login gh holds and that the token lives in gh's login, logging in first when gh holds none; KeyPublishedOnGitHub adds the key the person signs with to their account as a signing key, with the token their actor declares (SigningKeyTitle); both by GitHub's command line (JoiningByGitHubsCommandLine), each asked by trame join.
+
+| Rejected | Why |
+|---|---|
+| A token made by join | a token's rights and end are its person's to choose, on GitHub's site |
+| The key published with another's token | a key goes to the account of the person whose token adds it |
+
+- Decided by: trame
+- Serves: [GitHub, a provider](product.md#GitHubAProvider)
+- Applied by: [A person's login and token on GitHub, prepared](#LoginPrepared), [A person's signing key, published on GitHub](#KeyPublishedOnGitHub), [GitHub, for a person who joins, by its command line](#JoiningByGitHubsCommandLine)
+
+## Ports
+
+<a id="GitHubForJoining"></a>
+
+### GitHub, for a person who joins
+
+`GitHubForJoining` · `src/access.ts:304`
+
+Logging in on the terminal, whose a token is, a signing key added to an account.
+
+| Method | What it may do |
+|---|---|
+| `logIn` | read, process, terminal, asynchronous |
+| `whose` | read, process, network, asynchronous |
+| `addSigningKey` | read, process, network, asynchronous |
+
+| Environment | Answered by | Chosen by |
+|---|---|---|
+| [Served](../.trame/commands/docs/scenarios.md#Served) | none | — |
+| [Test](../.trame/commands/docs/scenarios.md#Test) | none | — |
+| [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
+| [Strict](../.trame/judgment/docs/scenarios.md#Strict) | none | — |
+| [Test](../.trame/judgment/docs/scenarios.md#Test) | none | — |
+| [Test](../.trame/npm/docs/scenarios.md#Test) | none | — |
+| [Test](scenarios.md#Test) | [GitHub's command line in memory](scenarios.md#GitHubHere) | [gh's login and the keys published, in the scenarios](scenarios.md#TokenOfGhHere) |
+| [On the machine](../.trame/signatures/docs/scenarios.md#OnTheMachine) | none | — |
+| [Test](../.trame/signatures/docs/scenarios.md#Test) | none | — |
+| [Merged by a person](../.trame/std/docs/scenarios.md#MergingByAPerson) | none | — |
+| [Test](../.trame/std/docs/scenarios.md#Test) | none | — |
+| [Merged when it holds](../.trame/std/docs/scenarios.md#WhenItHolds) | none | — |
+| [Without formats](../.trame/std/docs/scenarios.md#WithoutFormats) | none | — |
+| [Browser](taken.md#Browser) | none | — |
+| [Local](taken.md#Local) | none | — |
+
+Decides 1 branch of the code:
+
+- [A person's signing key, published on GitHub](#KeyPublishedOnGitHub), `src/access.ts:389`, Rule, `(await github.addSigningKey(read.token, publicFile, title.title))`
+
+- Owner: trame
+- Effects: asynchronous, network, process, read, terminal
+- Implemented by: [GitHub, for a person who joins, by its command line](#JoiningByGitHubsCommandLine), [GitHub's command line in memory](scenarios.md#GitHubHere)
+- Used by: [A person's signing key, published on GitHub](#KeyPublishedOnGitHub), [A person's login and token on GitHub, prepared](#LoginPrepared)
 
 <a id="GitHubUsers"></a>
 
 ### GitHub's users
 
-`GitHubUsers` · `src/access.ts:148`
+`GitHubUsers` · `src/access.ts:161`
 
 What GitHub says of an account a login names, without a token: its id.
 
@@ -135,6 +240,8 @@ What GitHub says of an account a login names, without a token: its id.
 | [Test](../.trame/judgment/docs/scenarios.md#Test) | none | — |
 | [Test](../.trame/npm/docs/scenarios.md#Test) | none | — |
 | [Test](scenarios.md#Test) | [GitHub's users in memory](scenarios.md#UsersInMemory) | [In memory](scenarios.md#InMemory) |
+| [On the machine](../.trame/signatures/docs/scenarios.md#OnTheMachine) | none | — |
+| [Test](../.trame/signatures/docs/scenarios.md#Test) | none | — |
 | [Merged by a person](../.trame/std/docs/scenarios.md#MergingByAPerson) | none | — |
 | [Test](../.trame/std/docs/scenarios.md#Test) | none | — |
 | [Merged when it holds](../.trame/std/docs/scenarios.md#WhenItHolds) | none | — |
@@ -153,7 +260,7 @@ What GitHub says of an account a login names, without a token: its id.
 
 ### The address a person's commits should carry
 
-`AddressExpected` · `src/access.ts:167` · status: **held**
+`AddressExpected` · `src/access.ts:180` · status: **held**
 
 The one their actor declares (its identity email), or else the one GitHub gives their account: its id, a plus, its login, GitHub's domain; nothing when neither can be said (libs/github 0.4.0).
 
@@ -174,7 +281,7 @@ The one their actor declares (its identity email), or else the one GitHub gives 
 
 ### The address of a person's commits, prepared
 
-`AddressPrepared` · `src/access.ts:211` · status: **held**
+`AddressPrepared` · `src/access.ts:224` · status: **held**
 
 An add-on of trame join (libs/github 0.4.0): git here gives the commits of someone who signs them the address GitHub verifies for them, when it gives another; nothing otherwise.
 
@@ -196,7 +303,7 @@ An add-on of trame join (libs/github 0.4.0): git here gives the commits of someo
 
 ### The address of a person's commits, as GitHub verifies it
 
-`CommitAddressOnGitHub` · `src/access.ts:186` · status: **held**
+`CommitAddressOnGitHub` · `src/access.ts:199` · status: **held**
 
 An add-on of trame doctor --by (libs/github 0.3.0; a function over GitHub's users since 0.4.0): the commits of someone who signs them, where they work, carry the address GitHub verifies for them (AddressExpected), without which GitHub shows none of their signatures verified. Nothing is asked of someone who declares no key, or no login on GitHub.
 
@@ -214,13 +321,60 @@ An add-on of trame doctor --by (libs/github 0.3.0; a function over GitHub's user
 - Verified by: [The address of a person's commits, asked and prepared](scenarios.md#AddressAsGitHubVerifies)
 - Chosen by: [Asked and prepared, in the scenarios](scenarios.md#AddressAskedAndPrepared)
 
+<a id="KeyPublishedOnGitHub"></a>
+
+### A person's signing key, published on GitHub
+
+`KeyPublishedOnGitHub` · `src/access.ts:369` · status: **held**
+
+An add-on of trame join (libs/github 0.5.0): the key git signs with where the person works, when their actor declares it (or this run did) and GitHub does not publish it as theirs, is added to their account as a signing key with the token their actor declares there; GitHub refuses it when the token may not add signing keys, and join says so.
+
+7 branches:
+
+- Rule: 1
+- Data: 5
+- Answer: 1
+
+- Owner: trame
+- Parameters: `keys` ← [The key at hand](../.trame/signatures/docs/seals.md#SigningKeys) · `published` ← [Where keys are published](../.trame/signatures/docs/published.md#PublishedKeys) · `places` ← [Where a token lives](../.trame/std/docs/repository.md#TokenPlaces) · `github` ← [GitHub, for a person who joins](#GitHubForJoining) · `identities` ← [Where an identity is kept](../.trame/std/docs/repository.md#IdentityPlaces) · `git` ← [Git's signing of commits](../.trame/signatures/docs/seals.md#GitSigning) · `title` ← [What a signing key is called on GitHub](#SigningKeyTitle) · `texts` ← [Texts](../.trame/std/docs/algebra.md#Texts) · `say` ← [What the library says of a person's access on GitHub](#GitHubAccessWords)
+- Body: inline, in the declaration
+- Effects: asynchronous, network, process, read
+- Serves: [GitHub, a provider](product.md#GitHubAProvider)
+- Implements: [What prepares a person's workspace](../.trame/std/docs/tooling.md#PersonPreparations)
+- Applies: [Joined on GitHub](#JoinedOnGitHub)
+- Chosen by: [Asked and prepared, in the scenarios](scenarios.md#AddressAskedAndPrepared)
+- Verified by: [Joined on GitHub, in memory](scenarios.md#JoinedOnGitHubInMemory)
+
+<a id="LoginPrepared"></a>
+
+### A person's login and token on GitHub, prepared
+
+`LoginPrepared` · `src/access.ts:326` · status: **held**
+
+An add-on of trame join (libs/github 0.5.0): a person who declares no login on GitHub, or no token there, declares the login gh holds and that their token lives in it; logged in first by gh when it holds none. Nothing when both are declared.
+
+8 branches:
+
+- Data: 4
+- Answer: 4
+
+- Owner: trame
+- Parameters: `places` ← [Where a token lives](../.trame/std/docs/repository.md#TokenPlaces) · `github` ← [GitHub, for a person who joins](#GitHubForJoining) · `identities` ← [Where an identity is kept](../.trame/std/docs/repository.md#IdentityPlaces) · `api` ← [GitHub's API for a repository](../.trame/std/docs/repository.md#GitHubRepositoryApi) · `references` ← [Trame references](../.trame/std/docs/engine.md#ReferenceSyntax) · `texts` ← [Texts](../.trame/std/docs/algebra.md#Texts) · `say` ← [What the library says of a person's access on GitHub](#GitHubAccessWords)
+- Body: inline, in the declaration
+- Effects: asynchronous, network, process, read, terminal
+- Serves: [GitHub, a provider](product.md#GitHubAProvider)
+- Implements: [What prepares a person's workspace](../.trame/std/docs/tooling.md#PersonPreparations)
+- Applies: [Joined on GitHub](#JoinedOnGitHub)
+- Chosen by: [Asked and prepared, in the scenarios](scenarios.md#AddressAskedAndPrepared)
+- Verified by: [Joined on GitHub, in memory](scenarios.md#JoinedOnGitHubInMemory)
+
 ## Message catalog
 
 <a id="GitHubAccessWords"></a>
 
 ### What the library says of a person's access on GitHub
 
-`GitHubAccessWords` · `src/access.ts:53`
+`GitHubAccessWords` · `src/access.ts:56`
 
 <details><summary>The messages, in code</summary>
 
@@ -239,6 +393,16 @@ An add-on of trame doctor --by (libs/github 0.3.0; a function over GitHub's user
     addressVerified: (handle: string, address: string) => `the commits of ${handle} here carry ${address}, which GitHub verifies for their account`,
     setAddress: (address: string) => `git here gives your commits ${address}, which GitHub verifies for your account: user.email, in this repository's configuration`,
     addressSet: (address: string) => `git here gives your commits ${address}`,
+    logIn: () => "logged in to GitHub by gh (gh auth login, on this terminal), then your login and where your token lives declared on your actor",
+    declareLogin: (login: string) => `your login on GitHub, ${login}, and your token, kept by gh's login, declared on your actor`,
+    loginDeclared: (login: string) => `your actor declares ${login}, and your token in gh's login`,
+    notLoggedIn: () => "gh holds no login on GitHub here",
+    declaresLogin: (handle: string) => `${handle} declares their login on GitHub, read from gh's login by trame join`,
+    declaresToken: (handle: string) => `${handle} declares where their token on GitHub lives: gh's login, by trame join`,
+    publishKey: (file: string, login: string) => `${file} published on GitHub as a signing key of ${login}, with your token`,
+    keyPublished: (file: string) => `${file} is published on GitHub as your signing key`,
+    keyNotPublished: () => "GitHub refused the key: your token may lack the right to add signing keys (SSH signing keys, write)",
+    noToken: (why: string) => `no token to publish it with: ${why}`,
   })
 ```
 
@@ -246,7 +410,7 @@ An add-on of trame doctor --by (libs/github 0.3.0; a function over GitHub's user
 
 - Owner: trame
 - Written in: [The language the library's words are written in.](#WordsLanguage)
-- Used by: [The address of a person's commits, prepared](#AddressPrepared), [The address of a person's commits, as GitHub verifies it](#CommitAddressOnGitHub), [A person's access on GitHub](#GitHubAccess), [The token GitHub's command line holds](#TokenOfGitHubsCommandLine)
+- Used by: [The address of a person's commits, prepared](#AddressPrepared), [The address of a person's commits, as GitHub verifies it](#CommitAddressOnGitHub), [A person's access on GitHub](#GitHubAccess), [A person's signing key, published on GitHub](#KeyPublishedOnGitHub), [A person's login and token on GitHub, prepared](#LoginPrepared), [The token GitHub's command line holds](#TokenOfGitHubsCommandLine), [GitHub's command line in memory](scenarios.md#GitHubHere)
 
 ## Implementations
 
@@ -254,7 +418,7 @@ An add-on of trame doctor --by (libs/github 0.3.0; a function over GitHub's user
 
 ### A person's access on GitHub
 
-`GitHubAccess` · `src/access.ts:91`
+`GitHubAccess` · `src/access.ts:104`
 
 An add-on of trame doctor --by: the token the person's actor declares on GitHub, read where it lives, is asked of GitHub (whose it is, when it ends, what it holds on the repository their roles give a right on) and judged; nothing is asked of someone who declares none and whom no role gives a right on GitHub.
 
@@ -270,11 +434,29 @@ An add-on of trame doctor --by: the token the person's actor declares on GitHub,
 - Implements: [What a person needs on the machine](../.trame/std/docs/tooling.md#PersonNeeds)
 - Applies: [A person's access, asked of GitHub by its command line](#AccessByGitHubsCommandLine)
 
+<a id="JoiningByGitHubsCommandLine"></a>
+
+### GitHub, for a person who joins, by its command line
+
+`JoiningByGitHubsCommandLine` · `src/access.ts:313`
+
+gh auth login on the terminal; gh api user and gh ssh-key add with the token given (libs/github 0.5.0).
+
+5 branches:
+
+- Data: 5
+
+- Owner: trame
+- Parameters: `api` ← [GitHub's API for a repository](../.trame/std/docs/repository.md#GitHubRepositoryApi) · `tokens` ← [A token on GitHub's API](#GitHubTokens) · `logging` ← [Logins and keys by GitHub's command line](#GitHubLoggingIn) · `cli` ← [Node.js command line and child processes](../.trame/std/docs/system.md#NodeCli) · `events` ← [Node.js events](../.trame/std/docs/system.md#NodeEvents) · `exit` ← [Exit status](../.trame/std/docs/system.md#ExitStatus) · `texts` ← [Texts](../.trame/std/docs/algebra.md#Texts) · `values` ← [Types of values](../.trame/std/docs/algebra.md#ValueTypes)
+- Body: `./code/joining-by-githubs-command-line.ts` (typescript)
+- Implements: [GitHub, for a person who joins](#GitHubForJoining)
+- Applies: [Joined on GitHub](#JoinedOnGitHub)
+
 <a id="TokenOfGitHubsCommandLine"></a>
 
 ### The token GitHub's command line holds
 
-`TokenOfGitHubsCommandLine` · `src/access.ts:78`
+`TokenOfGitHubsCommandLine` · `src/access.ts:91`
 
 Where a token lives, named gh: the login GitHub's command line keeps for whoever runs it (gh auth token), whatever keeps it for gh (the system's keychain, its configuration).
 
@@ -292,7 +474,7 @@ Where a token lives, named gh: the login GitHub's command line keeps for whoever
 
 ### GitHub's users, by its public API
 
-`UsersOfGitHubsApi` · `src/access.ts:155`
+`UsersOfGitHubsApi` · `src/access.ts:168`
 
 An account's id, read by Node.js's fetch from GitHub's public API, without a token; nothing when GitHub cannot be reached or names no such account (libs/github 0.4.0).
 
