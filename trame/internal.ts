@@ -339,7 +339,8 @@ export const frozen = {
    * variable of the environment fixes, as the engine reads it, or today's in UTC.
    */
   periods(variable: string, periods: readonly (readonly [string, Record<string, unknown>])[]): { current(): Record<string, unknown> } {
-    const env = (globalThis as { process?: { env?: Record<string, string | undefined> } }).process?.env
+    // process named, not read from the global object, which a host may lack (ducktype has none)
+    const env = typeof process === "undefined" ? undefined : process.env
     const today = () => env?.[variable] ?? new Date().toISOString().slice(0, 10)
     return {
       current() {
