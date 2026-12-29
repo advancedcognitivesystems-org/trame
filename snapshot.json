@@ -5963,10 +5963,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "signatures",
-        "version": "0.6.0",
+        "version": "0.7.0",
         "joins": "library",
         "from": "path",
-        "at": "libs/signatures/releases/0.6.0"
+        "at": "libs/signatures/releases/0.7.0"
       }
     },
     {
@@ -5976,10 +5976,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "std",
-        "version": "0.67.0",
+        "version": "0.68.0",
         "joins": "library",
         "from": "path",
-        "at": "std/releases/0.67.0"
+        "at": "std/releases/0.68.0"
       }
     },
     {
@@ -7704,7 +7704,7 @@
       "id": "principles.ShippedThroughTheGraph",
       "kind": "adr",
       "title": "A version ships through the graph",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "context": "Two products ship differently (a page placed where it is served, an engine frozen into a generation) and their pipelines lived in scripts and in their authors' heads: nothing said what had been checked, by whom, on which version, nor why a version could go.",
@@ -11618,7 +11618,7 @@
       "id": "sdlc.AccessAsked",
       "kind": "check",
       "title": "The person's access is asked",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "command": "doctor"
@@ -12110,6 +12110,21 @@
       }
     },
     {
+      "id": "sdlc.JoinedOnEachMachine",
+      "kind": "adr",
+      "title": "A person joins on each machine",
+      "status": "unknown",
+      "fields": {
+        "owner": "trame",
+        "context": "A person who changes machine finds their actor declaring a key that machine does not hold and a token in a file that is not there: join made a new key but left it to declare by hand, and doctor only said the token was missing.",
+        "consequences": "The key join makes is declared beside those the actor declares already and published on GitHub (libs/signatures 0.7.0's SigningPrepared, KeyPublishedOnGitHub); the keys of other machines are left as they are; a token declared in a file that is not there is asked at the terminal, unseen, and written there for the person alone (std 0.68.0's TokenFilePrepared, TokenFileOnTheMachine), before what needs it.",
+        "rejected": {
+          "The keys of other machines retired by join": "decided by ghalaax on 29 December: the person may still work there; retiring a key is their act, later",
+          "join only says where the token goes": "decided by ghalaax on 29 December: one command makes a new machine ready"
+        }
+      }
+    },
+    {
       "id": "sdlc.JoinedWhereTheyWork",
       "kind": "adr",
       "title": "A person joins where they work",
@@ -12251,7 +12266,7 @@
       "id": "sdlc.NextGeneration",
       "kind": "shipment",
       "title": "The next generation",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "target": "generation"
@@ -13070,7 +13085,7 @@
       "id": "sdlc.RightsOnItsRepository",
       "kind": "function",
       "title": "The rights Trame's roles give on its repository",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -26841,6 +26856,21 @@
     {
       "from": "sdlc.JoinedByTheirPullRequest",
       "to": "sdlc.OnboardingOfStd",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "sdlc.JoinedOnEachMachine",
+      "to": "product.ExecutableSpecification",
+      "kind": "serves"
+    },
+    {
+      "from": "sdlc.JoinedOnEachMachine",
+      "to": "sdlc.PreparedWhereTheyWork",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "sdlc.JoinedOnEachMachine",
+      "to": "sdlc.KeysAndAccountsOnTheMachine",
       "kind": "appliedBy"
     },
     {

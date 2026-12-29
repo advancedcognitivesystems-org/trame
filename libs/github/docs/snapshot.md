@@ -278,10 +278,10 @@ Package · `Signatures`
 
 - Owner: trame
 - Name: signatures
-- Version: 0.6.0
+- Version: 0.7.0
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: ../signatures/releases/0.6.0
+- Its path: ../signatures/releases/0.7.0
 - Serves: GitHub, a provider
 
 ### std
@@ -290,9 +290,9 @@ Package · `StandardLibrary`
 
 - Owner: trame
 - Name: std
-- Version: 0.67.0
+- Version: 0.68.0
 - How it joins the graph: library
-- Its path: ../../std/releases/0.67.0
+- Its path: ../../std/releases/0.68.0
 - Serves: GitHub, a provider
 
 ## GitHub · Product

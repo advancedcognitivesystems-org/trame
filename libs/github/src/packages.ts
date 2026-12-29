@@ -16,7 +16,7 @@ export const Language = pkg({ owner: "trame", packageName: "trame", version: "18
  * The library whose ports the strategies answer: its extension point PlatformMembers, and what it says of GitHub's
  * command line and API.
  */
-export const StandardLibrary = pkg({ owner: "trame", packageName: "std", version: "0.67.0", joins: "library", at: "../../std/releases/0.67.0", serves: [GitHubAProvider] })
+export const StandardLibrary = pkg({ owner: "trame", packageName: "std", version: "0.68.0", joins: "library", at: "../../std/releases/0.68.0", serves: [GitHubAProvider] })
 
 /**
  * The library of continuous integration
@@ -42,7 +42,7 @@ export const People = pkg({
  * How evidence is sealed and the keys a person signs with: what joining a person reads of their signing key (libs/github
  * 0.5.0).
  */
-export const Signatures = pkg({ owner: "trame", packageName: "signatures", version: "0.6.0", joins: "library", from: "path", at: "../signatures/releases/0.6.0", serves: [GitHubAProvider] })
+export const Signatures = pkg({ owner: "trame", packageName: "signatures", version: "0.7.0", joins: "library", from: "path", at: "../signatures/releases/0.7.0", serves: [GitHubAProvider] })
 
 /**
  * The judgment

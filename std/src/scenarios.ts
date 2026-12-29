@@ -12,9 +12,9 @@ import {
   PreferencesStore, MemoryPreferences, SpeechVoice, SpeechHeard, WrittenSpeech, ScreenAwake, ScreenKeptAwake, AwakeInMemory, AnimationFrames, TimeTurned,
   FramesByHand,
 } from "./platform"
-import { CommandLanguage, PreparationsInMemory, PreparationsKept, EarlierVersions, Files, FilesKept, FilesInMemory, HeadlessBrowser, BrowserScripted, BrowserInMemory, ProgramRunsInMemory, ProgramRunsKept, AnswersInJson, CommandLines, CommandLineRead, LongOptions, LineWords, StandardOptions, QuestionsInMemory, QuestionsKept } from "./tooling"
+import { CommandLanguage, PreparationsInMemory, PreparationsKept, EarlierVersions, Files, FilesKept, FilesInMemory, HeadlessBrowser, BrowserScripted, BrowserInMemory, ProgramRunsInMemory, ProgramRunsKept, AnswersInJson, CommandLines, CommandLineRead, LongOptions, LineWords, StandardOptions, QuestionsInMemory, QuestionsKept, PersonPreparations } from "./tooling"
 import { JsonFormatting } from "./text"
-import { foreign, KindName, type Document } from "#trame/kernel"
+import { foreign, KindName, type Document, type PersonAsked } from "#trame/kernel"
 import type { Trigger } from "#trame/kinds/entry-point"
 import { fn } from "#trame/kinds/function"
 import {
@@ -35,6 +35,7 @@ import { Counts, Sequences } from "./algebra"
 import { ExitStatus, DetailedExitCodes, Posix } from "./system"
 import { RepositoryApi, RepositoryKept, RepositoryInMemory, RepositoryCompared, EnvironmentCompared } from "./repository"
 import { PlatformMembers, MembersKept, MembersInMemory, MembersCompared, AccessJudged, GitSettings, GitSettingsKept, GitSettingsInMemory, CommitsInMemory, CommitsKept, type MemberRight, type AccessAsked } from "./repository"
+import { TokenFilesInMemory, TokenFilesKept, TokenFilePrepared } from "./repository"
 import { TheCaller, CallerInMemory } from "./access"
 import type { EnvironmentSettings, EnvironmentState, RepositorySettings, RepositoryState } from "./repository"
 import { PullRequests } from "./repository"
@@ -58,12 +59,20 @@ export const InMemory = binding({
   chooses: [
     MemoryPreferences, WrittenSpeech, AwakeInMemory, FramesByHand, FilesInMemory, GitSettingsInMemory, BrowserInMemory, RepositoryInMemory, BranchesInMemory, PullRequestsInMemory,
     ProgramRunsInMemory, ClockStopped, ServerInMemory, LinesInMemory, RunsInMemory, EvidenceInMemory, CallerInMemory, MergedUnlessDecided, QuestionsInMemory,
-    PreparationsInMemory, CommitsInMemory,
+    CommitsInMemory, TokenFilesInMemory,
   ],
   environments: [Test],
   follows: [Strategy],
   serves: [RealizedOnce],
   context: "A realization kept in memory is what a project's scenarios run in place of the device: it must keep its port's promise.",
+})
+
+/**
+ * What join prepares, in the scenarios
+ * The acts a scenario says a person lacks, then the file of a token the person's actor declares (std 0.68.0).
+ */
+export const PreparedInTheScenarios = binding({
+  owner: "trame", chooses: [PreparationsInMemory, TokenFilePrepared], environments: [Test], follows: [Plugin], serves: [RealizedOnce],
 })
 
 /**
@@ -1381,7 +1390,7 @@ export const HowTheScenariosRun = adr({
     "Strict judgment for the library itself": "a library's warnings are often what its projects decide (a port nobody realizes here)",
   },
   serves: [RealizedOnce],
-  appliedBy: [InMemory, WaitingAsAPersonWould, ScenarioSettings, ReadInTheEngine, FormatsOfTheScenarios, HistoryOfTheScenarios, CompiledByTheEngine],
+  appliedBy: [InMemory, WaitingAsAPersonWould, ScenarioSettings, ReadInTheEngine, FormatsOfTheScenarios, HistoryOfTheScenarios, CompiledByTheEngine, PreparedInTheScenarios],
 })
 
 /**
@@ -1700,5 +1709,57 @@ export const JoinedActByActInMemory = scenario({
       && JSON.stringify(frozen) === JSON.stringify([joining.publish])
       && (newcomer.body as string[]).includes(say.joinNewcomerDeclared(data.stranger, people.module))
       && (newcomer.body as string[]).includes(say.joinProposed(theirs)))
+  },
+})
+
+/**
+ * A person's tokens, on a new machine
+ * Ada, whose actor declares her token on GitHub in a file and another kept by a keychain; the token she types; Bea,
+ * whose token in a file says no path.
+ */
+export const TokenSamples = decision<{ person: PersonAsked; at: string; token: string; pathless: PersonAsked }>({
+  owner: "trame",
+  value: {
+    person: { handle: "ada", identities: {}, keys: [], tokens: { github: { lives: "file", at: ".config/ada/github-token" }, npm: { lives: "keychain" } }, today: "2026-12-29" },
+    at: ".config/ada/github-token",
+    token: "token-typed-by-ada",
+    pathless: { handle: "bea", identities: {}, keys: [], tokens: { github: { lives: "file" } }, today: "2026-12-29" },
+  },
+})
+
+/**
+ * What the scenario of a token's file checks
+ */
+export const TokenChecks = catalog({
+  owner: "trame",
+  language: CommandLanguage,
+  messages: () => ({
+    untyped: () => "a token declared in a file that is not there is asked; typed by nobody, nothing is written",
+    written: () => "typed, it is written where the actor declares it lives, and nothing is asked again",
+    elsewhere: () => "a token kept elsewhere, or declared in a file without a path, is not asked",
+  }),
+})
+
+/**
+ * A token typed where it lives
+ * In memory (std 0.68.0): on a new machine, the file Ada's token on GitHub lives in is not there; join asks it, nobody
+ * types it and nothing is written; she types it and it is written there, then nothing is asked; her other token and
+ * Bea's, without a path, are asked nothing.
+ */
+export const TokenTypedAndWritten = scenario({
+  owner: "trame",
+  verifies: [TokenFilePrepared, TokenFilesInMemory, QuestionsInMemory],
+  env: Test,
+  deps: { preparations: PersonPreparations, questions: QuestionsKept, files: TokenFilesKept, data: TokenSamples, checks: TokenChecks },
+  body: ({ preparations, questions, files, data, checks }) => async (check) => {
+    const [, written] = preparations
+    if (written === undefined) return
+    const { person, at, token, pathless } = data
+    const [writing, ...others] = await written.lacks(person)
+    check(checks.untyped(), !others.length && (await writing?.act())?.done === false && files.read(at) === undefined)
+    questions.give(token)
+    const typed = await writing?.act()
+    check(checks.written(), typed?.done === true && files.read(at) === token && !(await written.lacks(person)).length)
+    check(checks.elsewhere(), !(await written.lacks(pathless)).length)
   },
 })

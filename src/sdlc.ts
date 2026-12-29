@@ -62,7 +62,7 @@ import { TheOperators } from "#std/access"
 import { GitHubWorkflow, type WorkflowSettings } from "#ci/github"
 import { RepositoryApi, RepositoryKept, RepositoryCompared, GitHubCliRepository, RepositoryInMemory } from "#std/repository"
 import type { RepositorySettings, RepositoryState } from "#std/repository"
-import { PlatformMembers, MembersCompared, MembersInMemory, MembersKept, IdentityPlaces, MembersDecided, TokenInAFile, GitConfigOfTheWorkspace, GitConfigWrittenLocally, GitCliCommits, type MemberRight } from "#std/repository"
+import { PlatformMembers, MembersCompared, MembersInMemory, MembersKept, IdentityPlaces, MembersDecided, TokenInAFile, GitConfigOfTheWorkspace, GitConfigWrittenLocally, GitCliCommits, TokenFilePrepared, TokenFileOnTheMachine, type MemberRight } from "#std/repository"
 import { MembersOnGitHub } from "#github/members"
 import { GitHubAccess, TokenOfGitHubsCommandLine, CommitAddressOnGitHub, AddressPrepared, UsersOfGitHubsApi, LoginPrepared, KeyPublishedOnGitHub, JoiningByGitHubsCommandLine } from "#github/access"
 import { SignsAsTheirs, SigningPrepared, KeysOfSshDirectory } from "#signatures/workspace"
@@ -913,18 +913,20 @@ export const GitOfTheWorkspace = binding({ owner: "trame", chooses: [GitConfigOf
 /**
  * Keys and accounts, where the person works
  * Where Trame's commands run, a person's keys are those of their SSH directory (libs/signatures' KeysOfSshDirectory),
- * GitHub's accounts are read from its public API (libs/github's UsersOfGitHubsApi), and a person logs in, and adds a
- * key, by GitHub's command line (libs/github 0.5.0's JoiningByGitHubsCommandLine).
+ * GitHub's accounts are read from its public API (libs/github's UsersOfGitHubsApi), a person logs in, and adds a key,
+ * by GitHub's command line (libs/github 0.5.0's JoiningByGitHubsCommandLine), and a token's file is written in their
+ * home for them alone (std 0.68.0's TokenFileOnTheMachine).
  */
-export const KeysAndAccountsOnTheMachine = binding({ owner: "trame", chooses: [KeysOfSshDirectory, UsersOfGitHubsApi, JoiningByGitHubsCommandLine], environments: [Local], follows: [Adapter] })
+export const KeysAndAccountsOnTheMachine = binding({ owner: "trame", chooses: [KeysOfSshDirectory, UsersOfGitHubsApi, JoiningByGitHubsCommandLine, TokenFileOnTheMachine], environments: [Local], follows: [Adapter] })
 
 /**
  * What a person lacks, prepared where they work
- * Where Trame's commands run, trame join prepares the person's login and token on GitHub (libs/github's LoginPrepared),
+ * Where Trame's commands run, trame join prepares the file a token their actor declares lives in (std's
+ * TokenFilePrepared), the person's login and token on GitHub (libs/github's LoginPrepared),
  * what their workspace lacks to sign as them (libs/signatures' SigningPrepared), their key published on GitHub
  * (libs/github's KeyPublishedOnGitHub), then the address of their commits (libs/github's AddressPrepared).
  */
-export const PreparedWhereTheyWork = binding({ owner: "trame", chooses: [LoginPrepared, SigningPrepared, KeyPublishedOnGitHub, AddressPrepared], environments: [Local], follows: [Plugin] })
+export const PreparedWhereTheyWork = binding({ owner: "trame", chooses: [TokenFilePrepared, LoginPrepared, SigningPrepared, KeyPublishedOnGitHub, AddressPrepared], environments: [Local], follows: [Plugin] })
 
 /**
  * A person joins where they work
@@ -938,6 +940,23 @@ export const JoinedWhereTheyWork = adr({
   rejected: {
     "doctor corrects what it finds": "decided by ghalaax on 28 December: doctor asks, join makes",
     "The key git signs with now declared as theirs": "on a shared machine it is another's (rtx2's is ghalaax's)",
+  },
+  serves: [ExecutableSpecification],
+  appliedBy: [PreparedWhereTheyWork, KeysAndAccountsOnTheMachine],
+})
+
+/**
+ * A person joins on each machine
+ * Decided by ghalaax on 29 December: on a new machine, or a clone made again, trame join makes the workspace ready for
+ * someone already declared, as for a newcomer.
+ */
+export const JoinedOnEachMachine = adr({
+  owner: "trame",
+  context: "A person who changes machine finds their actor declaring a key that machine does not hold and a token in a file that is not there: join made a new key but left it to declare by hand, and doctor only said the token was missing.",
+  consequences: "The key join makes is declared beside those the actor declares already and published on GitHub (libs/signatures 0.7.0's SigningPrepared, KeyPublishedOnGitHub); the keys of other machines are left as they are; a token declared in a file that is not there is asked at the terminal, unseen, and written there for the person alone (std 0.68.0's TokenFilePrepared, TokenFileOnTheMachine), before what needs it.",
+  rejected: {
+    "The keys of other machines retired by join": "decided by ghalaax on 29 December: the person may still work there; retiring a key is their act, later",
+    "join only says where the token goes": "decided by ghalaax on 29 December: one command makes a new machine ready",
   },
   serves: [ExecutableSpecification],
   appliedBy: [PreparedWhereTheyWork, KeysAndAccountsOnTheMachine],

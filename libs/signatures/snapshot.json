@@ -227,9 +227,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "std",
-        "version": "0.67.0",
+        "version": "0.68.0",
         "joins": "library",
-        "at": "../../std/releases/0.67.0"
+        "at": "../../std/releases/0.68.0"
       }
     },
     {
@@ -496,6 +496,19 @@
       }
     },
     {
+      "id": "releases.R0_7_0",
+      "kind": "release",
+      "title": "Version 0.7.0",
+      "fields": {
+        "owner": "trame",
+        "version": "0.7.0",
+        "date": "2026-12-29",
+        "what": "trame join on a new machine: the key SigningPrepared makes is declared beside the keys the actor declares already, which stay as they are",
+        "fingerprint": "79faca66a98028c7",
+        "language": "shared"
+      }
+    },
+    {
       "id": "scenarios.EveryWayChecked",
       "kind": "binding",
       "title": "Every way checked",
@@ -709,7 +722,7 @@
       "id": "sdlc.NextVersion",
       "kind": "shipment",
       "title": "The next version",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "target": "version"
@@ -757,7 +770,7 @@
       "id": "sdlc.OnNpm",
       "kind": "shipment",
       "title": "On npm",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "target": "npm"
@@ -875,7 +888,7 @@
       "id": "sdlc.TheLibrary",
       "kind": "artifact",
       "title": "The library of signatures",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "path": "src",
@@ -1524,7 +1537,6 @@
           "signing": "seals.GitSigning",
           "commits": "workspace.SignedCommits",
           "place": "workspace.NewSigningKey",
-          "counts": "std/algebra.Counts",
           "say": "workspace.PreparationWords"
         },
         "body": "(function)"
@@ -2067,6 +2079,21 @@
     },
     {
       "from": "releases.R0_6_0",
+      "to": "product.VersionsThatHold",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_7_0",
+      "to": "product.KeysAsPublished",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_7_0",
+      "to": "product.SealedAsChosen",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_7_0",
       "to": "product.VersionsThatHold",
       "kind": "serves"
     },

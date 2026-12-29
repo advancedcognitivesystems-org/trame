@@ -109,3 +109,16 @@ export const R0_6_0 = release({
   language: "shared",
   serves: [KeysAsPublished, SealedAsChosen, VersionsThatHold],
 })
+
+/**
+ * Version 0.7.0
+ */
+export const R0_7_0 = release({
+  owner: "trame",
+  version: "0.7.0",
+  date: "2026-12-29",
+  what: "trame join on a new machine: the key SigningPrepared makes is declared beside the keys the actor declares already, which stay as they are",
+  fingerprint: "79faca66a98028c7",
+  language: "shared",
+  serves: [KeysAsPublished, SealedAsChosen, VersionsThatHold],
+})

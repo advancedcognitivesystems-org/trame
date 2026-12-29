@@ -1006,3 +1006,16 @@ export const R0_67_0 = release({
   language: "shared",
   serves: [CallersNamed, ChosenCommands, CitedNotCopied, KnownDesigns, RealizedOnce, SharedOperations, SharedRules, VersionsThatHold],
 })
+
+/**
+ * Version 0.68.0
+ */
+export const R0_68_0 = release({
+  owner: "trame",
+  version: "0.68.0",
+  date: "2026-12-29",
+  what: "trame join on a new machine: a secret asked unseen at the terminal (Questions.secret, TerminalKeys); a token declared in a file that is not there asked and written there for the person alone (TokenFilePrepared, TokenFiles, TokenFileOnTheMachine, PrivateModes; ADR TokenTypedWhereItLives)",
+  fingerprint: "7b6efc476950a7b5",
+  language: "shared",
+  serves: [CallersNamed, ChosenCommands, CitedNotCopied, KnownDesigns, RealizedOnce, SharedOperations, SharedRules, VersionsThatHold],
+})

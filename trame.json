@@ -37,12 +37,12 @@
       "version": "0.4.8"
     },
     "signatures": {
-      "at": "libs/signatures/releases/0.6.0",
-      "version": "0.6.0"
+      "at": "libs/signatures/releases/0.7.0",
+      "version": "0.7.0"
     },
     "std": {
-      "at": "std/releases/0.67.0",
-      "version": "0.67.0"
+      "at": "std/releases/0.68.0",
+      "version": "0.68.0"
     }
   },
   "engine": "generations/g188"

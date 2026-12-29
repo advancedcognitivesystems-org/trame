@@ -278,9 +278,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "std",
-        "version": "0.67.0",
+        "version": "0.68.0",
         "joins": "library",
-        "at": "../../std/releases/0.67.0"
+        "at": "../../std/releases/0.68.0"
       },
       "diagnostics": []
     },
@@ -586,6 +586,21 @@
       "diagnostics": []
     },
     {
+      "id": "releases.R0_7_0",
+      "kind": "release",
+      "title": "Version 0.7.0",
+      "source": "src/releases.ts:116",
+      "fields": {
+        "owner": "trame",
+        "version": "0.7.0",
+        "date": "2026-12-29",
+        "what": "trame join on a new machine: the key SigningPrepared makes is declared beside the keys the actor declares already, which stay as they are",
+        "fingerprint": "79faca66a98028c7",
+        "language": "shared"
+      },
+      "diagnostics": []
+    },
+    {
       "id": "scenarios.EveryWayChecked",
       "kind": "binding",
       "title": "Every way checked",
@@ -866,7 +881,7 @@
       "kind": "shipment",
       "title": "The next version",
       "source": "src/sdlc.ts:82",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "target": "version"
@@ -1019,9 +1034,7 @@
           "workspace.WorkspaceWords"
         ]
       },
-      "diagnostics": [
-        "warning: To ship: The library of signatures is unknown"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.NpmSettings",
@@ -1074,7 +1087,7 @@
       "kind": "shipment",
       "title": "On npm",
       "source": "src/sdlc.ts:146",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "target": "npm"
@@ -1161,9 +1174,7 @@
           "workspace.WorkspaceWords"
         ]
       },
-      "diagnostics": [
-        "warning: To ship: The library of signatures is unknown"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.OurWayOfMerging",
@@ -1305,7 +1316,7 @@
       "kind": "artifact",
       "title": "The library of signatures",
       "source": "src/sdlc.ts:29",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "path": "src",
@@ -1319,11 +1330,9 @@
       },
       "result": {
         "path": "src",
-        "code": "34c96e5f"
+        "code": "8e393917"
       },
-      "diagnostics": [
-        "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.VersionMode",
@@ -1881,7 +1890,7 @@
       "id": "workspace.KeyFilesOfTheScenarios",
       "kind": "binding",
       "title": "Key files in the scenarios",
-      "source": "src/workspace.ts:351",
+      "source": "src/workspace.ts:349",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1945,7 +1954,7 @@
       "id": "workspace.PreparationChecks",
       "kind": "catalog",
       "title": "What the scenario of the preparation checks",
-      "source": "src/workspace.ts:368",
+      "source": "src/workspace.ts:366",
       "fields": {
         "owner": "trame",
         "messages": "(function)"
@@ -1956,7 +1965,7 @@
       "id": "workspace.PreparationsOfTheScenarios",
       "kind": "binding",
       "title": "What prepares a person, in the scenarios",
-      "source": "src/workspace.ts:360",
+      "source": "src/workspace.ts:358",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -2035,7 +2044,7 @@
       "id": "workspace.SigningPrepared",
       "kind": "function",
       "title": "What a workspace lacks to sign as its person",
-      "source": "src/workspace.ts:312",
+      "source": "src/workspace.ts:311",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -2047,7 +2056,6 @@
           "signing": "seals.GitSigning",
           "commits": "workspace.SignedCommits",
           "place": "workspace.NewSigningKey",
-          "counts": "std/algebra.Counts",
           "say": "workspace.PreparationWords"
         },
         "body": "(function)"
@@ -2123,7 +2131,7 @@
       "id": "workspace.WorkspacePreparedToSign",
       "kind": "scenario",
       "title": "A workspace prepared to sign as its person",
-      "source": "src/workspace.ts:385",
+      "source": "src/workspace.ts:383",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -2154,7 +2162,7 @@
           "status": "passed"
         },
         {
-          "name": "where the machine holds none of their keys, one is made and git signs with it, never the key git signed with",
+          "name": "where the machine holds none of their keys, one is made and git signs with it, never the key git signed with, declared beside those their actor declares",
           "status": "passed"
         },
         {
@@ -2817,6 +2825,21 @@
     },
     {
       "from": "releases.R0_6_0",
+      "to": "product.VersionsThatHold",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_7_0",
+      "to": "product.KeysAsPublished",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_7_0",
+      "to": "product.SealedAsChosen",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_7_0",
       "to": "product.VersionsThatHold",
       "kind": "serves"
     },
@@ -4033,11 +4056,6 @@
     {
       "from": "workspace.SigningPrepared",
       "to": "workspace.NewSigningKey",
-      "kind": "deps"
-    },
-    {
-      "from": "workspace.SigningPrepared",
-      "to": "std/algebra.Counts",
       "kind": "deps"
     },
     {

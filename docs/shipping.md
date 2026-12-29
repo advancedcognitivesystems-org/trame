@@ -27,7 +27,7 @@ A shipment ships when it has obligations and every one of them holds: an obligat
 - Data: 1
 
 - Owner: trame
-- Parameters: `counts` ← [Counts](../std/releases/0.67.0/docs/algebra.md#Counts)
+- Parameters: `counts` ← [Counts](../std/releases/0.68.0/docs/algebra.md#Counts)
 - Refines: [A specification that runs](product.md#ExecutableSpecification)
 - Served by: [The actor a name speaks for](commands.md#ActorNamed), [Evidence brought back](commands.md#EvidenceBringing), [Evidence given](commands.md#EvidenceGiving), [Record evidence](commands.md#RecordEvidence), [Ship](commands.md#Ship)
 - Used by: [Ship](commands.md#Ship)
@@ -124,7 +124,7 @@ What the scenarios ran of each node measured, as evidence of the actor who asked
 - Data: 4
 
 - Owner: trame
-- Parameters: `layout` ← [Project layout](conventions.md#Layout) · `records` ← [Where measures are kept](#MeasureRecords) · `reading` ← [File reading](architecture.md#FileReading) · `paths` ← [Paths](architecture.md#Paths) · `encodings` ← [Node.js character encodings](../std/releases/0.67.0/docs/system.md#NodeEncodings) · `json` ← [JSON formatting](../std/releases/0.67.0/docs/text.md#JsonFormatting) · `counts` ← [Counts](../std/releases/0.67.0/docs/algebra.md#Counts) · `messages` ← [Messages of the commands](messages.md#CommandMessages)
+- Parameters: `layout` ← [Project layout](conventions.md#Layout) · `records` ← [Where measures are kept](#MeasureRecords) · `reading` ← [File reading](architecture.md#FileReading) · `paths` ← [Paths](architecture.md#Paths) · `encodings` ← [Node.js character encodings](../std/releases/0.68.0/docs/system.md#NodeEncodings) · `json` ← [JSON formatting](../std/releases/0.68.0/docs/text.md#JsonFormatting) · `counts` ← [Counts](../std/releases/0.68.0/docs/algebra.md#Counts) · `messages` ← [Messages of the commands](messages.md#CommandMessages)
 - Body: `./code/commands/measure-records.ts` (typescript)
 - Effects: read
 - Serves: [A specification that runs](product.md#ExecutableSpecification)
@@ -145,7 +145,7 @@ What trame ship gives a program it runs (one that produces, checks or deploys) o
 - Data: 4
 
 - Owner: trame
-- Parameters: `line` ← [Trame's commands](conventions.md#TrameCommands) · `long` ← [Long options](../std/releases/0.67.0/docs/tooling.md#LongOptions)
+- Parameters: `line` ← [Trame's commands](conventions.md#TrameCommands) · `long` ← [Long options](../std/releases/0.68.0/docs/tooling.md#LongOptions)
 - Body: `./code/commands/program-person.ts` (typescript)
 - Serves: [A specification that runs](product.md#ExecutableSpecification)
 - Verified by: [A program given the person who ships](command-scenarios.md#ProgramsGivenThePerson)
@@ -164,7 +164,7 @@ What trame ship and trame evidence share: the fingerprint of an artefact on disk
 - Data: 6
 
 - Owner: trame
-- Parameters: `layout` ← [Project layout](conventions.md#Layout) · `records` ← [Where the SDLC's evidence is kept](#ShippingRecords) · `reading` ← [File reading](architecture.md#FileReading) · `paths` ← [Paths](architecture.md#Paths) · `hashing` ← [Hashing](architecture.md#Hashing) · `sha256` ← [SHA-256](../std/releases/0.67.0/docs/algorithms.md#Sha256) · `encodings` ← [Node.js character encodings](../std/releases/0.67.0/docs/system.md#NodeEncodings) · `json` ← [JSON formatting](../std/releases/0.67.0/docs/text.md#JsonFormatting) · `fingerprints` ← [Fingerprints](engine.md#Fingerprints)
+- Parameters: `layout` ← [Project layout](conventions.md#Layout) · `records` ← [Where the SDLC's evidence is kept](#ShippingRecords) · `reading` ← [File reading](architecture.md#FileReading) · `paths` ← [Paths](architecture.md#Paths) · `hashing` ← [Hashing](architecture.md#Hashing) · `sha256` ← [SHA-256](../std/releases/0.68.0/docs/algorithms.md#Sha256) · `encodings` ← [Node.js character encodings](../std/releases/0.68.0/docs/system.md#NodeEncodings) · `json` ← [JSON formatting](../std/releases/0.68.0/docs/text.md#JsonFormatting) · `fingerprints` ← [Fingerprints](engine.md#Fingerprints)
 - Body: `./code/commands/sdlc-evidence.ts` (typescript)
 - Effects: read
 - Serves: [A specification that runs](product.md#ExecutableSpecification)
@@ -187,7 +187,7 @@ What a runner elsewhere (a service of continuous integration, a script) needs to
 - Answer: 1
 
 - Owner: trame
-- Parameters: `line` ← [Trame's commands](conventions.md#TrameCommands) · `project` ← [Project](engine.md#Project) · `lying` ← [Where the packages a project reads lie](engine.md#PackagesWhereTheyLie) · `layout` ← [Project layout](conventions.md#Layout) · `reading` ← [File reading](architecture.md#FileReading) · `paths` ← [Paths](architecture.md#Paths) · `encodings` ← [Node.js character encodings](../std/releases/0.67.0/docs/system.md#NodeEncodings) · `values` ← [Types of values](../std/releases/0.67.0/docs/algebra.md#ValueTypes) · `sequences` ← [Sequences](../std/releases/0.67.0/docs/algebra.md#Sequences) · `posix` ← [POSIX signals and errors](../std/releases/0.67.0/docs/system.md#Posix) · `formats` ← [Formats of an answer](../std/releases/0.67.0/docs/tooling.md#AnswerFormats) · `media` ← [Media types](../std/releases/0.67.0/docs/web.md#MediaTypes) · `long` ← [Long options](../std/releases/0.67.0/docs/tooling.md#LongOptions) · `standard` ← [The options of every command](../std/releases/0.67.0/docs/tooling.md#StandardOptions)
+- Parameters: `line` ← [Trame's commands](conventions.md#TrameCommands) · `project` ← [Project](engine.md#Project) · `lying` ← [Where the packages a project reads lie](engine.md#PackagesWhereTheyLie) · `layout` ← [Project layout](conventions.md#Layout) · `reading` ← [File reading](architecture.md#FileReading) · `paths` ← [Paths](architecture.md#Paths) · `encodings` ← [Node.js character encodings](../std/releases/0.68.0/docs/system.md#NodeEncodings) · `values` ← [Types of values](../std/releases/0.68.0/docs/algebra.md#ValueTypes) · `sequences` ← [Sequences](../std/releases/0.68.0/docs/algebra.md#Sequences) · `posix` ← [POSIX signals and errors](../std/releases/0.68.0/docs/system.md#Posix) · `formats` ← [Formats of an answer](../std/releases/0.68.0/docs/tooling.md#AnswerFormats) · `media` ← [Media types](../std/releases/0.68.0/docs/web.md#MediaTypes) · `long` ← [Long options](../std/releases/0.68.0/docs/tooling.md#LongOptions) · `standard` ← [The options of every command](../std/releases/0.68.0/docs/tooling.md#StandardOptions)
 - Body: `./code/commands/run-plan.ts` (typescript)
 - Effects: asynchronous, read
 - Serves: [A specification that runs](product.md#ExecutableSpecification)
@@ -208,15 +208,15 @@ In [Local](architecture.md#Local), [Test](architecture.md#Test):
 
 | Port | Answered by | Which is |
 |---|---|---|
-| [The checks of seals](../libs/signatures/releases/0.6.0/docs/seals.md#SealChecks) | [Attribution, checked](../libs/signatures/releases/0.6.0/docs/seals.md#AttributionCheck) | an implementation |
-| [The checks of seals](../libs/signatures/releases/0.6.0/docs/seals.md#SealChecks) | [SSH signatures, checked](../libs/signatures/releases/0.6.0/docs/seals.md#SshSignatureCheck) | an implementation |
+| [The checks of seals](../libs/signatures/releases/0.7.0/docs/seals.md#SealChecks) | [Attribution, checked](../libs/signatures/releases/0.7.0/docs/seals.md#AttributionCheck) | an implementation |
+| [The checks of seals](../libs/signatures/releases/0.7.0/docs/seals.md#SealChecks) | [SSH signatures, checked](../libs/signatures/releases/0.7.0/docs/seals.md#SshSignatureCheck) | an implementation |
 
 Context: 
 
 - Decided by: trame
-- Chooses: [Attribution, checked](../libs/signatures/releases/0.6.0/docs/seals.md#AttributionCheck), [SSH signatures, checked](../libs/signatures/releases/0.6.0/docs/seals.md#SshSignatureCheck)
+- Chooses: [Attribution, checked](../libs/signatures/releases/0.7.0/docs/seals.md#AttributionCheck), [SSH signatures, checked](../libs/signatures/releases/0.7.0/docs/seals.md#SshSignatureCheck)
 - In: [Local](architecture.md#Local), [Test](architecture.md#Test)
-- Follows: [Plugin](../std/releases/0.67.0/docs/patterns.md#Plugin)
+- Follows: [Plugin](../std/releases/0.68.0/docs/patterns.md#Plugin)
 - Serves: [A specification that runs](product.md#ExecutableSpecification)
 - Applies: [Evidence is sealed as its project chooses](principles.md#EvidenceSealed)
 
@@ -232,14 +232,14 @@ In [Local](architecture.md#Local):
 
 | Port | Answered by | Which is |
 |---|---|---|
-| [The key at hand](../libs/signatures/releases/0.6.0/docs/seals.md#SigningKeys) | [Git's key for signing](../libs/signatures/releases/0.6.0/docs/seals.md#GitSigningKey) | an implementation |
+| [The key at hand](../libs/signatures/releases/0.7.0/docs/seals.md#SigningKeys) | [Git's key for signing](../libs/signatures/releases/0.7.0/docs/seals.md#GitSigningKey) | an implementation |
 
 Context: 
 
 - Decided by: trame
-- Chooses: [Git's key for signing](../libs/signatures/releases/0.6.0/docs/seals.md#GitSigningKey)
+- Chooses: [Git's key for signing](../libs/signatures/releases/0.7.0/docs/seals.md#GitSigningKey)
 - In: [Local](architecture.md#Local)
-- Follows: [Adapter](../std/releases/0.67.0/docs/patterns.md#Adapter)
+- Follows: [Adapter](../std/releases/0.68.0/docs/patterns.md#Adapter)
 - Serves: [A specification that runs](product.md#ExecutableSpecification)
 - Applies: [Evidence is sealed as its project chooses](principles.md#EvidenceSealed)
 
@@ -255,14 +255,14 @@ In [Test](architecture.md#Test):
 
 | Port | Answered by | Which is |
 |---|---|---|
-| [The key a scenario gives](../libs/signatures/releases/0.6.0/docs/seals.md#KeysKept), [The key at hand](../libs/signatures/releases/0.6.0/docs/seals.md#SigningKeys) | [The key at hand, in memory](../libs/signatures/releases/0.6.0/docs/seals.md#KeyInMemory) | a function |
+| [The key a scenario gives](../libs/signatures/releases/0.7.0/docs/seals.md#KeysKept), [The key at hand](../libs/signatures/releases/0.7.0/docs/seals.md#SigningKeys) | [The key at hand, in memory](../libs/signatures/releases/0.7.0/docs/seals.md#KeyInMemory) | a function |
 
 Context: 
 
 - Decided by: trame
-- Chooses: [The key at hand, in memory](../libs/signatures/releases/0.6.0/docs/seals.md#KeyInMemory)
+- Chooses: [The key at hand, in memory](../libs/signatures/releases/0.7.0/docs/seals.md#KeyInMemory)
 - In: [Test](architecture.md#Test)
-- Follows: [Strategy](../std/releases/0.67.0/docs/patterns.md#Strategy)
+- Follows: [Strategy](../std/releases/0.68.0/docs/patterns.md#Strategy)
 - Serves: [A specification that runs](product.md#ExecutableSpecification)
 - Applies: [Evidence is sealed as its project chooses](principles.md#EvidenceSealed)
 
@@ -276,20 +276,20 @@ libs/signatures' command keys where Trame's commands run, the keys of the reposi
 
 In [Local](architecture.md#Local):
 
-Takes [Keys checked on a machine](../libs/signatures/releases/0.6.0/docs/published.md#KeysCheckedOnAMachine), and what it chooses:
+Takes [Keys checked on a machine](../libs/signatures/releases/0.7.0/docs/published.md#KeysCheckedOnAMachine), and what it chooses:
 
 | Port | Answered by | Which is |
 |---|---|---|
-| the command keys | [Keys](../libs/signatures/releases/0.6.0/docs/published.md#KeysOfTheActors) | a command of a library |
-| [Where keys are published](../libs/signatures/releases/0.6.0/docs/published.md#PublishedKeys) | [Signing keys on GitHub](../libs/signatures/releases/0.6.0/docs/published.md#SigningKeysOnGitHub) | an implementation |
+| the command keys | [Keys](../libs/signatures/releases/0.7.0/docs/published.md#KeysOfTheActors) | a command of a library |
+| [Where keys are published](../libs/signatures/releases/0.7.0/docs/published.md#PublishedKeys) | [Signing keys on GitHub](../libs/signatures/releases/0.7.0/docs/published.md#SigningKeysOnGitHub) | an implementation |
 
 Context: The repository's people are known on GitHub, which publishes the SSH keys each one signs with: a key declared on an actor is one of them.
 
 - Decided by: trame
-- Chooses: [Keys](../libs/signatures/releases/0.6.0/docs/published.md#KeysOfTheActors), [Signing keys on GitHub](../libs/signatures/releases/0.6.0/docs/published.md#SigningKeysOnGitHub)
-- Takes: [Keys checked on a machine](../libs/signatures/releases/0.6.0/docs/published.md#KeysCheckedOnAMachine)
+- Chooses: [Keys](../libs/signatures/releases/0.7.0/docs/published.md#KeysOfTheActors), [Signing keys on GitHub](../libs/signatures/releases/0.7.0/docs/published.md#SigningKeysOnGitHub)
+- Takes: [Keys checked on a machine](../libs/signatures/releases/0.7.0/docs/published.md#KeysCheckedOnAMachine)
 - In: [Local](architecture.md#Local)
-- Follows: [Plugin](../std/releases/0.67.0/docs/patterns.md#Plugin)
+- Follows: [Plugin](../std/releases/0.68.0/docs/patterns.md#Plugin)
 - Serves: [A specification that runs](product.md#ExecutableSpecification)
 - Applies: [Evidence is sealed as its project chooses](principles.md#EvidenceSealed)
 
@@ -305,15 +305,15 @@ In [Local](architecture.md#Local):
 
 | Port | Answered by | Which is |
 |---|---|---|
-| [Signatures](../libs/signatures/releases/0.6.0/docs/seals.md#Signatures) | [Attribution](../libs/signatures/releases/0.6.0/docs/seals.md#Attribution) | an implementation |
-| [Signatures](../libs/signatures/releases/0.6.0/docs/seals.md#Signatures) | [Signed by SSH key](../libs/signatures/releases/0.6.0/docs/seals.md#SshSignatures) | an implementation |
+| [Signatures](../libs/signatures/releases/0.7.0/docs/seals.md#Signatures) | [Attribution](../libs/signatures/releases/0.7.0/docs/seals.md#Attribution) | an implementation |
+| [Signatures](../libs/signatures/releases/0.7.0/docs/seals.md#Signatures) | [Signed by SSH key](../libs/signatures/releases/0.7.0/docs/seals.md#SshSignatures) | an implementation |
 
 Context: A person who signs their commits with an SSH key signs their evidence with it; an agent or a runner holds no durable key.
 
 - Decided by: trame
-- Chooses: [Signed by SSH key](../libs/signatures/releases/0.6.0/docs/seals.md#SshSignatures), [Attribution](../libs/signatures/releases/0.6.0/docs/seals.md#Attribution)
+- Chooses: [Signed by SSH key](../libs/signatures/releases/0.7.0/docs/seals.md#SshSignatures), [Attribution](../libs/signatures/releases/0.7.0/docs/seals.md#Attribution)
 - In: [Local](architecture.md#Local)
-- Follows: [Plugin](../std/releases/0.67.0/docs/patterns.md#Plugin)
+- Follows: [Plugin](../std/releases/0.68.0/docs/patterns.md#Plugin)
 - Serves: [A specification that runs](product.md#ExecutableSpecification)
 - Applies: [Evidence is sealed as its project chooses](principles.md#EvidenceSealed)
 
@@ -329,13 +329,13 @@ In [Test](architecture.md#Test):
 
 | Port | Answered by | Which is |
 |---|---|---|
-| [Signatures](../libs/signatures/releases/0.6.0/docs/seals.md#Signatures) | [Attribution](../libs/signatures/releases/0.6.0/docs/seals.md#Attribution) | an implementation |
+| [Signatures](../libs/signatures/releases/0.7.0/docs/seals.md#Signatures) | [Attribution](../libs/signatures/releases/0.7.0/docs/seals.md#Attribution) | an implementation |
 
 Context: 
 
 - Decided by: trame
-- Chooses: [Attribution](../libs/signatures/releases/0.6.0/docs/seals.md#Attribution)
+- Chooses: [Attribution](../libs/signatures/releases/0.7.0/docs/seals.md#Attribution)
 - In: [Test](architecture.md#Test)
-- Follows: [Plugin](../std/releases/0.67.0/docs/patterns.md#Plugin)
+- Follows: [Plugin](../std/releases/0.68.0/docs/patterns.md#Plugin)
 - Serves: [A specification that runs](product.md#ExecutableSpecification)
 - Applies: [Evidence is sealed as its project chooses](principles.md#EvidenceSealed)
