@@ -1,6 +1,6 @@
 # Switches
 
-*Every branch of the product's code (each if, conditional expression, switch, logical operator outside a condition and catch), classed by what decides it, as of 29 December 2026. A word of a decision compared is a way of doing chosen inside a body: a strategy hidden there, refused until it is a strategy of a port that a binding chooses. The others are catalogued, the classes the product's scenarios must run both ways first.*
+*Every branch of the product's code (each if, conditional expression, switch, logical operator outside a condition and catch), classed by what decides it, as of 30 December 2026. A word of a decision compared is a way of doing chosen inside a body: a strategy hidden there, refused until it is a strategy of a port that a binding chooses. The others are catalogued, the classes the product's scenarios must run both ways first.*
 
 > **107 branches in 15 bodies; 0 strategies hidden**
 
@@ -21,7 +21,7 @@ A decided value against what the body receives or is answered: a rule of the pro
 
 | Node | Place | Test | Condition | Decided by | Run by the scenarios |
 |---|---|---|---|---|---|
-| [A person's signing key, published on GitHub](access.md#KeyPublishedOnGitHub) | `src/access.ts:390` | a truth | `(await github.addSigningKey(read.token, publicFile, title.title))` | [GitHub, for a person who joins](access.md#GitHubForJoining), [The key at hand](../.trame/signatures/docs/seals.md#SigningKeys), [Where a token lives](../.trame/std/docs/repository.md#TokenPlaces), [What a signing key is called on GitHub](access.md#SigningKeyTitle) | not measured |
+| [A person's signing key, published on GitHub](access.md#KeyPublishedOnGitHub) | `src/access.ts:391` | a truth | `(await github.addSigningKey(read.token, publicFile, title.title))` | [GitHub, for a person who joins](access.md#GitHubForJoining), [The key at hand](../.trame/signatures/docs/seals.md#SigningKeys), [Where a token lives](../.trame/std/docs/repository.md#TokenPlaces), [What a signing key is called on GitHub](access.md#SigningKeyTitle) | not measured |
 | [GitHub's command line, for runs](repository.md#GitHubCliRuns) | `src/code/github-cli-runs.ts:47` | a truth | `!(await ends([gh.run, gh.download, run, gh.repo, repository, gh.pattern, pattern, gh.dir, dir]))` | [The artefact that keeps a shipment's evidence](../.trame/std/docs/repository.md#EvidenceArtefacts) | not measured |
 
 <a id="business"></a>

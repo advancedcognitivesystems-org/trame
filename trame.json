@@ -17,8 +17,8 @@
       "version": "0.11.0"
     },
     "github": {
-      "at": "libs/github/releases/0.6.0",
-      "version": "0.6.0"
+      "at": "libs/github/releases/0.7.0",
+      "version": "0.7.0"
     },
     "judgment": {
       "at": "libs/judgment/releases/0.8.0",
@@ -41,8 +41,8 @@
       "version": "0.7.0"
     },
     "std": {
-      "at": "std/releases/0.69.0",
-      "version": "0.69.0"
+      "at": "std/releases/0.70.0",
+      "version": "0.70.0"
     }
   },
   "engine": "generations/g189"

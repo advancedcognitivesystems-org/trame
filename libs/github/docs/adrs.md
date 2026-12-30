@@ -1,6 +1,6 @@
 # Architecture decisions
 
-*The choices that shape the product without being values, in force on 29 December 2026: why each was taken, what was rejected, and the nodes that apply it.*
+*The choices that shape the product without being values, in force on 30 December 2026: why each was taken, what was rejected, and the nodes that apply it.*
 
 > **10 architecture decisions, 6 held by the nodes that apply them**
 
@@ -23,7 +23,7 @@
 
 ### A person's access, asked of GitHub by its command line
 
-`AccessByGitHubsCommandLine` · `src/access.ts:121` · published
+`AccessByGitHubsCommandLine` · `src/access.ts:122` · published
 
 What a person's token may do on GitHub is GitHub's to say: its command line asks it with the token, as std's adapters of GitHub do.
 
@@ -44,7 +44,7 @@ Consequences: GitHubAccess asks GitHub's API by gh, with the token read where th
 
 ### Commits that GitHub shows verified
 
-`CommitsVerifiedByTheirAddress` · `src/access.ts:247` · status: **held** · published
+`CommitsVerifiedByTheirAddress` · `src/access.ts:248` · status: **held** · published
 
 Decided by ghalaax on 28 December: the address of a person's commits is the one GitHub gives their account, unless their actor declares another.
 
@@ -65,7 +65,7 @@ Consequences: CommitAddressOnGitHub reads the address git gives the person's com
 
 ### Joined on GitHub
 
-`JoinedOnGitHub` · `src/access.ts:402` · status: **held** · published
+`JoinedOnGitHub` · `src/access.ts:403` · status: **held** · published
 
 Decided by ghalaax on 28 December, with trame join: a person's login, token and signing key on GitHub are declared and published as they join.
 
@@ -154,7 +154,7 @@ Consequences: libs/github holds GitHub's adapters of std's ports (GitHubCliRepos
 
 ### Played in memory
 
-`PlayedInMemory` · `src/scenarios.ts:152` · status: **held** · published
+`PlayedInMemory` · `src/scenarios.ts:153` · status: **held** · published
 
 GitHub answers only on the network, and a person's git is theirs: the scenarios say both.
 
@@ -174,7 +174,7 @@ Consequences: The scenarios choose UsersInMemory and std's GitSettingsInMemory i
 
 ### Joined on GitHub, played in memory
 
-`JoiningPlayedInMemory` · `src/scenarios.ts:336` · status: **held** · published
+`JoiningPlayedInMemory` · `src/scenarios.ts:337` · status: **held** · published
 
 Decided on 28 December: what join prepares on GitHub is played on gh as a scenario keeps it.
 

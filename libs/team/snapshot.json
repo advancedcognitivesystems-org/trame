@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "nodes": [
     {
       "id": "packages.ContinuousIntegration",
@@ -480,9 +480,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "std",
-        "version": "0.69.0",
+        "version": "0.70.0",
         "joins": "library",
-        "at": "../../std/releases/0.69.0"
+        "at": "../../std/releases/0.70.0"
       }
     },
     {

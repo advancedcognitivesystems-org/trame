@@ -83,3 +83,16 @@ export const R0_6_0 = release({
   language: "shared",
   serves: [GitHubAProvider],
 })
+
+/**
+ * Version 0.7.0
+ */
+export const R0_7_0 = release({
+  owner: "trame",
+  version: "0.7.0",
+  date: "2026-12-30",
+  what: "gh's login renews the token it holds: TokenOfGitHubsCommandLine says so (std 0.70.0's TokenPlace.renews), and GitHubAccess hands it to AccessJudged, which leaves aside the end of the moment's token",
+  fingerprint: "f676af05e36972a6",
+  language: "shared",
+  serves: [GitHubAProvider],
+})

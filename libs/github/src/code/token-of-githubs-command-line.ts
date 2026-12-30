@@ -7,6 +7,8 @@ import type { TokenOfGitHubsCommandLine } from "../access"
 
 const body: BodyOf<typeof TokenOfGitHubsCommandLine> = ({ api, tokens, cli, events, exit, texts, say }) => ({
   place: api.program,
+  // gh refreshes an expiring token it holds before its end (libs/github 0.7.0): its end is the moment's token's.
+  renews: true,
   read: (_platform: string, _at: string | undefined) =>
     new Promise((done) => {
       const child = spawn(api.program, [tokens.auth, tokens.token], { stdio: [cli.ignore, cli.pipe, cli.ignore] })

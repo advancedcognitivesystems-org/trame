@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-29",
+  "generated": "2026-12-30",
   "nodes": [
     {
       "id": "approvals.ExampleShapeAmendmentApproval",
@@ -7574,10 +7574,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "github",
-        "version": "0.6.0",
+        "version": "0.7.0",
         "joins": "library",
         "from": "path",
-        "at": "libs/github/releases/0.6.0"
+        "at": "libs/github/releases/0.7.0"
       },
       "diagnostics": []
     },
@@ -7773,10 +7773,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "std",
-        "version": "0.69.0",
+        "version": "0.70.0",
         "joins": "library",
         "from": "path",
-        "at": "std/releases/0.69.0"
+        "at": "std/releases/0.70.0"
       },
       "diagnostics": []
     },
@@ -9775,7 +9775,7 @@
       "kind": "adr",
       "title": "A version ships through the graph",
       "source": "src/principles.ts:527",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "context": "Two products ship differently (a page placed where it is served, an engine frozen into a generation) and their pipelines lived in scripts and in their authors' heads: nothing said what had been checked, by whom, on which version, nor why a version could go.",
@@ -14501,15 +14501,17 @@
       "kind": "check",
       "title": "The person's access is asked",
       "source": "src/sdlc.ts:901",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "command": "doctor"
       },
       "result": {
-        "code": "8942282d"
+        "code": "124f3489"
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: Checked on another build of its artefacts, by another version of its program or another engine: to check again"
+      ]
     },
     {
       "id": "sdlc.Administrators",
@@ -16137,7 +16139,8 @@
         "warning: To ship: The engine is unknown",
         "warning: To ship: The keys our people declare are those GitHub publishes is unknown",
         "warning: To ship: The machine has what Trame needs is unknown",
-        "warning: To ship: trame plan runs in the engine is unknown"
+        "warning: To ship: trame plan runs in the engine is unknown",
+        "warning: To ship: The person's access is asked is unknown"
       ]
     },
     {
@@ -16239,7 +16242,7 @@
         "command": "doctor"
       },
       "result": {
-        "code": "8942282d"
+        "code": "124f3489"
       },
       "diagnostics": [
         "warning: Checked on another build of its artefacts, by another version of its program or another engine: to check again"
@@ -16536,7 +16539,7 @@
       "kind": "shipment",
       "title": "The next generation",
       "source": "src/sdlc.ts:1017",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "target": "generation"
@@ -17487,7 +17490,9 @@
           "sdlc.NextGeneration"
         ]
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: To ship: The person's access is asked is unknown"
+      ]
     },
     {
       "id": "sdlc.NpmSet",
@@ -20170,7 +20175,7 @@
       "kind": "function",
       "title": "The rights Trame's roles give on its repository",
       "source": "src/sdlc.ts:852",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -20657,7 +20662,7 @@
       },
       "result": {
         "path": "src",
-        "code": "67a6f39e"
+        "code": "82fd337b"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"

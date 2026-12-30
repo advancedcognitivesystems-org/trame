@@ -1,16 +1,16 @@
 # Timeline
 
-*What comes into force, stops or reaches its deadline, around 29 December 2026.*
+*What comes into force, stops or reaches its deadline, around 30 December 2026.*
 
 ```mermaid
 gantt
   dateFormat YYYY-MM-DD
   axisFormat %d.%m
-  title Around 29 December 2026
+  title Around 30 December 2026
   section ghalaax's signing key
-    In force : 2026-12-21, 2027-01-28
+    In force : 2026-12-21, 2027-01-29
   section Date of the graph
-    29 December 2026 : milestone, 2026-12-29, 0d
+    30 December 2026 : milestone, 2026-12-30, 0d
 ```
 
 *The bars are the periods of validity, and the marks are the deadlines and reviews. The line marks the date of the graph.*

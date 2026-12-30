@@ -1,6 +1,6 @@
 # Snapshot
 
-*The exact state expected on 29 December 2026, without history: the values in force, without the amendments that produced them.*
+*The exact state expected on 30 December 2026, without history: the values in force, without the amendments that produced them.*
 
 ## GitHub · Access
 
@@ -290,9 +290,9 @@ Package · `StandardLibrary`
 
 - Owner: trame
 - Name: std
-- Version: 0.69.0
+- Version: 0.70.0
 - How it joins the graph: library
-- Its path: ../../std/releases/0.69.0
+- Its path: ../../std/releases/0.70.0
 - Serves: GitHub, a provider
 
 ## GitHub · Product
@@ -374,6 +374,18 @@ Release · `R0_6_0`
 - Released on: 2026-12-29
 - What changes: GitHub's adapters, moved from std: its API and command line for a repository (GitHubCliRepository), its pull requests and their automatic merge (GitHubCliPullRequests, AutoMergeByGitHubCli, AutoMergeInAClaudeSession), the runs of its workflows (GitHubCliRuns), a project's history on its site (HistoryOnGitHub, PlaceOnGitHubSettings), with the standards they cite; the composition GitHubFromAMachine (ADR AdaptersOfGitHub, GitHubTakenWhole)
 - Fingerprint: de176cb51dc57b3d
+- Language: shared
+- Serves: GitHub, a provider
+
+### Version 0.7.0
+
+Release · `R0_7_0`
+
+- Released by: trame
+- Version: 0.7.0
+- Released on: 2026-12-30
+- What changes: gh's login renews the token it holds: TokenOfGitHubsCommandLine says so (std 0.70.0's TokenPlace.renews), and GitHubAccess hands it to AccessJudged, which leaves aside the end of the moment's token
+- Fingerprint: f676af05e36972a6
 - Language: shared
 - Serves: GitHub, a provider
 
@@ -756,7 +768,7 @@ Artefact · `PullRequestWorkflow` · **held**
 
 ### The strategies of GitHub
 
-Artefact · `TheLibrary` · **unknown**
+Artefact · `TheLibrary` · **held**
 
 - Owner: trame
 - Path: src
@@ -765,7 +777,7 @@ Artefact · `TheLibrary` · **unknown**
 
 ### The next version
 
-Shipment · `NextVersion` · **unknown**
+Shipment · `NextVersion` · **held**
 
 - Owner: trame
 - Target: version

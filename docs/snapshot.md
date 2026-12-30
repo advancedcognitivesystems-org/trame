@@ -1,6 +1,6 @@
 # Snapshot
 
-*The exact state expected on 29 December 2026, without history: the values in force, without the amendments that produced them.*
+*The exact state expected on 30 December 2026, without history: the values in force, without the amendments that produced them.*
 
 ## Trame · Architecture
 
@@ -2456,10 +2456,10 @@ Package · `GitHubLibrary`
 
 - Owner: trame
 - Name: github
-- Version: 0.6.0
+- Version: 0.7.0
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: libs/github/releases/0.6.0
+- Its path: libs/github/releases/0.7.0
 - Serves: A single source of truth
 
 ### Grammar of HCL
@@ -2560,10 +2560,10 @@ Package · `StandardLibrary`
 
 - Owner: trame
 - Name: std
-- Version: 0.69.0
+- Version: 0.70.0
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: std/releases/0.69.0
+- Its path: std/releases/0.70.0
 - Serves: A single source of truth
 
 ### tsx
@@ -3681,7 +3681,7 @@ Architecture decision · `SdlcWithStdTooling` · **unknown**
 
 ### A version ships through the graph
 
-Architecture decision · `ShippedThroughTheGraph` · **held**
+Architecture decision · `ShippedThroughTheGraph` · **unknown**
 
 - Decided by: trame
 - Context: Two products ship differently (a page placed where it is served, an engine frozen into a generation) and their pipelines lived in scripts and in their authors' heads: nothing said what had been checked, by whom, on which version, nor why a version could go.
@@ -7264,7 +7264,7 @@ Function · `ReadAsTheRepositorySays` · **held**
 
 ### The rights Trame's roles give on its repository
 
-Function · `RightsOnItsRepository` · **held**
+Function · `RightsOnItsRepository` · **unknown**
 
 - Owner: trame
 - Parameters: { decided: sdlc.PeopleDecided, repository: sdlc.TheRepository, places: std/repository.IdentityPlaces }
@@ -7695,7 +7695,7 @@ Artefact · `TheEngine` · **unknown**
 
 ### The person's access is asked
 
-Check · `AccessAsked` · **held**
+Check · `AccessAsked` · **unknown**
 
 - Owner: trame
 - Run by the engine's command: doctor
@@ -7789,7 +7789,7 @@ Shipment · `IntoMain` · **unknown**
 
 ### The next generation
 
-Shipment · `NextGeneration` · **held**
+Shipment · `NextGeneration` · **unknown**
 
 - Owner: trame
 - Target: generation

@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "nodes": [
     {
       "id": "access.Anyone",
@@ -4365,6 +4365,19 @@
       }
     },
     {
+      "id": "releases.R0_70_0",
+      "kind": "release",
+      "title": "Version 0.70.0",
+      "fields": {
+        "owner": "trame",
+        "version": "0.70.0",
+        "date": "2026-12-30",
+        "what": "A token its place renews: each place says whether it renews the token it holds (TokenPlace.renews); AccessJudged leaves aside the end found for a renewed token (gh's login, whose tokens expire and refresh), checking whose it is and its right (ADR RenewedWhereItLives)",
+        "fingerprint": "8f48d251eb3f9f14",
+        "language": "shared"
+      }
+    },
+    {
       "id": "releases.R0_8_0",
       "kind": "release",
       "title": "Version 0.8.0",
@@ -5172,6 +5185,21 @@
       }
     },
     {
+      "id": "repository.RenewedWhereItLives",
+      "kind": "adr",
+      "title": "A token its place renews",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "context": "gh's login now holds a token that expires within hours and that gh refreshes itself: doctor --by read its end as one the person did not declare, and refused a login that works.",
+        "consequences": "Each add-on of TokenPlaces says whether it renews what it holds (renews: TokenInAFile does not, gh's login does); AccessJudged leaves the end found aside for a renewed token, checking only whose it is and its right, and refuses an end declared for one.",
+        "rejected": {
+          "The end of gh's token declared each day": "a declaration that is false eight hours later",
+          "A classic token without end given to gh": "the person's choice, which doctor should not force on them"
+        }
+      }
+    },
+    {
       "id": "repository.RepositoryApi",
       "kind": "port",
       "title": "A repository on GitHub",
@@ -5451,6 +5479,7 @@
         "owner": "trame",
         "declaredEffects": {
           "place": [],
+          "renews": [],
           "read": [
             "read",
             "process",
@@ -5851,6 +5880,29 @@
                 "login": "ada"
               },
               "holds": true
+            },
+            "an end its place renews": {
+              "expected": {
+                "login": "ada"
+              },
+              "found": {
+                "login": "ada",
+                "until": "2026-12-27"
+              },
+              "renewed": true,
+              "holds": true
+            },
+            "an end declared for a token its place renews": {
+              "expected": {
+                "login": "ada",
+                "until": "2027-12-22"
+              },
+              "found": {
+                "login": "ada",
+                "until": "2026-12-27"
+              },
+              "renewed": true,
+              "holds": false
             }
           }
         }
@@ -7979,9 +8031,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "github",
-        "version": "0.6.0",
+        "version": "0.7.0",
         "joins": "library",
-        "at": "../libs/github/releases/0.6.0"
+        "at": "../libs/github/releases/0.7.0"
       }
     },
     {
@@ -14321,6 +14373,46 @@
       "kind": "serves"
     },
     {
+      "from": "releases.R0_70_0",
+      "to": "product.CallersNamed",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_70_0",
+      "to": "product.ChosenCommands",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_70_0",
+      "to": "product.CitedNotCopied",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_70_0",
+      "to": "product.KnownDesigns",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_70_0",
+      "to": "product.RealizedOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_70_0",
+      "to": "product.SharedOperations",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_70_0",
+      "to": "product.SharedRules",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_70_0",
+      "to": "product.VersionsThatHold",
+      "kind": "serves"
+    },
+    {
       "from": "releases.R0_8_0",
       "to": "product.CitedNotCopied",
       "kind": "serves"
@@ -14789,6 +14881,21 @@
       "from": "repository.PullRequestsInMemory",
       "to": "algebra.Texts",
       "kind": "deps"
+    },
+    {
+      "from": "repository.RenewedWhereItLives",
+      "to": "product.RealizedOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "repository.RenewedWhereItLives",
+      "to": "repository.AccessJudged",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "repository.RenewedWhereItLives",
+      "to": "repository.TokenInAFile",
+      "kind": "appliedBy"
     },
     {
       "from": "repository.RepositoryCompared",

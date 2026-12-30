@@ -447,5 +447,39 @@
     "by": "claude",
     "signature": "ssh",
     "seal": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg+0iF9eZOvgoRB51NSWy/wuDUuY\nGmL8+cpw6OJwMvppIAAAAOdHJhbWUtZXZpZGVuY2UAAAAAAAAABnNoYTUxMgAAAFMAAAAL\nc3NoLWVkMjU1MTkAAABA8KaWM+bXiAvHTp4owra9f4nNiKcyAv+KhBN0CiT8/QHM5Rj57Q\nlmTCKOr/MMGLTynlubJ7Gg2WJB6k8x3X3xCw==\n-----END SSH SIGNATURE-----"
+  },
+  {
+    "node": "sdlc.NextVersion",
+    "at": "2026-12-30",
+    "source": "shipped",
+    "value": 1,
+    "fingerprint": "cd307d15",
+    "url": "evidence/shipments/NextVersion-2026-12-30-cd307d15.json",
+    "by": "claude",
+    "signature": "attribution",
+    "seal": "539e88c2888009e5b5525619a44aa5407b4b7dee18e942f9b164b813f89a03ec"
+  },
+  {
+    "node": "sdlc.TheLibrary",
+    "at": "2026-12-30",
+    "source": "built",
+    "value": 1,
+    "fingerprint": "b31eb96a7241d79a182a8728b92681db786660eaf4207df3f181c550c156e68d",
+    "code": "1db304ab",
+    "by": "claude",
+    "engine": "dfa121b8c876b715",
+    "signature": "attribution",
+    "seal": "585781d658927782119db5422e5d07be4e6090a4511d53e092377eb0fcd7574b"
+  },
+  {
+    "node": "sdlc.TheLibrary",
+    "at": "2026-12-30",
+    "source": "shipped",
+    "value": 1,
+    "fingerprint": "b31eb96a7241d79a182a8728b92681db786660eaf4207df3f181c550c156e68d",
+    "subject": "sdlc.NextVersion",
+    "by": "claude",
+    "signature": "attribution",
+    "seal": "f5a894bc5cb9d5296e4442f041efd25ac8423ab196213e0004fd0b6528c44fed"
   }
 ]

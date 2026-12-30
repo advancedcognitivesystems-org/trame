@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "nodes": [
     {
       "id": "documents.Conforms",
@@ -182,9 +182,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "std",
-        "version": "0.69.0",
+        "version": "0.70.0",
         "joins": "library",
-        "at": "../../std/releases/0.69.0"
+        "at": "../../std/releases/0.70.0"
       }
     },
     {
@@ -2128,9 +2128,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "github",
-        "version": "0.6.0",
+        "version": "0.7.0",
         "joins": "library",
-        "at": "../github/releases/0.6.0"
+        "at": "../github/releases/0.7.0"
       }
     },
     {

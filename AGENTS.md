@@ -239,7 +239,8 @@ an agent in a container thrown away and a runner of GitHub hold no key, and seal
 their own key on their actor, never another's. So with its tokens (g185, ADR `TokensAskedWhereTheyWork`, decided by
 ghalaax on 27 December): an actor that acts on a platform declares each token by platform, where it lives (a word of
 std's `TokenPlaces`: `file`, at a path from the person's home, a file only they read; `gh`, the login GitHub's command
-line keeps) and its end, never the token (`tokens: { github: { lives: "file", at: ".config/claude-github/token",
+line keeps, which renews an expiring token itself: no end to declare, std 0.70.0's `TokenPlace.renews`, ADR
+`RenewedWhereItLives`) and its end, never the token (`tokens: { github: { lives: "file", at: ".config/claude-github/token",
 until: "2027-12-22" } }`); `trame doctor --by <handle>` reads it where it lives and asks GitHub whose it is, when it
 ends and what it holds on the repository against what the roles give (libs/github's `GitHubAccess`, std's
 `AccessJudged`, Trame's `RightsOnItsRepository`), said a month before its end (`TokenEndNear`); `trame ship` gives

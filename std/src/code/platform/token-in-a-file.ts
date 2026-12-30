@@ -11,6 +11,7 @@ const body: BodyOf<typeof TokenInAFile> = ({ lives, modes, encodings, counts, sa
   const [file] = lives
   return {
     place: String(file),
+    renews: false,
     read: async (_platform: string, at: string | undefined) => {
       if (at === undefined) return { why: say.fileUnsaid() }
       const path = resolve(homedir(), at)

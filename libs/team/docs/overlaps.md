@@ -1,6 +1,6 @@
 # Overlaps
 
-*The values claimed by several nodes on 29 December 2026, and how each overlap was settled.*
+*The values claimed by several nodes on 30 December 2026, and how each overlap was settled.*
 
 ## ghalaax · keys
 

@@ -15,7 +15,7 @@
     },
     "github": {
       "at": ".trame/github",
-      "version": "0.6.0"
+      "version": "0.7.0"
     },
     "judgment": {
       "at": ".trame/judgment",
@@ -35,7 +35,7 @@
     },
     "std": {
       "at": ".trame/std",
-      "version": "0.69.0"
+      "version": "0.70.0"
     },
     "commands": {
       "at": ".trame/commands",
