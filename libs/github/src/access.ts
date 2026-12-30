@@ -87,7 +87,8 @@ export const GitHubAccessWords = catalog({
 /**
  * The token GitHub's command line holds
  * Where a token lives, named gh: the login GitHub's command line keeps for whoever runs it (gh auth token), whatever
- * keeps it for gh (the system's keychain, its configuration).
+ * keeps it for gh (the system's keychain, its configuration); a place that renews the token it holds (libs/github
+ * 0.7.0: gh refreshes an expiring one before its end).
  */
 export const TokenOfGitHubsCommandLine = implementation({
   owner: "trame",

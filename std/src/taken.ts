@@ -84,7 +84,7 @@ export const GitHubTakenFromItsLibrary = adr({
  * github
  * The library of GitHub's adapters, at the version the language's home uses.
  */
-export const githubLibrary = pkg({ owner: "trame", packageName: "github", version: "0.6.0", joins: "library", at: "../libs/github/releases/0.6.0", serves: [RealizedOnce] })
+export const githubLibrary = pkg({ owner: "trame", packageName: "github", version: "0.7.0", joins: "library", at: "../libs/github/releases/0.7.0", serves: [RealizedOnce] })
 
 /**
  * signatures

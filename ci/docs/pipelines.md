@@ -1,6 +1,6 @@
 # Pipelines
 
-*What trame ship runs for each shipment on 29 December 2026, in order, as the engine computes it: its artefacts produced, the checks a program makes, the obligations to prove, the programs that deploy it, the dossier.*
+*What trame ship runs for each shipment on 30 December 2026, in order, as the engine computes it: its artefacts produced, the checks a program makes, the obligations to prove, the programs that deploy it, the dossier.*
 
 <a id="NextVersion"></a>
 
@@ -110,11 +110,11 @@ flowchart TB
 
 |  | Stage | Step | Run by | Why | Status | Latest evidence |
 |---|---|---|---|---|---|---|
-| 1 | produce | [The npm workflow](sdlc.md#NpmWorkflow) · `../.github/workflows/ci-npm.yml` | [A workflow of GitHub Actions](github.md#GitHubWorkflow) | — | **held** | 29 December 2026 by claude  |
-| 2 | produce | [The pull requests' workflow](sdlc.md#PullRequestWorkflow) · `../.github/workflows/ci-pull-request.yml` | [A workflow of GitHub Actions](github.md#GitHubWorkflow) | — | **held** | 29 December 2026 by claude  |
+| 1 | produce | [The npm workflow](sdlc.md#NpmWorkflow) · `../.github/workflows/ci-npm.yml` | [A workflow of GitHub Actions](github.md#GitHubWorkflow) | — | **held** | 30 December 2026 by claude  |
+| 2 | produce | [The pull requests' workflow](sdlc.md#PullRequestWorkflow) · `../.github/workflows/ci-pull-request.yml` | [A workflow of GitHub Actions](github.md#GitHubWorkflow) | — | **held** | 30 December 2026 by claude  |
 | 3 | prove | The foundations | itself | every shipment: no literal in a body, a sound graph | **held** |  |
-| 4 | prove | [The npm workflow](sdlc.md#NpmWorkflow) | — | the shipment | **held** | 29 December 2026 by claude  |
-| 5 | prove | [The pull requests' workflow](sdlc.md#PullRequestWorkflow) | — | the shipment | **held** | 29 December 2026 by claude  |
-| 6 | record | [The files that run it elsewhere](sdlc.md#RunnersWritten) | — | — | **held** | 29 December 2026 by claude `evidence/shipments/RunnersWritten-2026-12-29-a1a94f97.json` |
+| 4 | prove | [The npm workflow](sdlc.md#NpmWorkflow) | — | the shipment | **held** | 30 December 2026 by claude  |
+| 5 | prove | [The pull requests' workflow](sdlc.md#PullRequestWorkflow) | — | the shipment | **held** | 30 December 2026 by claude  |
+| 6 | record | [The files that run it elsewhere](sdlc.md#RunnersWritten) | — | — | **held** | 30 December 2026 by claude `evidence/shipments/RunnersWritten-2026-12-30-14b33122.json` |
 
 `trame ship RunnersWritten --by <name>`

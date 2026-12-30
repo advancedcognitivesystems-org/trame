@@ -1,8 +1,8 @@
 # Architecture decisions
 
-*The choices that shape the product without being values, in force on 29 December 2026: why each was taken, what was rejected, and the nodes that apply it.*
+*The choices that shape the product without being values, in force on 30 December 2026: why each was taken, what was rejected, and the nodes that apply it.*
 
-> **25 architecture decisions, 22 held by the nodes that apply them**
+> **26 architecture decisions, 23 held by the nodes that apply them**
 
 | Decision | Status | Applied by |
 |---|---|---|
@@ -19,6 +19,7 @@
 | [What a run kept comes back by a pull request](repository.md#RunsBroughtBack) | **held** | [The artefact that keeps a shipment's evidence](repository.md#EvidenceArtefacts), [The runs of a repository](repository.md#Runs), [Runs kept in memory](repository.md#RunsInMemory), [The runs a scenario keeps](repository.md#RunsKept) |
 | [A page carries its day; its history is where the repository keeps it](repository.md#HistoryWhereTheRepositoryKeepsIt) | **held** | [A place of earlier versions, decided](tooling.md#EarlierPlace), [Where the earlier versions are read](tooling.md#EarlierVersions), [Earlier versions where the project decides](tooling.md#EarlierVersionsDecided) |
 | [A token typed where it lives](repository.md#TokenTypedWhereItLives) | **held** | [The files tokens live in, on the machine](repository.md#TokenFileOnTheMachine), [A token's file, prepared](repository.md#TokenFilePrepared) |
+| [A token its place renews](repository.md#RenewedWhereItLives) | **held** | [A person's access judged](repository.md#AccessJudged), [A token a file holds](repository.md#TokenInAFile) |
 | [A person's tokens, declared and checked](repository.md#TokensDeclaredAndChecked) | **held** | [A person's access judged](repository.md#AccessJudged), [The rights a project's roles give](repository.md#MembersDecided), [A token a file holds](repository.md#TokenInAFile), [Where a token lives](repository.md#TokenPlaces), [What a person needs on the machine](tooling.md#PersonNeeds) |
 | [Git's settings, read where the person works](repository.md#GitReadWhereThePersonWorks) | **held** | [Git's configuration of the workspace](repository.md#GitConfigOfTheWorkspace), [Git's configuration written in the repository](repository.md#GitConfigWrittenLocally), [Git's settings where the person works](repository.md#GitSettings), [Git's settings in memory](repository.md#GitSettingsInMemory), [Git's settings, given where the person works](repository.md#GitSettingsWritten) |
 | [What a person declares, committed](repository.md#CommittedOnTheirBranch) | **held** | [The commits](repository.md#Commits), [Commits kept in memory](repository.md#CommitsInMemory), [Commits by git's command line](repository.md#GitCliCommits) |
@@ -299,7 +300,7 @@ Consequences: Each add-on of EarlierVersions a project chooses gives a place the
 
 ### A token typed where it lives
 
-`TokenTypedWhereItLives` · `src/repository.ts:1149` · status: **held** · published
+`TokenTypedWhereItLives` · `src/repository.ts:1155` · status: **held** · published
 
 Decided by ghalaax on 29 December, for a person who changes machine: the token their actor declares in a file is asked at the terminal, unseen, and written where it lives, for them alone.
 
@@ -316,11 +317,32 @@ Consequences: TokenFilePrepared, an add-on of trame join, asks the token by Ques
 - Serves: [Ports of the platform, realized once](product.md#RealizedOnce)
 - Applied by: [A token's file, prepared](repository.md#TokenFilePrepared), [The files tokens live in, on the machine](repository.md#TokenFileOnTheMachine)
 
+<a id="RenewedWhereItLives"></a>
+
+### A token its place renews
+
+`RenewedWhereItLives` · `src/repository.ts:1235` · status: **held** · published
+
+Decided by ghalaax on 30 December: the place a token lives in says whether it renews it itself; the end the platform gives a token so renewed is the moment's token's, which nobody declares.
+
+Context: gh's login now holds a token that expires within hours and that gh refreshes itself: doctor --by read its end as one the person did not declare, and refused a login that works.
+
+Consequences: Each add-on of TokenPlaces says whether it renews what it holds (renews: TokenInAFile does not, gh's login does); AccessJudged leaves the end found aside for a renewed token, checking only whose it is and its right, and refuses an end declared for one.
+
+| Rejected | Why |
+|---|---|
+| The end of gh's token declared each day | a declaration that is false eight hours later |
+| A classic token without end given to gh | the person's choice, which doctor should not force on them |
+
+- Decided by: trame
+- Serves: [Ports of the platform, realized once](product.md#RealizedOnce)
+- Applied by: [A person's access judged](repository.md#AccessJudged), [A token a file holds](repository.md#TokenInAFile)
+
 <a id="TokensDeclaredAndChecked"></a>
 
 ### A person's tokens, declared and checked
 
-`TokensDeclaredAndChecked` · `src/repository.ts:1224` · status: **held** · published
+`TokensDeclaredAndChecked` · `src/repository.ts:1251` · status: **held** · published
 
 Where a person's tokens live, and what each may do, are checked where the person works, before anything needs them.
 
@@ -342,7 +364,7 @@ Consequences: An actor declares each token, by platform, where it lives and its 
 
 ### Git's settings, read where the person works
 
-`GitReadWhereThePersonWorks` · `src/repository.ts:1337` · status: **held** · published
+`GitReadWhereThePersonWorks` · `src/repository.ts:1364` · status: **held** · published
 
 What signs a person's commits, and with which address, is git's configuration where they work.
 
@@ -362,7 +384,7 @@ Consequences: GitSettings reads one variable as git reads it there: GitConfigOfT
 
 ### What a person declares, committed
 
-`CommittedOnTheirBranch` · `src/repository.ts:1425` · status: **held** · published
+`CommittedOnTheirBranch` · `src/repository.ts:1452` · status: **held** · published
 
 A person's declarations are committed on a branch of their own, signed as git signs them there, and proposed by a pull request (std 0.66.0).
 

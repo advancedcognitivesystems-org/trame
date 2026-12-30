@@ -1,6 +1,6 @@
 # Snapshot
 
-*The exact state expected on 29 December 2026, without history: the values in force, without the amendments that produced them.*
+*The exact state expected on 30 December 2026, without history: the values in force, without the amendments that produced them.*
 
 ## Standard library · Access
 
@@ -2221,6 +2221,18 @@ Release · `R0_7_0`
 - Language: shared
 - Serves: A published value is cited, not copied, Known designs, named, Ports of the platform, realized once, Shared operations instead of literals
 
+### Version 0.70.0
+
+Release · `R0_70_0`
+
+- Released by: trame
+- Version: 0.70.0
+- Released on: 2026-12-30
+- What changes: A token its place renews: each place says whether it renews the token it holds (TokenPlace.renews); AccessJudged leaves aside the end found for a renewed token (gh's login, whose tokens expire and refresh), checking whose it is and its right (ADR RenewedWhereItLives)
+- Fingerprint: 8f48d251eb3f9f14
+- Language: shared
+- Serves: Who calls, named once, Commands chosen, not written again, A published value is cited, not copied, Known designs, named, Ports of the platform, realized once, Shared operations instead of literals, Rules applied, not written again, Versions that hold
+
 ### Version 0.8.0
 
 Release · `R0_8_0`
@@ -2422,6 +2434,17 @@ Architecture decision · `MergingAsStrategies` · **held**
 - Serves: Ports of the platform, realized once
 - Applied by: How a pull request is merged, Merged by a person, Merged when it holds, Merged once it holds, unless people decided
 
+### A token its place renews
+
+Architecture decision · `RenewedWhereItLives` · **held**
+
+- Decided by: trame
+- Context: gh's login now holds a token that expires within hours and that gh refreshes itself: doctor --by read its end as one the person did not declare, and refused a login that works.
+- Consequences: Each add-on of TokenPlaces says whether it renews what it holds (renews: TokenInAFile does not, gh's login does); AccessJudged leaves the end found aside for a renewed token, checking only whose it is and its right, and refuses an end declared for one.
+- Rejected: The end of gh's token declared each day, a declaration that is false eight hours later; A classic token without end given to gh, the person's choice, which doctor should not force on them
+- Serves: Ports of the platform, realized once
+- Applied by: A person's access judged, A token a file holds
+
 ### A repository is set by its project's graph
 
 Architecture decision · `RepositoryThroughItsApi` · **held**
@@ -2613,7 +2636,7 @@ Port · `TokenFilesKept`
 Port · `TokenPlaces`
 
 - Owner: trame
-- Declared effects: { place: , read: read, process, asynchronous }
+- Declared effects: { place: , renews: , read: read, process, asynchronous }
 - Extension point: true
 
 ### A person's access judged
@@ -2947,7 +2970,7 @@ Implementation · `StandardOutput`
 Decision · `AccessScenarioData`
 
 - Decided by: trame
-- Value: { platform: github, handle: ada, today: 2026-12-27, order: read, triage, write, maintain, admin, cases: { a greater right, her login written otherwise: { expected: { login: ada, given: { right: write, place: ada/garden }, until: 2027-12-22 }, found: { login: Ada, right: admin, until: 2027-12-22 }, holds: true }, refused by the platform: { expected: { login: ada, until: 2027-12-22 }, found: {  }, holds: false }, no login declared: { expected: { until: 2027-12-22 }, found: { login: ada, until: 2027-12-22 }, holds: false }, someone else's: { expected: { login: ada, until: 2027-12-22 }, found: { login: bea, until: 2027-12-22 }, holds: false }, an end the platform does not give: { expected: { login: ada, until: 2027-12-22 }, found: { login: ada }, holds: false }, an end the actor does not declare: { expected: { login: ada }, found: { login: ada, until: 2027-12-22 }, holds: false }, another end: { expected: { login: ada, until: 2027-12-22 }, found: { login: ada, until: 2027-06-01 }, holds: false }, ended: { expected: { login: ada, until: 2026-12-01 }, found: { login: ada, until: 2026-12-01 }, holds: false }, a lesser right: { expected: { login: ada, given: { right: write, place: ada/garden } }, found: { login: ada, right: read }, holds: false }, no right: { expected: { login: ada, given: { right: write, place: ada/garden } }, found: { login: ada }, holds: false }, near its end: { expected: { login: ada, until: 2027-01-10 }, found: { login: ada, until: 2027-01-10 }, holds: true }, without end nor role: { expected: { login: ada }, found: { login: ada }, holds: true } } }
+- Value: { platform: github, handle: ada, today: 2026-12-27, order: read, triage, write, maintain, admin, cases: { a greater right, her login written otherwise: { expected: { login: ada, given: { right: write, place: ada/garden }, until: 2027-12-22 }, found: { login: Ada, right: admin, until: 2027-12-22 }, holds: true }, refused by the platform: { expected: { login: ada, until: 2027-12-22 }, found: {  }, holds: false }, no login declared: { expected: { until: 2027-12-22 }, found: { login: ada, until: 2027-12-22 }, holds: false }, someone else's: { expected: { login: ada, until: 2027-12-22 }, found: { login: bea, until: 2027-12-22 }, holds: false }, an end the platform does not give: { expected: { login: ada, until: 2027-12-22 }, found: { login: ada }, holds: false }, an end the actor does not declare: { expected: { login: ada }, found: { login: ada, until: 2027-12-22 }, holds: false }, another end: { expected: { login: ada, until: 2027-12-22 }, found: { login: ada, until: 2027-06-01 }, holds: false }, ended: { expected: { login: ada, until: 2026-12-01 }, found: { login: ada, until: 2026-12-01 }, holds: false }, a lesser right: { expected: { login: ada, given: { right: write, place: ada/garden } }, found: { login: ada, right: read }, holds: false }, no right: { expected: { login: ada, given: { right: write, place: ada/garden } }, found: { login: ada }, holds: false }, near its end: { expected: { login: ada, until: 2027-01-10 }, found: { login: ada, until: 2027-01-10 }, holds: true }, without end nor role: { expected: { login: ada }, found: { login: ada }, holds: true }, an end its place renews: { expected: { login: ada }, found: { login: ada, until: 2026-12-27 }, renewed: true, holds: true }, an end declared for a token its place renews: { expected: { login: ada, until: 2027-12-22 }, found: { login: ada, until: 2026-12-27 }, renewed: true, holds: false } } }
 
 ### A variable of git's configuration, as a scenario sets it
 
@@ -3910,9 +3933,9 @@ Package · `githubLibrary`
 
 - Owner: trame
 - Name: github
-- Version: 0.6.0
+- Version: 0.7.0
 - How it joins the graph: library
-- Its path: ../libs/github/releases/0.6.0
+- Its path: ../libs/github/releases/0.7.0
 - Serves: Ports of the platform, realized once
 
 ### npm

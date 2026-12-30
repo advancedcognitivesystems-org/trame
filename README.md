@@ -528,7 +528,8 @@ written, refused to its author; `trame onboard` asks each owner, one question ea
 of the team that owns it too, libs/team's included (g184: the compilation says who answers for an owner). Since g185
 the machine is asked for the person who onboards: `trame doctor --by <handle>` reads each token their actor declares
 where it lives (a file only they read, gh's login) and asks the platform whose it is, what it holds and when it ends,
-against what their roles give; the graph holds where a token lives and its end, never the token. Since g186 it asks
+against what their roles give, an end left aside where the place renews its token itself (gh's login, std 0.70.0);
+the graph holds where a token lives and its end, never the token. Since g186 it asks
 too whether git signs as the person there: each commit, by a key their actor declares that GitHub publishes, with an
 address GitHub verifies for them, and says the line that corrects what is wrong; `trame join --by <handle>` (std
 0.65.0) makes what it finds lacking, one question per act: a token's file written from what they type unseen, their

@@ -20,7 +20,7 @@
         "./libs/documents/releases/0.9.1/src/*"
       ],
       "#github/*": [
-        "./libs/github/releases/0.6.0/src/*"
+        "./libs/github/releases/0.7.0/src/*"
       ],
       "#judgment/*": [
         "./libs/judgment/releases/0.8.0/src/*"
@@ -35,7 +35,7 @@
         "./libs/signatures/releases/0.7.0/src/*"
       ],
       "#std/*": [
-        "./std/releases/0.69.0/src/*"
+        "./std/releases/0.70.0/src/*"
       ],
       "#team/*": [
         "./libs/team/releases/0.4.8/src/*"

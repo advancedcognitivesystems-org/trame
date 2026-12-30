@@ -2211,5 +2211,62 @@
     "by": "claude",
     "signature": "ssh",
     "seal": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg+0iF9eZOvgoRB51NSWy/wuDUuY\nGmL8+cpw6OJwMvppIAAAAOdHJhbWUtZXZpZGVuY2UAAAAAAAAABnNoYTUxMgAAAFMAAAAL\nc3NoLWVkMjU1MTkAAABAjUobu/J2bcZ8JP52t8NwDccS8OxYfuvjkAyFJdspiVkVQDGGpQ\nPeaYV0xUldBqqf+cLof4JhCklqXSTsGYFDCw==\n-----END SSH SIGNATURE-----"
+  },
+  {
+    "node": "sdlc.NpmWorkflow",
+    "at": "2026-12-30",
+    "source": "built",
+    "value": 1,
+    "fingerprint": "c523d753d711285d380227dfea1348952f201efddf2ac568d8f311ad4958dafb",
+    "code": "dbf9261f",
+    "by": "claude",
+    "engine": "dfa121b8c876b715",
+    "signature": "attribution",
+    "seal": "490d560b034a213eac043e01991d6ce0dbc715465472e6ebdc43ccd4c761bd1e"
+  },
+  {
+    "node": "sdlc.NpmWorkflow",
+    "at": "2026-12-30",
+    "source": "shipped",
+    "value": 1,
+    "fingerprint": "c523d753d711285d380227dfea1348952f201efddf2ac568d8f311ad4958dafb",
+    "subject": "sdlc.RunnersWritten",
+    "by": "claude",
+    "signature": "attribution",
+    "seal": "c418b6fa8daf2a11796d65eb36b5557d8406513754954b52e393e3c616c9fb69"
+  },
+  {
+    "node": "sdlc.PullRequestWorkflow",
+    "at": "2026-12-30",
+    "source": "built",
+    "value": 1,
+    "fingerprint": "9d496930b1e2038943f3bdfbf4fc4647cb99986db5559f0b381df034a208de0c",
+    "code": "28d62988",
+    "by": "claude",
+    "engine": "dfa121b8c876b715",
+    "signature": "attribution",
+    "seal": "3039ca8844edc1284d5ca1d59f728d7fb02763deccef9c32375e8b9365ee0c39"
+  },
+  {
+    "node": "sdlc.PullRequestWorkflow",
+    "at": "2026-12-30",
+    "source": "shipped",
+    "value": 1,
+    "fingerprint": "9d496930b1e2038943f3bdfbf4fc4647cb99986db5559f0b381df034a208de0c",
+    "subject": "sdlc.RunnersWritten",
+    "by": "claude",
+    "signature": "attribution",
+    "seal": "1ffbee94af1eeea9ecf4f105dbb888dea4500e96699cfbef5a30cb5c9838ff92"
+  },
+  {
+    "node": "sdlc.RunnersWritten",
+    "at": "2026-12-30",
+    "source": "shipped",
+    "value": 1,
+    "fingerprint": "3c2889e0",
+    "url": "evidence/shipments/RunnersWritten-2026-12-30-3c2889e0.json",
+    "by": "claude",
+    "signature": "attribution",
+    "seal": "913d3a22c2fba5a1010e9e5acb35f4c7f7ba72422a2297321c5b949913e7d67b"
   }
 ]

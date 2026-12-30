@@ -1,6 +1,6 @@
 # Technical choices
 
-*What answers each port in each environment on 29 December 2026: a technical choice says what it chooses, where, the patterns it follows, why, and what it rejected. The code that uses a port never names what answers it.*
+*What answers each port in each environment on 30 December 2026: a technical choice says what it chooses, where, the patterns it follows, why, and what it rejected. The code that uses a port never names what answers it.*
 
 > **11 technical choices for 48 ports, in 3 environments**
 
@@ -117,7 +117,7 @@ Context:
 
 ### In memory
 
-`InMemory` · `src/scenarios.ts:131` · status: **held**
+`InMemory` · `src/scenarios.ts:132` · status: **held**
 
 In the scenarios, GitHub's accounts, its command line, git's configuration, the key at hand and the keys published are what a scenario says; doctor asks the address of the commits, join prepares it, with the login and the key.
 
@@ -143,7 +143,7 @@ Context:
 
 ### The history, on GitHub, in the scenarios
 
-`HistoryHere` · `src/scenarios.ts:136` · status: **held**
+`HistoryHere` · `src/scenarios.ts:137` · status: **held**
 
 In [Test](scenarios.md#Test):
 
@@ -164,7 +164,7 @@ Context:
 
 ### Asked and prepared, in the scenarios
 
-`AddressAskedAndPrepared` · `src/scenarios.ts:141` · status: **held**
+`AddressAskedAndPrepared` · `src/scenarios.ts:142` · status: **held**
 
 In [Test](scenarios.md#Test):
 
@@ -188,7 +188,7 @@ Context:
 
 ### gh's login and the keys published, in the scenarios
 
-`TokenOfGhHere` · `src/scenarios.ts:146` · status: **held**
+`TokenOfGhHere` · `src/scenarios.ts:147` · status: **held**
 
 In [Test](scenarios.md#Test):
 

@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "nodes": [
     {
       "id": "architecture.AmendmentPlace",
@@ -5801,10 +5801,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "github",
-        "version": "0.6.0",
+        "version": "0.7.0",
         "joins": "library",
         "from": "path",
-        "at": "libs/github/releases/0.6.0"
+        "at": "libs/github/releases/0.7.0"
       }
     },
     {
@@ -5976,10 +5976,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "std",
-        "version": "0.69.0",
+        "version": "0.70.0",
         "joins": "library",
         "from": "path",
-        "at": "std/releases/0.69.0"
+        "at": "std/releases/0.70.0"
       }
     },
     {
@@ -7704,7 +7704,7 @@
       "id": "principles.ShippedThroughTheGraph",
       "kind": "adr",
       "title": "A version ships through the graph",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "context": "Two products ship differently (a page placed where it is served, an engine frozen into a generation) and their pipelines lived in scripts and in their authors' heads: nothing said what had been checked, by whom, on which version, nor why a version could go.",
@@ -11632,7 +11632,7 @@
       "id": "sdlc.AccessAsked",
       "kind": "check",
       "title": "The person's access is asked",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "command": "doctor"
@@ -12280,7 +12280,7 @@
       "id": "sdlc.NextGeneration",
       "kind": "shipment",
       "title": "The next generation",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "target": "generation"
@@ -13099,7 +13099,7 @@
       "id": "sdlc.RightsOnItsRepository",
       "kind": "function",
       "title": "The rights Trame's roles give on its repository",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "deps": {

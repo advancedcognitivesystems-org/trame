@@ -974,6 +974,12 @@ export interface TokenRead {
 /** A place a token lives in: the word an actor's declaration names it by, and what it reads there for a platform. */
 export interface TokenPlace {
   readonly place: string
+  /**
+   * Whether the place renews the token it holds before its end, itself (std 0.70.0): the end the platform gives is
+   * then the moment's token's, neither the person's to declare nor near (gh's login, whose tokens expire and refresh).
+   * Unsaid, it does not.
+   */
+  readonly renews?: boolean
   read(platform: string, at: string | undefined): Promise<TokenRead>
 }
 
@@ -983,7 +989,7 @@ export interface TokenPlace {
  * declaration names it by and reads a platform's token there. What checks a person's access on a platform picks the one
  * their declaration names; the token never leaves the process that asks.
  */
-export const TokenPlaces = extensionPoint<TokenPlace>({ owner: "trame", declaredEffects: { place: [], read: ["read", "process", "asynchronous"] } })
+export const TokenPlaces = extensionPoint<TokenPlace>({ owner: "trame", declaredEffects: { place: [], renews: [], read: ["read", "process", "asynchronous"] } })
 
 /**
  * A file only its owner reads
@@ -1184,6 +1190,8 @@ export interface AccessAsked {
   /** What the platform says: whose it is (nothing when it refuses it), the right it holds on the place, its end. */
   readonly found: { readonly login?: string; readonly right?: string; readonly until?: string }
   readonly today: string
+  /** Whether the place the token lives in renews it itself (std 0.70.0): the end found is then the moment's token's. */
+  readonly renewed?: boolean
 }
 
 /**
@@ -1196,25 +1204,44 @@ export const AccessJudged = fn({
   serves: [RealizedOnce],
   deps: { near: TokenEndNear, counts: Counts, say: AccessWords },
   body: ({ near, counts, say }) => (asked: AccessAsked): { holds: boolean; says: string } => {
-    const { platform, handle, order, expected, found, today } = asked
+    const { platform, handle, order, expected, found, today, renewed } = asked
     const fails = (says: string) => ({ holds: false, says })
+    // The end a place that renews its token itself gives is the moment's token's, not the person's (std 0.70.0).
+    const until = renewed ? undefined : found.until
     if (found.login === undefined) return fails(say.refused(handle, platform))
     if (expected.login === undefined) return fails(say.noLogin(handle, platform))
     if (found.login.toLowerCase() !== expected.login.toLowerCase()) return fails(say.notTheirs(handle, platform, found.login, expected.login))
-    if (found.until === undefined) {
+    if (until === undefined) {
       if (expected.until !== undefined) return fails(say.endUnknown(handle, platform, expected.until))
     } else {
-      if (expected.until === undefined) return fails(say.endUndeclared(handle, platform, found.until))
-      if (found.until !== expected.until) return fails(say.endOther(handle, platform, found.until, expected.until))
-      if (daysBetween(today, found.until) < counts.zero) return fails(say.ended(handle, platform, found.until))
+      if (expected.until === undefined) return fails(say.endUndeclared(handle, platform, until))
+      if (until !== expected.until) return fails(say.endOther(handle, platform, until, expected.until))
+      if (daysBetween(today, until) < counts.zero) return fails(say.ended(handle, platform, until))
     }
     const { given } = expected
     const held = found.right === undefined ? undefined : order.indexOf(found.right)
     if (given !== undefined && (held === undefined || held < order.indexOf(given.right))) return fails(say.lesser(handle, platform, given.place, found.right, given.right))
-    const left = found.until === undefined ? undefined : daysBetween(today, found.until)
-    if (left !== undefined && left <= near.days) return { holds: true, says: say.near(handle, platform, left, String(found.until)) }
-    return { holds: true, says: say.holds(handle, platform, found.login, given === undefined ? undefined : { right: String(found.right), place: given.place }, found.until) }
+    const left = until === undefined ? undefined : daysBetween(today, until)
+    if (left !== undefined && left <= near.days) return { holds: true, says: say.near(handle, platform, left, String(until)) }
+    return { holds: true, says: say.holds(handle, platform, found.login, given === undefined ? undefined : { right: String(found.right), place: given.place }, until) }
   },
+})
+
+/**
+ * A token its place renews
+ * Decided by ghalaax on 30 December: the place a token lives in says whether it renews it itself; the end the platform
+ * gives a token so renewed is the moment's token's, which nobody declares.
+ */
+export const RenewedWhereItLives = adr({
+  owner: "trame",
+  context: "gh's login now holds a token that expires within hours and that gh refreshes itself: doctor --by read its end as one the person did not declare, and refused a login that works.",
+  consequences: "Each add-on of TokenPlaces says whether it renews what it holds (renews: TokenInAFile does not, gh's login does); AccessJudged leaves the end found aside for a renewed token, checking only whose it is and its right, and refuses an end declared for one.",
+  rejected: {
+    "The end of gh's token declared each day": "a declaration that is false eight hours later",
+    "A classic token without end given to gh": "the person's choice, which doctor should not force on them",
+  },
+  serves: [RealizedOnce],
+  appliedBy: [AccessJudged, TokenInAFile],
 })
 
 /**

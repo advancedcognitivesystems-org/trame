@@ -56,6 +56,7 @@ const body: BodyOf<typeof GitHubAccess> = (deps) => {
         platform: say.platform(), handle, order,
         expected: { ...(login === undefined ? {} : { login }), ...(given === undefined ? {} : { given }), ...(declared.until === undefined ? {} : { until: declared.until }) },
         found: { ...(values.isText(found) ? { login: found } : {}), ...(right === undefined ? {} : { right }), ...(until === undefined ? {} : { until }) },
+        renewed: place.renews,
         today: person.today,
       })
     },

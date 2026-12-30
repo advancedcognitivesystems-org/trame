@@ -1269,5 +1269,62 @@
     "by": "claude",
     "signature": "attribution",
     "seal": "494ac21e68c618101a2497f69757846b601e58b842f87676a039d73cbad4762b"
+  },
+  {
+    "node": "sdlc.NpmWorkflow",
+    "at": "2026-12-30",
+    "source": "built",
+    "value": 1,
+    "fingerprint": "6ab7f6d529095ff31b6477cfaff3a5cad7f569b0973bc571387f074cd0ba4372",
+    "code": "94498fe8",
+    "by": "claude",
+    "engine": "dfa121b8c876b715",
+    "signature": "attribution",
+    "seal": "fda7025f6405fe0c4e3a4fc85c79a1e1cd11fbac88cca3531f183f6cf49ee484"
+  },
+  {
+    "node": "sdlc.NpmWorkflow",
+    "at": "2026-12-30",
+    "source": "shipped",
+    "value": 1,
+    "fingerprint": "6ab7f6d529095ff31b6477cfaff3a5cad7f569b0973bc571387f074cd0ba4372",
+    "subject": "sdlc.RunnersWritten",
+    "by": "claude",
+    "signature": "attribution",
+    "seal": "7226e36d285904fbcd1fdedf4c78ae31c037ee83c0ab7f84ad348947f6adda42"
+  },
+  {
+    "node": "sdlc.PullRequestWorkflow",
+    "at": "2026-12-30",
+    "source": "built",
+    "value": 1,
+    "fingerprint": "234348e08923972a349778cf5dd6727fddaa6d249cc1636378cefd1437aa8c4c",
+    "code": "ab34748c",
+    "by": "claude",
+    "engine": "dfa121b8c876b715",
+    "signature": "attribution",
+    "seal": "fcc651dbe5ab83febca81733e5aed55b94fb8bc3cbb8feaf6115fd24f0f7c0cb"
+  },
+  {
+    "node": "sdlc.PullRequestWorkflow",
+    "at": "2026-12-30",
+    "source": "shipped",
+    "value": 1,
+    "fingerprint": "234348e08923972a349778cf5dd6727fddaa6d249cc1636378cefd1437aa8c4c",
+    "subject": "sdlc.RunnersWritten",
+    "by": "claude",
+    "signature": "attribution",
+    "seal": "54f11ec2d534b502527a3e2d88090d283e4f90769b252847f59acf020d17be77"
+  },
+  {
+    "node": "sdlc.RunnersWritten",
+    "at": "2026-12-30",
+    "source": "shipped",
+    "value": 1,
+    "fingerprint": "5a529c4d",
+    "url": "evidence/shipments/RunnersWritten-2026-12-30-5a529c4d.json",
+    "by": "claude",
+    "signature": "attribution",
+    "seal": "09f342690c3142466330f4bb5082933ec1a21632e71dd04c443f26dd5c8c72ca"
   }
 ]

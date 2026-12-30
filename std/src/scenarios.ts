@@ -1509,7 +1509,7 @@ export const AccessScenarioData = decision<{
   handle: string
   today: string
   order: readonly string[]
-  cases: Readonly<Record<string, { expected: AccessAsked["expected"]; found: AccessAsked["found"]; holds: boolean }>>
+  cases: Readonly<Record<string, { expected: AccessAsked["expected"]; found: AccessAsked["found"]; holds: boolean; renewed?: boolean }>>
 }>({
   owner: "trame",
   value: {
@@ -1532,6 +1532,8 @@ export const AccessScenarioData = decision<{
       "no right": { expected: { login: "ada", given: { right: "write", place: "ada/garden" } }, found: { login: "ada" }, holds: false },
       "near its end": { expected: { login: "ada", until: "2027-01-10" }, found: { login: "ada", until: "2027-01-10" }, holds: true },
       "without end nor role": { expected: { login: "ada" }, found: { login: "ada" }, holds: true },
+      "an end its place renews": { expected: { login: "ada" }, found: { login: "ada", until: "2026-12-27" }, renewed: true, holds: true },
+      "an end declared for a token its place renews": { expected: { login: "ada", until: "2027-12-22" }, found: { login: "ada", until: "2026-12-27" }, renewed: true, holds: false },
     },
   },
 })
@@ -1558,8 +1560,8 @@ export const AccessJudgedOnItsCases = scenario({
   deps: { judged: AccessJudged, data: AccessScenarioData, checks: AccessChecks },
   body: ({ judged, data, checks }) => async (check) => {
     const { platform, handle, order, today } = data
-    for (const [name, { expected, found, holds }] of Object.entries(data.cases)) {
-      check(checks.judged(name, holds), judged({ platform, handle, order, expected, found, today }).holds === holds)
+    for (const [name, { expected, found, holds, renewed }] of Object.entries(data.cases)) {
+      check(checks.judged(name, holds), judged({ platform, handle, order, expected, found, today, renewed: renewed === true }).holds === holds)
     }
   },
 })

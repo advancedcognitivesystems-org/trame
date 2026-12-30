@@ -1045,3 +1045,16 @@ export const R0_69_0 = release({
   language: "shared",
   serves: [CallersNamed, ChosenCommands, CitedNotCopied, KnownDesigns, RealizedOnce, SharedOperations, SharedRules, VersionsThatHold],
 })
+
+/**
+ * Version 0.70.0
+ */
+export const R0_70_0 = release({
+  owner: "trame",
+  version: "0.70.0",
+  date: "2026-12-30",
+  what: "A token its place renews: each place says whether it renews the token it holds (TokenPlace.renews); AccessJudged leaves aside the end found for a renewed token (gh's login, whose tokens expire and refresh), checking whose it is and its right (ADR RenewedWhereItLives)",
+  fingerprint: "8f48d251eb3f9f14",
+  language: "shared",
+  serves: [CallersNamed, ChosenCommands, CitedNotCopied, KnownDesigns, RealizedOnce, SharedOperations, SharedRules, VersionsThatHold],
+})

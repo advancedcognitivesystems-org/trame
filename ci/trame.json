@@ -20,7 +20,7 @@
     },
     "github": {
       "at": ".trame/github",
-      "version": "0.6.0"
+      "version": "0.7.0"
     },
     "npm": {
       "at": ".trame/npm",
@@ -32,7 +32,7 @@
     },
     "std": {
       "at": ".trame/std",
-      "version": "0.69.0"
+      "version": "0.70.0"
     }
   }
 }

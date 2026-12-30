@@ -27,7 +27,7 @@ export const documentsLibrary = pkg({ owner: "trame", packageName: "documents", 
  * std
  * A library the project builds on, at the version the language's home uses.
  */
-export const stdLibrary = pkg({ owner: "trame", packageName: "std", version: "0.69.0", joins: "library", at: "../std/releases/0.69.0", serves: [RunsElsewhere] })
+export const stdLibrary = pkg({ owner: "trame", packageName: "std", version: "0.70.0", joins: "library", at: "../std/releases/0.70.0", serves: [RunsElsewhere] })
 
 /**
  * Local
@@ -88,7 +88,7 @@ export const GitHubTakenFromItsLibrary = adr({
  * github
  * The library of GitHub's adapters, at the version the language's home uses.
  */
-export const githubLibrary = pkg({ owner: "trame", packageName: "github", version: "0.6.0", joins: "library", at: "../libs/github/releases/0.6.0", serves: [RunsElsewhere] })
+export const githubLibrary = pkg({ owner: "trame", packageName: "github", version: "0.7.0", joins: "library", at: "../libs/github/releases/0.7.0", serves: [RunsElsewhere] })
 
 /**
  * signatures

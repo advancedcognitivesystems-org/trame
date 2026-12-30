@@ -1,10 +1,10 @@
 # Owners
 
-*What each person must decide, settle or watch on 29 December 2026, and what they own.*
+*What each person must decide, settle or watch on 30 December 2026, and what they own.*
 
 | Owner | To decide or settle | Errors | To watch | Owns |
 |---|---|---|---|---|
-| trame | 0 | 0 | 2 | 491 |
+| trame | 0 | 0 | 2 | 493 |
 
 <a id="trame"></a>
 
@@ -215,6 +215,7 @@
 | [Version 0.68.1](releases.md#R0_68_1) | Release |  |
 | [Version 0.69.0](releases.md#R0_69_0) | Release |  |
 | [Version 0.7.0](releases.md#R0_7_0) | Release |  |
+| [Version 0.70.0](releases.md#R0_70_0) | Release |  |
 | [Version 0.8.0](releases.md#R0_8_0) | Release |  |
 | [Version 0.9.0](releases.md#R0_9_0) | Release |  |
 | [A person's access judged](repository.md#AccessJudged) | Function | **held** |
@@ -269,6 +270,7 @@
 | [Pull requests kept in memory](repository.md#PullRequestsInMemory) | Function | **held** |
 | [The pull requests a scenario keeps](repository.md#PullRequestsKept) | Port |  |
 | [How long a repository is read back](repository.md#ReadBackPatience) | Decision |  |
+| [A token its place renews](repository.md#RenewedWhereItLives) | Architecture decision | **held** |
 | [A repository on GitHub](repository.md#RepositoryApi) | Port |  |
 | [A repository compared with its settings](repository.md#RepositoryCompared) | Function | **held** |
 | [A repository kept in memory](repository.md#RepositoryInMemory) | Function | **held** |

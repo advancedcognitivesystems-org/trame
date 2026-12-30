@@ -82,6 +82,7 @@ export const GitHubHere = fn({
     const added: { login: string; file: string; title: string }[] = []
     return {
       place: api.program,
+      renews: true,
       read: async () => (held === undefined ? { why: say.notLoggedIn() } : { token: held }),
       logIn: async () => {
         held = logging

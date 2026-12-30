@@ -1,6 +1,6 @@
 # Snapshot
 
-*The exact state expected on 29 December 2026, without history: the values in force, without the amendments that produced them.*
+*The exact state expected on 30 December 2026, without history: the values in force, without the amendments that produced them.*
 
 ## Documents · Appearance
 
@@ -1203,9 +1203,9 @@ Package · `StandardLibrary`
 
 - Owner: trame
 - Name: std
-- Version: 0.69.0
+- Version: 0.70.0
 - How it joins the graph: library
-- Its path: ../../std/releases/0.69.0
+- Its path: ../../std/releases/0.70.0
 - Serves: Documents rendered once, for every project
 
 ## Documents · The page
@@ -2423,9 +2423,9 @@ Package · `githubLibrary`
 
 - Owner: trame
 - Name: github
-- Version: 0.6.0
+- Version: 0.7.0
 - How it joins the graph: library
-- Its path: ../github/releases/0.6.0
+- Its path: ../github/releases/0.7.0
 - Serves: Documents rendered once, for every project
 
 ### npm

@@ -1,6 +1,6 @@
 # Layers
 
-*The graph in force on 29 December 2026, ordered by distance to the goals.*
+*The graph in force on 30 December 2026, ordered by distance to the goals.*
 
 ```mermaid
 flowchart TB
@@ -50,72 +50,73 @@ flowchart TB
     n34["Version 0.4.0<br/><small>Release</small>"]:::neutral
     n35["Version 0.5.0<br/><small>Release</small>"]:::neutral
     n36["Version 0.6.0<br/><small>Release</small>"]:::neutral
+    n37["Version 0.7.0<br/><small>Release</small>"]:::neutral
   end
   subgraph repository["GitHub · Repository"]
-    n37["GitHub's adapters, in GitHub's library<br/><small>Architecture decision</small>"]:::held
-    n38["The automatic merge, by GitHub's command line<br/><small>Implementation</small>"]:::neutral
-    n39["The automatic merge, in a session of Claude Code<br/><small>Implementation</small>"]:::neutral
-    n40["GitHub's ways of asking a merge once it holds<br/><small>Standard</small>"]:::neutral
-    n41["GitHub's pull requests, by its command line<br/><small>Implementation</small>"]:::neutral
-    n42["GitHub's command line<br/><small>Implementation</small>"]:::neutral
-    n43["GitHub's command line, for runs<br/><small>Implementation</small>"]:::neutral
-    n44["GitHub's history of a path<br/><small>Standard</small>"]:::neutral
-    n45["GitHub, from a machine<br/><small>Technical choice</small>"]:::neutral
-    n46["GitHub's API for pull requests<br/><small>Standard</small>"]:::neutral
-    n47["GitHub's API for a repository<br/><small>Standard</small>"]:::neutral
-    n48["GitHub's runs, listed and run again<br/><small>Standard</small>"]:::neutral
-    n49["GitHub's runs and attestations<br/><small>Standard</small>"]:::neutral
-    n50["GitHub, taken whole<br/><small>Architecture decision</small>"]:::neutral
-    n51["A project's history on GitHub<br/><small>Function</small>"]:::held
-    n52["Where a project is on GitHub<br/><small>Port</small>"]:::neutral
+    n38["GitHub's adapters, in GitHub's library<br/><small>Architecture decision</small>"]:::held
+    n39["The automatic merge, by GitHub's command line<br/><small>Implementation</small>"]:::neutral
+    n40["The automatic merge, in a session of Claude Code<br/><small>Implementation</small>"]:::neutral
+    n41["GitHub's ways of asking a merge once it holds<br/><small>Standard</small>"]:::neutral
+    n42["GitHub's pull requests, by its command line<br/><small>Implementation</small>"]:::neutral
+    n43["GitHub's command line<br/><small>Implementation</small>"]:::neutral
+    n44["GitHub's command line, for runs<br/><small>Implementation</small>"]:::neutral
+    n45["GitHub's history of a path<br/><small>Standard</small>"]:::neutral
+    n46["GitHub, from a machine<br/><small>Technical choice</small>"]:::neutral
+    n47["GitHub's API for pull requests<br/><small>Standard</small>"]:::neutral
+    n48["GitHub's API for a repository<br/><small>Standard</small>"]:::neutral
+    n49["GitHub's runs, listed and run again<br/><small>Standard</small>"]:::neutral
+    n50["GitHub's runs and attestations<br/><small>Standard</small>"]:::neutral
+    n51["GitHub, taken whole<br/><small>Architecture decision</small>"]:::neutral
+    n52["A project's history on GitHub<br/><small>Function</small>"]:::held
+    n53["Where a project is on GitHub<br/><small>Port</small>"]:::neutral
   end
   subgraph scenarios["GitHub · Scenarios"]
-    n53["The address of a person's commits, asked and prepared<br/><small>Scenario</small>"]:::held
-    n54["Asked and prepared, in the scenarios<br/><small>Technical choice</small>"]:::held
-    n55["What the scenario of the address checks<br/><small>Message catalog</small>"]:::neutral
-    n56["A person whose commits GitHub verifies<br/><small>Decision</small>"]:::neutral
-    n57["GitHub's command line in memory<br/><small>Function</small>"]:::held
-    n58["GitHub's command line, as a scenario keeps it.<br/><small>Port</small>"]:::neutral
-    n59["What the scenario of the history checks<br/><small>Message catalog</small>"]:::neutral
-    n60["The history, on GitHub, in the scenarios<br/><small>Technical choice</small>"]:::held
-    n61["A project's history on GitHub<br/><small>Scenario</small>"]:::held
-    n62["Where the scenarios' project is on GitHub<br/><small>Decision</small>"]:::neutral
-    n63["In memory<br/><small>Technical choice</small>"]:::held
-    n64["What the scenario of joining on GitHub checks<br/><small>Message catalog</small>"]:::neutral
-    n65["Joined on GitHub, in memory<br/><small>Scenario</small>"]:::held
-    n66["Joined on GitHub, played in memory<br/><small>Architecture decision</small>"]:::held
-    n67["Someone who joins on GitHub<br/><small>Decision</small>"]:::neutral
-    n68["The language's judgment, in the scenarios<br/><small>Technical choice</small>"]:::held
-    n69["Where the scenarios' project is on GitHub, as its settings say<br/><small>Function</small>"]:::held
-    n70["Played in memory<br/><small>Architecture decision</small>"]:::held
-    n71["Test<br/><small>Environment</small>"]:::neutral
-    n72["gh's login and the keys published, in the scenarios<br/><small>Technical choice</small>"]:::held
-    n73["GitHub's users in memory<br/><small>Function</small>"]:::held
-    n74["The accounts a scenario keeps.<br/><small>Port</small>"]:::neutral
+    n54["The address of a person's commits, asked and prepared<br/><small>Scenario</small>"]:::held
+    n55["Asked and prepared, in the scenarios<br/><small>Technical choice</small>"]:::held
+    n56["What the scenario of the address checks<br/><small>Message catalog</small>"]:::neutral
+    n57["A person whose commits GitHub verifies<br/><small>Decision</small>"]:::neutral
+    n58["GitHub's command line in memory<br/><small>Function</small>"]:::held
+    n59["GitHub's command line, as a scenario keeps it.<br/><small>Port</small>"]:::neutral
+    n60["What the scenario of the history checks<br/><small>Message catalog</small>"]:::neutral
+    n61["The history, on GitHub, in the scenarios<br/><small>Technical choice</small>"]:::held
+    n62["A project's history on GitHub<br/><small>Scenario</small>"]:::held
+    n63["Where the scenarios' project is on GitHub<br/><small>Decision</small>"]:::neutral
+    n64["In memory<br/><small>Technical choice</small>"]:::held
+    n65["What the scenario of joining on GitHub checks<br/><small>Message catalog</small>"]:::neutral
+    n66["Joined on GitHub, in memory<br/><small>Scenario</small>"]:::held
+    n67["Joined on GitHub, played in memory<br/><small>Architecture decision</small>"]:::held
+    n68["Someone who joins on GitHub<br/><small>Decision</small>"]:::neutral
+    n69["The language's judgment, in the scenarios<br/><small>Technical choice</small>"]:::held
+    n70["Where the scenarios' project is on GitHub, as its settings say<br/><small>Function</small>"]:::held
+    n71["Played in memory<br/><small>Architecture decision</small>"]:::held
+    n72["Test<br/><small>Environment</small>"]:::neutral
+    n73["gh's login and the keys published, in the scenarios<br/><small>Technical choice</small>"]:::held
+    n74["GitHub's users in memory<br/><small>Function</small>"]:::held
+    n75["The accounts a scenario keeps.<br/><small>Port</small>"]:::neutral
   end
   subgraph sdlc["GitHub · SDLC"]
-    n75["What people decided is merged by a person<br/><small>Architecture decision</small>"]:::held
-    n76["The next version<br/><small>Shipment</small>"]:::unknown
-    n77["Merged once it holds, unless people decided<br/><small>Technical choice</small>"]:::held
-    n78["Its packages safe<br/><small>Obligation</small>"]:::neutral
-    n79["How a pull request is checked on GitHub<br/><small>Decision</small>"]:::neutral
-    n80["The pull requests' workflow<br/><small>Artefact</small>"]:::held
-    n81["The files that run it elsewhere<br/><small>Shipment</small>"]:::held
-    n82["What it states, published<br/><small>Obligation</small>"]:::neutral
-    n83["The strategies of GitHub<br/><small>Artefact</small>"]:::unknown
-    n84["How a version is made<br/><small>Policy</small>"]:::neutral
+    n76["What people decided is merged by a person<br/><small>Architecture decision</small>"]:::held
+    n77["The next version<br/><small>Shipment</small>"]:::held
+    n78["Merged once it holds, unless people decided<br/><small>Technical choice</small>"]:::held
+    n79["Its packages safe<br/><small>Obligation</small>"]:::neutral
+    n80["How a pull request is checked on GitHub<br/><small>Decision</small>"]:::neutral
+    n81["The pull requests' workflow<br/><small>Artefact</small>"]:::held
+    n82["The files that run it elsewhere<br/><small>Shipment</small>"]:::held
+    n83["What it states, published<br/><small>Obligation</small>"]:::neutral
+    n84["The strategies of GitHub<br/><small>Artefact</small>"]:::held
+    n85["How a version is made<br/><small>Policy</small>"]:::neutral
   end
   subgraph taken["GitHub · What it takes"]
-    n85["Browser<br/><small>Environment</small>"]:::neutral
-    n86["commands<br/><small>Package</small>"]:::neutral
-    n87["What the libraries offer, taken: CommandsOnAMachine<br/><small>Technical choice</small>"]:::held
-    n88["documents<br/><small>Package</small>"]:::neutral
-    n89["What libs/github offers itself, taken: GitHubFromAMachine<br/><small>Technical choice</small>"]:::neutral
-    n90["Local<br/><small>Environment</small>"]:::neutral
-    n91["npm<br/><small>Package</small>"]:::neutral
-    n92["What the libraries offer, taken: ThePageInABrowser<br/><small>Technical choice</small>"]:::held
-    n93["What libs/npm offers, taken: PublishedFromAMachine<br/><small>Technical choice</small>"]:::unknown
-    n94["Taken from the libraries<br/><small>Architecture decision</small>"]:::unknown
+    n86["Browser<br/><small>Environment</small>"]:::neutral
+    n87["commands<br/><small>Package</small>"]:::neutral
+    n88["What the libraries offer, taken: CommandsOnAMachine<br/><small>Technical choice</small>"]:::held
+    n89["documents<br/><small>Package</small>"]:::neutral
+    n90["What libs/github offers itself, taken: GitHubFromAMachine<br/><small>Technical choice</small>"]:::neutral
+    n91["Local<br/><small>Environment</small>"]:::neutral
+    n92["npm<br/><small>Package</small>"]:::neutral
+    n93["What the libraries offer, taken: ThePageInABrowser<br/><small>Technical choice</small>"]:::held
+    n94["What libs/npm offers, taken: PublishedFromAMachine<br/><small>Technical choice</small>"]:::unknown
+    n95["Taken from the libraries<br/><small>Architecture decision</small>"]:::unknown
   end
   n0 -->|Serves| n30
   n0 -->|Applied by| n5
@@ -134,7 +135,7 @@ flowchart TB
   n4 -->|Applied by| n2
   n4 -->|Applied by| n18
   n4 -->|Applied by| n1
-  n5 -->|Depends on| n47
+  n5 -->|Depends on| n48
   n5 -->|Depends on| n10
   n5 -->|Depends on| n21
   n5 -->|Depends on| n6
@@ -147,7 +148,7 @@ flowchart TB
   n12 -->|Applied by| n14
   n12 -->|Applied by| n13
   n13 -->|Implements| n8
-  n13 -->|Depends on| n47
+  n13 -->|Depends on| n48
   n13 -->|Depends on| n10
   n13 -->|Depends on| n9
   n14 -->|Serves| n30
@@ -156,9 +157,9 @@ flowchart TB
   n14 -->|Depends on| n6
   n15 -->|Serves| n30
   n15 -->|Depends on| n8
-  n15 -->|Depends on| n47
+  n15 -->|Depends on| n48
   n15 -->|Depends on| n6
-  n17 -->|Depends on| n47
+  n17 -->|Depends on| n48
   n17 -->|Depends on| n10
   n17 -->|Depends on| n6
   n18 -->|Implements| n11
@@ -167,7 +168,7 @@ flowchart TB
   n21 -->|Serves| n30
   n22 -->|Serves| n30
   n22 -->|Applied by| n23
-  n23 -->|Depends on| n47
+  n23 -->|Depends on| n48
   n23 -->|Depends on| n20
   n23 -->|Depends on| n21
   n24 -->|Serves| n30
@@ -183,125 +184,126 @@ flowchart TB
   n35 -->|Serves| n30
   n36 -->|Serves| n30
   n37 -->|Serves| n30
-  n37 -->|Applied by| n42
-  n37 -->|Applied by| n41
-  n37 -->|Applied by| n38
-  n37 -->|Applied by| n39
-  n37 -->|Applied by| n43
-  n37 -->|Applied by| n51
-  n37 -->|Applied by| n52
-  n37 -->|Applied by| n45
-  n38 -->|Depends on| n40
-  n38 -->|Depends on| n47
-  n39 -->|Depends on| n40
-  n39 -->|Depends on| n47
-  n39 -->|Depends on| n46
-  n40 -->|Serves| n30
-  n41 -->|Depends on| n47
-  n41 -->|Depends on| n46
+  n38 -->|Serves| n30
+  n38 -->|Applied by| n43
+  n38 -->|Applied by| n42
+  n38 -->|Applied by| n39
+  n38 -->|Applied by| n40
+  n38 -->|Applied by| n44
+  n38 -->|Applied by| n52
+  n38 -->|Applied by| n53
+  n38 -->|Applied by| n46
+  n39 -->|Depends on| n41
+  n39 -->|Depends on| n48
+  n40 -->|Depends on| n41
+  n40 -->|Depends on| n48
+  n40 -->|Depends on| n47
+  n41 -->|Serves| n30
+  n42 -->|Depends on| n48
   n42 -->|Depends on| n47
-  n43 -->|Depends on| n49
   n43 -->|Depends on| n48
-  n44 -->|Serves| n30
-  n45 -->|Chooses| n43
+  n44 -->|Depends on| n50
+  n44 -->|Depends on| n49
   n45 -->|Serves| n30
+  n46 -->|Chooses| n44
   n46 -->|Serves| n30
   n47 -->|Serves| n30
   n48 -->|Serves| n30
   n49 -->|Serves| n30
   n50 -->|Serves| n30
-  n50 -->|Applied by| n45
   n51 -->|Serves| n30
-  n51 -->|Depends on| n52
-  n51 -->|Depends on| n44
-  n53 -->|Verifies| n3
-  n53 -->|Verifies| n2
-  n53 -->|Verifies| n1
-  n53 -->|Verifies| n73
-  n53 -->|In| n71
-  n53 -->|Depends on| n74
-  n53 -->|Depends on| n56
-  n53 -->|Depends on| n55
-  n54 -->|Chooses| n3
-  n54 -->|Chooses| n2
-  n54 -->|Chooses| n15
-  n54 -->|Chooses| n14
-  n54 -->|In| n71
-  n54 -->|Serves| n30
-  n55 -->|Written in| n19
-  n57 -->|Serves| n30
-  n57 -->|Implements| n8
-  n57 -->|Implements| n58
-  n57 -->|Depends on| n47
-  n57 -->|Depends on| n6
-  n59 -->|Written in| n19
-  n60 -->|Chooses| n51
-  n60 -->|In| n71
-  n60 -->|Serves| n30
-  n61 -->|Verifies| n51
-  n61 -->|Verifies| n69
-  n61 -->|In| n71
-  n61 -->|Depends on| n62
-  n61 -->|Depends on| n59
-  n63 -->|Chooses| n73
-  n63 -->|Chooses| n69
-  n63 -->|In| n71
-  n63 -->|Serves| n30
-  n64 -->|Written in| n19
-  n65 -->|Verifies| n15
-  n65 -->|Verifies| n14
-  n65 -->|Verifies| n57
-  n65 -->|In| n71
-  n65 -->|Depends on| n58
-  n65 -->|Depends on| n47
-  n65 -->|Depends on| n16
-  n65 -->|Depends on| n67
-  n65 -->|Depends on| n64
-  n66 -->|Serves| n30
-  n66 -->|Applied by| n72
-  n68 -->|In| n71
-  n68 -->|Serves| n30
+  n51 -->|Applied by| n46
+  n52 -->|Serves| n30
+  n52 -->|Depends on| n53
+  n52 -->|Depends on| n45
+  n54 -->|Verifies| n3
+  n54 -->|Verifies| n2
+  n54 -->|Verifies| n1
+  n54 -->|Verifies| n74
+  n54 -->|In| n72
+  n54 -->|Depends on| n75
+  n54 -->|Depends on| n57
+  n54 -->|Depends on| n56
+  n55 -->|Chooses| n3
+  n55 -->|Chooses| n2
+  n55 -->|Chooses| n15
+  n55 -->|Chooses| n14
+  n55 -->|In| n72
+  n55 -->|Serves| n30
+  n56 -->|Written in| n19
+  n58 -->|Serves| n30
+  n58 -->|Implements| n8
+  n58 -->|Implements| n59
+  n58 -->|Depends on| n48
+  n58 -->|Depends on| n6
+  n60 -->|Written in| n19
+  n61 -->|Chooses| n52
+  n61 -->|In| n72
+  n61 -->|Serves| n30
+  n62 -->|Verifies| n52
+  n62 -->|Verifies| n70
+  n62 -->|In| n72
+  n62 -->|Depends on| n63
+  n62 -->|Depends on| n60
+  n64 -->|Chooses| n74
+  n64 -->|Chooses| n70
+  n64 -->|In| n72
+  n64 -->|Serves| n30
+  n65 -->|Written in| n19
+  n66 -->|Verifies| n15
+  n66 -->|Verifies| n14
+  n66 -->|Verifies| n58
+  n66 -->|In| n72
+  n66 -->|Depends on| n59
+  n66 -->|Depends on| n48
+  n66 -->|Depends on| n16
+  n66 -->|Depends on| n68
+  n66 -->|Depends on| n65
+  n67 -->|Serves| n30
+  n67 -->|Applied by| n73
+  n69 -->|In| n72
   n69 -->|Serves| n30
-  n69 -->|Implements| n52
-  n69 -->|Depends on| n62
   n70 -->|Serves| n30
-  n70 -->|Applied by| n68
-  n70 -->|Applied by| n63
-  n70 -->|Applied by| n54
-  n70 -->|Applied by| n72
-  n70 -->|Applied by| n60
-  n72 -->|Chooses| n57
-  n72 -->|In| n71
-  n72 -->|Serves| n30
+  n70 -->|Implements| n53
+  n70 -->|Depends on| n63
+  n71 -->|Serves| n30
+  n71 -->|Applied by| n69
+  n71 -->|Applied by| n64
+  n71 -->|Applied by| n55
+  n71 -->|Applied by| n73
+  n71 -->|Applied by| n61
+  n73 -->|Chooses| n58
+  n73 -->|In| n72
   n73 -->|Serves| n30
-  n73 -->|Implements| n11
-  n73 -->|Implements| n74
-  n75 -->|Serves| n30
-  n75 -->|Applied by| n77
-  n76 -->|Ships| n83
-  n76 -->|Follows the policy| n84
-  n77 -->|In| n90
-  n78 -->|Serves| n30
-  n80 -->|Runs elsewhere| n76
-  n80 -->|Its writer's settings| n79
-  n81 -->|Ships| n80
-  n82 -->|Serves| n30
-  n84 -->|Its obligations| n78
-  n84 -->|Its obligations| n82
-  n86 -->|Serves| n30
-  n87 -->|In| n90
-  n88 -->|Serves| n30
-  n89 -->|Chooses| n43
-  n89 -->|Takes| n45
-  n89 -->|In| n90
-  n91 -->|Serves| n30
-  n92 -->|In| n85
-  n93 -->|In| n90
-  n94 -->|Serves| n30
-  n94 -->|Applied by| n87
-  n94 -->|Applied by| n92
-  n94 -->|Applied by| n93
-  n94 -->|Applied by| n89
+  n74 -->|Serves| n30
+  n74 -->|Implements| n11
+  n74 -->|Implements| n75
+  n76 -->|Serves| n30
+  n76 -->|Applied by| n78
+  n77 -->|Ships| n84
+  n77 -->|Follows the policy| n85
+  n78 -->|In| n91
+  n79 -->|Serves| n30
+  n81 -->|Runs elsewhere| n77
+  n81 -->|Its writer's settings| n80
+  n82 -->|Ships| n81
+  n83 -->|Serves| n30
+  n85 -->|Its obligations| n79
+  n85 -->|Its obligations| n83
+  n87 -->|Serves| n30
+  n88 -->|In| n91
+  n89 -->|Serves| n30
+  n90 -->|Chooses| n44
+  n90 -->|Takes| n46
+  n90 -->|In| n91
+  n92 -->|Serves| n30
+  n93 -->|In| n86
+  n94 -->|In| n91
+  n95 -->|Serves| n30
+  n95 -->|Applied by| n88
+  n95 -->|Applied by| n93
+  n95 -->|Applied by| n94
+  n95 -->|Applied by| n90
   classDef held fill:#e1f1e7,stroke:#26734a,color:#17202a
   classDef blocked fill:#fbf0d9,stroke:#9a6200,color:#17202a
   classDef violated fill:#f9e3e1,stroke:#ad2a22,color:#17202a

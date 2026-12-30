@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-29",
+  "generated": "2026-12-30",
   "nodes": [
     {
       "id": "access.Anyone",
@@ -5589,6 +5589,21 @@
       "diagnostics": []
     },
     {
+      "id": "releases.R0_70_0",
+      "kind": "release",
+      "title": "Version 0.70.0",
+      "source": "src/releases.ts:1052",
+      "fields": {
+        "owner": "trame",
+        "version": "0.70.0",
+        "date": "2026-12-30",
+        "what": "A token its place renews: each place says whether it renews the token it holds (TokenPlace.renews); AccessJudged leaves aside the end found for a renewed token (gh's login, whose tokens expire and refresh), checking whose it is and its right (ADR RenewedWhereItLives)",
+        "fingerprint": "8f48d251eb3f9f14",
+        "language": "shared"
+      },
+      "diagnostics": []
+    },
+    {
       "id": "releases.R0_8_0",
       "kind": "release",
       "title": "Version 0.8.0",
@@ -5622,7 +5637,7 @@
       "id": "repository.AccessJudged",
       "kind": "function",
       "title": "A person's access judged",
-      "source": "src/repository.ts:1194",
+      "source": "src/repository.ts:1202",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -5639,7 +5654,7 @@
       "id": "repository.AccessWords",
       "kind": "catalog",
       "title": "What std says of a person's tokens",
-      "source": "src/repository.ts:1005",
+      "source": "src/repository.ts:1011",
       "fields": {
         "owner": "trame",
         "messages": "(function)"
@@ -5722,7 +5737,7 @@
       "id": "repository.Commits",
       "kind": "port",
       "title": "The commits",
-      "source": "src/repository.ts:1381",
+      "source": "src/repository.ts:1408",
       "fields": {
         "owner": "trame",
         "declaredEffects": {
@@ -5744,7 +5759,7 @@
       "id": "repository.CommitsInMemory",
       "kind": "function",
       "title": "Commits kept in memory",
-      "source": "src/repository.ts:1406",
+      "source": "src/repository.ts:1433",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -5756,7 +5771,7 @@
       "id": "repository.CommitsKept",
       "kind": "port",
       "title": "The commits a scenario keeps.",
-      "source": "src/repository.ts:1400",
+      "source": "src/repository.ts:1427",
       "fields": {
         "owner": "trame",
         "declaredEffects": []
@@ -5767,7 +5782,7 @@
       "id": "repository.CommittedOnTheirBranch",
       "kind": "adr",
       "title": "What a person declares, committed",
-      "source": "src/repository.ts:1425",
+      "source": "src/repository.ts:1452",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -5853,7 +5868,7 @@
       "id": "repository.GitCliCommits",
       "kind": "implementation",
       "title": "Commits by git's command line",
-      "source": "src/repository.ts:1387",
+      "source": "src/repository.ts:1414",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -5955,7 +5970,7 @@
       "id": "repository.GitCommitting",
       "kind": "standard",
       "title": "Git's commits",
-      "source": "src/repository.ts:1354",
+      "source": "src/repository.ts:1381",
       "fields": {
         "owner": "trame",
         "source": "Git manual: git-switch (-c: a new branch, checked out), git-add (-A: every change), git-commit (-m: its message; signed as commit.gpgSign says)",
@@ -5993,7 +6008,7 @@
       "id": "repository.GitConfigOfTheWorkspace",
       "kind": "implementation",
       "title": "Git's configuration of the workspace",
-      "source": "src/repository.ts:1276",
+      "source": "src/repository.ts:1303",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -6013,7 +6028,7 @@
       "id": "repository.GitConfiguration",
       "kind": "standard",
       "title": "Git's configuration, read",
-      "source": "src/repository.ts:1245",
+      "source": "src/repository.ts:1272",
       "fields": {
         "owner": "trame",
         "source": "Git manual: git-config (--get: the value of a variable, the repository's file over the global one; --local; user.email)",
@@ -6043,7 +6058,7 @@
       "id": "repository.GitConfigWrittenLocally",
       "kind": "implementation",
       "title": "Git's configuration written in the repository",
-      "source": "src/repository.ts:1299",
+      "source": "src/repository.ts:1326",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -6063,7 +6078,7 @@
       "id": "repository.GitHubAutoMerge",
       "kind": "standard",
       "title": "GitHub's ways of asking a merge once it holds",
-      "source": "src/repository.ts:1562",
+      "source": "src/repository.ts:1589",
       "fields": {
         "owner": "trame",
         "source": "GitHub CLI manual: gh pr merge (--auto, --merge, --squash, --rebase, --repo); the proxy of a Claude Code session, answering a call to GraphQL: PUT /repos/{owner}/{repo}/pulls/{n}/ccr/auto_merge",
@@ -6114,7 +6129,7 @@
       "id": "repository.GitHubAutoMergeRepealed",
       "kind": "repeal",
       "title": "GitHubAutoMerge, moved to libs/github",
-      "source": "src/repository.ts:1663",
+      "source": "src/repository.ts:1690",
       "fields": {
         "owner": "trame",
         "why": "Decided by ghalaax on 29 December: GitHub's adapters and the standards they cite are libs/github's (0.6.0); std keeps the ports"
@@ -6126,7 +6141,7 @@
       "id": "repository.GitHubCommitsOfAPath",
       "kind": "standard",
       "title": "GitHub's history of a path",
-      "source": "src/repository.ts:1634",
+      "source": "src/repository.ts:1661",
       "fields": {
         "owner": "trame",
         "source": "GitHub Docs, Differences between commit views (the history of a file or directory: the commits of a branch that changed it)",
@@ -6157,7 +6172,7 @@
       "id": "repository.GitHubCommitsOfAPathRepealed",
       "kind": "repeal",
       "title": "GitHubCommitsOfAPath, moved to libs/github",
-      "source": "src/repository.ts:1681",
+      "source": "src/repository.ts:1708",
       "fields": {
         "owner": "trame",
         "why": "Decided by ghalaax on 29 December: GitHub's adapters and the standards they cite are libs/github's (0.6.0); std keeps the ports"
@@ -6187,7 +6202,7 @@
       "id": "repository.GitHubPullRequestsApi",
       "kind": "standard",
       "title": "GitHub's API for pull requests",
-      "source": "src/repository.ts:1515",
+      "source": "src/repository.ts:1542",
       "fields": {
         "owner": "trame",
         "source": "GitHub REST API: Pulls (List pull requests: head, state; Create a pull request: title, head, base, body; number, html_url; Get a pull request: head.ref, head.sha, base.ref, state; List pull requests files: filename; Merge a pull request: merge_method), Checks (List check runs for a Git reference: check_runs, name, status, conclusion); GitHub CLI manual: gh api (--method, --input, a query)",
@@ -6330,7 +6345,7 @@
       "id": "repository.GitHubPullRequestsApiRepealed",
       "kind": "repeal",
       "title": "GitHubPullRequestsApi, moved to libs/github",
-      "source": "src/repository.ts:1657",
+      "source": "src/repository.ts:1684",
       "fields": {
         "owner": "trame",
         "why": "Decided by ghalaax on 29 December: GitHub's adapters and the standards they cite are libs/github's (0.6.0); std keeps the ports"
@@ -6342,7 +6357,7 @@
       "id": "repository.GitHubRepositoryApi",
       "kind": "standard",
       "title": "GitHub's API for a repository",
-      "source": "src/repository.ts:1444",
+      "source": "src/repository.ts:1471",
       "fields": {
         "owner": "trame",
         "source": "GitHub REST API: Repositories (Get, Update a repository), Rules (Get rules for a branch; Get, Create and Update a repository ruleset), Pages (Get, Create a GitHub Pages site, build_type workflow), Deployment environments (Get, Create or update an environment: reviewers, deployment_branch_policy), Deployment branch policies (List, Create), Users (Get a user); GitHub CLI manual: gh api (--method, --input)",
@@ -6589,7 +6604,7 @@
       "id": "repository.GitHubRepositoryApiRepealed",
       "kind": "repeal",
       "title": "GitHubRepositoryApi, moved to libs/github",
-      "source": "src/repository.ts:1651",
+      "source": "src/repository.ts:1678",
       "fields": {
         "owner": "trame",
         "why": "Decided by ghalaax on 29 December: GitHub's adapters and the standards they cite are libs/github's (0.6.0); std keeps the ports"
@@ -6601,7 +6616,7 @@
       "id": "repository.GitHubRunsAgain",
       "kind": "standard",
       "title": "GitHub's runs, listed and run again",
-      "source": "src/repository.ts:1609",
+      "source": "src/repository.ts:1636",
       "fields": {
         "owner": "trame",
         "source": "GitHub CLI manual: gh run list (--workflow, --limit, --json, its fields databaseId and conclusion); gh run rerun (--failed)",
@@ -6660,7 +6675,7 @@
       "id": "repository.GitHubRunsAgainRepealed",
       "kind": "repeal",
       "title": "GitHubRunsAgain, moved to libs/github",
-      "source": "src/repository.ts:1675",
+      "source": "src/repository.ts:1702",
       "fields": {
         "owner": "trame",
         "why": "Decided by ghalaax on 29 December: GitHub's adapters and the standards they cite are libs/github's (0.6.0); std keeps the ports"
@@ -6672,7 +6687,7 @@
       "id": "repository.GitHubRunsCli",
       "kind": "standard",
       "title": "GitHub's runs and attestations",
-      "source": "src/repository.ts:1585",
+      "source": "src/repository.ts:1612",
       "fields": {
         "owner": "trame",
         "source": "GitHub CLI manual: gh run download (--repo, --pattern, --dir); gh attestation verify (--repo)",
@@ -6727,7 +6742,7 @@
       "id": "repository.GitHubRunsCliRepealed",
       "kind": "repeal",
       "title": "GitHubRunsCli, moved to libs/github",
-      "source": "src/repository.ts:1669",
+      "source": "src/repository.ts:1696",
       "fields": {
         "owner": "trame",
         "why": "Decided by ghalaax on 29 December: GitHub's adapters and the standards they cite are libs/github's (0.6.0); std keeps the ports"
@@ -6739,7 +6754,7 @@
       "id": "repository.GitReadWhereThePersonWorks",
       "kind": "adr",
       "title": "Git's settings, read where the person works",
-      "source": "src/repository.ts:1337",
+      "source": "src/repository.ts:1364",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -6755,7 +6770,7 @@
       "id": "repository.GitSettings",
       "kind": "port",
       "title": "Git's settings where the person works",
-      "source": "src/repository.ts:1269",
+      "source": "src/repository.ts:1296",
       "fields": {
         "owner": "trame",
         "declaredEffects": {
@@ -6771,7 +6786,7 @@
       "id": "repository.GitSettingsInMemory",
       "kind": "function",
       "title": "Git's settings in memory",
-      "source": "src/repository.ts:1320",
+      "source": "src/repository.ts:1347",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -6783,7 +6798,7 @@
       "id": "repository.GitSettingsKept",
       "kind": "port",
       "title": "Git's settings a scenario sets",
-      "source": "src/repository.ts:1314",
+      "source": "src/repository.ts:1341",
       "fields": {
         "owner": "trame",
         "declaredEffects": []
@@ -6794,7 +6809,7 @@
       "id": "repository.GitSettingsWritten",
       "kind": "port",
       "title": "Git's settings, given where the person works",
-      "source": "src/repository.ts:1292",
+      "source": "src/repository.ts:1319",
       "fields": {
         "owner": "trame",
         "declaredEffects": {
@@ -6853,7 +6868,7 @@
       "id": "repository.MembersDecided",
       "kind": "port",
       "title": "The rights a project's roles give",
-      "source": "src/repository.ts:1174",
+      "source": "src/repository.ts:1180",
       "fields": {
         "owner": "trame",
         "declaredEffects": {
@@ -7021,7 +7036,7 @@
       "id": "repository.PrivateFiles",
       "kind": "standard",
       "title": "A file only its owner reads",
-      "source": "src/repository.ts:992",
+      "source": "src/repository.ts:998",
       "fields": {
         "owner": "trame",
         "source": "POSIX.1-2017, <sys/stat.h>: S_IRWXG (00070) and S_IRWXO (00007), the permission bits of the file's group and of the others",
@@ -7039,7 +7054,7 @@
       "id": "repository.PrivateModes",
       "kind": "standard",
       "title": "The modes of a person's own files",
-      "source": "src/repository.ts:1057",
+      "source": "src/repository.ts:1063",
       "fields": {
         "owner": "trame",
         "source": "POSIX.1-2017, <sys/stat.h>: S_IRUSR | S_IWUSR (00600), a file its owner alone reads and writes; S_IRWXU (00700), a directory its owner alone opens",
@@ -7145,6 +7160,23 @@
         "rejected": {
           "Read back once": "on 19 December GitHub answered with the old merge settings for a few seconds, and RepositorySet failed though it had applied everything",
           "A fixed wait before reading back": "every shipment would wait, even when GitHub agrees at once"
+        }
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "repository.RenewedWhereItLives",
+      "kind": "adr",
+      "title": "A token its place renews",
+      "source": "src/repository.ts:1235",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "context": "gh's login now holds a token that expires within hours and that gh refreshes itself: doctor --by read its end as one the person did not declare, and refused a login that works.",
+        "consequences": "Each add-on of TokenPlaces says whether it renews what it holds (renews: TokenInAFile does not, gh's login does); AccessJudged leaves the end found aside for a renewed token, checking only whose it is and its right, and refuses an end declared for one.",
+        "rejected": {
+          "The end of gh's token declared each day": "a declaration that is false eight hours later",
+          "A classic token without end given to gh": "the person's choice, which doctor should not force on them"
         }
       },
       "diagnostics": []
@@ -7335,7 +7367,7 @@
       "id": "repository.TokenEndNear",
       "kind": "decision",
       "title": "When a token's end is near",
-      "source": "src/repository.ts:1036",
+      "source": "src/repository.ts:1042",
       "fields": {
         "owner": "trame",
         "value": {
@@ -7351,7 +7383,7 @@
       "id": "repository.TokenFileOnTheMachine",
       "kind": "implementation",
       "title": "The files tokens live in, on the machine",
-      "source": "src/repository.ts:1087",
+      "source": "src/repository.ts:1093",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -7368,7 +7400,7 @@
       "id": "repository.TokenFilePrepared",
       "kind": "function",
       "title": "A token's file, prepared",
-      "source": "src/repository.ts:1123",
+      "source": "src/repository.ts:1129",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -7386,7 +7418,7 @@
       "id": "repository.TokenFiles",
       "kind": "port",
       "title": "The files tokens live in",
-      "source": "src/repository.ts:1080",
+      "source": "src/repository.ts:1086",
       "fields": {
         "owner": "trame",
         "declaredEffects": {
@@ -7404,7 +7436,7 @@
       "id": "repository.TokenFilesInMemory",
       "kind": "function",
       "title": "The files tokens live in, in memory",
-      "source": "src/repository.ts:1105",
+      "source": "src/repository.ts:1111",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -7416,7 +7448,7 @@
       "id": "repository.TokenFilesKept",
       "kind": "port",
       "title": "The token files a scenario keeps.",
-      "source": "src/repository.ts:1099",
+      "source": "src/repository.ts:1105",
       "fields": {
         "owner": "trame",
         "declaredEffects": []
@@ -7427,7 +7459,7 @@
       "id": "repository.TokenInAFile",
       "kind": "implementation",
       "title": "A token a file holds",
-      "source": "src/repository.ts:1047",
+      "source": "src/repository.ts:1053",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -7461,11 +7493,12 @@
       "id": "repository.TokenPlaces",
       "kind": "port",
       "title": "Where a token lives",
-      "source": "src/repository.ts:986",
+      "source": "src/repository.ts:992",
       "fields": {
         "owner": "trame",
         "declaredEffects": {
           "place": [],
+          "renews": [],
           "read": [
             "read",
             "process",
@@ -7480,7 +7513,7 @@
       "id": "repository.TokensDeclaredAndChecked",
       "kind": "adr",
       "title": "A person's tokens, declared and checked",
-      "source": "src/repository.ts:1224",
+      "source": "src/repository.ts:1251",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -7498,7 +7531,7 @@
       "id": "repository.TokenTypedWhereItLives",
       "kind": "adr",
       "title": "A token typed where it lives",
-      "source": "src/repository.ts:1149",
+      "source": "src/repository.ts:1155",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -7732,7 +7765,7 @@
       "id": "scenarios.AccessChecks",
       "kind": "catalog",
       "title": "What the judgement of a token is checked by",
-      "source": "src/scenarios.ts:1542",
+      "source": "src/scenarios.ts:1544",
       "fields": {
         "owner": "trame",
         "messages": "(function)"
@@ -7743,7 +7776,7 @@
       "id": "scenarios.AccessJudgedOnItsCases",
       "kind": "scenario",
       "title": "A person's tokens judged as decided",
-      "source": "src/scenarios.ts:1554",
+      "source": "src/scenarios.ts:1556",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -7801,6 +7834,14 @@
         },
         {
           "name": "a token without end nor role holds",
+          "status": "passed"
+        },
+        {
+          "name": "a token an end its place renews holds",
+          "status": "passed"
+        },
+        {
+          "name": "a token an end declared for a token its place renews does not hold",
           "status": "passed"
         }
       ],
@@ -7958,6 +7999,29 @@
                 "login": "ada"
               },
               "holds": true
+            },
+            "an end its place renews": {
+              "expected": {
+                "login": "ada"
+              },
+              "found": {
+                "login": "ada",
+                "until": "2026-12-27"
+              },
+              "renewed": true,
+              "holds": true
+            },
+            "an end declared for a token its place renews": {
+              "expected": {
+                "login": "ada",
+                "until": "2027-12-22"
+              },
+              "found": {
+                "login": "ada",
+                "until": "2026-12-27"
+              },
+              "renewed": true,
+              "holds": false
             }
           }
         }
@@ -8162,7 +8226,7 @@
       "id": "scenarios.GitSettingsAsSet",
       "kind": "scenario",
       "title": "Git's settings kept in memory",
-      "source": "src/scenarios.ts:1592",
+      "source": "src/scenarios.ts:1594",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -8194,7 +8258,7 @@
       "id": "scenarios.GitSettingsChecks",
       "kind": "catalog",
       "title": "What the scenario of git's settings checks",
-      "source": "src/scenarios.ts:1578",
+      "source": "src/scenarios.ts:1580",
       "fields": {
         "owner": "trame",
         "messages": "(function)"
@@ -8205,7 +8269,7 @@
       "id": "scenarios.GitSettingsSamples",
       "kind": "decision",
       "title": "A variable of git's configuration, as a scenario sets it",
-      "source": "src/scenarios.ts:1573",
+      "source": "src/scenarios.ts:1575",
       "fields": {
         "owner": "trame",
         "value": {
@@ -8283,7 +8347,7 @@
       "id": "scenarios.JoinChecks",
       "kind": "catalog",
       "title": "What the scenario of join checks",
-      "source": "src/scenarios.ts:1625",
+      "source": "src/scenarios.ts:1627",
       "fields": {
         "owner": "trame",
         "messages": "(function)"
@@ -8294,7 +8358,7 @@
       "id": "scenarios.JoinedActByActInMemory",
       "kind": "scenario",
       "title": "Joined act by act",
-      "source": "src/scenarios.ts:1643",
+      "source": "src/scenarios.ts:1645",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -8342,7 +8406,7 @@
       "id": "scenarios.JoinScenarioData",
       "kind": "decision",
       "title": "Who joins, and what they lack",
-      "source": "src/scenarios.ts:1613",
+      "source": "src/scenarios.ts:1615",
       "fields": {
         "owner": "trame",
         "value": {
@@ -9903,7 +9967,7 @@
       "id": "scenarios.TokenChecks",
       "kind": "catalog",
       "title": "What the scenario of a token's file checks",
-      "source": "src/scenarios.ts:1729",
+      "source": "src/scenarios.ts:1731",
       "fields": {
         "owner": "trame",
         "messages": "(function)"
@@ -9914,7 +9978,7 @@
       "id": "scenarios.TokenSamples",
       "kind": "decision",
       "title": "A person's tokens, on a new machine",
-      "source": "src/scenarios.ts:1716",
+      "source": "src/scenarios.ts:1718",
       "fields": {
         "owner": "trame",
         "value": {
@@ -9954,7 +10018,7 @@
       "id": "scenarios.TokenTypedAndWritten",
       "kind": "scenario",
       "title": "A token typed where it lives",
-      "source": "src/scenarios.ts:1745",
+      "source": "src/scenarios.ts:1747",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -10181,6 +10245,11 @@
           {
             "node": "platform.StartsWithThePage",
             "via": "platform.BrowserLoading",
+            "obligation": "sdlc.DecisionsApplied"
+          },
+          {
+            "node": "repository.RenewedWhereItLives",
+            "via": "repository.AccessJudged",
             "obligation": "sdlc.DecisionsApplied"
           },
           {
@@ -10661,6 +10730,7 @@
           "repository.PullRequestsInMemory",
           "repository.PullRequestsKept",
           "repository.ReadBackPatience",
+          "repository.RenewedWhereItLives",
           "repository.RepositoryApi",
           "repository.RepositoryCompared",
           "repository.RepositoryInMemory",
@@ -11107,6 +11177,7 @@
           "repository.PullRequestsInMemory",
           "repository.PullRequestsKept",
           "repository.ReadBackPatience",
+          "repository.RenewedWhereItLives",
           "repository.RepositoryApi",
           "repository.RepositoryCompared",
           "repository.RepositoryInMemory",
@@ -11482,7 +11553,7 @@
       },
       "result": {
         "path": "src",
-        "code": "50450fe9"
+        "code": "525b3a3a"
       },
       "diagnostics": []
     },
@@ -11900,9 +11971,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "github",
-        "version": "0.6.0",
+        "version": "0.7.0",
         "joins": "library",
-        "at": "../libs/github/releases/0.6.0"
+        "at": "../libs/github/releases/0.7.0"
       },
       "diagnostics": []
     },
@@ -18875,6 +18946,46 @@
       "kind": "serves"
     },
     {
+      "from": "releases.R0_70_0",
+      "to": "product.CallersNamed",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_70_0",
+      "to": "product.ChosenCommands",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_70_0",
+      "to": "product.CitedNotCopied",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_70_0",
+      "to": "product.KnownDesigns",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_70_0",
+      "to": "product.RealizedOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_70_0",
+      "to": "product.SharedOperations",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_70_0",
+      "to": "product.SharedRules",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_70_0",
+      "to": "product.VersionsThatHold",
+      "kind": "serves"
+    },
+    {
       "from": "releases.R0_8_0",
       "to": "product.CitedNotCopied",
       "kind": "serves"
@@ -19403,6 +19514,21 @@
       "from": "repository.PullRequestsInMemory",
       "to": "algebra.Texts",
       "kind": "deps"
+    },
+    {
+      "from": "repository.RenewedWhereItLives",
+      "to": "product.RealizedOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "repository.RenewedWhereItLives",
+      "to": "repository.AccessJudged",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "repository.RenewedWhereItLives",
+      "to": "repository.TokenInAFile",
+      "kind": "appliedBy"
     },
     {
       "from": "repository.RepositoryCompared",

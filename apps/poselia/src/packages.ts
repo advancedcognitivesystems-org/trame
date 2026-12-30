@@ -19,7 +19,7 @@ export const Language = pkg({
  * The structures, standards, ports of the device and of the SDLC Poselia builds on.
  */
 export const StandardLibrary = pkg({
-  owner: "ghalaax", packageName: "std", version: "0.69.0", joins: "library", from: "path", at: "../../std/releases/0.69.0",
+  owner: "ghalaax", packageName: "std", version: "0.70.0", joins: "library", from: "path", at: "../../std/releases/0.70.0",
   serves: [PractiseGuided],
 })
 
@@ -80,7 +80,7 @@ export const Judgment = pkg({ owner: "trame", packageName: "judgment", version: 
  * The library of GitHub's adapters: the repository's settings and the runs Poselia brings back, read by GitHub's
  * command line (libs/github 0.6.0, which std held until 0.69.0).
  */
-export const GitHubLibrary = pkg({ owner: "trame", packageName: "github", version: "0.6.0", joins: "library", from: "path", at: "../../libs/github/releases/0.6.0", serves: [PractiseGuided] })
+export const GitHubLibrary = pkg({ owner: "trame", packageName: "github", version: "0.7.0", joins: "library", from: "path", at: "../../libs/github/releases/0.7.0", serves: [PractiseGuided] })
 
 /**
  * Signatures

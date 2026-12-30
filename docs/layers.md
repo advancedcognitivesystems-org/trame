@@ -1,6 +1,6 @@
 # Layers
 
-*The graph in force on 29 December 2026, ordered by distance to the goals.*
+*The graph in force on 30 December 2026, ordered by distance to the goals.*
 
 ```mermaid
 flowchart TB
@@ -462,7 +462,7 @@ flowchart TB
     n416["A run is kept while what it reads is as it was<br/><small>Architecture decision</small>"]:::held
     n417["A scenario decides for itself<br/><small>Architecture decision</small>"]:::held
     n418["Trame's SDLC runs with std's tooling<br/><small>Architecture decision</small>"]:::unknown
-    n419["A version ships through the graph<br/><small>Architecture decision</small>"]:::held
+    n419["A version ships through the graph<br/><small>Architecture decision</small>"]:::unknown
     n420["A technology is chosen in one node<br/><small>Architecture decision</small>"]:::unknown
     n421["Trame builds Trame<br/><small>Architecture decision</small>"]:::held
     n422["Types checked by TypeScript 7<br/><small>Architecture decision</small>"]:::held
@@ -728,7 +728,7 @@ flowchart TB
     n674["TypeScript 7 checks as TypeScript 6 does<br/><small>Scenario</small>"]:::held
   end
   subgraph sdlc["Trame · SDLC"]
-    n675["The person's access is asked<br/><small>Check</small>"]:::held
+    n675["The person's access is asked<br/><small>Check</small>"]:::unknown
     n676["Trame's administrators<br/><small>Role</small>"]:::neutral
     n677["Advance<br/><small>Entry point</small>"]:::held
     n678["A generation advanced in one command<br/><small>Scenario</small>"]:::held
@@ -779,7 +779,7 @@ flowchart TB
     n723["Trame's maintainers<br/><small>Role</small>"]:::neutral
     n724["What people decided is merged by a person<br/><small>Architecture decision</small>"]:::held
     n725["How a change merges<br/><small>Policy</small>"]:::neutral
-    n726["The next generation<br/><small>Shipment</small>"]:::held
+    n726["The next generation<br/><small>Shipment</small>"]:::unknown
     n727["The repository on npm<br/><small>Shipment</small>"]:::held
     n728["How a generation is published on npm<br/><small>Decision</small>"]:::neutral
     n729["The npm workflow<br/><small>Artefact</small>"]:::held
@@ -837,7 +837,7 @@ flowchart TB
     n781["The repository as decided<br/><small>Shipment</small>"]:::unknown
     n782["The repository's work on a machine<br/><small>Technical choice</small>"]:::unknown
     n783["The rights Trame's roles give on GitHub<br/><small>Decision</small>"]:::neutral
-    n784["The rights Trame's roles give on its repository<br/><small>Function</small>"]:::held
+    n784["The rights Trame's roles give on its repository<br/><small>Function</small>"]:::unknown
     n785["The files that run it elsewhere<br/><small>Shipment</small>"]:::held
     n786["The SDLC in memory<br/><small>Technical choice</small>"]:::held
     n787["The SDLC on the machine<br/><small>Technical choice</small>"]:::unknown

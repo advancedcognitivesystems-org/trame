@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "nodes": [
     {
       "id": "access.AccessByGitHubsCommandLine",
@@ -595,9 +595,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "std",
-        "version": "0.69.0",
+        "version": "0.70.0",
         "joins": "library",
-        "at": "../../std/releases/0.69.0"
+        "at": "../../std/releases/0.70.0"
       }
     },
     {
@@ -683,6 +683,19 @@
         "date": "2026-12-29",
         "what": "GitHub's adapters, moved from std: its API and command line for a repository (GitHubCliRepository), its pull requests and their automatic merge (GitHubCliPullRequests, AutoMergeByGitHubCli, AutoMergeInAClaudeSession), the runs of its workflows (GitHubCliRuns), a project's history on its site (HistoryOnGitHub, PlaceOnGitHubSettings), with the standards they cite; the composition GitHubFromAMachine (ADR AdaptersOfGitHub, GitHubTakenWhole)",
         "fingerprint": "de176cb51dc57b3d",
+        "language": "shared"
+      }
+    },
+    {
+      "id": "releases.R0_7_0",
+      "kind": "release",
+      "title": "Version 0.7.0",
+      "fields": {
+        "owner": "trame",
+        "version": "0.7.0",
+        "date": "2026-12-30",
+        "what": "gh's login renews the token it holds: TokenOfGitHubsCommandLine says so (std 0.70.0's TokenPlace.renews), and GitHubAccess hands it to AccessJudged, which leaves aside the end of the moment's token",
+        "fingerprint": "f676af05e36972a6",
         "language": "shared"
       }
     },
@@ -1734,7 +1747,7 @@
       "id": "sdlc.NextVersion",
       "kind": "shipment",
       "title": "The next version",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "target": "version"
@@ -1844,7 +1857,7 @@
       "id": "sdlc.TheLibrary",
       "kind": "artifact",
       "title": "The strategies of GitHub",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "path": "src",
@@ -2291,6 +2304,11 @@
     },
     {
       "from": "releases.R0_6_0",
+      "to": "product.GitHubAProvider",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_7_0",
       "to": "product.GitHubAProvider",
       "kind": "serves"
     },
